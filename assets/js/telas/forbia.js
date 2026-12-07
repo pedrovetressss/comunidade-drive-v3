@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
 // mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612070902';
-import { md } from '../markdown.js?v=202612070902';
-import * as C from '../conta.js?v=202612070902';
-import * as D from '../dados.js?v=202612070902';
-import { celebrar, atualizarSaldo, render } from '../app.js?v=202612070902';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612070920';
+import { md } from '../markdown.js?v=202612070920';
+import * as C from '../conta.js?v=202612070920';
+import * as D from '../dados.js?v=202612070920';
+import { celebrar, atualizarSaldo, render } from '../app.js?v=202612070920';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -42,8 +42,12 @@ export function capa({ titulo, objetivo, midia = '', meta = [], acoes = '', volt
 }
 export const metaItem = (icone, texto) => (texto ? `<span>${ic(icone)}${esc(texto)}</span>` : '');
 
+// Quem nunca usou o terminal: quando o passo a passo pede um comando, uma caixa curta diz o que é e como abrir
+const TERMINAL = `<div class="terminal-ajuda">${ic('app-window', 'g')}<div><b>Nunca usou o terminal?</b> É a janela onde você cola comandos para o computador. Copie, cole e aperte Enter.
+  <span><b>Windows:</b> aperte a tecla do Windows, digite <b>PowerShell</b> e aperte Enter.</span><span><b>Mac:</b> aperte Cmd + Espaço, digite <b>Terminal</b> e aperte Enter.</span></div></div>`;
 export function bloco(id, conteudo, titulo = TITULOS[id]) {
-  return `<section class="bloco" id="s-${id}" data-indice="${esc(titulo || '')}">${titulo ? `<h2>${esc(titulo)}</h2>` : ''}${conteudo}</section>`;
+  const ajuda = id === 'passo_a_passo' && /terminal|PowerShell|git clone|npm install/i.test(conteudo) ? TERMINAL : '';
+  return `<section class="bloco" id="s-${id}" data-indice="${esc(titulo || '')}">${titulo ? `<h2>${esc(titulo)}</h2>` : ''}${ajuda}${conteudo}</section>`;
 }
 
 // "Como funciona": a mídia sobe para cá na montagem; embaixo, os 3 passos em fila (o primeiro em destaque)

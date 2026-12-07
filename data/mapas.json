@@ -8,7 +8,7 @@
    "id": "comece-aqui",
    "ordem": 0,
    "titulo": "Comece aqui",
-   "resultado": "Sua primeira tarefa real feita com IA",
+   "resultado": "Seu primeiro resultado com IA",
    "linha": "Do zero ao primeiro resultado. Feito uma vez, vale para todos os mapas.",
    "quiz": null,
    "renda": null,
@@ -30,7 +30,7 @@
      "id": "comece-aqui-1",
      "mapa": "comece-aqui",
      "numero": 1,
-     "titulo": "Sua primeira tarefa real feita com IA",
+     "titulo": "Seu primeiro resultado com IA em 15 minutos",
      "tempo": "15 min",
      "objetivo": "Tirar uma tarefa da sua semana das suas mãos e ver quanto tempo sobra.",
      "passos": [

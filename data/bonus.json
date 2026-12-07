@@ -8,7 +8,7 @@
    },
    {
     "titulo": "Dê memória de longo prazo com o Obsidian",
-    "texto": "O JARVIS do Matheus é muito bom, mas esquece tudo quando você fecha. Aponte a pasta dele para o seu cofre do Obsidian e peça que, no fim de cada pedido, ele anote o que você decidiu, o que aprendeu sobre você e o que deu certo. Em poucos dias ele responde com o seu histórico, não do zero.",
+    "texto": "O JARVIS é muito bom, mas esquece tudo quando você fecha. Aponte a pasta dele para o seu cofre do Obsidian e peça que, no fim de cada pedido, ele anote o que você decidiu, o que aprendeu sobre você e o que deu certo. Em poucos dias ele responde com o seu histórico, não do zero.",
     "prompt": "No JARVIS (persona.md e .env), quero memória de longo prazo e aprendizado no meu Obsidian:\n1. Coloque em JARVIS_PASTA o caminho do meu cofre: [caminho do seu cofre do Obsidian].\n2. Crie no cofre a pasta JARVIS com 3 notas: memoria.md (fatos sobre mim e o meu negócio), decisoes.md (data, decisão e por quê) e aprendizados.md (o que funcionou e o que não funcionou nos meus pedidos).\n3. No persona.md, a regra: antes de responder, consultar essas 3 notas. No fim de cada pedido que trouxer um fato novo, uma decisão ou uma correção minha, acrescentar uma linha com data na nota certa. Nunca apagar linha antiga: se mudou, escrever a nova e marcar a antiga como \"substituída\".\n4. Quando eu disser \"revisão da semana\", juntar as linhas repetidas e me contar o que mudou.\nAcrescentar linha nessas notas não precisa de confirmação. Apagar ou mover nota precisa. Me mostre o plano antes de mexer."
    }
   ],

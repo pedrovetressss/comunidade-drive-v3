@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA, logoImg } from '../marca.js?v=202612070902';
-import { esc, ic, img, v640, data } from '../ui.js?v=202612070902';
-import * as C from '../conta.js?v=202612070902';
-import * as D from '../dados.js?v=202612070902';
-import * as F from './forbia.js?v=202612070902';
-
+import { MARCA, logoImg } from '../marca.js?v=202612070920';
+import { esc, ic, img, v640, data } from '../ui.js?v=202612070920';
+import * as C from '../conta.js?v=202612070920';
+import * as D from '../dados.js?v=202612070920';
+import { provaDe } from '../dados.js?v=202612070920';
+import * as F from './forbia.js?v=202612070920';
 
 export async function linhaNivel() {
   const niv = await D.niveis();
@@ -22,69 +22,79 @@ export async function linhaNivel() {
   return { niv, n, atual, prox, total, faltam, txt, feitos: Math.min(total, alvo) - base, alvoN: alvo - base };
 }
 
-// Mapa do caminho: os 5 níveis como paradas de uma trilha, com as fases do Mapa de Engenharia que abrem em cada uma.
-// A pessoa aparece na trilha (o avatar) no ponto em que está, entre o nível atual e o próximo.
-const PARADAS = [[120, 215], [310, 365], [500, 215], [690, 365], [880, 215]]; // viewBox 1000 × 600
-// Cada trecho é uma curva de Bézier entre duas paradas: [início, controle 1, controle 2, fim]
-const trecho = (k) => { const [x0, y0] = PARADAS[k], [x3, y3] = PARADAS[k + 1], m = (x0 + x3) / 2; return [[x0, y0], [m, y0], [m, y3], [x3, y3]]; };
-const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-const r1 = (p) => `${Math.round(p[0] * 10) / 10},${Math.round(p[1] * 10) / 10}`;
-// Trilha do começo até "pos" (0 a 4: o trecho inteiro mais a fração do seguinte), cortando a curva no ponto (de Casteljau)
-function trilhaD(pos = 4) {
-  let d = `M${r1(PARADAS[0])}`;
-  for (let k = 0; k < 4 && pos > k; k++) {
-    const t = Math.min(1, pos - k);
-    const [p0, p1, p2, p3] = trecho(k);
-    const a = mix(p0, p1, t), b = mix(p1, p2, t), c = mix(a, b, t), fim = mix(c, mix(b, mix(p2, p3, t), t), t);
-    d += ` C${r1(a)} ${r1(c)} ${r1(fim)}`;
-    if (t < 1) break;
+// Mapa das fases: as 7 fases do Mapa de Engenharia de IA como ilhas flutuantes ligadas por uma trilha.
+// A pessoa aparece na ilha em que está; as próximas ficam abertas ou trancadas pelo nível.
+// Largo: 7 ilhas em zigue-zague (viewBox 1000 × 600). Estreito: uma ilha por linha, alternando os lados (viewBox 360 × 7·200).
+const LARGO = Array.from({ length: 7 }, (_, i) => [130 + i * 123.3, i % 2 ? 410 : 215]);
+const ESTREITO = Array.from({ length: 7 }, (_, i) => [i % 2 ? 252 : 108, 100 + i * 200]);
+function trilha(P, ate, vertical) {
+  let d = `M${P[0][0]},${P[0][1]}`;
+  for (let k = 1; k <= ate; k++) {
+    const [x0, y0] = P[k - 1], [x1, y1] = P[k];
+    d += vertical ? ` C${x0},${(y0 + y1) / 2} ${x1},${(y0 + y1) / 2} ${x1},${y1}` : ` C${(x0 + x1) / 2},${y0} ${(x0 + x1) / 2},${y1} ${x1},${y1}`;
   }
   return d;
 }
-function pontoNaTrilha(pos) {
-  const k = Math.min(3, Math.floor(pos)), t = pos - k;
-  const [p0, p1, p2, p3] = trecho(k);
-  const a = mix(p0, p1, t), b = mix(p1, p2, t), c = mix(p2, p3, t);
-  return mix(mix(a, b, t), mix(b, c, t), t);
-}
-function caminho(L, eng) {
-  const { niv, n } = L;
-  const frac = L.prox && L.alvoN ? Math.min(1, L.feitos / L.alvoN) : 0;
-  // O avatar fica no trecho entre o nível atual e o próximo, sem cobrir as capas das paradas
-  const [ax, ay] = pontoNaTrilha((n - 1) + Math.min(0.7, Math.max(0.4, frac)));
-  const linha = L.prox ? (n - 1) + Math.min(0.7, Math.max(0.4, frac)) : 4;
+
+function mapaFases(L, eng) {
+  const n = L.n;
+  const aberta = (f) => (C.admin() && !C.E.verComo) || f.abre_no_nivel <= n;
+  const fases = eng.fases.map((f) => {
+    const feitas = f.etapas.filter((id) => C.feito('eng_etapa', id)).length;
+    return { ...f, feitas, total: f.etapas.length, ab: aberta(f), completa: feitas === f.etapas.length };
+  });
+  // Você está na primeira fase aberta que ainda não terminou; se terminou todas as abertas, na última delas
+  let atual = fases.findIndex((f) => f.ab && !f.completa);
+  if (atual < 0) atual = Math.max(0, fases.map((f) => f.ab).lastIndexOf(true));
+  const prox = fases.slice(atual + 1).find((f) => !f.completa);
+  const nivelDe = (f) => L.niv.niveis[f.abre_no_nivel - 1];
   const p = C.E.perfil || {};
   const inicial = esc(((C.visitante() ? 'V' : p.nome) || 'M').trim()[0] || 'M').toUpperCase();
-  const paradas = niv.niveis.map((x, i) => {
-    const est = x.n < n ? 'feito' : x.n === n ? 'atual' : 'futuro';
-    const fases = eng.fases.filter((f) => f.abre_no_nivel === x.n);
-    const [px, py] = PARADAS[i];
-    return `<li class="parada ${est} ${py < 290 ? 'alta' : 'baixa'}" style="--x:${px / 10}%;--y:${(py / 600) * 100}%;--frac:${x.n === n ? frac * 100 : x.n < n ? 100 : 0}%">
-      <div class="parada-ponto"><div class="midia">${img(v640(x.capa), null, '')}</div>${est === 'feito' ? `<span class="parada-ok">${ic('check')}</span>` : ''}
-        ${est === 'atual' ? `<span class="voce-aqui" aria-hidden="true">${inicial}</span>` : ''}</div>
-      <div class="parada-txt">
-        ${est === 'atual' ? '<span class="etiqueta-voce">Você está aqui</span>' : ''}
-        <b>${x.n} · ${esc(x.nome)}</b>
-        <small class="fraco">${esc(x.frase)}</small>
-        ${fases.length ? `<ul class="parada-fases">${fases.map((f) => { const ab = f.abre_no_nivel <= n;
-          return `<li><a href="#/engenharia" class="${ab ? 'aberta' : ''}">${ic(ab ? 'lock-open' : 'lock', 'p')}Fase ${f.n} · ${esc(f.nome)}</a></li>`; }).join('')}</ul>` : ''}
-      </div></li>`;
+  const ilhas = fases.map((f, i) => {
+    const est = i === atual ? 'atual' : f.completa ? 'feita' : f.ab ? 'aberta' : 'trancada';
+    const status = est === 'atual' ? `${f.feitas} de ${f.total} etapas`
+      : est === 'feita' ? `${ic('check', 'p')}Concluída`
+        : est === 'aberta' ? `Aberta · ${f.total} ${f.total === 1 ? 'etapa' : 'etapas'}`
+          : `${ic('lock', 'p')}Abre no nível ${f.abre_no_nivel} · ${esc(nivelDe(f).nome)}`;
+    const [x, y] = LARGO[i], [mx, my] = ESTREITO[i];
+    return `<li class="ilha ${est} ${i % 2 ? 'baixa' : 'alta'} ${i % 2 ? 'dir' : 'esq'}" style="--x:${x / 10}%;--y:${(y / 600) * 100}%;--mx:${(mx / 360) * 100}%;--my:${(my / 1400) * 100}%;--atraso:${(i * 0.7) % 3}s">
+      <a href="#/engenharia" aria-label="Fase ${f.n}: ${esc(f.nome)}. ${est === 'atual' ? 'Você está aqui. ' : ''}${status.replace(/<[^>]+>/g, '')}">
+        <span class="ilha-img">${img(f.capa, v640(f.capa), '')}${est === 'atual' ? `<span class="voce-pino" aria-hidden="true">${inicial}</span>` : ''}${est === 'trancada' ? `<span class="ilha-cadeado">${ic('lock')}</span>` : ''}</span>
+        <span class="ilha-txt">${est === 'atual' ? '<span class="etiqueta-voce">Você está aqui</span>' : `<small>Fase ${f.n}${f.opcional ? ' · opcional' : ''}</small>`}
+          <b>${est === 'atual' ? `Fase ${f.n} · ` : ''}${esc(f.nome)}</b><small class="ilha-status">${status}</small></span>
+      </a></li>`;
   }).join('');
-  return `<section class="secao caminho-sec"><h2>Seu caminho</h2>
-    <div class="caminho">
-      <svg class="trilha" viewBox="0 0 1000 600" aria-hidden="true">
-        <path class="trilha-base" d="${trilhaD()}"/>
-        ${n > 1 || L.prox ? `<path class="trilha-feita" d="${trilhaD(linha)}"/>` : ''}
-      </svg>
-      ${L.prox ? `<span class="voce-trilha" aria-hidden="true" style="left:${ax / 10}%;top:${(ay / 600) * 100}%">${inicial}</span>` : ''}
-      <ol class="paradas" aria-label="Os 5 níveis">${paradas}</ol>
+  const resumo = `Você está na <b>fase ${fases[atual].n} · ${esc(fases[atual].nome)}</b> (${fases[atual].feitas} de ${fases[atual].total} etapas).`
+    + (prox ? ` Próxima: <b>fase ${prox.n} · ${esc(prox.nome)}</b>${prox.ab ? '.' : `, que abre quando você for ${esc(nivelDe(prox).nome)}.`}` : ' Você terminou todas as fases.');
+  return `<section class="secao fases-sec">
+    <div class="secao-cab"><h2>Seu mapa: as 7 fases</h2><a href="#/engenharia">Abrir o Mapa de Engenharia${ic('arrow-right', 'p')}</a></div>
+    <p class="mudo fases-resumo">${resumo}</p>
+    <div class="mapa-3d">
+      <svg class="trilha larga" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+        <path class="trilha-base" d="${trilha(LARGO, 6)}"/>${atual ? `<path class="trilha-feita" d="${trilha(LARGO, atual)}"/>` : ''}</svg>
+      <svg class="trilha estreita" viewBox="0 0 360 1400" preserveAspectRatio="none" aria-hidden="true">
+        <path class="trilha-base" d="${trilha(ESTREITO, 6, true)}"/>${atual ? `<path class="trilha-feita" d="${trilha(ESTREITO, atual, true)}"/>` : ''}</svg>
+      <ol class="ilhas" aria-label="As 7 fases do Mapa de Engenharia de IA">${ilhas}</ol>
     </div></section>`;
+}
+
+// Os 5 níveis em cards no fim da aba, com as fases que cada um abre
+function escada(L, eng) {
+  const { niv, atual } = L;
+  return `<section class="secao">
+    ${F.recolhe('Os 5 níveis', `<div class="escada">${niv.niveis.map((x) => {
+      const abre = eng.fases.filter((f) => f.abre_no_nivel === x.n).map((f) => f.n);
+      return `<div class="card degrau ${x.n === atual.n ? 'atual' : ''} ${x.n > atual.n + 1 ? 'longe' : ''}">
+        <div class="midia">${img(v640(x.capa), null, '')}</div>${x.n === atual.n ? '<span class="etiqueta-voce">Você está aqui</span>' : ''}<b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small>
+        <small><b>Prova:</b> ${esc(provaDe(niv, x))}</small>
+        <small class="fraco">${abre.length ? `Abre ${abre.length === 1 ? 'a fase' : 'as fases'} ${abre.join(' e ')}` : 'Já com todas as fases abertas'}</small></div>`;
+    }).join('')}</div>`, { aberto: true })}</section>`;
 }
 
 export async function nivel() {
   const L = await linhaNivel();
   const { niv, atual, prox } = L;
-  const [eng, proxEt] = await Promise.all([D.engenharia(), F.proximaEtapa()]);
+  const eng = await D.engenharia();
   return {
     titulo: 'Seu nível',
     html: `<section class="nivel-topo">
@@ -94,12 +104,14 @@ export async function nivel() {
           <p><b>${L.total} ${L.total === 1 ? 'entrega' : 'entregas'}</b> · ${esc(L.txt)}</p>${prox ? F.barra(L.feitos, L.alvoN) : ''}
           <p class="fraco">${esc(niv.intro)}</p>
           <p>${C.pro() ? `<a href="#/certificado">${ic('award', 'p')} Ver o certificado</a>` : `<a href="#/planos">${ic('lock', 'p')} Certificado no Pro</a>`}</p></div></section>
-      ${caminho(L, eng)}
-      ${proxEt ? `<section class="secao card largo"><div class="midia">${img(proxEt.etapa.capa || proxEt.mapa.capa, v640(proxEt.etapa.capa || proxEt.mapa.capa), '')}</div>
-        <div class="largo-corpo"><span class="rotulo">Próxima entrega sugerida</span><h2>${esc(proxEt.titulo)}</h2>
-        <p class="mudo">${esc(proxEt.mapa.titulo)} · etapa ${proxEt.etapa.numero} · ${esc(proxEt.etapa.tempo)}</p><p class="fraco">${esc(proxEt.etapa.entrega?.pedido || '')}</p>
-        <div class="acoes"><a class="btn acao" href="${proxEt.href}">Fazer a próxima etapa${ic('arrow-right')}</a></div></div></section>` : ''}
-      `,
+      <section class="nivel-x-fase" aria-label="O que é nível e o que é fase">
+        <h2>Nível e fase, sem complicação</h2>
+        <div>${ic('trending-up', 'g')}<p><b>Nível é você.</b> Mostra o quanto você já faz com IA, como a faixa numa luta. Começa em Aprendiz e sobe quando você usa a IA no seu trabalho de verdade.</p></div>
+        <div>${ic('map', 'g')}<p><b>Fase é o mapa.</b> São as 7 partes do Mapa de Engenharia de IA, como as fases de um jogo. Cada nível novo abre fases novas para você estudar.</p></div>
+        <p class="nivel-x-fase-resumo">Resumindo: você <b>sobe de nível fazendo</b>, e cada nível <b>libera fases novas</b> no mapa abaixo.</p>
+      </section>
+      ${mapaFases(L, eng)}
+      ${escada(L, eng)}`,
   };
 }
 

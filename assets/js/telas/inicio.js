@@ -1,12 +1,12 @@
 // Início no estilo Zero Code: a pergunta do dia, 4 cartões grandes com o que mais procuram hoje
 // (pedido do Pedro: JARVIS, página de vendas, carrosséis automáticos, posts e anúncios virais),
 // depois "continue de onde parou" com o nível, e o insight do dia numa linha.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612070902';
-import * as C from '../conta.js?v=202612070902';
-import * as D from '../dados.js?v=202612070902';
-import * as F from './forbia.js?v=202612070902';
-import { linhaNivel } from './nivel.js?v=202612070902';
-import { doDia } from './aprenda.js?v=202612070902';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612070920';
+import * as C from '../conta.js?v=202612070920';
+import * as D from '../dados.js?v=202612070920';
+import * as F from './forbia.js?v=202612070920';
+import { linhaNivel } from './nivel.js?v=202612070920';
+import { doDia } from './aprenda.js?v=202612070920';
 
 export async function inicio() {
   const [L, a, q, jarvis, pagina, social, conteudo] = await Promise.all([linhaNivel(), D.aprenda(), D.quiz(),
@@ -23,8 +23,8 @@ export async function inicio() {
   const nome = C.visitante() ? '' : primeiroNome(p.nome);
   const ganchos = conteudo?.etapas?.find((e) => e.numero === 3);
   const cartoes = [
-    { c: 'c1', titulo: 'Seu JARVIS', texto: 'Crie seu próprio assistente JARVIS com IA estilo Homem de Ferro de graça. Você fala, ele executa no seu computador e responde em voz alta.',
-      tempo: jarvis?.tempo, capa: jarvis?.capa, capa640: jarvis?.capa_640, href: '#/guias/jarvis-gratis-stack', cta: 'Criar meu JARVIS' },
+    { c: 'c1', titulo: 'Seu JARVIS', texto: 'Crie seu próprio Assistente JARVIS com IA estilo HOMEM DE FERRO de GRAÇA',
+      tempo: jarvis?.tempo, capa: 'assets/midia/capas/telas/inicio-jarvis.webp', capa640: 'assets/midia/capas/telas/inicio-jarvis-640.webp', href: '#/guias/jarvis-gratis-stack', cta: 'Criar meu JARVIS' },
     { c: 'c2', titulo: 'Página de vendas', texto: 'Landing de conversão, cardápio digital ou página de serviço, com botão de WhatsApp e rápida no celular.',
       tempo: pagina?.tempo, capa: pagina?.capa, href: '#/projetos/chicote', cta: 'Criar minha página' },
     { c: 'c3', titulo: 'Carrosséis automáticos', texto: 'Uma equipe de agentes deixa as ideias, os rascunhos e o carrossel no seu visual prontos toda manhã.',

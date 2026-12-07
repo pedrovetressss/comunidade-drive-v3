@@ -453,55 +453,83 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .cadeado { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
 .cadeado .ic { width: 32px; height: 32px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
 
-/* Seu caminho: os 5 níveis como paradas de uma trilha. Largo: trilha em curva (SVG) com o avatar andando. Estreito: trilha vertical. */
-.caminho-sec { container-type: inline-size; }
-.caminho-sec > h2 { margin-bottom: 8px; }
-.caminho { position: relative; aspect-ratio: 1000 / 600; border-radius: 20px; background: radial-gradient(60% 70% at 50% 55%, var(--apagado), transparent 70%); }
-.trilha { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.trilha path { fill: none; stroke-linecap: round; }
-.trilha-base { stroke: var(--borda-forte); stroke-width: 4; stroke-dasharray: 10 14; }
-.trilha-feita { stroke: var(--destaque); stroke-width: 6; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--destaque) 45%, transparent)); }
-.paradas { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
-.parada { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
-.parada-ponto { position: absolute; left: 0; top: 0; width: 92px; height: 92px; transform: translate(-50%, -50%); }
-.parada-ponto .midia { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--superficie); box-shadow: 0 0 0 2px var(--borda-forte); }
-.parada-ponto .midia img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.parada.feito .parada-ponto .midia { box-shadow: 0 0 0 3px var(--destaque); }
-.parada.atual .parada-ponto .midia { box-shadow: 0 0 0 4px var(--destaque), 0 0 28px color-mix(in srgb, var(--destaque) 55%, transparent); }
-.parada.futuro .parada-ponto .midia img { opacity: .5; filter: grayscale(.5); }
-.parada-ok { position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--acao); color: var(--acao-texto); border: 3px solid var(--fundo); }
-.parada-ok .ic { width: 14px; height: 14px; stroke-width: 3; }
-.parada-txt { position: absolute; left: -120px; width: 240px; display: grid; gap: 4px; justify-items: center; text-align: center; }
-.parada.alta .parada-txt { bottom: 58px; }
-.parada.baixa .parada-txt { top: 58px; }
-.parada-txt b { font-size: .9375rem; }
-.parada-txt small { font-size: .8125rem; line-height: 1.4; }
-.parada.futuro .parada-txt b { color: var(--texto-2); }
+/* Etiqueta "Você está aqui" */
 .etiqueta-voce { font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--acao-texto); background: var(--acao); padding: 3px 9px; border-radius: 99px; }
-.parada-fases { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; justify-items: center; }
-.parada-fases a { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: .75rem; font-weight: 700; color: var(--texto-3); border: 1px solid var(--borda); border-radius: 99px; padding: 3px 9px; text-decoration: none; }
-.parada-fases a.aberta { color: var(--texto); border-color: var(--borda-forte); background: var(--apagado); }
-.parada-fases a:hover { border-color: var(--destaque); }
-.parada-fases .ic { width: 12px; height: 12px; flex: none; }
-.voce-trilha, .voce-aqui { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--acao); color: var(--acao-texto); font-weight: 800; font-size: 1rem; border: 3px solid var(--fundo); z-index: 2; }
-.voce-trilha { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 0 color-mix(in srgb, var(--acao) 60%, transparent); animation: voce-pulsa 2s ease-out infinite; }
-.voce-aqui { position: absolute; left: -10px; top: -10px; width: 34px; height: 34px; font-size: .875rem; }
-.caminho:has(.voce-trilha) .voce-aqui { display: none; }
-@keyframes voce-pulsa { 70% { box-shadow: 0 0 0 14px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-@media (prefers-reduced-motion: reduce) { .voce-trilha { animation: none; } }
-@container (max-width: 860px) {
-  .caminho { aspect-ratio: auto; background: none; }
-  .trilha, .voce-trilha { display: none; }
-  .caminho:has(.voce-trilha) .voce-aqui { display: grid; }
-  .paradas { position: static; display: grid; }
-  .parada { position: relative; left: auto; top: auto; width: auto; height: auto; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding-bottom: 26px; }
-  .parada:not(:last-child)::before { content: ''; position: absolute; left: 34px; top: 76px; bottom: 4px; width: 4px; border-radius: 4px;
-    background: linear-gradient(var(--destaque) var(--frac), var(--borda-forte) var(--frac)); }
-  .parada-ponto { position: relative; width: 72px; height: 72px; transform: none; }
-  .parada-txt, .parada.alta .parada-txt, .parada.baixa .parada-txt { position: static; width: auto; justify-items: start; text-align: left; padding-top: 6px; }
-  .parada-fases { justify-items: start; }
-  .parada-fases a { white-space: normal; }
+
+/* Nível × fase: duas linhas que explicam a diferença */
+.nivel-x-fase { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+.nivel-x-fase > h2 { grid-column: 1 / -1; font-size: 1.25rem; margin-bottom: 2px; }
+.nivel-x-fase-resumo { grid-column: 1 / -1; margin: 2px 0 0; color: var(--texto-2); }
+.nivel-x-fase-resumo b { color: var(--texto); }
+.nivel-x-fase > div { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--borda); border-radius: 14px; background: var(--superficie); }
+.nivel-x-fase .ic { width: 22px; height: 22px; flex: none; color: var(--destaque); }
+.nivel-x-fase > div p { margin: 0; color: var(--texto-2); font-size: .9375rem; line-height: 1.5; }
+.nivel-x-fase b { color: var(--texto); }
+@media (max-width: 700px) { .nivel-x-fase { grid-template-columns: minmax(0, 1fr); } }
+
+/* Seu mapa: as 7 fases como ilhas flutuantes no espaço (mesmas cores em qualquer tema) */
+.fases-sec { container-type: inline-size; }
+.fases-sec .secao-cab a { display: inline-flex; align-items: center; gap: 4px; }
+.fases-resumo { margin: -6px 0 14px; }
+.fases-resumo b { color: var(--texto); }
+.mapa-3d { position: relative; aspect-ratio: 1000 / 600; border-radius: 24px; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.8), transparent), radial-gradient(1px 1px at 27% 72%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1.5px 1.5px at 46% 12%, rgba(255,255,255,.7), transparent), radial-gradient(1px 1px at 63% 88%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1.5px 1.5px at 78% 30%, rgba(255,255,255,.8), transparent), radial-gradient(1px 1px at 91% 64%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1px 1px at 6% 82%, rgba(255,255,255,.5), transparent), radial-gradient(1px 1px at 55% 47%, rgba(255,255,255,.4), transparent),
+    radial-gradient(75% 65% at 50% 48%, #2c1456 0, #150a36 55%, #0a0520 100%); }
+.mapa-3d .trilha { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapa-3d .trilha.estreita { display: none; }
+.mapa-3d .trilha path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.mapa-3d .trilha-base { stroke: rgba(201, 168, 255, .45); stroke-width: 3; stroke-dasharray: 8 10; }
+.mapa-3d .trilha-feita { stroke: var(--drive-sol); stroke-width: 5; filter: drop-shadow(0 0 6px rgba(223, 255, 63, .55)); }
+.ilhas { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.ilha { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+.ilha a { color: inherit; text-decoration: none; }
+.ilha-img { position: absolute; left: 0; top: 0; width: 26cqw; aspect-ratio: 16 / 9; transform: translate(-50%, -50%) scale(var(--escala, 1)); display: block;
+  animation: ilha-flutua 5s ease-in-out infinite; animation-delay: calc(var(--atraso) * -1); transition: filter .2s; }
+.ilha-img img { width: 100%; height: 100%; object-fit: cover; display: block;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; }
+.ilha.alta { --escala: .92; }
+.ilha.atual { --escala: 1.14; z-index: 2; }
+.ilha.atual .ilha-img::before { content: ''; position: absolute; inset: 8% 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(223, 255, 63, .38), transparent); filter: blur(10px); z-index: -1; }
+.ilha.trancada .ilha-img img { filter: grayscale(.8); opacity: .5; }
+.ilha a:hover .ilha-img, .ilha a:focus-visible .ilha-img { filter: brightness(1.15); }
+.ilha-cadeado { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
+.ilha-cadeado .ic { width: 26px; height: 26px; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .7)); }
+.voce-pino { position: absolute; left: 50%; top: 24%; transform: translate(-50%, -100%); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--drive-sol); color: #26004f; font-weight: 800; font-size: 1rem; box-shadow: 0 6px 18px rgba(0, 0, 0, .45), 0 0 0 3px #1c003a; }
+.voce-pino::after { content: ''; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); border: 6px solid transparent; border-top: 7px solid var(--drive-sol); }
+.ilha-txt { position: absolute; left: 0; width: 170px; transform: translateX(-50%); display: grid; gap: 3px; justify-items: center; text-align: center; }
+.ilha.alta .ilha-txt { bottom: calc(4cqw + 8px); }
+.ilha.baixa .ilha-txt { top: calc(5.4cqw + 6px); }
+.ilha.atual.alta .ilha-txt { bottom: calc(4.9cqw + 52px); }
+.ilha.atual.baixa .ilha-txt { top: calc(6.2cqw + 6px); }
+.ilha-txt small { font-size: .75rem; color: #c9a8ff; font-weight: 700; letter-spacing: .04em; }
+.ilha-txt b { font-size: .9375rem; line-height: 1.25; color: #fff; }
+.ilha-txt .ilha-status { display: block; font-weight: 500; letter-spacing: 0; color: #d9c6ff; }
+.ilha-status .ic { width: 12px; height: 12px; vertical-align: -1px; margin-right: 4px; }
+.ilha.atual .ilha-status { color: var(--drive-sol); font-weight: 700; }
+.ilha.trancada .ilha-txt b { color: #b9a3e8; }
+.mapa-3d .etiqueta-voce { background: var(--drive-sol); color: #26004f; }
+@keyframes ilha-flutua { 50% { translate: 0 -6px; } }
+@media (prefers-reduced-motion: reduce) { .ilha-img { animation: none; } }
+@container (max-width: 700px) {
+  .mapa-3d { aspect-ratio: 360 / 1400; }
+  .mapa-3d .trilha.larga { display: none; }
+  .mapa-3d .trilha.estreita { display: block; }
+  .ilha { left: var(--mx); top: var(--my); }
+  .ilha-img { width: 62cqw; }
+  .ilha.alta { --escala: 1; }
+  .ilha-txt, .ilha.alta .ilha-txt, .ilha.baixa .ilha-txt, .ilha.atual.alta .ilha-txt { top: 0; bottom: auto; width: 40cqw; transform: translateY(-50%); }
+  .ilha.esq .ilha-txt { left: 24cqw; justify-items: start; text-align: left; }
+  .ilha.dir .ilha-txt { left: auto; right: 24cqw; justify-items: end; text-align: right; }
 }
+
+/* Os 5 níveis (cards no fim da aba) */
+.degrau .etiqueta-voce { justify-self: start; }
 
 /* ---------- Conquistas ---------- */
 .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
@@ -762,6 +790,7 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .hoje-card:hover .seta .ic { color: var(--k-fundo); }
 .hoje-card.c1 { --k-fundo: #4a0f8f; grid-row: span 2; background: #4a0f8f; color: #fff; }
 .hoje-card.c1 .hoje-visual { flex: 1; aspect-ratio: auto; min-height: 260px; }
+.hoje-card.c1 .hoje-visual img { object-position: 50% 38%; }
 .hoje-card.c2 { --k-fundo: #dfff3f; background: #dfff3f; color: #1b0039; }
 .hoje-card.c2 .hoje-tempo { background: rgba(27, 0, 57, .12); }
 .hoje-card.c3 { --k-fundo: #6a2fd0; background: #6a2fd0; color: #fff; }
@@ -907,28 +936,49 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .links-finais a:hover { color: var(--texto); }
 .links-finais .ic { width: 15px; height: 15px; }
 
-/* Aprenda em 1 min: cada insight é uma arte 4:5 (o texto é o valor), 2 por linha no desktop */
-.insights:has(.insight-arte) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; align-items: start; }
-.insight-arte { padding: 0; overflow: hidden; display: grid; }
-.insight-arte .midia { aspect-ratio: 4 / 5; border-radius: 0; }
-.insight-arte .midia img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.insight-pe { display: grid; gap: 12px; padding: 16px; }
-.insight-pe .btn { justify-content: center; }
-@media (max-width: 700px) { .insights:has(.insight-arte) { grid-template-columns: minmax(0, 1fr); } }
+/* Aprenda em 1 min: cada insight é um card com cara de post (as cores são as da arte, em qualquer tema), 2 por linha no desktop */
+.insights:has(.insight-post) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; align-items: start; }
+.insight-post { padding: 0; overflow: hidden; display: grid; container-type: inline-size; background: #1c003a; }
+.post { display: flex; flex-direction: column; gap: 4.6cqw; padding: 7cqw 7.8cqw 8cqw; background: #1c003a; color: #fff; min-width: 0; }
+.post-cab { display: flex; justify-content: space-between; gap: 12px; color: #c9a8ff; font-weight: 700; font-size: max(10.5px, 2.1cqw); letter-spacing: .14em; text-transform: uppercase; }
+.post-titulo, .post-termo { font-family: var(--drive-font-display); font-weight: 800; color: #fff; letter-spacing: -.02em; margin: 0; }
+.post-titulo { font-size: max(24px, 7.4cqw); line-height: 1.02; }
+.post-termo { font-size: max(40px, 15cqw); line-height: .95; letter-spacing: -.035em; margin-top: 3cqw; }
+.post-frase { font-size: max(17px, 4.4cqw); line-height: 1.3; color: #eaddff; font-weight: 500; margin: -1cqw 0 3cqw; }
+.post p { margin: 0; }
+.post-rot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: max(10.5px, 2.1cqw); letter-spacing: .14em; text-transform: uppercase; }
+.post-rot .ic { width: 1.2em; height: 1.2em; stroke-width: 3; }
+.post-ruim { border-left: 2px solid rgba(201, 168, 255, .45); padding-left: 3cqw; display: grid; gap: 1.4cqw; color: #c9a8ff; font-size: max(14px, 3.05cqw); line-height: 1.45; }
+.post-ruim p:not(.post-volta) { color: #eaddff; }
+.post-volta { font-size: max(12.5px, 2.6cqw); opacity: .85; }
+.post-bom { background: var(--drive-sol); color: #26004f; border-radius: 3cqw; padding: 4cqw 4.4cqw; display: grid; gap: 1.6cqw; font-size: max(14.5px, 3.3cqw); line-height: 1.45; font-weight: 500; }
+.post-bom .post-rot { color: #500397; }
+.post-pq { display: grid; gap: 1.4cqw; font-size: max(14.5px, 3.3cqw); line-height: 1.45; color: #fff; }
+.post-pq .post-rot { color: var(--drive-sol); }
+.post-bast { background: #26004f; }
+.post-bast ul { margin: 0; padding-left: 1.1em; display: grid; gap: 3cqw; color: #eaddff; font-size: max(14.5px, 3.2cqw); line-height: 1.5; }
+.post-bast li::marker { color: var(--drive-sol); }
+/* as 2 telas do card ficam lado a lado e trocam na horizontal (arrastar, abas ou sozinho) */
+.post-trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+.post-trilho::-webkit-scrollbar { display: none; }
+.post-trilho > .post { flex: 0 0 100%; scroll-snap-align: start; }
+.post-trilho.arrastando { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.post-trilho:focus-visible { outline-offset: -3px; }
+.insight-pe { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 14px; background: var(--superficie); border-top: 1px solid var(--borda); }
+.post-abas { display: flex; gap: 6px; flex-wrap: wrap; }
+.post-abas button { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--borda); background: none; color: var(--texto-2); font: inherit; font-size: .8125rem; font-weight: 700; padding: 5px 11px; border-radius: 99px; cursor: pointer; }
+.post-abas button[aria-selected="true"] { background: var(--acao); color: var(--acao-texto); border-color: transparent; }
+.post-abas .ic { width: 14px; height: 14px; }
+@media (max-width: 700px) { .insights:has(.insight-post) { grid-template-columns: minmax(0, 1fr); } }
+@container (max-width: 440px) { .post-abas { flex-wrap: nowrap; } .insight-pe .btn { font-size: 0; gap: 0; padding: 8px 10px; } .insight-pe .btn .ic { width: 18px; height: 18px; } }
 /* Insight bônus: destaque em amarelo-sol, o próximo nível do conteúdo */
 .fb-bonus { display: grid; gap: 12px; padding: 22px 24px; border-radius: 18px; border: 1px solid var(--destaque); background: color-mix(in srgb, var(--destaque) 7%, transparent); }
 .fb-bonus h3 { font-size: 1.1875rem; }
 .fb-bonus p { color: var(--texto); line-height: 1.6; }
-.insight-pe { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 12px 16px; }
-/* Bastidores da IA: o card rola por dentro; depois do "Por que funciona" da arte vem o texto, nas cores da arte */
-.insight-rola { aspect-ratio: 4 / 5; overflow-y: auto; background: #1c003a; container-type: inline-size; scrollbar-width: thin; scrollbar-color: rgba(201, 168, 255, .35) transparent; }
-.insight-rola:focus-visible { outline-offset: -3px; }
-.bastidores { display: grid; gap: 2.4cqw; margin: 0 7.8cqw; padding: 6cqw 0 9cqw; color: #eaddff; border-top: 1px solid rgba(201, 168, 255, .18); }
-.bastidores > span { color: var(--drive-sol); font-weight: 700; font-size: max(11px, 2.05cqw); letter-spacing: .14em; text-transform: uppercase; }
-.bastidores ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2.2cqw; font-size: max(14px, 2.85cqw); line-height: 1.5; }
-.bastidores li::marker { color: var(--drive-sol); }
-.rola-dica { display: inline-flex; align-items: center; gap: 6px; color: var(--texto-2); font-size: .8125rem; font-weight: 700; }
-.rola-dica .ic { width: 15px; height: 15px; color: var(--destaque); animation: rola-dica 1.6s ease-in-out infinite; }
-@keyframes rola-dica { 50% { transform: translateY(3px); } }
-@media (prefers-reduced-motion: reduce) { .rola-dica .ic { animation: none; } }
 #s-bonus .fb-bonus + .fb-bonus { margin-top: 14px; }
+
+/* Caixa "Nunca usou o terminal?" no topo do passo a passo que pede comando */
+.terminal-ajuda { display: flex; gap: 14px; align-items: flex-start; padding: 14px 18px; margin-bottom: 18px; border-radius: 14px; border: 1px dashed var(--borda-forte); background: var(--apagado); color: var(--texto-2); font-size: .9375rem; line-height: 1.5; }
+.terminal-ajuda .ic { width: 22px; height: 22px; flex: none; color: var(--destaque); margin-top: 2px; }
+.terminal-ajuda b { color: var(--texto); }
+.terminal-ajuda span { display: block; margin-top: 4px; }
