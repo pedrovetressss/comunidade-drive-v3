@@ -13,8 +13,12 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 /* Herói: a arte horizontal é o fundo, inteira na altura; o gradiente escurece o lado oposto, onde fica o texto */
 .lp-heroi { --h: clamp(760px, 88vh, 880px); --ini: max(24px, calc((100vw - 1180px) / 2 + 24px));
   position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center;
-  min-height: var(--h); padding: 120px 0 120px; background: #0a0326;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%); }
+  min-height: var(--h); padding: 120px 0 120px; background: #0a0326; }
+/* desktop: sem corte; a arte se dissolve na cor da seção seguinte num degradê inclinado, no mesmo ângulo do antigo corte diagonal (40px de queda na largura) */
+.lp-heroi::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(calc(180deg - atan2(40px, 100vw)),
+    rgba(27, 0, 57, 0) calc(100% - 300px), rgba(27, 0, 57, .35) calc(100% - 200px),
+    rgba(27, 0, 57, .8) calc(100% - 110px), #1b0039 calc(100% - 44px)); }
 /* o rosto fica logo depois do fim do texto; em tela larga a arte encosta na borda direita */
 .lp-heroi-arte { position: absolute; z-index: -2; top: 0; bottom: 0; height: 100%; aspect-ratio: 2752 / 1536;
   left: max(calc(100vw - var(--h) * 1.7917), min(calc(var(--ini) + 660px - var(--h) * .878), calc(100vw - var(--h) * 1.63)));
@@ -24,11 +28,14 @@ html:has(body.lp) { scroll-padding-top: 84px; }
   background: linear-gradient(180deg, rgba(27, 0, 57, 0) 78%, rgba(27, 0, 57, .55) 100%),
     linear-gradient(90deg, rgba(14, 3, 38, .97) 0%, rgba(14, 3, 38, .93) 32%, rgba(14, 3, 38, .6) 44%, rgba(14, 3, 38, 0) 58%); }
 .lp-heroi-in { display: grid; }
-.lp-heroi-texto { display: grid; gap: 24px; justify-items: start; max-width: 600px; }
-.lp-heroi h1 { font-size: clamp(2.5rem, 4.1vw, 3.625rem); line-height: 1.02; letter-spacing: -.025em; color: #fff; text-wrap: pretty; text-shadow: 0 2px 24px rgba(20, 0, 50, .35); }
-.lp-sub { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.55; color: #f1e9ff; max-width: 34em; text-wrap: pretty; }
-.lp-heroi .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
-.lp-heroi .fraco { color: #dccbfb; font-size: 1rem; }
+/* respiro vertical no desktop, no ritmo da referência: blocos separados, a linha de baixo colada nos botões */
+.lp-heroi-texto { display: grid; gap: 32px; justify-items: start; max-width: 650px; }
+/* título 4px maior: a coluna alarga para ele continuar em 4 linhas; o parágrafo mantém a largura de antes */
+.lp-heroi .lp-sub { max-width: 600px; }
+.lp-heroi h1 { font-size: clamp(2.75rem, calc(4.1vw + 4px), calc(3.625rem + 4px)); line-height: 1.02; letter-spacing: -.025em; color: #fff; text-wrap: pretty; text-shadow: 0 2px 24px rgba(20, 0, 50, .35); }
+.lp-sub { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.6; color: #f1e9ff; max-width: 34em; text-wrap: pretty; }
+.lp-heroi .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+.lp-heroi .fraco { color: #dccbfb; font-size: 1rem; margin-top: -16px; }
 .lp-heroi .fraco a { color: #fff; font-weight: 700; }
 /* Botões em pílula, como os da LP 2P */
 .lp-pilula { border-radius: 999px; padding: 10px 22px; font-weight: 700; }
@@ -64,7 +71,8 @@ html:has(body.lp) { scroll-padding-top: 84px; }
   .lp-heroi-arte { left: calc(var(--ini) + 640px - var(--h) * .878); }
   .lp-heroi::before { background: linear-gradient(180deg, rgba(27, 0, 57, 0) 78%, rgba(27, 0, 57, .55) 100%),
     linear-gradient(90deg, rgba(14, 3, 38, .97) 0%, rgba(14, 3, 38, .93) 44%, rgba(14, 3, 38, .6) 58%, rgba(14, 3, 38, 0) 74%); }
-  .lp-heroi-texto { max-width: 560px; }
+  .lp-heroi-texto { max-width: 610px; }
+  .lp-heroi .lp-sub { max-width: 560px; }
 }
 @media (max-width: 1000px) {
   .lp-dentro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -77,10 +85,13 @@ html:has(body.lp) { scroll-padding-top: 84px; }
   .lp-nav .marca-link img { height: 32px !important; }
   /* celular: a arte é o fundo do herói inteiro, como um pôster; o texto fica na parte escura de baixo da própria arte */
   .lp-heroi { display: block; min-height: 0; padding: 110vw 0 40px; background: #0e0820; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 0 100%); }
+  .lp-heroi::after { content: none; }
   .lp-heroi-arte { top: 0; bottom: auto; left: 0 !important; right: 0; width: 100%; max-width: none; aspect-ratio: 1536 / 2752; height: auto; -webkit-mask-image: none; mask-image: none; }
   .lp-heroi-arte img { object-position: center top; }
   .lp-heroi::before { background: linear-gradient(180deg, rgba(14, 8, 32, 0) 0, rgba(14, 8, 32, 0) 96vw, rgba(14, 8, 32, .82) 118vw, #0e0820 150vw, #1b0039 100%); }
   .lp-heroi-texto { gap: 18px; }
+  .lp-heroi .acoes { margin-top: 6px; }
+  .lp-heroi .fraco { margin-top: 0; }
   .lp-heroi h1 { font-size: 2.5rem; }
   .lp-sub { font-size: 1.0625rem; }
   .lp-heroi .acoes { width: 100%; flex-wrap: nowrap; gap: 10px; }
