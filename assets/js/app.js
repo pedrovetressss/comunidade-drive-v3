@@ -178,10 +178,11 @@ export async function render() {
   if (recuperando && C.logado()) { hash = '#/nova-senha'; }
   // trava de login
   if (!C.logado()) {
-    if (!TELAS_ABERTAS.test(hash) && hash !== '#/nova-senha') { location.replace('#/entrar'); return; }
-  } else if (TELAS_ABERTAS.test(hash)) { location.replace('#/inicio'); return; }
+    // guarda o destino (ex.: #/bem-vindo-pro, vindo da Cakto) para voltar a ele depois de entrar
+    if (!TELAS_ABERTAS.test(hash) && hash !== '#/nova-senha') { if (hash !== '#/inicio') sessionStorage.setItem('drive-destino', hash); location.replace('#/entrar'); return; }
+  } else if (TELAS_ABERTAS.test(hash)) { const d = sessionStorage.getItem('drive-destino'); sessionStorage.removeItem('drive-destino'); location.replace(d || '#/inicio'); return; }
   // primeiro acesso: as 5 perguntas (com "Pular por agora")
-  if (C.logado() && !recuperando && !C.E.perfil?.onboarding_ok && !C.admin() && !C.lembrado('quiz-depois') && !hash.startsWith('#/quiz')) {
+  if (C.logado() && !recuperando && !C.E.perfil?.onboarding_ok && !C.admin() && !C.lembrado('quiz-depois') && !hash.startsWith('#/quiz') && hash !== '#/bem-vindo-pro') {
     location.replace('#/quiz'); return;
   }
   if (TELAS_SEM_SHELL.test(hash)) {
