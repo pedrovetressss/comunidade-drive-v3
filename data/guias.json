@@ -8,8 +8,8 @@
    "slug": "automatizar-qualquer-processo",
    "titulo": "Um processo da sua empresa rodando com um agente",
    "ganho": "O método objetivo + processo, que serve para qualquer rotina.",
-   "capa": "assets/midia/capas/guias/automatizar-qualquer-processo.webp",
-   "capa_640": "assets/midia/capas/guias/automatizar-qualquer-processo-640.webp",
+   "capa": "assets/midia/capas/guias/automatizar-qualquer-processo-arte.webp",
+   "capa_640": "assets/midia/capas/guias/automatizar-qualquer-processo-arte-640.webp",
    "nivel": "Aprendiz",
    "mapas": [
     "comece-aqui",
@@ -175,8 +175,8 @@
    "slug": "chefe-de-gabinete-ia",
    "titulo": "Um assistente que prepara sua semana e cobra as pendências",
    "ganho": "Ele prepara e acompanha; você aprova e aperta Enviar.",
-   "capa": "assets/midia/capas/guias/chefe-de-gabinete-ia.webp",
-   "capa_640": "assets/midia/capas/guias/chefe-de-gabinete-ia-640.webp",
+   "capa": "assets/midia/capas/guias/chefe-de-gabinete-ia-arte.webp",
+   "capa_640": "assets/midia/capas/guias/chefe-de-gabinete-ia-arte-640.webp",
    "nivel": "Praticante",
    "mapas": [
     "atendimento-automatico"
@@ -343,8 +343,8 @@
    "slug": "clonar-ferramenta-com-ia",
    "titulo": "A estrutura de uma página de referência rodando com a sua marca",
    "ganho": "Do tutorial gringo ao seu produto, com a sua identidade e o seu texto.",
-   "capa": "assets/midia/capas/guias/clonar-ferramenta-com-ia.webp",
-   "capa_640": "assets/midia/capas/guias/clonar-ferramenta-com-ia-640.webp",
+   "capa": "assets/midia/capas/guias/clonar-ferramenta-com-ia-arte.webp",
+   "capa_640": "assets/midia/capas/guias/clonar-ferramenta-com-ia-arte-640.webp",
    "nivel": "Praticante",
    "mapas": [
     "vender-mais",
@@ -499,8 +499,8 @@
    "slug": "designer-de-ia-orientado-por-dados",
    "titulo": "3 opções de tela para o ponto onde o seu funil perde gente",
    "ganho": "O agente acha o problema nos números, corta o que sobra e recomenda uma.",
-   "capa": "assets/midia/capas/guias/designer-de-ia-orientado-por-dados.webp",
-   "capa_640": "assets/midia/capas/guias/designer-de-ia-orientado-por-dados-640.webp",
+   "capa": "assets/midia/capas/guias/designer-de-ia-orientado-por-dados-arte.webp",
+   "capa_640": "assets/midia/capas/guias/designer-de-ia-orientado-por-dados-arte-640.webp",
    "nivel": "Profissional",
    "mapas": [
     "vender-mais"
@@ -653,8 +653,8 @@
    "slug": "economia-de-tokens",
    "titulo": "Seu agente gastando até 98% menos contexto",
    "ganho": "Ferramentas como arquivos, filtro no código e o modelo certo para cada tarefa.",
-   "capa": "assets/midia/capas/guias/economia-de-tokens.webp",
-   "capa_640": "assets/midia/capas/guias/economia-de-tokens-640.webp",
+   "capa": "assets/midia/capas/guias/economia-de-tokens-arte.webp",
+   "capa_640": "assets/midia/capas/guias/economia-de-tokens-arte-640.webp",
    "nivel": "Profissional",
    "mapas": [
     "seu-software"
@@ -816,8 +816,8 @@
    "slug": "entender-codigo-herdado",
    "titulo": "O mapa de um projeto que não foi você que escreveu",
    "ganho": "Diagrama, fluxos e riscos antes de mexer em uma linha.",
-   "capa": "assets/midia/capas/guias/entender-codigo-herdado.webp",
-   "capa_640": "assets/midia/capas/guias/entender-codigo-herdado-640.webp",
+   "capa": "assets/midia/capas/guias/entender-codigo-herdado-arte.webp",
+   "capa_640": "assets/midia/capas/guias/entender-codigo-herdado-arte-640.webp",
    "nivel": "Praticante",
    "mapas": [
     "seu-software"
@@ -970,8 +970,8 @@
    "slug": "hooks-claude-code",
    "titulo": "Regras que o Claude Code não consegue pular",
    "ganho": "Hooks que bloqueiam o perigoso e só aceitam \"pronto\" com teste passando.",
-   "capa": "assets/midia/capas/guias/hooks-claude-code.webp",
-   "capa_640": "assets/midia/capas/guias/hooks-claude-code-640.webp",
+   "capa": "assets/midia/capas/guias/hooks-claude-code-arte.webp",
+   "capa_640": "assets/midia/capas/guias/hooks-claude-code-arte-640.webp",
    "nivel": "Praticante",
    "mapas": [
     "seu-software"
@@ -1126,8 +1126,8 @@
    "slug": "jarvis-gratis-stack",
    "titulo": "Um assistente por voz e pelo celular, com custo zero",
    "ganho": "Agente, modelo, voz e memória grátis, ligados nas suas ferramentas.",
-   "capa": "assets/midia/capas/guias/jarvis-gratis-stack.webp",
-   "capa_640": "assets/midia/capas/guias/jarvis-gratis-stack-640.webp",
+   "capa": "assets/midia/capas/guias/jarvis-gratis-stack-arte.webp",
+   "capa_640": "assets/midia/capas/guias/jarvis-gratis-stack-arte-640.webp",
    "nivel": "Aprendiz",
    "mapas": [
     "atendimento-automatico"
@@ -1287,8 +1287,8 @@
    "slug": "kit-inicial-claude-code",
    "titulo": "Seu Claude Code com os plugins que corrigem os defeitos comuns",
    "ganho": "Visual com personalidade, código testado e prova de que funciona.",
-   "capa": "assets/midia/capas/guias/kit-inicial-claude-code.webp",
-   "capa_640": "assets/midia/capas/guias/kit-inicial-claude-code-640.webp",
+   "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
+   "capa_640": "assets/midia/capas/guias/kit-inicial-claude-code-arte-640.webp",
    "nivel": "Aprendiz",
    "mapas": [
     "comece-aqui",
@@ -1424,8 +1424,8 @@
    "slug": "motion-com-ia-vocabulario",
    "titulo": "Animações que saem do jeito que você imaginou",
    "ganho": "24 efeitos com o nome certo para pedir à IA.",
-   "capa": "assets/midia/capas/guias/motion-com-ia-vocabulario.webp",
-   "capa_640": "assets/midia/capas/guias/motion-com-ia-vocabulario-640.webp",
+   "capa": "assets/midia/capas/guias/motion-com-ia-vocabulario-arte.webp",
+   "capa_640": "assets/midia/capas/guias/motion-com-ia-vocabulario-arte-640.webp",
    "nivel": "Aprendiz",
    "mapas": [
     "conteudo-que-traz-cliente"
@@ -1564,8 +1564,8 @@
    "slug": "raspagem-web-para-ia",
    "titulo": "Uma planilha limpa com os preços dos seus concorrentes",
    "ganho": "Coleta semanal da web com a ferramenta certa e um resumo feito pela IA.",
-   "capa": "assets/midia/capas/guias/raspagem-web-para-ia.webp",
-   "capa_640": "assets/midia/capas/guias/raspagem-web-para-ia-640.webp",
+   "capa": "assets/midia/capas/guias/raspagem-web-para-ia-arte.webp",
+   "capa_640": "assets/midia/capas/guias/raspagem-web-para-ia-arte-640.webp",
    "nivel": "Praticante",
    "mapas": [
     "primeiro-dinheiro"
@@ -1728,8 +1728,8 @@
    "slug": "segundo-cerebro-claude-obsidian",
    "titulo": "Um segundo cérebro que responde com as suas próprias notas",
    "ganho": "Claude + Obsidian com uma memória que melhora a cada fonte nova.",
-   "capa": "assets/midia/capas/guias/segundo-cerebro-claude-obsidian.webp",
-   "capa_640": "assets/midia/capas/guias/segundo-cerebro-claude-obsidian-640.webp",
+   "capa": "assets/midia/capas/guias/segundo-cerebro-claude-obsidian-arte.webp",
+   "capa_640": "assets/midia/capas/guias/segundo-cerebro-claude-obsidian-arte-640.webp",
    "nivel": "Praticante",
    "mapas": [
     "atendimento-automatico",
@@ -1901,8 +1901,8 @@
    "slug": "seo-geo-equipe-de-agentes",
    "titulo": "Seu negócio no Google e nas respostas das IAs, com 5 agentes",
    "ganho": "Saúde do site, links, palavras, vídeo e artigo, um agente para cada frente.",
-   "capa": "assets/midia/capas/guias/seo-geo-equipe-de-agentes.webp",
-   "capa_640": "assets/midia/capas/guias/seo-geo-equipe-de-agentes-640.webp",
+   "capa": "assets/midia/capas/guias/seo-geo-equipe-de-agentes-arte.webp",
+   "capa_640": "assets/midia/capas/guias/seo-geo-equipe-de-agentes-arte-640.webp",
    "nivel": "Praticante",
    "mapas": [
     "vender-mais",
@@ -2074,8 +2074,8 @@
    "slug": "time-de-agentes-programacao",
    "titulo": "Um time de agentes que especifica, programa, testa e revisa",
    "ganho": "SPEC, testes e duas revisões antes de qualquer entrega.",
-   "capa": "assets/midia/capas/guias/time-de-agentes-programacao.webp",
-   "capa_640": "assets/midia/capas/guias/time-de-agentes-programacao-640.webp",
+   "capa": "assets/midia/capas/guias/time-de-agentes-programacao-arte.webp",
+   "capa_640": "assets/midia/capas/guias/time-de-agentes-programacao-arte-640.webp",
    "nivel": "Profissional",
    "mapas": [
     "seu-software"
@@ -2258,8 +2258,8 @@
    "slug": "time-social-media-agentes",
    "titulo": "5 ideias, 3 rascunhos e o visual prontos toda manhã",
    "ganho": "Um time de 6 agentes de social media; você só aprova.",
-   "capa": "assets/midia/capas/guias/time-social-media-agentes.webp",
-   "capa_640": "assets/midia/capas/guias/time-social-media-agentes-640.webp",
+   "capa": "assets/midia/capas/guias/time-social-media-agentes-arte.webp",
+   "capa_640": "assets/midia/capas/guias/time-social-media-agentes-arte-640.webp",
    "nivel": "Praticante",
    "mapas": [
     "conteudo-que-traz-cliente"
@@ -2426,8 +2426,8 @@
    "slug": "trafego-pago-grupo-de-ofertas",
    "titulo": "Um grupo de ofertas enchendo com anúncio testado",
    "ganho": "LP testada, criativo modelado e retorno medido em 14 dias.",
-   "capa": "assets/midia/capas/guias/trafego-pago-grupo-de-ofertas.webp",
-   "capa_640": "assets/midia/capas/guias/trafego-pago-grupo-de-ofertas-640.webp",
+   "capa": "assets/midia/capas/guias/trafego-pago-grupo-de-ofertas-arte.webp",
+   "capa_640": "assets/midia/capas/guias/trafego-pago-grupo-de-ofertas-arte-640.webp",
    "nivel": "Praticante",
    "mapas": [
     "conteudo-que-traz-cliente",
@@ -2577,8 +2577,8 @@
    "slug": "diagnostico-empresa-7-blocos",
    "titulo": "O gargalo que trava as vendas de uma empresa, em 7 blocos",
    "ganho": "7 blocos, um gargalo e 3 ações para os próximos 30 dias.",
-   "capa": "assets/midia/capas/guias/diagnostico-empresa-7-blocos.webp",
-   "capa_640": "assets/midia/capas/guias/diagnostico-empresa-7-blocos-640.webp",
+   "capa": "assets/midia/capas/guias/diagnostico-empresa-7-blocos-arte.webp",
+   "capa_640": "assets/midia/capas/guias/diagnostico-empresa-7-blocos-arte-640.webp",
    "nivel": "Aprendiz",
    "mapas": [
     "vender-mais",

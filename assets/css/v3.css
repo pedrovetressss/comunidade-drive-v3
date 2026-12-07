@@ -681,7 +681,8 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 
 /* Capas dos guias: o mockup do resultado ocupa só o meio da arte; o zoom o deixa legível sem cortar o conteúdo */
 .midia { overflow: hidden; }
-.midia img[src*="/capas/guias/"] { transform: scale(1.25); }
+.midia img[src*="/capas/guias/"]:not([src*="-arte"]) { transform: scale(1.25); }
+/* capas novas dos guias (arte gerada, "-arte"): a cena inteira, sem zoom */
 
 /* ---------- Menu lateral mais limpo: sem rótulos de grupo, só separadores ---------- */
 .menu-sep { border: 0; border-top: 1px solid var(--borda); margin: 12px 10px; }
