@@ -1,15 +1,15 @@
 // Topo do app, à direita: a barra de nível (abre a escada dos 5 níveis) e o sino de notificações.
 // As notificações saem do estado do membro (nível, badges, sequência, conteúdos do dia, próximo passo)
 // e de data/novidades.json. O que já foi lido e o que está ligado ficam guardados neste aparelho, por conta.
-import { esc, ic, img, v640, $$ } from './ui.js?v=202612070920';
-import * as C from './conta.js?v=202612070920';
-import * as D from './dados.js?v=202612070920';
-import { linhaNivel } from './telas/nivel.js?v=202612070920';
-import { proximaEtapa } from './telas/forbia.js?v=202612070920';
+import { esc, ic, img, v640, $$ } from './ui.js?v=202612070957';
+import * as C from './conta.js?v=202612070957';
+import * as D from './dados.js?v=202612070957';
+import { linhaNivel } from './telas/nivel.js?v=202612070957';
+import { proximaEtapa } from './telas/forbia.js?v=202612070957';
 
 // ---------- Tipos e preferências ----------
 export const TIPOS = [
-  { id: 'nivel', nome: 'Nível e conquistas', desc: 'Quando você sobe de nível, ganha uma badge ou falta 1 entrega para o próximo nível.' },
+  { id: 'nivel', nome: 'Nível e conquistas', desc: 'Quando você sobe de nível, ganha uma medalha ou falta 1 etapa para o próximo nível.' },
   { id: 'sequencia', nome: 'Sequência de dias', desc: 'No dia em que a sua sequência pode acabar.' },
   { id: 'conteudos', nome: 'Conteúdos livres do dia', desc: 'Quando os seus conteúdos livres renovam.', soFree: true },
   { id: 'passo', nome: 'Próximo passo', desc: 'A próxima etapa do seu mapa.' },
@@ -39,14 +39,14 @@ async function gerar() {
       out.push({ id: `nivel-${n.n}`, tipo: 'nivel', icone: 'trending-up', titulo: `Você chegou ao nível ${n.n}: ${n.nome}`, texto: n.frase, href: '#/nivel' });
     }
     if (L.prox && L.faltam === 1) {
-      out.push({ id: `quase-${L.prox.n}-${L.total}`, tipo: 'nivel', icone: 'flag', titulo: `Falta 1 entrega para ${L.prox.nome}`, texto: 'Registre o que você fez com IA e suba de nível.', href: '#/nivel' });
+      out.push({ id: `quase-${L.prox.n}-${L.total}`, tipo: 'nivel', icone: 'flag', titulo: `Falta 1 etapa para ${L.prox.nome}`, texto: 'Conclua mais uma etapa e suba de nível.', href: '#/nivel' });
     }
     const conq = await D.conquistas();
     const todas = conq.grupos.flatMap((g) => g.badges);
     const limite = Date.now() - 30 * 86400000;
     for (const [id, em] of C.E.badges) {
       const b = todas.find((x) => x.id === id);
-      if (b && new Date(em).getTime() >= limite) out.push({ id: `badge-${id}`, tipo: 'nivel', icone: b.icone || 'trophy', titulo: `Badge nova: ${b.nome}`, texto: b.descricao, href: '#/conquistas', data: em });
+      if (b && new Date(em).getTime() >= limite) out.push({ id: `badge-${id}`, tipo: 'nivel', icone: b.icone || 'trophy', titulo: `Medalha nova: ${b.nome}`, texto: b.descricao, href: '#/conquistas', data: em });
     }
   }
   const prox = p.passo || p.sequencia ? await proximaEtapa() : null;
@@ -79,7 +79,7 @@ async function gerar() {
 let ultima = [];
 function nivelHTML(L) {
   const pct = L.prox ? Math.round((L.feitos / Math.max(1, L.alvoN)) * 100) : 100;
-  const sub = L.prox ? `${L.total} de ${L.prox.entregas_acumuladas} entregas para ${L.prox.nome}` : 'Nível mais alto';
+  const sub = L.prox ? `${L.total} de ${L.prox.etapas_acumuladas} etapas para ${L.prox.nome}` : 'Nível mais alto';
   return `<button type="button" class="nivel-chip" data-topo="nivel" aria-expanded="false" aria-haspopup="true" title="Ver a escada dos 5 níveis">
       <span class="nivel-n">${L.n}</span>
       <span class="nivel-txt"><b>Nível ${L.n} · ${esc(L.atual.nome)}</b>
@@ -87,13 +87,13 @@ function nivelHTML(L) {
       ${ic('chevron-down', 'nivel-seta')}</button>`;
 }
 function escadaHTML(L) {
-  return `<div class="topo-painel-cab"><b>A escada dos 5 níveis</b><span class="fraco">Sobe com entregas do seu trabalho real</span></div>
+  return `<div class="topo-painel-cab"><b>A escada dos 5 níveis</b><span class="fraco">Sobe a cada etapa que você conclui</span></div>
     <ol class="escada-mini">${L.niv.niveis.map((x) => {
       const est = x.n < L.n ? 'feito' : x.n === L.n ? 'atual' : '';
       return `<li class="${est}"><span class="em-img">${img(v640(x.capa), null, '')}</span>
         <span class="em-txt"><b>${x.n} · ${esc(x.nome)}</b><small>${esc(x.frase)}</small>
         ${x.n === L.n ? `<span class="nivel-barra"><i style="width:${L.prox ? Math.round((L.feitos / Math.max(1, L.alvoN)) * 100) : 100}%"></i></span><small class="em-falta">${esc(L.txt)}</small>` : ''}</span>
-        ${x.n < L.n ? ic('circle-check', 'em-ok') : x.n === L.n ? '<span class="em-voce">você</span>' : `<small class="fraco">${x.entregas_acumuladas} entregas</small>`}</li>`;
+        ${x.n < L.n ? ic('circle-check', 'em-ok') : x.n === L.n ? '<span class="em-voce">você</span>' : `<small class="fraco">${x.etapas_acumuladas} etapas</small>`}</li>`;
     }).join('')}</ol>
     <a class="btn acao topo-painel-acao" href="#/nivel" data-fechar-topo>Ver seu nível${ic('arrow-right')}</a>`;
 }

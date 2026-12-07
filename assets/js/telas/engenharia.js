@@ -1,19 +1,27 @@
 // Mapa de Engenharia de IA (ARQUITETURA 3.9): 7 fases, 16 etapas. A fase abre só pelo nível.
-// Fase trancada aparece com cadeado, o nome e o que ela ensina, e a linha "Abre quando você for X. Faltam N entregas".
-import { esc, ic, img, v640 } from '../ui.js?v=202612070920';
-import * as C from '../conta.js?v=202612070920';
-import * as D from '../dados.js?v=202612070920';
-import * as F from './forbia.js?v=202612070920';
-import { cardRenda } from './mapas.js?v=202612070920';
+// Fase trancada aparece com cadeado, o nome e o que ela ensina, e a linha "Abre quando você for X. Faltam N etapas".
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612070957';
+import * as C from '../conta.js?v=202612070957';
+import * as D from '../dados.js?v=202612070957';
+import * as F from './forbia.js?v=202612070957';
+import { cardRenda } from './mapas.js?v=202612070957';
 
 const aberta = (fase) => (C.admin() && !C.E.verComo) || fase.abre_no_nivel <= C.nivel();
 
 async function trava(eng, fase) {
   const niv = await D.niveis();
   const alvo = niv.niveis[fase.abre_no_nivel - 1];
-  const faltam = Math.max(0, alvo.entregas_acumuladas - C.E.entregas.length);
-  const txt = eng.trava.texto.replace('{nivel}', alvo.nome).replace('{faltam}', String(faltam));
-  return faltam ? txt : `Abre quando você for ${alvo.nome}. Falta uma entrega do tipo que o nível pede.`;
+  const faltam = Math.max(0, alvo.etapas_acumuladas - C.etapasFeitas());
+  const txt = eng.trava.texto.replace('{nivel}', alvo.nome).replace('{faltam}', String(faltam)).replace('Faltam 1 etapas', 'Falta 1 etapa');
+  return faltam ? txt : `Abre quando você for ${alvo.nome}.`;
+}
+
+// Linha do certificado do curso no bloco de progresso: quanto falta das fases 1 a 6
+async function linhaCertificado(eng) {
+  const cfg = (await D.niveis()).certificado.engenharia;
+  const ids = eng.fases.filter((f) => cfg.fases.includes(f.n)).flatMap((f) => f.etapas);
+  const k = ids.filter((id) => C.feito('eng_etapa', id)).length;
+  return `<p class="linha-cert">${selo('Certificado · Curso completo', 'selo-linha')}<span><b>Certificado do curso:</b> ${k === ids.length ? 'pronto para emitir.' : `sai quando você concluir as fases 1 a 6 (${k} de ${ids.length} etapas).`} <a href="#/certificado/engenharia">Ver o certificado</a></span></p>`;
 }
 
 export function promptTutor(eng, etapa, modulo) {
@@ -58,10 +66,10 @@ export async function mapa() {
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/mapas', 'Mapas'), titulo: eng.titulo, objetivo: eng.intro,
         midia: img(eng.capa, v640(eng.capa), eng.titulo, { eager: true }),
-        meta: [`<span class="etiqueta">${esc(eng.selo)}</span>`, F.metaItem('layers', `${eng.totais.etapas} etapas em 7 fases`), F.metaItem('clock', `${eng.totais.sessoes} sessões de estudo de cerca de 1 hora`)],
+        meta: [`<span class="etiqueta">${esc(eng.selo)} · com certificado</span>`, F.metaItem('layers', `${eng.totais.etapas} etapas em 7 fases`), F.metaItem('clock', `${eng.totais.sessoes} sessões de estudo de cerca de 1 hora`)],
         acoes: `<a class="btn acao" href="#/engenharia/${(prox || e0).id}">${feitas ? `Continuar na etapa ${(prox || e0).numero}` : esc(eng.acao.rotulo)}${ic('arrow-right')}</a>${F.botaoCopiarLink()}` })}
       <div class="indice-movel"></div>
-      ${F.bloco('progresso', `<p><b>${feitas} de ${eng.etapas.length} etapas</b> · seu nível: ${C.nivel()}</p>${F.barra(feitas, eng.etapas.length)}<p class="fraco">${esc(eng.ordem_recomendada)}</p>`)}
+      ${F.bloco('progresso', `<p><b>${feitas} de ${eng.etapas.length} etapas</b> · seu nível: ${C.nivel()}</p>${F.barra(feitas, eng.etapas.length)}<p class="fraco">${esc(eng.ordem_recomendada)}</p>${await linhaCertificado(eng)}`)}
       ${F.bloco('passo_a_passo', `<div style="display:grid;gap:16px">${fases.join('')}</div>`, 'As 7 fases')}
       ${F.bloco('demo', F.demo(eng.demo))}
       ${F.bloco('prompt_pronto', `${F.prompt({ grande: true, texto: promptTutor(eng, e0, modTutor), resultado: eng.prompt_pronto.resultado_esperado, rotulo: 'Prompt do tutor (cada módulo tem o seu)' })}
@@ -117,7 +125,6 @@ export async function etapa(id) {
       ${F.recolhe('Quanto pesa', `<dl class="precisa">${peso('entrevista')}${peso('trabalho')}<div><dt>Antes</dt><dd>${esc(e.pre)}</dd></div></dl>`)}
       ${F.bloco('passo_a_passo', `<ol class="passos">${modulos}</ol>${F.deuCerto({ tipo: 'eng_etapa', ref: e.id, titulo: e.titulo })}`, 'Os módulos')}
       ${F.praticas(e.boas_praticas)}
-      ${F.bloco('entrega', await F.formEntrega({ refTipo: 'eng_etapa', ref: e.id, pedido: 'O link do repositório do projeto desta etapa e as 3 linhas.', tipo: 'qualquer' }))}
       <nav class="acoes" style="justify-content:space-between;margin-top:32px" aria-label="Etapas">
         ${ant ? `<a class="btn fantasma" href="#/engenharia/${ant.id}">${ic('arrow-left')}Etapa ${ant.numero}</a>` : '<span></span>'}
         ${seg ? `<a class="btn fantasma" href="#/engenharia/${seg.id}">Etapa ${seg.numero}${ic('arrow-right')}</a>` : '<a class="btn fantasma" href="#/engenharia">Voltar ao mapa</a>'}</nav>

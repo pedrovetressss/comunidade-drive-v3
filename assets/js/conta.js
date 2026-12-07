@@ -1,6 +1,6 @@
 // Conta e estado do membro na v3: login, perfil, progresso, entregas, badges e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612070920';
+import { sb } from './supabase.js?v=202612070957';
 
 export const E = {
   usuario: null,
@@ -99,6 +99,8 @@ export const visitante = () => Boolean(E.usuario?.is_anonymous || E.perfil?.visi
 export const admin = () => Boolean(E.perfil?.is_admin);
 export const pro = () => E.perfil?.plano === 'pro' || admin();
 export const feito = (tipo, ref) => E.feitos.has(`${tipo}:${ref}`);
+// Etapas concluídas (dos mapas e do Mapa de Engenharia): é o que faz o nível subir (nivel_por_etapas no servidor)
+export const etapasFeitas = () => [...E.feitos].filter((x) => x.startsWith('etapa:') || x.startsWith('eng_etapa:')).length;
 // Nível usado nas telas (o admin pode simular outro nível; o real não muda)
 export const nivel = () => E.verComo || E.perfil?.nivel || 1;
 export const nivelReal = () => E.perfil?.nivel || 1;
@@ -124,28 +126,6 @@ export async function concluir(tipo, ref) {
   const r = await rpc('concluir_v3', { p_tipo: tipo, p_ref: ref });
   await recarregar();
   return r;
-}
-export async function enviarPrint(arquivo) {
-  if (!arquivo) return null;
-  if (arquivo.size > 5 * 1024 * 1024) throw new Error('O print passa de 5 MB. Mande um menor.');
-  if (!/^image\/(png|jpeg|webp)$/.test(arquivo.type)) throw new Error('O print precisa ser PNG, JPG ou WebP.');
-  const ext = arquivo.type.split('/')[1].replace('jpeg', 'jpg');
-  const caminho = `${E.usuario.id}/${Date.now()}.${ext}`;
-  const { error } = await sb.storage.from('entregas').upload(caminho, arquivo, { contentType: arquivo.type, upsert: false });
-  if (error) throw new Error(`Não consegui enviar o print: ${error.message}`);
-  return caminho;
-}
-export async function registrarEntrega({ refTipo, ref, tipo, link, print, fiz, iaFez, conferi }) {
-  const r = await rpc('registrar_entrega', {
-    p_ref_tipo: refTipo, p_ref: ref || '', p_tipo: tipo || 'qualquer', p_link: link || null, p_print: print || null,
-    p_fiz: fiz, p_ia_fez: iaFez, p_conferi: conferi,
-  });
-  await recarregar();
-  return r;
-}
-export async function linkDoPrint(caminho) {
-  const { data } = await sb.storage.from('entregas').createSignedUrl(caminho, 3600);
-  return data?.signedUrl || null;
 }
 export async function salvarQuiz(respostas) {
   const r = await rpc('salvar_quiz_v3', { p: respostas });

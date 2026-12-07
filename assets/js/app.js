@@ -1,10 +1,10 @@
 // Área do membro da v3: shell, rotas e travas (login, primeiro acesso).
-import { MARCA, marcaHTML } from './marca.js?v=202612070920';
-import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome } from './ui.js?v=202612070920';
-import * as C from './conta.js?v=202612070920';
-import * as D from './dados.js?v=202612070920';
+import { MARCA, marcaHTML } from './marca.js?v=202612070957';
+import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome, v640, selo } from './ui.js?v=202612070957';
+import * as C from './conta.js?v=202612070957';
+import * as D from './dados.js?v=202612070957';
 // topo.js usa telas que importam este arquivo: carregar sob demanda evita o ciclo na abertura
-const atualizarTopo = () => import('./topo.js?v=202612070920').then((m) => m.atualizarTopo());
+const atualizarTopo = () => import('./topo.js?v=202612070957').then((m) => m.atualizarTopo());
 
 aplicarTema();
 
@@ -36,31 +36,32 @@ const ABAS = [
 
 // ---------- Rotas ----------
 const ROTAS = [
-  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612070920').then((m) => m.inicio())],
-  [/^#\/mapas$/, () => import('./telas/mapas.js?v=202612070920').then((m) => m.lista())],
+  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612070957').then((m) => m.inicio())],
+  [/^#\/mapas$/, () => import('./telas/mapas.js?v=202612070957').then((m) => m.lista())],
   [/^#\/mapas\/engenharia-de-ia$/, () => { location.replace('#/engenharia'); return null; }],
-  [/^#\/mapas\/([\w-]+)$/, (id) => import('./telas/mapas.js?v=202612070920').then((m) => m.mapa(id))],
-  [/^#\/mapas\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/mapas.js?v=202612070920').then((m) => m.etapa(id, Number(n)))],
-  [/^#\/engenharia$/, () => import('./telas/engenharia.js?v=202612070920').then((m) => m.mapa())],
-  [/^#\/engenharia\/(e\d\d)$/, (id) => import('./telas/engenharia.js?v=202612070920').then((m) => m.etapa(id))],
-  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612070920').then((m) => m.aprenda(i))],
-  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612070920').then((m) => m.projetos())],
-  [/^#\/projetos\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612070920').then((m) => m.projeto(s))],
-  [/^#\/guias$/, () => import('./telas/conteudos.js?v=202612070920').then((m) => m.guias())],
-  [/^#\/guias\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612070920').then((m) => m.guia(s))],
-  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612070920').then((m) => m.biblioteca())],
-  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612070920').then((m) => m.ferramenta(s))],
-  [/^#\/renda$/, () => import('./telas/renda.js?v=202612070920').then((m) => m.lista())],
-  [/^#\/renda\/([\w-]+)$/, (id) => import('./telas/renda.js?v=202612070920').then((m) => m.modelo(id))],
+  [/^#\/mapas\/([\w-]+)$/, (id) => import('./telas/mapas.js?v=202612070957').then((m) => m.mapa(id))],
+  [/^#\/mapas\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/mapas.js?v=202612070957').then((m) => m.etapa(id, Number(n)))],
+  [/^#\/engenharia$/, () => import('./telas/engenharia.js?v=202612070957').then((m) => m.mapa())],
+  [/^#\/engenharia\/(e\d\d)$/, (id) => import('./telas/engenharia.js?v=202612070957').then((m) => m.etapa(id))],
+  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612070957').then((m) => m.aprenda(i))],
+  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612070957').then((m) => m.projetos())],
+  [/^#\/projetos\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612070957').then((m) => m.projeto(s))],
+  [/^#\/guias$/, () => import('./telas/conteudos.js?v=202612070957').then((m) => m.guias())],
+  [/^#\/guias\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612070957').then((m) => m.guia(s))],
+  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612070957').then((m) => m.biblioteca())],
+  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612070957').then((m) => m.ferramenta(s))],
+  [/^#\/renda$/, () => import('./telas/renda.js?v=202612070957').then((m) => m.lista())],
+  [/^#\/renda\/([\w-]+)$/, (id) => import('./telas/renda.js?v=202612070957').then((m) => m.modelo(id))],
   [/^#\/ganhar-dinheiro(\/[\w-]+)?$/, (sub) => { location.replace(`#/renda${sub || ''}`); return null; }],
-  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612070920').then((m) => m.nivel())],
-  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612070920').then((m) => m.certificado())],
-  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612070920').then((m) => m.conquistas())],
-  [/^#\/planos$/, () => import('./telas/planos.js?v=202612070920').then((m) => m.planos())],
-  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612070920').then((m) => m.bemVindoPro())],
-  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612070920').then((m) => m.perfil())],
-  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612070920').then((m) => m.voce())],
-  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612070920').then((m) => m.creditos())],
+  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612070957').then((m) => m.nivel())],
+  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612070957').then((m) => m.certificado())],
+  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612070957').then((m) => m.certificadoEngenharia())],
+  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612070957').then((m) => m.conquistas())],
+  [/^#\/planos$/, () => import('./telas/planos.js?v=202612070957').then((m) => m.planos())],
+  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612070957').then((m) => m.bemVindoPro())],
+  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612070957').then((m) => m.perfil())],
+  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612070957').then((m) => m.voce())],
+  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612070957').then((m) => m.creditos())],
 ];
 const TELAS_SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz)/;
 const TELAS_ABERTAS = /^#\/(entrar|cadastro|esqueci)$/;
@@ -151,19 +152,49 @@ export async function celebrar(r) {
   const [niv, conq] = await Promise.all([D.niveis(), D.conquistas()]);
   const todas = conq.grupos.flatMap((g) => g.badges);
   const novas = (r.badges || []).map((id) => todas.find((b) => b.id === id)).filter(Boolean);
+  if (r.fase_concluida) { await festaFase(r, niv, novas); return; }
   if (r.subiu) {
     const n = niv.niveis[r.nivel - 1];
     const abre = n.abre?.length ? n.abre.join(' · ') : 'O nível mais alto: agora é ensinar e ajudar outras pessoas.';
     modal(`<div class="midia quadro-4x3">${img(n.capa, null, `Nível ${n.n}: ${n.nome}`, { eager: true })}</div>
       <div class="modal-corpo"><span class="rotulo">Nível ${n.n}</span><h2>Você agora é ${esc(n.nome)}</h2>
       <p class="mudo">${esc(n.frase)}</p><p><b>O que abriu:</b> ${esc(abre)}</p>
-      ${novas.length ? `<p class="fraco">Badge nova: ${novas.map((b) => esc(b.nome)).join(', ')}</p>` : ''}
+      ${novas.length ? `<p class="fraco">${novas.length === 1 ? 'Medalha nova' : 'Medalhas novas'}: ${novas.map((b) => esc(b.nome)).join(', ')}</p>` : ''}
       <div class="acoes"><button class="btn acao" data-fechar>Continuar</button><a class="btn" href="#/nivel" data-fechar>Ver seu nível</a></div></div>`, { classe: 'festa' });
     return;
   }
-  for (const b of novas) toast(`Badge nova: <b>${esc(b.nome)}</b>. ${esc(b.descricao)}`, b.icone);
+  for (const b of novas) toast(`Medalha nova: <b>${esc(b.nome)}</b>. ${esc(b.descricao)}`, b.icone);
   if (r.dia?.ganhou_escudo) toast('Você ganhou um escudo: ele cobre um dia perdido da sequência.', 'shield');
-  if (r.mapa_concluido) toast('Mapa concluído. Veja a badge em Conquistas.', 'flag');
+  if (r.mapa_concluido) toast('Mapa concluído. Veja a medalha em Conquistas.', 'flag');
+}
+
+// Fase do Mapa de Engenharia concluída: a ilha acesa, o que abriu e o próximo passo (se subiu de nível, diz aqui também)
+async function festaFase(r, niv, novas) {
+  const eng = await D.engenharia();
+  const f = eng.fases[r.fase_concluida - 1];
+  const prox = eng.fases.slice(f.n).find((x) => x.etapas.some((id) => !C.feito('eng_etapa', id)));
+  const nivelAgora = niv.niveis[(r.nivel || C.nivelReal()) - 1];
+  const aberta = prox && (prox.abre_no_nivel <= (r.nivel || C.nivelReal()) || C.admin());
+  const alvo = prox && niv.niveis[prox.abre_no_nivel - 1];
+  const faltam = alvo ? Math.max(0, alvo.etapas_acumuladas - C.etapasFeitas()) : 0;
+  const cfg = niv.certificado.engenharia;
+  const cursoOk = cfg.fases.every((n) => eng.fases[n - 1].etapas.every((id) => C.feito('eng_etapa', id)));
+  const ilha = f.capa.replace(/\.webp$/, '-ilha.webp');
+  const linhaProx = !prox ? 'Você concluiu todas as fases do Mapa de Engenharia de IA.'
+    : aberta ? `Próxima: <b>fase ${prox.n} · ${esc(prox.nome)}</b>, já aberta para você.`
+      : `Próxima: <b>fase ${prox.n} · ${esc(prox.nome)}</b>. Ela abre quando você for ${esc(alvo.nome)}: faltam ${faltam} ${faltam === 1 ? 'etapa' : 'etapas'}, nos mapas ou no curso.`;
+  const acao = cursoOk ? `<a class="btn acao" href="#/certificado/engenharia" data-fechar>${ic('award')}Ver o certificado do curso</a>`
+    : prox && aberta ? `<a class="btn acao" href="#/engenharia/${prox.etapas[0]}" data-fechar>Começar a fase ${prox.n}${ic('arrow-right')}</a>`
+      : '<button class="btn acao" data-fechar>Continuar</button>';
+  modal(`<div class="festa-fase-arte"><span class="festa-fase-luz" aria-hidden="true"></span>${img(ilha, v640(ilha), `Fase ${f.n}: ${f.nome}`, { eager: true })}
+      ${selo(`Fase ${f.n} concluída · ${f.nome}`, 'festa-fase-selo')}</div>
+    <div class="modal-corpo"><span class="rotulo">Fase ${f.n} de 7 concluída</span><h2>${esc(f.nome)}: feita</h2>
+      <p class="mudo">${f.etapas.length} ${f.etapas.length === 1 ? 'etapa' : 'etapas'} e ${f.sessoes} sessões de estudo. A ilha dela já aparece acesa no seu mapa.</p>
+      ${r.subiu ? `<p>${ic('trending-up', 'p')} <b>Você subiu para o nível ${nivelAgora.n}: ${esc(nivelAgora.nome)}.</b></p>` : ''}
+      <p>${linhaProx}</p>
+      ${cursoOk ? `<p>${ic('award', 'p')} Você concluiu as fases 1 a 6: o <b>Certificado do Mapa de Engenharia de IA</b> já pode ser emitido.</p>` : ''}
+      ${novas.length ? `<p class="fraco">${novas.length === 1 ? 'Medalha nova' : 'Medalhas novas'}: ${novas.map((b) => esc(b.nome)).join(', ')}</p>` : ''}
+      <div class="acoes">${acao}<a class="btn" href="#/nivel" data-fechar>Ver meu mapa</a></div></div>`, { classe: 'festa festa-fase' });
 }
 
 // ---------- Copiar (qualquer botão com data-copiar) ----------
@@ -180,6 +211,7 @@ let renderId = 0;
 export async function render() {
   const id = ++renderId;
   let hash = location.hash || '#/inicio';
+  document.getElementById('pagina-impressa')?.remove(); // folha A4 deitada só enquanto um certificado está aberto
   if (recuperando && C.logado()) { hash = '#/nova-senha'; }
   // trava de login
   if (!C.logado()) {

@@ -1,7 +1,7 @@
 {
  "versao": "v3",
  "titulo": "Seu nível",
- "intro": "Seu nível sobe com o que você faz, não com pontos. Cada etapa termina numa entrega: um link ou um print e 3 linhas sobre o que você fez.",
+ "intro": "Seu nível sobe a cada etapa que você conclui, nos mapas ou no Mapa de Engenharia de IA. Nada de pontos.",
  "niveis": [
   {
    "n": 1,
@@ -15,7 +15,8 @@
    "abre": [
     "Fase 1 do Mapa de Engenharia de IA: Fundamentos"
    ],
-   "capa": "assets/midia/capas/niveis/nivel-1.webp"
+   "capa": "assets/midia/capas/niveis/nivel-1.webp",
+   "etapas_acumuladas": 0
   },
   {
    "n": 2,
@@ -34,7 +35,8 @@
     "Fase 2 do Mapa de Engenharia de IA: Busca em documentos (RAG)",
     "Fase 3: Agentes"
    ],
-   "capa": "assets/midia/capas/niveis/nivel-2.webp"
+   "capa": "assets/midia/capas/niveis/nivel-2.webp",
+   "etapas_acumuladas": 4
   },
   {
    "n": 3,
@@ -53,7 +55,8 @@
     "Fase 4: Avaliação e segurança",
     "Fase 5: Produção"
    ],
-   "capa": "assets/midia/capas/niveis/nivel-3.webp"
+   "capa": "assets/midia/capas/niveis/nivel-3.webp",
+   "etapas_acumuladas": 7
   },
   {
    "n": 4,
@@ -72,7 +75,8 @@
     "Fase 6: Fronteira e portfólio",
     "Fase 7: Entrevista e carreira (opcional)"
    ],
-   "capa": "assets/midia/capas/niveis/nivel-4.webp"
+   "capa": "assets/midia/capas/niveis/nivel-4.webp",
+   "etapas_acumuladas": 12
   },
   {
    "n": 5,
@@ -88,7 +92,8 @@
     "Alguém que você ensinou fez a primeira entrega"
    ],
    "abre": [],
-   "capa": "assets/midia/capas/niveis/nivel-5.webp"
+   "capa": "assets/midia/capas/niveis/nivel-5.webp",
+   "etapas_acumuladas": 20
   }
  ],
  "tipos_de_entrega": [
@@ -113,7 +118,7 @@
    "pergunta": "Você ensinou ou ajudou alguém com isso?"
   }
  ],
- "regra_de_subida": "Sobe quando a contagem de entregas chega ao acumulado do nível e pelo menos uma entrega desde o nível anterior é do tipo pedido. A conta é feita no servidor (função registrar_entrega).",
+ "regra_de_subida": "Sobe quando a soma de etapas concluídas (mapas + Mapa de Engenharia de IA) chega a 4, 7, 12 e 20. A conta é feita no servidor (nivel_por_etapas); o nível nunca desce. Com essa conta, quem segue só o curso de Engenharia nunca trava: terminar as fases abertas sempre abre as próximas.",
  "entrega": {
   "titulo": "Sua entrega",
   "campos": [
@@ -154,7 +159,7 @@
  "subiu_de_nivel": {
   "titulo": "Você agora é {nivel}",
   "linhas": [
-   "A entrega que fechou o nível: {entrega}",
+   "A etapa que fechou o nível: {etapa}",
    "O que abriu: {abre}"
   ],
   "acao": "Continuar",
@@ -162,7 +167,7 @@
  },
  "sequencia": {
   "rotulo": "{n} dias seguidos",
-  "ajuda": "Conta os dias em que você conclui uma etapa, um guia ou um projeto, ou registra uma entrega. A cada 7 dias seguidos você ganha 1 escudo (até 2), que cobre um dia perdido. Não muda o seu nível.",
+  "ajuda": "Conta os dias em que você conclui uma etapa, um guia ou um projeto. A cada 7 dias seguidos você ganha 1 escudo (até 2), que cobre um dia perdido. Não muda o seu nível.",
   "detalhes": "conquistas.json › sequencia"
  },
  "portfolio": {
@@ -171,9 +176,22 @@
   "acao_vazio": "Fazer a etapa 1 do Comece aqui"
  },
  "certificado": {
-  "titulo": "Certificado de nível",
-  "texto": "Mostra o seu nível e as entregas que o justificam, com os links. Disponível no Pro.",
-  "pro": true
+  "titulo": "Certificado Método DRIVE",
+  "texto": "Certifica o seu nível na Comunidade DRIVE, com as etapas que você concluiu nos mapas e no curso. Disponível no Pro.",
+  "pro": true,
+  "a_partir_do_nivel": 2,
+  "engenharia": {
+   "titulo": "Certificado do Mapa de Engenharia de IA",
+   "texto": "Sai quando você conclui as fases 1 a 6 do curso, com as etapas de cada fase. Disponível no Pro.",
+   "fases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  }
  },
  "de_onde_vem": {
   "titulo": "De onde vêm esses níveis",
@@ -207,6 +225,6 @@
  },
  "conquistas": {
   "onde": "conquistas.json",
-  "linha": "Badges, ranking e dias seguidos contam entregas, etapas, mapas, sequência e ajuda. Nunca pontos."
+  "linha": "Medalhas, ranking e dias seguidos contam etapas, níveis, mapas, fases e sequência. Nunca pontos."
  }
 }

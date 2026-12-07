@@ -38,8 +38,8 @@
     "texto": "Baixe o passo a passo para seguir fora da tela, imprimir ou mandar para quem vai executar com você."
    },
    {
-    "titulo": "Certificado de nível com as suas entregas",
-    "texto": "Cada certificado lista as entregas que provam o nível, com link. Não é certificado de presença: é prova do que você fez."
+    "titulo": "Certificados: Método DRIVE e Engenharia de IA",
+    "texto": "O Certificado Método DRIVE mostra o seu nível; o do Mapa de Engenharia de IA sai quando você conclui o curso. Os dois trazem as etapas que você concluiu. Não é certificado de presença: é prova do que você fez."
    },
    {
     "titulo": "Pacote com os 81 prompts",
@@ -125,7 +125,7 @@
    "Sim"
   ],
   [
-   "Certificado de nível com as entregas",
+   "Certificados Método DRIVE e Engenharia de IA",
    "Não",
    "Sim"
   ],
@@ -155,7 +155,7 @@
   },
   {
    "p": "O nível sobe mais rápido no Pro?",
-   "r": "Não. O nível sobe com entregas, igual para todo mundo. O Pro tira o limite do dia e te dá PDF, certificado e prompts."
+   "r": "Não. O nível sobe com etapas concluídas, igual para todo mundo. O Pro tira o limite do dia e te dá PDF, certificados e prompts."
   }
  ],
  "suporte": {
@@ -164,7 +164,7 @@
  },
  "bem_vindo_pro": {
   "titulo": "Seu Pro está ligado",
-  "texto": "O limite do dia saiu. Agora você pode baixar os PDFs, emitir o certificado do seu nível e baixar o pacote de prompts.",
+  "texto": "O limite do dia saiu. Agora você pode baixar os PDFs, emitir o Certificado Método DRIVE e o do curso de Engenharia de IA e baixar o pacote de prompts.",
   "esperando": "Estamos confirmando o seu pagamento com a Cakto. Isso costuma levar menos de 1 minuto. Esta tela atualiza sozinha.",
   "nao_chegou": "Passou de 10 minutos? Confira se a conta usa o mesmo e-mail da compra ou fale com o suporte.",
   "botao": "Voltar para o meu plano",

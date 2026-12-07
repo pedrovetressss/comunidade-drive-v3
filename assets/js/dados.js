@@ -1,5 +1,5 @@
 // Carrega os JSON de site-v3/data uma vez só (as telas e a landing leem os mesmos arquivos).
-import { raiz } from './marca.js?v=202612070920';
+import { raiz } from './marca.js?v=202612070957';
 
 const cache = new Map();
 export function json(nome) {
@@ -37,10 +37,5 @@ export async function projeto(slug) { return (await projetos()).itens.find((p) =
 export async function modeloRenda(id) { return (await renda()).modelos.find((m) => m.id === id) || null; }
 export async function insight(id) { return (await aprenda()).cards.find((c) => c.id === id) || null; }
 
-// O que prova cada nível: o tipo de entrega que ele exige e o alcance (você, sua rotina, um processo, outras pessoas)
-export const provaDe = (niv, x) => {
-  const t = niv.tipos_de_entrega.find((y) => y.id === x.tipo_exigido);
-  if (!x.tipo_exigido) return 'nenhuma';
-  if (x.tipo_exigido === 'qualquer') return `${x.entregas_acumuladas} entregas do seu trabalho real`;
-  return `${t ? t.nome.charAt(0).toLowerCase() + t.nome.slice(1) : ''} (${x.escopo.toLowerCase()})`;
-};
+// O que leva a cada nível: etapas concluídas, somando os mapas e o Mapa de Engenharia de IA
+export const provaDe = (niv, x) => (x.etapas_acumuladas ? `${x.etapas_acumuladas} etapas concluídas` : 'é onde todo mundo começa');

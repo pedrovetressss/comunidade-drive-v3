@@ -467,53 +467,48 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .nivel-x-fase b { color: var(--texto); }
 @media (max-width: 700px) { .nivel-x-fase { grid-template-columns: minmax(0, 1fr); } }
 
-/* Seu mapa: as 7 fases como ilhas flutuantes no espaço (mesmas cores em qualquer tema) */
+/* Seu mapa: as 7 fases como ilhas flutuando na própria página (cores do tema) */
 .fases-sec { container-type: inline-size; }
 .fases-sec .secao-cab a { display: inline-flex; align-items: center; gap: 4px; }
 .fases-resumo { margin: -6px 0 14px; }
 .fases-resumo b { color: var(--texto); }
-.mapa-3d { position: relative; aspect-ratio: 1000 / 600; border-radius: 24px; overflow: hidden; color: #fff;
-  background:
-    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.8), transparent), radial-gradient(1px 1px at 27% 72%, rgba(255,255,255,.6), transparent),
-    radial-gradient(1.5px 1.5px at 46% 12%, rgba(255,255,255,.7), transparent), radial-gradient(1px 1px at 63% 88%, rgba(255,255,255,.5), transparent),
-    radial-gradient(1.5px 1.5px at 78% 30%, rgba(255,255,255,.8), transparent), radial-gradient(1px 1px at 91% 64%, rgba(255,255,255,.6), transparent),
-    radial-gradient(1px 1px at 6% 82%, rgba(255,255,255,.5), transparent), radial-gradient(1px 1px at 55% 47%, rgba(255,255,255,.4), transparent),
-    radial-gradient(75% 65% at 50% 48%, #2c1456 0, #150a36 55%, #0a0520 100%); }
+.mapa-3d { position: relative; aspect-ratio: 1000 / 540; color: var(--texto); margin: 8px 0 0;
+  /* sem card: as ilhas ficam soltas na própria página, com só um brilho suave atrás, sem borda */
+  background: radial-gradient(58% 52% at 50% 50%, color-mix(in srgb, var(--drive-roxo) 20%, transparent), transparent 78%); }
 .mapa-3d .trilha { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mapa-3d .trilha.estreita { display: none; }
 .mapa-3d .trilha path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.mapa-3d .trilha-base { stroke: rgba(201, 168, 255, .45); stroke-width: 3; stroke-dasharray: 8 10; }
-.mapa-3d .trilha-feita { stroke: var(--drive-sol); stroke-width: 5; filter: drop-shadow(0 0 6px rgba(223, 255, 63, .55)); }
+.mapa-3d .trilha-base { stroke: var(--borda-forte); stroke-width: 3; stroke-dasharray: 8 10; }
+.mapa-3d .trilha-feita { stroke: var(--destaque); stroke-width: 5; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--destaque) 55%, transparent)); }
 .ilhas { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
 .ilha { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
 .ilha a { color: inherit; text-decoration: none; }
-.ilha-img { position: absolute; left: 0; top: 0; width: 26cqw; aspect-ratio: 16 / 9; transform: translate(-50%, -50%) scale(var(--escala, 1)); display: block;
+.ilha-img { position: absolute; left: 0; top: 0; width: 30cqw; aspect-ratio: 16 / 9; transform: translate(-50%, -50%) scale(var(--escala, 1)); display: block; pointer-events: none;
   animation: ilha-flutua 5s ease-in-out infinite; animation-delay: calc(var(--atraso) * -1); transition: filter .2s; }
-.ilha-img img { width: 100%; height: 100%; object-fit: cover; display: block;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); mask-composite: intersect; }
+.ilha-img img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 1.2cqw 1.6cqw rgba(5, 0, 20, .55)); }
+.ilha a { pointer-events: auto; }
+.ilha a::before { content: ''; position: absolute; left: 0; top: 0; width: 15cqw; height: 13cqw; transform: translate(-50%, -50%); }
 .ilha.alta { --escala: .92; }
 .ilha.atual { --escala: 1.14; z-index: 2; }
 .ilha.atual .ilha-img::before { content: ''; position: absolute; inset: 8% 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(223, 255, 63, .38), transparent); filter: blur(10px); z-index: -1; }
-.ilha.trancada .ilha-img img { filter: grayscale(.8); opacity: .5; }
+.ilha.trancada .ilha-img img { filter: grayscale(.85) drop-shadow(0 1.2cqw 1.6cqw rgba(5, 0, 20, .55)); opacity: .55; }
 .ilha a:hover .ilha-img, .ilha a:focus-visible .ilha-img { filter: brightness(1.15); }
 .ilha-cadeado { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
 .ilha-cadeado .ic { width: 26px; height: 26px; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .7)); }
 .voce-pino { position: absolute; left: 50%; top: 24%; transform: translate(-50%, -100%); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--drive-sol); color: #26004f; font-weight: 800; font-size: 1rem; box-shadow: 0 6px 18px rgba(0, 0, 0, .45), 0 0 0 3px #1c003a; }
+  background: var(--drive-sol); color: #26004f; font-weight: 800; font-size: 1rem; box-shadow: 0 6px 18px rgba(0, 0, 0, .35), 0 0 0 3px var(--fundo); }
 .voce-pino::after { content: ''; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); border: 6px solid transparent; border-top: 7px solid var(--drive-sol); }
-.ilha-txt { position: absolute; left: 0; width: 170px; transform: translateX(-50%); display: grid; gap: 3px; justify-items: center; text-align: center; }
+.ilha-txt { position: absolute; left: 0; width: 170px; transform: translateX(-50%); display: grid; gap: 3px; justify-items: center; text-align: center; text-shadow: 0 0 3px var(--fundo), 0 0 10px var(--fundo), 0 0 18px var(--fundo); }
 .ilha.alta .ilha-txt { bottom: calc(4cqw + 8px); }
 .ilha.baixa .ilha-txt { top: calc(5.4cqw + 6px); }
 .ilha.atual.alta .ilha-txt { bottom: calc(4.9cqw + 52px); }
 .ilha.atual.baixa .ilha-txt { top: calc(6.2cqw + 6px); }
-.ilha-txt small { font-size: .75rem; color: #c9a8ff; font-weight: 700; letter-spacing: .04em; }
-.ilha-txt b { font-size: .9375rem; line-height: 1.25; color: #fff; }
-.ilha-txt .ilha-status { display: block; font-weight: 500; letter-spacing: 0; color: #d9c6ff; }
+.ilha-txt small { font-size: .75rem; color: var(--texto-2); font-weight: 700; letter-spacing: .04em; }
+.ilha-txt b { font-size: .9375rem; line-height: 1.25; color: var(--texto); }
+.ilha-txt .ilha-status { display: block; font-weight: 500; letter-spacing: 0; color: var(--texto-2); }
 .ilha-status .ic { width: 12px; height: 12px; vertical-align: -1px; margin-right: 4px; }
-.ilha.atual .ilha-status { color: var(--drive-sol); font-weight: 700; }
-.ilha.trancada .ilha-txt b { color: #b9a3e8; }
-.mapa-3d .etiqueta-voce { background: var(--drive-sol); color: #26004f; }
+.ilha.atual .ilha-status { color: var(--destaque); font-weight: 700; }
+.ilha.trancada .ilha-txt b { color: var(--texto-3); }
 @keyframes ilha-flutua { 50% { translate: 0 -6px; } }
 @media (prefers-reduced-motion: reduce) { .ilha-img { animation: none; } }
 @container (max-width: 700px) {
@@ -521,7 +516,8 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .mapa-3d .trilha.larga { display: none; }
   .mapa-3d .trilha.estreita { display: block; }
   .ilha { left: var(--mx); top: var(--my); }
-  .ilha-img { width: 62cqw; }
+  .ilha-img { width: 70cqw; }
+  .ilha a::before { width: 36cqw; height: 30cqw; }
   .ilha.alta { --escala: 1; }
   .ilha-txt, .ilha.alta .ilha-txt, .ilha.baixa .ilha-txt, .ilha.atual.alta .ilha-txt { top: 0; bottom: auto; width: 40cqw; transform: translateY(-50%); }
   .ilha.esq .ilha-txt { left: 24cqw; justify-items: start; text-align: left; }
@@ -937,23 +933,26 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .links-finais .ic { width: 15px; height: 15px; }
 
 /* Aprenda em 1 min: cada insight é um card com cara de post (as cores são as da arte, em qualquer tema), 2 por linha no desktop */
-.insights:has(.insight-post) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; align-items: start; }
-.insight-post { padding: 0; overflow: hidden; display: grid; container-type: inline-size; background: #1c003a; }
-.post { display: flex; flex-direction: column; gap: 4.6cqw; padding: 7cqw 7.8cqw 8cqw; background: #1c003a; color: #fff; min-width: 0; }
+.insights:has(.insight-post) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; align-items: stretch; }
+.insight-post { padding: 0; overflow: hidden; display: flex; flex-direction: column; container-type: inline-size; background: #1c003a; }
+.insight-post > .post, .insight-post > .post-trilho { flex: 1 1 auto; }
+.insights > [data-nivel] { display: flex; flex-direction: column; }
+.insights > [data-nivel] > .insight-post { flex: 1 1 auto; }
+.post { display: flex; flex-direction: column; gap: 4.4cqw; padding: 7cqw 7.8cqw 8cqw; background: #1c003a; color: #fff; min-width: 0; }
 .post-cab { display: flex; justify-content: space-between; gap: 12px; color: #c9a8ff; font-weight: 700; font-size: max(10.5px, 2.1cqw); letter-spacing: .14em; text-transform: uppercase; }
 .post-titulo, .post-termo { font-family: var(--drive-font-display); font-weight: 800; color: #fff; letter-spacing: -.02em; margin: 0; }
-.post-titulo { font-size: max(24px, 7.4cqw); line-height: 1.02; }
+.post-titulo { font-size: max(24px, 7.4cqw); line-height: 1.04; margin: .6cqw 0 1.6cqw; }
 .post-termo { font-size: max(40px, 15cqw); line-height: .95; letter-spacing: -.035em; margin-top: 3cqw; }
-.post-frase { font-size: max(17px, 4.4cqw); line-height: 1.3; color: #eaddff; font-weight: 500; margin: -1cqw 0 3cqw; }
+.post-frase { font-size: max(17px, 4.4cqw); line-height: 1.3; color: #eaddff; font-weight: 500; margin: -1.6cqw 0 1.6cqw; }
 .post p { margin: 0; }
 .post-rot { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: max(10.5px, 2.1cqw); letter-spacing: .14em; text-transform: uppercase; }
 .post-rot .ic { width: 1.2em; height: 1.2em; stroke-width: 3; }
-.post-ruim { border-left: 2px solid rgba(201, 168, 255, .45); padding-left: 3cqw; display: grid; gap: 1.4cqw; color: #c9a8ff; font-size: max(14px, 3.05cqw); line-height: 1.45; }
+.post-ruim { border-left: 2px solid rgba(201, 168, 255, .45); padding: .4cqw 0 .4cqw 3.4cqw; display: grid; gap: 2cqw; color: #c9a8ff; font-size: max(14px, 3.05cqw); line-height: 1.45; }
 .post-ruim p:not(.post-volta) { color: #eaddff; }
-.post-volta { font-size: max(12.5px, 2.6cqw); opacity: .85; }
-.post-bom { background: var(--drive-sol); color: #26004f; border-radius: 3cqw; padding: 4cqw 4.4cqw; display: grid; gap: 1.6cqw; font-size: max(14.5px, 3.3cqw); line-height: 1.45; font-weight: 500; }
+.post-volta { font-size: max(13.5px, 2.9cqw); line-height: 1.4; color: #c9a8ff; }
+.post-bom { background: var(--drive-sol); color: #26004f; border-radius: 3cqw; padding: 4.4cqw 4.8cqw; display: grid; gap: 2cqw; font-size: max(14.5px, 3.3cqw); line-height: 1.45; font-weight: 500; }
 .post-bom .post-rot { color: #500397; }
-.post-pq { display: grid; gap: 1.4cqw; font-size: max(14.5px, 3.3cqw); line-height: 1.45; color: #fff; }
+.post-pq { display: grid; gap: 2cqw; font-size: max(14.5px, 3.3cqw); line-height: 1.45; color: #fff; }
 .post-pq .post-rot { color: var(--drive-sol); }
 .post-bast { background: #26004f; }
 .post-bast ul { margin: 0; padding-left: 1.1em; display: grid; gap: 3cqw; color: #eaddff; font-size: max(14.5px, 3.2cqw); line-height: 1.5; }
@@ -982,3 +981,89 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .terminal-ajuda .ic { width: 22px; height: 22px; flex: none; color: var(--destaque); margin-top: 2px; }
 .terminal-ajuda b { color: var(--texto); }
 .terminal-ajuda span { display: block; margin-top: 4px; }
+
+/* ---------- Selo de certificado (medalha dourada do Magnific + texto gravado em volta) ---------- */
+.selo { position: relative; display: inline-block; aspect-ratio: 1; flex: none; }
+.selo img, .selo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.selo img { object-fit: contain; filter: drop-shadow(0 6px 14px rgba(10, 0, 25, .45)); }
+.selo text { font: 800 5.6px/1 var(--drive-font-body); letter-spacing: .4px; text-rendering: geometricPrecision; }
+.selo .selo-luz { fill: rgba(255, 249, 215, .75); transform: translate(.25px, .35px); }
+.selo .selo-tinta { fill: #4d3800; fill-opacity: .82; }
+/* Carimbo do curso completo: no canto de cima do texto do card (Mapas), como o selo num documento */
+.largo-corpo.com-carimbo { position: relative; }
+.com-carimbo > .etiqueta, .com-carimbo > h2, .com-carimbo > .mudo { margin-right: clamp(96px, 22%, 136px); }
+.carimbo { position: absolute; right: 22px; top: 22px; width: clamp(88px, 20%, 122px); rotate: -10deg; z-index: 1; }
+@media (max-width: 700px) {
+  .com-carimbo > .etiqueta, .com-carimbo > h2, .com-carimbo > .mudo { margin-right: 0; }
+  .com-carimbo > .etiqueta { margin-right: 96px; }
+  .carimbo { width: 92px; top: -50px; right: 14px; }
+}
+.selo-linha { width: 64px; margin-top: -6px; }
+.linha-cert { display: flex; gap: 14px; align-items: center; margin-top: 10px; padding: 12px 16px; border: 1px solid var(--borda); border-radius: 14px; background: var(--superficie); }
+.porta-selo { width: 120px; }
+.nivel-certs { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.nivel-certs a { display: inline-flex; align-items: center; gap: 4px; }
+
+/* ---------- Certificados (Método DRIVE e Mapa de Engenharia de IA) ---------- */
+.conteudo.largo-cert { max-width: 1060px; }
+.cert-acoes { margin-bottom: 16px; align-items: center; }
+.aviso-nome { display: flex; gap: 6px; align-items: center; color: var(--texto-2); margin: 0 0 12px; }
+.cert { position: relative; container-type: inline-size; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; color: #fbf6e6; background: #26004f;
+  box-shadow: 0 24px 60px rgba(10, 0, 30, .45); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.cert-fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cert-corpo { position: absolute; inset: 12.5% 14% 15.5%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cert-marca { display: flex; align-items: center; gap: 1.1cqw; font: 700 1.35cqw/1 var(--drive-font-body); letter-spacing: .28em; text-transform: uppercase; color: #e8d9a0; }
+.cert-marca img { height: 2.6cqw !important; }
+.cert-kicker { margin: 3.4cqw 0 0; font: 700 1.5cqw/1 var(--drive-font-body); letter-spacing: .55em; text-transform: uppercase; color: #e8d9a0; padding-left: .55em; }
+.cert-titulo { margin: 1.3cqw 0 0; font: 800 4.6cqw/1 var(--drive-font-display); letter-spacing: -.01em; color: #fbf6e6; }
+.cert-fio { width: 14cqw; height: 1px; margin: 2.2cqw 0 0; background: linear-gradient(90deg, transparent, #e8d9a0, transparent); }
+.cert-certifica { margin: 2.2cqw 0 0; font: 500 1.5cqw/1.2 var(--drive-font-body); letter-spacing: .08em; color: #d9c9f5; }
+.cert-nome { margin: 1cqw 0 0; font: 800 5.4cqw/1.05 var(--drive-font-display); letter-spacing: -.015em; color: #fff; max-width: 100%; overflow-wrap: anywhere; }
+.cert-texto { margin: 1.8cqw 0 0; max-width: 58cqw; font: 400 1.6cqw/1.55 var(--drive-font-body); color: #e9e0fb; }
+.cert-texto b { color: #fbf6e6; }
+.cert-pe { margin-top: auto; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 2cqw; }
+.cert-dado { display: grid; gap: .6cqw; justify-items: center; padding-top: 1cqw; border-top: 1px solid rgba(232, 217, 160, .55); font-size: 1.45cqw; }
+.cert-dado span { font: 700 1.05cqw/1 var(--drive-font-body); letter-spacing: .22em; text-transform: uppercase; color: #e8d9a0; }
+.cert-dado b { font-weight: 600; color: #fbf6e6; }
+.cert-selo { width: 14cqw; margin-bottom: -3.4cqw; }
+.cert-admin { position: absolute; right: 2.4cqw; top: 2.4cqw; padding: 4px 10px; border-radius: 99px; background: var(--drive-sol); color: #26004f; font: 700 .75rem/1.2 var(--drive-font-body); }
+.cert.previa .cert-corpo { opacity: .55; filter: saturate(.7); }
+.cert-previa { position: absolute; left: 50%; top: 50%; translate: -50% -50%; rotate: -8deg; padding: 1.2cqw 2.4cqw; border: 2px solid var(--drive-sol); border-radius: 10px;
+  background: rgba(20, 0, 45, .82); color: var(--drive-sol); font: 800 1.9cqw/1.25 var(--drive-font-body); text-align: center; max-width: 70%; }
+.cert-anexo { margin-top: 20px; display: grid; gap: 14px; }
+.cert-anexo h2 { margin: 0; font-size: 1.25rem; }
+.cert-anexo h3 { margin: 6px 0 8px; font-size: 1rem; }
+.cert-anexo-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 28px; }
+.cert-anexo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cert-anexo li { display: flex; gap: 8px; align-items: flex-start; color: var(--texto-3); font-size: .9375rem; }
+.cert-anexo li .ic { margin-top: 3px; flex: none; }
+.cert-anexo li.ok { color: var(--texto); }
+.cert-anexo li.ok .ic { color: var(--destaque); }
+@media print {
+  .conteudo.largo-cert { max-width: none; margin: 0; padding: 0 !important; }
+  .cert { width: 297mm; height: 210mm; aspect-ratio: auto; border-radius: 0; box-shadow: none; break-after: page; container-type: size; }
+  .cert-fundo { object-fit: fill; }
+  .cert-corpo { inset: 14.5% 14% 15.5%; }
+  .cert .logo-escuro { display: inline-block !important; }
+  .cert .logo-claro { display: none !important; }
+  .cert-previa { display: block; }
+  .cert-anexo { break-before: page; border: 0; margin: 0; padding: 14mm 16mm !important; }
+}
+
+/* ---------- Fase concluída (Mapa de Engenharia de IA) ---------- */
+.modal.festa-fase { overflow: hidden auto; }
+.festa-fase-arte { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(60% 70% at 50% 55%, #3d0f78 0, #1c003a 60%, #0d001e 100%); }
+.festa-fase-arte > img { position: relative; width: 92%; height: auto; filter: drop-shadow(0 0 22px rgba(223, 255, 63, .35)); animation: ilha-flutua 5s ease-in-out infinite; }
+.festa-fase-luz { position: absolute; inset: 18% 24%; border-radius: 50%; background: radial-gradient(closest-side, rgba(223, 255, 63, .35), transparent); filter: blur(18px); animation: festa-luz 2.4s ease-in-out infinite alternate; }
+.festa-fase-selo { position: absolute; right: 4%; bottom: 6%; width: 26%; rotate: -12deg; animation: festa-selo .7s cubic-bezier(.2, 1.4, .4, 1) .25s both; }
+@keyframes festa-luz { from { opacity: .55; } to { opacity: 1; } }
+@keyframes festa-selo { from { scale: 1.8; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+/* Fase concluída no mapa de Seu nível: a ilha fica acesa, com um check */
+.ilha.feita .ilha-img img { filter: drop-shadow(0 0 1.1cqw rgba(223, 255, 63, .4)) drop-shadow(0 1.2cqw 1.6cqw rgba(5, 0, 20, .55)); }
+.ilha-ok { position: absolute; left: 50%; top: 30%; translate: -50% -50%; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--drive-sol); color: #26004f; box-shadow: 0 0 0 3px var(--fundo), 0 4px 14px rgba(0, 0, 0, .35); }
+.ilha-ok .ic { width: 18px; height: 18px; stroke-width: 3; }
+
+.largo-corpo > .etiqueta { justify-self: start; }

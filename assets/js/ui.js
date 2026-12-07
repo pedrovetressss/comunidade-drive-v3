@@ -1,6 +1,6 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612070920';
-import { raiz } from './marca.js?v=202612070920';
+import { ICONES } from './icones.js?v=202612070957';
+import { raiz } from './marca.js?v=202612070957';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);
@@ -15,6 +15,16 @@ export function ic(nome, cls = '') {
 
 // Caminho de mídia relativo à raiz do site
 export const src = (p) => (!p ? '' : /^https?:/.test(p) ? p : raiz() + p.replace(/^\.?\//, ''));
+
+// Selo de certificado: a medalha dourada (arte do Magnific, sem texto) com o texto gravado na faixa lisa em volta
+let nSelo = 0;
+export function selo(texto, classe = '') {
+  const id = `selo-arco-${++nSelo}`;
+  const t = esc(`${texto} · `.toUpperCase());
+  const arco = (c) => `<text class="${c}"><textPath href="#${id}" textLength="213" lengthAdjust="spacing">${t}</textPath></text>`;
+  return `<span class="selo ${classe}" aria-hidden="true"><img src="${src('assets/midia/certificado/selo-240.webp')}" srcset="${src('assets/midia/certificado/selo-240.webp')} 240w, ${src('assets/midia/certificado/selo.webp')} 640w" sizes="(max-width: 700px) 120px, 220px" alt="" decoding="async">
+    <svg viewBox="0 0 100 100"><defs><path id="${id}" d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"/></defs>${arco('selo-luz')}${arco('selo-tinta')}</svg></span>`;
+}
 
 // Imagem 16:9 com versão de 640 px quando existe
 export function img(p, p640, alt = '', { eager = false, sizes = eager ? '(max-width: 900px) 100vw, 960px' : '(max-width: 900px) 100vw, 400px' } = {}) {

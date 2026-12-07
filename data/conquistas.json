@@ -1,121 +1,346 @@
 {
-  "versao": "v3",
-  "titulo": "Conquistas",
-  "intro": "Cada badge marca algo que você fez de verdade: uma entrega, um mapa terminado, dias seguidos ou alguém que você ajudou. Nada aqui é ponto.",
-  "regras": [
-    "Não existe ponto nem placar de pontos em lugar nenhum.",
-    "Badges, ranking e sequência contam só: entregas, etapas concluídas, mapas concluídos, dias seguidos e ajuda a outras pessoas (entregas do tipo 'ensinar').",
-    "O servidor confere cada badge antes de gravar (como a v2 fazia): o navegador não consegue se dar badge.",
-    "Badge não muda o nível. O nível sobe só com entregas (niveis.json)."
-  ],
-  "grupos": [
+ "versao": "v3",
+ "titulo": "Conquistas",
+ "intro": "Cada medalha marca algo que você fez de verdade: etapas concluídas, um nível novo, um mapa ou uma fase terminada, dias seguidos. Nada aqui é ponto.",
+ "regras": [
+  "Não existe ponto nem placar de pontos em lugar nenhum.",
+  "Medalhas, ranking e sequência contam só: etapas concluídas, níveis, mapas e fases concluídos e dias seguidos.",
+  "O servidor confere cada medalha antes de gravar: o navegador não consegue se dar medalha.",
+  "Medalha não muda o nível. O nível sobe com etapas concluídas (niveis.json)."
+ ],
+ "grupos": [
+  {
+   "id": "niveis",
+   "titulo": "Níveis",
+   "badges": [
     {
-      "id": "entregas",
-      "titulo": "Entregas",
-      "badges": [
-        { "id": "primeira-entrega", "nome": "Primeira entrega", "descricao": "Registrou a primeira entrega.", "icone": "send", "conta": { "tipo": "entregas", "meta": 1 } },
-        { "id": "cinco-entregas", "nome": "Cinco no portfólio", "descricao": "5 entregas registradas.", "icone": "folder-check", "conta": { "tipo": "entregas", "meta": 5 } },
-        { "id": "treze-entregas", "nome": "Portfólio completo", "descricao": "13 entregas registradas, o caminho inteiro até Referência.", "icone": "briefcase", "conta": { "tipo": "entregas", "meta": 13 } },
-        { "id": "roda-sozinho", "nome": "Roda sozinho", "descricao": "Primeira entrega de algo que funciona sem você apertar botão.", "icone": "repeat", "conta": { "tipo": "entregas_do_tipo", "entrega_tipo": "roda_sozinho", "meta": 1 } },
-        { "id": "alguem-usa", "nome": "Alguém usa", "descricao": "Primeira entrega de algo que outra pessoa usa.", "icone": "users", "conta": { "tipo": "entregas_do_tipo", "entrega_tipo": "outra_pessoa_usa", "meta": 1 } }
-      ]
+     "id": "nivel-praticante",
+     "nome": "Praticante",
+     "descricao": "Chegou ao nível 2: a IA já faz parte do seu trabalho toda semana.",
+     "icone": "trending-up",
+     "conta": {
+      "tipo": "nivel",
+      "meta": 2
+     }
     },
     {
-      "id": "ajuda",
-      "titulo": "Ajudar e ensinar",
-      "badges": [
-        { "id": "primeira-ajuda", "nome": "Mão estendida", "descricao": "Ensinou ou ajudou alguém pela primeira vez.", "icone": "hand-helping", "conta": { "tipo": "entregas_do_tipo", "entrega_tipo": "ensinar", "meta": 1 } },
-        { "id": "tres-ajudas", "nome": "Quem explica", "descricao": "3 entregas de ensinar ou ajudar alguém.", "icone": "graduation-cap", "conta": { "tipo": "entregas_do_tipo", "entrega_tipo": "ensinar", "meta": 3 } }
-      ]
+     "id": "nivel-profissional",
+     "nome": "Profissional",
+     "descricao": "Chegou ao nível 3: uma tarefa sua roda sozinha com IA.",
+     "icone": "briefcase",
+     "conta": {
+      "tipo": "nivel",
+      "meta": 3
+     }
     },
     {
-      "id": "etapas",
-      "titulo": "Etapas",
-      "badges": [
-        { "id": "primeira-etapa", "nome": "Primeiro passo", "descricao": "Concluiu a primeira etapa de um mapa.", "icone": "footprints", "conta": { "tipo": "etapas", "meta": 1 } },
-        { "id": "dez-etapas", "nome": "Dez etapas", "descricao": "10 etapas concluídas, em qualquer mapa.", "icone": "list-checks", "conta": { "tipo": "etapas", "meta": 10 } },
-        { "id": "trinta-etapas", "nome": "Trinta etapas", "descricao": "30 etapas concluídas, em qualquer mapa.", "icone": "mountain", "conta": { "tipo": "etapas", "meta": 30 } }
-      ]
+     "id": "nivel-especialista",
+     "nome": "Especialista",
+     "descricao": "Chegou ao nível 4: outras pessoas usam um sistema de IA que você fez.",
+     "icone": "star",
+     "conta": {
+      "tipo": "nivel",
+      "meta": 4
+     }
     },
     {
-      "id": "mapas",
-      "titulo": "Mapas concluídos",
-      "badges": [
-        { "id": "mapa-comece-aqui", "nome": "Primeira peça", "descricao": "Terminou o Comece aqui.", "icone": "puzzle", "conta": { "tipo": "mapa", "mapa": "comece-aqui" } },
-        { "id": "mapa-vender-mais", "nome": "Página no ar", "descricao": "Terminou o mapa Vender mais.", "icone": "magnet", "conta": { "tipo": "mapa", "mapa": "vender-mais" } },
-        { "id": "mapa-atendimento-automatico", "nome": "Atende sozinho", "descricao": "Terminou o mapa Atendimento e rotina no automático.", "icone": "message-circle", "conta": { "tipo": "mapa", "mapa": "atendimento-automatico" } },
-        { "id": "mapa-conteudo-que-traz-cliente", "nome": "Fábrica de posts", "descricao": "Terminou o mapa Conteúdo que traz cliente.", "icone": "layout-grid", "conta": { "tipo": "mapa", "mapa": "conteudo-que-traz-cliente" } },
-        { "id": "mapa-primeiro-dinheiro", "nome": "Primeiro Pix", "descricao": "Terminou o mapa Primeiro dinheiro com IA.", "icone": "badge-dollar-sign", "conta": { "tipo": "mapa", "mapa": "primeiro-dinheiro" } },
-        { "id": "mapa-seu-software", "nome": "App no ar", "descricao": "Terminou o mapa Seu software com IA.", "icone": "app-window", "conta": { "tipo": "mapa", "mapa": "seu-software" } },
-        { "id": "engenharia-fase-1", "nome": "Fundamentos de engenharia", "descricao": "Terminou a fase 1 do Mapa de Engenharia de IA.", "icone": "cpu", "conta": { "tipo": "fase_engenharia", "fase": 1 } },
-        { "id": "engenharia-completa", "nome": "Engenharia de IA completa", "descricao": "Terminou as fases 1 a 6 do Mapa de Engenharia de IA (a 7 é opcional).", "icone": "cog", "conta": { "tipo": "fases_engenharia", "fases": [1, 2, 3, 4, 5, 6] } }
-      ]
-    },
-    {
-      "id": "sequencia",
-      "titulo": "Dias seguidos",
-      "badges": [
-        { "id": "semana-em-chamas", "nome": "Semana em chamas", "descricao": "7 dias seguidos.", "icone": "flame", "conta": { "tipo": "melhor_sequencia", "meta": 7 }, "id_v2": "semana-em-chamas" },
-        { "id": "mes-de-ferro", "nome": "Mês de ferro", "descricao": "30 dias seguidos.", "icone": "shield", "conta": { "tipo": "melhor_sequencia", "meta": 30 }, "id_v2": "mes-de-ferro" }
-      ]
+     "id": "nivel-referencia",
+     "nome": "Referência",
+     "descricao": "Chegou ao nível 5, o mais alto da comunidade.",
+     "icone": "trophy",
+     "conta": {
+      "tipo": "nivel",
+      "meta": 5
+     }
     }
-  ],
-  "estado": {
-    "conquistada": "Conquistada em {data}",
-    "falta": "Falta {n} {unidade}",
-    "bloqueada_visual": "Badge ainda não conquistada aparece em cinza, com o que falta. Nunca escondida."
+   ]
   },
-  "ranking": {
-    "titulo": "Ranking",
-    "linha": "Quem mais fez e quem mais ajudou. Conta entregas, não pontos.",
-    "abas": [
-      {
-        "id": "entregas",
-        "titulo": "Mais entregas",
-        "ordem": ["entregas", "etapas", "mapas_concluidos", "melhor_sequencia"],
-        "coluna": "{n} entregas",
-        "desempate": "Empate em entregas: quem concluiu mais etapas; depois mais mapas; depois a maior sequência."
-      },
-      {
-        "id": "ajuda",
-        "titulo": "Quem mais ajudou",
-        "ordem": ["entregas_ensinar", "entregas"],
-        "coluna": "{n} pessoas ajudadas",
-        "desempate": "Empate: quem tem mais entregas no total."
-      }
-    ],
-    "periodos": [
-      { "id": "semana", "titulo": "Esta semana", "regra": "Conta o que foi registrado de segunda 00h até agora (horário de Brasília)." },
-      { "id": "total", "titulo": "Desde o começo" }
-    ],
-    "sua_posicao": "Você está em {posicao}º de {total}.",
-    "quem_esta_acima": "Faltam {faltam} entregas para passar {nome}.",
-    "vazio": "Ninguém registrou entrega nesta semana ainda. A sua pode ser a primeira.",
-    "privacidade": "Aparece só o primeiro nome e a inicial do sobrenome. Visitantes sem conta não entram no ranking.",
-    "admin": "A conta de admin não entra no ranking."
-  },
-  "sequencia": {
-    "rotulo": "{n} dias seguidos",
-    "conta_o_dia": "O dia conta quando você conclui uma etapa, um guia ou um projeto, ou registra uma entrega.",
-    "escudo": {
-      "nome": "Escudo",
-      "regra": "A cada 7 dias seguidos você ganha 1 escudo (guarda no máximo 2). Se perder um dia, o escudo cobre e a sequência continua.",
-      "rotulo": "{n} escudos guardados",
-      "usado": "Seu escudo cobriu ontem. A sequência continua em {n} dias.",
-      "icone": "shield"
+  {
+   "id": "etapas",
+   "titulo": "Etapas",
+   "badges": [
+    {
+     "id": "primeira-etapa",
+     "nome": "Primeiro passo",
+     "descricao": "Concluiu a primeira etapa de um mapa ou do curso.",
+     "icone": "footprints",
+     "conta": {
+      "tipo": "etapas",
+      "meta": 1
+     }
     },
-    "nao_muda_nivel": "A sequência é hábito. Ela dá badge, mas não muda o seu nível.",
-    "servidor": "Reaproveita a função registrar_dia() e as colunas streak, melhor_streak, ultimo_dia_streak e escudos da v2."
+    {
+     "id": "dez-etapas",
+     "nome": "Dez etapas",
+     "descricao": "10 etapas concluídas, nos mapas ou no curso.",
+     "icone": "list-checks",
+     "conta": {
+      "tipo": "etapas",
+      "meta": 10
+     }
+    },
+    {
+     "id": "trinta-etapas",
+     "nome": "Trinta etapas",
+     "descricao": "30 etapas concluídas, nos mapas ou no curso.",
+     "icone": "mountain",
+     "conta": {
+      "tipo": "etapas",
+      "meta": 30
+     }
+    }
+   ]
   },
-  "onde_aparece": {
-    "menu": "Grupo Você › Conquistas (#/conquistas).",
-    "inicio": "Sequência pequena com o escudo, e a próxima badge mais perto (ex.: 'Falta 1 entrega para Cinco no portfólio').",
-    "seu_nivel": "Atalho 'Ver conquistas' e as badges do nível atual.",
-    "ao_ganhar": "Aviso curto no canto, com o ícone da badge e a frase da descrição."
+  {
+   "id": "mapas",
+   "titulo": "Mapas concluídos",
+   "badges": [
+    {
+     "id": "mapa-comece-aqui",
+     "nome": "Primeira peça",
+     "descricao": "Terminou o Comece aqui.",
+     "icone": "puzzle",
+     "conta": {
+      "tipo": "mapa",
+      "mapa": "comece-aqui"
+     }
+    },
+    {
+     "id": "mapa-vender-mais",
+     "nome": "Página no ar",
+     "descricao": "Terminou o mapa Vender mais.",
+     "icone": "magnet",
+     "conta": {
+      "tipo": "mapa",
+      "mapa": "vender-mais"
+     }
+    },
+    {
+     "id": "mapa-atendimento-automatico",
+     "nome": "Atende sozinho",
+     "descricao": "Terminou o mapa Atendimento e rotina no automático.",
+     "icone": "message-circle",
+     "conta": {
+      "tipo": "mapa",
+      "mapa": "atendimento-automatico"
+     }
+    },
+    {
+     "id": "mapa-conteudo-que-traz-cliente",
+     "nome": "Fábrica de posts",
+     "descricao": "Terminou o mapa Conteúdo que traz cliente.",
+     "icone": "layout-grid",
+     "conta": {
+      "tipo": "mapa",
+      "mapa": "conteudo-que-traz-cliente"
+     }
+    },
+    {
+     "id": "mapa-primeiro-dinheiro",
+     "nome": "Primeiro Pix",
+     "descricao": "Terminou o mapa Primeiro dinheiro com IA.",
+     "icone": "badge-dollar-sign",
+     "conta": {
+      "tipo": "mapa",
+      "mapa": "primeiro-dinheiro"
+     }
+    },
+    {
+     "id": "mapa-seu-software",
+     "nome": "App no ar",
+     "descricao": "Terminou o mapa Seu software com IA.",
+     "icone": "app-window",
+     "conta": {
+      "tipo": "mapa",
+      "mapa": "seu-software"
+     }
+    }
+   ]
   },
-  "migracao_v2": {
-    "manter": ["semana-em-chamas", "mes-de-ferro"],
-    "regra": "Badges da v2 continuam na tabela badges (a v1 e a v2 seguem lendo). A tela da v3 mostra só os ids desta lista; das antigas, só as de sequência, que têm o mesmo id e a mesma regra.",
-    "missao_com_evidencia": "Missão da v2 com evidência já vira entrega (niveis.json › migracao_v2), então conta para as badges de entregas."
+  {
+   "id": "engenharia",
+   "titulo": "Curso de Engenharia de IA",
+   "badges": [
+    {
+     "id": "engenharia-fase-1",
+     "nome": "Fundamentos de engenharia",
+     "descricao": "Concluiu a fase 1 do Mapa de Engenharia de IA: Fundamentos.",
+     "icone": "cpu",
+     "conta": {
+      "tipo": "fase_engenharia",
+      "fase": 1
+     }
+    },
+    {
+     "id": "engenharia-fase-2",
+     "nome": "Busca em documentos",
+     "descricao": "Concluiu a fase 2 do Mapa de Engenharia de IA: Busca em documentos (RAG).",
+     "icone": "search",
+     "conta": {
+      "tipo": "fase_engenharia",
+      "fase": 2
+     }
+    },
+    {
+     "id": "engenharia-fase-3",
+     "nome": "Agentes",
+     "descricao": "Concluiu a fase 3 do Mapa de Engenharia de IA: Agentes.",
+     "icone": "cog",
+     "conta": {
+      "tipo": "fase_engenharia",
+      "fase": 3
+     }
+    },
+    {
+     "id": "engenharia-fase-4",
+     "nome": "Avaliação e segurança",
+     "descricao": "Concluiu a fase 4 do Mapa de Engenharia de IA: Avaliação e segurança.",
+     "icone": "gauge",
+     "conta": {
+      "tipo": "fase_engenharia",
+      "fase": 4
+     }
+    },
+    {
+     "id": "engenharia-fase-5",
+     "nome": "Em produção",
+     "descricao": "Concluiu a fase 5 do Mapa de Engenharia de IA: Produção.",
+     "icone": "package",
+     "conta": {
+      "tipo": "fase_engenharia",
+      "fase": 5
+     }
+    },
+    {
+     "id": "engenharia-fase-6",
+     "nome": "Fronteira e portfólio",
+     "descricao": "Concluiu a fase 6 do Mapa de Engenharia de IA: Fronteira e portfólio.",
+     "icone": "layers",
+     "conta": {
+      "tipo": "fase_engenharia",
+      "fase": 6
+     }
+    },
+    {
+     "id": "engenharia-fase-7",
+     "nome": "Pronto para a entrevista",
+     "descricao": "Concluiu a fase 7 do Mapa de Engenharia de IA: Entrevista e carreira. (opcional)",
+     "icone": "user-check",
+     "conta": {
+      "tipo": "fase_engenharia",
+      "fase": 7
+     }
+    },
+    {
+     "id": "engenharia-completa",
+     "nome": "Engenharia de IA completa",
+     "descricao": "Concluiu as fases 1 a 6 do Mapa de Engenharia de IA (a 7 é opcional): o curso completo, com certificado.",
+     "icone": "graduation-cap",
+     "conta": {
+      "tipo": "fases_engenharia",
+      "fases": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sequencia",
+   "titulo": "Dias seguidos",
+   "badges": [
+    {
+     "id": "semana-em-chamas",
+     "nome": "Semana em chamas",
+     "descricao": "7 dias seguidos.",
+     "icone": "flame",
+     "conta": {
+      "tipo": "melhor_sequencia",
+      "meta": 7
+     },
+     "id_v2": "semana-em-chamas"
+    },
+    {
+     "id": "mes-de-ferro",
+     "nome": "Mês de ferro",
+     "descricao": "30 dias seguidos.",
+     "icone": "shield",
+     "conta": {
+      "tipo": "melhor_sequencia",
+      "meta": 30
+     },
+     "id_v2": "mes-de-ferro"
+    }
+   ]
   }
+ ],
+ "estado": {
+  "conquistada": "Conquistada em {data}",
+  "falta": "Falta {n} {unidade}",
+  "bloqueada_visual": "Medalha ainda não conquistada aparece em cinza, com o que falta. Nunca escondida."
+ },
+ "ranking": {
+  "titulo": "Ranking",
+  "linha": "Quem mais concluiu etapas, nos mapas e no curso. Nada de pontos.",
+  "abas": [
+   {
+    "id": "etapas",
+    "titulo": "Mais etapas",
+    "ordem": [
+     "etapas",
+     "melhor_sequencia"
+    ],
+    "coluna": "{n} etapas",
+    "desempate": "Empate em etapas: quem tem a maior sequência de dias."
+   }
+  ],
+  "periodos": [
+   {
+    "id": "semana",
+    "titulo": "Esta semana",
+    "regra": "Conta as etapas concluídas de segunda 00h até agora (horário de Brasília)."
+   },
+   {
+    "id": "total",
+    "titulo": "Desde o começo"
+   }
+  ],
+  "sua_posicao": "Você está em {posicao}º de {total}.",
+  "quem_esta_acima": "Faltam {faltam} etapas para passar {nome}.",
+  "vazio": "Ninguém concluiu etapa nesta semana ainda. A sua pode ser a primeira.",
+  "privacidade": "Aparece só o primeiro nome e a inicial do sobrenome. Visitantes sem conta não entram no ranking.",
+  "admin": "A conta de admin não entra no ranking."
+ },
+ "sequencia": {
+  "rotulo": "{n} dias seguidos",
+  "conta_o_dia": "O dia conta quando você conclui uma etapa, um guia ou um projeto.",
+  "escudo": {
+   "nome": "Escudo",
+   "regra": "A cada 7 dias seguidos você ganha 1 escudo (guarda no máximo 2). Se perder um dia, o escudo cobre e a sequência continua.",
+   "rotulo": "{n} escudos guardados",
+   "usado": "Seu escudo cobriu ontem. A sequência continua em {n} dias.",
+   "icone": "shield"
+  },
+  "nao_muda_nivel": "A sequência é hábito. Ela dá medalha, mas não muda o seu nível.",
+  "servidor": "Reaproveita a função registrar_dia() e as colunas streak, melhor_streak, ultimo_dia_streak e escudos da v2."
+ },
+ "onde_aparece": {
+  "menu": "Grupo Você › Conquistas (#/conquistas).",
+  "inicio": "Sequência pequena com o escudo, e a próxima badge mais perto (ex.: 'Falta 1 etapa para Dez etapas').",
+  "seu_nivel": "Atalho 'Ver conquistas' e as badges do nível atual.",
+  "ao_ganhar": "Aviso curto no canto, com o ícone da badge e a frase da descrição."
+ },
+ "migracao_v2": {
+  "manter": [
+   "semana-em-chamas",
+   "mes-de-ferro"
+  ],
+  "regra": "Badges da v2 continuam na tabela badges (a v1 e a v2 seguem lendo). A tela da v3 mostra só os ids desta lista; das antigas, só as de sequência, que têm o mesmo id e a mesma regra.",
+  "missao_com_evidencia": "Missão da v2 com evidência já vira entrega (niveis.json › migracao_v2), então conta para as badges de entregas."
+ }
 }

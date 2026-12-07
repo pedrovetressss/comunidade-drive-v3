@@ -1,8 +1,8 @@
 // Mapas: a lista, a página do mapa e a página da etapa (ARQUITETURA 3.7 e 3.14; layout da C-COPY).
-import { esc, ic, img, v640, src } from '../ui.js?v=202612070920';
-import * as C from '../conta.js?v=202612070920';
-import * as D from '../dados.js?v=202612070920';
-import * as F from './forbia.js?v=202612070920';
+import { esc, ic, img, v640, src, selo } from '../ui.js?v=202612070957';
+import * as C from '../conta.js?v=202612070957';
+import * as D from '../dados.js?v=202612070957';
+import * as F from './forbia.js?v=202612070957';
 
 const feitasDo = (mp) => (mp.etapas || []).filter((e) => C.feito('etapa', e.id)).length;
 const proximaDo = (mp) => (mp.etapas || []).find((e) => !C.feito('etapa', e.id)) || null;
@@ -53,7 +53,7 @@ export async function lista() {
         pe: feitasDo(x) ? `${feitasDo(x)} de ${x.etapas.length} feitas` : 'Ver o mapa', feito: feitasDo(x) === x.etapas.length })).join('')}</div></section>
     <section class="secao"><a class="card largo" href="#/engenharia">
       <div class="midia">${img(eng.capa, v640(eng.capa), eng.titulo)}</div>
-      <div class="largo-corpo"><span class="etiqueta">${esc(eng.selo)}</span><h2>${esc(eng.titulo)}</h2><p class="mudo">${esc(eng.resultado)}</p>
+      <div class="largo-corpo com-carimbo">${selo('Certificado · Curso completo', 'carimbo')}<span class="etiqueta">${esc(eng.selo)} · com certificado</span><h2>${esc(eng.titulo)}</h2><p class="mudo">${esc(eng.resultado)}</p>
       <p class="fraco">${esc(eng.linha)} ${pe.feitas ? `· ${pe.feitas} de ${pe.total} feitas` : ''}</p><span class="item-pe">Ver o mapa ${ic('arrow-right', 'p')}</span></div></a></section>`,
   };
 }
@@ -122,7 +122,7 @@ export async function etapa(mapaId, n) {
       <p>${F.mdl(p.texto)}</p>${!p.prompt ? '' : mostraPP && k + 1 === e.prompt_pronto?.passo ? F.promptRef(p.prompt) : F.prompt({ texto: p.prompt })}
       ${F.comoSaber(p.como_saber)}</div></li>`).join('')}</ol>
     ${F.comoSaber(e.como_saber, 'No fim desta etapa')}
-    ${F.deuCerto({ tipo: 'etapa', ref: e.id, titulo: e.titulo, comEntrega: true })}`;
+    ${F.deuCerto({ tipo: 'etapa', ref: e.id, titulo: e.titulo })}`;
   const rel = await F.relacionados(e.links);
   // a etapa só mostra imagem própria (print, vídeo ou capa dela); repetir a capa do mapa em cada etapa não diz nada
   const fonte = e.midia || e.capa;
@@ -142,7 +142,6 @@ export async function etapa(mapaId, n) {
       ${e.entenda_md ? F.recolhe('Entenda em 1 min', F.mdTexto(e.entenda_md)) : ''}
       ${F.bloco('passo_a_passo', fechado ? F.porta('etapa', e.id) : passos)}
       ${F.praticas(e.boas_praticas)}
-      ${s.has('entrega') && !fechado ? F.bloco('entrega', await F.formEntrega({ refTipo: 'etapa', ref: e.id, pedido: e.entrega.pedido, exemplo: e.entrega.exemplo, tipo: e.entrega.tipo })) : ''}
       ${await F.dicaDe('etapa', e.id)}
       ${e.para_ir_alem || rel ? F.bloco('depois', `${e.para_ir_alem ? `<p class="mudo">${F.mdl(e.para_ir_alem)}</p>` : ''}${rel}`) : ''}
       ${F.aviso()}

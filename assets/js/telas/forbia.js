@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
 // mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612070920';
-import { md } from '../markdown.js?v=202612070920';
-import * as C from '../conta.js?v=202612070920';
-import * as D from '../dados.js?v=202612070920';
-import { celebrar, atualizarSaldo, render } from '../app.js?v=202612070920';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612070957';
+import { md } from '../markdown.js?v=202612070957';
+import * as C from '../conta.js?v=202612070957';
+import * as D from '../dados.js?v=202612070957';
+import { celebrar, atualizarSaldo, render } from '../app.js?v=202612070957';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -12,7 +12,7 @@ const uid = (p) => `${p}-${++seq}`;
 export const TITULOS = {
   progresso: 'Seu progresso', demo: 'Como funciona', prompt_pronto: 'Prompt pronto', faz_por_voce: 'O que faz por você',
   precisa: 'O que você precisa', testes: 'Primeiros testes',
-  passo_a_passo: 'Passo a passo', resultado_esperado: 'Resultado esperado', boas_praticas: 'Boas práticas', entrega: 'Sua entrega',
+  passo_a_passo: 'Passo a passo', resultado_esperado: 'Resultado esperado', boas_praticas: 'Boas práticas', 
   no_fim: 'O que você tem no fim', renda: 'Se quiser vender isso', antes_de_comecar: 'Entenda em 1 min', depois: 'Para ir além',
 };
 
@@ -180,12 +180,12 @@ document.addEventListener('click', async (e) => {
 });
 
 // ---------- Deu certo / travei aqui ----------
-export function deuCerto({ tipo, ref, titulo, comEntrega = false }) {
+export function deuCerto({ tipo, ref, titulo }) {
   const feito = C.feito(tipo, ref);
   const travei = `Travei no conteúdo "${titulo}". O passo em que parei foi: [número e nome do passo]. O que eu fiz: [cole o que você fez]. O que apareceu: [cole a mensagem de erro ou descreva a tela]. Me diga a causa mais provável e UMA correção para eu testar. Depois de eu testar, me diga como conferir se deu certo. Não reescreva tudo do zero.`;
   return `<div class="card deu-certo">
-      <div><b>${feito ? `${ic('circle-check')} Você já concluiu este conteúdo` : 'Chegou ao fim?'}</b><p class="fraco">${comEntrega ? 'Registre a entrega abaixo: ela conta para o seu nível.' : 'Marque como concluído: conta para a sua sequência de dias.'}</p></div>
-      <div class="acoes">${feito || comEntrega ? '' : `<button class="btn" data-concluir-tipo="${tipo}" data-concluir-ref="${esc(ref)}">${ic('check')}Deu certo</button>`}
+      <div><b>${feito ? `${ic('circle-check')} Você já concluiu este conteúdo` : 'Chegou ao fim?'}</b><p class="fraco">Marque como concluído: conta para o seu nível e para a sua sequência de dias.</p></div>
+      <div class="acoes">${feito ? '' : `<button class="btn" data-concluir-tipo="${tipo}" data-concluir-ref="${esc(ref)}">${ic('check')}Deu certo</button>`}
         <button class="btn fantasma" data-travei>${ic('life-buoy')}Travei aqui</button></div></div>
     <div class="card travei" hidden><h3>Travou? Faça assim</h3>
       <ol class="passos-num"><li>Releia o "como saber que deu certo" do passo em que parou: ele diz o que deveria aparecer.</li>
@@ -205,58 +205,6 @@ document.addEventListener('click', async (e) => {
     await celebrar(r);
     render();
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }
-});
-
-// ---------- Entrega (fim da etapa; entrega livre em Seu nível) ----------
-export async function formEntrega({ refTipo, ref, pedido, exemplo, tipo = 'qualquer', titulo = 'Sua entrega' }) {
-  const niv = await D.niveis();
-  const ja = C.E.entregas.filter((x) => x.ref_tipo === refTipo && x.ref === ref);
-  const perguntas = niv.tipos_de_entrega.filter((t) => t.pergunta);
-  const campo = (c, extra = '') => `<div class="campo"><label for="e-${c.id}">${esc(c.rotulo)}</label>${extra}<small>${esc(c.ajuda)}</small></div>`;
-  const cs = Object.fromEntries(niv.entrega.campos.map((c) => [c.id, c]));
-  return `<div class="card entrega" id="form-entrega">
-    ${ja.length ? `<p class="ok-msg">${ic('circle-check')} Você já registrou ${ja.length === 1 ? 'uma entrega' : `${ja.length} entregas`} aqui. Pode registrar outra, se fez algo novo.</p>` : ''}
-    ${pedido ? `<p>${esc(pedido)}</p>` : ''}
-    ${exemplo ? `<div class="exemplo"><b>Exemplo de entrega boa:</b> ${esc(exemplo)}</div>` : ''}
-    <form data-entrega data-ref-tipo="${refTipo}" data-ref="${esc(ref)}" data-tipo="${tipo}" novalidate style="display:grid;gap:14px">
-      ${campo(cs.link, '<input type="url" id="e-link" inputmode="url" placeholder="https://">')}
-      ${campo(cs.print, `<div class="arquivo"><input type="file" id="e-print" accept="image/png,image/jpeg,image/webp"><label for="e-print" class="btn pequeno">${ic('image')}Escolher o print</label><span class="fraco" data-arquivo-nome>Nenhum print escolhido</span></div>`)}
-      ${campo(cs.fiz, '<input type="text" id="e-fiz" maxlength="400">')}
-      ${campo(cs.ia_fez, '<input type="text" id="e-ia_fez" maxlength="400">')}
-      ${campo(cs.conferi, '<input type="text" id="e-conferi" maxlength="400">')}
-      <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px"><legend class="fraco" style="margin-bottom:6px">Marque se for o caso (ajuda a subir de nível):</legend>
-        ${perguntas.map((p) => `<label class="marcar"><input type="checkbox" value="${p.id}" ${p.id === tipo ? 'checked' : ''}>${esc(p.pergunta)}</label>`).join('')}</fieldset>
-      <p class="erro" role="alert" hidden></p>
-      <div class="acoes"><button class="btn acao" type="submit">${ic('send')}Registrar entrega</button><span class="fraco">${esc(niv.entrega.minimo)}</span></div>
-    </form></div>`;
-}
-document.addEventListener('change', (e) => {
-  if (e.target.id !== 'e-print') return;
-  const nome = e.target.closest('.arquivo')?.querySelector('[data-arquivo-nome]');
-  if (nome) nome.textContent = e.target.files[0]?.name || 'Nenhum print escolhido';
-});
-const ORDEM_TIPO = ['ensinar', 'outra_pessoa_usa', 'roda_sozinho', 'qualquer'];
-document.addEventListener('submit', async (e) => {
-  const f = e.target.closest('[data-entrega]');
-  if (!f) return;
-  e.preventDefault();
-  const msg = $('.erro', f);
-  const botao = $('button[type=submit]', f);
-  const v = (id) => ($(`#e-${id}`, f)?.value || '').trim();
-  const marcados = $$('input[type=checkbox]:checked', f).map((x) => x.value);
-  const tipo = ORDEM_TIPO.find((t) => marcados.includes(t)) || 'qualquer';
-  msg.hidden = true; botao.disabled = true;
-  try {
-    const arq = $('#e-print', f).files[0];
-    if (!v('link') && !arq) throw new Error('Falta o link ou o print, e as 3 linhas. É o mínimo para registrar.');
-    if ([v('fiz'), v('ia_fez'), v('conferi')].some((x) => x.length < 3)) throw new Error('Preencha as 3 linhas: o que você fez, o que a IA fez e o que você conferiu.');
-    const print = arq ? await C.enviarPrint(arq) : null;
-    const r = await C.registrarEntrega({ refTipo: f.dataset.refTipo, ref: f.dataset.ref, tipo, link: v('link'), print, fiz: v('fiz'), iaFez: v('ia_fez'), conferi: v('conferi') });
-    const prox = await proximaEtapa();
-    if (!r?.subiu) toast(`Entrega registrada. ${prox ? `Próximo passo: <a href="${prox.href}">${esc(prox.titulo)}</a>.` : ''}`, 'send', 6000);
-    await celebrar(r);
-    render();
-  } catch (erro) { msg.hidden = false; msg.textContent = erro.message; botao.disabled = false; }
 });
 
 // Próxima etapa do mapa da pessoa (Comece aqui primeiro)

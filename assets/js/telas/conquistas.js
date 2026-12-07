@@ -1,18 +1,19 @@
 // Conquistas (ARQUITETURA 3.14, C-GAM): sequência com escudos, badges por grupo e ranking. Nenhuma ação limão.
-import { esc, ic, data, $, $$ } from '../ui.js?v=202612070920';
-import * as C from '../conta.js?v=202612070920';
-import * as D from '../dados.js?v=202612070920';
+import { esc, ic, data, $, $$ } from '../ui.js?v=202612070957';
+import * as C from '../conta.js?v=202612070957';
+import * as D from '../dados.js?v=202612070957';
 
-// Quanto falta para cada badge (o servidor é quem concede; aqui é só para mostrar o caminho)
+// Quanto falta para cada medalha (o servidor é quem concede; aqui é só para mostrar o caminho)
 export async function progressoBadge(b) {
   const ok = C.E.badges.has(b.id);
-  const ent = C.E.entregas;
   const c = b.conta;
-  const etapas = [...C.E.feitos].filter((x) => x.startsWith('etapa:')).length;
-  let atual = 0; let meta = c.meta || 1; let unidade = 'entregas';
-  if (c.tipo === 'entregas') atual = ent.length;
-  else if (c.tipo === 'entregas_do_tipo') { atual = ent.filter((x) => x.tipo === c.entrega_tipo).length; unidade = c.entrega_tipo === 'ensinar' ? 'ajudas' : 'entregas desse tipo'; }
-  else if (c.tipo === 'etapas') { atual = etapas; unidade = 'etapas'; }
+  const etapas = C.etapasFeitas();
+  let atual = 0; let meta = c.meta || 1; let unidade = 'etapas';
+  if (c.tipo === 'nivel') {
+    // Medalha de nível: o caminho são as etapas que faltam para chegar a ele
+    const alvo = (await D.niveis()).niveis[c.meta - 1];
+    meta = alvo.etapas_acumuladas; atual = ok || C.nivelReal() >= c.meta ? meta : etapas;
+  } else if (c.tipo === 'etapas') { atual = etapas; }
   else if (c.tipo === 'melhor_sequencia') { atual = C.E.perfil?.melhor_streak || 0; unidade = 'dias seguidos'; }
   else if (c.tipo === 'mapa') {
     const mp = await D.mapa(c.mapa);
@@ -28,7 +29,7 @@ export async function progressoBadge(b) {
 }
 const faltaTexto = (p) => `Falta ${p.falta} ${p.falta === 1 ? p.unidade.replace(/^(\w+)s(?= |$)/, '$1').replace('seguidos', 'seguido') : p.unidade}`;
 
-// A badge mais perto (Início)
+// A medalha mais perto (Início)
 export async function maisPerto() {
   const conq = await D.conquistas();
   let melhor = null;
@@ -67,15 +68,15 @@ export async function conquistas() {
     titulo: conq.titulo,
     html: `<header class="cab"><h1>${esc(conq.titulo)}</h1><p>${esc(conq.intro)}</p></header>
       <section class="secao">${sequenciaHTML(conq)}</section>
-      <section class="secao"><h2>Badges</h2>${grupos.join('')}</section>
+      <section class="secao"><h2>Medalhas</h2>${grupos.join('')}</section>
       <section class="secao"><h2>${esc(R.titulo)}</h2><p class="mudo">${esc(R.linha)}</p>
         <div class="acoes" style="margin:12px 0">
-          <div class="abas" role="tablist" aria-label="Ranking por">${R.abas.map((a, k) => `<button type="button" role="tab" data-aba="${a.id}" aria-selected="${k === 0}">${esc(a.titulo)}</button>`).join('')}</div>
+          ${R.abas.length > 1 ? `<div class="abas" role="tablist" aria-label="Ranking por">${R.abas.map((a, k) => `<button type="button" role="tab" data-aba="${a.id}" aria-selected="${k === 0}">${esc(a.titulo)}</button>`).join('')}</div>` : ''}
           <div class="abas" role="tablist" aria-label="Período">${R.periodos.map((p, k) => `<button type="button" role="tab" data-periodo="${p.id}" aria-selected="${k === 0}">${esc(p.titulo)}</button>`).join('')}</div></div>
         <div class="card" id="ranking"><div class="carregando"><span class="giro"></span>Carregando</div></div>
         <p class="fraco" style="margin-top:8px">${esc(R.privacidade)} ${esc(R.admin)}</p></section>`,
     montar: async (el) => {
-      let aba = 'entregas'; let periodo = 'semana';
+      let aba = R.abas[0].id; let periodo = 'semana';
       const desenhar = async () => {
         const box = $('#ranking', el);
         box.innerHTML = '<div class="carregando"><span class="giro"></span>Carregando</div>';

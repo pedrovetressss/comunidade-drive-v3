@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612070920';
-import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612070920';
-import * as C from '../conta.js?v=202612070920';
-import * as D from '../dados.js?v=202612070920';
-import { render } from '../app.js?v=202612070920';
-import { linhaNivel } from './nivel.js?v=202612070920';
+import { MARCA } from '../marca.js?v=202612070957';
+import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612070957';
+import * as C from '../conta.js?v=202612070957';
+import * as D from '../dados.js?v=202612070957';
+import { render } from '../app.js?v=202612070957';
+import { linhaNivel } from './nivel.js?v=202612070957';
 import './planos.js'; // botão do pacote de prompts
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -38,7 +38,7 @@ export async function perfil() {
       <section class="secao card pad"><h2>Tema</h2><p class="mudo">Fica salvo neste navegador.</p><div style="margin-top:12px">${temasHTML()}</div></section>
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Plano</h2>
         ${C.pro() ? `<p>${C.admin() ? 'Administrador: tudo liberado.' : `<span class="selo-pro">PRO</span> Seu Pro está ligado.`}</p>
-          <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de nível</a></div>`
+          <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado Método DRIVE</a></div>`
         : `<p>Free · ${C.saldo()} de ${C.E.acessos.limite || 3} conteúdos para abrir hoje.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Seu plano de estudo</h2>
         <p class="mudo">${p.onboarding_ok ? 'Você já respondeu as 5 perguntas. Refaça se o seu objetivo mudou.' : 'Responda as 5 perguntas para ter o seu plano.'}</p>
@@ -90,8 +90,8 @@ export async function voce() {
     titulo: 'Você',
     html: `<header class="cab"><h1>${esc(nome)}</h1><p>Nível ${L.n} · ${esc(L.atual.nome)} · ${esc(L.txt)}</p></header>
       <div style="display:grid;gap:10px">
-        ${item('#/nivel', 'trending-up', 'Seu nível', 'Entregas, o que abre e o que você já fez')}
-        ${item('#/conquistas', 'trophy', 'Conquistas', 'Badges, dias seguidos e ranking')}
+        ${item('#/nivel', 'trending-up', 'Seu nível', 'Seu mapa das fases, os 5 níveis e o certificado')}
+        ${item('#/conquistas', 'trophy', 'Conquistas', 'Medalhas, dias seguidos e ranking')}
         ${C.pro() ? '' : item('#/planos', 'credit-card', 'Planos', `Hoje: ${C.saldo()} de ${C.E.acessos.limite || 3} para abrir`)}
         ${item('#/perfil', 'user', 'Perfil', 'Dados, tema, senha e plano')}
       </div>

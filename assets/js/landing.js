@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612070920';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612070920';
-import * as D from './dados.js?v=202612070920';
+import { MARCA, logoImg } from './marca.js?v=202612070957';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612070957';
+import * as D from './dados.js?v=202612070957';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }) => `<a class="card item" href="app/#/cadastro">
@@ -17,14 +17,14 @@ async function montar() {
   // Cada bloco mostra a coisa de verdade: a capa do mapa, o print do projeto, o mockup do guia, o card da ferramenta…
   const capaDe = (lista, id) => (lista.find((x) => x.id === id || x.slug === id) || lista[0])?.capa;
   $('#lp-dentro').innerHTML = [
-    ['#mapas', capaDe(mapas, 'atendimento-automatico'), 'Mapas', `${mapas.length} mapas e ${nEtapas} etapas de até 20 minutos, cada uma terminando numa entrega.`],
+    ['#mapas', capaDe(mapas, 'atendimento-automatico'), 'Mapas', `${mapas.length} mapas e ${nEtapas} etapas de até 20 minutos, cada uma com um resultado pronto no fim.`],
     ['#projetos', 'assets/midia/capas/telas/lp-projetos.webp', 'Projetos prontos', `${pro.itens.length} sistemas abertos com o prompt de instalação e o que conferir em cada passo.`],
     ['app/#/cadastro', capaDe(gui.guias, 'automatizar-qualquer-processo'), 'Guias', `${gui.guias.length} tarefas avulsas, com o prompt dentro do passo.`],
     ['#aprenda', apr.midia_topo?.src, 'Aprenda em 1 min', `${apr.cards.length} insights: o pedido ruim, o bom e por que funciona.`],
     ['#renda', ren.capa?.src, 'Renda com IA', `${ren.modelos.length} serviços que negócios já pagam, com a faixa de preço e a fonte.`],
     ['#curso', eng.capa, 'Engenharia de IA', `${eng.totais.etapas} etapas em 7 fases. Cada fase abre quando você chega ao nível dela.`],
     ['app/#/cadastro', bib.itens[0]?.midia, 'Biblioteca', `${bib.itens.length} ferramentas abertas, cada uma com o prompt de primeiro uso.`],
-    ['#niveis', niv.niveis[1]?.capa, 'Seu nível', 'Aprendiz, Praticante, Profissional, Especialista e Referência. Sobe com entregas.'],
+    ['#niveis', niv.niveis[1]?.capa, 'Seu nível', 'Aprendiz, Praticante, Profissional, Especialista e Referência. Sobe a cada etapa concluída.'],
   ].map(([h, c, t, l]) => `<a class="card item lp-bloco" href="${h}">${c ? `<div class="midia">${img(c, /\/biblioteca\//.test(c) ? c : v640(c), '')}</div>` : ''}<div class="item-corpo"><h3>${t}</h3><p>${esc(l)}</p></div></a>`).join('');
 
   $('#lp-mapas').innerHTML = mapas.map((x) => card({ capa: x.capa, titulo: x.titulo, linha: x.resultado,
@@ -53,7 +53,7 @@ async function montar() {
   $('#lp-fases').innerHTML = eng.fases.map((f) => `<li><b>${esc(f.nome)}</b><span class="fraco"> · abre no nível ${f.abre_no_nivel} (${esc(f.nome_do_nivel)})</span></li>`).join('');
 
   $('#lp-niveis').innerHTML = niv.niveis.map((x) => `<div class="card degrau"><div class="midia">${img(v640(x.capa), null, `Nível ${x.n}: ${x.nome}`)}</div>
-    <b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small><small><b>Prova:</b> ${esc(D.provaDe(niv, x))}</small><small class="fraco">${x.entregas_acumuladas ? `${x.entregas_acumuladas} entregas no total` : 'Onde todo mundo começa'}</small></div>`).join('');
+    <b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small><small><b>Para chegar:</b> ${esc(D.provaDe(niv, x))}</small></div>`).join('');
 
   if (cas.casos.length) {
     $('#casos').hidden = false;
@@ -75,7 +75,7 @@ async function montar() {
 
   const extras = [
     { p: 'Preciso saber programar?', r: 'Não. Os mapas de negócio usam o Claude, o ChatGPT ou o Gemini no plano grátis. Só o Mapa de Engenharia de IA pede noções de programação, e a etapa 0 dele ensina o básico.' },
-    { p: 'Quanto tempo leva?', r: 'Cada etapa leva até 20 minutos e termina numa entrega. Um mapa inteiro leva de 1 a 3 horas de mão na massa, no seu ritmo.' },
+    { p: 'Quanto tempo leva?', r: 'Cada etapa leva até 20 minutos e termina com um resultado pronto. Um mapa inteiro leva de 1 a 3 horas de mão na massa, no seu ritmo.' },
     { p: 'Vocês prometem renda?', r: 'Não. Renda com IA mostra o que o mercado cobra hoje por cada serviço, com fonte e data. Quanto você ganha depende do que você faz.' },
   ];
   $('#lp-perguntas').innerHTML = [...extras, ...pla.perguntas].map((x) => `<details><summary>${esc(x.p)}${ic('chevron-down')}</summary><p>${esc(x.r)}</p></details>`).join('');

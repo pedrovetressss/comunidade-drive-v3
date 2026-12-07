@@ -11,7 +11,7 @@
  "credito": "Baseado no AI Engineering Roadmap da CampusX",
  "trava": {
   "regra": "Uma fase abre só pelo nível (item 15b). A ordem das fases é recomendação, sem trava.",
-  "texto": "Abre quando você for {nivel}. Faltam {faltam} entregas.",
+  "texto": "Abre quando você for {nivel}. Faltam {faltam} etapas.",
   "link": "#/nivel",
   "link_texto": "Ver seu nível",
   "admin": "Admin vê todas as fases abertas e pode usar \"Ver como nível\"."
