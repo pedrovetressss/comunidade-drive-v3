@@ -92,8 +92,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img, video { max-width: 100%; display: block; }
-a { color: var(--link); text-decoration: none; text-underline-offset: 3px; }
-a:hover { text-decoration: underline; }
+a { color: var(--link); text-decoration: none; }
+/* Pedido do Pedro: nada sublinhado no site, nem no hover */
+a, a:hover, a:focus, u, ins { text-decoration: none !important; }
 h1, h2, h3, h4 { font-family: var(--drive-font-display); letter-spacing: -.015em; margin: 0; color: var(--texto); }
 h1 { font-weight: 800; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.375rem); line-height: 1.08; }
 h2 { font-weight: 800; font-size: 1.375rem; line-height: 1.2; }
@@ -283,7 +284,7 @@ hr { border: 0; border-top: 1px solid var(--borda); margin: 32px 0; }
 .fb-indice li { margin: 0; padding-left: 4px; }
 .fb-indice li::marker { color: var(--texto-3); font-weight: 500; }
 .fb-indice a { color: var(--texto); font-weight: 700; text-decoration: none; }
-.fb-indice a:hover { text-decoration: underline; }
+.fb-indice a:hover { color: var(--fb-forte, var(--texto)); }
 .indice-movel { display: block; }
 .bloco { margin-top: 52px; scroll-margin-top: 24px; }
 .bloco > h2 { font-size: clamp(1.5rem, 1.3rem + .6vw, 1.75rem); margin-bottom: 14px; }

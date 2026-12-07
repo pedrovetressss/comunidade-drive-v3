@@ -29,7 +29,7 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 .lp-sub { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.55; color: #f1e9ff; max-width: 34em; text-wrap: pretty; }
 .lp-heroi .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
 .lp-heroi .fraco { color: #dccbfb; font-size: 1rem; }
-.lp-heroi .fraco a { color: #fff; font-weight: 700; text-underline-offset: 3px; }
+.lp-heroi .fraco a { color: #fff; font-weight: 700; }
 /* Botões em pílula, como os da LP 2P */
 .lp-pilula { border-radius: 999px; padding: 10px 22px; font-weight: 700; }
 .lp-pilula.grande { min-height: 58px; padding: 15px 30px; font-size: 1.0625rem; }

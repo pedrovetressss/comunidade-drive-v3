@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
 // mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js';
-import { md } from '../markdown.js';
-import * as C from '../conta.js';
-import * as D from '../dados.js';
-import { celebrar, atualizarSaldo, render } from '../app.js';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612070603';
+import { md } from '../markdown.js?v=202612070603';
+import * as C from '../conta.js?v=202612070603';
+import * as D from '../dados.js?v=202612070603';
+import { celebrar, atualizarSaldo, render } from '../app.js?v=202612070603';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
