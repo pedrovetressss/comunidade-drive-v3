@@ -32,7 +32,8 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 .lp-heroi-texto { display: grid; gap: 32px; justify-items: start; max-width: 650px; }
 /* título 4px maior: a coluna alarga para ele continuar em 4 linhas; o parágrafo mantém a largura de antes */
 .lp-heroi .lp-sub { max-width: 600px; }
-.lp-heroi h1 { font-size: clamp(2.75rem, calc(4.1vw + 4px), calc(3.625rem + 4px)); line-height: 1.02; letter-spacing: -.025em; color: #fff; text-wrap: pretty; text-shadow: 0 2px 24px rgba(20, 0, 50, .35); }
+/* entrelinha 0,95: com a Bricolage (maiúscula mais baixa) dá o mesmo espaço visual entre linhas da referência (Geist com 1,0) */
+.lp-heroi h1 { font-size: clamp(calc(2.75rem + 3px), calc(4.1vw + 7px), calc(3.625rem + 7px)); line-height: .95; letter-spacing: -.025em; color: #fff; text-wrap: pretty; text-shadow: 0 2px 24px rgba(20, 0, 50, .35); }
 .lp-sub { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.6; color: #f1e9ff; max-width: 34em; text-wrap: pretty; }
 .lp-heroi .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
 .lp-heroi .fraco { color: #dccbfb; font-size: 1rem; margin-top: -16px; }
@@ -92,7 +93,7 @@ html:has(body.lp) { scroll-padding-top: 84px; }
   .lp-heroi-texto { gap: 18px; }
   .lp-heroi .acoes { margin-top: 6px; }
   .lp-heroi .fraco { margin-top: 0; }
-  .lp-heroi h1 { font-size: 2.5rem; }
+  .lp-heroi h1 { font-size: 2.5rem; line-height: 1.02; }
   .lp-sub { font-size: 1.0625rem; }
   .lp-heroi .acoes { width: 100%; flex-wrap: nowrap; gap: 10px; }
   .lp-heroi .acoes .lp-pilula { flex: 1 1 auto; white-space: nowrap; }
