@@ -1,7 +1,7 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card, Ruim × Bom lado a lado e "por que funciona".
 // Desktop: 1 card por linha até 960 px. Celular: abas Ruim | Bom.
-import { esc, ic, img, $$ } from '../ui.js?v=202612072200';
-import * as D from '../dados.js?v=202612072200';
+import { esc, ic, img, $$ } from '../ui.js?v=202612072300';
+import * as D from '../dados.js?v=202612072300';
 
 export function cardInsight(c, { curto = false } = {}) {
   const id = `i-${c.id}`;

@@ -1,8 +1,8 @@
 // Mapas: a lista, a página do mapa e a página da etapa (ARQUITETURA 3.7 e 3.14; layout da C-COPY).
-import { esc, ic, img, v640, src } from '../ui.js?v=202612072200';
-import * as C from '../conta.js?v=202612072200';
-import * as D from '../dados.js?v=202612072200';
-import * as F from './forbia.js?v=202612072200';
+import { esc, ic, img, v640, src } from '../ui.js?v=202612072300';
+import * as C from '../conta.js?v=202612072300';
+import * as D from '../dados.js?v=202612072300';
+import * as F from './forbia.js?v=202612072300';
 
 const feitasDo = (mp) => (mp.etapas || []).filter((e) => C.feito('etapa', e.id)).length;
 const proximaDo = (mp) => (mp.etapas || []).find((e) => !C.feito('etapa', e.id)) || null;
