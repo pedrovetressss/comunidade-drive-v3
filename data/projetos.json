@@ -50,7 +50,6 @@
     }
    ],
    "precisa": "Um computador com Node.js 20.9 ou mais novo, uma TV Box ou TV Android e os dois na mesma rede Wi-Fi. Não tem custo.",
-   "tempo": "30 min",
    "primeiro_passo": {
     "rotulo": "Copiar",
     "prompt": "Instale o Painel Digital (https://github.com/matheusmongarde/painel) neste computador. Siga o README: clone o repositório, rode o instalador do meu sistema (install.bat no Windows, install.sh no Mac/Linux) e inicie o painel. Confira cada passo pela mensagem esperada (\"Instalação concluída.\" e o painel abrindo em http://localhost:3000). Depois me explique como instalar o app na TV e parear pelo código de 6 dígitos. Não abra a porta 3000 para a internet.",
@@ -179,7 +178,6 @@
     }
    ],
    "precisa": "Node.js 22.13 ou mais novo (ou Docker) e a chave Pix da clínica. WhatsApp e IA são opcionais e pagos ao provedor que você escolher, com teto de gasto configurável.",
-   "tempo": "30 min",
    "primeiro_passo": {
     "rotulo": "Copiar",
     "prompt": "Instale o Pulso (https://github.com/matheusmongarde/pulse) neste computador. Siga o README: clone, rode o instalador do meu sistema (instalar.ps1 no Windows, instalar.sh no Mac/Linux) e inicie com npm start. Confira que aparece \"Pronto! Inicie com: npm start\" e que http://127.0.0.1:4320/admin abre. Antes de criar a conta, me mostre o modo demonstração (/admin?demo). Não publique a pasta data/ nem coloque chave de API em arquivo que vá para o GitHub.",
@@ -297,7 +295,6 @@
     }
    ],
    "precisa": "Claude Code, Node 18 ou mais novo e o ffmpeg. Os comandos do repositório são de Mac; no Windows, peça ao Claude Code para adaptar. Grátis, fora o uso do seu plano do Claude.",
-   "tempo": "30 min",
    "primeiro_passo": {
     "rotulo": "Copiar",
     "prompt": "Instale a skill Scroll Video (https://github.com/matheusmongarde/scroll-video) no meu Claude Code. Clone o repositório, copie a pasta skills/scroll-video para a minha pasta de skills do Claude Code (~/.claude/skills/) e confira se o ffmpeg está instalado; se não estiver, me diga como instalar no meu sistema. Depois rode /scroll-video para montar uma landing de [o que você vende] com [o seu vídeo ou um do Pexels], e abra a página no navegador.",
@@ -396,7 +393,6 @@
     }
    ],
    "precisa": "Node.js 20.19 ou mais novo. Banco local já vem pronto. WhatsApp, busca, IA, e-mail e cobrança são opcionais, com as suas contas; vários têm opção grátis.",
-   "tempo": "30 min",
    "primeiro_passo": {
     "rotulo": "Copiar",
     "prompt": "Instale o Garimpo (https://github.com/matheusmongarde/garimpo) neste computador seguindo o README: clone, npm install, npm run setup (escolha o banco local SQLite) e npm run tudo. Confira que o setup termina com \"Tudo pronto.\" e que http://localhost:3000 abre a tela de criar conta. Ligue o modo teste do WhatsApp antes de qualquer envio e não mande mensagem para ninguém sem eu aprovar.",
@@ -495,7 +491,6 @@
     }
    ],
    "precisa": "Node.js 22.13 ou mais novo (o instalador cuida disso) ou Docker. WhatsApp, IA, Google Agenda e Pix são opcionais; IA e API da Meta são pagas ao provedor.",
-   "tempo": "30 min",
    "primeiro_passo": {
     "rotulo": "Copiar",
     "prompt": "Instale o ZapFlow (https://github.com/matheusmongarde/zapflow) neste computador. Siga o README: clone, rode o instalador do meu sistema (instalar.ps1 no Windows, instalar.sh no Mac/Linux) e inicie com npm start. Confira que aparece \"OK ZapFlow instalado.\" e que http://127.0.0.1:4180 abre o cadastro. Para o WhatsApp, use um número secundário pelo QR só para teste e não ligue disparo em massa.",
@@ -603,7 +598,6 @@
     }
    ],
    "precisa": "Node.js 22.5 ou mais novo, as suas contas de afiliado e uma máquina ligada para o WhatsApp. Telegram e Buffer são opcionais. Grátis.",
-   "tempo": "30 min",
    "primeiro_passo": {
     "rotulo": "Copiar",
     "prompt": "Instale o Pega Oferta (https://github.com/matheusmongarde/pega-oferta) neste computador seguindo o README: clone e rode o instalador do meu sistema (instalar.bat no Windows, instalar.sh no Mac/Linux). Confira que ele abre sozinho http://localhost:3000/instalar. Me guie no assistente (WhatsApp, tags de afiliado, fontes) e deixe o modo teste ligado: nada é enviado de verdade até eu mandar.",
@@ -720,7 +714,6 @@
     }
    ],
    "precisa": "Node.js 20.19 ou mais novo e uma chave de IA sua (Claude, OpenAI, Gemini, DeepSeek, xAI ou OpenRouter), paga ao provedor. O sistema é grátis.",
-   "tempo": "30 min",
    "primeiro_passo": {
     "rotulo": "Copiar",
     "prompt": "Instale a Central (https://github.com/matheusmongarde/central) neste computador seguindo o README: clone, npm install, npm run setup (escolha o banco local SQLite e aceite instalar o Rastro) e npm run tudo. Confira que o setup termina com \"Tudo pronto.\" e que http://localhost:3000 abre a tela de criar conta. Me guie no onboarding e me peça a chave de IA só na hora de colar no painel, nunca em arquivo.",
@@ -820,7 +813,6 @@
     }
    ],
    "precisa": "Um agente que leia arquivos (Claude Code, Codex, Cursor ou OpenBot). Não tem código para instalar: são 8 arquivos de texto. Uns 3 minutos.",
-   "tempo": "15 min",
    "primeiro_passo": {
     "rotulo": "Copiar",
     "prompt": "Instale a skill de prospecção (https://github.com/matheusmongarde/skill-prospeccao) no meu agente: clone o repositório e copie a pasta skills/ para a minha pasta de skills. Confira que as skills 01-prospeccao-fria até 08-arquitetura-operacao-24-7 aparecem. Depois me entreviste para preencher o bloco de configuração da skill 06 (minha oferta, ticket, canais, nichos, região bloqueada e limites diários). Toda primeira mensagem passa por mim antes de sair.",
@@ -905,7 +897,6 @@
     }
    ],
    "precisa": "Node 18 ou mais novo e o Claude Code ou o Codex. Editar é grátis; pedidos à IA gastam do seu plano.",
-   "tempo": "15 min",
    "primeiro_passo": {
     "rotulo": "Copiar",
     "prompt": "Instale o PageCraft (https://github.com/matheusmongarde/pagecraft) neste computador: clone o repositório e rode node scripts/install-skill.mjs. Confira que aparece \"PageCraft instalado:\" e \"Use: Claude Code → /pagecraft\". Depois abra a minha página [caminho do arquivo .html] com /pagecraft e me mostre onde fica o botão Salvar e o histórico.",
@@ -1014,7 +1005,6 @@
     }
    ],
    "precisa": "Node.js 18 ou mais novo e o Claude Code (ou Codex/Cursor apontando para o SKILL.md). Fotos do Pexels saem sem chave.",
-   "tempo": "20 min",
    "primeiro_passo": {
     "rotulo": "Copiar",
     "prompt": "Instale o Chicote (https://github.com/matheusmongarde/chicote) no meu Claude Code seguindo o README: clone, npm install e npm run instalar. Confira que aparece \"Pronto. Abra uma conversa nova no Claude Code\". Depois rode npm run teste e me mostre a nota dos 3 exemplos. Por fim, me pergunte a história do meu negócio (nicho, público, o que conta como venda, provas reais) para eu usar o /chicote.",
@@ -1124,7 +1114,6 @@
     }
    ],
    "precisa": "Um agente (Claude Code, Codex, Cursor, Windsurf, Gemini CLI) e Node 18 ou mais novo para os scripts. Sem npm install.",
-   "tempo": "15 min",
    "primeiro_passo": {
     "rotulo": "Copiar",
     "prompt": "Instale a skill Cara Própria (https://github.com/matheusmongarde/cara-propria) no meu agente: clone o repositório e ligue na minha pasta de skills (no Claude Code, ~/.claude/skills/cara-propria; no Windows, faça o equivalente ao comando ln -s do README). Depois rode node scripts/varredura.mjs no meu projeto [pasta] e me mostre o que denuncia cara de IA. Por fim, use /cara-propria para escrever o DESIGN.md do projeto a partir do código.",

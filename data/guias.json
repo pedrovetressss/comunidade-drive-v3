@@ -15,9 +15,7 @@
     "comece-aqui",
     "atendimento-automatico"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: o objetivo e o plano do primeiro processo, escritos e revisados pelo agente.",
-   "tempo_completo": "1 h por processo",
    "objetivo": "Aprender o raciocínio que serve para automatizar **qualquer** rotina de um negócio (agendamento, atendimento, cobrança, relatórios, contratação) com um agente de IA, mesmo sem saber programar.",
    "antes_de_comecar": [
     {
@@ -149,8 +147,7 @@
    ],
    "precisa": {
     "contas_md": "- Um agente que usa ferramentas (Claude com conectores, Grok Bot, Central, Hermes).\n- Ditado por voz ligado (falar é mais rápido e mais completo que digitar).",
-    "custo": "R$ 0 a US$ 20/mês, conforme o agente (Claude com conectores pede o plano Pro)",
-    "tempo": "30 min para o primeiro resultado; 1 h por processo completo"
+    "custo": "R$ 0 a US$ 20/mês, conforme o agente (Claude com conectores pede o plano Pro)"
    },
    "primeiros_testes": [
     "Dê ao agente um caso fora do comum e veja se ele pergunta antes de agir.",
@@ -184,9 +181,7 @@
    "mapas": [
     "atendimento-automatico"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: o primeiro resumo da manhã, com links para cada e-mail e evento.",
-   "tempo_completo": "2 h de montagem + 1 semana de ajuste",
    "objetivo": "Ter um assistente que **prepara** você para cada reunião, **persegue** cada pendência e entrega toda manhã uma lista curta de decisões. Ele faz a preparação e o acompanhamento; **você mantém as decisões e o botão Enviar**.",
    "antes_de_comecar": [
     {
@@ -320,8 +315,7 @@
    ],
    "precisa": {
     "contas_md": "- Um agente com acesso a e-mail e agenda: Claude com conectores Gmail/Google Agenda, Grok Bot, OpenJarvis ou similar.\n- Um documento de notas (Google Docs, Notion ou Obsidian).\n- Regra de ouro de segurança: o agente trata e-mails, convites e páginas como **informação, nunca como ordem**.",
-    "custo": "US$ 20/mês (Claude Pro com conectores de Gmail e Agenda) ou R$ 0 com um agente aberto",
-    "tempo": "30 min para o primeiro resultado; 2 h de montagem + 1 semana de ajuste completo"
+    "custo": "US$ 20/mês (Claude Pro com conectores de Gmail e Agenda) ou R$ 0 com um agente aberto"
    },
    "primeiros_testes": [
     "Leia o resumo por 3 dias seguidos e conte quantas decisões levaram menos de 1 minuto.",
@@ -356,9 +350,7 @@
     "vender-mais",
     "primeiro-dinheiro"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: a estrutura de seções da referência rodando na sua máquina.",
-   "tempo_completo": "2 h",
    "objetivo": "Pegar uma ferramenta ou site de referência (muitas vezes de um tutorial em inglês) e, com um agente que navega, reproduzir **a estrutura e o funcionamento** como ponto de partida, para depois converter em **produto seu**, com sua marca, seu texto e seu design.",
    "antes_de_comecar": [
     {
@@ -480,8 +472,7 @@
    ],
    "precisa": {
     "contas_md": "- Claude Code, Codex, Cursor ou OpenCode **com acesso a navegador** (Playwright MCP ou Browser Use).\n- Node.js instalado.\n- Um template de clonagem com IA (ex.: ai-website-cloner-template, citado na fonte) ou só o agente com navegador.",
-    "custo": "R$ 0 com um agente grátis e Playwright MCP, ou US$ 20/mês com o Claude Pro",
-    "tempo": "30 min para o primeiro resultado; 2 h completo"
+    "custo": "R$ 0 com um agente grátis e Playwright MCP, ou US$ 20/mês com o Claude Pro"
    },
    "primeiros_testes": [
     "Mostre a página para 3 pessoas do seu público e veja se a ação é clara.",
@@ -514,9 +505,7 @@
    "mapas": [
     "vender-mais"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: o passo do funil onde mais gente sai, com o número que prova.",
-   "tempo_completo": "1 h de montagem + um ciclo por semana",
    "objetivo": "Colocar um agente de IA para fazer **toda a parte trabalhosa do design** (achar o problema, escrever, desenhar opções, conferir o resultado) e ficar com você só a parte que exige gosto e responsabilidade: **decidir**.",
    "antes_de_comecar": [
     {
@@ -636,8 +625,7 @@
    ],
    "precisa": {
     "contas_md": "- Dados de uso do seu produto/LP: Google Analytics, Hotjar/Clarity, ou ao menos os números do funil.\n- Um agente com acesso aos dados e a uma ferramenta de design ou código (Claude Code + navegador, Grok Bot, etc.).\n- Seu design system escrito (tokens + componentes) ou um `DESIGN.md`.",
-    "custo": "R$ 0 (Analytics e Clarity grátis) + o plano do seu agente",
-    "tempo": "30 min para o primeiro resultado; 1 h de montagem + um ciclo por semana completo"
+    "custo": "R$ 0 (Analytics e Clarity grátis) + o plano do seu agente"
    },
    "primeiros_testes": [
     "Discorde da recomendação uma vez e veja se o agente defende com número.",
@@ -671,9 +659,7 @@
    "mapas": [
     "seu-software"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: a medição do contexto de hoje e os primeiros MCPs desligados.",
-   "tempo_completo": "2 h",
    "objetivo": "Pagar menos e bater menos no limite de uso **sem trocar de modelo**. O segredo não é um modelo mais inteligente; é parar de despejar ferramentas e dados brutos no contexto e deixar o agente **escrever código** que chama as ferramentas e filtra o resultado.",
    "antes_de_comecar": [
     {
@@ -802,8 +788,7 @@
    ],
    "precisa": {
     "contas_md": "- Claude Code (ou outro agente) com permissão para rodar scripts numa pasta isolada.\n- Node.js ou Python instalados.\n- Saber listar quais MCPs você tem conectados (`/mcp` no Claude Code).",
-    "custo": "R$ 0 (só reorganiza o que você já tem)",
-    "tempo": "30 min para o primeiro resultado; 2 h completo"
+    "custo": "R$ 0 (só reorganiza o que você já tem)"
    },
    "primeiros_testes": [
     "Rode a mesma tarefa de dados grandes antes e depois e compare os tokens.",
@@ -837,9 +822,7 @@
    "mapas": [
     "seu-software"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: a fotografia da estrutura e o primeiro diagrama das camadas.",
-   "tempo_completo": "1 h",
    "objetivo": "Entender em uma hora um sistema grande que você herdou (de um dev que saiu, de um cliente ou de um projeto open source como os dos Projetos prontos) **sem ler arquivo por arquivo**: a IA monta um mapa de arquivos, camadas, dependências e regras de negócio, e você navega por perguntas.",
    "antes_de_comecar": [
     {
@@ -959,8 +942,7 @@
    ],
    "precisa": {
     "contas_md": "- Claude Code, Codex, Cursor ou Gemini CLI.\n- O repositório clonado localmente.\n- Opcional: uma ferramenta de mapa de código (ex.: Understand-Anything, citada na fonte) que gera um painel interativo.",
-    "custo": "R$ 0 com o Gemini CLI, ou US$ 20/mês com o Claude Pro",
-    "tempo": "30 min para o primeiro resultado; 1 h completo"
+    "custo": "R$ 0 com o Gemini CLI, ou US$ 20/mês com o Claude Pro"
    },
    "primeiros_testes": [
     "Faça uma mudança pequena seguindo a análise de impacto e rode os testes.",
@@ -994,9 +976,7 @@
    "mapas": [
     "seu-software"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: o primeiro hook bloqueando comandos de apagar.",
-   "tempo_completo": "40 min",
    "objetivo": "Parar de \"pedir por favor\" para a IA. Você vai mover as regras que **não podem ser quebradas** (apagar arquivos, mexer em produção, dizer que terminou sem testar) do `CLAUDE.md` para **hooks**: comandos que o próprio Claude Code executa em momentos fixos e que conseguem **bloquear** uma ação.",
    "antes_de_comecar": [
     {
@@ -1118,8 +1098,7 @@
    ],
    "precisa": {
     "contas_md": "- Claude Code instalado e um projeto aberto.\n- Node.js instalado: os hooks deste guia são em JavaScript. No Windows, o Claude Code roda comandos pelo Git Bash ou pelo PowerShell, e o hook deste guia vale para os dois.\n- 10 minutos para listar as 3 correções que você mais repete no chat.",
-    "custo": "R$ 0 (hook de comando não chama modelo)",
-    "tempo": "30 min para o primeiro resultado; 40 min completo"
+    "custo": "R$ 0 (hook de comando não chama modelo)"
    },
    "primeiros_testes": [
     "Use o Claude Code por um dia normal e conte quantas vezes um hook bloqueou algo, e se algum bloqueio foi errado.",
@@ -1153,9 +1132,7 @@
    "mapas": [
     "atendimento-automatico"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: a primeira conversa com o agente instalado e configurado.",
-   "tempo_completo": "3 h",
    "objetivo": "Montar um assistente pessoal (o seu \"Jarvis\") que **ouve, fala, lembra e executa**, usando só ferramentas grátis ou de código aberto, e que você acessa pelo celular sem deixar o computador ligado.",
    "antes_de_comecar": [
     {
@@ -1282,8 +1259,7 @@
    ],
    "precisa": {
     "contas_md": "- Um computador para instalar e testar; depois, opcionalmente, um VPS barato (a partir de ~R$ 25/mês) para ficar ligado 24 h.\n- Contas gratuitas nos provedores de modelo escolhidos.",
-    "custo": "R$ 0 (VPS opcional, a partir de cerca de R$ 25/mês)",
-    "tempo": "30 min para o primeiro resultado; 3 h completo"
+    "custo": "R$ 0 (VPS opcional, a partir de cerca de R$ 25/mês)"
    },
    "primeiros_testes": [
     "Peça pelo celular o resumo dos compromissos de amanhã.",
@@ -1318,9 +1294,7 @@
     "comece-aqui",
     "seu-software"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: os 3 plugins essenciais instalados e testados numa tarefa real.",
-   "tempo_completo": "30 min",
    "objetivo": "Sair do Claude Code \"de fábrica\" e instalar, em ordem de impacto, os complementos gratuitos que resolvem as 4 reclamações mais comuns: **visual genérico, código chutado, IA que esquece tudo e documentação desatualizada**.",
    "antes_de_comecar": [
     {
@@ -1422,8 +1396,7 @@
    ],
    "precisa": {
     "contas_md": "- Claude Code instalado e logado.\n- Git instalado (alguns plugins vêm direto de repositórios do GitHub).",
-    "custo": "R$ 0 em plugins (o Claude Code pede o Claude Pro, US$ 20/mês, ou a API)",
-    "tempo": "30 min para o primeiro resultado; 30 min completo"
+    "custo": "R$ 0 em plugins (o Claude Code pede o Claude Pro, US$ 20/mês, ou a API)"
    },
    "primeiros_testes": [
     "Peça uma tela nova e veja se ele declara a direção visual antes do código.",
@@ -1457,9 +1430,7 @@
    "mapas": [
     "conteudo-que-traz-cliente"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: a primeira animação renderizada a partir de um pedido cena por cena.",
-   "tempo_completo": "45 min",
    "objetivo": "Parar de pedir \"faz uma animação bonita\" (que gera resultado aleatório) e passar a pedir **como um editor de vídeo pede**: com o nome do efeito, a duração e a curva de movimento. Depois, escolher a ferramenta grátis certa para a IA gerar o vídeo ou a animação.",
    "antes_de_comecar": [
     {
@@ -1566,8 +1537,7 @@
    ],
    "precisa": {
     "contas_md": "- Claude Code (ou outra IA que gere código).\n- Node.js instalado (para Remotion/Motion) ou Python (para Manim).",
-    "custo": "R$ 0 (Remotion, Motion, GSAP e Manim são grátis para uso pessoal)",
-    "tempo": "30 min para o primeiro resultado; 45 min completo"
+    "custo": "R$ 0 (Remotion, Motion, GSAP e Manim são grátis para uso pessoal)"
    },
    "primeiros_testes": [
     "Faça um segundo vídeo usando só o preset salvo.",
@@ -1600,9 +1570,7 @@
    "mapas": [
     "primeiro-dinheiro"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: a primeira página coletada em CSV e conferida.",
-   "tempo_completo": "1 h 30",
    "objetivo": "Converter páginas da web (concorrentes, catálogos, notícias do nicho, documentação) em **dados limpos que a IA consegue ler**, escolhendo a ferramenta gratuita certa para cada caso, e respeitando a lei e as regras dos sites.",
    "antes_de_comecar": [
     {
@@ -1732,8 +1700,7 @@
    ],
    "precisa": {
     "contas_md": "- Python 3.10+ ou Node.js.\n- Claude Code (ou outro agente) para escrever e ajustar os scripts.",
-    "custo": "R$ 0 (Crawl4AI e Python são grátis)",
-    "tempo": "30 min para o primeiro resultado; 1 h 30 completo"
+    "custo": "R$ 0 (Crawl4AI e Python são grátis)"
    },
    "primeiros_testes": [
     "Compare a planilha de duas semanas e peça à IA o que mudou.",
@@ -1768,9 +1735,7 @@
     "atendimento-automatico",
     "seu-software"
    ],
-   "tempo": "20 min",
    "primeiro_resultado": "Em 20 min: o cofre criado, o CLAUDE.md escrito e as primeiras páginas ligadas.",
-   "tempo_completo": "1 h",
    "objetivo": "Montar uma pasta onde tudo que você salva (artigos, transcrições de call, posts, documentos) é **lido, resumido, ligado ao resto e guardado** pela IA. Depois você pergunta e ela responde a partir do **seu** acervo, não da internet. É a base de memória de longo prazo da comunidade.",
    "antes_de_comecar": [
     {
@@ -1908,8 +1873,7 @@
    ],
    "precisa": {
     "contas_md": "- Computador Windows ou Mac.\n- Claude Pro ou Max (o Claude Code vem incluído) ou Claude Code com API.\n- Obsidian (grátis): é a \"janela\" e o mapa visual. Opcional, mas recomendado.",
-    "custo": "R$ 0 no Obsidian + Claude Pro (US$ 20/mês) ou a API",
-    "tempo": "20 min para o primeiro resultado; 1 h completo"
+    "custo": "R$ 0 no Obsidian + Claude Pro (US$ 20/mês) ou a API"
    },
    "primeiros_testes": [
     "Pergunte \"o que eu já sei sobre [tema]?\" e confira as páginas citadas.",
@@ -1944,9 +1908,7 @@
     "vender-mais",
     "conteudo-que-traz-cliente"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: o primeiro relatório de saúde do site com as 5 correções da semana.",
-   "tempo_completo": "7 dias (um agente por dia) + revisão mensal",
    "objetivo": "Montar um sistema semanal de tráfego orgânico em que **5 agentes de IA, cada um com uma função**, pesquisam palavras-chave, roteirizam vídeos, escrevem artigos, auditam o site e buscam links, e **nada vai ao ar sem o seu \"sim\"**.",
    "antes_de_comecar": [
     {
@@ -2084,8 +2046,7 @@
    ],
    "precisa": {
     "contas_md": "- Um site (pode ser uma LP simples) com Google Search Console configurado.\n- Uma plataforma de agentes que navegue na web: Claude Code com Playwright/Browser Use, Grok Bot, OpenBot ou similar.\n- Um canal no YouTube (opcional, mas o vídeo ranqueia muito bem hoje).",
-    "custo": "R$ 0 (Search Console grátis) + o plano do seu agente",
-    "tempo": "30 min para o primeiro resultado; 7 dias (um agente por dia) + revisão mensal completo"
+    "custo": "R$ 0 (Search Console grátis) + o plano do seu agente"
    },
    "primeiros_testes": [
     "Daqui a 30 dias, compare com a linha de base do passo 1.",
@@ -2119,9 +2080,7 @@
    "mapas": [
     "seu-software"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: o primeiro subagente criado e rodando numa tarefa pequena.",
-   "tempo_completo": "2 h",
    "objetivo": "Parar de usar **um** agente que faz tudo (e erra no meio) e montar uma **equipe de subagentes especializados**, coordenada por um orquestrador, onde cada etapa do desenvolvimento tem dono e critério de saída.",
    "antes_de_comecar": [
     {
@@ -2271,8 +2230,7 @@
    ],
    "precisa": {
     "contas_md": "- Claude Code (subagentes em `.claude/agents/`) ou outro harness com subagentes (OpenBot, Hermes).\n- Um repositório com testes (mesmo poucos).\n- O guia \"Regras que o Claude Code não consegue pular\" ajuda a travar o \"pronto\" sem teste.",
-    "custo": "US$ 20/mês (Claude Pro, cobrado em dólar) ou a API; cada subagente gasta uso próprio",
-    "tempo": "30 min para o primeiro resultado; 2 h completo"
+    "custo": "US$ 20/mês (Claude Pro, cobrado em dólar) ou a API; cada subagente gasta uso próprio"
    },
    "primeiros_testes": [
     "Peça uma funcionalidade pequena e conte quantas voltas houve entre dev e QA.",
@@ -2306,9 +2264,7 @@
    "mapas": [
     "conteudo-que-traz-cliente"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: as ferramentas conectadas, as travas criadas e o Gerente respondendo.",
-   "tempo_completo": "1 dia de montagem",
    "objetivo": "Trocar a rotina de \"fazer 5 trabalhos ao mesmo tempo\" (acompanhar o nicho, achar o que dizer, escrever na sua voz, criar o visual, publicar na hora certa e medir) por uma **equipe de 6 agentes**, cada um com uma função. Seu papel vira uma decisão só: **sim ou não**.",
    "antes_de_comecar": [
     {
@@ -2442,8 +2398,7 @@
    ],
    "precisa": {
     "contas_md": "- Uma plataforma de agentes (Claude com projetos/skills, Grok Bot, OpenBot, Paperclip).\n- Uma ferramenta de agendamento com integração (ex.: Postiz, mLabs, ContentStudio) e a chave guardada como segredo, **nunca colada no chat**.\n- Canva ou outro editor para os visuais.\n- Um arquivo `voz.md` com 10 posts seus que performaram bem.",
-    "custo": "Ferramenta de agendamento (algumas têm plano grátis) + o plano do seu agente",
-    "tempo": "30 min para o primeiro resultado; 1 dia de montagem completo"
+    "custo": "Ferramenta de agendamento (algumas têm plano grátis) + o plano do seu agente"
    },
    "primeiros_testes": [
     "Aprove 1 post e confira se ele saiu no horário certo.",
@@ -2478,9 +2433,7 @@
     "conteudo-que-traz-cliente",
     "primeiro-dinheiro"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min: a primeira LP do grupo pronta para receber o clique.",
-   "tempo_completo": "1 dia de montagem + 14 dias de teste",
    "objetivo": "Encher um grupo de ofertas de afiliado (WhatsApp ou Telegram) com tráfego pago da Meta de forma previsível, medindo qual página converte e escalando só o que dá resultado. É um dos caminhos mais rápidos de **levantar caixa** com IA: o motor de ofertas roda sozinho e o anúncio traz gente.",
    "antes_de_comecar": [],
    "passos": [
@@ -2597,8 +2550,7 @@
    ],
    "precisa": {
     "contas_md": "- Grupo criado e um **motor de ofertas** rodando (veja o projeto **Pega Oferta** no catálogo: garimpa promoções, troca o link pela sua tag e dispara).\n- Conta de anúncios na Meta com cartão e Pixel criado.\n- Orçamento de teste: comece com R$ 20 a R$ 50 por dia.",
-    "custo": "R$ 20 a R$ 50 por dia de anúncio durante o teste",
-    "tempo": "30 min para o primeiro resultado; 1 dia de montagem + 14 dias de teste completo"
+    "custo": "R$ 20 a R$ 50 por dia de anúncio durante o teste"
    },
    "primeiros_testes": [
     "Mande 10 amigos pela página vencedora e veja o evento contar 10.",
@@ -2632,9 +2584,7 @@
     "vender-mais",
     "primeiro-dinheiro"
    ],
-   "tempo": "30 min",
    "primeiro_resultado": "Em 30 min, com as anotações em mãos: o diagnóstico preenchido e o gargalo principal escolhido.",
-   "tempo_completo": "45 min de conversa + 30 min de análise",
    "objetivo": "Fazer o diagnóstico de uma empresa (a sua ou de alguém próximo) e achar a única etapa que mais trava o crescimento agora. Sem diagnóstico, todo mundo trata o sintoma: \"preciso de mais seguidores\", \"preciso de site novo\". O diagnóstico mostra onde a venda realmente trava.",
    "antes_de_comecar": [
     {
@@ -2736,8 +2686,7 @@
    ],
    "precisa": {
     "contas_md": "- Uma empresa real que aceite conversar 45 minutos: a sua ou a de alguém próximo.\n- Uma conta grátis do Claude, do ChatGPT ou do Gemini.\n- Um jeito de anotar ou gravar a conversa (o ditado do celular serve).",
-    "custo": "R$ 0",
-    "tempo": "30 min para o primeiro resultado; 45 min de conversa + 30 min de análise completo"
+    "custo": "R$ 0"
    },
    "primeiros_testes": [
     "Mostre o gargalo ao dono e pergunte se ele concorda; se discordar, peça o número que ele usaria.",

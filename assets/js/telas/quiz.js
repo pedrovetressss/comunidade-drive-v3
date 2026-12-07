@@ -1,9 +1,9 @@
 // As 5 perguntas do primeiro acesso (ARQUITETURA 3.4). Uma por tela, com voltar, "Pular por agora"
 // e a linha "Isso muda". O resultado sai dos dados (níveis, mapas, projetos, guias, renda, insights).
-import { MARCA, marcaHTML } from '../marca.js?v=202612071530';
-import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612071530';
-import * as C from '../conta.js?v=202612071530';
-import * as D from '../dados.js?v=202612071530';
+import { MARCA, marcaHTML } from '../marca.js?v=202612071730';
+import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612071730';
+import * as C from '../conta.js?v=202612071730';
+import * as D from '../dados.js?v=202612071730';
 
 // Monta o plano a partir das respostas (a mesma conta do servidor para o nível)
 export async function plano(r) {
@@ -114,7 +114,7 @@ export async function tela(hash, { aoTerminar }) {
         <span class="rotulo">${esc(R.titulo)}</span>
         <h1>${esc(nivelTexto)}</h1><p class="mudo" style="font-size:1.0625rem;margin-top:-8px">${esc(pl.nivel.frase)}</p>
         ${pl.passo ? `<section class="card pad" style="display:grid;gap:10px"><span class="rotulo">${esc(R.primeiro_passo)}</span>
-          <h2>${esc(pl.passo.titulo)}</h2><p class="meta"><span>${ic('clock')}${esc(pl.passo.tempo || '')}</span></p>
+          <h2>${esc(pl.passo.titulo)}</h2>${pl.passo.tempo ? `<p class="meta"><span>${ic('clock')}${esc(pl.passo.tempo)}</span></p>` : ''}
           <div class="acoes"><a class="btn acao" href="${pl.passo.href}" data-sair>${esc(R.acao)}${ic('arrow-right')}</a></div></section>` : ''}
         <div class="grade dois">
           ${pl.mapa ? `<a class="card item" href="${pl.mapa.href}" data-sair><div class="item-corpo"><span class="rotulo">${esc(R.mapa)}</span><h3>${esc(pl.mapa.titulo)}</h3>${pl.mapa.resultado ? `<p>${esc(pl.mapa.resultado)}</p>` : ''}<div class="item-pe"><span>Ver o mapa</span>${ic('arrow-right', 'p')}</div></div></a>` : ''}

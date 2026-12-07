@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA, logoImg } from '../marca.js?v=202612071530';
-import { esc, ic, img, v640, data } from '../ui.js?v=202612071530';
-import * as C from '../conta.js?v=202612071530';
-import * as D from '../dados.js?v=202612071530';
-import { provaDe } from '../dados.js?v=202612071530';
-import * as F from './forbia.js?v=202612071530';
+import { MARCA, logoImg } from '../marca.js?v=202612071730';
+import { esc, ic, img, v640, data } from '../ui.js?v=202612071730';
+import * as C from '../conta.js?v=202612071730';
+import * as D from '../dados.js?v=202612071730';
+import { provaDe } from '../dados.js?v=202612071730';
+import * as F from './forbia.js?v=202612071730';
 
 const TIPOS = { qualquer: 'Entrega', roda_sozinho: 'Roda sozinho', outra_pessoa_usa: 'Outra pessoa usa', ensinar: 'Ensinou alguém' };
 

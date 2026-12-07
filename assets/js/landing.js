@@ -1,8 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612071530';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612071530';
-import * as D from './dados.js?v=202612071530';
-import { cardInsight } from './telas/aprenda.js?v=202612071530';
+import { MARCA, logoImg } from './marca.js?v=202612071730';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612071730';
+import * as D from './dados.js?v=202612071730';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }) => `<a class="card item" href="app/#/cadastro">
@@ -11,10 +10,6 @@ const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }
 
 async function montar() {
   $('#lp-marca').insertAdjacentHTML('afterbegin', logoImg(36));
-  // header transparente sobre o herói; ganha fundo depois de rolar
-  const nav = $('.lp-nav');
-  const rolou = () => nav.classList.toggle('rolou', scrollY > 24);
-  addEventListener('scroll', rolou, { passive: true }); rolou();
   const [m, eng, pro, gui, bib, ren, apr, niv, pla, cas] = await Promise.all([D.mapas(), D.engenharia(), D.projetos(), D.guias(), D.biblioteca(), D.renda(), D.aprenda(), D.niveis(), D.planos(), D.casos()]);
   const mapas = m.mapas.filter((x) => x.etapas);
   const nEtapas = mapas.reduce((a, x) => a + x.etapas.length, 0);
@@ -24,7 +19,7 @@ async function montar() {
   $('#lp-dentro').innerHTML = [
     ['#mapas', capaDe(mapas, 'atendimento-automatico'), 'Mapas', `${mapas.length} mapas e ${nEtapas} etapas de até 20 minutos, cada uma terminando numa entrega.`],
     ['#projetos', capaDe(pro.itens, 'painel'), 'Projetos prontos', `${pro.itens.length} sistemas abertos com o prompt de instalação e o que conferir em cada passo.`],
-    ['app/#/cadastro', capaDe(gui.guias, 'automatizar-qualquer-processo'), 'Guias', `${gui.guias.length} tarefas avulsas de até 30 minutos, com o prompt dentro do passo.`],
+    ['app/#/cadastro', capaDe(gui.guias, 'automatizar-qualquer-processo'), 'Guias', `${gui.guias.length} tarefas avulsas, com o prompt dentro do passo.`],
     ['#aprenda', apr.midia_topo?.src, 'Aprenda em 1 min', `${apr.cards.length} insights: o pedido ruim, o bom e por que funciona.`],
     ['#renda', ren.capa?.src, 'Renda com IA', `${ren.modelos.length} serviços que negócios já pagam, com a faixa de preço e a fonte.`],
     ['#curso', eng.capa, 'Engenharia de IA', `${eng.totais.etapas} etapas em 7 fases. Cada fase abre quando você chega ao nível dela.`],
@@ -33,7 +28,7 @@ async function montar() {
   ].map(([h, c, t, l]) => `<a class="card item lp-bloco" href="${h}">${c ? `<div class="midia">${img(c, /\/biblioteca\//.test(c) ? c : v640(c), '')}</div>` : ''}<div class="item-corpo"><h3>${t}</h3><p>${esc(l)}</p></div></a>`).join('');
 
   $('#lp-mapas').innerHTML = mapas.map((x) => card({ capa: x.capa, titulo: x.titulo, linha: x.resultado,
-    meta: `<div class="meta"><span>${ic('list-checks')}${x.etapas.length} etapas</span><span>${ic('clock')}${esc(x.tempo_total)}</span></div>`, rodape: 'Começar' })).join('');
+    meta: `<div class="meta"><span>${ic('list-checks')}${x.etapas.length} etapas</span>${x.tempo_total ? `<span>${ic('clock')}${esc(x.tempo_total)}</span>` : ''}</div>`, rodape: 'Começar' })).join('');
 
   // Projetos com vídeo primeiro: o vídeo é do próprio repositório e mostra o projeto rodando
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,7 +43,6 @@ async function montar() {
   }).join('');
 
   $('#lp-aprenda-frase').textContent = apr.frase;
-  $('#lp-insight').innerHTML = cardInsight(apr.cards[0], { curto: true });
 
   $('#lp-renda').innerHTML = [...ren.modelos].sort((a, b) => a.ordem - b.ordem).slice(0, 4).map((x) => card({ capa: x.capa, titulo: x.nome, linha: x.quem_paga,
     meta: x.faixa ? `<span class="faixa">${esc(x.faixa)}</span>` : '', rodape: 'Ver' })).join('');

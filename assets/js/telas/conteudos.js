@@ -1,8 +1,8 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612071530';
-import * as C from '../conta.js?v=202612071530';
-import * as D from '../dados.js?v=202612071530';
-import * as F from './forbia.js?v=202612071530';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612071730';
+import * as C from '../conta.js?v=202612071730';
+import * as D from '../dados.js?v=202612071730';
+import * as F from './forbia.js?v=202612071730';
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
 
@@ -54,7 +54,7 @@ export async function projetos() {
       ${filtrosHTML('Filtrar por nível', niveisP, (f) => (f === 'Todos' ? p.itens.length : p.itens.filter((x) => x.nivel === f).length))}
       <div class="grade">${p.itens.map((x) => `<div data-grupo="${esc(x.nivel)}">${F.card({
         href: `#/projetos/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.o_que_faz,
-        meta: [F.metaItem('clock', x.tempo), F.metaItem('gauge', x.nivel)], pe: 'Ver', feito: C.feito('projeto', x.slug) })}</div>`).join('')}</div>${nada()}`,
+        meta: [F.metaItem('gauge', x.nivel)], pe: 'Ver', feito: C.feito('projeto', x.slug) })}</div>`).join('')}</div>${nada()}`,
     montar: (el) => ligarFiltros(el),
   };
 }
@@ -78,7 +78,7 @@ export async function projeto(slug) {
     titulo: p.titulo,
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/projetos', 'Projetos prontos'), titulo: p.titulo, objetivo: p.o_que_faz, midia,
-        meta: [F.metaItem('clock', p.tempo), F.metaItem('gauge', p.nivel), C.feito('projeto', p.slug) ? F.metaItem('circle-check', 'Você já usou') : ''],
+        meta: [F.metaItem('gauge', p.nivel), C.feito('projeto', p.slug) ? F.metaItem('circle-check', 'Você já usou') : ''],
         acoes: `${acaoLimao}${p.acao.filter((a) => a.tipo === 'link').map((a) => F.botaoAcao(a)).join('')}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       ${m0?.legenda ? `<p class="legenda">${esc(m0.legenda)}</p>` : ''}
       <div class="indice-movel"></div>
@@ -111,7 +111,7 @@ export async function guias() {
       ${filtrosHTML('Filtrar por nível', niveis, (f) => (f === 'Todos' ? g.guias.length : g.guias.filter((x) => x.nivel === f).length))}
       <div class="grade">${g.guias.map((x) => `<div data-grupo="${esc(x.nivel)}">${F.card({
         href: `#/guias/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.ganho,
-        meta: [F.metaItem('clock', x.tempo), F.metaItem('gauge', x.nivel)], pe: 'Abrir', feito: C.feito('guia', x.slug) })}</div>`).join('')}</div>${nada()}`,
+        meta: [F.metaItem('gauge', x.nivel)], pe: 'Abrir', feito: C.feito('guia', x.slug) })}</div>`).join('')}</div>${nada()}`,
     montar: (el) => ligarFiltros(el),
   };
 }
@@ -136,7 +136,7 @@ export async function guia(slug) {
     titulo: g.titulo,
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/guias', 'Guias'), titulo: g.titulo, objetivo: g.objetivo, midia: img(g.capa, g.capa_640, g.titulo, { eager: true }),
-        meta: [F.metaItem('clock', g.tempo), F.metaItem('gauge', g.nivel), C.feito('guia', g.slug) ? F.metaItem('circle-check', 'Concluído') : ''],
+        meta: [F.metaItem('gauge', g.nivel), C.feito('guia', g.slug) ? F.metaItem('circle-check', 'Concluído') : ''],
         acoes: `${pp && !fechado ? `<button class="btn" data-copiar="${esc(pp)}">${ic('copy')}${esc(g.acao?.rotulo || 'Copiar')}</button>` : ''}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       ${g.primeiro_resultado ? `<p class="card pad" style="margin-top:16px">${ic('flag', 'p')} <b>Primeiro resultado:</b> ${esc(g.primeiro_resultado)}</p>` : ''}
       <div class="indice-movel"></div>

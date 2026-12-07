@@ -4,8 +4,8 @@
 .lp-estreito { width: min(820px, 100%); }
 html:has(body.lp) { scroll-padding-top: 84px; }
 /* Header: só a logo, o nome (some no celular) e o Entrar; transparente sobre o herói, ganha fundo depois de rolar */
-.lp-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: transparent; border-bottom: 1px solid transparent; transition: background-color .2s, border-color .2s; }
-.lp-nav.rolou { background: color-mix(in srgb, var(--fundo) 90%, transparent); backdrop-filter: blur(10px); border-bottom-color: var(--borda); }
+/* header só no topo: fica sobre o herói e sobe junto com a página (sem fundo e sem desfoque ao rolar) */
+.lp-nav { position: absolute; top: 0; left: 0; right: 0; z-index: 20; background: transparent; }
 .lp-nav-in { display: flex; align-items: center; gap: 28px; min-height: 80px; }
 .lp-nav .marca-link { display: inline-flex; align-items: center; gap: 12px; padding: 0; color: #fff; text-decoration: none; }
 .lp-nav .marca-link b { font-size: 1.125rem; }
