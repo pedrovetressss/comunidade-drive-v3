@@ -1,8 +1,8 @@
 // Renda com IA (ARQUITETURA 3.6 e 3.14): lista com filtro por tipo e a página de cada modelo.
 // Sem promessa de renda: a faixa é o que o mercado cobra, com fonte e data na página do modelo.
-import { esc, ic, img, v640, $$ } from '../ui.js?v=202612072300';
-import * as D from '../dados.js?v=202612072300';
-import * as F from './forbia.js?v=202612072300';
+import { esc, ic, img, v640, $$ } from '../ui.js?v=202612072330';
+import * as D from '../dados.js?v=202612072330';
+import * as F from './forbia.js?v=202612072330';
 
 export async function lista() {
   const r = await D.renda();

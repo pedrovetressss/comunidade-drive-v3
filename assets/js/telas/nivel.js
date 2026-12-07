@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA, logoImg } from '../marca.js?v=202612072300';
-import { esc, ic, img, v640, data } from '../ui.js?v=202612072300';
-import * as C from '../conta.js?v=202612072300';
-import * as D from '../dados.js?v=202612072300';
-import { provaDe } from '../dados.js?v=202612072300';
-import * as F from './forbia.js?v=202612072300';
+import { MARCA, logoImg } from '../marca.js?v=202612072330';
+import { esc, ic, img, v640, data } from '../ui.js?v=202612072330';
+import * as C from '../conta.js?v=202612072330';
+import * as D from '../dados.js?v=202612072330';
+import { provaDe } from '../dados.js?v=202612072330';
+import * as F from './forbia.js?v=202612072330';
 
 const TIPOS = { qualquer: 'Entrega', roda_sozinho: 'Roda sozinho', outra_pessoa_usa: 'Outra pessoa usa', ensinar: 'Ensinou alguém' };
 
@@ -55,12 +55,11 @@ export async function nivel() {
           <div class="midia" style="position:relative">${img(f.capa, v640(f.capa), '')}<span class="cadeado">${ic('lock')}</span></div>
           <div style="display:grid;gap:4px"><span class="rotulo">Mapa de Engenharia de IA · fase ${f.n}</span><h3>${esc(f.nome)}</h3><p class="mudo">${esc(f.por_que)}</p></div></a>`).join('')}</div></section>` : ''}
       <section class="secao"><div class="secao-cab"><h2>${esc(niv.portfolio.titulo)}</h2>${C.pro() ? `<a href="#/certificado">${ic('award', 'p')} Ver o certificado</a>` : `<a href="#/planos">${ic('lock', 'p')} Certificado no Pro</a>`}</div>
-        ${portfolio}
-        ${F.recolhe('Registrar uma entrega fora das etapas', await F.formEntrega({ refTipo: 'livre', ref: '', pedido: 'Fez algo com IA fora dos mapas? Registre aqui: conta para o seu nível do mesmo jeito.' }))}</section>
+        ${portfolio}</section>
       <section class="secao">
         ${F.recolhe('A escada dos 5 níveis', `<div class="escada">${niv.niveis.map((x) => `<div class="card degrau ${x.n === atual.n ? 'atual' : ''} ${x.n > atual.n + 1 ? 'longe' : ''}">
           <div class="midia">${img(v640(x.capa), null, '')}</div><b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small>
-          <small><b>Prova:</b> ${esc(provaDe(niv, x))}</small><small class="fraco">${x.entregas_acumuladas ? `${x.entregas_acumuladas} entregas no total` : 'Onde todo mundo começa'}</small></div>`).join('')}</div>`)}
+          <small><b>Prova:</b> ${esc(provaDe(niv, x))}</small><small class="fraco">${x.entregas_acumuladas ? `${x.entregas_acumuladas} entregas no total` : 'Onde todo mundo começa'}</small></div>`).join('')}</div>`, { aberto: true })}
         ${F.recolhe(niv.de_onde_vem.titulo, `<p>${esc(niv.de_onde_vem.texto)}</p>`)}</section>`,
     montar: (el) => el.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-print]');

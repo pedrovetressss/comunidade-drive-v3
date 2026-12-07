@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612072300';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612072300';
-import * as D from './dados.js?v=202612072300';
+import { MARCA, logoImg } from './marca.js?v=202612072330';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612072330';
+import * as D from './dados.js?v=202612072330';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }) => `<a class="card item" href="app/#/cadastro">
@@ -18,7 +18,7 @@ async function montar() {
   const capaDe = (lista, id) => (lista.find((x) => x.id === id || x.slug === id) || lista[0])?.capa;
   $('#lp-dentro').innerHTML = [
     ['#mapas', capaDe(mapas, 'atendimento-automatico'), 'Mapas', `${mapas.length} mapas e ${nEtapas} etapas de até 20 minutos, cada uma terminando numa entrega.`],
-    ['#projetos', capaDe(pro.itens, 'painel'), 'Projetos prontos', `${pro.itens.length} sistemas abertos com o prompt de instalação e o que conferir em cada passo.`],
+    ['#projetos', 'assets/midia/capas/telas/lp-projetos.webp', 'Projetos prontos', `${pro.itens.length} sistemas abertos com o prompt de instalação e o que conferir em cada passo.`],
     ['app/#/cadastro', capaDe(gui.guias, 'automatizar-qualquer-processo'), 'Guias', `${gui.guias.length} tarefas avulsas, com o prompt dentro do passo.`],
     ['#aprenda', apr.midia_topo?.src, 'Aprenda em 1 min', `${apr.cards.length} insights: o pedido ruim, o bom e por que funciona.`],
     ['#renda', ren.capa?.src, 'Renda com IA', `${ren.modelos.length} serviços que negócios já pagam, com a faixa de preço e a fonte.`],

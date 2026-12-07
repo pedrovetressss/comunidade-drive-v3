@@ -172,6 +172,645 @@
    ]
   },
   {
+   "slug": "time-social-media-agentes",
+   "titulo": "5 ideias, 3 rascunhos e o visual prontos toda manhã",
+   "ganho": "Um time de 6 agentes de social media; você só aprova.",
+   "capa": "assets/midia/capas/guias/time-social-media-agentes-arte.webp",
+   "capa_640": "assets/midia/capas/guias/time-social-media-agentes-arte-640.webp",
+   "nivel": "Praticante",
+   "mapas": [
+    "conteudo-que-traz-cliente"
+   ],
+   "primeiro_resultado": "Em 30 min: as ferramentas conectadas, as travas criadas e o Gerente respondendo.",
+   "objetivo": "Trocar a rotina de \"fazer 5 trabalhos ao mesmo tempo\" (acompanhar o nicho, achar o que dizer, escrever na sua voz, criar o visual, publicar na hora certa e medir) por uma **equipe de 6 agentes**, cada um com uma função. Seu papel vira uma decisão só: **sim ou não**.",
+   "antes_de_comecar": [
+    {
+     "titulo": "Como a equipe se organiza",
+     "md": "```\nVocê ⇄ Gerente\n          ├─ Batedor (ideias com fonte)\n          ├─ Redator (3 versões na sua voz)\n          ├─ Designer (carrossel/imagem no seu visual)\n          │      ↓  volta para você aprovar\n          ├─ Agendador (único que toca a ferramenta de postagem)\n          └─ Analista (o que funcionou → próxima rodada)\n```\n**Olhos** = conector que lê a rede. **Mãos** = ferramenta de agendamento. **Cérebro** = você."
+    }
+   ],
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Conecte as ferramentas e teste sem risco",
+     "texto": "Peça \"encontre meu perfil na ferramenta de agendamento, **não publique nada**\" para validar a conexão.",
+     "prompts": [],
+     "como_saber": "O agente achou o seu perfil e não publicou nada."
+    },
+    {
+     "n": 2,
+     "titulo": "Crie as travas de segurança",
+     "texto": "Crie as travas de segurança (\"perguntar antes\"): agendar ou publicar qualquer post; enviar DM; alterar ou apagar post agendado. São elas que garantem que nada sai sem você.",
+     "prompts": [],
+     "como_saber": "Agendar, publicar e mandar DM pedem a sua aprovação."
+    },
+    {
+     "n": 3,
+     "titulo": "Crie o Gerente",
+     "texto": "É o único com quem você fala. Ele distribui o trabalho e devolve um resultado limpo, em até 5 linhas. Isso também economiza uso: agentes que não precisavam ler a mensagem não gastam tempo nela.",
+     "prompts": [
+      {
+       "titulo": "Gerente",
+       "texto": "Você gerencia meu time de social media: Batedor, Redator, Designer, Agendador e Analista. Eu falo só com você. Regras: (1) nada é agendado ou publicado sem meu sim aqui no chat; (2) só o Agendador mexe na ferramenta de postagem; (3) um agente por vez, salvo necessidade real; (4) suas atualizações para mim têm no máximo 5 linhas."
+      }
+     ],
+     "como_saber": "O Gerente respondeu em até 5 linhas."
+    },
+    {
+     "n": 4,
+     "titulo": "Crie o Batedor",
+     "texto": "Toda manhã lê as últimas 24 h do nicho e suas menções e traz 5 ideias: assuntos ganhando força, perguntas repetidas e afirmações que você pode contestar com evidência. Cada ideia com link da fonte. Nada de inventar número ou citação.",
+     "prompts": [
+      {
+       "titulo": "Batedor",
+       "texto": "Você busca ideias de post para um perfil sobre [nicho], para [público]. Toda manhã, olhe as últimas 24 horas do nicho e minhas menções e traga as 5 melhores ideias entre: assuntos crescendo, perguntas repetidas e afirmações que eu possa contestar com dados. Para cada uma: a ideia em uma linha, por que importa agora e o link da fonte. Ignore o que tem mais de 48 horas e isca de engajamento. Sem link, sem ideia."
+      }
+     ],
+     "como_saber": "Chegaram 5 ideias, cada uma com fonte."
+    },
+    {
+     "n": 5,
+     "titulo": "Crie o Redator",
+     "texto": "Lê o `voz.md` antes de cada rascunho e escreve **3 versões com 3 ganchos diferentes**. Todo dado com fonte; dado sem fonte é sinalizado. Nunca agenda.",
+     "prompts": [
+      {
+       "titulo": "Redator",
+       "texto": "Você escreve na minha voz. Leia voz.md antes de cada rascunho. Para cada ideia aprovada, escreva 3 versões com ganchos diferentes (curiosidade, contraste e número). Coloque a fonte de cada dado numa nota abaixo; se não houver fonte, sinalize. Você nunca agenda nem publica."
+      }
+     ],
+     "como_saber": "Cada ideia tem 3 versões com ganchos diferentes, na sua voz."
+    },
+    {
+     "n": 6,
+     "titulo": "Crie o Designer",
+     "texto": "Transforma o rascunho escolhido em carrossel ou imagem usando **seu** kit visual (cores, fontes, logo). Para carrossel: capa com gancho, 1 ideia por slide, último slide com CTA.",
+     "prompts": [],
+     "como_saber": "O visual usa as suas cores, fontes e logo."
+    },
+    {
+     "n": 7,
+     "titulo": "Crie o Agendador",
+     "texto": "O **único** que acessa a ferramenta de postagem. Só agenda o que você aprovou, nos melhores horários do seu público.",
+     "prompts": [],
+     "como_saber": "Só o Agendador tem acesso à ferramenta de postagem."
+    },
+    {
+     "n": 8,
+     "titulo": "Crie o Analista",
+     "texto": "Toda sexta compara alcance, salvamentos, compartilhamentos e cliques dos posts da semana e manda 3 aprendizados para o Gerente aplicar na próxima rodada.",
+     "prompts": [],
+     "como_saber": "Na sexta chegaram 3 aprendizados com número."
+    },
+    {
+     "n": 9,
+     "titulo": "Proíba respostas automáticas a desconhecidos",
+     "texto": "É o jeito mais rápido de perder a conta. Respostas a comentários: rascunho para você aprovar.",
+     "prompts": [],
+     "como_saber": "Resposta a comentário chega como rascunho para aprovar."
+    },
+    {
+     "n": 10,
+     "titulo": "Proteja seu limite de uso",
+     "texto": "Fale só com o Gerente, use um agente por vez e rotinas diárias/semanais (nunca de hora em hora).",
+     "prompts": [],
+     "como_saber": "Não há rotina de hora em hora."
+    }
+   ],
+   "resultado_esperado": "Todo dia de manhã: 5 ideias com fonte, 3 rascunhos por ideia e o visual pronto esperando seu \"sim\". Toda sexta: um relatório que melhora a semana seguinte.",
+   "depois": [
+    {
+     "titulo": "Vá além",
+     "md": "- Use o **Paperclip** (biblioteca) para dar metas e orçamento a cada agente.\n- Combine com a mapa \"Conteúdo viral orgânico\": o Batedor passa a buscar os ganchos e formatos que estão viralizando no seu nicho."
+    }
+   ],
+   "acao": {
+    "tipo": "copiar_prompt",
+    "rotulo": "Copiar",
+    "passo": 3
+   },
+   "biblioteca": [
+    "paperclipai/paperclip",
+    "genspark-ai/genoffice",
+    "kubai087/kubai-icons"
+   ],
+   "projetos": [],
+   "inspirado_em": "@s4yonnara",
+   "pdf": true,
+   "origem_v2": "time-social-media-agentes",
+   "demo": [
+    "Você conecta as ferramentas e cria as travas.",
+    "Seis agentes buscam ideias, escrevem na sua voz e fazem o visual.",
+    "Você só diz sim ou não, e o Agendador publica o aprovado."
+   ],
+   "prompt_pronto": {
+    "passo": 3,
+    "resultado_esperado": "O Gerente confirma as 4 regras e responde em até 5 linhas, sem agendar nada sem o seu \"sim\"."
+   },
+   "faz_por_voce": [
+    "Entrega ideias, rascunhos e visual toda manhã.",
+    "Mede a semana e melhora a próxima."
+   ],
+   "nao_faz": [
+    "Não responde desconhecido nem manda DM sozinho."
+   ],
+   "precisa": {
+    "contas_md": "- Uma plataforma de agentes (Claude com projetos/skills, Grok Bot, OpenBot, Paperclip).\n- Uma ferramenta de agendamento com integração (ex.: Postiz, mLabs, ContentStudio) e a chave guardada como segredo, **nunca colada no chat**.\n- Canva ou outro editor para os visuais.\n- Um arquivo `voz.md` com 10 posts seus que performaram bem.",
+    "custo": "Ferramenta de agendamento (algumas têm plano grátis) + o plano do seu agente"
+   },
+   "primeiros_testes": [
+    "Aprove 1 post e confira se ele saiu no horário certo.",
+    "Compare a sexta da semana 1 com a da semana 2."
+   ],
+   "boas_praticas_titulo": "Cuidados e erros comuns",
+   "boas_praticas_md": "- Um agente \"faz-tudo\": quando o resultado é ruim, você não sabe o que consertar.\n- Dar acesso de publicação a mais de um agente.\n- Pular o `voz.md` e receber texto genérico.\n- Automatizar respostas e DMs.",
+   "secoes": [
+    "capa",
+    "acao",
+    "indice",
+    "demo",
+    "prompt_pronto",
+    "faz_por_voce",
+    "precisa",
+    "antes_de_comecar",
+    "passo_a_passo",
+    "resultado_esperado",
+    "primeiros_testes",
+    "boas_praticas",
+    "depois"
+   ]
+  },
+  {
+   "slug": "seo-geo-equipe-de-agentes",
+   "titulo": "Seu negócio no Google e nas respostas das IAs, com 5 agentes",
+   "ganho": "Saúde do site, links, palavras, vídeo e artigo, um agente para cada frente.",
+   "capa": "assets/midia/capas/guias/seo-geo-equipe-de-agentes-arte.webp",
+   "capa_640": "assets/midia/capas/guias/seo-geo-equipe-de-agentes-arte-640.webp",
+   "nivel": "Praticante",
+   "mapas": [
+    "vender-mais",
+    "conteudo-que-traz-cliente"
+   ],
+   "primeiro_resultado": "Em 30 min: o primeiro relatório de saúde do site com as 5 correções da semana.",
+   "objetivo": "Montar um sistema semanal de tráfego orgânico em que **5 agentes de IA, cada um com uma função**, pesquisam palavras-chave, roteirizam vídeos, escrevem artigos, auditam o site e buscam links, e **nada vai ao ar sem o seu \"sim\"**.",
+   "antes_de_comecar": [
+    {
+     "titulo": "O novo jogo do orgânico (4 frentes)",
+     "md": "- **SEO:** ranquear no Google.\n- **SEO com IA:** usar IA para fazer o trabalho de SEO.\n- **GEO:** ter seu negócio **citado** quando ChatGPT, Gemini, Perplexity ou a visão geral de IA do Google montam uma resposta.\n- **AEO:** **ser** a resposta: trechos curtos e claros que a IA consegue copiar.\nCada vez mais gente lê a resposta da IA e nem clica. Quem é citado leva o cliente; quem não é, some."
+    },
+    {
+     "titulo": "Por que 5 agentes e não 1",
+     "md": "Um único \"agente de SEO\" com todas as tarefas se confunde. Separar por função dá foco, permite agendar cada um e facilita saber quem errou."
+    }
+   ],
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Meça antes de mexer",
+     "texto": "No Search Console, abra o relatório de desempenho e o de IA generativa (quando disponível). Anote: cliques, impressões e as 10 páginas principais. Essa é a sua linha de base.",
+     "prompts": [],
+     "como_saber": "Você anotou cliques, impressões e as 10 páginas principais."
+    },
+    {
+     "n": 2,
+     "titulo": "Dia 1: Médico (saúde do site)",
+     "texto": "Toda segunda ele checa velocidade e versão mobile das 10 páginas principais, se o sitemap abre e contém tudo, links quebrados e redirecionamentos em cadeia. Entrega uma nota e as **5 correções de maior impacto**. Só relata, não altera.",
+     "prompts": [
+      {
+       "titulo": "Médico",
+       "texto": "Você é o Médico do meu site [URL]. Verifique velocidade e versão mobile das 10 páginas mais acessadas, se o sitemap abre e inclui as páginas importantes, links quebrados e redirecionamentos em cadeia. Dê uma nota de 0 a 10 e as 5 correções mais importantes em ordem, uma linha cada. Não altere nada."
+      }
+     ],
+     "como_saber": "O Médico entregou uma nota por página e as 5 correções."
+    },
+    {
+     "n": 3,
+     "titulo": "Dia 2: Corrija as 5 coisas",
+     "texto": "Site lento e sem links não ranqueia, não importa quanto conteúdo você publique. Por isso o Médico vem primeiro.",
+     "prompts": [],
+     "como_saber": "As 5 correções estão feitas e a nova medição melhorou."
+    },
+    {
+     "n": 4,
+     "titulo": "Dia 3: Conector (links)",
+     "texto": "Para uma página sua, ele encontra 45+ sites reais que falam do tema e sites que já citam sua marca sem link. Fica com os 10 melhores e rascunha um e-mail curto e pessoal para cada. **Você aprova cada envio.**",
+     "prompts": [],
+     "como_saber": "Você tem 10 sites e um rascunho de e-mail para cada um."
+    },
+    {
+     "n": 5,
+     "titulo": "Dia 4: Batedor (palavras-chave)",
+     "texto": "Você dá uma palavra-semente (\"dentista em Curitiba\"). Ele lê os resultados do Google, o autocompletar, as \"perguntas relacionadas\" e fóruns, agrupa por intenção, **descarta o que seu site já cobre** e marca onde o Google mostra carrossel de vídeo. Entrega os 5 grupos mais valiosos.",
+     "prompts": [
+      {
+       "titulo": "Batedor",
+       "texto": "Você é o Batedor, meu pesquisador de palavras-chave. Quando eu der uma palavra-semente: pesquise no Google (resultados, autocompletar, perguntas relacionadas) e em fóruns; agrupe tudo por intenção de busca; consulte meu site [URL] e descarte grupos que eu já cubro; marque onde aparece carrossel de vídeo. Entregue os 5 melhores grupos com: palavra principal, intenção, perguntas que as pessoas fazem e uma frase de por que vale a pena. Você só pesquisa, nunca escreve conteúdo."
+      }
+     ],
+     "como_saber": "Voltaram 5 grupos de palavras e nenhum que você já cobre."
+    },
+    {
+     "n": 6,
+     "titulo": "Dia 5: Diretor (vídeo)",
+     "texto": "Para cada palavra aprovada com carrossel de vídeo, ele escreve o roteiro (gancho de 15 s, tópicos, capítulos), título, descrição que **responde a pergunta nas 2 primeiras linhas**, capítulos e tags.",
+     "prompts": [],
+     "como_saber": "Cada palavra com vídeo tem roteiro, título e descrição."
+    },
+    {
+     "n": 7,
+     "titulo": "Dia 6: Redator (artigo)",
+     "texto": "Antes de escrever, lê os 5 primeiros resultados e lista o que **todos cobrem** e o que **todos esquecem**. Escreve ~1.500 palavras no formato fixo: resposta curta no topo, 7 passos, checklist, tabela comparativa, 5 perguntas frequentes com dados estruturados (FAQ schema em JSON-LD) e espaço para o vídeo.",
+     "prompts": [
+      {
+       "titulo": "Redator",
+       "texto": "Você é o Redator. Antes de escrever, leia os 5 primeiros resultados para [palavra] e liste o que todos cobrem e o que todos deixam de fora. Depois escreva cerca de 1.500 palavras: resposta de 2 a 3 frases no topo, 7 passos claros, um checklist, uma tabela comparativa, 5 perguntas frequentes (cada resposta com menos de 50 palavras) e o JSON-LD de FAQ. Confira: palavra no título e nas primeiras 100 palavras, schema válido. Entregue como rascunho; nunca publique sem meu sim."
+      }
+     ],
+     "como_saber": "O artigo começa com a resposta curta e cobre o que os outros esquecem."
+    },
+    {
+     "n": 8,
+     "titulo": "Dia 7: Feche o ciclo semanal",
+     "texto": "Agende: Médico na segunda, Batedor na terça, Diretor e Redator na quarta/quinta, Conector na sexta. Todos param no **portão de aprovação**.",
+     "prompts": [],
+     "como_saber": "Os 5 agentes estão agendados, um por dia."
+    },
+    {
+     "n": 9,
+     "titulo": "Portão de aprovação",
+     "texto": "Só depois de várias semanas acertando uma tarefa você libera o agente a publicar sozinho naquela tarefa. Confiança se conquista; não comece por ela.",
+     "prompts": [],
+     "como_saber": "Nenhum agente publica sem o seu \"sim\"."
+    },
+    {
+     "n": 10,
+     "titulo": "Revise o resultado a cada 30 dias",
+     "texto": "Revise o resultado a cada 30 dias no Search Console e no teste manual: pergunte ao ChatGPT/Gemini \"qual o melhor [seu serviço] em [cidade]\" e veja se você aparece.",
+     "prompts": [],
+     "como_saber": "Você perguntou ao ChatGPT e ao Gemini e anotou se apareceu."
+    }
+   ],
+   "resultado_esperado": "Em 30 dias: site sem os 5 problemas críticos, 10 contatos de link em andamento, 4 artigos e 4 roteiros de vídeo no formato que a IA cita. Em 3 a 6 meses: crescimento mensurável de cliques e citações em respostas de IA.",
+   "depois": [
+    {
+     "titulo": "Vá além",
+     "md": "- Para negócio local BR: inclua no Batedor \"perto de mim\", bairro e cidade, e no Médico a ficha do Google Meu Negócio.\n- Use **browser-use** (biblioteca) para dar navegador ao agente e **paperclip** para gerenciar a equipe de agentes com metas e orçamento."
+    }
+   ],
+   "acao": {
+    "tipo": "copiar_prompt",
+    "rotulo": "Copiar",
+    "passo": 5
+   },
+   "biblioteca": [
+    "browser-use/browser-use",
+    "paperclipai/paperclip",
+    "langchain-ai/langgraph"
+   ],
+   "projetos": [],
+   "inspirado_em": "@JulianGoldieSEO",
+   "pdf": true,
+   "origem_v2": "seo-geo-equipe-de-agentes",
+   "demo": [
+    "Você mede o site antes de mexer.",
+    "5 agentes dividem a semana: saúde do site, links, palavras, vídeo e artigo.",
+    "Nada vai ao ar sem o seu \"sim\"."
+   ],
+   "prompt_pronto": {
+    "passo": 5,
+    "resultado_esperado": "Os 5 melhores grupos de palavras para a sua semente, cada um com a palavra principal, a intenção, as perguntas das pessoas e por que vale a pena."
+   },
+   "faz_por_voce": [
+    "Organiza o tráfego orgânico numa rotina semanal.",
+    "Escreve no formato que as IAs citam."
+   ],
+   "nao_faz": [
+    "Não publica sozinho até você liberar, tarefa por tarefa."
+   ],
+   "precisa": {
+    "contas_md": "- Um site (pode ser uma LP simples) com Google Search Console configurado.\n- Uma plataforma de agentes que navegue na web: Claude Code com Playwright/Browser Use, Grok Bot, OpenBot ou similar.\n- Um canal no YouTube (opcional, mas o vídeo ranqueia muito bem hoje).",
+    "custo": "R$ 0 (Search Console grátis) + o plano do seu agente"
+   },
+   "primeiros_testes": [
+    "Daqui a 30 dias, compare com a linha de base do passo 1.",
+    "Pergunte a uma IA \"qual o melhor [seu serviço] em [cidade]\" todo mês."
+   ],
+   "boas_praticas_titulo": "Cuidados e erros comuns",
+   "boas_praticas_md": "- Começar pelo Redator (todo mundo quer conteúdo) com site lento e sem links.\n- Aceitar tudo que o agente sugere: use o relatório para decidir **o que corrigir primeiro**, com bom senso.\n- Confundir impressão em resposta de IA com clique: ser visto não é o mesmo que vender. Meça os dois.\n- Copiar números de outro nicho: sua concorrência muda tudo. Teste os prompts no seu site antes de confiar.",
+   "secoes": [
+    "capa",
+    "acao",
+    "indice",
+    "demo",
+    "prompt_pronto",
+    "faz_por_voce",
+    "precisa",
+    "antes_de_comecar",
+    "passo_a_passo",
+    "resultado_esperado",
+    "primeiros_testes",
+    "boas_praticas",
+    "depois"
+   ]
+  },
+  {
+   "slug": "jarvis-gratis-stack",
+   "titulo": "Um assistente por voz e pelo celular, com custo zero",
+   "ganho": "Agente, modelo, voz e memória grátis, ligados nas suas ferramentas.",
+   "capa": "assets/midia/capas/guias/jarvis-gratis-stack-arte.webp",
+   "capa_640": "assets/midia/capas/guias/jarvis-gratis-stack-arte-640.webp",
+   "nivel": "Aprendiz",
+   "mapas": [
+    "atendimento-automatico"
+   ],
+   "primeiro_resultado": "Em 30 min: a primeira conversa com o agente instalado e configurado.",
+   "objetivo": "Montar um assistente pessoal (o seu \"Jarvis\") que **ouve, fala, lembra e executa**, usando só ferramentas grátis ou de código aberto, e que você acessa pelo celular sem deixar o computador ligado.",
+   "antes_de_comecar": [
+    {
+     "titulo": "A stack em camadas",
+     "md": "| Camada | Opção grátis | Função |\n|---|---|---|\n| Agente (o \"cérebro operacional\") | **Hermes Agent**, **nanobot** ou **OpenJarvis** | recebe pedidos, usa ferramentas, cria skills |\n| Modelo principal | plano gratuito de um provedor (ex.: Gemini, DeepSeek via gateway) | raciocínio do dia a dia |\n| Modelo reserva local | **Ollama** + um modelo pequeno (ex.: Qwen 8B) | funciona sem internet e sem custo |\n| Roteador | **OmniRoute** (biblioteca) | troca de provedor sozinho quando a cota acaba |\n| Ouvir (voz → texto) | Whisper local (ex.: OpenWhispr) | ditar comandos |\n| Falar (texto → voz) | **KittenTTS** ou Edge TTS | respostas em áudio |\n| Memória | **Obsidian** (veja o guia \"Segundo cérebro\") | contexto de longo prazo |\n| Vídeo | yt-dlp + FFmpeg | baixar legendas e cortar trechos |\n| Canal | Discord, Telegram ou WhatsApp (via **Selene**) | falar com o Jarvis pelo celular |"
+    }
+   ],
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Instale o agente",
+     "texto": "Instale o agente (comece pelo **nanobot**, o mais simples; suba para o **Hermes** quando quiser skills automáticas). Siga o README de cada um.",
+     "prompts": [],
+     "como_saber": "O agente abre e responde no terminal."
+    },
+    {
+     "n": 2,
+     "titulo": "Conecte o modelo principal",
+     "texto": "Conecte o modelo principal pelo plano grátis do provedor e guarde a chave num arquivo `.env`, nunca no código.",
+     "prompts": [
+      {
+       "titulo": "Configuração inicial do agente",
+       "texto": "Você é meu assistente pessoal. Contexto sobre mim e meu negócio está na pasta [caminho do Obsidian]; leia antes de cada tarefa. Ferramentas disponíveis: [lista]. Regras: (1) responda curto, em português; (2) para enviar mensagens, agendar, pagar ou apagar, peça minha aprovação; (3) quando eu falar de um cliente ou projeto, busque o contexto nas notas e prepare o trabalho nas ferramentas certas; (4) todo procedimento que eu repetir duas vezes, proponha converter em skill."
+      }
+     ],
+     "como_saber": "A chave está no .env e o agente responde pelo modelo principal."
+    },
+    {
+     "n": 3,
+     "titulo": "Instale o Ollama e um modelo pequeno",
+     "texto": "Instale o Ollama e um modelo pequeno como reserva. Configure o roteador para cair nele quando a cota gratuita acabar.",
+     "prompts": [],
+     "como_saber": "Com a cota acabada (ou desligada), ele responde pelo modelo local."
+    },
+    {
+     "n": 4,
+     "titulo": "Dê voz",
+     "texto": "Whisper local para ouvir e KittenTTS/Edge TTS para responder. Teste: \"Jarvis, quais são meus compromissos amanhã?\".",
+     "prompts": [],
+     "como_saber": "Você perguntou por voz e ouviu a resposta."
+    },
+    {
+     "n": 5,
+     "titulo": "Dê memória",
+     "texto": "Dê memória: aponte o agente para a pasta do seu Obsidian (`CLAUDE.md`/`AGENTS.md` com quem você é e como trabalha).",
+     "prompts": [],
+     "como_saber": "Ele citou algo que só está nas suas notas."
+    },
+    {
+     "n": 6,
+     "titulo": "Escolha um canal de conversa",
+     "texto": "Discord ou Telegram são os mais fáceis; para WhatsApp use o **Selene** (biblioteca) ou a API oficial.",
+     "prompts": [],
+     "como_saber": "Você mandou mensagem pelo celular e ele respondeu."
+    },
+    {
+     "n": 7,
+     "titulo": "Conecte as ferramentas da sua operação, uma por vez",
+     "texto": "CRM (ex.: Twenty), tarefas (ex.: Plane), formulários (Tally), automações (n8n), e-mail e agenda. Cada conexão nova = testar 3 pedidos reais antes da próxima.",
+     "prompts": [],
+     "como_saber": "Cada ferramenta nova passou em 3 pedidos reais."
+    },
+    {
+     "n": 8,
+     "titulo": "Crie skills",
+     "texto": "Crie skills para o jeito como você trabalha (ex.: \"registrar lead novo\", \"preparar proposta\") e **rotinas agendadas** para o recorrente (resumo do dia, follow-ups).",
+     "prompts": [],
+     "como_saber": "Existe pelo menos 1 skill e 1 rotina agendada."
+    },
+    {
+     "n": 9,
+     "titulo": "Suba para um VPS",
+     "texto": "Suba para um VPS quando estiver estável, para falar com ele pelo celular com o computador desligado.",
+     "prompts": [],
+     "como_saber": "Ele responde pelo celular com o computador desligado."
+    },
+    {
+     "n": 10,
+     "titulo": "Segurança",
+     "texto": "Segurança: dê só os acessos necessários, mantenha aprovação manual para enviar mensagens, pagar e apagar.",
+     "prompts": [],
+     "como_saber": "Enviar, pagar e apagar pedem a sua aprovação."
+    }
+   ],
+   "resultado_esperado": "Um assistente que você aciona por voz ou pelo celular, que lembra do seu contexto, executa tarefas nas suas ferramentas e custa R$ 0 (ou só o VPS, se quiser 24 h).",
+   "depois": [
+    {
+     "titulo": "Vá além",
+     "md": "- Veja o projeto **Jarvis** de Matheus Tillimt e o **OpenJarvis** na biblioteca para versões completas.\n- Combine com o guia \"Chefe de gabinete de IA\" para a rotina de e-mail e agenda."
+    }
+   ],
+   "acao": {
+    "tipo": "copiar_prompt",
+    "rotulo": "Copiar",
+    "passo": 2
+   },
+   "biblioteca": [
+    "nousresearch/hermes-agent",
+    "open-jarvis/openjarvis",
+    "kittenml/kittentts",
+    "hkuds/nanobot",
+    "tercumantanumut/selene",
+    "cheaper-inference/omniroute"
+   ],
+   "projetos": [],
+   "inspirado_em": "@zazzy_stardust, @LiorNsnd",
+   "pdf": true,
+   "origem_v2": "jarvis-gratis-stack",
+   "demo": [
+    "Você instala um agente aberto e liga um modelo grátis.",
+    "Dá voz, memória nas suas notas e um canal no celular.",
+    "Fala com ele pelo Telegram e ele faz a tarefa nas suas ferramentas."
+   ],
+   "prompt_pronto": {
+    "passo": 2,
+    "resultado_esperado": "O agente responde curto, em português, sabe quem você é pelas notas e pede aprovação antes de enviar, agendar, pagar ou apagar."
+   },
+   "faz_por_voce": [
+    "Atende por voz e pelo celular.",
+    "Lembra do seu contexto e executa nas suas ferramentas."
+   ],
+   "nao_faz": [
+    "Não fica ligado 24 h sem um VPS."
+   ],
+   "precisa": {
+    "contas_md": "- Um computador para instalar e testar; depois, opcionalmente, um VPS barato (a partir de ~R$ 25/mês) para ficar ligado 24 h.\n- Contas gratuitas nos provedores de modelo escolhidos.",
+    "custo": "R$ 0 (VPS opcional, a partir de cerca de R$ 25/mês)"
+   },
+   "primeiros_testes": [
+    "Peça pelo celular o resumo dos compromissos de amanhã.",
+    "Desligue a internet do modelo principal e veja a reserva assumir."
+   ],
+   "boas_praticas_titulo": "Cuidados e erros comuns",
+   "boas_praticas_md": "- Instalar tudo de uma vez e não saber o que quebrou.\n- Depender de um único plano grátis: quando a cota acaba, o Jarvis para. Tenha reserva local.\n- Dar acesso total a e-mail e WhatsApp sem aprovação.\n- Esquecer a memória: sem notas, ele é só um chatbot.",
+   "secoes": [
+    "capa",
+    "acao",
+    "indice",
+    "demo",
+    "prompt_pronto",
+    "faz_por_voce",
+    "precisa",
+    "antes_de_comecar",
+    "passo_a_passo",
+    "resultado_esperado",
+    "primeiros_testes",
+    "boas_praticas",
+    "depois"
+   ]
+  },
+  {
+   "slug": "diagnostico-empresa-7-blocos",
+   "titulo": "O gargalo que trava as vendas de uma empresa, em 7 blocos",
+   "ganho": "7 blocos, um gargalo e 3 ações para os próximos 30 dias.",
+   "capa": "assets/midia/capas/guias/diagnostico-empresa-7-blocos-arte.webp",
+   "capa_640": "assets/midia/capas/guias/diagnostico-empresa-7-blocos-arte-640.webp",
+   "nivel": "Aprendiz",
+   "mapas": [
+    "vender-mais",
+    "primeiro-dinheiro"
+   ],
+   "primeiro_resultado": "Em 30 min, com as anotações em mãos: o diagnóstico preenchido e o gargalo principal escolhido.",
+   "objetivo": "Fazer o diagnóstico de uma empresa (a sua ou de alguém próximo) e achar a única etapa que mais trava o crescimento agora. Sem diagnóstico, todo mundo trata o sintoma: \"preciso de mais seguidores\", \"preciso de site novo\". O diagnóstico mostra onde a venda realmente trava.",
+   "antes_de_comecar": [
+    {
+     "titulo": "Os 7 blocos",
+     "md": "1. **Negócio e números:** o que vende, para quem, faturamento mensal, ticket médio, margem, número de clientes ativos, de onde vem o dinheiro (os 20% de clientes ou produtos que trazem 80%).\n2. **Posicionamento e o dono na frente:** o que diferencia a empresa do comum? O dono aparece? O cliente sabe quem está por trás?\n3. **Aquisição:** de onde vêm os clientes hoje (indicação, orgânico, anúncio, prospecção), quanto custa cada um e qual canal tem mais potencial.\n4. **Conversão e página:** existe uma página ou perfil que explica a oferta e leva à ação? O WhatsApp responde rápido?\n5. **Comercial:** etapas do funil, taxas (resposta, agendamento, comparecimento, fechamento), follow-up, quem vende e com que roteiro.\n6. **Operação e entrega:** o cliente recebe o que comprou no prazo e com qualidade? O que depende só do dono? Onde há retrabalho?\n7. **Gargalo e plano:** a **uma** etapa que mais limita o crescimento agora e o plano de 30/60/90 dias para destravá-la."
+    }
+   ],
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Escolha uma empresa real",
+     "texto": "A sua ou a de alguém que aceite. Peça autorização para anotar e para usar o caso como conteúdo, sem dados sensíveis.",
+     "prompts": [],
+     "como_saber": "A empresa aceitou e você tem 45 minutos marcados com quem decide."
+    },
+    {
+     "n": 2,
+     "titulo": "Mande antes a lista de números",
+     "texto": "Os números do bloco 1: o que vende, para quem, faturamento do mês, ticket médio, margem, clientes ativos e de onde vem o dinheiro. Com eles em mãos, a conversa rende o dobro.",
+     "prompts": [],
+     "como_saber": "Os números do bloco 1 chegaram antes da conversa."
+    },
+    {
+     "n": 3,
+     "titulo": "Converse seguindo os blocos 2 a 6",
+     "texto": "conversa de 30 a 45 minutos, perguntas abertas, números pedidos com antecedência, e você escuta mais do que fala. Peça autorização para anotar e para usar o caso (sem dados sensíveis) como conteúdo.",
+     "prompts": [],
+     "como_saber": "As anotações cobrem os blocos 2 a 6, com pelo menos um número em cada."
+    },
+    {
+     "n": 4,
+     "titulo": "Cole as anotações e peça o diagnóstico",
+     "texto": "A IA preenche os 7 blocos, calcula as taxas do funil comercial e aponta um gargalo só. Confira cada número com o que você ouviu.",
+     "prompts": [
+      {
+       "titulo": "Diagnóstico em 7 blocos",
+       "texto": "Você é um consultor de vendas de pequenas empresas. Com as anotações da conversa abaixo, preencha o diagnóstico em 7 blocos: negócio e números, posicionamento e o dono na frente, aquisição, conversão e página, comercial (com as taxas calculadas), operação e entrega, e gargalo e plano. Aponte UM gargalo principal e explique por que ele limita o crescimento mais que os outros. Termine com 3 ações para os próximos 30 dias. Anotações: [cole]. Se faltar algum número, diga qual e por que importa."
+      }
+     ],
+     "como_saber": "Voltaram os 7 blocos preenchidos e você conferiu cada número com o que ouviu."
+    },
+    {
+     "n": 5,
+     "titulo": "Escolha o gargalo",
+     "texto": "uma empresa só cresce na velocidade da sua etapa mais lenta. Melhorar as outras etapas antes do gargalo é desperdício. Por isso o diagnóstico termina com **um** gargalo, não com uma lista de 20 problemas.",
+     "prompts": [],
+     "como_saber": "Ficou um gargalo só, com o número que mostra a queda."
+    },
+    {
+     "n": 6,
+     "titulo": "Escreva 3 ações para os próximos 30 dias",
+     "texto": "Todas atacando o gargalo. Uma ação boa tem dono, data e um número para acompanhar.",
+     "prompts": [],
+     "como_saber": "As 3 ações têm dono, data e um número para acompanhar."
+    }
+   ],
+   "resultado_esperado": "O diagnóstico de 7 blocos preenchido, um gargalo com o número que o prova e 3 ações de 30 dias que o empresário entende e aprova.",
+   "depois": [
+    {
+     "titulo": "Vá além: relatório e plano 30/60/90",
+     "md": "Um relatório curto e claro gera confiança, e é comum o empresário pedir ajuda para executar o plano. Estrutura: resumo em 5 linhas, números do funil, o que já funciona, o gargalo com a evidência, plano de 30, 60 e 90 dias, 3 indicadores semanais e o próximo passo.\n\n> Converta este diagnóstico em um relatório executivo: [cole o template preenchido]. Estrutura: resumo em 5 linhas; números com o funil e as taxas; o que já funciona; o gargalo com a evidência; plano de 30, 60 e 90 dias (ajustes rápidos, estrutura, escala só se a conta fechar); 3 indicadores semanais; próximo passo. Tom direto, de empresário para empresário. Não cite dados de mercado sem fonte: se for comparar, use a própria empresa em outro período."
+    },
+    {
+     "titulo": "Vá além: diagnóstico como produto",
+     "md": "Diagnóstico gratuito na entrada, relatório como entrega de valor e a execução do plano como oferta. Com agentes de pré-diagnóstico, analista e redator, e uma pessoa revisando antes de entregar.\n\n> Quero converter o diagnóstico de empresas em um produto com agentes. Desenhe: (1) o funil do diagnóstico gratuito à oferta de execução; (2) os agentes de pré-diagnóstico, analista e redator, com objetivo, entrada, saída e regras de cada um; (3) o checklist do revisor humano; (4) como extrair, com autorização e sem dados sensíveis, 2 conteúdos de cada diagnóstico (caso, padrão, ferramenta ou opinião); (5) os indicadores semanais do produto."
+    }
+   ],
+   "acao": {
+    "tipo": "copiar_prompt",
+    "rotulo": "Copiar",
+    "passo": 4
+   },
+   "biblioteca": [
+    "excalidraw/excalidraw",
+    "mermaid-js/mermaid"
+   ],
+   "projetos": [
+    "skill-prospeccao",
+    "central"
+   ],
+   "inspirado_em": null,
+   "pdf": true,
+   "origem_v2": "diagnostico-empresa",
+   "demo": [
+    "Você manda antes a lista de números e conversa 45 minutos seguindo os blocos.",
+    "Cola as anotações e a IA preenche os 7 blocos e calcula as taxas do funil.",
+    "Você escolhe um gargalo e escreve 3 ações para os próximos 30 dias."
+   ],
+   "prompt_pronto": {
+    "passo": 4,
+    "resultado_esperado": "Os 7 blocos preenchidos com os números da conversa, as taxas do funil calculadas e um gargalo só, com o número que o prova."
+   },
+   "faz_por_voce": [
+    "Mostra com número a única etapa que mais trava a venda.",
+    "Sai com 3 ações de 30 dias que o dono entende."
+   ],
+   "nao_faz": [
+    "Não executa o plano: as ações ficam com o dono ou com quem ele contratar."
+   ],
+   "precisa": {
+    "contas_md": "- Uma empresa real que aceite conversar 45 minutos: a sua ou a de alguém próximo.\n- Uma conta grátis do Claude, do ChatGPT ou do Gemini.\n- Um jeito de anotar ou gravar a conversa (o ditado do celular serve).",
+    "custo": "R$ 0"
+   },
+   "primeiros_testes": [
+    "Mostre o gargalo ao dono e pergunte se ele concorda; se discordar, peça o número que ele usaria.",
+    "Daqui a 30 dias, refaça o bloco 5 e compare as taxas."
+   ],
+   "boas_praticas_titulo": "Cuidados e erros comuns",
+   "boas_praticas_md": "- Sair com uma lista de 20 problemas em vez de um gargalo.\n- Perguntar números na hora: mande a lista antes.\n- Falar mais do que ouvir.\n- Comparar com \"média do mercado\" sem fonte: compare com a própria empresa em outro período.",
+   "secoes": [
+    "capa",
+    "acao",
+    "indice",
+    "demo",
+    "prompt_pronto",
+    "faz_por_voce",
+    "precisa",
+    "antes_de_comecar",
+    "passo_a_passo",
+    "resultado_esperado",
+    "primeiros_testes",
+    "boas_praticas",
+    "depois"
+   ]
+  },
+  {
    "slug": "chefe-de-gabinete-ia",
    "titulo": "Um assistente que prepara sua semana e cobra as pendências",
    "ganho": "Ele prepara e acompanha; você aprova e aperta Enviar.",
@@ -340,6 +979,157 @@
    ]
   },
   {
+   "slug": "trafego-pago-grupo-de-ofertas",
+   "titulo": "Um grupo de ofertas enchendo com anúncio testado",
+   "ganho": "LP testada, criativo modelado e retorno medido em 14 dias.",
+   "capa": "assets/midia/capas/guias/trafego-pago-grupo-de-ofertas-arte.webp",
+   "capa_640": "assets/midia/capas/guias/trafego-pago-grupo-de-ofertas-arte-640.webp",
+   "nivel": "Praticante",
+   "mapas": [
+    "conteudo-que-traz-cliente",
+    "primeiro-dinheiro"
+   ],
+   "primeiro_resultado": "Em 30 min: a primeira LP do grupo pronta para receber o clique.",
+   "objetivo": "Encher um grupo de ofertas de afiliado (WhatsApp ou Telegram) com tráfego pago da Meta de forma previsível, medindo qual página converte e escalando só o que dá resultado. É um dos caminhos mais rápidos de **levantar caixa** com IA: o motor de ofertas roda sozinho e o anúncio traz gente.",
+   "antes_de_comecar": [],
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Prepare o destino antes do anúncio",
+     "texto": "Dá para mandar o clique direto para o link do grupo (via redirecionador), mas uma **landing page curta** filtra melhor: a pessoa entende o que vai receber e o grupo recebe compradores em vez de curiosos.",
+     "prompts": [],
+     "como_saber": "O botão da página leva para o grupo."
+    },
+    {
+     "n": 2,
+     "titulo": "Faça 3 ou 4 versões de LP",
+     "texto": "Faça 3 ou 4 versões de LP, mudando uma coisa por vez: título, prova (prints de ofertas reais), cor do botão, nicho (casa, tecnologia, moda). Peça à IA as variações com o prompt deste passo.",
+     "prompts": [
+      {
+       "titulo": "LPs e criativos",
+       "texto": "Sou afiliado e tenho um grupo de ofertas de [nicho] no WhatsApp. Crie 4 versões de landing page curta (título, subtítulo, 3 benefícios, prova e botão \"Entrar no grupo\") com ângulos diferentes: economia, exclusividade, urgência e curadoria. Depois analise este anúncio que está ativo há meses [cole o texto/descrição] e gere 5 variações com a mesma estrutura de gancho, mas com a minha voz e sem repetir frases do original."
+      }
+     ],
+     "como_saber": "As 4 páginas estão no ar, cada uma com um ângulo."
+    },
+    {
+     "n": 3,
+     "titulo": "Instale o Pixel e o evento certo",
+     "texto": "Pixel da Meta em todas as LPs, disparando o evento **Lead** no clique do botão \"Entrar no grupo\". Sem isso você não sabe qual página funciona.",
+     "prompts": [],
+     "como_saber": "O evento Lead aparece no teste do Pixel ao clicar no botão."
+    },
+    {
+     "n": 4,
+     "titulo": "Crie a métrica que a Meta não mostra pronta",
+     "texto": "No Gerenciador de Anúncios: *Colunas → Personalizar colunas → Criar métrica personalizada*. Fórmula: **Leads ÷ Visualizações da página de destino**, formato porcentagem, nome \"Conversão LP\". Agora cada anúncio mostra a taxa de conversão da sua página.",
+     "prompts": [],
+     "como_saber": "A coluna \"Conversão LP\" aparece no Gerenciador."
+    },
+    {
+     "n": 5,
+     "titulo": "Ache criativos que já provaram resultado",
+     "texto": "Abra a **Biblioteca de Anúncios** da Meta e busque pelo termo do seu nicho (ex.: \"promoções\", \"achadinhos\", \"ofertas\"). Dê prioridade aos anúncios **no ar faz tempo** e que aparecem **duplicados em várias variações**: ninguém paga por muito tempo um anúncio que dá prejuízo.",
+     "prompts": [],
+     "como_saber": "Você separou anúncios que estão no ar há tempo."
+    },
+    {
+     "n": 6,
+     "titulo": "Modele, não copie",
+     "texto": "Leve a estrutura, o tipo de gancho e o formato. Refaça com a sua identidade, suas ofertas e sua voz. Cópia idêntica gera denúncia e bloqueio.",
+     "prompts": [],
+     "como_saber": "O seu criativo não repete frase nem imagem do original."
+    },
+    {
+     "n": 7,
+     "titulo": "Escolha o tipo de campanha pela fase do grupo",
+     "texto": "- **Fase 1 (volume): campanha de Leads.** A Meta entrega para quem clica mais. Custo por pessoa menor, porém mais gente desqualificada. Use para o grupo não parecer vazio (grupo vazio não passa confiança e não vende).\n- **Fase 2 (qualidade): campanha de Vendas/Conversão otimizada para o evento Lead.** Cada pessoa custa mais, mas chega mais pronta para comprar.",
+     "prompts": [],
+     "como_saber": "O tipo de campanha bate com a fase do grupo."
+    },
+    {
+     "n": 8,
+     "titulo": "Rode 7 dias sem mexer",
+     "texto": "Rode 7 dias sem mexer e então corte: fica a LP com maior \"Conversão LP\" e o criativo com menor custo por lead. Desligue o resto.",
+     "prompts": [],
+     "como_saber": "Depois de 7 dias, ficou 1 página e 1 criativo."
+    },
+    {
+     "n": 9,
+     "titulo": "Meça o que paga a conta",
+     "texto": "Some as comissões do período (painéis de afiliado) e divida pelo gasto. Esse é o seu retorno real. Se for maior que 1, escale 20% a cada 3 dias.",
+     "prompts": [],
+     "como_saber": "Você tem o número: comissão dividida pelo gasto."
+    },
+    {
+     "n": 10,
+     "titulo": "Repita o ciclo a cada 2 semanas",
+     "texto": "Repita o ciclo a cada 2 semanas com um criativo novo modelado e uma LP desafiante contra a campeã.",
+     "prompts": [],
+     "como_saber": "A próxima rodada está marcada, com 1 criativo novo e 1 página desafiante."
+    }
+   ],
+   "resultado_esperado": "Em 14 dias: uma LP campeã com taxa de conversão conhecida, 2 criativos vencedores, custo por lead estável e o primeiro número real de retorno (comissão ÷ gasto).",
+   "depois": [
+    {
+     "titulo": "Vá além",
+     "md": "- Automatize as variações de criativo com o guia \"Time de social media com agentes\".\n- Use o **Pega Oferta** para disparar no WhatsApp e no Telegram ao mesmo tempo e duplicar o alcance do mesmo lead."
+    }
+   ],
+   "acao": {
+    "tipo": "copiar_prompt",
+    "rotulo": "Copiar",
+    "passo": 2
+   },
+   "biblioteca": [],
+   "projetos": [
+    "pega-oferta"
+   ],
+   "inspirado_em": "@williammelor",
+   "pdf": true,
+   "origem_v2": "trafego-pago-grupo-de-ofertas",
+   "demo": [
+    "Você faz 4 versões de página para o grupo.",
+    "Liga o Pixel e cria a métrica de conversão da página.",
+    "Roda 7 dias, fica com a página e o criativo vencedores e mede o retorno."
+   ],
+   "prompt_pronto": {
+    "passo": 2,
+    "resultado_esperado": "4 versões de página curta, uma por ângulo (economia, exclusividade, urgência e curadoria), e 5 variações de anúncio com a mesma estrutura de gancho, na sua voz."
+   },
+   "faz_por_voce": [
+    "Mostra qual página e qual anúncio enchem o grupo mais barato.",
+    "Calcula o retorno real: comissão dividida pelo gasto."
+   ],
+   "nao_faz": [
+    "Não garante comissão: lead barato que não compra é prejuízo."
+   ],
+   "precisa": {
+    "contas_md": "- Grupo criado e um **motor de ofertas** rodando (veja o projeto **Pega Oferta** no catálogo: garimpa promoções, troca o link pela sua tag e dispara).\n- Conta de anúncios na Meta com cartão e Pixel criado.\n- Orçamento de teste: comece com R$ 20 a R$ 50 por dia.",
+    "custo": "R$ 20 a R$ 50 por dia de anúncio durante o teste"
+   },
+   "primeiros_testes": [
+    "Mande 10 amigos pela página vencedora e veja o evento contar 10.",
+    "Compare o custo por lead da semana 1 com a semana 2."
+   ],
+   "boas_praticas_titulo": "Cuidados e erros comuns",
+   "boas_praticas_md": "- Anunciar antes de ter Pixel e evento Lead funcionando: você paga e não aprende nada.\n- Testar uma LP só: sem comparação não há decisão.\n- Copiar criativo igual ao de concorrente.\n- Ir direto para a campanha cara com grupo vazio.\n- Escalar sem medir comissão: lead barato que não compra é prejuízo.",
+   "secoes": [
+    "capa",
+    "acao",
+    "indice",
+    "demo",
+    "prompt_pronto",
+    "faz_por_voce",
+    "precisa",
+    "passo_a_passo",
+    "resultado_esperado",
+    "primeiros_testes",
+    "boas_praticas",
+    "depois"
+   ]
+  },
+  {
    "slug": "clonar-ferramenta-com-ia",
    "titulo": "A estrutura de uma página de referência rodando com a sua marca",
    "ganho": "Do tutorial gringo ao seu produto, com a sua identidade e o seu texto.",
@@ -493,6 +1283,170 @@
     "resultado_esperado",
     "primeiros_testes",
     "boas_praticas"
+   ]
+  },
+  {
+   "slug": "raspagem-web-para-ia",
+   "titulo": "Uma planilha limpa com os preços dos seus concorrentes",
+   "ganho": "Coleta semanal da web com a ferramenta certa e um resumo feito pela IA.",
+   "capa": "assets/midia/capas/guias/raspagem-web-para-ia-arte.webp",
+   "capa_640": "assets/midia/capas/guias/raspagem-web-para-ia-arte-640.webp",
+   "nivel": "Praticante",
+   "mapas": [
+    "primeiro-dinheiro"
+   ],
+   "primeiro_resultado": "Em 30 min: a primeira página coletada em CSV e conferida.",
+   "objetivo": "Converter páginas da web (concorrentes, catálogos, notícias do nicho, documentação) em **dados limpos que a IA consegue ler**, escolhendo a ferramenta gratuita certa para cada caso, e respeitando a lei e as regras dos sites.",
+   "antes_de_comecar": [
+    {
+     "titulo": "Antes de tudo: coleta responsável",
+     "md": "- Veja o `robots.txt` do site. Se ele proíbe a coleta, não colete.\n- **Não colete dados pessoais** (nome, telefone, e-mail de pessoas) sem base legal: a **LGPD** vale para você.\n- Não tente burlar login, paywall, CAPTCHA ou bloqueios anti-robô. Se o site bloqueia, procure a **API oficial** ou peça autorização.\n- Vá devagar: intervalos entre requisições e horários de menor movimento."
+    },
+    {
+     "titulo": "Qual ferramenta usar",
+     "md": "| Situação | Ferramenta (grátis) | Por quê |\n|---|---|---|\n| Quero o conteúdo de um site em texto limpo para a IA | **Firecrawl** (auto-hospedado) ou **Crawl4AI** | renderiza JavaScript e devolve markdown estruturado |\n| Tenho PDF, Word, Excel ou HTML para converter | **MarkItDown** (Microsoft) | vira markdown pronto para a IA |\n| Preciso clicar, rolar, preencher para chegar ao dado | **Browser Use** (biblioteca) | a IA opera o navegador como uma pessoa |\n| Milhares de páginas, com fila e novas tentativas | **Scrapy** ou **Crawlee** | robustez de nível profissional |\n| Não sei programar seletores | **AutoScraper** | você dá um exemplo e ele acha o padrão |\n| O dado só existe num app de celular | **scrcpy** | espelha e controla o Android pelo computador |"
+    }
+   ],
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Defina a pergunta de negócio",
+     "texto": "Ex.: \"quais preços meus 5 concorrentes estão praticando?\". A pergunta define as páginas e os campos.",
+     "prompts": [],
+     "como_saber": "A pergunta cabe em 1 frase e define os campos."
+    },
+    {
+     "n": 2,
+     "titulo": "Cheque o `robots.txt`",
+     "texto": "Cheque o `robots.txt` e se existe API oficial. API oficial sempre vence raspagem.",
+     "prompts": [],
+     "como_saber": "Você sabe, para cada site, se a coleta é permitida ou se há API."
+    },
+    {
+     "n": 3,
+     "titulo": "Escolha a ferramenta",
+     "texto": "Escolha a ferramenta pela tabela acima.",
+     "prompts": [],
+     "como_saber": "A ferramenta escolhida bate com o tipo de página."
+    },
+    {
+     "n": 4,
+     "titulo": "Comece com 1 página",
+     "texto": "Peça à IA o script que extrai os campos dessa página e salva em CSV/JSON. Confira na mão.",
+     "prompts": [
+      {
+       "titulo": "Prompt para copiar",
+       "texto": "Quero responder: [pergunta de negócio]. As páginas são: [URLs]. (1) Verifique o robots.txt de cada domínio e me diga se a coleta é permitida; se não for, pare e sugira alternativa. (2) Escreva um script em Python com Crawl4AI que extrai os campos [campos] e salva em dados.csv, com 3 segundos entre requisições e registro de erros. (3) Rode em 1 URL e me mostre o resultado antes de rodar o resto. (4) Não colete dados pessoais."
+      }
+     ],
+     "como_saber": "O CSV de 1 página bate com o que você vê no site."
+    },
+    {
+     "n": 5,
+     "titulo": "Escale com cuidado",
+     "texto": "Escale com cuidado: lista de URLs, intervalo de 2 a 5 s entre requisições, registro de erros.",
+     "prompts": [],
+     "como_saber": "O registro de erros existe e há intervalo entre os pedidos."
+    },
+    {
+     "n": 6,
+     "titulo": "Limpe e padronize",
+     "texto": "Limpe e padronize: moeda, datas, unidades, duplicados.",
+     "prompts": [],
+     "como_saber": "Moeda, datas e unidades estão no mesmo padrão e sem duplicados."
+    },
+    {
+     "n": 7,
+     "titulo": "Entregue à IA só o necessário",
+     "texto": "Entregue à IA só o necessário: filtre antes (veja o guia \"Economia de tokens\").",
+     "prompts": [],
+     "como_saber": "A IA recebeu só as colunas que a pergunta pede."
+    },
+    {
+     "n": 8,
+     "titulo": "Analise",
+     "texto": "Analise: peça à IA o resumo (média, menor e maior preço, tendências, oportunidades).",
+     "prompts": [],
+     "como_saber": "O resumo tem média, menor e maior preço."
+    },
+    {
+     "n": 9,
+     "titulo": "Agende",
+     "texto": "Agende a coleta semanal para acompanhar mudanças.",
+     "prompts": [],
+     "como_saber": "A coleta está agendada uma vez por semana."
+    },
+    {
+     "n": 10,
+     "titulo": "Documente",
+     "texto": "Documente fonte, data e limites de cada coleta.",
+     "prompts": [],
+     "como_saber": "Cada coleta tem fonte, data e limites anotados."
+    }
+   ],
+   "resultado_esperado": "Um pipeline semanal que converte páginas permitidas em uma planilha limpa e um resumo de inteligência de mercado gerado pela IA.",
+   "depois": [
+    {
+     "titulo": "Vá além",
+     "md": "- O projeto **Garimpo** (Projetos prontos) mostra uma aplicação comercial completa: busca negócios no Google Maps, gera prévia e aborda no WhatsApp.\n- **CLI-Anything** (biblioteca) gera linha de comando para softwares sem API."
+    }
+   ],
+   "acao": {
+    "tipo": "copiar_prompt",
+    "rotulo": "Copiar",
+    "passo": 4
+   },
+   "biblioteca": [
+    "browser-use/browser-use",
+    "browser-use/jev-ultrafast",
+    "hkuds/cli-anything"
+   ],
+   "projetos": [
+    "garimpo"
+   ],
+   "inspirado_em": "@Lucy_love_AI",
+   "pdf": true,
+   "origem_v2": "raspagem-web-para-ia",
+   "demo": [
+    "Você escreve a pergunta de negócio.",
+    "A IA confere o robots.txt e escreve o script para 1 página.",
+    "A coleta vira planilha limpa e resumo toda semana."
+   ],
+   "prompt_pronto": {
+    "passo": 4,
+    "resultado_esperado": "A resposta do robots.txt de cada site, um script em Python que salva dados.csv com 3 segundos entre pedidos, e o resultado de 1 URL para você conferir."
+   },
+   "faz_por_voce": [
+    "Converte páginas permitidas em planilha limpa.",
+    "Entrega um resumo do mercado toda semana."
+   ],
+   "nao_faz": [
+    "Não coleta dado pessoal nem página que o robots.txt proíbe."
+   ],
+   "precisa": {
+    "contas_md": "- Python 3.10+ ou Node.js.\n- Claude Code (ou outro agente) para escrever e ajustar os scripts.",
+    "custo": "R$ 0 (Crawl4AI e Python são grátis)"
+   },
+   "primeiros_testes": [
+    "Compare a planilha de duas semanas e peça à IA o que mudou.",
+    "Confira na mão 3 linhas escolhidas ao acaso."
+   ],
+   "boas_praticas_titulo": "Cuidados e erros comuns",
+   "boas_praticas_md": "- Raspar rápido demais e acabar bloqueado.\n- Mandar o HTML inteiro para a IA (caro e confuso).\n- Coletar dado pessoal \"porque estava público\".\n- Rodar mil requisições por minuto.",
+   "secoes": [
+    "capa",
+    "acao",
+    "indice",
+    "demo",
+    "prompt_pronto",
+    "faz_por_voce",
+    "precisa",
+    "antes_de_comecar",
+    "passo_a_passo",
+    "resultado_esperado",
+    "primeiros_testes",
+    "boas_praticas",
+    "depois"
    ]
   },
   {
@@ -650,109 +1604,120 @@
    ]
   },
   {
-   "slug": "economia-de-tokens",
-   "titulo": "Seu agente gastando até 98% menos contexto",
-   "ganho": "Ferramentas como arquivos, filtro no código e o modelo certo para cada tarefa.",
-   "capa": "assets/midia/capas/guias/economia-de-tokens-arte.webp",
-   "capa_640": "assets/midia/capas/guias/economia-de-tokens-arte-640.webp",
-   "nivel": "Profissional",
+   "slug": "segundo-cerebro-claude-obsidian",
+   "titulo": "Um segundo cérebro que responde com as suas próprias notas",
+   "ganho": "Claude + Obsidian com uma memória que melhora a cada fonte nova.",
+   "capa": "assets/midia/capas/guias/segundo-cerebro-claude-obsidian-arte.webp",
+   "capa_640": "assets/midia/capas/guias/segundo-cerebro-claude-obsidian-arte-640.webp",
+   "nivel": "Praticante",
    "mapas": [
+    "atendimento-automatico",
     "seu-software"
    ],
-   "primeiro_resultado": "Em 30 min: a medição do contexto de hoje e os primeiros MCPs desligados.",
-   "objetivo": "Pagar menos e bater menos no limite de uso **sem trocar de modelo**. O segredo não é um modelo mais inteligente; é parar de despejar ferramentas e dados brutos no contexto e deixar o agente **escrever código** que chama as ferramentas e filtra o resultado.",
+   "primeiro_resultado": "Em 20 min: o cofre criado, o CLAUDE.md escrito e as primeiras páginas ligadas.",
+   "objetivo": "Montar uma pasta onde tudo que você salva (artigos, transcrições de call, posts, documentos) é **lido, resumido, ligado ao resto e guardado** pela IA. Depois você pergunta e ela responde a partir do **seu** acervo, não da internet. É a base de memória de longo prazo da comunidade.",
    "antes_de_comecar": [
     {
-     "titulo": "O problema",
-     "md": "Cada servidor MCP conectado coloca a descrição de todas as suas ferramentas no contexto **antes** da tarefa começar. Com vários MCPs, dezenas de milhares de tokens somem antes do primeiro \"oi\". E cada resultado grande (uma planilha, um log) volta inteiro para o modelo ler."
+     "titulo": "A ideia por trás (padrão \"wiki da IA\")",
+     "md": "Em vez de a IA cavar suas anotações cruas a cada pergunta, ela **compila uma vez** um wiki organizado a partir das fontes e mantém esse wiki arrumado. Perguntas futuras saem do wiki, que é menor, limpo e ligado. Resultado: respostas melhores e **menos tokens** gastos."
     },
     {
-     "titulo": "O princípio",
-     "md": "```\nferramentas → viram arquivos → o agente escreve código → o código filtra → só a resposta entra no contexto\n```\nA Anthropic publicou esse padrão (\"code execution with MCP\"): o uso de contexto na primeira rodada caiu de ~150 mil para ~2 mil tokens no exemplo deles."
+     "titulo": "A estrutura (3 salas + 1 regulamento)",
+     "md": "| Pasta | Quem escreve | Para quê |\n|---|---|---|\n| `fontes/` | você | material bruto. A IA lê e **nunca altera** |\n| `wiki/` | a IA | resumos e páginas de conceito, todas ligadas com `[[colchetes duplos]]` |\n| `entregas/` | a IA | trabalhos finais (posts, propostas, roteiros) feitos a partir do wiki |\n| `CLAUDE.md` | a IA, com você | quem você é, o que está construindo e as regras da pasta |"
     }
    ],
    "passos": [
     {
      "n": 1,
-     "titulo": "Faça a auditoria",
-     "texto": "Abra uma sessão nova e veja quanto contexto já está ocupado antes de você digitar (`/context` no Claude Code). Anote. É a sua linha de base.",
+     "titulo": "Crie o cofre",
+     "texto": "Instale o Obsidian, crie um cofre chamado `cerebro` e, dentro dele, as pastas `fontes`, `wiki` e `entregas`. Teste: escreva `[[metas]]` numa nota e veja virar link.",
      "prompts": [],
-     "como_saber": "Você anotou o contexto ocupado antes de digitar."
+     "como_saber": "Escrever [[metas]] numa nota virou link."
     },
     {
      "n": 2,
-     "titulo": "Desligue o que não usa",
-     "texto": "Cada MCP que não serve a este projeto sai. É a economia mais rápida que existe.",
+     "titulo": "Abra a pasta no Claude Code",
+     "texto": "No app do Claude (aba Code) ou no terminal, escolha a pasta `cerebro` como pasta de trabalho. Peça: \"liste as pastas daqui e diga para que serve cada uma\".",
      "prompts": [],
-     "como_saber": "O /mcp mostra só os MCPs deste projeto."
+     "como_saber": "O Claude listou as 3 pastas e disse para que serve cada uma."
     },
     {
      "n": 3,
-     "titulo": "Ferramentas como arquivos",
-     "texto": "Para os MCPs que ficam, peça ao agente para gerar uma pasta `./servidores/` com um arquivo por ferramenta (ex.: `servidores/planilhas/lerLinhas.ts`) contendo só a assinatura e uma linha de descrição. O agente **lista a pasta e abre só o que a tarefa precisa**.",
+     "titulo": "Deixe a IA te entrevistar para escrever o CLAUDE.md",
+     "texto": "Não escreva sozinho. Use o prompt deste passo. Responda como se estivesse explicando o negócio para um sócio novo: específico vale mais que bonito.",
      "prompts": [
       {
-       "titulo": "Cole no Claude Code",
-       "texto": "Quero aplicar o \"modo código\" neste projeto para economizar contexto. (1) Liste os MCPs conectados e quanto contexto cada um ocupa; sugira quais desligar. (2) Para os que ficam, gere ./servidores/<mcp>/<ferramenta>.ts com a assinatura e uma linha de descrição. (3) Acrescente ao CLAUDE.md a regra: procurar a ferramenta em ./servidores e abrir só o arquivo necessário; processar dados grandes dentro de scripts e trazer ao contexto apenas o resultado filtrado; mascarar e-mails e telefones como [EMAIL_n]/[TEL_n]. (4) Todo script que funcionar duas vezes vira skill em ./skills com SKILL.md. Mostre a economia estimada no fim."
+       "titulo": "Entrevista inicial",
+       "texto": "Vamos montar meu segundo cérebro nesta pasta. Me entreviste com uma pergunta por vez sobre: o que eu faço, o que estou construindo neste ano, como prefiro que você fale comigo e o que quero produzir com este acervo. Espere cada resposta. No fim, escreva o CLAUDE.md com as seções: Sobre mim, Projetos atuais, Como falar comigo, Como a pasta funciona (fontes/ é intocável, wiki/ é seu, entregas/ sai do wiki) e Regras do wiki (uma ideia por página, links com [[ ]], índice em wiki/indice.md com uma linha por página). Máximo de 200 linhas."
       }
      ],
-     "como_saber": "A pasta ./servidores existe, com um arquivo por ferramenta."
+     "como_saber": "O CLAUDE.md tem as 5 seções e menos de 200 linhas."
     },
     {
      "n": 4,
-     "titulo": "Carregamento sob demanda",
-     "texto": "Instrua no `CLAUDE.md`: \"antes de usar uma ferramenta, procure-a em ./servidores e leia apenas o arquivo dela\".",
-     "prompts": [],
-     "como_saber": "O CLAUDE.md tem a regra de procurar a ferramenta em ./servidores."
+     "titulo": "Alimente a primeira fonte",
+     "texto": "Salve um texto em `fontes/` (ex.: transcrição da sua última call de vendas) e rode o prompt deste passo. Abra o **Graph view** do Obsidian: páginas que não existiam há 5 minutos aparecem ligadas.",
+     "prompts": [
+      {
+       "titulo": "Ingerir uma fonte",
+       "texto": "Processe o arquivo novo em fontes/. Crie um resumo de uma página em wiki/, crie ou atualize as páginas de cada conceito, pessoa e projeto citados, ligue tudo com [[ ]] e registre as páginas novas no wiki/indice.md. Não altere nada em fontes/. No fim, liste o que criou e o que mudou."
+      }
+     ],
+     "como_saber": "O Graph view mostra páginas novas ligadas à fonte."
     },
     {
      "n": 5,
-     "titulo": "Filtre antes do contexto",
-     "texto": "Planilha de 10 mil linhas? O código lê, filtra e devolve só as 5 linhas que importam. O modelo nunca vê o resto.",
-     "prompts": [],
-     "como_saber": "O resultado de uma planilha grande chegou filtrado em poucas linhas."
+     "titulo": "Pergunte cruzando fontes",
+     "texto": "Pergunte cruzando fontes com o prompt deste passo. A frase \"se o wiki não cobrir, diga\" impede a IA de completar com conhecimento genérico e fingir que é seu.",
+     "prompts": [
+      {
+       "titulo": "Perguntar ao cérebro",
+       "texto": "Usando somente o wiki/, quais são os 3 melhores argumentos que eu já reuni sobre [tema]? Cite a página de cada um. Se o wiki não cobrir alguma parte, diga claramente em vez de completar."
+      }
+     ],
+     "como_saber": "A resposta cita a página do wiki de cada argumento."
     },
     {
      "n": 6,
-     "titulo": "Laços no código, não no modelo",
-     "texto": "Esperar um processo terminar ou checar algo de tempos em tempos vira um `while` no script, sem gastar uma chamada ao modelo por volta.",
+     "titulo": "Guarde as boas respostas",
+     "texto": "Quando uma resposta for útil, peça para salvar como página nova no `wiki/`, ligada às páginas que usou. Suas perguntas viram conhecimento: é aqui que o cérebro começa a render juros.",
      "prompts": [],
-     "como_saber": "A espera virou um laço no script, sem chamada ao modelo a cada volta."
+     "como_saber": "A resposta útil virou página no wiki, com links."
     },
     {
      "n": 7,
-     "titulo": "Privacidade de brinde",
-     "texto": "E-mails e telefones de clientes são trocados por `[EMAIL_1]`, `[TEL_1]` antes de entrar no prompt; o script usa os valores reais só ao chamar a API de destino. Ótimo para LGPD.",
+     "titulo": "Uma sala por projeto",
+     "texto": "Crie `wiki/nome-do-projeto/` com um `CLAUDE.md` próprio (objetivo, como ajudar, páginas mais importantes). A IA aplica essas regras só quando está trabalhando ali.",
      "prompts": [],
-     "como_saber": "O prompt mostra [EMAIL_1] e [TEL_1] no lugar dos dados reais."
+     "como_saber": "A pasta do projeto tem o próprio CLAUDE.md."
     },
     {
      "n": 8,
-     "titulo": "Converta scripts que funcionaram em skills",
-     "texto": "Cada script útil vai para `./skills/` com um `SKILL.md`. O agente vai montando a própria caixa de ferramentas, carregada só quando necessária.",
+     "titulo": "Converta rotinas em skills",
+     "texto": "Tudo que você faz mais de 2 vezes (ingerir transcrição do YouTube, converter 3 páginas em post, revisão de sexta) vira uma skill. Mantém o `CLAUDE.md` curto.",
      "prompts": [],
-     "como_saber": "Existe pelo menos uma skill em ./skills com SKILL.md."
+     "como_saber": "Uma tarefa que você repetia virou skill."
     },
     {
      "n": 9,
-     "titulo": "Roteie modelos por tarefa",
-     "texto": "Nem tudo precisa do modelo mais caro. Use um gateway (ex.: **OmniRoute**, na biblioteca) para mandar classificação e extração simples para modelos baratos/gratuitos e deixar o modelo topo para raciocínio. Para decisões sim/não em massa, um classificador como o **Laya** custa uma fração.",
+     "titulo": "(Opcional) Dados vivos",
+     "texto": "Conecte sua agenda por MCP para a IA registrar decisões de cada reunião em `wiki/reunioes.md`. Exige criar credenciais OAuth no Google Cloud: é o passo mais longo e pode ser pulado.",
      "prompts": [],
-     "como_saber": "Uma tarefa simples já roda num modelo mais barato."
+     "como_saber": "As decisões da última reunião estão em wiki/reunioes.md."
     },
     {
      "n": 10,
-     "titulo": "Meça de novo",
-     "texto": "Repita a auditoria do passo 1 e compare tokens por tarefa antes e depois.",
+     "titulo": "Piloto automático",
+     "texto": "Crie uma tarefa agendada noturna que processa tudo que entrou em `fontes/` no dia, atualiza o índice e aponta páginas órfãs (sem links).",
      "prompts": [],
-     "como_saber": "A nova medição mostra menos contexto que a do passo 1."
+     "como_saber": "De manhã, o que entrou ontem em fontes/ já está processado."
     }
    ],
-   "resultado_esperado": "Sessões que começam leves, tarefas de dados grandes que custam centavos e um agente que acumula ferramentas próprias em vez de reaprender tudo a cada sessão.",
+   "resultado_esperado": "Em 20 minutos, um cérebro funcionando com as primeiras páginas ligadas. Em 30 dias, um acervo que responde \"o que eu já sei sobre X?\" com fonte, e que gera posts, propostas e aulas a partir do seu próprio conhecimento.",
    "depois": [
     {
      "titulo": "Vá além",
-     "md": "- **CLI-Anything** (biblioteca) gera linha de comando para qualquer software: o agente chama por código em vez de carregar um MCP pesado.\n- **Hermes Agent** escreve as próprias skills a partir da experiência e roda num VPS barato."
+     "md": "- Tudo é texto puro: se trocar de IA ano que vem, o cérebro continua seu.\n- Para memória compartilhada entre agentes, veja **gbrain**, **open-second-brain** e **tm-second-brain** na biblioteca.\n- Conecte com [o guia \"O gargalo que trava as vendas de uma empresa, em 7 blocos\"](#/guias/diagnostico-empresa-7-blocos): cada diagnóstico vira fonte, e o cérebro passa a conhecer os padrões dos seus clientes."
     }
    ],
    "acao": {
@@ -761,512 +1726,40 @@
     "passo": 3
    },
    "biblioteca": [
-    "cheaper-inference/omniroute",
-    "nandhakishorm/laya",
-    "hkuds/cli-anything",
-    "nousresearch/hermes-agent"
+    "itechmeat/open-second-brain",
+    "garrytan/gbrain",
+    "tmolavi/tm-second-brain"
    ],
    "projetos": [],
-   "inspirado_em": "@damkina7, @luanbuilds",
+   "inspirado_em": "@imryven",
    "pdf": true,
-   "origem_v2": "economia-de-tokens",
+   "origem_v2": "segundo-cerebro-claude-obsidian",
    "demo": [
-    "Você mede quanto contexto a sessão gasta antes de começar.",
-    "Desliga o que não usa e põe as ferramentas em arquivos.",
-    "Mede de novo e compara."
+    "Você cria a pasta no Obsidian e abre no Claude Code.",
+    "A IA te entrevista e escreve as regras da pasta.",
+    "Cada texto novo vira páginas ligadas, e você pergunta ao seu acervo."
    ],
    "prompt_pronto": {
     "passo": 3,
-    "resultado_esperado": "A lista de MCPs com o contexto de cada um, a pasta ./servidores com um arquivo por ferramenta, as regras novas no CLAUDE.md e a economia estimada."
+    "resultado_esperado": "Uma entrevista de uma pergunta por vez e, no fim, o CLAUDE.md com Sobre mim, Projetos atuais, Como falar comigo, Como a pasta funciona e Regras do wiki, em até 200 linhas."
    },
    "faz_por_voce": [
-    "Faz a sessão começar leve.",
-    "Deixa tarefa de dados grandes custar pouco."
+    "Guarda e liga tudo que você salva.",
+    "Responde com as suas notas, citando a página."
    ],
    "nao_faz": [
-    "Não troca o modelo: a economia vem de como o agente usa as ferramentas."
+    "Não completa com a internet: se o seu acervo não cobre, ele diz."
    ],
    "precisa": {
-    "contas_md": "- Claude Code (ou outro agente) com permissão para rodar scripts numa pasta isolada.\n- Node.js ou Python instalados.\n- Saber listar quais MCPs você tem conectados (`/mcp` no Claude Code).",
-    "custo": "R$ 0 (só reorganiza o que você já tem)"
+    "contas_md": "- Computador Windows ou Mac.\n- Claude Pro ou Max (o Claude Code vem incluído) ou Claude Code com API.\n- Obsidian (grátis): é a \"janela\" e o mapa visual. Opcional, mas recomendado.",
+    "custo": "R$ 0 no Obsidian + Claude Pro (US$ 20/mês) ou a API"
    },
    "primeiros_testes": [
-    "Rode a mesma tarefa de dados grandes antes e depois e compare os tokens.",
-    "Abra uma sessão nova amanhã e veja o contexto inicial."
+    "Pergunte \"o que eu já sei sobre [tema]?\" e confira as páginas citadas.",
+    "Peça um post só com o que está no wiki."
    ],
    "boas_praticas_titulo": "Cuidados e erros comuns",
-   "boas_praticas_md": "- Conectar 15 MCPs \"porque vai que precisa\".\n- Devolver o JSON inteiro da API para o modelo \"dar uma olhada\".\n- Usar o modelo mais caro para tarefas de classificação.\n- Não medir: sem linha de base, você não sabe se economizou.",
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "antes_de_comecar",
-    "passo_a_passo",
-    "resultado_esperado",
-    "primeiros_testes",
-    "boas_praticas",
-    "depois"
-   ]
-  },
-  {
-   "slug": "entender-codigo-herdado",
-   "titulo": "O mapa de um projeto que não foi você que escreveu",
-   "ganho": "Diagrama, fluxos e riscos antes de mexer em uma linha.",
-   "capa": "assets/midia/capas/guias/entender-codigo-herdado-arte.webp",
-   "capa_640": "assets/midia/capas/guias/entender-codigo-herdado-arte-640.webp",
-   "nivel": "Praticante",
-   "mapas": [
-    "seu-software"
-   ],
-   "primeiro_resultado": "Em 30 min: a fotografia da estrutura e o primeiro diagrama das camadas.",
-   "objetivo": "Entender em uma hora um sistema grande que você herdou (de um dev que saiu, de um cliente ou de um projeto open source como os dos Projetos prontos) **sem ler arquivo por arquivo**: a IA monta um mapa de arquivos, camadas, dependências e regras de negócio, e você navega por perguntas.",
-   "antes_de_comecar": [
-    {
-     "titulo": "A lógica que funciona",
-     "md": "Combine **dois tipos de análise**:\n1. **Determinística** (ferramentas como tree-sitter ou o próprio `grep`): extrai fatos que não podem ser inventados: imports, funções, classes, quem chama quem.\n2. **Semântica** (agentes de IA): resume o que cada parte faz, identifica as camadas (interface, API, serviços, dados) e descobre o fluxo de negócio.\nFato estrutural sem significado é uma lista; significado sem fato é chute. Juntos viram um mapa confiável."
-    }
-   ],
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Clone e não execute nada ainda",
-     "texto": "Código de terceiros é dado não confiável até você entender o que ele faz.",
-     "prompts": [],
-     "como_saber": "O repositório está na sua máquina e nada foi instalado ainda."
-    },
-    {
-     "n": 2,
-     "titulo": "Fotografia estrutural",
-     "texto": "Peça à IA: árvore de pastas até 3 níveis, linguagens, dependências (`package.json`, `requirements.txt`), pontos de entrada (main, rotas, páginas) e comandos de build/teste.",
-     "prompts": [
-      {
-       "titulo": "Prompt para copiar",
-       "texto": "Você vai me ajudar a entender este repositório sem executar nada. Entregue em docs/MAPA.md: (1) visão geral em 5 linhas: o que o sistema faz e para quem; (2) stack e comandos de instalar/testar/rodar; (3) tabela pasta → camada (interface, API, serviços, dados, integrações, infra) → responsabilidade; (4) diagrama Mermaid das camadas e dependências; (5) o caminho completo das fluxos [fluxo 1], [fluxo 2] e [fluxo 3], arquivo por arquivo; (6) roteiro de leitura com os 10 arquivos mais importantes; (7) riscos encontrados. Baseie cada afirmação em arquivos reais e cite o caminho; se não tiver certeza, diga."
-      }
-     ],
-     "como_saber": "O MAPA.md tem a visão geral e os comandos, com caminho de arquivo."
-    },
-    {
-     "n": 3,
-     "titulo": "Camadas",
-     "texto": "Peça a classificação de cada pasta em: interface, API/rotas, serviços/regras, dados/banco, integrações externas, infraestrutura.",
-     "prompts": [],
-     "como_saber": "Cada pasta tem uma camada e uma responsabilidade."
-    },
-    {
-     "n": 4,
-     "titulo": "Diagrama",
-     "texto": "Peça um diagrama em **Mermaid** (biblioteca) mostrando as camadas e as setas de dependência. Cole no Obsidian, GitHub ou Excalidraw para ver.",
-     "prompts": [],
-     "como_saber": "O diagrama abre e mostra as setas entre as camadas."
-    },
-    {
-     "n": 5,
-     "titulo": "Fluxos de negócio",
-     "texto": "Escolha 3 fluxos reais (\"cadastro\", \"pagamento\", \"agendamento\") e peça o caminho completo de cada uma: arquivo por arquivo, função por função, até o banco.",
-     "prompts": [],
-     "como_saber": "Cada fluxo vai da tela até o banco, arquivo por arquivo."
-    },
-    {
-     "n": 7,
-     "titulo": "Tour guiado",
-     "texto": "Peça um roteiro de leitura em ordem (os 10 arquivos que explicam 80% do sistema) com uma linha do porquê de cada um.",
-     "prompts": [],
-     "como_saber": "Você tem 10 arquivos em ordem, cada um com o porquê."
-    },
-    {
-     "n": 8,
-     "titulo": "Riscos",
-     "texto": "Segredos no código, partes sem teste, funções gigantes, dependências desatualizadas.",
-     "prompts": [],
-     "como_saber": "A lista de riscos cita arquivos reais."
-    },
-    {
-     "n": 9,
-     "titulo": "Análise de impacto antes de mudar",
-     "texto": "Para cada mudança planejada: \"quais arquivos e fluxos são afetados se eu alterar X?\".",
-     "prompts": [],
-     "como_saber": "Para a mudança planejada, você sabe quais arquivos e fluxos ela afeta."
-    },
-    {
-     "n": 10,
-     "titulo": "Salve o mapa no repositório",
-     "texto": "Salve o mapa no repositório (`docs/MAPA.md` + diagrama). A próxima pessoa (ou o próximo agente) não refaz a análise.",
-     "prompts": [],
-     "como_saber": "O docs/MAPA.md está salvo no repositório."
-    }
-   ],
-   "resultado_esperado": "Em uma hora: um `MAPA.md` com diagrama, fluxos e riscos, e segurança para fazer a primeira alteração sabendo o impacto.",
-   "depois": [
-    {
-     "titulo": "Pratique",
-     "md": "Use este guia nos projetos **Central** e **Pulso** dos Projetos prontos de projetos prontos: são sistemas grandes, MIT, ótimos para treinar leitura de código antes de adaptar para clientes."
-    }
-   ],
-   "acao": {
-    "tipo": "copiar_prompt",
-    "rotulo": "Copiar",
-    "passo": 2
-   },
-   "biblioteca": [
-    "mermaid-js/mermaid",
-    "excalidraw/excalidraw",
-    "whq25/agent-canvas"
-   ],
-   "projetos": [
-    "central",
-    "pulse"
-   ],
-   "inspirado_em": "@EngMoElgaraihy",
-   "pdf": true,
-   "origem_v2": "entender-codigo-herdado",
-   "demo": [
-    "Você clona o projeto sem rodar nada.",
-    "A IA monta o MAPA.md: camadas, diagrama, fluxos e riscos.",
-    "Você pergunta o impacto antes de mudar qualquer coisa."
-   ],
-   "prompt_pronto": {
-    "passo": 2,
-    "resultado_esperado": "Um docs/MAPA.md com visão geral, comandos, tabela de camadas, diagrama Mermaid, 3 fluxos arquivo por arquivo, os 10 arquivos mais importantes e os riscos, cada afirmação com o caminho do arquivo."
-   },
-   "faz_por_voce": [
-    "Explica um sistema grande sem você ler arquivo por arquivo.",
-    "Mostra o impacto de uma mudança antes de fazer."
-   ],
-   "nao_faz": [
-    "Não garante que tudo está certo: afirmação sem caminho de arquivo pode ser invenção."
-   ],
-   "precisa": {
-    "contas_md": "- Claude Code, Codex, Cursor ou Gemini CLI.\n- O repositório clonado localmente.\n- Opcional: uma ferramenta de mapa de código (ex.: Understand-Anything, citada na fonte) que gera um painel interativo.",
-    "custo": "R$ 0 com o Gemini CLI, ou US$ 20/mês com o Claude Pro"
-   },
-   "primeiros_testes": [
-    "Faça uma mudança pequena seguindo a análise de impacto e rode os testes.",
-    "Peça a outra pessoa para achar um fluxo só com o MAPA.md."
-   ],
-   "boas_praticas_titulo": "Cuidados e erros comuns",
-   "boas_praticas_md": "- Rodar `npm install` antes de entender o projeto.\n- Aceitar resumo sem caminho de arquivo (a IA pode inventar).\n- Ler tudo: o tour guiado existe para você ler só o essencial.\n- Não salvar o mapa.",
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "antes_de_comecar",
-    "passo_a_passo",
-    "resultado_esperado",
-    "primeiros_testes",
-    "boas_praticas",
-    "depois"
-   ]
-  },
-  {
-   "slug": "hooks-claude-code",
-   "titulo": "Regras que o Claude Code não consegue pular",
-   "ganho": "Hooks que bloqueiam o perigoso e só aceitam \"pronto\" com teste passando.",
-   "capa": "assets/midia/capas/guias/hooks-claude-code-arte.webp",
-   "capa_640": "assets/midia/capas/guias/hooks-claude-code-arte-640.webp",
-   "nivel": "Praticante",
-   "mapas": [
-    "seu-software"
-   ],
-   "primeiro_resultado": "Em 30 min: o primeiro hook bloqueando comandos de apagar.",
-   "objetivo": "Parar de \"pedir por favor\" para a IA. Você vai mover as regras que **não podem ser quebradas** (apagar arquivos, mexer em produção, dizer que terminou sem testar) do `CLAUDE.md` para **hooks**: comandos que o próprio Claude Code executa em momentos fixos e que conseguem **bloquear** uma ação.",
-   "antes_de_comecar": [
-    {
-     "titulo": "Por que isso importa",
-     "md": "O `CLAUDE.md` é lido pelo modelo como contexto. Ele orienta, mas não obriga: depois de dezenas de passos, uma instrução vira só mais uma informação competindo com todo o resto. Um hook roda fora do modelo, sempre que o evento acontece, e responde \"pode\", \"pergunte\" ou \"não pode\".\n\n**Regra de bolso:** se quebrar a regra é chato, ela fica no `CLAUDE.md`. Se quebrar custa dinheiro, cliente ou dado, ela vira hook."
-    }
-   ],
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Liste suas dores",
-     "texto": "Escreva as 3 frases que você mais digita para a IA (\"não apague nada\", \"roda os testes antes\", \"não mexe no .env\"). Cada uma é candidata a hook.",
-     "prompts": [
-      {
-       "titulo": "Prompt para copiar",
-       "texto": "Leia meu CLAUDE.md e as últimas conversas deste projeto. Liste as 3 regras que, se quebradas, causam prejuízo real. Para cada uma, escreva um hook do Claude Code em Node.js (sem dependências), diga em qual evento ele entra (PreToolUse, PostToolUse ou Stop), o filtro de ferramenta e o motivo com alternativa que ele devolve ao bloquear. No fim, gere o bloco `hooks` completo para o `.claude/settings.json`."
-      }
-     ],
-     "como_saber": "Voltaram 3 regras com o hook de cada uma."
-    },
-    {
-     "n": 2,
-     "titulo": "Entenda onde os hooks moram",
-     "texto": "No arquivo `.claude/settings.json` do projeto (vale só para ele) ou em `~/.claude/settings.json` (vale para tudo). Cada hook tem: o **evento**, um **filtro** opcional (qual ferramenta) e o **comando** a rodar.",
-     "prompts": [],
-     "como_saber": "Você sabe se o hook vale para o projeto ou para tudo."
-    },
-    {
-     "n": 3,
-     "titulo": "Conheça os 6 eventos que resolvem 90% dos casos",
-     "texto": "- `SessionStart`: ao abrir ou retomar a sessão. Bom para injetar contexto vivo (branch atual, tarefas do dia).\n- `UserPromptSubmit`: antes da sua mensagem chegar ao modelo. Pode acrescentar contexto ou barrar o pedido.\n- `PreToolUse`: **antes** de qualquer ação. É a única porta que consegue impedir algo.\n- `PostToolUse`: **depois** da ação. Use para formatar, rodar lint e registrar log.\n- `Stop`: quando a IA vai dizer \"terminei\". Se bloquear, ela continua trabalhando.\n- `PreCompact`: antes do contexto ser resumido. Salve o que não pode se perder.",
-     "prompts": [],
-     "como_saber": "Você sabe em que evento entra cada uma das suas regras."
-    },
-    {
-     "n": 4,
-     "titulo": "Entenda como o hook responde",
-     "texto": "Ele recebe um JSON pela entrada padrão (nome da ferramenta, parâmetros, pasta) e responde de 3 jeitos:\n- sai com código `0` sem imprimir nada → não opina, segue o fluxo normal;\n- sai com código `2` → **bloqueia**, e o que ele escrever no erro (stderr) volta para a IA como motivo;\n- sai com `0` imprimindo um JSON de decisão (`allow`, `ask` ou `deny` + motivo) → controle fino.",
-     "prompts": [],
-     "como_saber": "Você sabe o que o hook faz ao bloquear e ao deixar passar."
-    },
-    {
-     "n": 5,
-     "titulo": "Crie o primeiro hook de proteção",
-     "texto": "Crie o primeiro hook de proteção (bloquear `rm`). Arquivo `.claude/hooks/sem-rm.js`:\n```js\n// Lê o pedido de ferramenta e bloqueia comandos de apagar\nlet dados = '';\nprocess.stdin.on('data', c => dados += c).on('end', () => {\n  const cmd = (JSON.parse(dados).tool_input || {}).command || '';\n  if (/(^|[;&|]\\s*)(rm|del|rmdir|rd|Remove-Item)\\b|git\\s+clean/i.test(cmd)) {\n    console.error('Bloqueado: não apague arquivos. Mova para a pasta ./lixeira e me avise.');\n    process.exit(2);\n  }\n  process.exit(0);\n});\n```\nDiga sempre a alternativa no motivo. Uma recusa seca faz a IA tentar um jeito parecido; uma recusa com caminho alternativo faz ela mudar de estratégia.",
-     "prompts": [],
-     "como_saber": "O arquivo sem-rm.js está em .claude/hooks."
-    },
-    {
-     "n": 6,
-     "titulo": "Registre o hook",
-     "texto": "Registre o hook no `.claude/settings.json`:\n```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      { \"matcher\": \"Bash|PowerShell\", \"hooks\": [ { \"type\": \"command\", \"command\": \"node .claude/hooks/sem-rm.js\" } ] }\n    ]\n  }\n}\n```",
-     "prompts": [],
-     "como_saber": "O /hooks mostra o hook registrado."
-    },
-    {
-     "n": 7,
-     "titulo": "Crie o hook que acaba com o \"terminei\" falso",
-     "texto": "Crie o hook que acaba com o \"terminei\" falso (evento `Stop`). Ele roda seus testes; se falharem, devolve as últimas linhas do erro e a IA continua:\n```js\n// .claude/hooks/prova-de-pronto.js\nconst { execSync } = require('child_process');\nlet dados = '';\nprocess.stdin.on('data', c => dados += c).on('end', () => {\n  if (JSON.parse(dados).stop_hook_active) process.exit(0); // evita loop infinito\n  try { execSync('npm test', { stdio: 'pipe' }); process.exit(0); }\n  catch (e) {\n    const fim = String(e.stdout || e.message).split('\\n').slice(-20).join('\\n');\n    console.log(JSON.stringify({ decision: 'block', reason: 'Testes falhando:\\n' + fim }));\n  }\n});\n```\nRegistre em `\"Stop\": [ { \"hooks\": [ { \"type\": \"command\", \"command\": \"node .claude/hooks/prova-de-pronto.js\" } ] } ]`.",
-     "prompts": [],
-     "como_saber": "Com teste falhando, a IA continuou trabalhando em vez de dizer \"terminei\"."
-    },
-    {
-     "n": 8,
-     "titulo": "Adicione um formatador automático",
-     "texto": "Adicione um formatador automático em `PostToolUse` com filtro `Edit|Write` (ex.: `npx prettier --write` no arquivo alterado). O Prettier formata cada arquivo que a IA salvar.",
-     "prompts": [],
-     "como_saber": "O arquivo editado saiu formatado."
-    },
-    {
-     "n": 9,
-     "titulo": "Teste de propósito",
-     "texto": "Peça à IA: \"apague a pasta temp\". Ela deve ser bloqueada e sugerir mover para `./lixeira`. Peça uma mudança que quebra um teste e veja ela continuar sozinha até passar.",
-     "prompts": [],
-     "como_saber": "O pedido de apagar a pasta foi bloqueado com sugestão de alternativa."
-    },
-    {
-     "n": 10,
-     "titulo": "Escolha o tipo certo de hook",
-     "texto": "Se a regra pode ser escrita sem as palavras \"avaliar\", \"julgar\" ou \"decidir\", use um hook de **comando** (rápido, grátis e sempre igual). Só use hooks que chamam um modelo (`prompt`/`agent`) para regras que exigem julgamento, como \"essa mudança atende o pedido do cliente?\".",
-     "prompts": [],
-     "como_saber": "Cada hook seu é de comando, a não ser que a regra peça julgamento."
-    }
-   ],
-   "resultado_esperado": "Um projeto onde: a IA não consegue apagar arquivos pelo terminal; todo \"pronto\" vem com testes passando; todo arquivo editado sai formatado. Você para de repetir correção no chat.",
-   "depois": [
-    {
-     "titulo": "Vá além",
-     "md": "- Comece pelo catálogo de hooks prontos do **claude-code-templates** (biblioteca) e adapte.\n- Crie um hook `SessionStart` que injeta \"objetivo da semana + tarefas abertas\" e a IA sempre começa alinhada.\n- Correção que você digitou duas vezes no chat é candidata a hook."
-    }
-   ],
-   "acao": {
-    "tipo": "copiar_prompt",
-    "rotulo": "Copiar",
-    "passo": 1
-   },
-   "biblioteca": [
-    "davila7/claude-code-templates"
-   ],
-   "projetos": [],
-   "inspirado_em": "@martynov014",
-   "pdf": true,
-   "origem_v2": "hooks-claude-code",
-   "demo": [
-    "Você lista as correções que mais repete no chat.",
-    "Cada uma vira um hook que o Claude Code roda sozinho.",
-    "Ele é bloqueado ao tentar apagar e só diz \"pronto\" com teste passando."
-   ],
-   "prompt_pronto": {
-    "passo": 1,
-    "resultado_esperado": "As 3 regras que causam prejuízo real, cada uma com o hook em Node.js, o evento, o filtro e a mensagem de bloqueio, e o bloco hooks pronto para o .claude/settings.json. Compare com os passos 5 e 6 antes de usar."
-   },
-   "faz_por_voce": [
-    "Bloqueia o que não pode acontecer.",
-    "Faz todo \"pronto\" vir com teste passando."
-   ],
-   "nao_faz": [
-    "Não substitui o CLAUDE.md: hook é para regra que nunca pode quebrar."
-   ],
-   "precisa": {
-    "contas_md": "- Claude Code instalado e um projeto aberto.\n- Node.js instalado: os hooks deste guia são em JavaScript. No Windows, o Claude Code roda comandos pelo Git Bash ou pelo PowerShell, e o hook deste guia vale para os dois.\n- 10 minutos para listar as 3 correções que você mais repete no chat.",
-    "custo": "R$ 0 (hook de comando não chama modelo)"
-   },
-   "primeiros_testes": [
-    "Use o Claude Code por um dia normal e conte quantas vezes um hook bloqueou algo, e se algum bloqueio foi errado.",
-    "Escreva o hook da correção que você mais repetiu nesse dia."
-   ],
-   "boas_praticas_titulo": "Cuidados e erros comuns",
-   "boas_praticas_md": "- **Hook de Stop sem checar `stop_hook_active`:** se o teste nunca passa, a sessão fica presa. (O Claude Code também encerra sozinho depois de algumas tentativas seguidas, mas não conte com isso.)\n- **Motivo genérico** (\"testes falharam\"): mande o teste que falhou e as últimas linhas da saída. A IA corrige o que consegue ver.\n- **Misturar estilos:** use código de saída 2 **ou** JSON de decisão, nunca os dois no mesmo hook.\n- **Usar modelo para tudo:** cada hook que chama IA custa tempo e token para responder perguntas que um script resolve.\n- **Deixar decisões humanas para hook:** merge, deploy e migração de banco continuam com você.",
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "antes_de_comecar",
-    "passo_a_passo",
-    "resultado_esperado",
-    "primeiros_testes",
-    "boas_praticas",
-    "depois"
-   ]
-  },
-  {
-   "slug": "jarvis-gratis-stack",
-   "titulo": "Um assistente por voz e pelo celular, com custo zero",
-   "ganho": "Agente, modelo, voz e memória grátis, ligados nas suas ferramentas.",
-   "capa": "assets/midia/capas/guias/jarvis-gratis-stack-arte.webp",
-   "capa_640": "assets/midia/capas/guias/jarvis-gratis-stack-arte-640.webp",
-   "nivel": "Aprendiz",
-   "mapas": [
-    "atendimento-automatico"
-   ],
-   "primeiro_resultado": "Em 30 min: a primeira conversa com o agente instalado e configurado.",
-   "objetivo": "Montar um assistente pessoal (o seu \"Jarvis\") que **ouve, fala, lembra e executa**, usando só ferramentas grátis ou de código aberto, e que você acessa pelo celular sem deixar o computador ligado.",
-   "antes_de_comecar": [
-    {
-     "titulo": "A stack em camadas",
-     "md": "| Camada | Opção grátis | Função |\n|---|---|---|\n| Agente (o \"cérebro operacional\") | **Hermes Agent**, **nanobot** ou **OpenJarvis** | recebe pedidos, usa ferramentas, cria skills |\n| Modelo principal | plano gratuito de um provedor (ex.: Gemini, DeepSeek via gateway) | raciocínio do dia a dia |\n| Modelo reserva local | **Ollama** + um modelo pequeno (ex.: Qwen 8B) | funciona sem internet e sem custo |\n| Roteador | **OmniRoute** (biblioteca) | troca de provedor sozinho quando a cota acaba |\n| Ouvir (voz → texto) | Whisper local (ex.: OpenWhispr) | ditar comandos |\n| Falar (texto → voz) | **KittenTTS** ou Edge TTS | respostas em áudio |\n| Memória | **Obsidian** (veja o guia \"Segundo cérebro\") | contexto de longo prazo |\n| Vídeo | yt-dlp + FFmpeg | baixar legendas e cortar trechos |\n| Canal | Discord, Telegram ou WhatsApp (via **Selene**) | falar com o Jarvis pelo celular |"
-    }
-   ],
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Instale o agente",
-     "texto": "Instale o agente (comece pelo **nanobot**, o mais simples; suba para o **Hermes** quando quiser skills automáticas). Siga o README de cada um.",
-     "prompts": [],
-     "como_saber": "O agente abre e responde no terminal."
-    },
-    {
-     "n": 2,
-     "titulo": "Conecte o modelo principal",
-     "texto": "Conecte o modelo principal pelo plano grátis do provedor e guarde a chave num arquivo `.env`, nunca no código.",
-     "prompts": [
-      {
-       "titulo": "Configuração inicial do agente",
-       "texto": "Você é meu assistente pessoal. Contexto sobre mim e meu negócio está na pasta [caminho do Obsidian]; leia antes de cada tarefa. Ferramentas disponíveis: [lista]. Regras: (1) responda curto, em português; (2) para enviar mensagens, agendar, pagar ou apagar, peça minha aprovação; (3) quando eu falar de um cliente ou projeto, busque o contexto nas notas e prepare o trabalho nas ferramentas certas; (4) todo procedimento que eu repetir duas vezes, proponha converter em skill."
-      }
-     ],
-     "como_saber": "A chave está no .env e o agente responde pelo modelo principal."
-    },
-    {
-     "n": 3,
-     "titulo": "Instale o Ollama e um modelo pequeno",
-     "texto": "Instale o Ollama e um modelo pequeno como reserva. Configure o roteador para cair nele quando a cota gratuita acabar.",
-     "prompts": [],
-     "como_saber": "Com a cota acabada (ou desligada), ele responde pelo modelo local."
-    },
-    {
-     "n": 4,
-     "titulo": "Dê voz",
-     "texto": "Whisper local para ouvir e KittenTTS/Edge TTS para responder. Teste: \"Jarvis, quais são meus compromissos amanhã?\".",
-     "prompts": [],
-     "como_saber": "Você perguntou por voz e ouviu a resposta."
-    },
-    {
-     "n": 5,
-     "titulo": "Dê memória",
-     "texto": "Dê memória: aponte o agente para a pasta do seu Obsidian (`CLAUDE.md`/`AGENTS.md` com quem você é e como trabalha).",
-     "prompts": [],
-     "como_saber": "Ele citou algo que só está nas suas notas."
-    },
-    {
-     "n": 6,
-     "titulo": "Escolha um canal de conversa",
-     "texto": "Discord ou Telegram são os mais fáceis; para WhatsApp use o **Selene** (biblioteca) ou a API oficial.",
-     "prompts": [],
-     "como_saber": "Você mandou mensagem pelo celular e ele respondeu."
-    },
-    {
-     "n": 7,
-     "titulo": "Conecte as ferramentas da sua operação, uma por vez",
-     "texto": "CRM (ex.: Twenty), tarefas (ex.: Plane), formulários (Tally), automações (n8n), e-mail e agenda. Cada conexão nova = testar 3 pedidos reais antes da próxima.",
-     "prompts": [],
-     "como_saber": "Cada ferramenta nova passou em 3 pedidos reais."
-    },
-    {
-     "n": 8,
-     "titulo": "Crie skills",
-     "texto": "Crie skills para o jeito como você trabalha (ex.: \"registrar lead novo\", \"preparar proposta\") e **rotinas agendadas** para o recorrente (resumo do dia, follow-ups).",
-     "prompts": [],
-     "como_saber": "Existe pelo menos 1 skill e 1 rotina agendada."
-    },
-    {
-     "n": 9,
-     "titulo": "Suba para um VPS",
-     "texto": "Suba para um VPS quando estiver estável, para falar com ele pelo celular com o computador desligado.",
-     "prompts": [],
-     "como_saber": "Ele responde pelo celular com o computador desligado."
-    },
-    {
-     "n": 10,
-     "titulo": "Segurança",
-     "texto": "Segurança: dê só os acessos necessários, mantenha aprovação manual para enviar mensagens, pagar e apagar.",
-     "prompts": [],
-     "como_saber": "Enviar, pagar e apagar pedem a sua aprovação."
-    }
-   ],
-   "resultado_esperado": "Um assistente que você aciona por voz ou pelo celular, que lembra do seu contexto, executa tarefas nas suas ferramentas e custa R$ 0 (ou só o VPS, se quiser 24 h).",
-   "depois": [
-    {
-     "titulo": "Vá além",
-     "md": "- Veja o projeto **Jarvis** de Matheus Tillimt e o **OpenJarvis** na biblioteca para versões completas.\n- Combine com o guia \"Chefe de gabinete de IA\" para a rotina de e-mail e agenda."
-    }
-   ],
-   "acao": {
-    "tipo": "copiar_prompt",
-    "rotulo": "Copiar",
-    "passo": 2
-   },
-   "biblioteca": [
-    "nousresearch/hermes-agent",
-    "open-jarvis/openjarvis",
-    "kittenml/kittentts",
-    "hkuds/nanobot",
-    "tercumantanumut/selene",
-    "cheaper-inference/omniroute"
-   ],
-   "projetos": [],
-   "inspirado_em": "@zazzy_stardust, @LiorNsnd",
-   "pdf": true,
-   "origem_v2": "jarvis-gratis-stack",
-   "demo": [
-    "Você instala um agente aberto e liga um modelo grátis.",
-    "Dá voz, memória nas suas notas e um canal no celular.",
-    "Fala com ele pelo Telegram e ele faz a tarefa nas suas ferramentas."
-   ],
-   "prompt_pronto": {
-    "passo": 2,
-    "resultado_esperado": "O agente responde curto, em português, sabe quem você é pelas notas e pede aprovação antes de enviar, agendar, pagar ou apagar."
-   },
-   "faz_por_voce": [
-    "Atende por voz e pelo celular.",
-    "Lembra do seu contexto e executa nas suas ferramentas."
-   ],
-   "nao_faz": [
-    "Não fica ligado 24 h sem um VPS."
-   ],
-   "precisa": {
-    "contas_md": "- Um computador para instalar e testar; depois, opcionalmente, um VPS barato (a partir de ~R$ 25/mês) para ficar ligado 24 h.\n- Contas gratuitas nos provedores de modelo escolhidos.",
-    "custo": "R$ 0 (VPS opcional, a partir de cerca de R$ 25/mês)"
-   },
-   "primeiros_testes": [
-    "Peça pelo celular o resumo dos compromissos de amanhã.",
-    "Desligue a internet do modelo principal e veja a reserva assumir."
-   ],
-   "boas_praticas_titulo": "Cuidados e erros comuns",
-   "boas_praticas_md": "- Instalar tudo de uma vez e não saber o que quebrou.\n- Depender de um único plano grátis: quando a cota acaba, o Jarvis para. Tenha reserva local.\n- Dar acesso total a e-mail e WhatsApp sem aprovação.\n- Esquecer a memória: sem notas, ele é só um chatbot.",
+   "boas_praticas_md": "- Jogar 500 arquivos no primeiro dia e estourar o limite de uso. Comece com 10.\n- Deixar a IA editar `fontes/`: você perde o original e a rastreabilidade.\n- `CLAUDE.md` gigante. Procedimentos longos vão para skills.\n- Nunca perguntar: o valor está em consultar e salvar as respostas de volta.",
    "secoes": [
     "capa",
     "acao",
@@ -1561,516 +2054,6 @@
    ]
   },
   {
-   "slug": "raspagem-web-para-ia",
-   "titulo": "Uma planilha limpa com os preços dos seus concorrentes",
-   "ganho": "Coleta semanal da web com a ferramenta certa e um resumo feito pela IA.",
-   "capa": "assets/midia/capas/guias/raspagem-web-para-ia-arte.webp",
-   "capa_640": "assets/midia/capas/guias/raspagem-web-para-ia-arte-640.webp",
-   "nivel": "Praticante",
-   "mapas": [
-    "primeiro-dinheiro"
-   ],
-   "primeiro_resultado": "Em 30 min: a primeira página coletada em CSV e conferida.",
-   "objetivo": "Converter páginas da web (concorrentes, catálogos, notícias do nicho, documentação) em **dados limpos que a IA consegue ler**, escolhendo a ferramenta gratuita certa para cada caso, e respeitando a lei e as regras dos sites.",
-   "antes_de_comecar": [
-    {
-     "titulo": "Antes de tudo: coleta responsável",
-     "md": "- Veja o `robots.txt` do site. Se ele proíbe a coleta, não colete.\n- **Não colete dados pessoais** (nome, telefone, e-mail de pessoas) sem base legal: a **LGPD** vale para você.\n- Não tente burlar login, paywall, CAPTCHA ou bloqueios anti-robô. Se o site bloqueia, procure a **API oficial** ou peça autorização.\n- Vá devagar: intervalos entre requisições e horários de menor movimento."
-    },
-    {
-     "titulo": "Qual ferramenta usar",
-     "md": "| Situação | Ferramenta (grátis) | Por quê |\n|---|---|---|\n| Quero o conteúdo de um site em texto limpo para a IA | **Firecrawl** (auto-hospedado) ou **Crawl4AI** | renderiza JavaScript e devolve markdown estruturado |\n| Tenho PDF, Word, Excel ou HTML para converter | **MarkItDown** (Microsoft) | vira markdown pronto para a IA |\n| Preciso clicar, rolar, preencher para chegar ao dado | **Browser Use** (biblioteca) | a IA opera o navegador como uma pessoa |\n| Milhares de páginas, com fila e novas tentativas | **Scrapy** ou **Crawlee** | robustez de nível profissional |\n| Não sei programar seletores | **AutoScraper** | você dá um exemplo e ele acha o padrão |\n| O dado só existe num app de celular | **scrcpy** | espelha e controla o Android pelo computador |"
-    }
-   ],
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Defina a pergunta de negócio",
-     "texto": "Ex.: \"quais preços meus 5 concorrentes estão praticando?\". A pergunta define as páginas e os campos.",
-     "prompts": [],
-     "como_saber": "A pergunta cabe em 1 frase e define os campos."
-    },
-    {
-     "n": 2,
-     "titulo": "Cheque o `robots.txt`",
-     "texto": "Cheque o `robots.txt` e se existe API oficial. API oficial sempre vence raspagem.",
-     "prompts": [],
-     "como_saber": "Você sabe, para cada site, se a coleta é permitida ou se há API."
-    },
-    {
-     "n": 3,
-     "titulo": "Escolha a ferramenta",
-     "texto": "Escolha a ferramenta pela tabela acima.",
-     "prompts": [],
-     "como_saber": "A ferramenta escolhida bate com o tipo de página."
-    },
-    {
-     "n": 4,
-     "titulo": "Comece com 1 página",
-     "texto": "Peça à IA o script que extrai os campos dessa página e salva em CSV/JSON. Confira na mão.",
-     "prompts": [
-      {
-       "titulo": "Prompt para copiar",
-       "texto": "Quero responder: [pergunta de negócio]. As páginas são: [URLs]. (1) Verifique o robots.txt de cada domínio e me diga se a coleta é permitida; se não for, pare e sugira alternativa. (2) Escreva um script em Python com Crawl4AI que extrai os campos [campos] e salva em dados.csv, com 3 segundos entre requisições e registro de erros. (3) Rode em 1 URL e me mostre o resultado antes de rodar o resto. (4) Não colete dados pessoais."
-      }
-     ],
-     "como_saber": "O CSV de 1 página bate com o que você vê no site."
-    },
-    {
-     "n": 5,
-     "titulo": "Escale com cuidado",
-     "texto": "Escale com cuidado: lista de URLs, intervalo de 2 a 5 s entre requisições, registro de erros.",
-     "prompts": [],
-     "como_saber": "O registro de erros existe e há intervalo entre os pedidos."
-    },
-    {
-     "n": 6,
-     "titulo": "Limpe e padronize",
-     "texto": "Limpe e padronize: moeda, datas, unidades, duplicados.",
-     "prompts": [],
-     "como_saber": "Moeda, datas e unidades estão no mesmo padrão e sem duplicados."
-    },
-    {
-     "n": 7,
-     "titulo": "Entregue à IA só o necessário",
-     "texto": "Entregue à IA só o necessário: filtre antes (veja o guia \"Economia de tokens\").",
-     "prompts": [],
-     "como_saber": "A IA recebeu só as colunas que a pergunta pede."
-    },
-    {
-     "n": 8,
-     "titulo": "Analise",
-     "texto": "Analise: peça à IA o resumo (média, menor e maior preço, tendências, oportunidades).",
-     "prompts": [],
-     "como_saber": "O resumo tem média, menor e maior preço."
-    },
-    {
-     "n": 9,
-     "titulo": "Agende",
-     "texto": "Agende a coleta semanal para acompanhar mudanças.",
-     "prompts": [],
-     "como_saber": "A coleta está agendada uma vez por semana."
-    },
-    {
-     "n": 10,
-     "titulo": "Documente",
-     "texto": "Documente fonte, data e limites de cada coleta.",
-     "prompts": [],
-     "como_saber": "Cada coleta tem fonte, data e limites anotados."
-    }
-   ],
-   "resultado_esperado": "Um pipeline semanal que converte páginas permitidas em uma planilha limpa e um resumo de inteligência de mercado gerado pela IA.",
-   "depois": [
-    {
-     "titulo": "Vá além",
-     "md": "- O projeto **Garimpo** (Projetos prontos) mostra uma aplicação comercial completa: busca negócios no Google Maps, gera prévia e aborda no WhatsApp.\n- **CLI-Anything** (biblioteca) gera linha de comando para softwares sem API."
-    }
-   ],
-   "acao": {
-    "tipo": "copiar_prompt",
-    "rotulo": "Copiar",
-    "passo": 4
-   },
-   "biblioteca": [
-    "browser-use/browser-use",
-    "browser-use/jev-ultrafast",
-    "hkuds/cli-anything"
-   ],
-   "projetos": [
-    "garimpo"
-   ],
-   "inspirado_em": "@Lucy_love_AI",
-   "pdf": true,
-   "origem_v2": "raspagem-web-para-ia",
-   "demo": [
-    "Você escreve a pergunta de negócio.",
-    "A IA confere o robots.txt e escreve o script para 1 página.",
-    "A coleta vira planilha limpa e resumo toda semana."
-   ],
-   "prompt_pronto": {
-    "passo": 4,
-    "resultado_esperado": "A resposta do robots.txt de cada site, um script em Python que salva dados.csv com 3 segundos entre pedidos, e o resultado de 1 URL para você conferir."
-   },
-   "faz_por_voce": [
-    "Converte páginas permitidas em planilha limpa.",
-    "Entrega um resumo do mercado toda semana."
-   ],
-   "nao_faz": [
-    "Não coleta dado pessoal nem página que o robots.txt proíbe."
-   ],
-   "precisa": {
-    "contas_md": "- Python 3.10+ ou Node.js.\n- Claude Code (ou outro agente) para escrever e ajustar os scripts.",
-    "custo": "R$ 0 (Crawl4AI e Python são grátis)"
-   },
-   "primeiros_testes": [
-    "Compare a planilha de duas semanas e peça à IA o que mudou.",
-    "Confira na mão 3 linhas escolhidas ao acaso."
-   ],
-   "boas_praticas_titulo": "Cuidados e erros comuns",
-   "boas_praticas_md": "- Raspar rápido demais e acabar bloqueado.\n- Mandar o HTML inteiro para a IA (caro e confuso).\n- Coletar dado pessoal \"porque estava público\".\n- Rodar mil requisições por minuto.",
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "antes_de_comecar",
-    "passo_a_passo",
-    "resultado_esperado",
-    "primeiros_testes",
-    "boas_praticas",
-    "depois"
-   ]
-  },
-  {
-   "slug": "segundo-cerebro-claude-obsidian",
-   "titulo": "Um segundo cérebro que responde com as suas próprias notas",
-   "ganho": "Claude + Obsidian com uma memória que melhora a cada fonte nova.",
-   "capa": "assets/midia/capas/guias/segundo-cerebro-claude-obsidian-arte.webp",
-   "capa_640": "assets/midia/capas/guias/segundo-cerebro-claude-obsidian-arte-640.webp",
-   "nivel": "Praticante",
-   "mapas": [
-    "atendimento-automatico",
-    "seu-software"
-   ],
-   "primeiro_resultado": "Em 20 min: o cofre criado, o CLAUDE.md escrito e as primeiras páginas ligadas.",
-   "objetivo": "Montar uma pasta onde tudo que você salva (artigos, transcrições de call, posts, documentos) é **lido, resumido, ligado ao resto e guardado** pela IA. Depois você pergunta e ela responde a partir do **seu** acervo, não da internet. É a base de memória de longo prazo da comunidade.",
-   "antes_de_comecar": [
-    {
-     "titulo": "A ideia por trás (padrão \"wiki da IA\")",
-     "md": "Em vez de a IA cavar suas anotações cruas a cada pergunta, ela **compila uma vez** um wiki organizado a partir das fontes e mantém esse wiki arrumado. Perguntas futuras saem do wiki, que é menor, limpo e ligado. Resultado: respostas melhores e **menos tokens** gastos."
-    },
-    {
-     "titulo": "A estrutura (3 salas + 1 regulamento)",
-     "md": "| Pasta | Quem escreve | Para quê |\n|---|---|---|\n| `fontes/` | você | material bruto. A IA lê e **nunca altera** |\n| `wiki/` | a IA | resumos e páginas de conceito, todas ligadas com `[[colchetes duplos]]` |\n| `entregas/` | a IA | trabalhos finais (posts, propostas, roteiros) feitos a partir do wiki |\n| `CLAUDE.md` | a IA, com você | quem você é, o que está construindo e as regras da pasta |"
-    }
-   ],
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Crie o cofre",
-     "texto": "Instale o Obsidian, crie um cofre chamado `cerebro` e, dentro dele, as pastas `fontes`, `wiki` e `entregas`. Teste: escreva `[[metas]]` numa nota e veja virar link.",
-     "prompts": [],
-     "como_saber": "Escrever [[metas]] numa nota virou link."
-    },
-    {
-     "n": 2,
-     "titulo": "Abra a pasta no Claude Code",
-     "texto": "No app do Claude (aba Code) ou no terminal, escolha a pasta `cerebro` como pasta de trabalho. Peça: \"liste as pastas daqui e diga para que serve cada uma\".",
-     "prompts": [],
-     "como_saber": "O Claude listou as 3 pastas e disse para que serve cada uma."
-    },
-    {
-     "n": 3,
-     "titulo": "Deixe a IA te entrevistar para escrever o CLAUDE.md",
-     "texto": "Não escreva sozinho. Use o prompt deste passo. Responda como se estivesse explicando o negócio para um sócio novo: específico vale mais que bonito.",
-     "prompts": [
-      {
-       "titulo": "Entrevista inicial",
-       "texto": "Vamos montar meu segundo cérebro nesta pasta. Me entreviste com uma pergunta por vez sobre: o que eu faço, o que estou construindo neste ano, como prefiro que você fale comigo e o que quero produzir com este acervo. Espere cada resposta. No fim, escreva o CLAUDE.md com as seções: Sobre mim, Projetos atuais, Como falar comigo, Como a pasta funciona (fontes/ é intocável, wiki/ é seu, entregas/ sai do wiki) e Regras do wiki (uma ideia por página, links com [[ ]], índice em wiki/indice.md com uma linha por página). Máximo de 200 linhas."
-      }
-     ],
-     "como_saber": "O CLAUDE.md tem as 5 seções e menos de 200 linhas."
-    },
-    {
-     "n": 4,
-     "titulo": "Alimente a primeira fonte",
-     "texto": "Salve um texto em `fontes/` (ex.: transcrição da sua última call de vendas) e rode o prompt deste passo. Abra o **Graph view** do Obsidian: páginas que não existiam há 5 minutos aparecem ligadas.",
-     "prompts": [
-      {
-       "titulo": "Ingerir uma fonte",
-       "texto": "Processe o arquivo novo em fontes/. Crie um resumo de uma página em wiki/, crie ou atualize as páginas de cada conceito, pessoa e projeto citados, ligue tudo com [[ ]] e registre as páginas novas no wiki/indice.md. Não altere nada em fontes/. No fim, liste o que criou e o que mudou."
-      }
-     ],
-     "como_saber": "O Graph view mostra páginas novas ligadas à fonte."
-    },
-    {
-     "n": 5,
-     "titulo": "Pergunte cruzando fontes",
-     "texto": "Pergunte cruzando fontes com o prompt deste passo. A frase \"se o wiki não cobrir, diga\" impede a IA de completar com conhecimento genérico e fingir que é seu.",
-     "prompts": [
-      {
-       "titulo": "Perguntar ao cérebro",
-       "texto": "Usando somente o wiki/, quais são os 3 melhores argumentos que eu já reuni sobre [tema]? Cite a página de cada um. Se o wiki não cobrir alguma parte, diga claramente em vez de completar."
-      }
-     ],
-     "como_saber": "A resposta cita a página do wiki de cada argumento."
-    },
-    {
-     "n": 6,
-     "titulo": "Guarde as boas respostas",
-     "texto": "Quando uma resposta for útil, peça para salvar como página nova no `wiki/`, ligada às páginas que usou. Suas perguntas viram conhecimento: é aqui que o cérebro começa a render juros.",
-     "prompts": [],
-     "como_saber": "A resposta útil virou página no wiki, com links."
-    },
-    {
-     "n": 7,
-     "titulo": "Uma sala por projeto",
-     "texto": "Crie `wiki/nome-do-projeto/` com um `CLAUDE.md` próprio (objetivo, como ajudar, páginas mais importantes). A IA aplica essas regras só quando está trabalhando ali.",
-     "prompts": [],
-     "como_saber": "A pasta do projeto tem o próprio CLAUDE.md."
-    },
-    {
-     "n": 8,
-     "titulo": "Converta rotinas em skills",
-     "texto": "Tudo que você faz mais de 2 vezes (ingerir transcrição do YouTube, converter 3 páginas em post, revisão de sexta) vira uma skill. Mantém o `CLAUDE.md` curto.",
-     "prompts": [],
-     "como_saber": "Uma tarefa que você repetia virou skill."
-    },
-    {
-     "n": 9,
-     "titulo": "(Opcional) Dados vivos",
-     "texto": "Conecte sua agenda por MCP para a IA registrar decisões de cada reunião em `wiki/reunioes.md`. Exige criar credenciais OAuth no Google Cloud: é o passo mais longo e pode ser pulado.",
-     "prompts": [],
-     "como_saber": "As decisões da última reunião estão em wiki/reunioes.md."
-    },
-    {
-     "n": 10,
-     "titulo": "Piloto automático",
-     "texto": "Crie uma tarefa agendada noturna que processa tudo que entrou em `fontes/` no dia, atualiza o índice e aponta páginas órfãs (sem links).",
-     "prompts": [],
-     "como_saber": "De manhã, o que entrou ontem em fontes/ já está processado."
-    }
-   ],
-   "resultado_esperado": "Em 20 minutos, um cérebro funcionando com as primeiras páginas ligadas. Em 30 dias, um acervo que responde \"o que eu já sei sobre X?\" com fonte, e que gera posts, propostas e aulas a partir do seu próprio conhecimento.",
-   "depois": [
-    {
-     "titulo": "Vá além",
-     "md": "- Tudo é texto puro: se trocar de IA ano que vem, o cérebro continua seu.\n- Para memória compartilhada entre agentes, veja **gbrain**, **open-second-brain** e **tm-second-brain** na biblioteca.\n- Conecte com [o guia \"O gargalo que trava as vendas de uma empresa, em 7 blocos\"](#/guias/diagnostico-empresa-7-blocos): cada diagnóstico vira fonte, e o cérebro passa a conhecer os padrões dos seus clientes."
-    }
-   ],
-   "acao": {
-    "tipo": "copiar_prompt",
-    "rotulo": "Copiar",
-    "passo": 3
-   },
-   "biblioteca": [
-    "itechmeat/open-second-brain",
-    "garrytan/gbrain",
-    "tmolavi/tm-second-brain"
-   ],
-   "projetos": [],
-   "inspirado_em": "@imryven",
-   "pdf": true,
-   "origem_v2": "segundo-cerebro-claude-obsidian",
-   "demo": [
-    "Você cria a pasta no Obsidian e abre no Claude Code.",
-    "A IA te entrevista e escreve as regras da pasta.",
-    "Cada texto novo vira páginas ligadas, e você pergunta ao seu acervo."
-   ],
-   "prompt_pronto": {
-    "passo": 3,
-    "resultado_esperado": "Uma entrevista de uma pergunta por vez e, no fim, o CLAUDE.md com Sobre mim, Projetos atuais, Como falar comigo, Como a pasta funciona e Regras do wiki, em até 200 linhas."
-   },
-   "faz_por_voce": [
-    "Guarda e liga tudo que você salva.",
-    "Responde com as suas notas, citando a página."
-   ],
-   "nao_faz": [
-    "Não completa com a internet: se o seu acervo não cobre, ele diz."
-   ],
-   "precisa": {
-    "contas_md": "- Computador Windows ou Mac.\n- Claude Pro ou Max (o Claude Code vem incluído) ou Claude Code com API.\n- Obsidian (grátis): é a \"janela\" e o mapa visual. Opcional, mas recomendado.",
-    "custo": "R$ 0 no Obsidian + Claude Pro (US$ 20/mês) ou a API"
-   },
-   "primeiros_testes": [
-    "Pergunte \"o que eu já sei sobre [tema]?\" e confira as páginas citadas.",
-    "Peça um post só com o que está no wiki."
-   ],
-   "boas_praticas_titulo": "Cuidados e erros comuns",
-   "boas_praticas_md": "- Jogar 500 arquivos no primeiro dia e estourar o limite de uso. Comece com 10.\n- Deixar a IA editar `fontes/`: você perde o original e a rastreabilidade.\n- `CLAUDE.md` gigante. Procedimentos longos vão para skills.\n- Nunca perguntar: o valor está em consultar e salvar as respostas de volta.",
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "antes_de_comecar",
-    "passo_a_passo",
-    "resultado_esperado",
-    "primeiros_testes",
-    "boas_praticas",
-    "depois"
-   ]
-  },
-  {
-   "slug": "seo-geo-equipe-de-agentes",
-   "titulo": "Seu negócio no Google e nas respostas das IAs, com 5 agentes",
-   "ganho": "Saúde do site, links, palavras, vídeo e artigo, um agente para cada frente.",
-   "capa": "assets/midia/capas/guias/seo-geo-equipe-de-agentes-arte.webp",
-   "capa_640": "assets/midia/capas/guias/seo-geo-equipe-de-agentes-arte-640.webp",
-   "nivel": "Praticante",
-   "mapas": [
-    "vender-mais",
-    "conteudo-que-traz-cliente"
-   ],
-   "primeiro_resultado": "Em 30 min: o primeiro relatório de saúde do site com as 5 correções da semana.",
-   "objetivo": "Montar um sistema semanal de tráfego orgânico em que **5 agentes de IA, cada um com uma função**, pesquisam palavras-chave, roteirizam vídeos, escrevem artigos, auditam o site e buscam links, e **nada vai ao ar sem o seu \"sim\"**.",
-   "antes_de_comecar": [
-    {
-     "titulo": "O novo jogo do orgânico (4 frentes)",
-     "md": "- **SEO:** ranquear no Google.\n- **SEO com IA:** usar IA para fazer o trabalho de SEO.\n- **GEO:** ter seu negócio **citado** quando ChatGPT, Gemini, Perplexity ou a visão geral de IA do Google montam uma resposta.\n- **AEO:** **ser** a resposta: trechos curtos e claros que a IA consegue copiar.\nCada vez mais gente lê a resposta da IA e nem clica. Quem é citado leva o cliente; quem não é, some."
-    },
-    {
-     "titulo": "Por que 5 agentes e não 1",
-     "md": "Um único \"agente de SEO\" com todas as tarefas se confunde. Separar por função dá foco, permite agendar cada um e facilita saber quem errou."
-    }
-   ],
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Meça antes de mexer",
-     "texto": "No Search Console, abra o relatório de desempenho e o de IA generativa (quando disponível). Anote: cliques, impressões e as 10 páginas principais. Essa é a sua linha de base.",
-     "prompts": [],
-     "como_saber": "Você anotou cliques, impressões e as 10 páginas principais."
-    },
-    {
-     "n": 2,
-     "titulo": "Dia 1: Médico (saúde do site)",
-     "texto": "Toda segunda ele checa velocidade e versão mobile das 10 páginas principais, se o sitemap abre e contém tudo, links quebrados e redirecionamentos em cadeia. Entrega uma nota e as **5 correções de maior impacto**. Só relata, não altera.",
-     "prompts": [
-      {
-       "titulo": "Médico",
-       "texto": "Você é o Médico do meu site [URL]. Verifique velocidade e versão mobile das 10 páginas mais acessadas, se o sitemap abre e inclui as páginas importantes, links quebrados e redirecionamentos em cadeia. Dê uma nota de 0 a 10 e as 5 correções mais importantes em ordem, uma linha cada. Não altere nada."
-      }
-     ],
-     "como_saber": "O Médico entregou uma nota por página e as 5 correções."
-    },
-    {
-     "n": 3,
-     "titulo": "Dia 2: Corrija as 5 coisas",
-     "texto": "Site lento e sem links não ranqueia, não importa quanto conteúdo você publique. Por isso o Médico vem primeiro.",
-     "prompts": [],
-     "como_saber": "As 5 correções estão feitas e a nova medição melhorou."
-    },
-    {
-     "n": 4,
-     "titulo": "Dia 3: Conector (links)",
-     "texto": "Para uma página sua, ele encontra 45+ sites reais que falam do tema e sites que já citam sua marca sem link. Fica com os 10 melhores e rascunha um e-mail curto e pessoal para cada. **Você aprova cada envio.**",
-     "prompts": [],
-     "como_saber": "Você tem 10 sites e um rascunho de e-mail para cada um."
-    },
-    {
-     "n": 5,
-     "titulo": "Dia 4: Batedor (palavras-chave)",
-     "texto": "Você dá uma palavra-semente (\"dentista em Curitiba\"). Ele lê os resultados do Google, o autocompletar, as \"perguntas relacionadas\" e fóruns, agrupa por intenção, **descarta o que seu site já cobre** e marca onde o Google mostra carrossel de vídeo. Entrega os 5 grupos mais valiosos.",
-     "prompts": [
-      {
-       "titulo": "Batedor",
-       "texto": "Você é o Batedor, meu pesquisador de palavras-chave. Quando eu der uma palavra-semente: pesquise no Google (resultados, autocompletar, perguntas relacionadas) e em fóruns; agrupe tudo por intenção de busca; consulte meu site [URL] e descarte grupos que eu já cubro; marque onde aparece carrossel de vídeo. Entregue os 5 melhores grupos com: palavra principal, intenção, perguntas que as pessoas fazem e uma frase de por que vale a pena. Você só pesquisa, nunca escreve conteúdo."
-      }
-     ],
-     "como_saber": "Voltaram 5 grupos de palavras e nenhum que você já cobre."
-    },
-    {
-     "n": 6,
-     "titulo": "Dia 5: Diretor (vídeo)",
-     "texto": "Para cada palavra aprovada com carrossel de vídeo, ele escreve o roteiro (gancho de 15 s, tópicos, capítulos), título, descrição que **responde a pergunta nas 2 primeiras linhas**, capítulos e tags.",
-     "prompts": [],
-     "como_saber": "Cada palavra com vídeo tem roteiro, título e descrição."
-    },
-    {
-     "n": 7,
-     "titulo": "Dia 6: Redator (artigo)",
-     "texto": "Antes de escrever, lê os 5 primeiros resultados e lista o que **todos cobrem** e o que **todos esquecem**. Escreve ~1.500 palavras no formato fixo: resposta curta no topo, 7 passos, checklist, tabela comparativa, 5 perguntas frequentes com dados estruturados (FAQ schema em JSON-LD) e espaço para o vídeo.",
-     "prompts": [
-      {
-       "titulo": "Redator",
-       "texto": "Você é o Redator. Antes de escrever, leia os 5 primeiros resultados para [palavra] e liste o que todos cobrem e o que todos deixam de fora. Depois escreva cerca de 1.500 palavras: resposta de 2 a 3 frases no topo, 7 passos claros, um checklist, uma tabela comparativa, 5 perguntas frequentes (cada resposta com menos de 50 palavras) e o JSON-LD de FAQ. Confira: palavra no título e nas primeiras 100 palavras, schema válido. Entregue como rascunho; nunca publique sem meu sim."
-      }
-     ],
-     "como_saber": "O artigo começa com a resposta curta e cobre o que os outros esquecem."
-    },
-    {
-     "n": 8,
-     "titulo": "Dia 7: Feche o ciclo semanal",
-     "texto": "Agende: Médico na segunda, Batedor na terça, Diretor e Redator na quarta/quinta, Conector na sexta. Todos param no **portão de aprovação**.",
-     "prompts": [],
-     "como_saber": "Os 5 agentes estão agendados, um por dia."
-    },
-    {
-     "n": 9,
-     "titulo": "Portão de aprovação",
-     "texto": "Só depois de várias semanas acertando uma tarefa você libera o agente a publicar sozinho naquela tarefa. Confiança se conquista; não comece por ela.",
-     "prompts": [],
-     "como_saber": "Nenhum agente publica sem o seu \"sim\"."
-    },
-    {
-     "n": 10,
-     "titulo": "Revise o resultado a cada 30 dias",
-     "texto": "Revise o resultado a cada 30 dias no Search Console e no teste manual: pergunte ao ChatGPT/Gemini \"qual o melhor [seu serviço] em [cidade]\" e veja se você aparece.",
-     "prompts": [],
-     "como_saber": "Você perguntou ao ChatGPT e ao Gemini e anotou se apareceu."
-    }
-   ],
-   "resultado_esperado": "Em 30 dias: site sem os 5 problemas críticos, 10 contatos de link em andamento, 4 artigos e 4 roteiros de vídeo no formato que a IA cita. Em 3 a 6 meses: crescimento mensurável de cliques e citações em respostas de IA.",
-   "depois": [
-    {
-     "titulo": "Vá além",
-     "md": "- Para negócio local BR: inclua no Batedor \"perto de mim\", bairro e cidade, e no Médico a ficha do Google Meu Negócio.\n- Use **browser-use** (biblioteca) para dar navegador ao agente e **paperclip** para gerenciar a equipe de agentes com metas e orçamento."
-    }
-   ],
-   "acao": {
-    "tipo": "copiar_prompt",
-    "rotulo": "Copiar",
-    "passo": 5
-   },
-   "biblioteca": [
-    "browser-use/browser-use",
-    "paperclipai/paperclip",
-    "langchain-ai/langgraph"
-   ],
-   "projetos": [],
-   "inspirado_em": "@JulianGoldieSEO",
-   "pdf": true,
-   "origem_v2": "seo-geo-equipe-de-agentes",
-   "demo": [
-    "Você mede o site antes de mexer.",
-    "5 agentes dividem a semana: saúde do site, links, palavras, vídeo e artigo.",
-    "Nada vai ao ar sem o seu \"sim\"."
-   ],
-   "prompt_pronto": {
-    "passo": 5,
-    "resultado_esperado": "Os 5 melhores grupos de palavras para a sua semente, cada um com a palavra principal, a intenção, as perguntas das pessoas e por que vale a pena."
-   },
-   "faz_por_voce": [
-    "Organiza o tráfego orgânico numa rotina semanal.",
-    "Escreve no formato que as IAs citam."
-   ],
-   "nao_faz": [
-    "Não publica sozinho até você liberar, tarefa por tarefa."
-   ],
-   "precisa": {
-    "contas_md": "- Um site (pode ser uma LP simples) com Google Search Console configurado.\n- Uma plataforma de agentes que navegue na web: Claude Code com Playwright/Browser Use, Grok Bot, OpenBot ou similar.\n- Um canal no YouTube (opcional, mas o vídeo ranqueia muito bem hoje).",
-    "custo": "R$ 0 (Search Console grátis) + o plano do seu agente"
-   },
-   "primeiros_testes": [
-    "Daqui a 30 dias, compare com a linha de base do passo 1.",
-    "Pergunte a uma IA \"qual o melhor [seu serviço] em [cidade]\" todo mês."
-   ],
-   "boas_praticas_titulo": "Cuidados e erros comuns",
-   "boas_praticas_md": "- Começar pelo Redator (todo mundo quer conteúdo) com site lento e sem links.\n- Aceitar tudo que o agente sugere: use o relatório para decidir **o que corrigir primeiro**, com bom senso.\n- Confundir impressão em resposta de IA com clique: ser visto não é o mesmo que vender. Meça os dois.\n- Copiar números de outro nicho: sua concorrência muda tudo. Teste os prompts no seu site antes de confiar.",
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "antes_de_comecar",
-    "passo_a_passo",
-    "resultado_esperado",
-    "primeiros_testes",
-    "boas_praticas",
-    "depois"
-   ]
-  },
-  {
    "slug": "time-de-agentes-programacao",
    "titulo": "Um time de agentes que especifica, programa, testa e revisa",
    "ganho": "SPEC, testes e duas revisões antes de qualquer entrega.",
@@ -2255,157 +2238,143 @@
    ]
   },
   {
-   "slug": "time-social-media-agentes",
-   "titulo": "5 ideias, 3 rascunhos e o visual prontos toda manhã",
-   "ganho": "Um time de 6 agentes de social media; você só aprova.",
-   "capa": "assets/midia/capas/guias/time-social-media-agentes-arte.webp",
-   "capa_640": "assets/midia/capas/guias/time-social-media-agentes-arte-640.webp",
+   "slug": "entender-codigo-herdado",
+   "titulo": "O mapa de um projeto que não foi você que escreveu",
+   "ganho": "Diagrama, fluxos e riscos antes de mexer em uma linha.",
+   "capa": "assets/midia/capas/guias/entender-codigo-herdado-arte.webp",
+   "capa_640": "assets/midia/capas/guias/entender-codigo-herdado-arte-640.webp",
    "nivel": "Praticante",
    "mapas": [
-    "conteudo-que-traz-cliente"
+    "seu-software"
    ],
-   "primeiro_resultado": "Em 30 min: as ferramentas conectadas, as travas criadas e o Gerente respondendo.",
-   "objetivo": "Trocar a rotina de \"fazer 5 trabalhos ao mesmo tempo\" (acompanhar o nicho, achar o que dizer, escrever na sua voz, criar o visual, publicar na hora certa e medir) por uma **equipe de 6 agentes**, cada um com uma função. Seu papel vira uma decisão só: **sim ou não**.",
+   "primeiro_resultado": "Em 30 min: a fotografia da estrutura e o primeiro diagrama das camadas.",
+   "objetivo": "Entender em uma hora um sistema grande que você herdou (de um dev que saiu, de um cliente ou de um projeto open source como os dos Projetos prontos) **sem ler arquivo por arquivo**: a IA monta um mapa de arquivos, camadas, dependências e regras de negócio, e você navega por perguntas.",
    "antes_de_comecar": [
     {
-     "titulo": "Como a equipe se organiza",
-     "md": "```\nVocê ⇄ Gerente\n          ├─ Batedor (ideias com fonte)\n          ├─ Redator (3 versões na sua voz)\n          ├─ Designer (carrossel/imagem no seu visual)\n          │      ↓  volta para você aprovar\n          ├─ Agendador (único que toca a ferramenta de postagem)\n          └─ Analista (o que funcionou → próxima rodada)\n```\n**Olhos** = conector que lê a rede. **Mãos** = ferramenta de agendamento. **Cérebro** = você."
+     "titulo": "A lógica que funciona",
+     "md": "Combine **dois tipos de análise**:\n1. **Determinística** (ferramentas como tree-sitter ou o próprio `grep`): extrai fatos que não podem ser inventados: imports, funções, classes, quem chama quem.\n2. **Semântica** (agentes de IA): resume o que cada parte faz, identifica as camadas (interface, API, serviços, dados) e descobre o fluxo de negócio.\nFato estrutural sem significado é uma lista; significado sem fato é chute. Juntos viram um mapa confiável."
     }
    ],
    "passos": [
     {
      "n": 1,
-     "titulo": "Conecte as ferramentas e teste sem risco",
-     "texto": "Peça \"encontre meu perfil na ferramenta de agendamento, **não publique nada**\" para validar a conexão.",
+     "titulo": "Clone e não execute nada ainda",
+     "texto": "Código de terceiros é dado não confiável até você entender o que ele faz.",
      "prompts": [],
-     "como_saber": "O agente achou o seu perfil e não publicou nada."
+     "como_saber": "O repositório está na sua máquina e nada foi instalado ainda."
     },
     {
      "n": 2,
-     "titulo": "Crie as travas de segurança",
-     "texto": "Crie as travas de segurança (\"perguntar antes\"): agendar ou publicar qualquer post; enviar DM; alterar ou apagar post agendado. São elas que garantem que nada sai sem você.",
-     "prompts": [],
-     "como_saber": "Agendar, publicar e mandar DM pedem a sua aprovação."
+     "titulo": "Fotografia estrutural",
+     "texto": "Peça à IA: árvore de pastas até 3 níveis, linguagens, dependências (`package.json`, `requirements.txt`), pontos de entrada (main, rotas, páginas) e comandos de build/teste.",
+     "prompts": [
+      {
+       "titulo": "Prompt para copiar",
+       "texto": "Você vai me ajudar a entender este repositório sem executar nada. Entregue em docs/MAPA.md: (1) visão geral em 5 linhas: o que o sistema faz e para quem; (2) stack e comandos de instalar/testar/rodar; (3) tabela pasta → camada (interface, API, serviços, dados, integrações, infra) → responsabilidade; (4) diagrama Mermaid das camadas e dependências; (5) o caminho completo das fluxos [fluxo 1], [fluxo 2] e [fluxo 3], arquivo por arquivo; (6) roteiro de leitura com os 10 arquivos mais importantes; (7) riscos encontrados. Baseie cada afirmação em arquivos reais e cite o caminho; se não tiver certeza, diga."
+      }
+     ],
+     "como_saber": "O MAPA.md tem a visão geral e os comandos, com caminho de arquivo."
     },
     {
      "n": 3,
-     "titulo": "Crie o Gerente",
-     "texto": "É o único com quem você fala. Ele distribui o trabalho e devolve um resultado limpo, em até 5 linhas. Isso também economiza uso: agentes que não precisavam ler a mensagem não gastam tempo nela.",
-     "prompts": [
-      {
-       "titulo": "Gerente",
-       "texto": "Você gerencia meu time de social media: Batedor, Redator, Designer, Agendador e Analista. Eu falo só com você. Regras: (1) nada é agendado ou publicado sem meu sim aqui no chat; (2) só o Agendador mexe na ferramenta de postagem; (3) um agente por vez, salvo necessidade real; (4) suas atualizações para mim têm no máximo 5 linhas."
-      }
-     ],
-     "como_saber": "O Gerente respondeu em até 5 linhas."
+     "titulo": "Camadas",
+     "texto": "Peça a classificação de cada pasta em: interface, API/rotas, serviços/regras, dados/banco, integrações externas, infraestrutura.",
+     "prompts": [],
+     "como_saber": "Cada pasta tem uma camada e uma responsabilidade."
     },
     {
      "n": 4,
-     "titulo": "Crie o Batedor",
-     "texto": "Toda manhã lê as últimas 24 h do nicho e suas menções e traz 5 ideias: assuntos ganhando força, perguntas repetidas e afirmações que você pode contestar com evidência. Cada ideia com link da fonte. Nada de inventar número ou citação.",
-     "prompts": [
-      {
-       "titulo": "Batedor",
-       "texto": "Você busca ideias de post para um perfil sobre [nicho], para [público]. Toda manhã, olhe as últimas 24 horas do nicho e minhas menções e traga as 5 melhores ideias entre: assuntos crescendo, perguntas repetidas e afirmações que eu possa contestar com dados. Para cada uma: a ideia em uma linha, por que importa agora e o link da fonte. Ignore o que tem mais de 48 horas e isca de engajamento. Sem link, sem ideia."
-      }
-     ],
-     "como_saber": "Chegaram 5 ideias, cada uma com fonte."
+     "titulo": "Diagrama",
+     "texto": "Peça um diagrama em **Mermaid** (biblioteca) mostrando as camadas e as setas de dependência. Cole no Obsidian, GitHub ou Excalidraw para ver.",
+     "prompts": [],
+     "como_saber": "O diagrama abre e mostra as setas entre as camadas."
     },
     {
      "n": 5,
-     "titulo": "Crie o Redator",
-     "texto": "Lê o `voz.md` antes de cada rascunho e escreve **3 versões com 3 ganchos diferentes**. Todo dado com fonte; dado sem fonte é sinalizado. Nunca agenda.",
-     "prompts": [
-      {
-       "titulo": "Redator",
-       "texto": "Você escreve na minha voz. Leia voz.md antes de cada rascunho. Para cada ideia aprovada, escreva 3 versões com ganchos diferentes (curiosidade, contraste e número). Coloque a fonte de cada dado numa nota abaixo; se não houver fonte, sinalize. Você nunca agenda nem publica."
-      }
-     ],
-     "como_saber": "Cada ideia tem 3 versões com ganchos diferentes, na sua voz."
-    },
-    {
-     "n": 6,
-     "titulo": "Crie o Designer",
-     "texto": "Transforma o rascunho escolhido em carrossel ou imagem usando **seu** kit visual (cores, fontes, logo). Para carrossel: capa com gancho, 1 ideia por slide, último slide com CTA.",
+     "titulo": "Fluxos de negócio",
+     "texto": "Escolha 3 fluxos reais (\"cadastro\", \"pagamento\", \"agendamento\") e peça o caminho completo de cada uma: arquivo por arquivo, função por função, até o banco.",
      "prompts": [],
-     "como_saber": "O visual usa as suas cores, fontes e logo."
+     "como_saber": "Cada fluxo vai da tela até o banco, arquivo por arquivo."
     },
     {
      "n": 7,
-     "titulo": "Crie o Agendador",
-     "texto": "O **único** que acessa a ferramenta de postagem. Só agenda o que você aprovou, nos melhores horários do seu público.",
+     "titulo": "Tour guiado",
+     "texto": "Peça um roteiro de leitura em ordem (os 10 arquivos que explicam 80% do sistema) com uma linha do porquê de cada um.",
      "prompts": [],
-     "como_saber": "Só o Agendador tem acesso à ferramenta de postagem."
+     "como_saber": "Você tem 10 arquivos em ordem, cada um com o porquê."
     },
     {
      "n": 8,
-     "titulo": "Crie o Analista",
-     "texto": "Toda sexta compara alcance, salvamentos, compartilhamentos e cliques dos posts da semana e manda 3 aprendizados para o Gerente aplicar na próxima rodada.",
+     "titulo": "Riscos",
+     "texto": "Segredos no código, partes sem teste, funções gigantes, dependências desatualizadas.",
      "prompts": [],
-     "como_saber": "Na sexta chegaram 3 aprendizados com número."
+     "como_saber": "A lista de riscos cita arquivos reais."
     },
     {
      "n": 9,
-     "titulo": "Proíba respostas automáticas a desconhecidos",
-     "texto": "É o jeito mais rápido de perder a conta. Respostas a comentários: rascunho para você aprovar.",
+     "titulo": "Análise de impacto antes de mudar",
+     "texto": "Para cada mudança planejada: \"quais arquivos e fluxos são afetados se eu alterar X?\".",
      "prompts": [],
-     "como_saber": "Resposta a comentário chega como rascunho para aprovar."
+     "como_saber": "Para a mudança planejada, você sabe quais arquivos e fluxos ela afeta."
     },
     {
      "n": 10,
-     "titulo": "Proteja seu limite de uso",
-     "texto": "Fale só com o Gerente, use um agente por vez e rotinas diárias/semanais (nunca de hora em hora).",
+     "titulo": "Salve o mapa no repositório",
+     "texto": "Salve o mapa no repositório (`docs/MAPA.md` + diagrama). A próxima pessoa (ou o próximo agente) não refaz a análise.",
      "prompts": [],
-     "como_saber": "Não há rotina de hora em hora."
+     "como_saber": "O docs/MAPA.md está salvo no repositório."
     }
    ],
-   "resultado_esperado": "Todo dia de manhã: 5 ideias com fonte, 3 rascunhos por ideia e o visual pronto esperando seu \"sim\". Toda sexta: um relatório que melhora a semana seguinte.",
+   "resultado_esperado": "Em uma hora: um `MAPA.md` com diagrama, fluxos e riscos, e segurança para fazer a primeira alteração sabendo o impacto.",
    "depois": [
     {
-     "titulo": "Vá além",
-     "md": "- Use o **Paperclip** (biblioteca) para dar metas e orçamento a cada agente.\n- Combine com a mapa \"Conteúdo viral orgânico\": o Batedor passa a buscar os ganchos e formatos que estão viralizando no seu nicho."
+     "titulo": "Pratique",
+     "md": "Use este guia nos projetos **Central** e **Pulso** dos Projetos prontos de projetos prontos: são sistemas grandes, MIT, ótimos para treinar leitura de código antes de adaptar para clientes."
     }
    ],
    "acao": {
     "tipo": "copiar_prompt",
     "rotulo": "Copiar",
-    "passo": 3
+    "passo": 2
    },
    "biblioteca": [
-    "paperclipai/paperclip",
-    "genspark-ai/genoffice",
-    "kubai087/kubai-icons"
+    "mermaid-js/mermaid",
+    "excalidraw/excalidraw",
+    "whq25/agent-canvas"
    ],
-   "projetos": [],
-   "inspirado_em": "@s4yonnara",
+   "projetos": [
+    "central",
+    "pulse"
+   ],
+   "inspirado_em": "@EngMoElgaraihy",
    "pdf": true,
-   "origem_v2": "time-social-media-agentes",
+   "origem_v2": "entender-codigo-herdado",
    "demo": [
-    "Você conecta as ferramentas e cria as travas.",
-    "Seis agentes buscam ideias, escrevem na sua voz e fazem o visual.",
-    "Você só diz sim ou não, e o Agendador publica o aprovado."
+    "Você clona o projeto sem rodar nada.",
+    "A IA monta o MAPA.md: camadas, diagrama, fluxos e riscos.",
+    "Você pergunta o impacto antes de mudar qualquer coisa."
    ],
    "prompt_pronto": {
-    "passo": 3,
-    "resultado_esperado": "O Gerente confirma as 4 regras e responde em até 5 linhas, sem agendar nada sem o seu \"sim\"."
+    "passo": 2,
+    "resultado_esperado": "Um docs/MAPA.md com visão geral, comandos, tabela de camadas, diagrama Mermaid, 3 fluxos arquivo por arquivo, os 10 arquivos mais importantes e os riscos, cada afirmação com o caminho do arquivo."
    },
    "faz_por_voce": [
-    "Entrega ideias, rascunhos e visual toda manhã.",
-    "Mede a semana e melhora a próxima."
+    "Explica um sistema grande sem você ler arquivo por arquivo.",
+    "Mostra o impacto de uma mudança antes de fazer."
    ],
    "nao_faz": [
-    "Não responde desconhecido nem manda DM sozinho."
+    "Não garante que tudo está certo: afirmação sem caminho de arquivo pode ser invenção."
    ],
    "precisa": {
-    "contas_md": "- Uma plataforma de agentes (Claude com projetos/skills, Grok Bot, OpenBot, Paperclip).\n- Uma ferramenta de agendamento com integração (ex.: Postiz, mLabs, ContentStudio) e a chave guardada como segredo, **nunca colada no chat**.\n- Canva ou outro editor para os visuais.\n- Um arquivo `voz.md` com 10 posts seus que performaram bem.",
-    "custo": "Ferramenta de agendamento (algumas têm plano grátis) + o plano do seu agente"
+    "contas_md": "- Claude Code, Codex, Cursor ou Gemini CLI.\n- O repositório clonado localmente.\n- Opcional: uma ferramenta de mapa de código (ex.: Understand-Anything, citada na fonte) que gera um painel interativo.",
+    "custo": "R$ 0 com o Gemini CLI, ou US$ 20/mês com o Claude Pro"
    },
    "primeiros_testes": [
-    "Aprove 1 post e confira se ele saiu no horário certo.",
-    "Compare a sexta da semana 1 com a da semana 2."
+    "Faça uma mudança pequena seguindo a análise de impacto e rode os testes.",
+    "Peça a outra pessoa para achar um fluxo só com o MAPA.md."
    ],
    "boas_praticas_titulo": "Cuidados e erros comuns",
-   "boas_praticas_md": "- Um agente \"faz-tudo\": quando o resultado é ruim, você não sabe o que consertar.\n- Dar acesso de publicação a mais de um agente.\n- Pular o `voz.md` e receber texto genérico.\n- Automatizar respostas e DMs.",
+   "boas_praticas_md": "- Rodar `npm install` antes de entender o projeto.\n- Aceitar resumo sem caminho de arquivo (a IA pode inventar).\n- Ler tudo: o tour guiado existe para você ler só o essencial.\n- Não salvar o mapa.",
    "secoes": [
     "capa",
     "acao",
@@ -2423,141 +2392,152 @@
    ]
   },
   {
-   "slug": "trafego-pago-grupo-de-ofertas",
-   "titulo": "Um grupo de ofertas enchendo com anúncio testado",
-   "ganho": "LP testada, criativo modelado e retorno medido em 14 dias.",
-   "capa": "assets/midia/capas/guias/trafego-pago-grupo-de-ofertas-arte.webp",
-   "capa_640": "assets/midia/capas/guias/trafego-pago-grupo-de-ofertas-arte-640.webp",
-   "nivel": "Praticante",
+   "slug": "economia-de-tokens",
+   "titulo": "Seu agente gastando até 98% menos contexto",
+   "ganho": "Ferramentas como arquivos, filtro no código e o modelo certo para cada tarefa.",
+   "capa": "assets/midia/capas/guias/economia-de-tokens-arte.webp",
+   "capa_640": "assets/midia/capas/guias/economia-de-tokens-arte-640.webp",
+   "nivel": "Profissional",
    "mapas": [
-    "conteudo-que-traz-cliente",
-    "primeiro-dinheiro"
+    "seu-software"
    ],
-   "primeiro_resultado": "Em 30 min: a primeira LP do grupo pronta para receber o clique.",
-   "objetivo": "Encher um grupo de ofertas de afiliado (WhatsApp ou Telegram) com tráfego pago da Meta de forma previsível, medindo qual página converte e escalando só o que dá resultado. É um dos caminhos mais rápidos de **levantar caixa** com IA: o motor de ofertas roda sozinho e o anúncio traz gente.",
-   "antes_de_comecar": [],
+   "primeiro_resultado": "Em 30 min: a medição do contexto de hoje e os primeiros MCPs desligados.",
+   "objetivo": "Pagar menos e bater menos no limite de uso **sem trocar de modelo**. O segredo não é um modelo mais inteligente; é parar de despejar ferramentas e dados brutos no contexto e deixar o agente **escrever código** que chama as ferramentas e filtra o resultado.",
+   "antes_de_comecar": [
+    {
+     "titulo": "O problema",
+     "md": "Cada servidor MCP conectado coloca a descrição de todas as suas ferramentas no contexto **antes** da tarefa começar. Com vários MCPs, dezenas de milhares de tokens somem antes do primeiro \"oi\". E cada resultado grande (uma planilha, um log) volta inteiro para o modelo ler."
+    },
+    {
+     "titulo": "O princípio",
+     "md": "```\nferramentas → viram arquivos → o agente escreve código → o código filtra → só a resposta entra no contexto\n```\nA Anthropic publicou esse padrão (\"code execution with MCP\"): o uso de contexto na primeira rodada caiu de ~150 mil para ~2 mil tokens no exemplo deles."
+    }
+   ],
    "passos": [
     {
      "n": 1,
-     "titulo": "Prepare o destino antes do anúncio",
-     "texto": "Dá para mandar o clique direto para o link do grupo (via redirecionador), mas uma **landing page curta** filtra melhor: a pessoa entende o que vai receber e o grupo recebe compradores em vez de curiosos.",
+     "titulo": "Faça a auditoria",
+     "texto": "Abra uma sessão nova e veja quanto contexto já está ocupado antes de você digitar (`/context` no Claude Code). Anote. É a sua linha de base.",
      "prompts": [],
-     "como_saber": "O botão da página leva para o grupo."
+     "como_saber": "Você anotou o contexto ocupado antes de digitar."
     },
     {
      "n": 2,
-     "titulo": "Faça 3 ou 4 versões de LP",
-     "texto": "Faça 3 ou 4 versões de LP, mudando uma coisa por vez: título, prova (prints de ofertas reais), cor do botão, nicho (casa, tecnologia, moda). Peça à IA as variações com o prompt deste passo.",
-     "prompts": [
-      {
-       "titulo": "LPs e criativos",
-       "texto": "Sou afiliado e tenho um grupo de ofertas de [nicho] no WhatsApp. Crie 4 versões de landing page curta (título, subtítulo, 3 benefícios, prova e botão \"Entrar no grupo\") com ângulos diferentes: economia, exclusividade, urgência e curadoria. Depois analise este anúncio que está ativo há meses [cole o texto/descrição] e gere 5 variações com a mesma estrutura de gancho, mas com a minha voz e sem repetir frases do original."
-      }
-     ],
-     "como_saber": "As 4 páginas estão no ar, cada uma com um ângulo."
+     "titulo": "Desligue o que não usa",
+     "texto": "Cada MCP que não serve a este projeto sai. É a economia mais rápida que existe.",
+     "prompts": [],
+     "como_saber": "O /mcp mostra só os MCPs deste projeto."
     },
     {
      "n": 3,
-     "titulo": "Instale o Pixel e o evento certo",
-     "texto": "Pixel da Meta em todas as LPs, disparando o evento **Lead** no clique do botão \"Entrar no grupo\". Sem isso você não sabe qual página funciona.",
-     "prompts": [],
-     "como_saber": "O evento Lead aparece no teste do Pixel ao clicar no botão."
+     "titulo": "Ferramentas como arquivos",
+     "texto": "Para os MCPs que ficam, peça ao agente para gerar uma pasta `./servidores/` com um arquivo por ferramenta (ex.: `servidores/planilhas/lerLinhas.ts`) contendo só a assinatura e uma linha de descrição. O agente **lista a pasta e abre só o que a tarefa precisa**.",
+     "prompts": [
+      {
+       "titulo": "Cole no Claude Code",
+       "texto": "Quero aplicar o \"modo código\" neste projeto para economizar contexto. (1) Liste os MCPs conectados e quanto contexto cada um ocupa; sugira quais desligar. (2) Para os que ficam, gere ./servidores/<mcp>/<ferramenta>.ts com a assinatura e uma linha de descrição. (3) Acrescente ao CLAUDE.md a regra: procurar a ferramenta em ./servidores e abrir só o arquivo necessário; processar dados grandes dentro de scripts e trazer ao contexto apenas o resultado filtrado; mascarar e-mails e telefones como [EMAIL_n]/[TEL_n]. (4) Todo script que funcionar duas vezes vira skill em ./skills com SKILL.md. Mostre a economia estimada no fim."
+      }
+     ],
+     "como_saber": "A pasta ./servidores existe, com um arquivo por ferramenta."
     },
     {
      "n": 4,
-     "titulo": "Crie a métrica que a Meta não mostra pronta",
-     "texto": "No Gerenciador de Anúncios: *Colunas → Personalizar colunas → Criar métrica personalizada*. Fórmula: **Leads ÷ Visualizações da página de destino**, formato porcentagem, nome \"Conversão LP\". Agora cada anúncio mostra a taxa de conversão da sua página.",
+     "titulo": "Carregamento sob demanda",
+     "texto": "Instrua no `CLAUDE.md`: \"antes de usar uma ferramenta, procure-a em ./servidores e leia apenas o arquivo dela\".",
      "prompts": [],
-     "como_saber": "A coluna \"Conversão LP\" aparece no Gerenciador."
+     "como_saber": "O CLAUDE.md tem a regra de procurar a ferramenta em ./servidores."
     },
     {
      "n": 5,
-     "titulo": "Ache criativos que já provaram resultado",
-     "texto": "Abra a **Biblioteca de Anúncios** da Meta e busque pelo termo do seu nicho (ex.: \"promoções\", \"achadinhos\", \"ofertas\"). Dê prioridade aos anúncios **no ar faz tempo** e que aparecem **duplicados em várias variações**: ninguém paga por muito tempo um anúncio que dá prejuízo.",
+     "titulo": "Filtre antes do contexto",
+     "texto": "Planilha de 10 mil linhas? O código lê, filtra e devolve só as 5 linhas que importam. O modelo nunca vê o resto.",
      "prompts": [],
-     "como_saber": "Você separou anúncios que estão no ar há tempo."
+     "como_saber": "O resultado de uma planilha grande chegou filtrado em poucas linhas."
     },
     {
      "n": 6,
-     "titulo": "Modele, não copie",
-     "texto": "Leve a estrutura, o tipo de gancho e o formato. Refaça com a sua identidade, suas ofertas e sua voz. Cópia idêntica gera denúncia e bloqueio.",
+     "titulo": "Laços no código, não no modelo",
+     "texto": "Esperar um processo terminar ou checar algo de tempos em tempos vira um `while` no script, sem gastar uma chamada ao modelo por volta.",
      "prompts": [],
-     "como_saber": "O seu criativo não repete frase nem imagem do original."
+     "como_saber": "A espera virou um laço no script, sem chamada ao modelo a cada volta."
     },
     {
      "n": 7,
-     "titulo": "Escolha o tipo de campanha pela fase do grupo",
-     "texto": "- **Fase 1 (volume): campanha de Leads.** A Meta entrega para quem clica mais. Custo por pessoa menor, porém mais gente desqualificada. Use para o grupo não parecer vazio (grupo vazio não passa confiança e não vende).\n- **Fase 2 (qualidade): campanha de Vendas/Conversão otimizada para o evento Lead.** Cada pessoa custa mais, mas chega mais pronta para comprar.",
+     "titulo": "Privacidade de brinde",
+     "texto": "E-mails e telefones de clientes são trocados por `[EMAIL_1]`, `[TEL_1]` antes de entrar no prompt; o script usa os valores reais só ao chamar a API de destino. Ótimo para LGPD.",
      "prompts": [],
-     "como_saber": "O tipo de campanha bate com a fase do grupo."
+     "como_saber": "O prompt mostra [EMAIL_1] e [TEL_1] no lugar dos dados reais."
     },
     {
      "n": 8,
-     "titulo": "Rode 7 dias sem mexer",
-     "texto": "Rode 7 dias sem mexer e então corte: fica a LP com maior \"Conversão LP\" e o criativo com menor custo por lead. Desligue o resto.",
+     "titulo": "Converta scripts que funcionaram em skills",
+     "texto": "Cada script útil vai para `./skills/` com um `SKILL.md`. O agente vai montando a própria caixa de ferramentas, carregada só quando necessária.",
      "prompts": [],
-     "como_saber": "Depois de 7 dias, ficou 1 página e 1 criativo."
+     "como_saber": "Existe pelo menos uma skill em ./skills com SKILL.md."
     },
     {
      "n": 9,
-     "titulo": "Meça o que paga a conta",
-     "texto": "Some as comissões do período (painéis de afiliado) e divida pelo gasto. Esse é o seu retorno real. Se for maior que 1, escale 20% a cada 3 dias.",
+     "titulo": "Roteie modelos por tarefa",
+     "texto": "Nem tudo precisa do modelo mais caro. Use um gateway (ex.: **OmniRoute**, na biblioteca) para mandar classificação e extração simples para modelos baratos/gratuitos e deixar o modelo topo para raciocínio. Para decisões sim/não em massa, um classificador como o **Laya** custa uma fração.",
      "prompts": [],
-     "como_saber": "Você tem o número: comissão dividida pelo gasto."
+     "como_saber": "Uma tarefa simples já roda num modelo mais barato."
     },
     {
      "n": 10,
-     "titulo": "Repita o ciclo a cada 2 semanas",
-     "texto": "Repita o ciclo a cada 2 semanas com um criativo novo modelado e uma LP desafiante contra a campeã.",
+     "titulo": "Meça de novo",
+     "texto": "Repita a auditoria do passo 1 e compare tokens por tarefa antes e depois.",
      "prompts": [],
-     "como_saber": "A próxima rodada está marcada, com 1 criativo novo e 1 página desafiante."
+     "como_saber": "A nova medição mostra menos contexto que a do passo 1."
     }
    ],
-   "resultado_esperado": "Em 14 dias: uma LP campeã com taxa de conversão conhecida, 2 criativos vencedores, custo por lead estável e o primeiro número real de retorno (comissão ÷ gasto).",
+   "resultado_esperado": "Sessões que começam leves, tarefas de dados grandes que custam centavos e um agente que acumula ferramentas próprias em vez de reaprender tudo a cada sessão.",
    "depois": [
     {
      "titulo": "Vá além",
-     "md": "- Automatize as variações de criativo com o guia \"Time de social media com agentes\".\n- Use o **Pega Oferta** para disparar no WhatsApp e no Telegram ao mesmo tempo e duplicar o alcance do mesmo lead."
+     "md": "- **CLI-Anything** (biblioteca) gera linha de comando para qualquer software: o agente chama por código em vez de carregar um MCP pesado.\n- **Hermes Agent** escreve as próprias skills a partir da experiência e roda num VPS barato."
     }
    ],
    "acao": {
     "tipo": "copiar_prompt",
     "rotulo": "Copiar",
-    "passo": 2
+    "passo": 3
    },
-   "biblioteca": [],
-   "projetos": [
-    "pega-oferta"
+   "biblioteca": [
+    "cheaper-inference/omniroute",
+    "nandhakishorm/laya",
+    "hkuds/cli-anything",
+    "nousresearch/hermes-agent"
    ],
-   "inspirado_em": "@williammelor",
+   "projetos": [],
+   "inspirado_em": "@damkina7, @luanbuilds",
    "pdf": true,
-   "origem_v2": "trafego-pago-grupo-de-ofertas",
+   "origem_v2": "economia-de-tokens",
    "demo": [
-    "Você faz 4 versões de página para o grupo.",
-    "Liga o Pixel e cria a métrica de conversão da página.",
-    "Roda 7 dias, fica com a página e o criativo vencedores e mede o retorno."
+    "Você mede quanto contexto a sessão gasta antes de começar.",
+    "Desliga o que não usa e põe as ferramentas em arquivos.",
+    "Mede de novo e compara."
    ],
    "prompt_pronto": {
-    "passo": 2,
-    "resultado_esperado": "4 versões de página curta, uma por ângulo (economia, exclusividade, urgência e curadoria), e 5 variações de anúncio com a mesma estrutura de gancho, na sua voz."
+    "passo": 3,
+    "resultado_esperado": "A lista de MCPs com o contexto de cada um, a pasta ./servidores com um arquivo por ferramenta, as regras novas no CLAUDE.md e a economia estimada."
    },
    "faz_por_voce": [
-    "Mostra qual página e qual anúncio enchem o grupo mais barato.",
-    "Calcula o retorno real: comissão dividida pelo gasto."
+    "Faz a sessão começar leve.",
+    "Deixa tarefa de dados grandes custar pouco."
    ],
    "nao_faz": [
-    "Não garante comissão: lead barato que não compra é prejuízo."
+    "Não troca o modelo: a economia vem de como o agente usa as ferramentas."
    ],
    "precisa": {
-    "contas_md": "- Grupo criado e um **motor de ofertas** rodando (veja o projeto **Pega Oferta** no catálogo: garimpa promoções, troca o link pela sua tag e dispara).\n- Conta de anúncios na Meta com cartão e Pixel criado.\n- Orçamento de teste: comece com R$ 20 a R$ 50 por dia.",
-    "custo": "R$ 20 a R$ 50 por dia de anúncio durante o teste"
+    "contas_md": "- Claude Code (ou outro agente) com permissão para rodar scripts numa pasta isolada.\n- Node.js ou Python instalados.\n- Saber listar quais MCPs você tem conectados (`/mcp` no Claude Code).",
+    "custo": "R$ 0 (só reorganiza o que você já tem)"
    },
    "primeiros_testes": [
-    "Mande 10 amigos pela página vencedora e veja o evento contar 10.",
-    "Compare o custo por lead da semana 1 com a semana 2."
+    "Rode a mesma tarefa de dados grandes antes e depois e compare os tokens.",
+    "Abra uma sessão nova amanhã e veja o contexto inicial."
    ],
    "boas_praticas_titulo": "Cuidados e erros comuns",
-   "boas_praticas_md": "- Anunciar antes de ter Pixel e evento Lead funcionando: você paga e não aprende nada.\n- Testar uma LP só: sem comparação não há decisão.\n- Copiar criativo igual ao de concorrente.\n- Ir direto para a campanha cara com grupo vazio.\n- Escalar sem medir comissão: lead barato que não compra é prejuízo.",
+   "boas_praticas_md": "- Conectar 15 MCPs \"porque vai que precisa\".\n- Devolver o JSON inteiro da API para o modelo \"dar uma olhada\".\n- Usar o modelo mais caro para tarefas de classificação.\n- Não medir: sem linha de base, você não sabe se economizou.",
    "secoes": [
     "capa",
     "acao",
@@ -2566,6 +2546,7 @@
     "prompt_pronto",
     "faz_por_voce",
     "precisa",
+    "antes_de_comecar",
     "passo_a_passo",
     "resultado_esperado",
     "primeiros_testes",
@@ -2574,126 +2555,145 @@
    ]
   },
   {
-   "slug": "diagnostico-empresa-7-blocos",
-   "titulo": "O gargalo que trava as vendas de uma empresa, em 7 blocos",
-   "ganho": "7 blocos, um gargalo e 3 ações para os próximos 30 dias.",
-   "capa": "assets/midia/capas/guias/diagnostico-empresa-7-blocos-arte.webp",
-   "capa_640": "assets/midia/capas/guias/diagnostico-empresa-7-blocos-arte-640.webp",
-   "nivel": "Aprendiz",
+   "slug": "hooks-claude-code",
+   "titulo": "Regras que o Claude Code não consegue pular",
+   "ganho": "Hooks que bloqueiam o perigoso e só aceitam \"pronto\" com teste passando.",
+   "capa": "assets/midia/capas/guias/hooks-claude-code-arte.webp",
+   "capa_640": "assets/midia/capas/guias/hooks-claude-code-arte-640.webp",
+   "nivel": "Praticante",
    "mapas": [
-    "vender-mais",
-    "primeiro-dinheiro"
+    "seu-software"
    ],
-   "primeiro_resultado": "Em 30 min, com as anotações em mãos: o diagnóstico preenchido e o gargalo principal escolhido.",
-   "objetivo": "Fazer o diagnóstico de uma empresa (a sua ou de alguém próximo) e achar a única etapa que mais trava o crescimento agora. Sem diagnóstico, todo mundo trata o sintoma: \"preciso de mais seguidores\", \"preciso de site novo\". O diagnóstico mostra onde a venda realmente trava.",
+   "primeiro_resultado": "Em 30 min: o primeiro hook bloqueando comandos de apagar.",
+   "objetivo": "Parar de \"pedir por favor\" para a IA. Você vai mover as regras que **não podem ser quebradas** (apagar arquivos, mexer em produção, dizer que terminou sem testar) do `CLAUDE.md` para **hooks**: comandos que o próprio Claude Code executa em momentos fixos e que conseguem **bloquear** uma ação.",
    "antes_de_comecar": [
     {
-     "titulo": "Os 7 blocos",
-     "md": "1. **Negócio e números:** o que vende, para quem, faturamento mensal, ticket médio, margem, número de clientes ativos, de onde vem o dinheiro (os 20% de clientes ou produtos que trazem 80%).\n2. **Posicionamento e o dono na frente:** o que diferencia a empresa do comum? O dono aparece? O cliente sabe quem está por trás?\n3. **Aquisição:** de onde vêm os clientes hoje (indicação, orgânico, anúncio, prospecção), quanto custa cada um e qual canal tem mais potencial.\n4. **Conversão e página:** existe uma página ou perfil que explica a oferta e leva à ação? O WhatsApp responde rápido?\n5. **Comercial:** etapas do funil, taxas (resposta, agendamento, comparecimento, fechamento), follow-up, quem vende e com que roteiro.\n6. **Operação e entrega:** o cliente recebe o que comprou no prazo e com qualidade? O que depende só do dono? Onde há retrabalho?\n7. **Gargalo e plano:** a **uma** etapa que mais limita o crescimento agora e o plano de 30/60/90 dias para destravá-la."
+     "titulo": "Por que isso importa",
+     "md": "O `CLAUDE.md` é lido pelo modelo como contexto. Ele orienta, mas não obriga: depois de dezenas de passos, uma instrução vira só mais uma informação competindo com todo o resto. Um hook roda fora do modelo, sempre que o evento acontece, e responde \"pode\", \"pergunte\" ou \"não pode\".\n\n**Regra de bolso:** se quebrar a regra é chato, ela fica no `CLAUDE.md`. Se quebrar custa dinheiro, cliente ou dado, ela vira hook."
     }
    ],
    "passos": [
     {
      "n": 1,
-     "titulo": "Escolha uma empresa real",
-     "texto": "A sua ou a de alguém que aceite. Peça autorização para anotar e para usar o caso como conteúdo, sem dados sensíveis.",
-     "prompts": [],
-     "como_saber": "A empresa aceitou e você tem 45 minutos marcados com quem decide."
+     "titulo": "Liste suas dores",
+     "texto": "Escreva as 3 frases que você mais digita para a IA (\"não apague nada\", \"roda os testes antes\", \"não mexe no .env\"). Cada uma é candidata a hook.",
+     "prompts": [
+      {
+       "titulo": "Prompt para copiar",
+       "texto": "Leia meu CLAUDE.md e as últimas conversas deste projeto. Liste as 3 regras que, se quebradas, causam prejuízo real. Para cada uma, escreva um hook do Claude Code em Node.js (sem dependências), diga em qual evento ele entra (PreToolUse, PostToolUse ou Stop), o filtro de ferramenta e o motivo com alternativa que ele devolve ao bloquear. No fim, gere o bloco `hooks` completo para o `.claude/settings.json`."
+      }
+     ],
+     "como_saber": "Voltaram 3 regras com o hook de cada uma."
     },
     {
      "n": 2,
-     "titulo": "Mande antes a lista de números",
-     "texto": "Os números do bloco 1: o que vende, para quem, faturamento do mês, ticket médio, margem, clientes ativos e de onde vem o dinheiro. Com eles em mãos, a conversa rende o dobro.",
+     "titulo": "Entenda onde os hooks moram",
+     "texto": "No arquivo `.claude/settings.json` do projeto (vale só para ele) ou em `~/.claude/settings.json` (vale para tudo). Cada hook tem: o **evento**, um **filtro** opcional (qual ferramenta) e o **comando** a rodar.",
      "prompts": [],
-     "como_saber": "Os números do bloco 1 chegaram antes da conversa."
+     "como_saber": "Você sabe se o hook vale para o projeto ou para tudo."
     },
     {
      "n": 3,
-     "titulo": "Converse seguindo os blocos 2 a 6",
-     "texto": "conversa de 30 a 45 minutos, perguntas abertas, números pedidos com antecedência, e você escuta mais do que fala. Peça autorização para anotar e para usar o caso (sem dados sensíveis) como conteúdo.",
+     "titulo": "Conheça os 6 eventos que resolvem 90% dos casos",
+     "texto": "- `SessionStart`: ao abrir ou retomar a sessão. Bom para injetar contexto vivo (branch atual, tarefas do dia).\n- `UserPromptSubmit`: antes da sua mensagem chegar ao modelo. Pode acrescentar contexto ou barrar o pedido.\n- `PreToolUse`: **antes** de qualquer ação. É a única porta que consegue impedir algo.\n- `PostToolUse`: **depois** da ação. Use para formatar, rodar lint e registrar log.\n- `Stop`: quando a IA vai dizer \"terminei\". Se bloquear, ela continua trabalhando.\n- `PreCompact`: antes do contexto ser resumido. Salve o que não pode se perder.",
      "prompts": [],
-     "como_saber": "As anotações cobrem os blocos 2 a 6, com pelo menos um número em cada."
+     "como_saber": "Você sabe em que evento entra cada uma das suas regras."
     },
     {
      "n": 4,
-     "titulo": "Cole as anotações e peça o diagnóstico",
-     "texto": "A IA preenche os 7 blocos, calcula as taxas do funil comercial e aponta um gargalo só. Confira cada número com o que você ouviu.",
-     "prompts": [
-      {
-       "titulo": "Diagnóstico em 7 blocos",
-       "texto": "Você é um consultor de vendas de pequenas empresas. Com as anotações da conversa abaixo, preencha o diagnóstico em 7 blocos: negócio e números, posicionamento e o dono na frente, aquisição, conversão e página, comercial (com as taxas calculadas), operação e entrega, e gargalo e plano. Aponte UM gargalo principal e explique por que ele limita o crescimento mais que os outros. Termine com 3 ações para os próximos 30 dias. Anotações: [cole]. Se faltar algum número, diga qual e por que importa."
-      }
-     ],
-     "como_saber": "Voltaram os 7 blocos preenchidos e você conferiu cada número com o que ouviu."
+     "titulo": "Entenda como o hook responde",
+     "texto": "Ele recebe um JSON pela entrada padrão (nome da ferramenta, parâmetros, pasta) e responde de 3 jeitos:\n- sai com código `0` sem imprimir nada → não opina, segue o fluxo normal;\n- sai com código `2` → **bloqueia**, e o que ele escrever no erro (stderr) volta para a IA como motivo;\n- sai com `0` imprimindo um JSON de decisão (`allow`, `ask` ou `deny` + motivo) → controle fino.",
+     "prompts": [],
+     "como_saber": "Você sabe o que o hook faz ao bloquear e ao deixar passar."
     },
     {
      "n": 5,
-     "titulo": "Escolha o gargalo",
-     "texto": "uma empresa só cresce na velocidade da sua etapa mais lenta. Melhorar as outras etapas antes do gargalo é desperdício. Por isso o diagnóstico termina com **um** gargalo, não com uma lista de 20 problemas.",
+     "titulo": "Crie o primeiro hook de proteção",
+     "texto": "Crie o primeiro hook de proteção (bloquear `rm`). Arquivo `.claude/hooks/sem-rm.js`:\n```js\n// Lê o pedido de ferramenta e bloqueia comandos de apagar\nlet dados = '';\nprocess.stdin.on('data', c => dados += c).on('end', () => {\n  const cmd = (JSON.parse(dados).tool_input || {}).command || '';\n  if (/(^|[;&|]\\s*)(rm|del|rmdir|rd|Remove-Item)\\b|git\\s+clean/i.test(cmd)) {\n    console.error('Bloqueado: não apague arquivos. Mova para a pasta ./lixeira e me avise.');\n    process.exit(2);\n  }\n  process.exit(0);\n});\n```\nDiga sempre a alternativa no motivo. Uma recusa seca faz a IA tentar um jeito parecido; uma recusa com caminho alternativo faz ela mudar de estratégia.",
      "prompts": [],
-     "como_saber": "Ficou um gargalo só, com o número que mostra a queda."
+     "como_saber": "O arquivo sem-rm.js está em .claude/hooks."
     },
     {
      "n": 6,
-     "titulo": "Escreva 3 ações para os próximos 30 dias",
-     "texto": "Todas atacando o gargalo. Uma ação boa tem dono, data e um número para acompanhar.",
+     "titulo": "Registre o hook",
+     "texto": "Registre o hook no `.claude/settings.json`:\n```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      { \"matcher\": \"Bash|PowerShell\", \"hooks\": [ { \"type\": \"command\", \"command\": \"node .claude/hooks/sem-rm.js\" } ] }\n    ]\n  }\n}\n```",
      "prompts": [],
-     "como_saber": "As 3 ações têm dono, data e um número para acompanhar."
-    }
-   ],
-   "resultado_esperado": "O diagnóstico de 7 blocos preenchido, um gargalo com o número que o prova e 3 ações de 30 dias que o empresário entende e aprova.",
-   "depois": [
-    {
-     "titulo": "Vá além: relatório e plano 30/60/90",
-     "md": "Um relatório curto e claro gera confiança, e é comum o empresário pedir ajuda para executar o plano. Estrutura: resumo em 5 linhas, números do funil, o que já funciona, o gargalo com a evidência, plano de 30, 60 e 90 dias, 3 indicadores semanais e o próximo passo.\n\n> Converta este diagnóstico em um relatório executivo: [cole o template preenchido]. Estrutura: resumo em 5 linhas; números com o funil e as taxas; o que já funciona; o gargalo com a evidência; plano de 30, 60 e 90 dias (ajustes rápidos, estrutura, escala só se a conta fechar); 3 indicadores semanais; próximo passo. Tom direto, de empresário para empresário. Não cite dados de mercado sem fonte: se for comparar, use a própria empresa em outro período."
+     "como_saber": "O /hooks mostra o hook registrado."
     },
     {
-     "titulo": "Vá além: diagnóstico como produto",
-     "md": "Diagnóstico gratuito na entrada, relatório como entrega de valor e a execução do plano como oferta. Com agentes de pré-diagnóstico, analista e redator, e uma pessoa revisando antes de entregar.\n\n> Quero converter o diagnóstico de empresas em um produto com agentes. Desenhe: (1) o funil do diagnóstico gratuito à oferta de execução; (2) os agentes de pré-diagnóstico, analista e redator, com objetivo, entrada, saída e regras de cada um; (3) o checklist do revisor humano; (4) como extrair, com autorização e sem dados sensíveis, 2 conteúdos de cada diagnóstico (caso, padrão, ferramenta ou opinião); (5) os indicadores semanais do produto."
+     "n": 7,
+     "titulo": "Crie o hook que acaba com o \"terminei\" falso",
+     "texto": "Crie o hook que acaba com o \"terminei\" falso (evento `Stop`). Ele roda seus testes; se falharem, devolve as últimas linhas do erro e a IA continua:\n```js\n// .claude/hooks/prova-de-pronto.js\nconst { execSync } = require('child_process');\nlet dados = '';\nprocess.stdin.on('data', c => dados += c).on('end', () => {\n  if (JSON.parse(dados).stop_hook_active) process.exit(0); // evita loop infinito\n  try { execSync('npm test', { stdio: 'pipe' }); process.exit(0); }\n  catch (e) {\n    const fim = String(e.stdout || e.message).split('\\n').slice(-20).join('\\n');\n    console.log(JSON.stringify({ decision: 'block', reason: 'Testes falhando:\\n' + fim }));\n  }\n});\n```\nRegistre em `\"Stop\": [ { \"hooks\": [ { \"type\": \"command\", \"command\": \"node .claude/hooks/prova-de-pronto.js\" } ] } ]`.",
+     "prompts": [],
+     "como_saber": "Com teste falhando, a IA continuou trabalhando em vez de dizer \"terminei\"."
+    },
+    {
+     "n": 8,
+     "titulo": "Adicione um formatador automático",
+     "texto": "Adicione um formatador automático em `PostToolUse` com filtro `Edit|Write` (ex.: `npx prettier --write` no arquivo alterado). O Prettier formata cada arquivo que a IA salvar.",
+     "prompts": [],
+     "como_saber": "O arquivo editado saiu formatado."
+    },
+    {
+     "n": 9,
+     "titulo": "Teste de propósito",
+     "texto": "Peça à IA: \"apague a pasta temp\". Ela deve ser bloqueada e sugerir mover para `./lixeira`. Peça uma mudança que quebra um teste e veja ela continuar sozinha até passar.",
+     "prompts": [],
+     "como_saber": "O pedido de apagar a pasta foi bloqueado com sugestão de alternativa."
+    },
+    {
+     "n": 10,
+     "titulo": "Escolha o tipo certo de hook",
+     "texto": "Se a regra pode ser escrita sem as palavras \"avaliar\", \"julgar\" ou \"decidir\", use um hook de **comando** (rápido, grátis e sempre igual). Só use hooks que chamam um modelo (`prompt`/`agent`) para regras que exigem julgamento, como \"essa mudança atende o pedido do cliente?\".",
+     "prompts": [],
+     "como_saber": "Cada hook seu é de comando, a não ser que a regra peça julgamento."
+    }
+   ],
+   "resultado_esperado": "Um projeto onde: a IA não consegue apagar arquivos pelo terminal; todo \"pronto\" vem com testes passando; todo arquivo editado sai formatado. Você para de repetir correção no chat.",
+   "depois": [
+    {
+     "titulo": "Vá além",
+     "md": "- Comece pelo catálogo de hooks prontos do **claude-code-templates** (biblioteca) e adapte.\n- Crie um hook `SessionStart` que injeta \"objetivo da semana + tarefas abertas\" e a IA sempre começa alinhada.\n- Correção que você digitou duas vezes no chat é candidata a hook."
     }
    ],
    "acao": {
     "tipo": "copiar_prompt",
     "rotulo": "Copiar",
-    "passo": 4
+    "passo": 1
    },
    "biblioteca": [
-    "excalidraw/excalidraw",
-    "mermaid-js/mermaid"
+    "davila7/claude-code-templates"
    ],
-   "projetos": [
-    "skill-prospeccao",
-    "central"
-   ],
-   "inspirado_em": null,
+   "projetos": [],
+   "inspirado_em": "@martynov014",
    "pdf": true,
-   "origem_v2": "diagnostico-empresa",
+   "origem_v2": "hooks-claude-code",
    "demo": [
-    "Você manda antes a lista de números e conversa 45 minutos seguindo os blocos.",
-    "Cola as anotações e a IA preenche os 7 blocos e calcula as taxas do funil.",
-    "Você escolhe um gargalo e escreve 3 ações para os próximos 30 dias."
+    "Você lista as correções que mais repete no chat.",
+    "Cada uma vira um hook que o Claude Code roda sozinho.",
+    "Ele é bloqueado ao tentar apagar e só diz \"pronto\" com teste passando."
    ],
    "prompt_pronto": {
-    "passo": 4,
-    "resultado_esperado": "Os 7 blocos preenchidos com os números da conversa, as taxas do funil calculadas e um gargalo só, com o número que o prova."
+    "passo": 1,
+    "resultado_esperado": "As 3 regras que causam prejuízo real, cada uma com o hook em Node.js, o evento, o filtro e a mensagem de bloqueio, e o bloco hooks pronto para o .claude/settings.json. Compare com os passos 5 e 6 antes de usar."
    },
    "faz_por_voce": [
-    "Mostra com número a única etapa que mais trava a venda.",
-    "Sai com 3 ações de 30 dias que o dono entende."
+    "Bloqueia o que não pode acontecer.",
+    "Faz todo \"pronto\" vir com teste passando."
    ],
    "nao_faz": [
-    "Não executa o plano: as ações ficam com o dono ou com quem ele contratar."
+    "Não substitui o CLAUDE.md: hook é para regra que nunca pode quebrar."
    ],
    "precisa": {
-    "contas_md": "- Uma empresa real que aceite conversar 45 minutos: a sua ou a de alguém próximo.\n- Uma conta grátis do Claude, do ChatGPT ou do Gemini.\n- Um jeito de anotar ou gravar a conversa (o ditado do celular serve).",
-    "custo": "R$ 0"
+    "contas_md": "- Claude Code instalado e um projeto aberto.\n- Node.js instalado: os hooks deste guia são em JavaScript. No Windows, o Claude Code roda comandos pelo Git Bash ou pelo PowerShell, e o hook deste guia vale para os dois.\n- 10 minutos para listar as 3 correções que você mais repete no chat.",
+    "custo": "R$ 0 (hook de comando não chama modelo)"
    },
    "primeiros_testes": [
-    "Mostre o gargalo ao dono e pergunte se ele concorda; se discordar, peça o número que ele usaria.",
-    "Daqui a 30 dias, refaça o bloco 5 e compare as taxas."
+    "Use o Claude Code por um dia normal e conte quantas vezes um hook bloqueou algo, e se algum bloqueio foi errado.",
+    "Escreva o hook da correção que você mais repetiu nesse dia."
    ],
    "boas_praticas_titulo": "Cuidados e erros comuns",
-   "boas_praticas_md": "- Sair com uma lista de 20 problemas em vez de um gargalo.\n- Perguntar números na hora: mande a lista antes.\n- Falar mais do que ouvir.\n- Comparar com \"média do mercado\" sem fonte: compare com a própria empresa em outro período.",
+   "boas_praticas_md": "- **Hook de Stop sem checar `stop_hook_active`:** se o teste nunca passa, a sessão fica presa. (O Claude Code também encerra sozinho depois de algumas tentativas seguidas, mas não conte com isso.)\n- **Motivo genérico** (\"testes falharam\"): mande o teste que falhou e as últimas linhas da saída. A IA corrige o que consegue ver.\n- **Misturar estilos:** use código de saída 2 **ou** JSON de decisão, nunca os dois no mesmo hook.\n- **Usar modelo para tudo:** cada hook que chama IA custa tempo e token para responder perguntas que um script resolve.\n- **Deixar decisões humanas para hook:** merge, deploy e migração de banco continuam com você.",
    "secoes": [
     "capa",
     "acao",

@@ -8,7 +8,7 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 .lp-nav { position: absolute; top: 0; left: 0; right: 0; z-index: 20; background: transparent; }
 .lp-nav-in { display: flex; align-items: center; gap: 28px; min-height: 80px; }
 .lp-nav .marca-link { display: inline-flex; align-items: center; gap: 12px; padding: 0; color: #fff; text-decoration: none; }
-.lp-nav .marca-link b { font-size: 1.125rem; }
+.lp-nav .marca-link b { font-size: 1rem; }
 
 /* Herói: a arte horizontal é o fundo, inteira na altura; o gradiente escurece o lado oposto, onde fica o texto */
 /* desktop: o herói ocupa a primeira tela inteira e o texto fica no meio da altura, como na referência */
@@ -44,7 +44,9 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 .lp-pilula.grande { min-height: 58px; padding: 15px 30px; font-size: 1.0625rem; }
 .lp-pilula.contorno { background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, .9); }
 .lp-pilula.contorno:hover { background: rgba(255, 255, 255, .1); color: #fff; }
-.lp-nav .lp-pilula { margin-left: auto; min-height: 48px; padding: 10px 26px; font-size: 1rem; }
+.lp-nav .lp-pilula { margin-left: auto; min-height: 44px; padding: 8px 22px; font-size: .9375rem; }
+/* header do desktop um pouco menor: logo 32px (o JS gera 36px) e o nome em 1rem */
+.lp-nav .marca-link img { height: 32px !important; width: auto !important; }
 
 .lp-secao { padding: 88px 0 0; }
 .lp-secao h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 10px; }
