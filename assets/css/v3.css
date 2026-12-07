@@ -185,6 +185,7 @@ hr { border: 0; border-top: 1px solid var(--borda); margin: 32px 0; }
 /* ---------- Cabeçalho de tela ---------- */
 .cab { display: grid; gap: 8px; margin-bottom: 28px; max-width: 760px; }
 .cab p { color: var(--texto-2); font-size: 1.0625rem; }
+.cab .cab-destaque { color: var(--texto); font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
 .trilha-voltar { display: inline-flex; align-items: center; gap: 4px; color: var(--texto-2); text-decoration: none; font-size: .875rem; margin-bottom: 12px; min-height: 32px; }
 .trilha-voltar:hover { color: var(--texto); }
 
@@ -213,7 +214,9 @@ hr { border: 0; border-top: 1px solid var(--borda); margin: 32px 0; }
 }
 .item:hover { border-color: var(--borda-forte); transform: translateY(-2px); text-decoration: none; }
 .item .midia { border-radius: 0; }
-.item-corpo { display: grid; gap: 6px; padding: 16px 18px 18px; align-content: start; flex: 1; }
+.item-corpo { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 18px; flex: 1; }
+/* card dentro de um filtro (div em volta): ocupa a altura da linha, e o "Ver ..." fica alinhado no pé de todos */
+.grade > div > .item { height: 100%; }
 .item h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .item p { color: var(--texto-2); font-size: .9375rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--texto-3); font-size: .8125rem; align-items: center; }
@@ -684,7 +687,6 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .menu-sep { border: 0; border-top: 1px solid var(--borda); margin: 12px 10px; }
 .saldo { display: block; text-decoration: none; }
 .saldo:hover { color: var(--texto); text-decoration: none; }
-#btn-planos { border-color: var(--borda-forte); }
 
 /* ---------- Início no estilo Zero Code ---------- */
 .aviso-quiz { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto-2); font-size: .9375rem; }
@@ -750,3 +752,99 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 }
 
 .bloco + details.recolhe, .fb-cards + details.recolhe { margin-top: 24px; }
+
+/* ---------- Topo do app: barra de nível (abre a escada dos 5 níveis) e sino de notificações ---------- */
+.topo-app { display: flex; justify-content: flex-end; padding: 16px 40px 0; max-width: 1200px; margin: 0 auto; }
+.topo-acoes { position: relative; display: flex; align-items: center; gap: 10px; }
+.topo-acoes:empty { display: none; }
+.nivel-chip {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 12px 6px 6px; cursor: pointer;
+  border: 1px solid var(--borda); border-radius: 999px; background: var(--superficie); color: var(--texto); font: inherit; text-align: left;
+}
+.nivel-chip:hover, .nivel-chip[aria-expanded="true"] { border-color: var(--borda-forte); background: var(--superficie-2); }
+.nivel-n { width: 36px; height: 36px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--acao); color: var(--acao-texto); font: 800 1rem/1 var(--drive-font-display); }
+.nivel-txt { display: grid; gap: 4px; min-width: 168px; }
+.nivel-txt b { font-size: .8125rem; line-height: 1.1; }
+.nivel-txt small { font-size: .6875rem; color: var(--texto-3); line-height: 1.1; }
+.nivel-barra { display: block; height: 6px; border-radius: 99px; background: var(--apagado); overflow: hidden; }
+.nivel-barra i { display: block; height: 100%; border-radius: 99px; background: var(--destaque); }
+.nivel-seta { width: 16px; height: 16px; color: var(--texto-3); }
+.sino {
+  position: relative; width: 48px; height: 48px; flex: none; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--borda); border-radius: 50%; background: var(--superficie); color: var(--texto);
+}
+.sino:hover, .sino[aria-expanded="true"] { border-color: var(--borda-forte); background: var(--superficie-2); }
+.sino .ic { width: 20px; height: 20px; }
+.sino-n {
+  position: absolute; top: -3px; right: -3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px;
+  display: grid; place-items: center; background: var(--acao); color: var(--acao-texto); font: 800 .6875rem/1 var(--drive-font-body);
+  box-shadow: 0 0 0 2px var(--fundo);
+}
+.topo-painel {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 50; width: min(400px, calc(100vw - 24px));
+  max-height: min(560px, calc(100vh - 120px)); overflow-y: auto; padding: 16px;
+  background: var(--superficie); border: 1px solid var(--borda-forte); border-radius: 16px; box-shadow: var(--sombra);
+}
+.topo-painel.painel-nivel { width: min(440px, calc(100vw - 24px)); }
+.topo-painel-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.topo-painel-cab .fraco { font-size: .8125rem; flex-basis: 100%; }
+.link-botao { display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; padding: 4px 0; color: var(--link); font: 700 .8125rem var(--drive-font-body); cursor: pointer; }
+.topo-painel-acao { width: 100%; justify-content: center; margin-top: 12px; }
+.escada-mini { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.escada-mini li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px; border-radius: 12px; border: 1px solid transparent; }
+.escada-mini li.atual { border-color: var(--borda-forte); background: var(--superficie-2); }
+.escada-mini li:not(.atual):not(.feito) { opacity: .72; }
+.em-img { width: 56px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--superficie-2); }
+.em-img img { width: 100%; height: 100%; object-fit: cover; }
+.em-txt { display: grid; gap: 3px; min-width: 0; }
+.em-txt b { font-size: .875rem; }
+.em-txt small { font-size: .75rem; color: var(--texto-2); line-height: 1.3; }
+.em-txt .nivel-barra { margin-top: 4px; }
+.em-txt .em-falta { color: var(--texto); }
+.em-ok { color: var(--ok); width: 20px; height: 20px; }
+.em-voce { font: 800 .6875rem/1 var(--drive-font-body); padding: 4px 8px; border-radius: 99px; background: var(--acao); color: var(--acao-texto); }
+.escada-mini li > small { font-size: .6875rem; white-space: nowrap; }
+.notif-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.notif-item { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; padding: 10px; border-radius: 12px; text-decoration: none; color: var(--texto-2); }
+.notif-item:hover { background: var(--hover-fundo); text-decoration: none; }
+.notif-item b { display: block; font-size: .875rem; font-weight: 500; color: var(--texto-2); }
+.notif-item small { display: block; font-size: .8125rem; color: var(--texto-3); margin-top: 2px; }
+.notif-item .notif-quando { font-size: .75rem; }
+.notif-item.nova b { font-weight: 700; color: var(--texto); }
+.notif-ic { position: relative; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--superficie-2); color: var(--texto-2); }
+.notif-item.nova .notif-ic { color: var(--destaque); }
+.notif-item.nova .notif-ic::after { content: ""; position: absolute; top: 0; right: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--acao); box-shadow: 0 0 0 2px var(--superficie); }
+.notif-ic .ic { width: 18px; height: 18px; }
+.notif-vazio { display: grid; justify-items: center; gap: 8px; padding: 24px 0; color: var(--texto-3); }
+.notif-config-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 42px; margin-top: 10px; border: 1px solid var(--borda); border-radius: 10px; background: transparent; color: var(--texto-2); font: 700 .8125rem var(--drive-font-body); cursor: pointer; }
+.notif-config-btn:hover { color: var(--texto); border-color: var(--borda-forte); }
+.notif-config-btn .ic { width: 16px; height: 16px; }
+.notif-prefs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.notif-prefs label { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px; border-radius: 12px; cursor: pointer; }
+.notif-prefs label:hover { background: var(--hover-fundo); }
+.notif-prefs b { display: block; font-size: .875rem; }
+.notif-prefs small { display: block; font-size: .75rem; color: var(--texto-3); margin-top: 2px; }
+.chave { appearance: none; -webkit-appearance: none; flex: none; width: 42px; height: 24px; border-radius: 99px; background: var(--apagado); position: relative; cursor: pointer; transition: background var(--drive-dur-rapida); margin: 0; }
+.chave::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform var(--drive-dur-rapida); }
+.chave:checked { background: var(--acao); }
+.chave:checked::after { transform: translateX(18px); background: var(--acao-texto); }
+.chave:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.notif-nota { font-size: .75rem; margin-top: 10px; }
+.topo-app + #barra-admin:empty + .conteudo, .topo-app ~ .conteudo { padding-top: 24px; }
+@media (max-width: 900px) {
+  .topo-app { display: none; }
+  .topo-movel { flex-wrap: wrap; row-gap: 6px; }
+  .topo-movel .topo-acoes { margin-left: auto; gap: 8px; }
+  .topo-movel #saldo-mov { flex-basis: 100%; }
+  .topo-movel #saldo-mov:empty { display: none; }
+  .topo-movel .nivel-chip { min-height: 40px; padding: 4px 10px 4px 4px; gap: 8px; }
+  .topo-movel .nivel-n { width: 30px; height: 30px; font-size: .875rem; }
+  .topo-movel .nivel-txt { min-width: 84px; }
+  .topo-movel .nivel-txt small, .topo-movel .nivel-seta { display: none; }
+  .topo-movel .sino { width: 40px; height: 40px; }
+  .topo-movel .topo-painel { position: fixed; top: 64px; left: 12px; right: 12px; width: auto; max-height: calc(100vh - 160px); }
+}
+@media (max-width: 420px) {
+  .topo-movel .marca-link small { display: none; }
+}
+@media print { .topo-app, .topo-acoes { display: none !important; } }

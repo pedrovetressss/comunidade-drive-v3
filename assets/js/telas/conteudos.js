@@ -1,8 +1,8 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612070603';
-import * as C from '../conta.js?v=202612070603';
-import * as D from '../dados.js?v=202612070603';
-import * as F from './forbia.js?v=202612070603';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612071530';
+import * as C from '../conta.js?v=202612071530';
+import * as D from '../dados.js?v=202612071530';
+import * as F from './forbia.js?v=202612071530';
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
 
@@ -54,7 +54,7 @@ export async function projetos() {
       ${filtrosHTML('Filtrar por nível', niveisP, (f) => (f === 'Todos' ? p.itens.length : p.itens.filter((x) => x.nivel === f).length))}
       <div class="grade">${p.itens.map((x) => `<div data-grupo="${esc(x.nivel)}">${F.card({
         href: `#/projetos/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.o_que_faz,
-        meta: [F.metaItem('clock', x.tempo), F.metaItem('gauge', x.nivel)], pe: 'Ver o projeto', feito: C.feito('projeto', x.slug) })}</div>`).join('')}</div>${nada()}`,
+        meta: [F.metaItem('clock', x.tempo), F.metaItem('gauge', x.nivel)], pe: 'Ver', feito: C.feito('projeto', x.slug) })}</div>`).join('')}</div>${nada()}`,
     montar: (el) => ligarFiltros(el),
   };
 }
@@ -72,7 +72,7 @@ export async function projeto(slug) {
       <h3>${esc(s.titulo)}</h3>${F.cmd(s.acao)}${F.comoSaber(s.como_saber)}</div></li>`).join('')}</ol>
     ${F.deuCerto({ tipo: 'projeto', ref: p.slug, titulo: p.titulo })}`;
   const acaoLimao = fechado
-    ? `<button class="btn acao" data-abrir-tipo="projeto" data-abrir-ref="${esc(p.slug)}">${ic('lock-open')}Abrir o passo a passo · usa 1 de ${C.E.acessos.limite || 3} de hoje</button>`
+    ? `<button class="btn acao" data-abrir-tipo="projeto" data-abrir-ref="${esc(p.slug)}">${ic('lock-open')}Abrir · usa 1 de ${C.E.acessos.limite || 3} de hoje</button>`
     : `<button class="btn acao" data-copiar="#pp-${esc(p.slug)}">${ic('copy')}${esc(p.primeiro_passo.rotulo)}</button>`;
   return {
     titulo: p.titulo,
@@ -111,7 +111,7 @@ export async function guias() {
       ${filtrosHTML('Filtrar por nível', niveis, (f) => (f === 'Todos' ? g.guias.length : g.guias.filter((x) => x.nivel === f).length))}
       <div class="grade">${g.guias.map((x) => `<div data-grupo="${esc(x.nivel)}">${F.card({
         href: `#/guias/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.ganho,
-        meta: [F.metaItem('clock', x.tempo), F.metaItem('gauge', x.nivel)], pe: 'Abrir o guia', feito: C.feito('guia', x.slug) })}</div>`).join('')}</div>${nada()}`,
+        meta: [F.metaItem('clock', x.tempo), F.metaItem('gauge', x.nivel)], pe: 'Abrir', feito: C.feito('guia', x.slug) })}</div>`).join('')}</div>${nada()}`,
     montar: (el) => ligarFiltros(el),
   };
 }
@@ -137,7 +137,7 @@ export async function guia(slug) {
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/guias', 'Guias'), titulo: g.titulo, objetivo: g.objetivo, midia: img(g.capa, g.capa_640, g.titulo, { eager: true }),
         meta: [F.metaItem('clock', g.tempo), F.metaItem('gauge', g.nivel), C.feito('guia', g.slug) ? F.metaItem('circle-check', 'Concluído') : ''],
-        acoes: `${pp && !fechado ? `<button class="btn" data-copiar="${esc(pp)}">${ic('copy')}${esc(g.acao?.rotulo || 'Copiar o prompt')}</button>` : ''}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
+        acoes: `${pp && !fechado ? `<button class="btn" data-copiar="${esc(pp)}">${ic('copy')}${esc(g.acao?.rotulo || 'Copiar')}</button>` : ''}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       ${g.primeiro_resultado ? `<p class="card pad" style="margin-top:16px">${ic('flag', 'p')} <b>Primeiro resultado:</b> ${esc(g.primeiro_resultado)}</p>` : ''}
       <div class="indice-movel"></div>
       ${s.has('demo') && g.demo?.length ? F.bloco('demo', F.demo(g.demo)) : ''}
@@ -162,12 +162,12 @@ export async function biblioteca() {
   const cats = Object.keys(b.categorias);
   return {
     titulo: b.titulo,
-    html: `<header class="cab"><h1>${esc(b.titulo)}</h1><p>${esc(b.linha)} ${plural(b.itens.length, 'ferramenta', 'ferramentas')}.</p></header>
+    html: `<header class="cab"><h1>${esc(b.titulo)}</h1><p class="cab-destaque">${esc(b.linha)}</p><p>${esc((b.linha_2 || '').replace('{n}', b.itens.length))}</p></header>
       <label class="busca">${ic('search')}<span class="sr">Buscar</span><input type="search" id="busca" placeholder="Buscar pelo nome ou pelo que faz"></label>
       ${filtrosHTML('Categoria', cats, (f) => (f === 'Todos' ? b.itens.length : b.categorias[f] || 0))}
       <div class="grade">${b.itens.map((x) => `<div data-grupo="${esc(x.categoria)}">${F.card({
         href: `#/biblioteca/${x.slug}`, capa: x.midia, capa640: x.midia_640, titulo: x.nome_curto || x.nome, linha: x.o_que_e,
-        meta: [F.metaItem('gauge', x.nivel), F.metaItem('layout-grid', x.categoria)], pe: 'Ver a ferramenta' })}</div>`).join('')}</div>${nada()}`,
+        meta: [F.metaItem('gauge', x.nivel), F.metaItem('layout-grid', x.categoria)], pe: 'Ver' })}</div>`).join('')}</div>${nada()}`,
     montar: (el) => ligarFiltros(el),
   };
 }
@@ -180,7 +180,7 @@ export async function ferramenta(slug) {
   const passos = `<ol class="passos">${f.passos.map((p) => {
     let acao = '';
     if (p.acao?.tipo === 'link') acao = `<a class="btn pequeno" href="${esc(p.acao.url)}" target="_blank" rel="noopener">${ic('external-link')}Abrir</a>`;
-    if (p.acao?.tipo === 'copiar_prompt') acao = `<button class="btn pequeno" data-copiar="#${idp}">${ic('copy')}Copiar o prompt</button>`;
+    if (p.acao?.tipo === 'copiar_prompt') acao = `<button class="btn pequeno" data-copiar="#${idp}">${ic('copy')}Copiar</button>`;
     return `<li class="passo"><span class="passo-n">${p.n}</span><div class="passo-txt"><h3>${esc(p.titulo)}</h3>${p.texto ? `<p>${F.mdl(p.texto)}</p>` : ''}
       ${acao ? `<div class="acoes">${acao}</div>` : ''}${F.comoSaber(p.como_saber)}</div></li>`;
   }).join('')}</ol>`;
@@ -190,7 +190,7 @@ export async function ferramenta(slug) {
       ${F.capa({ voltarHTML: F.voltar('#/biblioteca', 'Biblioteca'), titulo: f.nome_curto || f.nome, objetivo: f.o_que_e,
         midia: img(f.midia, f.midia_640, `Print de ${f.nome}`, { eager: true }),
         meta: [F.metaItem('gauge', f.nivel), F.metaItem('layout-grid', f.categoria)],
-        acoes: `<button class="btn acao" data-copiar="#${idp}">${ic('copy')}Copiar o prompt de primeiro uso</button>${F.botaoAcao(f.acao)}${f.acao_2?.url && f.acao_2.url !== f.acao?.url ? F.botaoAcao(f.acao_2, 'btn fantasma') : ''}` })}
+        acoes: `<button class="btn acao" data-copiar="#${idp}">${ic('copy')}Copiar</button>${F.botaoAcao(f.acao)}${f.acao_2?.url && f.acao_2.url !== f.acao?.url ? F.botaoAcao(f.acao_2, 'btn fantasma') : ''}` })}
       <div class="indice-movel"></div>
       ${F.bloco('faz_por_voce', `<p>${esc(f.o_que_e)}</p><p><b>Como a comunidade usa:</b> ${esc(f.como_a_comunidade_usa)}</p>`, 'O que faz')}
       ${F.bloco('prompt_pronto', F.prompt({ grande: true, texto: f.prompt_primeiro_uso, resultado: 'Um resumo do que a ferramenta faz e do que você precisa, e a instalação passo a passo, parando antes de qualquer custo.' }).replace(/<pre id="[^"]+">/, `<pre id="${idp}">`), 'Prompt de primeiro uso')}

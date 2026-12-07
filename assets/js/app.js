@@ -1,8 +1,10 @@
 // Área do membro da v3: shell, rotas e travas (login, primeiro acesso).
-import { MARCA, marcaHTML } from './marca.js?v=202612070603';
-import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome } from './ui.js?v=202612070603';
-import * as C from './conta.js?v=202612070603';
-import * as D from './dados.js?v=202612070603';
+import { MARCA, marcaHTML } from './marca.js?v=202612071530';
+import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome } from './ui.js?v=202612071530';
+import * as C from './conta.js?v=202612071530';
+import * as D from './dados.js?v=202612071530';
+// topo.js usa telas que importam este arquivo: carregar sob demanda evita o ciclo na abertura
+const atualizarTopo = () => import('./topo.js?v=202612071530').then((m) => m.atualizarTopo());
 
 aplicarTema();
 
@@ -14,10 +16,10 @@ const MENU = [
     { id: '1-minuto', rota: '#/1-minuto', nome: 'Aprenda em 1 min', icone: 'timer' },
   ] },
   { grupo: 'pôr em prática', itens: [
+    { id: 'renda', rota: '#/renda', nome: 'Renda com IA', icone: 'wallet' },
     { id: 'projetos', rota: '#/projetos', nome: 'Projetos prontos', icone: 'package' },
     { id: 'guias', rota: '#/guias', nome: 'Guias', icone: 'book-open' },
     { id: 'biblioteca', rota: '#/biblioteca', nome: 'Biblioteca', icone: 'library' },
-    { id: 'renda', rota: '#/renda', nome: 'Renda com IA', icone: 'wallet' },
   ] },
   { grupo: 'você', itens: [
     { id: 'nivel', rota: '#/nivel', nome: 'Seu nível', icone: 'trending-up' },
@@ -34,31 +36,31 @@ const ABAS = [
 
 // ---------- Rotas ----------
 const ROTAS = [
-  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612070603').then((m) => m.inicio())],
-  [/^#\/mapas$/, () => import('./telas/mapas.js?v=202612070603').then((m) => m.lista())],
+  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612071530').then((m) => m.inicio())],
+  [/^#\/mapas$/, () => import('./telas/mapas.js?v=202612071530').then((m) => m.lista())],
   [/^#\/mapas\/engenharia-de-ia$/, () => { location.replace('#/engenharia'); return null; }],
-  [/^#\/mapas\/([\w-]+)$/, (id) => import('./telas/mapas.js?v=202612070603').then((m) => m.mapa(id))],
-  [/^#\/mapas\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/mapas.js?v=202612070603').then((m) => m.etapa(id, Number(n)))],
-  [/^#\/engenharia$/, () => import('./telas/engenharia.js?v=202612070603').then((m) => m.mapa())],
-  [/^#\/engenharia\/(e\d\d)$/, (id) => import('./telas/engenharia.js?v=202612070603').then((m) => m.etapa(id))],
-  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612070603').then((m) => m.aprenda(i))],
-  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612070603').then((m) => m.projetos())],
-  [/^#\/projetos\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612070603').then((m) => m.projeto(s))],
-  [/^#\/guias$/, () => import('./telas/conteudos.js?v=202612070603').then((m) => m.guias())],
-  [/^#\/guias\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612070603').then((m) => m.guia(s))],
-  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612070603').then((m) => m.biblioteca())],
-  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612070603').then((m) => m.ferramenta(s))],
-  [/^#\/renda$/, () => import('./telas/renda.js?v=202612070603').then((m) => m.lista())],
-  [/^#\/renda\/([\w-]+)$/, (id) => import('./telas/renda.js?v=202612070603').then((m) => m.modelo(id))],
+  [/^#\/mapas\/([\w-]+)$/, (id) => import('./telas/mapas.js?v=202612071530').then((m) => m.mapa(id))],
+  [/^#\/mapas\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/mapas.js?v=202612071530').then((m) => m.etapa(id, Number(n)))],
+  [/^#\/engenharia$/, () => import('./telas/engenharia.js?v=202612071530').then((m) => m.mapa())],
+  [/^#\/engenharia\/(e\d\d)$/, (id) => import('./telas/engenharia.js?v=202612071530').then((m) => m.etapa(id))],
+  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612071530').then((m) => m.aprenda(i))],
+  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612071530').then((m) => m.projetos())],
+  [/^#\/projetos\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612071530').then((m) => m.projeto(s))],
+  [/^#\/guias$/, () => import('./telas/conteudos.js?v=202612071530').then((m) => m.guias())],
+  [/^#\/guias\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612071530').then((m) => m.guia(s))],
+  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612071530').then((m) => m.biblioteca())],
+  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612071530').then((m) => m.ferramenta(s))],
+  [/^#\/renda$/, () => import('./telas/renda.js?v=202612071530').then((m) => m.lista())],
+  [/^#\/renda\/([\w-]+)$/, (id) => import('./telas/renda.js?v=202612071530').then((m) => m.modelo(id))],
   [/^#\/ganhar-dinheiro(\/[\w-]+)?$/, (sub) => { location.replace(`#/renda${sub || ''}`); return null; }],
-  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612070603').then((m) => m.nivel())],
-  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612070603').then((m) => m.certificado())],
-  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612070603').then((m) => m.conquistas())],
-  [/^#\/planos$/, () => import('./telas/planos.js?v=202612070603').then((m) => m.planos())],
-  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612070603').then((m) => m.bemVindoPro())],
-  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612070603').then((m) => m.perfil())],
-  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612070603').then((m) => m.voce())],
-  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612070603').then((m) => m.creditos())],
+  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612071530').then((m) => m.nivel())],
+  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612071530').then((m) => m.certificado())],
+  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612071530').then((m) => m.conquistas())],
+  [/^#\/planos$/, () => import('./telas/planos.js?v=202612071530').then((m) => m.planos())],
+  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612071530').then((m) => m.bemVindoPro())],
+  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612071530').then((m) => m.perfil())],
+  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612071530').then((m) => m.voce())],
+  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612071530').then((m) => m.creditos())],
 ];
 const TELAS_SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz)/;
 const TELAS_ABERTAS = /^#\/(entrar|cadastro|esqueci)$/;
@@ -94,13 +96,14 @@ function montarShell() {
           `<a class="menu-item" data-sec="${i.id}" href="${i.rota}">${ic(i.icone)}<span>${i.nome}</span></a>`).join('')}`).join('')}
         <div class="lateral-pe">
           <div id="saldo-lat"></div>
-          <a class="btn" id="btn-planos" href="#/planos">${ic('star')}Ver o Pro</a>
+          <a class="btn acao" id="btn-planos" href="#/planos">${ic('credit-card')}Planos</a>
           ${temasHTML()}
           <div id="conta-lat"></div>
         </div>
       </nav>
       <div class="principal">
-        <header class="topo-movel">${marcaHTML()}<div id="saldo-mov"></div></header>
+        <header class="topo-movel">${marcaHTML()}<div class="topo-acoes" data-topo-acoes></div><div id="saldo-mov"></div></header>
+        <header class="topo-app"><div class="topo-acoes" data-topo-acoes></div></header>
         <div id="barra-admin"></div>
         <main id="conteudo" class="conteudo" tabindex="-1"></main>
         <nav class="abas-movel" aria-label="Atalhos">${ABAS.map((a) => `<a href="${a.rota}" data-aba="${a.id}">${ic(a.icone)}<span>${a.nome}</span></a>`).join('')}</nav>
@@ -120,6 +123,7 @@ function atualizarShell(hash) {
   $('#saldo-lat').innerHTML = saldoHTML();
   $('#saldo-mov').innerHTML = saldoHTML();
   $('#conta-lat').innerHTML = contaHTML();
+  atualizarTopo().catch((e) => console.error(e));
   // O botão de Planos é a ação limão do menu; dentro de Planos ele some para não competir com a tela
   $('#btn-planos').hidden = sec === 'planos' || sec === 'bem-vindo-pro' || C.pro();
   $('#barra-admin').innerHTML = C.admin() ? `<div class="barra-admin" role="region" aria-label="Administrador">${ic('key-round', 'p')}
@@ -131,7 +135,7 @@ document.addEventListener('change', (e) => {
   if (e.target.id === 'ver-como') { C.verComo(Number(e.target.value) || null); render(); }
 });
 
-export const atualizarSaldo = () => { if ($('#saldo-lat')) { $('#saldo-lat').innerHTML = saldoHTML(); $('#saldo-mov').innerHTML = saldoHTML(); } };
+export const atualizarSaldo = () => { if ($('#saldo-lat')) { $('#saldo-lat').innerHTML = saldoHTML(); $('#saldo-mov').innerHTML = saldoHTML(); atualizarTopo().catch(() => {}); } };
 
 // ---------- Rodapé do app ----------
 export const rodape = () => `<footer class="rodape-app">
@@ -143,6 +147,7 @@ export const rodape = () => `<footer class="rodape-app">
 // ---------- Depois de concluir ou entregar: um aviso só, ou a tela de nível novo ----------
 export async function celebrar(r) {
   if (!r) return;
+  atualizarTopo().catch(() => {});
   const [niv, conq] = await Promise.all([D.niveis(), D.conquistas()]);
   const todas = conq.grupos.flatMap((g) => g.badges);
   const novas = (r.badges || []).map((id) => todas.find((b) => b.id === id)).filter(Boolean);

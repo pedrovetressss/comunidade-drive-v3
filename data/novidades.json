@@ -1,0 +1,19 @@
+{
+ "sobre": "Novidades que aparecem no sino de notificações do app. Para avisar algo novo, acrescente um item no topo com um id que nunca se repete. Quem já leu não vê de novo.",
+ "itens": [
+  {
+   "id": "2026-12-07-renda",
+   "data": "2026-12-07",
+   "titulo": "12 modelos de Renda com IA",
+   "texto": "Serviços que pequenos negócios já pagam, com a faixa de preço e o primeiro cliente em passos.",
+   "href": "#/renda"
+  },
+  {
+   "id": "2026-12-07-biblioteca",
+   "data": "2026-12-07",
+   "titulo": "101 ferramentas na Biblioteca",
+   "texto": "Tecnologia aberta para criar projetos, programas e apps, cada uma com o prompt pronto.",
+   "href": "#/biblioteca"
+  }
+ ]
+}

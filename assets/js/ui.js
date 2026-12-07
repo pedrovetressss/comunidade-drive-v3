@@ -1,6 +1,6 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612070603';
-import { raiz } from './marca.js?v=202612070603';
+import { ICONES } from './icones.js?v=202612071530';
+import { raiz } from './marca.js?v=202612071530';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);
@@ -17,9 +17,9 @@ export function ic(nome, cls = '') {
 export const src = (p) => (!p ? '' : /^https?:/.test(p) ? p : raiz() + p.replace(/^\.?\//, ''));
 
 // Imagem 16:9 com versão de 640 px quando existe
-export function img(p, p640, alt = '', { eager = false, sizes = '(max-width: 900px) 100vw, 640px' } = {}) {
+export function img(p, p640, alt = '', { eager = false, sizes = eager ? '(max-width: 900px) 100vw, 960px' : '(max-width: 900px) 100vw, 400px' } = {}) {
   if (!p) return '';
-  const set = p640 && p640 !== p ? ` srcset="${src(p640)} 640w, ${src(p)} 1280w" sizes="${sizes}"` : '';
+  const set = p640 && p640 !== p ? ` srcset="${src(p640)} 640w, ${src(p)} 1600w" sizes="${sizes}"` : '';
   return `<img src="${src(p640 || p)}"${set} alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 // A versão de 640 px de um arquivo "x.webp" é "x-640.webp" (convenção das Partes 2 a 2C)

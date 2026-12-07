@@ -116,7 +116,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 2
    },
    "biblioteca": [
@@ -290,7 +290,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 1
    },
    "biblioteca": [
@@ -447,7 +447,7 @@
    "depois": [],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 4
    },
    "biblioteca": [
@@ -603,7 +603,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 1
    },
    "biblioteca": [
@@ -771,7 +771,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 3
    },
    "biblioteca": [
@@ -926,7 +926,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 2
    },
    "biblioteca": [
@@ -1090,7 +1090,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 1
    },
    "biblioteca": [
@@ -1249,7 +1249,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 2
    },
    "biblioteca": [
@@ -1393,7 +1393,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 7
    },
    "biblioteca": [
@@ -1531,7 +1531,7 @@
    "depois": [],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 4
    },
    "biblioteca": [
@@ -1700,7 +1700,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 4
    },
    "biblioteca": [
@@ -1878,7 +1878,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 3
    },
    "biblioteca": [
@@ -2054,7 +2054,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 5
    },
    "biblioteca": [
@@ -2240,7 +2240,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o prompt do orquestrador",
+    "rotulo": "Copiar",
     "passo": 7
    },
    "biblioteca": [
@@ -2412,7 +2412,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 3
    },
    "biblioteca": [
@@ -2569,7 +2569,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o primeiro prompt",
+    "rotulo": "Copiar",
     "passo": 2
    },
    "biblioteca": [],
@@ -2704,7 +2704,7 @@
    ],
    "acao": {
     "tipo": "copiar_prompt",
-    "rotulo": "Copiar o prompt do diagnóstico",
+    "rotulo": "Copiar",
     "passo": 4
    },
    "biblioteca": [

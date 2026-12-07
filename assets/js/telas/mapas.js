@@ -1,8 +1,8 @@
 // Mapas: a lista, a página do mapa e a página da etapa (ARQUITETURA 3.7 e 3.14; layout da C-COPY).
-import { esc, ic, img, v640, src } from '../ui.js?v=202612070603';
-import * as C from '../conta.js?v=202612070603';
-import * as D from '../dados.js?v=202612070603';
-import * as F from './forbia.js?v=202612070603';
+import { esc, ic, img, v640, src } from '../ui.js?v=202612071530';
+import * as C from '../conta.js?v=202612071530';
+import * as D from '../dados.js?v=202612071530';
+import * as F from './forbia.js?v=202612071530';
 
 const feitasDo = (mp) => (mp.etapas || []).filter((e) => C.feito('etapa', e.id)).length;
 const proximaDo = (mp) => (mp.etapas || []).find((e) => !C.feito('etapa', e.id)) || null;
@@ -19,7 +19,7 @@ export async function cardRenda(id, rotulo) {
   return `<a class="card largo" href="#/renda/${m.id}"><div class="midia">${img(m.capa, v640(m.capa), m.nome)}</div>
     <div class="largo-corpo"><span class="rotulo">${esc(rotulo || 'Se quiser vender isso como serviço')}</span><h3>${esc(m.nome)}</h3>
     <p class="mudo">${esc(m.linha || '')}</p><p><b>Quem paga:</b> ${esc(m.quem_paga)}</p>${m.faixa ? `<p class="faixa">${esc(m.faixa)}</p>` : ''}
-    <span class="item-pe">Ver o modelo ${ic('arrow-right', 'p')}</span></div></a>`;
+    <span class="item-pe">Ver ${ic('arrow-right', 'p')}</span></div></a>`;
 }
 
 // ---------- Lista ----------
@@ -54,7 +54,7 @@ export async function lista() {
     <section class="secao"><a class="card largo" href="#/engenharia">
       <div class="midia">${img(eng.capa, v640(eng.capa), eng.titulo)}</div>
       <div class="largo-corpo"><span class="etiqueta">${esc(eng.selo)}</span><h2>${esc(eng.titulo)}</h2><p class="mudo">${esc(eng.resultado)}</p>
-      <p class="fraco">${esc(eng.linha)} ${pe.feitas ? `· ${pe.feitas} de ${pe.total} feitas` : ''}</p><span class="item-pe">Abrir o curso ${ic('arrow-right', 'p')}</span></div></a></section>`,
+      <p class="fraco">${esc(eng.linha)} ${pe.feitas ? `· ${pe.feitas} de ${pe.total} feitas` : ''}</p><span class="item-pe">Ver o mapa ${ic('arrow-right', 'p')}</span></div></a></section>`,
   };
 }
 
@@ -133,7 +133,7 @@ export async function etapa(mapaId, n) {
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar(`#/mapas/${mp.id}`, `${mp.titulo} · etapa ${e.numero} de ${mp.etapas.length}`), titulo: e.titulo, objetivo: e.objetivo, midia,
         meta: [F.metaItem('clock', e.tempo), C.feito('etapa', e.id) ? F.metaItem('circle-check', 'Concluída') : ''],
-        acoes: `${F.botaoAcao(e.acao, 'btn')}${pp && !fechado ? `<button class="btn" data-copiar="${esc(pp)}">${ic('copy')}Copiar o prompt</button>` : ''}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
+        acoes: `${F.botaoAcao(e.acao, 'btn')}${pp && !fechado ? `<button class="btn" data-copiar="${esc(pp)}">${ic('copy')}Copiar</button>` : ''}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       <div class="indice-movel"></div>
       ${s.has('demo') ? F.bloco('demo', F.demo(e.demo)) : ''}
       ${s.has('prompt_pronto') && pp && !fechado ? F.bloco('prompt_pronto', F.prompt({ grande: true, texto: pp, resultado: e.prompt_pronto.resultado_esperado })) : ''}

@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA, logoImg } from '../marca.js?v=202612070603';
-import { esc, ic, img, v640, data } from '../ui.js?v=202612070603';
-import * as C from '../conta.js?v=202612070603';
-import * as D from '../dados.js?v=202612070603';
-import { provaDe } from '../dados.js?v=202612070603';
-import * as F from './forbia.js?v=202612070603';
+import { MARCA, logoImg } from '../marca.js?v=202612071530';
+import { esc, ic, img, v640, data } from '../ui.js?v=202612071530';
+import * as C from '../conta.js?v=202612071530';
+import * as D from '../dados.js?v=202612071530';
+import { provaDe } from '../dados.js?v=202612071530';
+import * as F from './forbia.js?v=202612071530';
 
 const TIPOS = { qualquer: 'Entrega', roda_sozinho: 'Roda sozinho', outra_pessoa_usa: 'Outra pessoa usa', ensinar: 'Ensinou alguém' };
 
@@ -32,12 +32,12 @@ export async function nivel() {
   const portfolio = C.E.entregas.length ? `<ul style="list-style:none;padding:0;display:grid;gap:10px">${C.E.entregas.map((x) => `<li class="card pad" style="display:grid;gap:4px">
       <span class="rotulo">${esc(TIPOS[x.tipo] || 'Entrega')} · ${data(x.criada_em)}${x.migrada ? ' · veio da versão anterior' : ''}</span>
       <b>${esc(x.fiz)}</b><span class="fraco">IA: ${esc(x.ia_fez)} · Conferi: ${esc(x.conferi)}</span>
-      <span class="acoes">${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${ic('external-link', 'p')} Abrir o link</a>` : ''}${x.print_path ? `<button class="btn pequeno fantasma" data-print="${esc(x.print_path)}">${ic('image')}Ver o print</button>` : ''}</span></li>`).join('')}</ul>`
+      <span class="acoes">${x.link ? `<a href="${esc(x.link)}" target="_blank" rel="noopener">${ic('external-link', 'p')} Abrir</a>` : ''}${x.print_path ? `<button class="btn pequeno fantasma" data-print="${esc(x.print_path)}">${ic('image')}Ver</button>` : ''}</span></li>`).join('')}</ul>`
     : `<div class="card vazio">${ic('folder-check', 'g')}<p>${esc(niv.portfolio.vazio)}</p><a class="btn" href="#/mapas/comece-aqui/1">${esc(niv.portfolio.acao_vazio)}</a></div>`;
   return {
     titulo: 'Seu nível',
     html: `<section class="nivel-topo">
-        <div class="midia chanfro">${img(atual.capa, null, `Nível ${atual.n}: ${atual.nome}`, { eager: true, sizes: '280px' })}</div>
+        <div class="midia chanfro">${img(v640(atual.capa), null, `Nível ${atual.n}: ${atual.nome}`, { eager: true })}</div>
         <div style="display:grid;gap:10px"><span class="rotulo">Nível ${atual.n} de 5${C.E.verComo ? ' · simulação do admin' : ''}</span><h1>${esc(atual.nome)}</h1>
           <p class="mudo" style="font-size:1.0625rem">${esc(atual.frase)}</p>
           <p><b>${L.total} ${L.total === 1 ? 'entrega' : 'entregas'}</b> · ${esc(L.txt)}</p>${prox ? F.barra(L.feitos, L.alvoN) : ''}
@@ -59,7 +59,7 @@ export async function nivel() {
         ${F.recolhe('Registrar uma entrega fora das etapas', await F.formEntrega({ refTipo: 'livre', ref: '', pedido: 'Fez algo com IA fora dos mapas? Registre aqui: conta para o seu nível do mesmo jeito.' }))}</section>
       <section class="secao">
         ${F.recolhe('A escada dos 5 níveis', `<div class="escada">${niv.niveis.map((x) => `<div class="card degrau ${x.n === atual.n ? 'atual' : ''} ${x.n > atual.n + 1 ? 'longe' : ''}">
-          <div class="midia">${img(x.capa, null, '', { sizes: '200px' })}</div><b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small>
+          <div class="midia">${img(v640(x.capa), null, '')}</div><b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small>
           <small><b>Prova:</b> ${esc(provaDe(niv, x))}</small><small class="fraco">${x.entregas_acumuladas ? `${x.entregas_acumuladas} entregas no total` : 'Onde todo mundo começa'}</small></div>`).join('')}</div>`)}
         ${F.recolhe(niv.de_onde_vem.titulo, `<p>${esc(niv.de_onde_vem.texto)}</p>`)}</section>`,
     montar: (el) => el.addEventListener('click', async (e) => {

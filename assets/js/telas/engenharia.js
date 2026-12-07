@@ -1,10 +1,10 @@
 // Mapa de Engenharia de IA (ARQUITETURA 3.9): 7 fases, 16 etapas. A fase abre só pelo nível.
 // Fase trancada aparece com cadeado, o nome e o que ela ensina, e a linha "Abre quando você for X. Faltam N entregas".
-import { esc, ic, img, v640 } from '../ui.js?v=202612070603';
-import * as C from '../conta.js?v=202612070603';
-import * as D from '../dados.js?v=202612070603';
-import * as F from './forbia.js?v=202612070603';
-import { cardRenda } from './mapas.js?v=202612070603';
+import { esc, ic, img, v640 } from '../ui.js?v=202612071530';
+import * as C from '../conta.js?v=202612071530';
+import * as D from '../dados.js?v=202612071530';
+import * as F from './forbia.js?v=202612071530';
+import { cardRenda } from './mapas.js?v=202612071530';
 
 const aberta = (fase) => (C.admin() && !C.E.verComo) || fase.abre_no_nivel <= C.nivel();
 
@@ -99,7 +99,7 @@ export async function etapa(id) {
       ${m.modelo_mental ? `<p>${esc(m.modelo_mental)}</p>` : ''}
       ${F.recolhe(`Os ${m.grupos.reduce((a, g) => a + g.itens.length, 0)} tópicos`, topicos)}
       ${m.tente ? `<p><b>Tente:</b> ${esc(m.tente)}</p>` : ''}
-      <div class="acoes"><button class="btn pequeno" data-copiar="${esc(pt)}">${ic('copy')}${m.tipo === 'modulo' ? 'Copiar o prompt do tutor' : 'Copiar o prompt do projeto'}</button></div>
+      <div class="acoes"><button class="btn pequeno" data-copiar="${esc(pt)}">${ic('copy')}Copiar</button></div>
       ${F.comoSaber(m.como_saber)}</div></li>`;
   }).join('');
   const peso = (k) => `<div><dt>${esc(eng.peso_legenda[k])}</dt><dd><b>${e.peso[k].nota}/10</b> · ${esc(e.peso[k].porque)}</dd></div>`;

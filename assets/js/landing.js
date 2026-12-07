@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612070603';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612070603';
-import * as D from './dados.js?v=202612070603';
-import { cardInsight } from './telas/aprenda.js?v=202612070603';
+import { MARCA, logoImg } from './marca.js?v=202612071530';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612071530';
+import * as D from './dados.js?v=202612071530';
+import { cardInsight } from './telas/aprenda.js?v=202612071530';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }) => `<a class="card item" href="app/#/cadastro">
@@ -51,14 +51,14 @@ async function montar() {
   $('#lp-insight').innerHTML = cardInsight(apr.cards[0], { curto: true });
 
   $('#lp-renda').innerHTML = [...ren.modelos].sort((a, b) => a.ordem - b.ordem).slice(0, 4).map((x) => card({ capa: x.capa, titulo: x.nome, linha: x.quem_paga,
-    meta: x.faixa ? `<span class="faixa">${esc(x.faixa)}</span>` : '', rodape: 'Ver o modelo' })).join('');
+    meta: x.faixa ? `<span class="faixa">${esc(x.faixa)}</span>` : '', rodape: 'Ver' })).join('');
 
   $('#lp-curso-arte').innerHTML = img(eng.capa, v640(eng.capa), eng.titulo);
   $('#lp-curso-linha').textContent = eng.linha;
   $('#lp-curso-intro').textContent = eng.intro;
   $('#lp-fases').innerHTML = eng.fases.map((f) => `<li><b>${esc(f.nome)}</b><span class="fraco"> · abre no nível ${f.abre_no_nivel} (${esc(f.nome_do_nivel)})</span></li>`).join('');
 
-  $('#lp-niveis').innerHTML = niv.niveis.map((x) => `<div class="card degrau"><div class="midia">${img(x.capa, null, `Nível ${x.n}: ${x.nome}`, { sizes: '220px' })}</div>
+  $('#lp-niveis').innerHTML = niv.niveis.map((x) => `<div class="card degrau"><div class="midia">${img(v640(x.capa), null, `Nível ${x.n}: ${x.nome}`)}</div>
     <b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small><small><b>Prova:</b> ${esc(D.provaDe(niv, x))}</small><small class="fraco">${x.entregas_acumuladas ? `${x.entregas_acumuladas} entregas no total` : 'Onde todo mundo começa'}</small></div>`).join('');
 
   if (cas.casos.length) {

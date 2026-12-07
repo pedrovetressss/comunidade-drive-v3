@@ -1,12 +1,12 @@
 // Início no estilo Zero Code: a pergunta do dia, 4 cartões grandes com o que mais procuram hoje
 // (pedido do Pedro: JARVIS, página de vendas, carrosséis automáticos, posts e anúncios virais),
 // depois "continue de onde parou" com o nível, e o insight do dia numa linha.
-import { esc, ic, img, primeiroNome } from '../ui.js?v=202612070603';
-import * as C from '../conta.js?v=202612070603';
-import * as D from '../dados.js?v=202612070603';
-import * as F from './forbia.js?v=202612070603';
-import { linhaNivel } from './nivel.js?v=202612070603';
-import { doDia } from './aprenda.js?v=202612070603';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612071530';
+import * as C from '../conta.js?v=202612071530';
+import * as D from '../dados.js?v=202612071530';
+import * as F from './forbia.js?v=202612071530';
+import { linhaNivel } from './nivel.js?v=202612071530';
+import { doDia } from './aprenda.js?v=202612071530';
 
 export async function inicio() {
   const [L, a, q, jarvis, pagina, social, conteudo] = await Promise.all([linhaNivel(), D.aprenda(), D.quiz(),
@@ -49,7 +49,7 @@ export async function inicio() {
           <p class="meta"><span>${ic('clock')}${esc(passo.meta || '')}</span></p>
           <div class="acoes"><a class="btn acao" href="${passo.href}" data-passo>Continuar${ic('arrow-right')}</a><a class="btn fantasma" href="#/mapas">Ver os mapas</a></div></div>`
     : `<div class="card seguir-passo"><span class="rotulo">Mapas concluídos</span><h2>Você terminou os seus mapas</h2><div class="acoes"><a class="btn acao" href="#/mapas">Escolher outro</a></div></div>`}
-        <a class="card seguir-nivel" href="#/nivel">${img(L.atual.capa, null, '', { sizes: '56px' })}
+        <a class="card seguir-nivel" href="#/nivel">${img(v640(L.atual.capa), null, '')}
           <span><b>${nome ? `${esc(nome)}, você` : 'Você'} é ${esc(L.atual.nome)}</b><small>${esc(L.txt)}</small>${L.prox ? F.barra(L.feitos, L.alvoN) : ''}</span>${ic('chevron-right')}</a>
       </section>
       ${ins ? `<a class="card hoje-insight" href="#/1-minuto">${ic('timer', 'g')}<span><small>Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b></span>${ic('chevron-right')}</a>` : ''}

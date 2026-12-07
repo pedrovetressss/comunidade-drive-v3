@@ -17,7 +17,8 @@
  },
  "versao": 3,
  "titulo": "Biblioteca",
- "linha": "Ferramentas abertas que a comunidade usa, cada uma com o prompt de primeiro uso.",
+ "linha": "Use a mesma tecnologia que a comunidade usa para criar projetos, programas e apps, e ganhe dinheiro com o que você construir.",
+ "linha_2": "{n} ferramentas abertas, cada uma com o prompt pronto para dar o primeiro passo.",
  "itens": [
   {
    "tipo": "repositorio",
@@ -50,7 +51,7 @@
    "slug": "nousresearch-hermes-agent",
    "nome_curto": "NousResearch/hermes-agent",
    "midia": "assets/midia/biblioteca/nousresearch-hermes-agent.webp",
-   "midia_640": "assets/midia/biblioteca/nousresearch-hermes-agent.webp",
+   "midia_640": "assets/midia/biblioteca/nousresearch-hermes-agent-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/NousResearch/hermes-agent"
@@ -118,7 +119,7 @@
    "slug": "davila7-claude-code-templates",
    "nome_curto": "davila7/claude-code-templates",
    "midia": "assets/midia/biblioteca/davila7-claude-code-templates.webp",
-   "midia_640": "assets/midia/biblioteca/davila7-claude-code-templates.webp",
+   "midia_640": "assets/midia/biblioteca/davila7-claude-code-templates-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/davila7/claude-code-templates"
@@ -183,7 +184,7 @@
    "slug": "copilotkit-openbot",
    "nome_curto": "CopilotKit/OpenBot",
    "midia": "assets/midia/biblioteca/copilotkit-openbot.webp",
-   "midia_640": "assets/midia/biblioteca/copilotkit-openbot.webp",
+   "midia_640": "assets/midia/biblioteca/copilotkit-openbot-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/CopilotKit/OpenBot"
@@ -249,7 +250,7 @@
    "slug": "nightly-labs-openbot",
    "nome_curto": "nightly-labs/openbot",
    "midia": "assets/midia/biblioteca/nightly-labs-openbot.webp",
-   "midia_640": "assets/midia/biblioteca/nightly-labs-openbot.webp",
+   "midia_640": "assets/midia/biblioteca/nightly-labs-openbot-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/nightly-labs/openbot"
@@ -313,7 +314,7 @@
    "slug": "modelcontextprotocol-ext-apps",
    "nome_curto": "modelcontextprotocol/ext-apps",
    "midia": "assets/midia/biblioteca/modelcontextprotocol-ext-apps.webp",
-   "midia_640": "assets/midia/biblioteca/modelcontextprotocol-ext-apps.webp",
+   "midia_640": "assets/midia/biblioteca/modelcontextprotocol-ext-apps-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/modelcontextprotocol/ext-apps"
@@ -370,7 +371,7 @@
    "slug": "typesafe-ai-skills",
    "nome_curto": "typesafe-ai/skills",
    "midia": "assets/midia/biblioteca/typesafe-ai-skills.webp",
-   "midia_640": "assets/midia/biblioteca/typesafe-ai-skills.webp",
+   "midia_640": "assets/midia/biblioteca/typesafe-ai-skills-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/typesafe-ai/skills"
@@ -433,7 +434,7 @@
    "slug": "ajsahni-agents-office",
    "nome_curto": "ajsahni/agents-office",
    "midia": "assets/midia/biblioteca/ajsahni-agents-office.webp",
-   "midia_640": "assets/midia/biblioteca/ajsahni-agents-office.webp",
+   "midia_640": "assets/midia/biblioteca/ajsahni-agents-office-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ajsahni/agents-office"
@@ -498,7 +499,7 @@
    "slug": "eliautobot-my-virtual-office",
    "nome_curto": "eliautobot/my-virtual-office",
    "midia": "assets/midia/biblioteca/eliautobot-my-virtual-office.webp",
-   "midia_640": "assets/midia/biblioteca/eliautobot-my-virtual-office.webp",
+   "midia_640": "assets/midia/biblioteca/eliautobot-my-virtual-office-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/eliautobot/my-virtual-office"
@@ -566,7 +567,7 @@
    "slug": "pattern-ai-labs-agentcall",
    "nome_curto": "pattern-ai-labs/agentcall",
    "midia": "assets/midia/biblioteca/pattern-ai-labs-agentcall.webp",
-   "midia_640": "assets/midia/biblioteca/pattern-ai-labs-agentcall.webp",
+   "midia_640": "assets/midia/biblioteca/pattern-ai-labs-agentcall-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/pattern-ai-labs/agentcall"
@@ -623,7 +624,7 @@
    "slug": "wickedapp-openclaw-office",
    "nome_curto": "wickedapp/openclaw-office",
    "midia": "assets/midia/biblioteca/wickedapp-openclaw-office.webp",
-   "midia_640": "assets/midia/biblioteca/wickedapp-openclaw-office.webp",
+   "midia_640": "assets/midia/biblioteca/wickedapp-openclaw-office-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/wickedapp/openclaw-office"
@@ -683,7 +684,7 @@
    "slug": "remorses-grokhouse",
    "nome_curto": "remorses/grokhouse",
    "midia": "assets/midia/biblioteca/remorses-grokhouse.webp",
-   "midia_640": "assets/midia/biblioteca/remorses-grokhouse.webp",
+   "midia_640": "assets/midia/biblioteca/remorses-grokhouse-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/remorses/grokhouse"
@@ -748,7 +749,7 @@
    "slug": "huaspirit123-grokbot-visual-office",
    "nome_curto": "huaspirit123/grokbot-visual-office",
    "midia": "assets/midia/biblioteca/huaspirit123-grokbot-visual-office.webp",
-   "midia_640": "assets/midia/biblioteca/huaspirit123-grokbot-visual-office.webp",
+   "midia_640": "assets/midia/biblioteca/huaspirit123-grokbot-visual-office-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/huaspirit123/grokbot-visual-office"
@@ -810,7 +811,7 @@
    "slug": "google-gemini-gemini-cli",
    "nome_curto": "google-gemini/gemini-cli",
    "midia": "assets/midia/biblioteca/google-gemini-gemini-cli.webp",
-   "midia_640": "assets/midia/biblioteca/google-gemini-gemini-cli.webp",
+   "midia_640": "assets/midia/biblioteca/google-gemini-gemini-cli-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/google-gemini/gemini-cli"
@@ -877,7 +878,7 @@
    "slug": "rlaope-oh-my-hermes",
    "nome_curto": "rlaope/oh-my-hermes",
    "midia": "assets/midia/biblioteca/rlaope-oh-my-hermes.webp",
-   "midia_640": "assets/midia/biblioteca/rlaope-oh-my-hermes.webp",
+   "midia_640": "assets/midia/biblioteca/rlaope-oh-my-hermes-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/rlaope/oh-my-hermes"
@@ -945,7 +946,7 @@
    "slug": "joeynyc-grok-ui",
    "nome_curto": "joeynyc/Grok-UI",
    "midia": "assets/midia/biblioteca/joeynyc-grok-ui.webp",
-   "midia_640": "assets/midia/biblioteca/joeynyc-grok-ui.webp",
+   "midia_640": "assets/midia/biblioteca/joeynyc-grok-ui-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/joeynyc/Grok-UI"
@@ -1009,7 +1010,7 @@
    "slug": "mcmespinaa-folder-structure-protocol",
    "nome_curto": "mcmespinaa/folder-structure-protocol",
    "midia": "assets/midia/biblioteca/mcmespinaa-folder-structure-protocol.webp",
-   "midia_640": "assets/midia/biblioteca/mcmespinaa-folder-structure-protocol.webp",
+   "midia_640": "assets/midia/biblioteca/mcmespinaa-folder-structure-protocol-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/mcmespinaa/folder-structure-protocol"
@@ -1077,7 +1078,7 @@
    "slug": "hkuds-nanobot",
    "nome_curto": "HKUDS/nanobot",
    "midia": "assets/midia/biblioteca/hkuds-nanobot.webp",
-   "midia_640": "assets/midia/biblioteca/hkuds-nanobot.webp",
+   "midia_640": "assets/midia/biblioteca/hkuds-nanobot-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/HKUDS/nanobot"
@@ -1134,7 +1135,7 @@
    "slug": "open-jarvis-openjarvis",
    "nome_curto": "open-jarvis/OpenJarvis",
    "midia": "assets/midia/biblioteca/open-jarvis-openjarvis.webp",
-   "midia_640": "assets/midia/biblioteca/open-jarvis-openjarvis.webp",
+   "midia_640": "assets/midia/biblioteca/open-jarvis-openjarvis-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/open-jarvis/OpenJarvis"
@@ -1191,7 +1192,7 @@
    "slug": "kittenml-kittentts",
    "nome_curto": "KittenML/KittenTTS",
    "midia": "assets/midia/biblioteca/kittenml-kittentts.webp",
-   "midia_640": "assets/midia/biblioteca/kittenml-kittentts.webp",
+   "midia_640": "assets/midia/biblioteca/kittenml-kittentts-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/KittenML/KittenTTS"
@@ -1256,7 +1257,7 @@
    "slug": "simplexai-labs-linger",
    "nome_curto": "simplexai-labs/linger",
    "midia": "assets/midia/biblioteca/simplexai-labs-linger.webp",
-   "midia_640": "assets/midia/biblioteca/simplexai-labs-linger.webp",
+   "midia_640": "assets/midia/biblioteca/simplexai-labs-linger-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/simplexai-labs/linger"
@@ -1316,7 +1317,7 @@
    "slug": "google-gemini-live-api-web-console",
    "nome_curto": "google-gemini/live-api-web-console",
    "midia": "assets/midia/biblioteca/google-gemini-live-api-web-console.webp",
-   "midia_640": "assets/midia/biblioteca/google-gemini-live-api-web-console.webp",
+   "midia_640": "assets/midia/biblioteca/google-gemini-live-api-web-console-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/google-gemini/live-api-web-console"
@@ -1384,7 +1385,7 @@
    "slug": "tercumantanumut-selene",
    "nome_curto": "tercumantanumut/selene",
    "midia": "assets/midia/biblioteca/tercumantanumut-selene.webp",
-   "midia_640": "assets/midia/biblioteca/tercumantanumut-selene.webp",
+   "midia_640": "assets/midia/biblioteca/tercumantanumut-selene-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/tercumantanumut/selene"
@@ -1441,7 +1442,7 @@
    "slug": "matheustillimt-tech-jarvis",
    "nome_curto": "matheustillimt-tech/jarvis",
    "midia": "assets/midia/biblioteca/matheustillimt-tech-jarvis.webp",
-   "midia_640": "assets/midia/biblioteca/matheustillimt-tech-jarvis.webp",
+   "midia_640": "assets/midia/biblioteca/matheustillimt-tech-jarvis-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/matheustillimt-tech/jarvis"
@@ -1495,7 +1496,7 @@
    "slug": "wanderingstan-vibeconf-app",
    "nome_curto": "wanderingstan/vibeconf-app",
    "midia": "assets/midia/biblioteca/wanderingstan-vibeconf-app.webp",
-   "midia_640": "assets/midia/biblioteca/wanderingstan-vibeconf-app.webp",
+   "midia_640": "assets/midia/biblioteca/wanderingstan-vibeconf-app-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/wanderingstan/vibeconf-app"
@@ -1552,7 +1553,7 @@
    "slug": "zeroitp-thoth",
    "nome_curto": "zeroitp/Thoth",
    "midia": "assets/midia/biblioteca/zeroitp-thoth.webp",
-   "midia_640": "assets/midia/biblioteca/zeroitp-thoth.webp",
+   "midia_640": "assets/midia/biblioteca/zeroitp-thoth-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/zeroitp/Thoth"
@@ -1609,7 +1610,7 @@
    "slug": "open-jarvis-github-io-openjarvis",
    "nome_curto": "OpenJarvis",
    "midia": "assets/midia/biblioteca/open-jarvis-github-io-openjarvis.webp",
-   "midia_640": "assets/midia/biblioteca/open-jarvis-github-io-openjarvis.webp",
+   "midia_640": "assets/midia/biblioteca/open-jarvis-github-io-openjarvis-640.webp",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://open-jarvis.github.io/OpenJarvis/"
@@ -1666,7 +1667,7 @@
    "slug": "voltagent-awesome-design-md",
    "nome_curto": "VoltAgent/awesome-design-md",
    "midia": "assets/midia/biblioteca/voltagent-awesome-design-md.webp",
-   "midia_640": "assets/midia/biblioteca/voltagent-awesome-design-md.webp",
+   "midia_640": "assets/midia/biblioteca/voltagent-awesome-design-md-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/VoltAgent/awesome-design-md"
@@ -1734,7 +1735,7 @@
    "slug": "xyflow-xyflow",
    "nome_curto": "xyflow/xyflow",
    "midia": "assets/midia/biblioteca/xyflow-xyflow.webp",
-   "midia_640": "assets/midia/biblioteca/xyflow-xyflow.webp",
+   "midia_640": "assets/midia/biblioteca/xyflow-xyflow-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/xyflow/xyflow"
@@ -1799,7 +1800,7 @@
    "slug": "magicuidesign-magicui",
    "nome_curto": "magicuidesign/magicui",
    "midia": "assets/midia/biblioteca/magicuidesign-magicui.webp",
-   "midia_640": "assets/midia/biblioteca/magicuidesign-magicui.webp",
+   "midia_640": "assets/midia/biblioteca/magicuidesign-magicui-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/magicuidesign/magicui"
@@ -1856,7 +1857,7 @@
    "slug": "vercel-labs-json-render",
    "nome_curto": "vercel-labs/json-render",
    "midia": "assets/midia/biblioteca/vercel-labs-json-render.webp",
-   "midia_640": "assets/midia/biblioteca/vercel-labs-json-render.webp",
+   "midia_640": "assets/midia/biblioteca/vercel-labs-json-render-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/vercel-labs/json-render"
@@ -1924,7 +1925,7 @@
    "slug": "a2ui-project-a2ui",
    "nome_curto": "a2ui-project/a2ui",
    "midia": "assets/midia/biblioteca/a2ui-project-a2ui.webp",
-   "midia_640": "assets/midia/biblioteca/a2ui-project-a2ui.webp",
+   "midia_640": "assets/midia/biblioteca/a2ui-project-a2ui-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/a2ui-project/a2ui"
@@ -1992,7 +1993,7 @@
    "slug": "arwes-arwes",
    "nome_curto": "arwes/arwes",
    "midia": "assets/midia/biblioteca/arwes-arwes.webp",
-   "midia_640": "assets/midia/biblioteca/arwes-arwes.webp",
+   "midia_640": "assets/midia/biblioteca/arwes-arwes-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/arwes/arwes"
@@ -2056,7 +2057,7 @@
    "slug": "ibelick-motion-primitives",
    "nome_curto": "ibelick/motion-primitives",
    "midia": "assets/midia/biblioteca/ibelick-motion-primitives.webp",
-   "midia_640": "assets/midia/biblioteca/ibelick-motion-primitives.webp",
+   "midia_640": "assets/midia/biblioteca/ibelick-motion-primitives-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ibelick/motion-primitives"
@@ -2124,7 +2125,7 @@
    "slug": "copilotkit-openintelligentui",
    "nome_curto": "CopilotKit/OpenIntelligentUI",
    "midia": "assets/midia/biblioteca/copilotkit-openintelligentui.webp",
-   "midia_640": "assets/midia/biblioteca/copilotkit-openintelligentui.webp",
+   "midia_640": "assets/midia/biblioteca/copilotkit-openintelligentui-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/CopilotKit/OpenIntelligentUI"
@@ -2192,7 +2193,7 @@
    "slug": "kubai087-kubai-icons",
    "nome_curto": "kubai087/kubai-icons",
    "midia": "assets/midia/biblioteca/kubai087-kubai-icons.webp",
-   "midia_640": "assets/midia/biblioteca/kubai087-kubai-icons.webp",
+   "midia_640": "assets/midia/biblioteca/kubai087-kubai-icons-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/kubai087/kubai-icons"
@@ -2260,7 +2261,7 @@
    "slug": "avijit07x-animateicons",
    "nome_curto": "Avijit07x/animateicons",
    "midia": "assets/midia/biblioteca/avijit07x-animateicons.webp",
-   "midia_640": "assets/midia/biblioteca/avijit07x-animateicons.webp",
+   "midia_640": "assets/midia/biblioteca/avijit07x-animateicons-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/Avijit07x/animateicons"
@@ -2328,7 +2329,7 @@
    "slug": "saoudi-h-solar-icons",
    "nome_curto": "saoudi-h/solar-icons",
    "midia": "assets/midia/biblioteca/saoudi-h-solar-icons.webp",
-   "midia_640": "assets/midia/biblioteca/saoudi-h-solar-icons.webp",
+   "midia_640": "assets/midia/biblioteca/saoudi-h-solar-icons-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/saoudi-h/solar-icons"
@@ -2390,7 +2391,7 @@
    "slug": "rendinjast-iconsax-react",
    "nome_curto": "rendinjast/iconsax-react",
    "midia": "assets/midia/biblioteca/rendinjast-iconsax-react.webp",
-   "midia_640": "assets/midia/biblioteca/rendinjast-iconsax-react.webp",
+   "midia_640": "assets/midia/biblioteca/rendinjast-iconsax-react-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/rendinjast/iconsax-react"
@@ -2455,7 +2456,7 @@
    "slug": "saifyxpro-ui-ux-design-pro-skill",
    "nome_curto": "saifyxpro/ui-ux-design-pro-skill",
    "midia": "assets/midia/biblioteca/saifyxpro-ui-ux-design-pro-skill.webp",
-   "midia_640": "assets/midia/biblioteca/saifyxpro-ui-ux-design-pro-skill.webp",
+   "midia_640": "assets/midia/biblioteca/saifyxpro-ui-ux-design-pro-skill-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/saifyxpro/ui-ux-design-pro-skill"
@@ -2520,7 +2521,7 @@
    "slug": "abderrahimghazali-shadcn-fintech",
    "nome_curto": "abderrahimghazali/shadcn-fintech",
    "midia": "assets/midia/biblioteca/abderrahimghazali-shadcn-fintech.webp",
-   "midia_640": "assets/midia/biblioteca/abderrahimghazali-shadcn-fintech.webp",
+   "midia_640": "assets/midia/biblioteca/abderrahimghazali-shadcn-fintech-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/abderrahimghazali/shadcn-fintech"
@@ -2588,7 +2589,7 @@
    "slug": "orwa-mahmoud-adapttable",
    "nome_curto": "orwa-mahmoud/adapttable",
    "midia": "assets/midia/biblioteca/orwa-mahmoud-adapttable.webp",
-   "midia_640": "assets/midia/biblioteca/orwa-mahmoud-adapttable.webp",
+   "midia_640": "assets/midia/biblioteca/orwa-mahmoud-adapttable-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/orwa-mahmoud/adapttable"
@@ -2656,7 +2657,7 @@
    "slug": "semkoo-niko-table-registry",
    "nome_curto": "Semkoo/niko-table-registry",
    "midia": "assets/midia/biblioteca/semkoo-niko-table-registry.webp",
-   "midia_640": "assets/midia/biblioteca/semkoo-niko-table-registry.webp",
+   "midia_640": "assets/midia/biblioteca/semkoo-niko-table-registry-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/Semkoo/niko-table-registry"
@@ -2713,7 +2714,7 @@
    "slug": "jamesalmeida-agent-avatars",
    "nome_curto": "jamesalmeida/agent-avatars",
    "midia": "assets/midia/biblioteca/jamesalmeida-agent-avatars.webp",
-   "midia_640": "assets/midia/biblioteca/jamesalmeida-agent-avatars.webp",
+   "midia_640": "assets/midia/biblioteca/jamesalmeida-agent-avatars-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/jamesalmeida/agent-avatars"
@@ -2767,7 +2768,7 @@
    "slug": "georgios-tsoumas-open-bot-framework-ui",
    "nome_curto": "georgios-tsoumas/open-bot-framework-ui",
    "midia": "assets/midia/biblioteca/georgios-tsoumas-open-bot-framework-ui.webp",
-   "midia_640": "assets/midia/biblioteca/georgios-tsoumas-open-bot-framework-ui.webp",
+   "midia_640": "assets/midia/biblioteca/georgios-tsoumas-open-bot-framework-ui-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/georgios-tsoumas/open-bot-framework-ui"
@@ -2821,7 +2822,7 @@
    "slug": "github-com-a2ui-project",
    "nome_curto": "github.com/a2ui-project",
    "midia": "assets/midia/biblioteca/github-com-a2ui-project.webp",
-   "midia_640": "assets/midia/biblioteca/github-com-a2ui-project.webp",
+   "midia_640": "assets/midia/biblioteca/github-com-a2ui-project-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/a2ui-project"
@@ -2868,7 +2869,7 @@
    "slug": "github-com-arwes",
    "nome_curto": "github.com/arwes",
    "midia": "assets/midia/biblioteca/github-com-arwes.webp",
-   "midia_640": "assets/midia/biblioteca/github-com-arwes.webp",
+   "midia_640": "assets/midia/biblioteca/github-com-arwes-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/arwes"
@@ -2915,7 +2916,7 @@
    "slug": "a2ui-project-github-io-a2ui",
    "nome_curto": "a2ui",
    "midia": "assets/midia/biblioteca/a2ui-project-github-io-a2ui.webp",
-   "midia_640": "assets/midia/biblioteca/a2ui-project-github-io-a2ui.webp",
+   "midia_640": "assets/midia/biblioteca/a2ui-project-github-io-a2ui-640.webp",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://a2ui-project.github.io/a2ui"
@@ -2967,7 +2968,7 @@
    "slug": "3b1b-manim",
    "nome_curto": "3b1b/manim",
    "midia": "assets/midia/biblioteca/3b1b-manim.webp",
-   "midia_640": "assets/midia/biblioteca/3b1b-manim.webp",
+   "midia_640": "assets/midia/biblioteca/3b1b-manim-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/3b1b/manim"
@@ -3027,7 +3028,7 @@
    "slug": "manimcommunity-manim",
    "nome_curto": "ManimCommunity/manim",
    "midia": "assets/midia/biblioteca/manimcommunity-manim.webp",
-   "midia_640": "assets/midia/biblioteca/manimcommunity-manim.webp",
+   "midia_640": "assets/midia/biblioteca/manimcommunity-manim-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ManimCommunity/manim"
@@ -3091,7 +3092,7 @@
    "slug": "motiondivision-motion",
    "nome_curto": "motiondivision/motion",
    "midia": "assets/midia/biblioteca/motiondivision-motion.webp",
-   "midia_640": "assets/midia/biblioteca/motiondivision-motion.webp",
+   "midia_640": "assets/midia/biblioteca/motiondivision-motion-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/motiondivision/motion"
@@ -3148,7 +3149,7 @@
    "slug": "greensock-gsap-skills",
    "nome_curto": "greensock/gsap-skills",
    "midia": "assets/midia/biblioteca/greensock-gsap-skills.webp",
-   "midia_640": "assets/midia/biblioteca/greensock-gsap-skills.webp",
+   "midia_640": "assets/midia/biblioteca/greensock-gsap-skills-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/greensock/gsap-skills"
@@ -3202,7 +3203,7 @@
    "slug": "maxwellito-vivus",
    "nome_curto": "maxwellito/vivus",
    "midia": "assets/midia/biblioteca/maxwellito-vivus.webp",
-   "midia_640": "assets/midia/biblioteca/maxwellito-vivus.webp",
+   "midia_640": "assets/midia/biblioteca/maxwellito-vivus-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/maxwellito/vivus"
@@ -3256,7 +3257,7 @@
    "slug": "facebookresearch-animateddrawings",
    "nome_curto": "facebookresearch/AnimatedDrawings",
    "midia": "assets/midia/biblioteca/facebookresearch-animateddrawings.webp",
-   "midia_640": "assets/midia/biblioteca/facebookresearch-animateddrawings.webp",
+   "midia_640": "assets/midia/biblioteca/facebookresearch-animateddrawings-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/facebookresearch/AnimatedDrawings"
@@ -3321,7 +3322,7 @@
    "slug": "el4cteo-blender-skills",
    "nome_curto": "EL4CTEO/blender-skills",
    "midia": "assets/midia/biblioteca/el4cteo-blender-skills.webp",
-   "midia_640": "assets/midia/biblioteca/el4cteo-blender-skills.webp",
+   "midia_640": "assets/midia/biblioteca/el4cteo-blender-skills-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/EL4CTEO/blender-skills"
@@ -3381,7 +3382,7 @@
    "slug": "lottiefiles-motion-design-skill",
    "nome_curto": "LottieFiles/motion-design-skill",
    "midia": "assets/midia/biblioteca/lottiefiles-motion-design-skill.webp",
-   "midia_640": "assets/midia/biblioteca/lottiefiles-motion-design-skill.webp",
+   "midia_640": "assets/midia/biblioteca/lottiefiles-motion-design-skill-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/LottieFiles/motion-design-skill"
@@ -3438,7 +3439,7 @@
    "slug": "rive-app-rive-react",
    "nome_curto": "rive-app/rive-react",
    "midia": "assets/midia/biblioteca/rive-app-rive-react.webp",
-   "midia_640": "assets/midia/biblioteca/rive-app-rive-react.webp",
+   "midia_640": "assets/midia/biblioteca/rive-app-rive-react-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/rive-app/rive-react"
@@ -3495,7 +3496,7 @@
    "slug": "kunchenguid-autopreso",
    "nome_curto": "kunchenguid/autopreso",
    "midia": "assets/midia/biblioteca/kunchenguid-autopreso.webp",
-   "midia_640": "assets/midia/biblioteca/kunchenguid-autopreso.webp",
+   "midia_640": "assets/midia/biblioteca/kunchenguid-autopreso-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/kunchenguid/autopreso"
@@ -3560,7 +3561,7 @@
    "slug": "apenasdouglas-ai-motion-library",
    "nome_curto": "apenasdouglas/ai-motion-library",
    "midia": "assets/midia/biblioteca/apenasdouglas-ai-motion-library.webp",
-   "midia_640": "assets/midia/biblioteca/apenasdouglas-ai-motion-library.webp",
+   "midia_640": "assets/midia/biblioteca/apenasdouglas-ai-motion-library-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/apenasdouglas/ai-motion-library"
@@ -3617,7 +3618,7 @@
    "slug": "ramsrigouthamg-zeroprep",
    "nome_curto": "ramsrigouthamg/zeroprep",
    "midia": "assets/midia/biblioteca/ramsrigouthamg-zeroprep.webp",
-   "midia_640": "assets/midia/biblioteca/ramsrigouthamg-zeroprep.webp",
+   "midia_640": "assets/midia/biblioteca/ramsrigouthamg-zeroprep-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ramsrigouthamg/zeroprep"
@@ -3679,7 +3680,7 @@
    "slug": "nirnejak-svg-animations",
    "nome_curto": "nirnejak/svg-animations",
    "midia": "assets/midia/biblioteca/nirnejak-svg-animations.webp",
-   "midia_640": "assets/midia/biblioteca/nirnejak-svg-animations.webp",
+   "midia_640": "assets/midia/biblioteca/nirnejak-svg-animations-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/nirnejak/svg-animations"
@@ -3747,7 +3748,7 @@
    "slug": "dmotionx-drawmotion",
    "nome_curto": "DMotionX/DrawMotion",
    "midia": "assets/midia/biblioteca/dmotionx-drawmotion.webp",
-   "midia_640": "assets/midia/biblioteca/dmotionx-drawmotion.webp",
+   "midia_640": "assets/midia/biblioteca/dmotionx-drawmotion-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/DMotionX/DrawMotion"
@@ -3804,7 +3805,7 @@
    "slug": "snazzygaz-bot-creative-toolkit",
    "nome_curto": "SnazzyGaz/bot-creative-toolkit",
    "midia": "assets/midia/biblioteca/snazzygaz-bot-creative-toolkit.webp",
-   "midia_640": "assets/midia/biblioteca/snazzygaz-bot-creative-toolkit.webp",
+   "midia_640": "assets/midia/biblioteca/snazzygaz-bot-creative-toolkit-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/SnazzyGaz/bot-creative-toolkit"
@@ -3858,7 +3859,7 @@
    "slug": "maxwellito-github-io-vivus",
    "nome_curto": "vivus",
    "midia": "assets/midia/biblioteca/maxwellito-github-io-vivus.webp",
-   "midia_640": "assets/midia/biblioteca/maxwellito-github-io-vivus.webp",
+   "midia_640": "assets/midia/biblioteca/maxwellito-github-io-vivus-640.webp",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://maxwellito.github.io/vivus"
@@ -3905,7 +3906,7 @@
    "slug": "pedrovetressss-metododrivev3",
    "nome_curto": "pedrovetressss/metododrivev3",
    "midia": "assets/midia/biblioteca/pedrovetressss-metododrivev3.webp",
-   "midia_640": "assets/midia/biblioteca/pedrovetressss-metododrivev3.webp",
+   "midia_640": "assets/midia/biblioteca/pedrovetressss-metododrivev3-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/pedrovetressss/metododrivev3"
@@ -3959,7 +3960,7 @@
    "slug": "pedrovetressss-github-io-metododrivev3",
    "nome_curto": "metododrivev3",
    "midia": "assets/midia/biblioteca/pedrovetressss-github-io-metododrivev3.webp",
-   "midia_640": "assets/midia/biblioteca/pedrovetressss-github-io-metododrivev3.webp",
+   "midia_640": "assets/midia/biblioteca/pedrovetressss-github-io-metododrivev3-640.webp",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://pedrovetressss.github.io/metododrivev3"
@@ -4006,7 +4007,7 @@
    "slug": "pedrovetressss-github-io-2p-assessoria",
    "nome_curto": "2p-assessoria",
    "midia": "assets/midia/biblioteca/pedrovetressss-github-io-2p-assessoria.webp",
-   "midia_640": "assets/midia/biblioteca/pedrovetressss-github-io-2p-assessoria.webp",
+   "midia_640": "assets/midia/biblioteca/pedrovetressss-github-io-2p-assessoria-640.webp",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://pedrovetressss.github.io/2p-assessoria"
@@ -4064,7 +4065,7 @@
    "slug": "paperclipai-paperclip",
    "nome_curto": "paperclipai/paperclip",
    "midia": "assets/midia/biblioteca/paperclipai-paperclip.webp",
-   "midia_640": "assets/midia/biblioteca/paperclipai-paperclip.webp",
+   "midia_640": "assets/midia/biblioteca/paperclipai-paperclip-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/paperclipai/paperclip"
@@ -4132,7 +4133,7 @@
    "slug": "langchain-ai-langgraph",
    "nome_curto": "langchain-ai/langgraph",
    "midia": "assets/midia/biblioteca/langchain-ai-langgraph.webp",
-   "midia_640": "assets/midia/biblioteca/langchain-ai-langgraph.webp",
+   "midia_640": "assets/midia/biblioteca/langchain-ai-langgraph-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/langchain-ai/langgraph"
@@ -4200,7 +4201,7 @@
    "slug": "genspark-ai-genoffice",
    "nome_curto": "genspark-ai/genoffice",
    "midia": "assets/midia/biblioteca/genspark-ai-genoffice.webp",
-   "midia_640": "assets/midia/biblioteca/genspark-ai-genoffice.webp",
+   "midia_640": "assets/midia/biblioteca/genspark-ai-genoffice-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/genspark-ai/genoffice"
@@ -4268,7 +4269,7 @@
    "slug": "textbee-textbee",
    "nome_curto": "textbee/textbee",
    "midia": "assets/midia/biblioteca/textbee-textbee.webp",
-   "midia_640": "assets/midia/biblioteca/textbee-textbee.webp",
+   "midia_640": "assets/midia/biblioteca/textbee-textbee-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/textbee/textbee"
@@ -4330,7 +4331,7 @@
    "slug": "whq25-agent-canvas",
    "nome_curto": "WHQ25/agent-canvas",
    "midia": "assets/midia/biblioteca/whq25-agent-canvas.webp",
-   "midia_640": "assets/midia/biblioteca/whq25-agent-canvas.webp",
+   "midia_640": "assets/midia/biblioteca/whq25-agent-canvas-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/WHQ25/agent-canvas"
@@ -4395,7 +4396,7 @@
    "slug": "cheaper-inference-omniroute",
    "nome_curto": "cheaper-inference/OmniRoute",
    "midia": "assets/midia/biblioteca/cheaper-inference-omniroute.webp",
-   "midia_640": "assets/midia/biblioteca/cheaper-inference-omniroute.webp",
+   "midia_640": "assets/midia/biblioteca/cheaper-inference-omniroute-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/cheaper-inference/OmniRoute"
@@ -4463,7 +4464,7 @@
    "slug": "unslothai-unsloth",
    "nome_curto": "unslothai/unsloth",
    "midia": "assets/midia/biblioteca/unslothai-unsloth.webp",
-   "midia_640": "assets/midia/biblioteca/unslothai-unsloth.webp",
+   "midia_640": "assets/midia/biblioteca/unslothai-unsloth-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/unslothai/unsloth"
@@ -4531,7 +4532,7 @@
    "slug": "nandhakishorm-laya",
    "nome_curto": "NandhaKishorM/laya",
    "midia": "assets/midia/biblioteca/nandhakishorm-laya.webp",
-   "midia_640": "assets/midia/biblioteca/nandhakishorm-laya.webp",
+   "midia_640": "assets/midia/biblioteca/nandhakishorm-laya-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/NandhaKishorM/laya"
@@ -4588,7 +4589,7 @@
    "slug": "garrytan-gbrain",
    "nome_curto": "garrytan/gbrain",
    "midia": "assets/midia/biblioteca/garrytan-gbrain.webp",
-   "midia_640": "assets/midia/biblioteca/garrytan-gbrain.webp",
+   "midia_640": "assets/midia/biblioteca/garrytan-gbrain-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/garrytan/gbrain"
@@ -4646,7 +4647,7 @@
    "slug": "jaredpalmer-kev",
    "nome_curto": "jaredpalmer/kev",
    "midia": "assets/midia/biblioteca/jaredpalmer-kev.webp",
-   "midia_640": "assets/midia/biblioteca/jaredpalmer-kev.webp",
+   "midia_640": "assets/midia/biblioteca/jaredpalmer-kev-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/jaredpalmer/kev"
@@ -4700,7 +4701,7 @@
    "slug": "chriscompton-omniroute",
    "nome_curto": "ChrisCompton/omniroute",
    "midia": "assets/midia/biblioteca/chriscompton-omniroute.webp",
-   "midia_640": "assets/midia/biblioteca/chriscompton-omniroute.webp",
+   "midia_640": "assets/midia/biblioteca/chriscompton-omniroute-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ChrisCompton/omniroute"
@@ -4754,7 +4755,7 @@
    "slug": "itechmeat-open-second-brain",
    "nome_curto": "itechmeat/open-second-brain",
    "midia": "assets/midia/biblioteca/itechmeat-open-second-brain.webp",
-   "midia_640": "assets/midia/biblioteca/itechmeat-open-second-brain.webp",
+   "midia_640": "assets/midia/biblioteca/itechmeat-open-second-brain-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/itechmeat/open-second-brain"
@@ -4817,7 +4818,7 @@
    "slug": "logan-markewich-jeff",
    "nome_curto": "logan-markewich/jeff",
    "midia": "assets/midia/biblioteca/logan-markewich-jeff.webp",
-   "midia_640": "assets/midia/biblioteca/logan-markewich-jeff.webp",
+   "midia_640": "assets/midia/biblioteca/logan-markewich-jeff-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/logan-markewich/jeff"
@@ -4871,7 +4872,7 @@
    "slug": "tmolavi-tm-second-brain",
    "nome_curto": "tmolavi/tm-second-brain",
    "midia": "assets/midia/biblioteca/tmolavi-tm-second-brain.webp",
-   "midia_640": "assets/midia/biblioteca/tmolavi-tm-second-brain.webp",
+   "midia_640": "assets/midia/biblioteca/tmolavi-tm-second-brain-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/tmolavi/tm-second-brain"
@@ -4936,7 +4937,7 @@
    "slug": "browser-use-browser-use",
    "nome_curto": "browser-use/browser-use",
    "midia": "assets/midia/biblioteca/browser-use-browser-use.webp",
-   "midia_640": "assets/midia/biblioteca/browser-use-browser-use.webp",
+   "midia_640": "assets/midia/biblioteca/browser-use-browser-use-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/browser-use/browser-use"
@@ -4993,7 +4994,7 @@
    "slug": "hkuds-cli-anything",
    "nome_curto": "HKUDS/CLI-Anything",
    "midia": "assets/midia/biblioteca/hkuds-cli-anything.webp",
-   "midia_640": "assets/midia/biblioteca/hkuds-cli-anything.webp",
+   "midia_640": "assets/midia/biblioteca/hkuds-cli-anything-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/HKUDS/CLI-Anything"
@@ -5050,7 +5051,7 @@
    "slug": "browser-use-jev-ultrafast",
    "nome_curto": "browser-use/jev-ultrafast",
    "midia": "assets/midia/biblioteca/browser-use-jev-ultrafast.webp",
-   "midia_640": "assets/midia/biblioteca/browser-use-jev-ultrafast.webp",
+   "midia_640": "assets/midia/biblioteca/browser-use-jev-ultrafast-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/browser-use/jev-ultrafast"
@@ -5107,7 +5108,7 @@
    "slug": "googleapis-python-genai",
    "nome_curto": "googleapis/python-genai",
    "midia": "assets/midia/biblioteca/googleapis-python-genai.webp",
-   "midia_640": "assets/midia/biblioteca/googleapis-python-genai.webp",
+   "midia_640": "assets/midia/biblioteca/googleapis-python-genai-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/googleapis/python-genai"
@@ -5166,7 +5167,7 @@
    "slug": "machina-sports-sports-skills",
    "nome_curto": "machina-sports/sports-skills",
    "midia": "assets/midia/biblioteca/machina-sports-sports-skills.webp",
-   "midia_640": "assets/midia/biblioteca/machina-sports-sports-skills.webp",
+   "midia_640": "assets/midia/biblioteca/machina-sports-sports-skills-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/machina-sports/sports-skills"
@@ -5223,7 +5224,7 @@
    "slug": "josearroyave-football-logos",
    "nome_curto": "JoseArroyave/football-logos",
    "midia": "assets/midia/biblioteca/josearroyave-football-logos.webp",
-   "midia_640": "assets/midia/biblioteca/josearroyave-football-logos.webp",
+   "midia_640": "assets/midia/biblioteca/josearroyave-football-logos-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/JoseArroyave/football-logos"
@@ -5277,7 +5278,7 @@
    "slug": "cyberkillua-mcp-sofascore",
    "nome_curto": "cyberkillua/mcp-sofascore",
    "midia": "assets/midia/biblioteca/cyberkillua-mcp-sofascore.webp",
-   "midia_640": "assets/midia/biblioteca/cyberkillua-mcp-sofascore.webp",
+   "midia_640": "assets/midia/biblioteca/cyberkillua-mcp-sofascore-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/cyberkillua/mcp-sofascore"
@@ -5331,7 +5332,7 @@
    "slug": "tejasq-sofascore-mcp",
    "nome_curto": "TejasQ/sofascore-mcp",
    "midia": "assets/midia/biblioteca/tejasq-sofascore-mcp.webp",
-   "midia_640": "assets/midia/biblioteca/tejasq-sofascore-mcp.webp",
+   "midia_640": "assets/midia/biblioteca/tejasq-sofascore-mcp-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/TejasQ/sofascore-mcp"
@@ -5385,7 +5386,7 @@
    "slug": "github-com-google-gemini",
    "nome_curto": "github.com/google-gemini",
    "midia": "assets/midia/biblioteca/github-com-google-gemini.webp",
-   "midia_640": "assets/midia/biblioteca/github-com-google-gemini.webp",
+   "midia_640": "assets/midia/biblioteca/github-com-google-gemini-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/google-gemini"
@@ -5443,7 +5444,7 @@
    "slug": "iamlukethedev-claw3d",
    "nome_curto": "iamlukethedev/Claw3D",
    "midia": "assets/midia/biblioteca/iamlukethedev-claw3d.webp",
-   "midia_640": "assets/midia/biblioteca/iamlukethedev-claw3d.webp",
+   "midia_640": "assets/midia/biblioteca/iamlukethedev-claw3d-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/iamlukethedev/Claw3D"
@@ -5500,7 +5501,7 @@
    "slug": "dhvanilpatel-swarm-cursors",
    "nome_curto": "DhvanilPatel/swarm-cursors",
    "midia": "assets/midia/biblioteca/dhvanilpatel-swarm-cursors.webp",
-   "midia_640": "assets/midia/biblioteca/dhvanilpatel-swarm-cursors.webp",
+   "midia_640": "assets/midia/biblioteca/dhvanilpatel-swarm-cursors-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/DhvanilPatel/swarm-cursors"
@@ -5564,7 +5565,7 @@
    "slug": "s488u-cursor-craft",
    "nome_curto": "S488U/cursor-craft",
    "midia": "assets/midia/biblioteca/s488u-cursor-craft.webp",
-   "midia_640": "assets/midia/biblioteca/s488u-cursor-craft.webp",
+   "midia_640": "assets/midia/biblioteca/s488u-cursor-craft-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/S488U/cursor-craft"
@@ -5621,7 +5622,7 @@
    "slug": "califa-github-io-swarm-site",
    "nome_curto": "swarm-site",
    "midia": "assets/midia/biblioteca/califa-github-io-swarm-site.webp",
-   "midia_640": "assets/midia/biblioteca/califa-github-io-swarm-site.webp",
+   "midia_640": "assets/midia/biblioteca/califa-github-io-swarm-site-640.webp",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://califa.github.io/swarm-site"
@@ -5676,7 +5677,7 @@
    "slug": "excalidraw-excalidraw",
    "nome_curto": "excalidraw/excalidraw",
    "midia": "assets/midia/biblioteca/excalidraw-excalidraw.webp",
-   "midia_640": "assets/midia/biblioteca/excalidraw-excalidraw.webp",
+   "midia_640": "assets/midia/biblioteca/excalidraw-excalidraw-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/excalidraw/excalidraw"
@@ -5742,7 +5743,7 @@
    "slug": "mermaid-js-mermaid",
    "nome_curto": "mermaid-js/mermaid",
    "midia": "assets/midia/biblioteca/mermaid-js-mermaid.webp",
-   "midia_640": "assets/midia/biblioteca/mermaid-js-mermaid.webp",
+   "midia_640": "assets/midia/biblioteca/mermaid-js-mermaid-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/mermaid-js/mermaid"
@@ -5804,7 +5805,7 @@
    "slug": "capitec-omni-router",
    "nome_curto": "capitec/omni-router",
    "midia": "assets/midia/biblioteca/capitec-omni-router.webp",
-   "midia_640": "assets/midia/biblioteca/capitec-omni-router.webp",
+   "midia_640": "assets/midia/biblioteca/capitec-omni-router-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/capitec/omni-router"
@@ -5861,7 +5862,7 @@
    "slug": "convex-multiplayer-cursors",
    "nome_curto": "convex/multiplayer-cursors",
    "midia": "assets/midia/biblioteca/convex-multiplayer-cursors.webp",
-   "midia_640": "assets/midia/biblioteca/convex-multiplayer-cursors.webp",
+   "midia_640": "assets/midia/biblioteca/convex-multiplayer-cursors-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/convex/multiplayer-cursors"
@@ -5915,7 +5916,7 @@
    "slug": "gist-github-com-yarickprih-3ff259cd38eea2a4b0e462b76a74213d",
    "nome_curto": "gist.github.com/yarickprih/3ff259cd38eea2a4b0e462b76a74213d",
    "midia": "assets/midia/biblioteca/gist-github-com-yarickprih-3ff259cd38eea2a4b0e462b76a74213d.webp",
-   "midia_640": "assets/midia/biblioteca/gist-github-com-yarickprih-3ff259cd38eea2a4b0e462b76a74213d.webp",
+   "midia_640": "assets/midia/biblioteca/gist-github-com-yarickprih-3ff259cd38eea2a4b0e462b76a74213d-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://gist.github.com/yarickprih/3ff259cd38eea2a4b0e462b76a74213d"
@@ -5973,7 +5974,7 @@
    "slug": "hummingbot-hummingbot",
    "nome_curto": "hummingbot/hummingbot",
    "midia": "assets/midia/biblioteca/hummingbot-hummingbot.webp",
-   "midia_640": "assets/midia/biblioteca/hummingbot-hummingbot.webp",
+   "midia_640": "assets/midia/biblioteca/hummingbot-hummingbot-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/hummingbot/hummingbot"
@@ -6030,7 +6031,7 @@
    "slug": "onlyoffice-github",
    "nome_curto": "ONLYOFFICE/.github",
    "midia": "assets/midia/biblioteca/onlyoffice-github.webp",
-   "midia_640": "assets/midia/biblioteca/onlyoffice-github.webp",
+   "midia_640": "assets/midia/biblioteca/onlyoffice-github-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ONLYOFFICE/.github"
@@ -6084,7 +6085,7 @@
    "slug": "github-com-pedrovetressss",
    "nome_curto": "github.com/pedrovetressss",
    "midia": "assets/midia/biblioteca/github-com-pedrovetressss.webp",
-   "midia_640": "assets/midia/biblioteca/github-com-pedrovetressss.webp",
+   "midia_640": "assets/midia/biblioteca/github-com-pedrovetressss-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/pedrovetressss"

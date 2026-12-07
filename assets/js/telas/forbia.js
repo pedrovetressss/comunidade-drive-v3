@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
 // mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612070603';
-import { md } from '../markdown.js?v=202612070603';
-import * as C from '../conta.js?v=202612070603';
-import * as D from '../dados.js?v=202612070603';
-import { celebrar, atualizarSaldo, render } from '../app.js?v=202612070603';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612071530';
+import { md } from '../markdown.js?v=202612071530';
+import * as C from '../conta.js?v=202612071530';
+import * as D from '../dados.js?v=202612071530';
+import { celebrar, atualizarSaldo, render } from '../app.js?v=202612071530';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -60,10 +60,10 @@ export function prompt({ texto, resultado, rotulo = 'Prompt para colar no Claude
     const onde = /Claude Code/.test(rotulo) ? 'Cola no Claude Code e aperta Enter' : /tutor/i.test(rotulo) ? 'Cola no Claude e começa o módulo' : 'Cola no Claude, no ChatGPT ou no Gemini';
     return `<div class="fb-prompt"><span class="fb-pill">${esc(/instala/i.test(rotulo) ? 'Prompt de instalação' : 'Prompt pronto')}</span>
       <h3>${esc(onde)}</h3>${resultado ? `<p><b>O que volta:</b> ${esc(resultado)}</p>` : ''}
-      ${caixa(texto, 'Copiar o prompt', { classe: 'claro' })}</div>`;
+      ${caixa(texto, 'Copiar', { classe: 'claro' })}</div>`;
   }
   return `<div class="prompt">${resultado ? `<p class="prompt-volta">${ic('circle-check', 'p')}<span><b>O que volta:</b> ${esc(resultado)}</span></p>` : ''}
-    ${rotulo ? `<p class="prompt-rotulo">${esc(rotulo)}</p>` : ''}${caixa(texto, 'Copiar o prompt')}</div>`;
+    ${rotulo ? `<p class="prompt-rotulo">${esc(rotulo)}</p>` : ''}${caixa(texto, 'Copiar')}</div>`;
 }
 // No passo em que entra o prompt pronto (que já aparece inteiro no bloco escuro), só a referência e o botão
 export const promptRef = (texto) => `<div class="prompt-ref">${ic('copy', 'p')}<span>Aqui entra o <b>prompt pronto</b> do começo da página.</span><button type="button" class="btn pequeno" data-copiar="${esc(texto)}">${ic('copy')}Copiar</button></div>`;
@@ -151,7 +151,7 @@ export function porta(tipo, ref) {
   }
   return `<div class="card porta">${ic('lock-open', 'g')}<h3>Abrir o passo a passo</h3>
     <p class="mudo">Usa 1 dos ${C.E.acessos.limite || 3} conteúdos de hoje. Você tem <b>${s}</b>. Reabrir hoje não conta de novo.</p>
-    <button class="btn acao" data-abrir-tipo="${tipo}" data-abrir-ref="${esc(ref)}">${ic('lock-open')}Abrir o passo a passo</button></div>`;
+    <button class="btn acao" data-abrir-tipo="${tipo}" data-abrir-ref="${esc(ref)}">${ic('lock-open')}Abrir</button></div>`;
 }
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('[data-abrir-tipo]');
