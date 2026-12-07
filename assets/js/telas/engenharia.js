@@ -1,10 +1,10 @@
 // Mapa de Engenharia de IA (ARQUITETURA 3.9): 7 fases, 16 etapas. A fase abre só pelo nível.
 // Fase trancada aparece com cadeado, o nome e o que ela ensina, e a linha "Abre quando você for X. Faltam N etapas".
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612071157';
-import * as C from '../conta.js?v=202612071157';
-import * as D from '../dados.js?v=202612071157';
-import * as F from './forbia.js?v=202612071157';
-import { cardRenda } from './mapas.js?v=202612071157';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612071335';
+import * as C from '../conta.js?v=202612071335';
+import * as D from '../dados.js?v=202612071335';
+import * as F from './forbia.js?v=202612071335';
+import { cardRenda } from './mapas.js?v=202612071335';
 
 const aberta = (fase) => (C.admin() && !C.E.verComo) || fase.abre_no_nivel <= C.nivel();
 
@@ -57,7 +57,7 @@ export async function mapa() {
           <h2 id="fase-${f.n}" style="font-size:1.25rem">${esc(f.nome)}</h2>
           <p class="mudo">${esc(f.por_que)}</p>
           <p class="fraco"><b>O que ela ensina:</b> ${lista.map((e) => esc(e.titulo)).join(' · ')}</p>
-          <p>${esc(await trava(eng, f))} <a href="${eng.trava.link}">${esc(eng.trava.link_texto)}</a></p></div></section>`);
+          <p>${esc(await trava(eng, f))} <a href="${eng.trava.link}" style="white-space:nowrap">${esc(eng.trava.link_texto)}</a></p></div></section>`);
     }
   }
   const renda = await cardRenda(meta.renda, 'Se quiser vender isso como serviço');

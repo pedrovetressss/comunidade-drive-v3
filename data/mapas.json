@@ -1,7 +1,7 @@
 {
  "versao": "v3",
  "titulo": "Mapas",
- "linha": "Caminhos em ordem até um resultado. Cada etapa leva até 20 minutos e termina com o resultado pronto e um \"Deu certo\". O Mapa de Engenharia de IA é diferente: um curso longo, em sessões de cerca de 1 hora.",
+ "linha": "Cada etapa leva até 20 minutos e termina com o resultado pronto.",
  "etapa_comum": "comece-aqui",
  "mapas": [
   {

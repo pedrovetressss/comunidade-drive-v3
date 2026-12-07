@@ -1,12 +1,12 @@
 {
  "versao": "v3",
  "titulo": "Renda com IA",
- "linha": "Sem promessa de renda: o que outras pessoas cobram hoje, quem paga e o projeto pronto que faz o trabalho.",
+ "linha": "Sem promessa de renda: quanto já se cobra hoje, quem paga e a fonte.",
  "capa": {
   "src": "assets/midia/capas/telas/renda.webp",
   "src_640": "assets/midia/capas/telas/renda-640.webp"
  },
- "intro": "12 serviços que pequenos negócios e marcas já pagam no Brasil, cada um com a faixa de preço, a fonte, a data e o primeiro cliente em passos. Sem promessa de renda: a faixa é o que o mercado cobra hoje.",
+ "intro": "12 serviços que negócios já pagam no Brasil, com preço, fonte e o primeiro cliente em passos. Sem promessa de renda.",
  "filtros": [
   {
    "id": "todos",

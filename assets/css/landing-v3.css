@@ -54,7 +54,7 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 .lp-dentro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .lp-bloco .midia { aspect-ratio: 16 / 9; }
 .lp-bloco .midia img { width: 100%; height: 100%; object-fit: cover; }
-.lp-bloco.jarvis .midia img { object-position: 50% 38%; }
+.lp-bloco.jarvis .midia img { object-position: 50% 50%; }
 .lp-dentro .item-corpo p { -webkit-line-clamp: 3; }
 .lp-duas { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
 .lp-fases { padding-left: 20px; display: grid; gap: 6px; margin-top: 14px; }

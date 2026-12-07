@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
 // mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612071157';
-import { md } from '../markdown.js?v=202612071157';
-import * as C from '../conta.js?v=202612071157';
-import * as D from '../dados.js?v=202612071157';
-import { celebrar, atualizarSaldo, render } from '../app.js?v=202612071157';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612071335';
+import { md } from '../markdown.js?v=202612071335';
+import * as C from '../conta.js?v=202612071335';
+import * as D from '../dados.js?v=202612071335';
+import { celebrar, atualizarSaldo, render } from '../app.js?v=202612071335';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -168,11 +168,11 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612071157').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612071335').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
   const hoje = new Date().toDateString();
   if (C.lembrado('sinal-limite') === hoje) return;
   C.lembrar('sinal-limite', hoje);
-  setTimeout(() => import('../sinal.js?v=202612071157').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612071335').then((m) => m.mostrarSinal('limite')), 600);
 }
 export function porta(tipo, ref) {
   const s = C.saldo();

@@ -1,7 +1,7 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612071157';
-import { evento } from './uso.js?v=202612071157';
+import { sb } from './supabase.js?v=202612071335';
+import { evento } from './uso.js?v=202612071335';
 
 export const E = {
   usuario: null,
@@ -136,6 +136,13 @@ export async function salvarQuiz(respostas) {
 
 // Sinais (final-sinais.sql): o servidor decide a cor e a oferta; o resgate do Pro por 24 h confere tudo no servidor
 export const sinal = (momento) => rpc('sinal_v3', { p_momento: momento });
+// Link do preço especial (final-aj2-riscos.sql): só sai depois do clique, para o dono, enquanto a oferta vale.
+// O e-mail da conta vai preenchido no checkout (a Cakto aceita ?email=, mas não trava o campo).
+export async function sinalLink(oferta) {
+  const r = await rpc('sinal_link_v3', { p_oferta: oferta });
+  const email = E.usuario?.is_anonymous ? '' : (E.usuario?.email || '');
+  return email ? `${r.link}${r.link.includes('?') ? '&' : '?'}email=${encodeURIComponent(email)}` : r.link;
+}
 export async function resgatarSinal(oferta, variante) {
   const r = await rpc('resgatar_sinal', { p_oferta: oferta, p_variante: variante });
   await recarregar();

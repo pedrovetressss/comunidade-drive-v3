@@ -1,7 +1,7 @@
 {
  "versao": "v3",
  "titulo": "Conquistas",
- "intro": "Cada medalha marca algo que você fez de verdade: etapas concluídas, um nível novo, um mapa ou uma fase terminada, dias seguidos. Nada aqui é ponto.",
+ "intro": "Cada medalha marca algo que você fez de verdade.",
  "regras": [
   "Não existe ponto nem placar de pontos em lugar nenhum.",
   "Medalhas e sequência contam só: etapas concluídas, níveis, mapas e fases concluídos e dias seguidos.",
@@ -213,8 +213,8 @@
     },
     {
      "id": "engenharia-fase-6",
-     "nome": "Fronteira e portfólio",
-     "descricao": "Concluiu a fase 6 do Mapa de Engenharia de IA: Fronteira e portfólio.",
+     "nome": "Fronteira e projetos",
+     "descricao": "Concluiu a fase 6 do Mapa de Engenharia de IA: Fronteira e projetos.",
      "icone": "layers",
      "conta": {
       "tipo": "fase_engenharia",
@@ -289,12 +289,12 @@
   "conta_o_dia": "O dia conta quando você conclui uma etapa, um guia ou um projeto.",
   "escudo": {
    "nome": "Escudo",
-   "regra": "A cada 7 dias seguidos você ganha 1 escudo (guarda no máximo 2). Se perder um dia, o escudo cobre e a sequência continua.",
+   "regra": "7 dias seguidos valem 1 escudo (até 2). Se faltar um dia, ele cobre.",
    "rotulo": "{n} escudos guardados",
    "usado": "Seu escudo cobriu ontem. A sequência continua em {n} dias.",
    "icone": "shield"
   },
-  "nao_muda_nivel": "A sequência é hábito. Ela dá medalha, mas não muda o seu nível.",
+  "nao_muda_nivel": "Não muda o seu nível.",
   "servidor": "Reaproveita a função registrar_dia() e as colunas streak, melhor_streak, ultimo_dia_streak e escudos da v2."
  },
  "onde_aparece": {

@@ -427,6 +427,7 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .degrau.longe .midia img { opacity: .55; }
 .fase-trancada { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px; padding: 14px; align-items: center; }
 .fase-trancada .midia img { filter: grayscale(.85) brightness(.6); }
+.fase-trancada .rotulo { display: inline-flex; align-items: center; gap: 6px; justify-self: start; } /* AJ2 C.3: cadeado e "Fase N · trancada" na mesma linha, centralizados */
 .cadeado { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
 .cadeado .ic { width: 32px; height: 32px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
 
@@ -652,7 +653,7 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .demo { grid-template-columns: minmax(0, 1fr); }
   .nivel-topo { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .nivel-topo .midia { max-width: 320px; }
-  .escada { grid-template-columns: repeat(5, minmax(132px, 1fr)); overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+  .escada { grid-template-columns: repeat(5, minmax(200px, 1fr)); overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
   .escada .degrau { scroll-snap-align: start; }
   .fase-trancada { grid-template-columns: minmax(0, 1fr); }
   .opcoes { grid-template-columns: minmax(0, 1fr); }
@@ -736,11 +737,10 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .aviso-quiz { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto-2); font-size: .9375rem; }
 .aviso-quiz span { flex: 1 1 260px; }
 .hoje { display: grid; gap: 12px; margin: 8px 0 32px; max-width: 760px; }
-.hoje h1 { font-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem); line-height: 1.02; letter-spacing: -.03em; }
+.hoje h1 { font-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem); line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
 .hoje h1 em { font-style: normal; color: var(--acao); }
 [data-tema="claro"] .hoje h1 em { color: var(--drive-roxo); }
 .hoje p { color: var(--texto-2); font-size: 1.0625rem; max-width: 46ch; }
-.hoje-como { color: var(--destaque); font-weight: 700; white-space: nowrap; text-decoration: none; }
 .hoje-grade { display: grid; grid-template-columns: 1.05fr 1fr 1fr; grid-template-rows: auto auto; gap: 16px; }
 .hoje-card { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 24px; border-radius: 24px; text-decoration: none; overflow: hidden; transition: transform var(--drive-dur-rapida); }
 .hoje-card:hover { transform: translateY(-3px); text-decoration: none; }
@@ -756,7 +756,7 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .hoje-card:hover .seta .ic { color: var(--k-fundo); }
 .hoje-card.c1 { --k-fundo: #4a0f8f; grid-row: span 2; background: #4a0f8f; color: #fff; }
 .hoje-card.c1 .hoje-visual { flex: 1; aspect-ratio: auto; min-height: 260px; }
-.hoje-card.c1 .hoje-visual img { object-position: 50% 38%; }
+.hoje-card.c1 .hoje-visual img { object-position: 50% 50%; } /* arte nova do JARVIS (Ajustes 2): o anel e a palavra ficam no centro */
 .hoje-card.c2 { --k-fundo: #dfff3f; background: #dfff3f; color: #1b0039; }
 .hoje-card.c2 .hoje-tempo { background: rgba(27, 0, 57, .12); }
 .hoje-card.c3 { --k-fundo: #6a2fd0; background: #6a2fd0; color: #fff; }
@@ -765,6 +765,8 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .hoje-card.c4 > .hoje-topo, .hoje-card.c4 > p, .hoje-card.c4 > .hoje-cta { grid-column: 1; }
 .hoje-card.c4 > .hoje-visual { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; }
 .hoje-card.c2 .hoje-visual, .hoje-card.c3 .hoje-visual { aspect-ratio: 2 / 1; }
+/* Pedido do Pedro (Ajustes 2, A.6): a imagem de "Página de vendas" desce até o botão, como nos vizinhos, sem o vão embaixo */
+.hoje-card.c2 .hoje-visual { flex: 1; aspect-ratio: auto; min-height: 120px; }
 .hoje-seguir { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
 .seguir-passo { padding: 24px; display: grid; gap: 10px; align-content: start; }
 .seguir-passo h2 { font-size: 1.375rem; }
@@ -786,7 +788,8 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .hoje-card.c1, .hoje-card.c4 { grid-column: auto; }
   .hoje-card { padding: 20px; border-radius: 20px; }
   .hoje-card.c4 { display: flex; }
-  .hoje-card .hoje-visual, .hoje-card.c1 .hoje-visual { aspect-ratio: 2 / 1; }
+  .hoje-card .hoje-visual, .hoje-card.c1 .hoje-visual, .hoje-card.c2 .hoje-visual { aspect-ratio: 2 / 1; }
+  .hoje-card.c2 .hoje-visual { flex: none; min-height: 0; }
   .hoje-seguir { grid-template-columns: minmax(0, 1fr); }
   .fb-topo { margin-bottom: 24px; }
   .demo { grid-template-columns: minmax(0, 1fr); }
@@ -1046,30 +1049,38 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 
 .largo-corpo > .etiqueta { justify-self: start; }
 
-/* ---------- Cartões de sinal (Workflow final, Etapa 2.3): semáforo dentro da marca, chave na oferta ---------- */
-.modal.sinal { --sinal: #ff5c6c; background: var(--superficie); border-top: 4px solid var(--sinal); position: relative; }
+/* ---------- Cartões de sinal (Workflow final, Etapa 2.3; AJ2 C.1): semáforo aceso no topo, preço riscado e contagem real ---------- */
+.modal.sinal { --sinal: #ff5c6c; background: var(--superficie); border: 1px solid color-mix(in srgb, var(--sinal) 45%, var(--borda)); position: relative; overflow: hidden auto; width: min(480px, 100%); }
 .modal.sinal-amarelo { --sinal: #ffc93c; }
 .modal.sinal-verde { --sinal: #3ee08a; }
-.sinal-topo { display: flex; align-items: center; gap: 14px; padding: 20px 24px 0; }
-.semaforo { display: inline-flex; gap: 6px; padding: 6px 9px; border-radius: 999px; background: #14002b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
-.semaforo .luz { width: 14px; height: 14px; border-radius: 50%; background: rgba(255, 255, 255, .14); }
-.semaforo .luz-vermelho.acesa { background: #ff5c6c; box-shadow: 0 0 12px #ff5c6c; }
-.semaforo .luz-amarelo.acesa { background: #ffc93c; box-shadow: 0 0 12px #ffc93c; }
-.semaforo .luz-verde.acesa { background: #3ee08a; box-shadow: 0 0 12px #3ee08a; }
+.sinal-topo { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: linear-gradient(90deg, color-mix(in srgb, var(--sinal) 22%, transparent), transparent 75%); border-bottom: 1px solid var(--borda); }
+.semaforo { display: inline-flex; gap: 8px; padding: 8px 11px; border-radius: 999px; background: #14002b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.semaforo .luz { width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+.semaforo .luz-vermelho.acesa { background: #ff5c6c; box-shadow: 0 0 14px 2px #ff5c6c; }
+.semaforo .luz-amarelo.acesa { background: #ffc93c; box-shadow: 0 0 14px 2px #ffc93c; }
+.semaforo .luz-verde.acesa { background: #3ee08a; box-shadow: 0 0 14px 2px #3ee08a; }
 .semaforo .acesa { animation: sinal-pulsa 1.6s ease-in-out infinite alternate; }
 @keyframes sinal-pulsa { from { opacity: .75; } to { opacity: 1; } }
 .sinal-rotulo { font: 800 .875rem var(--drive-font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--texto); }
 .sinal-x { margin-left: auto; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--texto-2); cursor: pointer; }
 .sinal-x:hover { background: var(--hover-fundo); color: var(--texto); }
-.modal.sinal h2 { font-size: 1.5rem; line-height: 1.2; }
-.sinal-texto { font-size: 1.0625rem; color: var(--texto); }
-.sinal-progresso { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--ativo-fundo); }
-.sinal-progresso p { margin: 0; font-size: .9375rem; color: var(--texto-2); }
-.sinal-oferta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px; border-radius: 14px;
-  border: 1px solid var(--sinal); background: color-mix(in srgb, var(--sinal) 9%, transparent); }
-.sinal-oferta p { margin: 4px 0 0; }
-.sinal-oferta b { font-size: 1.125rem; }
-.sinal-chave { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--sinal); color: #1b0039; }
-.sinal-chave .ic { width: 24px; height: 24px; stroke-width: 2.2; }
-.modal.sinal .acoes { flex-wrap: wrap; }
-@media (max-width: 600px) { .modal.sinal h2 { font-size: 1.3rem; } .sinal-topo { padding: 16px 18px 0; } .modal.sinal .acoes .btn { flex: 1 1 100%; justify-content: center; } }
+.modal.sinal .modal-corpo { gap: 14px; padding: 22px 24px 24px; }
+.modal.sinal h2 { font-size: 1.625rem; line-height: 1.15; text-wrap: balance; }
+.sinal-linha { margin: 0; font-size: 1rem; color: var(--texto-2); }
+.modal.sinal .barra { height: 10px; }
+.sinal-oferta { display: grid; gap: 10px; padding: 16px 18px; border-radius: 14px; border: 1px dashed color-mix(in srgb, var(--sinal) 70%, transparent);
+  background: color-mix(in srgb, var(--sinal) 8%, var(--superficie)); }
+.sinal-oferta-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.sinal-oferta-nome { font: 700 .8125rem var(--drive-font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--texto-2); }
+.sinal-prazo { display: inline-flex; align-items: center; gap: 6px; font-size: .8125rem; color: var(--texto-2); }
+.sinal-prazo .ic { width: 16px; height: 16px; color: var(--texto); }
+.sinal-prazo b { font: 800 .9375rem var(--drive-font-body); font-variant-numeric: tabular-nums; color: var(--texto); }
+.sinal-valor { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.sinal-valor s { font-size: 1rem; color: var(--texto-3); text-decoration-thickness: 2px; }
+.sinal-valor b { font: 800 2.25rem/1 var(--drive-font-display); letter-spacing: -.02em; color: var(--texto); }
+.sinal-valor small { font-size: .9375rem; color: var(--texto-2); margin-left: -4px; }
+.sinal-inclui { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sinal-inclui li { display: inline-flex; align-items: center; gap: 5px; margin: 0; line-height: 1.5; font-size: .8125rem; font-weight: 600; color: var(--texto-2); padding: 3px 10px 3px 7px; border-radius: 99px; background: var(--apagado); }
+.sinal-inclui .ic { width: 14px; height: 14px; stroke-width: 2.6; color: var(--texto); }
+.modal.sinal .acoes .btn { flex: 1 1 100%; justify-content: center; min-height: 50px; }
+@media (max-width: 600px) { .modal.sinal h2 { font-size: 1.375rem; } .sinal-topo { padding: 14px 16px; } .modal.sinal .modal-corpo { padding: 18px; } .sinal-valor b { font-size: 2rem; } }

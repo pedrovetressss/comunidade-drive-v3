@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612071157';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612071157';
-import * as D from './dados.js?v=202612071157';
+import { MARCA, logoImg } from './marca.js?v=202612071335';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612071335';
+import * as D from './dados.js?v=202612071335';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }) => `<a class="card item" href="app/#/cadastro">
@@ -21,7 +21,7 @@ async function montar() {
   const capaSocial = gui.guias.find((x) => x.slug === 'time-social-media-agentes');
   const capaConteudo = m.mapas.find((x) => x.id === 'conteudo-que-traz-cliente');
   $('#lp-dentro').innerHTML = [
-    ['app/#/cadastro', 'assets/midia/capas/telas/inicio-jarvis.webp', 'Jarvis do Homem de Ferro', 'Seu assistente JARVIS com IA estilo Homem de Ferro, de graça.', 'jarvis'],
+    ['app/#/cadastro', 'assets/midia/capas/telas/inicio-jarvis.webp', 'Crie seu JARVIS', 'Seu assistente JARVIS com IA, estilo Homem de Ferro.', 'jarvis'],
     ['app/#/cadastro', capaProj?.capa, 'Páginas de vendas', 'LP de conversão, cardápio digital e página de serviço.'],
     ['app/#/cadastro', capaSocial?.capa, 'Carrosséis automáticos', 'Agentes deixam seu carrossel pronto toda manhã.'],
     ['app/#/cadastro', capaConteudo?.capa, 'Posts e anúncios virais', 'Ganchos que já funcionam e anúncios para testar.'],
@@ -69,7 +69,7 @@ async function montar() {
   }
 
   $('#lp-planos-linha').textContent = pla.linha;
-  if (pla.a_partir && $('#lp-a-partir')) $('#lp-a-partir').textContent = `Ou libere tudo no Pro a partir de ${pla.a_partir} por mês`;
+  // Pedido do Pedro: só "Ou libere tudo no Pro", sem o preço (o link para #planos continua no index.html)
   const o = pla.pro.opcoes;
   $('#lp-planos').innerHTML = `<div class="card plano"><h3>${esc(pla.free.nome)}</h3><p class="preco">${esc(pla.free.preco)}<small>${esc(pla.free.periodo)}</small></p>
       <ul>${pla.free.itens.map((x) => `<li>${ic('check', 'p')}<span>${esc(x)}</span></li>`).join('')}</ul>

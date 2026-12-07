@@ -1,12 +1,12 @@
 // Início no estilo Zero Code: a pergunta do dia, 4 cartões grandes com o que mais procuram hoje
 // (pedido do Pedro: JARVIS, página de vendas, carrosséis automáticos, posts e anúncios virais),
 // depois "continue de onde parou" com o nível, e o insight do dia numa linha.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612071157';
-import * as C from '../conta.js?v=202612071157';
-import * as D from '../dados.js?v=202612071157';
-import * as F from './forbia.js?v=202612071157';
-import { linhaNivel } from './nivel.js?v=202612071157';
-import { doDia } from './aprenda.js?v=202612071157';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612071335';
+import * as C from '../conta.js?v=202612071335';
+import * as D from '../dados.js?v=202612071335';
+import * as F from './forbia.js?v=202612071335';
+import { linhaNivel } from './nivel.js?v=202612071335';
+import { doDia } from './aprenda.js?v=202612071335';
 
 export async function inicio() {
   const [L, a, q, jarvis, pagina, social, conteudo] = await Promise.all([linhaNivel(), D.aprenda(), D.quiz(),
@@ -23,21 +23,21 @@ export async function inicio() {
   const nome = C.visitante() ? '' : primeiroNome(p.nome);
   const ganchos = conteudo?.etapas?.find((e) => e.numero === 3);
   const cartoes = [
-    { c: 'c1', titulo: 'Jarvis do Homem de Ferro', texto: 'Crie seu próprio assistente JARVIS com IA estilo HOMEM DE FERRO',
+    { c: 'c1', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio assistente JARVIS com IA estilo HOMEM DE FERRO',
       tempo: jarvis?.tempo, capa: 'assets/midia/capas/telas/inicio-jarvis.webp', capa640: 'assets/midia/capas/telas/inicio-jarvis-640.webp', href: '#/guias/jarvis-gratis-stack', cta: 'Criar meu JARVIS' },
-    { c: 'c2', titulo: 'Página de vendas', texto: 'Landing de conversão, cardápio digital ou página de serviço, com botão de WhatsApp e rápida no celular.',
+    { c: 'c2', titulo: 'Página de vendas', texto: 'Landing, cardápio digital ou página de serviço, com botão de WhatsApp.',
       tempo: pagina?.tempo, capa: pagina?.capa, href: '#/projetos/chicote', cta: 'Criar minha página' },
-    { c: 'c3', titulo: 'Carrosséis automáticos', texto: 'Uma equipe de agentes deixa as ideias, os rascunhos e o carrossel no seu visual prontos toda manhã.',
+    { c: 'c3', titulo: 'Carrosséis automáticos', texto: 'Agentes deixam seu carrossel pronto toda manhã, no seu visual.',
       tempo: social?.tempo, capa: social?.capa, capa640: social?.capa_640, href: '#/guias/time-social-media-agentes', cta: 'Montar meus carrosséis' },
-    { c: 'c4', titulo: 'Posts e anúncios virais', texto: '10 ganchos tirados do que já funcionou no seu nicho e 5 anúncios com ângulos diferentes para testar.',
+    { c: 'c4', titulo: 'Posts e anúncios virais', texto: '10 ganchos que já funcionam no seu nicho e 5 anúncios para testar.',
       tempo: ganchos?.tempo, capa: conteudo?.capa, href: '#/mapas/conteudo-que-traz-cliente/3', cta: 'Criar meus posts' },
   ];
   return {
     titulo: 'Início',
     html: `${!p.onboarding_ok && !C.admin() ? `<p class="aviso-quiz">${ic('info', 'p')}<span>${esc(q.pulou.aviso)}</span><a class="btn pequeno" href="#/quiz">Responder agora</a></p>` : ''}
       <header class="hoje">
-        <h1>O que a IA vai fazer por você <em>hoje</em>?</h1>
-        <p>Você segue o passo a passo e sai com o resultado pronto. <a class="hoje-como" href="#/como-funciona">Como funciona?</a></p>
+        <h1>Em que a IA pode te ajudar&nbsp;<em>hoje</em>?</h1>
+        <p>Você segue o passo a passo e sai com o resultado pronto.</p>
       </header>
       <div class="hoje-grade">${cartoes.map((k) => `<a class="hoje-card ${k.c}" href="${k.href}">
           <span class="hoje-topo"><h2>${esc(k.titulo)}</h2>${k.tempo ? `<span class="hoje-tempo">~${esc(k.tempo)}</span>` : ''}</span>

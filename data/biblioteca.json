@@ -17,8 +17,8 @@
  },
  "versao": 3,
  "titulo": "Biblioteca",
- "linha": "Use a mesma tecnologia que a comunidade usa para criar projetos, programas e apps, e ganhe dinheiro com o que você construir.",
- "linha_2": "{n} ferramentas abertas, cada uma com o prompt pronto para dar o primeiro passo.",
+ "linha": "As ferramentas que a comunidade usa para criar projetos e apps.",
+ "linha_2": "{n} ferramentas abertas, cada uma com o prompt do primeiro passo.",
  "itens": [
   {
    "tipo": "repositorio",

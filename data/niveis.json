@@ -1,7 +1,7 @@
 {
  "versao": "v3",
  "titulo": "Seu nível",
- "intro": "Seu nível sobe a cada etapa que você conclui, nos mapas ou no Mapa de Engenharia de IA. Nada de pontos.",
+ "intro": "",
  "niveis": [
   {
    "n": 1,
@@ -44,7 +44,7 @@
    "frase": "Outras pessoas usam um sistema de IA que você fez.",
    "escopo": "Cliente, equipe",
    "abre": [
-    "Fase 6: Fronteira e portfólio",
+    "Fase 6: Fronteira e projetos",
     "Fase 7: Entrevista e carreira (opcional)"
    ],
    "capa": "assets/midia/capas/niveis/nivel-4.webp",

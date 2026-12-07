@@ -4,8 +4,8 @@
  "titulo": "Mapa de Engenharia de IA",
  "selo": "Curso completo",
  "capa": "assets/midia/capas/mapas/engenharia-de-ia.webp",
- "linha": "Um curso longo: 16 etapas em 7 fases, 286 sessões de cerca de 1 hora. Cada fase abre quando você chega ao nível dela.",
- "intro": "Do código comum ao sistema de IA em produção: como um LLM funciona, como buscar nos seus documentos, como montar agentes, como testar, proteger, publicar e operar. Cada etapa diz quanto pesa numa entrevista e no dia a dia, para você saber onde pôr o seu tempo.",
+ "linha": "Um curso longo: 16 etapas em 7 fases, em sessões de cerca de 1 hora. Cada fase abre no seu nível.",
+ "intro": "Do código comum à IA em produção: o LLM por dentro, busca em documentos, agentes, testes, segurança e deploy.",
  "aviso_fase_1": "Pede noções de programação. Se você nunca programou, faça antes a etapa 0.",
  "sessao": "Uma sessão é um bloco de estudo de mais ou menos uma hora e meia.",
  "credito": "Baseado no AI Engineering Roadmap da CampusX",
@@ -16,7 +16,7 @@
   "link_texto": "Ver seu nível",
   "admin": "Admin vê todas as fases abertas e pode usar \"Ver como nível\"."
  },
- "ordem_recomendada": "Recomendado: comece pela fase 1 e siga em ordem. Se você já sabe o que uma fase ensina, pode pular para a que estiver aberta.",
+ "ordem_recomendada": "Comece pela fase 1. Já domina uma fase? Pule para a próxima aberta.",
  "peso_legenda": {
   "entrevista": "Peso na entrevista",
   "trabalho": "Peso no dia a dia",
@@ -102,12 +102,12 @@
   },
   {
    "n": 6,
-   "nome": "Fronteira e portfólio",
+   "nome": "Fronteira e projetos",
    "abre_no_nivel": 4,
    "nome_do_nivel": "Especialista",
    "ordem_recomendada": 6,
    "opcional": false,
-   "por_que": "Você já entrega para outras pessoas; agora mostra isso em projetos públicos.",
+   "por_que": "Seu sistema já roda para outras pessoas; agora vira projeto público.",
    "etapas": [
     "e12",
     "e13",

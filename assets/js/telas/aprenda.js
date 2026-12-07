@@ -1,7 +1,7 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card: Ruim × Bom, "por que funciona" e, de lado, os bastidores da IA.
 // Desktop: 2 cards por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612071157';
-import * as D from '../dados.js?v=202612071157';
+import { esc, ic, img, $$ } from '../ui.js?v=202612071335';
+import * as D from '../dados.js?v=202612071335';
 
 // Cada insight é um card no visual de post (roxo-noite, Bricolage, "Bom" em amarelo-sol), montado em HTML.
 // "A base": só o termo explicado (o que é e uma comparação fácil).
@@ -98,7 +98,7 @@ export async function aprenda(foco) {
     titulo: a.titulo,
     html: `<header class="cab largo card" style="margin-bottom:24px">
         <div class="midia">${img(a.midia_topo.src, a.midia_topo.src_640, a.midia_topo.legenda, { eager: true })}</div>
-        <div class="largo-corpo"><h1>${esc(a.titulo)}</h1><p style="font-size:1.125rem">${esc(a.frase)} <span class="mudo">${esc(a.linha)}</span></p></div></header>
+        <div class="largo-corpo"><h1>${esc(a.titulo)}</h1><p style="font-size:1.125rem">${esc(a.frase)}${a.linha ? ` <span class="mudo">${esc(a.linha)}</span>` : ''}</p></div></header>
       <div class="filtros" role="group" aria-label="Filtrar por nível">${a.filtros.map((f, k) =>
         `<button type="button" class="filtro" data-filtro="${esc(f)}" aria-pressed="${k === 0}" ${contagem(f) ? '' : 'disabled'}>${esc(f)} <span class="fraco">${contagem(f)}</span></button>`).join('')}</div>
       <div class="insights">${a.cards.map((c, i) => `<div data-nivel="${esc(c.nivel)}"${c.base ? ' data-base' : ''}>${cardInsight(c, i + 1, a.cards.length)}</div>`).join('')}</div>`,

@@ -1,12 +1,12 @@
 {
  "versao": 3,
  "titulo": "Guias",
- "linha": "Uma tarefa avulsa por guia. Cada um começa pelo resultado e leva até ele em passos, com o prompt dentro do passo.",
+ "linha": "Uma tarefa por guia, com o prompt dentro de cada passo.",
  "total": 17,
  "guias": [
   {
    "slug": "jarvis-gratis-stack",
-   "titulo": "Jarvis do Homem de Ferro",
+   "titulo": "Crie seu JARVIS",
    "ganho": "Crie seu próprio assistente JARVIS com IA estilo Homem de Ferro de graça.",
    "capa": "assets/midia/capas/guias/jarvis-gratis-stack-arte.webp",
    "capa_640": "assets/midia/capas/guias/jarvis-gratis-stack-arte-640.webp",

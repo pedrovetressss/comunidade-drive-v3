@@ -1,19 +1,19 @@
 {
  "versao": 3,
  "titulo": "Planos",
- "linha": "Tudo aberto para olhar. O Pro tira o limite do dia e te dá o que levar para fora: PDF, certificado e os prompts.",
+ "linha": "O Pro tira o limite do dia e libera PDF, certificados e os prompts.",
  "capa": {
   "src": "assets/midia/capas/telas/planos.webp",
   "src_640": "assets/midia/capas/telas/planos-640.webp",
   "legenda": "Mapas, projetos, renda e o curso: tudo isso abre no Pro."
  },
  "limite_free": 3,
- "o_que_conta_no_limite": "Conta quando você entra no passo a passo de uma etapa, de um guia ou de um projeto. Capas, listas de etapas, modelos de renda, a Biblioteca e o Aprenda em 1 min são sempre livres. Reabrir o que você já abriu hoje não conta de novo.",
+ "o_que_conta_no_limite": "Conta ao abrir o passo a passo de uma etapa, guia ou projeto. Reabrir no mesmo dia não conta. O resto é sempre livre.",
  "free": {
   "nome": "Free",
   "preco": "R$ 0",
   "periodo": "sem cartão",
-  "resumo": "3 conteúdos abertos por dia, sem cartão e sem prazo para acabar.",
+  "resumo": "Sem prazo para acabar.",
   "itens": [
    "Os 5 mapas e o Comece aqui: 39 etapas de até 20 minutos",
    "17 guias, 11 projetos prontos e 101 ferramentas na Biblioteca",
@@ -31,19 +31,19 @@
   "itens": [
    {
     "titulo": "Sem limite diário",
-    "texto": "Abra quantas etapas, guias e projetos quiser no mesmo dia. Útil na semana em que você decide montar algo de uma vez."
+    "texto": "Abra quantas etapas, guias e projetos quiser no mesmo dia."
    },
    {
     "titulo": "PDF de guias, etapas e projetos",
-    "texto": "Baixe o passo a passo para seguir fora da tela, imprimir ou mandar para quem vai executar com você."
+    "texto": "O passo a passo para seguir fora da tela ou mandar para quem vai executar."
    },
    {
     "titulo": "Certificados: Método DRIVE e Engenharia de IA",
-    "texto": "O Certificado Método DRIVE mostra o seu nível; o do Mapa de Engenharia de IA sai quando você conclui o curso. Os dois trazem as etapas que você concluiu. Não é certificado de presença: é prova do que você fez."
+    "texto": "O Método DRIVE mostra o seu nível; o de Engenharia de IA sai quando você conclui o curso. Não é de presença: é prova do que você fez."
    },
    {
     "titulo": "Pacote com os 81 prompts",
-    "texto": "Todos os prompts dos mapas, guias e modelos de renda num arquivo só, organizados por objetivo."
+    "texto": "Todos os prompts dos mapas, guias e modelos de renda num arquivo só."
    },
    {
     "titulo": "Selo Pro no perfil",
@@ -73,7 +73,7 @@
     "botao": "Assinar o anual"
    }
   ],
-  "iguais": "Os 2 planos liberam exatamente o mesmo. Muda só o jeito de pagar.",
+  "iguais": "Os 2 planos liberam o mesmo. Muda só o jeito de pagar.",
   "taxa_checkout": "O preço já inclui R$ 0,99 de taxa de serviço da Cakto, que processa o pagamento."
  },
  "comparativo": [

@@ -1,8 +1,8 @@
 // Mapas: a lista, a página do mapa e a página da etapa (ARQUITETURA 3.7 e 3.14; layout da C-COPY).
-import { esc, ic, img, v640, src, selo } from '../ui.js?v=202612071157';
-import * as C from '../conta.js?v=202612071157';
-import * as D from '../dados.js?v=202612071157';
-import * as F from './forbia.js?v=202612071157';
+import { esc, ic, img, v640, src, selo } from '../ui.js?v=202612071335';
+import * as C from '../conta.js?v=202612071335';
+import * as D from '../dados.js?v=202612071335';
+import * as F from './forbia.js?v=202612071335';
 
 const feitasDo = (mp) => (mp.etapas || []).filter((e) => C.feito('etapa', e.id)).length;
 const proximaDo = (mp) => (mp.etapas || []).find((e) => !C.feito('etapa', e.id)) || null;
@@ -41,7 +41,7 @@ export async function lista() {
     html: `<header class="cab"><h1>${esc(m.titulo)}</h1><p>${esc(m.linha)}</p></header>
     <section class="secao"><div class="card largo">
       <div class="midia">${img(destaque.capa, v640(destaque.capa), destaque.titulo, { eager: true })}</div>
-      <div class="largo-corpo"><span class="rotulo">${destaque.id === 'comece-aqui' ? 'Comece por aqui' : 'Seu mapa'}</span>
+      <div class="largo-corpo"><span class="rotulo">${destaque.id === 'comece-aqui' ? 'Primeiro passo' : 'Seu mapa'}</span>
         <h2>${esc(destaque.titulo)}</h2><p class="mudo">${esc(destaque.resultado)}</p>
         <p class="fraco">${feitas} de ${total} etapas</p>${F.barra(feitas, total)}
         <div class="acoes"><a class="btn acao" href="${ehEng ? '#/engenharia' : prox ? `#/mapas/${destaque.id}/${prox.numero}` : `#/mapas/${destaque.id}`}">${feitas ? 'Continuar' : 'Começar'}${ic('arrow-right')}</a>
