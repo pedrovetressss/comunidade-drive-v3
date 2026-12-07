@@ -1,12 +1,12 @@
 // Início no estilo Zero Code: a pergunta do dia, 4 cartões grandes com o que mais procuram hoje
 // (pedido do Pedro: JARVIS, página de vendas, carrosséis automáticos, posts e anúncios virais),
 // depois "continue de onde parou" com o nível, e o insight do dia numa linha.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612072330';
-import * as C from '../conta.js?v=202612072330';
-import * as D from '../dados.js?v=202612072330';
-import * as F from './forbia.js?v=202612072330';
-import { linhaNivel } from './nivel.js?v=202612072330';
-import { doDia } from './aprenda.js?v=202612072330';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612080030';
+import * as C from '../conta.js?v=202612080030';
+import * as D from '../dados.js?v=202612080030';
+import * as F from './forbia.js?v=202612080030';
+import { linhaNivel } from './nivel.js?v=202612080030';
+import { doDia } from './aprenda.js?v=202612080030';
 
 export async function inicio() {
   const [L, a, q, jarvis, pagina, social, conteudo] = await Promise.all([linhaNivel(), D.aprenda(), D.quiz(),
@@ -23,7 +23,7 @@ export async function inicio() {
   const nome = C.visitante() ? '' : primeiroNome(p.nome);
   const ganchos = conteudo?.etapas?.find((e) => e.numero === 3);
   const cartoes = [
-    { c: 'c1', titulo: 'Seu JARVIS', texto: 'Seu próprio assistente de IA, estilo Homem de Ferro e de graça: ele ouve, fala, lembra e executa. Você usa pelo celular.',
+    { c: 'c1', titulo: 'Seu JARVIS', texto: 'Crie seu próprio assistente JARVIS com IA estilo Homem de Ferro de graça. Você fala, ele executa no seu computador e responde em voz alta.',
       tempo: jarvis?.tempo, capa: jarvis?.capa, capa640: jarvis?.capa_640, href: '#/guias/jarvis-gratis-stack', cta: 'Criar meu JARVIS' },
     { c: 'c2', titulo: 'Página de vendas', texto: 'Landing de conversão, cardápio digital ou página de serviço, com botão de WhatsApp e rápida no celular.',
       tempo: pagina?.tempo, capa: pagina?.capa, href: '#/projetos/chicote', cta: 'Criar minha página' },

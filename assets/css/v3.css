@@ -856,3 +856,16 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .links-finais a { display: inline-flex; align-items: center; gap: 6px; color: var(--texto-3); text-decoration: none; }
 .links-finais a:hover { color: var(--texto); }
 .links-finais .ic { width: 15px; height: 15px; }
+
+/* Aprenda em 1 min: cada insight é uma arte 4:5 (o texto é o valor), 2 por linha no desktop */
+.insights:has(.insight-arte) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; align-items: start; }
+.insight-arte { padding: 0; overflow: hidden; display: grid; }
+.insight-arte .midia { aspect-ratio: 4 / 5; border-radius: 0; }
+.insight-arte .midia img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.insight-pe { display: grid; gap: 12px; padding: 16px; }
+.insight-pe .btn { justify-content: center; }
+@media (max-width: 700px) { .insights:has(.insight-arte) { grid-template-columns: minmax(0, 1fr); } }
+/* Insight bônus: destaque em amarelo-sol, o próximo nível do conteúdo */
+.fb-bonus { display: grid; gap: 12px; padding: 22px 24px; border-radius: 18px; border: 1px solid var(--destaque); background: color-mix(in srgb, var(--destaque) 7%, transparent); }
+.fb-bonus h3 { font-size: 1.1875rem; }
+.fb-bonus p { color: var(--texto); line-height: 1.6; }

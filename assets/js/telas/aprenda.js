@@ -1,33 +1,17 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card, Ruim × Bom lado a lado e "por que funciona".
-// Desktop: 1 card por linha até 960 px. Celular: abas Ruim | Bom.
-import { esc, ic, img, $$ } from '../ui.js?v=202612072330';
-import * as D from '../dados.js?v=202612072330';
+// Desktop: 2 artes por linha. Celular: 1 por linha.
+import { esc, ic, img, $$ } from '../ui.js?v=202612080030';
+import * as D from '../dados.js?v=202612080030';
 
-export function cardInsight(c, { curto = false } = {}) {
-  const id = `i-${c.id}`;
-  return `<article class="card insight" id="${id}">
-    <div class="insight-cab"><h2 style="font-size:1.25rem">${esc(c.titulo)}</h2><span class="etiqueta">${esc(c.nivel)}</span></div>
-    <div class="abas-rxb" role="tablist" aria-label="Ruim ou bom">
-      <button type="button" role="tab" aria-selected="true" data-rxb="ruim">Ruim</button><button type="button" role="tab" aria-selected="false" data-rxb="bom">Bom</button></div>
-    <div class="rxb">
-      <div class="ruim"><b class="r">${ic('x', 'p')}RUIM</b><p class="pedido">${esc(c.ruim.texto)}</p><p class="volta">${esc(c.ruim.resultado)}</p></div>
-      <div class="bom escondido"><b class="r">${ic('check', 'p')}BOM</b><p class="pedido" id="${id}-bom">${esc(c.bom.texto)}</p><p class="volta">${esc(c.bom.resultado)}</p></div>
-    </div>
-    <p class="por-que"><b>Por que funciona:</b> ${esc(c.por_que)}</p>
-    ${!curto && c.por_tras?.length ? `<ul class="por-tras">${c.por_tras.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-    ${c.copiar ? `<div class="acoes"><button type="button" class="btn pequeno" data-copiar="#${id}-bom">${ic('copy')}Copiar</button></div>` : ''}
+// Cada insight é uma arte (o Ruim × Bom desenhado, como um post); o texto inteiro vai no alt e o pedido bom no botão de copiar
+const altDe = (c) => `${c.titulo}. Ruim: ${c.ruim.texto} O que volta: ${c.ruim.resultado} Bom: ${c.bom.texto} O que volta: ${c.bom.resultado} Por que funciona: ${c.por_que}`;
+export function cardInsight(c) {
+  return `<article class="card insight-arte" id="i-${esc(c.id)}">
+    <div class="midia">${img(c.arte, c.arte_640, altDe(c), { sizes: '(max-width: 700px) 100vw, 470px' })}</div>
+    <div class="insight-pe">${c.copiar ? `<button type="button" class="btn acao" data-copiar="${esc(c.bom.texto)}">${ic('copy')}Copiar o pedido bom</button>` : ''}
+      ${c.por_tras?.length ? `<details class="recolhe"><summary>O que a IA faz por trás${ic('chevron-down')}</summary><ul class="por-tras">${c.por_tras.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}</div>
   </article>`;
 }
-
-// Abas Ruim | Bom do celular (vale para qualquer tela que use o card)
-document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-rxb]');
-  if (!b) return;
-  const card = b.closest('.insight');
-  $$('[data-rxb]', card).forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-  card.querySelector('.ruim').classList.toggle('escondido', b.dataset.rxb !== 'ruim');
-  card.querySelector('.bom').classList.toggle('escondido', b.dataset.rxb !== 'bom');
-});
 
 // O insight do dia muda a cada dia, igual para todo mundo
 export function doDia(cards) {

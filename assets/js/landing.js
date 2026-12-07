@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612072330';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612072330';
-import * as D from './dados.js?v=202612072330';
+import { MARCA, logoImg } from './marca.js?v=202612080030';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612080030';
+import * as D from './dados.js?v=202612080030';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }) => `<a class="card item" href="app/#/cadastro">

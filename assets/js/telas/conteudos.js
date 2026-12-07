@@ -1,8 +1,8 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612072330';
-import * as C from '../conta.js?v=202612072330';
-import * as D from '../dados.js?v=202612072330';
-import * as F from './forbia.js?v=202612072330';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612080030';
+import * as C from '../conta.js?v=202612080030';
+import * as D from '../dados.js?v=202612080030';
+import * as F from './forbia.js?v=202612080030';
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
 
@@ -94,6 +94,7 @@ export async function projeto(slug) {
         ${[['Nome do repositório', dt.codinome], ['Autor', dt.autor], ['Licença', dt.licenca ? `${dt.licenca} (copyright do autor; mantenha o aviso de licença ao usar)` : ''], ['Stack', dt.stack], ['Linguagem', dt.linguagem], ['Atualizado', dt.atualizado]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
         ${dt.repositorio ? `<div><dt>GitHub</dt><dd><a href="${esc(dt.repositorio)}" target="_blank" rel="noopener">${esc(dt.repositorio)}</a></dd></div>` : ''}</dl>
         ${dt.clone ? F.cmd(dt.clone) : ''}`)}
+      ${await F.bonusDe('projeto', p.slug, { fechado })}
       ${await F.dicaDe('projeto', p.slug)}${F.aviso()}
       ${F.linksFinais(p.acao.filter((a) => a.tipo === 'link' && F.ehGithub(a)))}
     </div>${F.indice()}</div>`,
@@ -147,6 +148,7 @@ export async function guia(slug) {
       ${F.bloco('passo_a_passo', fechado ? F.porta('guia', g.slug) : passos)}
       ${s.has('resultado_esperado') && g.resultado_esperado ? F.bloco('resultado_esperado', `<p>${F.mdl(g.resultado_esperado)}</p>`) : ''}
       ${F.praticas(g.boas_praticas_md, g.boas_praticas_titulo || 'Boas práticas')}
+      ${await F.bonusDe('guia', g.slug, { fechado })}
       ${await F.dicaDe('guia', g.slug)}
       ${depois || rel ? F.bloco('depois', `<div class="texto-md">${depois}</div>${rel}`) : ''}
       ${F.aviso()}

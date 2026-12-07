@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
 // mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612072330';
-import { md } from '../markdown.js?v=202612072330';
-import * as C from '../conta.js?v=202612072330';
-import * as D from '../dados.js?v=202612072330';
-import { celebrar, atualizarSaldo, render } from '../app.js?v=202612072330';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612080030';
+import { md } from '../markdown.js?v=202612080030';
+import * as C from '../conta.js?v=202612080030';
+import * as D from '../dados.js?v=202612080030';
+import { celebrar, atualizarSaldo, render } from '../app.js?v=202612080030';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -118,6 +118,15 @@ export function dica(texto) {
 }
 export async function dicaDe(tipo, ref) {
   try { const d = await D.json('dicas'); return dica(d[tipo]?.[ref]); } catch { return ''; }
+}
+// Insight bônus: o "próximo nível" de cada guia, projeto e mapa (data/bonus.json). Com o conteúdo fechado, mostra só o texto.
+export async function bonusDe(tipo, ref, { fechado = false } = {}) {
+  try {
+    const b = (await D.json('bonus'))[tipo]?.[ref];
+    if (!b) return '';
+    return bloco('bonus', `<div class="fb-bonus"><h3>${esc(b.titulo)}</h3><p>${esc(b.texto)}</p>
+      ${b.prompt && !fechado ? prompt({ texto: b.prompt, rotulo: 'Prompt do bônus' }) : ''}</div>`, 'Insight bônus');
+  } catch { return ''; }
 }
 export const aviso = (t = 'Planos, preços e telas das ferramentas mudam: confira sempre no site oficial.') => `<p class="fb-aviso">${esc(t)}</p>`;
 
