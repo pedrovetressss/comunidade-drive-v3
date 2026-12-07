@@ -48,7 +48,7 @@
   "economia-de-tokens": "Antes de cortar qualquer coisa, anote quanto contexto o agente usa hoje, senão você não sabe se economizou. Depois comece pelos MCPs: deixe conectado só o que ele usa de verdade.",
   "entender-codigo-herdado": "Não rode npm install antes de entender o projeto. E desconfie de resumo que não diz o caminho do arquivo: peça a referência, porque a IA pode inventar. No fim, salve o mapa.",
   "hooks-claude-code": "No hook de Stop, cheque o stop_hook_active, senão um teste que nunca passa deixa a sessão presa. E no motivo mande o teste que falhou e as últimas linhas da saída, não só \"testes falharam\".",
-  "jarvis-gratis-stack": "Instale uma peça por vez e teste antes de ir para a próxima, senão você não sabe o que quebrou. E deixe uma reserva local pronta para quando a cota do plano grátis acabar.",
+  "jarvis-gratis-stack": "Antes de ligar um conector novo, peça por voz uma tarefa só de leitura e confira a resposta. Depois teste uma ação que envia ou apaga, para ver a trava pedir o seu \"confirma\" antes de qualquer coisa sair do seu computador.",
   "kit-inicial-claude-code": "Comece com 3 plugins e adicione um por semana, porque cada um consome contexto. Leia os scripts de qualquer skill antes de instalar e diga na instrução quando usar cada plugin.",
   "motion-com-ia-vocabulario": "Em vez de pedir uma animação \"moderna\", diga o efeito, a duração e a curva. Entrada acima de 600 ms já parece lenta, e teste sempre no formato vertical do celular.",
   "raspagem-web-para-ia": "Não mande o HTML inteiro para a IA: tire só nome e preço antes, que fica mais barato e menos confuso. E vá devagar nas requisições, senão o site te bloqueia.",
