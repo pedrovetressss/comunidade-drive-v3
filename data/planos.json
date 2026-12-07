@@ -1,0 +1,176 @@
+{
+ "versao": 3,
+ "titulo": "Planos",
+ "linha": "Tudo aberto para olhar. O Pro tira o limite do dia e te dá o que levar para fora: PDF, certificado e os prompts.",
+ "capa": {
+  "src": "assets/midia/capas/telas/planos.webp",
+  "src_640": "assets/midia/capas/telas/planos-640.webp",
+  "legenda": "Mapas, projetos, renda e o curso: tudo isso abre no Pro."
+ },
+ "limite_free": 3,
+ "o_que_conta_no_limite": "Conta quando você entra no passo a passo de uma etapa, de um guia ou de um projeto. Capas, listas de etapas, modelos de renda, a Biblioteca e o Aprenda em 1 min são sempre livres. Reabrir o que você já abriu hoje não conta de novo.",
+ "free": {
+  "nome": "Free",
+  "preco": "R$ 0",
+  "periodo": "sem cartão",
+  "resumo": "Todo o catálogo para olhar e 3 conteúdos abertos por dia.",
+  "itens": [
+   "Os 6 mapas e o Comece aqui: 39 etapas de até 20 minutos",
+   "17 guias, 11 projetos prontos e 101 ferramentas na Biblioteca",
+   "12 modelos de renda com preço e fonte",
+   "3 conteúdos abertos por dia, com o saldo sempre à vista",
+   "Quiz de 5 perguntas que monta o seu plano",
+   "Níveis por entrega, do Aprendiz ao Referência",
+   "Mapa de Engenharia de IA até a fase do seu nível"
+  ],
+  "botao": "Criar conta grátis"
+ },
+ "pro": {
+  "nome": "Pro",
+  "resumo": "Sem limite no dia, e o que você aprendeu vira arquivo, certificado e prompt pronto.",
+  "itens": [
+   {
+    "titulo": "Sem limite diário",
+    "texto": "Abra quantas etapas, guias e projetos quiser no mesmo dia. Útil na semana em que você decide montar algo de uma vez."
+   },
+   {
+    "titulo": "PDF de guias, etapas e projetos",
+    "texto": "Baixe o passo a passo para seguir fora da tela, imprimir ou mandar para quem vai executar com você."
+   },
+   {
+    "titulo": "Certificado de nível com as suas entregas",
+    "texto": "Cada certificado lista as entregas que provam o nível, com link. Não é certificado de presença: é prova do que você fez."
+   },
+   {
+    "titulo": "Pacote com os 81 prompts",
+    "texto": "Todos os prompts dos mapas, guias e modelos de renda num arquivo só, organizados por objetivo."
+   },
+   {
+    "titulo": "Selo Pro no perfil",
+    "texto": "Aparece no seu perfil e no seu certificado."
+   }
+  ],
+  "garantia": "7 dias de garantia. Se não for para você, peça o reembolso em até 7 dias depois da compra e o valor volta inteiro.",
+  "opcoes": [
+   {
+    "id": "mensal",
+    "nome": "Mensal",
+    "preco": "R$ 47",
+    "periodo": "por mês",
+    "nota": "Cobra todo mês. Cancele quando quiser.",
+    "pagamento": "Cartão ou Pix",
+    "checkout": "https://pay.cakto.com.br/iu75r45_1424472",
+    "botao": "Assinar o mensal"
+   },
+   {
+    "id": "anual",
+    "nome": "Anual",
+    "preco": "R$ 397",
+    "periodo": "por ano",
+    "nota": "Sai a R$ 33,08 por mês.",
+    "pagamento": "Cartão (até 12x) ou Pix",
+    "destaque": true,
+    "selo": "Economiza R$ 167",
+    "checkout": "https://pay.cakto.com.br/9aao86o",
+    "botao": "Assinar o anual"
+   },
+   {
+    "id": "unica",
+    "nome": "Compra única",
+    "preco": "R$ 697",
+    "periodo": "pagamento único",
+    "nota": "Paga uma vez e o Pro não vence.",
+    "pagamento": "Cartão (até 12x), Pix ou cartão + Pix",
+    "checkout": "https://pay.cakto.com.br/qntp22g_1424486",
+    "botao": "Comprar acesso vitalício"
+   }
+  ],
+  "iguais": "Os 3 planos liberam exatamente o mesmo. Muda só o jeito de pagar.",
+  "taxa_checkout": "A Cakto, que processa o pagamento, soma R$ 0,99 de taxa de serviço no checkout."
+ },
+ "comparativo": [
+  [
+   "Mapas, guias, projetos, Biblioteca e modelos de renda",
+   "Tudo aberto para olhar",
+   "Tudo aberto para olhar"
+  ],
+  [
+   "Conteúdos abertos por dia",
+   "3",
+   "Sem limite"
+  ],
+  [
+   "Reabrir o que já abriu hoje",
+   "Não conta",
+   "Não conta"
+  ],
+  [
+   "Quiz e plano recomendado",
+   "Sim",
+   "Sim"
+  ],
+  [
+   "Níveis e entregas",
+   "Sim",
+   "Sim"
+  ],
+  [
+   "Mapa de Engenharia de IA",
+   "Até a fase do seu nível",
+   "Até a fase do seu nível"
+  ],
+  [
+   "PDF de guias, etapas e projetos",
+   "Não",
+   "Sim"
+  ],
+  [
+   "Certificado de nível com as entregas",
+   "Não",
+   "Sim"
+  ],
+  [
+   "Pacote com os 81 prompts",
+   "Não",
+   "Sim"
+  ],
+  [
+   "Selo Pro",
+   "Não",
+   "Sim"
+  ]
+ ],
+ "perguntas": [
+  {
+   "p": "O que acontece depois que eu pago?",
+   "r": "A Cakto confirma o pagamento e o seu Pro liga sozinho no e-mail que você usou na compra, em poucos minutos. Use o mesmo e-mail da sua conta na Comunidade DRIVE."
+  },
+  {
+   "p": "Comprei com outro e-mail. E agora?",
+   "r": "Fale com o suporte no WhatsApp com o e-mail da compra e o da conta. A gente junta os dois."
+  },
+  {
+   "p": "Como cancelo o mensal ou o anual?",
+   "r": "Pelo link no e-mail da Cakto ou pelo suporte no WhatsApp. O Pro desliga quando a Cakto confirma o cancelamento, e a cobrança seguinte não acontece."
+  },
+  {
+   "p": "O nível sobe mais rápido no Pro?",
+   "r": "Não. O nível sobe com entregas, igual para todo mundo. O Pro tira o limite do dia e te dá PDF, certificado e prompts."
+  }
+ ],
+ "suporte": {
+  "texto": "Dúvida sobre pagamento ou acesso? Fale com o suporte.",
+  "whatsapp": "https://wa.me/5561993384308"
+ },
+ "bem_vindo_pro": {
+  "titulo": "Seu Pro está ligado",
+  "texto": "O limite do dia saiu. Agora você pode baixar os PDFs, emitir o certificado do seu nível e baixar o pacote de prompts.",
+  "esperando": "Estamos confirmando o seu pagamento com a Cakto. Isso costuma levar menos de 1 minuto. Esta tela atualiza sozinha.",
+  "nao_chegou": "Passou de 10 minutos? Confira se a conta usa o mesmo e-mail da compra ou fale com o suporte.",
+  "botao": "Voltar para o meu plano",
+  "capa": {
+   "src": "assets/midia/capas/telas/bem-vindo-pro.webp",
+   "src_640": "assets/midia/capas/telas/bem-vindo-pro-640.webp"
+  }
+ }
+}

@@ -1,0 +1,96 @@
+// Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
+import { ICONES } from './icones.js';
+import { raiz } from './marca.js';
+
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const $ = (sel, el = document) => el.querySelector(sel);
+export const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+export const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+
+// Ícone de linha (um só conjunto, traço 1,75)
+export function ic(nome, cls = '') {
+  const corpo = ICONES[nome] || ICONES.circle || '';
+  return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${corpo}</svg>`;
+}
+
+// Caminho de mídia relativo à raiz do site
+export const src = (p) => (!p ? '' : /^https?:/.test(p) ? p : raiz() + p.replace(/^\.?\//, ''));
+
+// Imagem 16:9 com versão de 640 px quando existe
+export function img(p, p640, alt = '', { eager = false, sizes = '(max-width: 900px) 100vw, 640px' } = {}) {
+  if (!p) return '';
+  const set = p640 && p640 !== p ? ` srcset="${src(p640)} 640w, ${src(p)} 1280w" sizes="${sizes}"` : '';
+  return `<img src="${src(p640 || p)}"${set} alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+}
+// A versão de 640 px de um arquivo "x.webp" é "x-640.webp" (convenção das Partes 2 a 2C)
+export const v640 = (p) => (p && /\.webp$/.test(p) && !/-640\.webp$/.test(p) ? p.replace(/\.webp$/, '-640.webp') : p);
+
+export function video(v) {
+  return `<video src="${src(v.src)}" ${v.poster ? `poster="${src(v.poster)}"` : ''} muted loop playsinline controls preload="none" aria-label="${esc(v.legenda || 'Vídeo')}"></video>`;
+}
+
+// Aviso curto no canto
+export function toast(html, icone = 'circle-check', ms = 4200) {
+  let caixa = $('.toasts');
+  if (!caixa) { caixa = document.createElement('div'); caixa.className = 'toasts'; caixa.setAttribute('role', 'status'); document.body.append(caixa); }
+  // o mesmo aviso não aparece duas vezes, e ficam no máximo 2 na tela
+  [...caixa.children].forEach((x) => { if (x.dataset.html === html) x.remove(); });
+  while (caixa.children.length >= 2) caixa.firstElementChild.remove();
+  const t = document.createElement('div');
+  t.className = 'toast'; t.dataset.html = html;
+  t.innerHTML = `${ic(icone)}<div>${html}</div>`;
+  caixa.append(t);
+  setTimeout(() => t.remove(), ms);
+}
+
+export async function copiar(texto, botao) {
+  try {
+    await navigator.clipboard.writeText(texto);
+  } catch {
+    const ta = document.createElement('textarea');
+    ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  if (botao) {
+    const antes = botao.innerHTML;
+    botao.classList.add('copiado');
+    botao.innerHTML = `${ic('check')} Copiado`;
+    setTimeout(() => { botao.classList.remove('copiado'); botao.innerHTML = antes; }, 1800);
+  }
+}
+
+// Modal simples (nível novo, Pro ligado)
+export function modal(html, { classe = '' } = {}) {
+  const f = document.createElement('div');
+  f.className = 'modal-fundo';
+  f.innerHTML = `<div class="card modal ${classe}" role="dialog" aria-modal="true">${html}</div>`;
+  const fechar = () => { f.remove(); document.removeEventListener('keydown', esc_); };
+  const esc_ = (e) => { if (e.key === 'Escape') fechar(); };
+  f.addEventListener('click', (e) => { if (e.target === f || e.target.closest('[data-fechar]')) fechar(); });
+  document.addEventListener('keydown', esc_);
+  document.body.append(f);
+  f.querySelector('button, a')?.focus();
+  return fechar;
+}
+
+// ---------- Tema (Marca é o padrão; a escolha fica no navegador) ----------
+export const TEMAS = [
+  { id: 'marca', nome: 'Marca', icone: 'palette' },
+  { id: 'escuro', nome: 'Escuro', icone: 'moon' },
+  { id: 'claro', nome: 'Claro', icone: 'sun' },
+];
+export const temaAtual = () => { try { return localStorage.getItem('drive-tema') || 'marca'; } catch { return 'marca'; } };
+export function aplicarTema(t = temaAtual()) {
+  if (!TEMAS.some((x) => x.id === t)) t = 'marca';
+  document.documentElement.dataset.tema = t;
+  try { localStorage.setItem('drive-tema', t); } catch { /* navegador sem armazenamento */ }
+  $$('[data-tema-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.temaBtn === t)));
+}
+export const temasHTML = () => `<div class="temas" role="group" aria-label="Tema">${TEMAS.map((t) =>
+  `<button type="button" data-tema-btn="${t.id}" aria-pressed="${temaAtual() === t.id}">${ic(t.icone, 'p')}${t.nome}</button>`).join('')}</div>`;
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-tema-btn]'); if (b) aplicarTema(b.dataset.temaBtn); });
+
+// Data em português, sem hora
+export const data = (iso) => (iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
+// Primeiro nome
+export const primeiroNome = (n) => String(n || '').trim().split(/\s+/)[0] || 'Você';

@@ -1,0 +1,12 @@
+# Segredos e dados privados: nunca vão para o repositório
+.env
+.env.*
+_raw/
+_fontes/
+repos/
+
+# Sistema e ferramentas
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

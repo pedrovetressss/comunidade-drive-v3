@@ -1,0 +1,683 @@
+{
+ "versao": "v3",
+ "titulo": "Renda com IA",
+ "linha": "Sem promessa de renda: o que outras pessoas cobram hoje, quem paga e o projeto pronto que faz o trabalho.",
+ "capa": {
+  "src": "assets/midia/capas/telas/renda.webp",
+  "src_640": "assets/midia/capas/telas/renda-640.webp"
+ },
+ "intro": "12 serviços que pequenos negócios e marcas já pagam no Brasil, cada um com a faixa de preço, a fonte, a data e o primeiro cliente em passos. Sem promessa de renda: a faixa é o que o mercado cobra hoje.",
+ "filtros": [
+  {
+   "id": "todos",
+   "nome": "Todos"
+  },
+  {
+   "id": "servico",
+   "nome": "Serviço por projeto"
+  },
+  {
+   "id": "mensalidade",
+   "nome": "Mensalidade"
+  },
+  {
+   "id": "produto",
+   "nome": "Produto ou comissão"
+  }
+ ],
+ "acesso_fontes": "Fontes acessadas em 06/12/2026.",
+ "modelos": [
+  {
+   "id": "site-negocio-local",
+   "ordem": 1,
+   "nome": "Site e página de venda para negócio local",
+   "linha": "Você entrega uma página feita com IA, rápida no celular e com o botão do WhatsApp, e mostra a prévia antes de cobrar.",
+   "capa": "assets/midia/capas/renda/site-negocio-local.webp",
+   "tipos": [
+    "servico",
+    "mensalidade"
+   ],
+   "quem_paga": "Negócio sem site, ou com um site que não abre direito no celular: clínica, escritório, academia, imobiliária, profissional liberal.",
+   "faixa": "Página R$ 500–3.000 · manutenção R$ 150–400/mês",
+   "preco": [
+    {
+     "texto": "Landing page: freelancer iniciante R$ 500–1.500; experiente R$ 1.500–3.000.",
+     "fonte": "Studio Artemis",
+     "data": "28/02/2026",
+     "url": "https://studioartemis.co/blog/quanto-custa-uma-landing-page/"
+    },
+    {
+     "texto": "Site simples com freelancer R$ 400–2.000; manutenção mensal R$ 150–400.",
+     "fonte": "Incuca, citando Cronoshare e GetNinjas",
+     "data": "2026",
+     "url": "https://incuca.net/sites/quanto-custa-um-site/"
+    }
+   ],
+   "por_que_cresce": "51% dos pequenos negócios já usam IA e 74,9% planejam investir mais em tecnologia, mas a barreira é não saber fazer (Sebrae, 2025 e 2026).",
+   "o_que_precisa": [
+    "Uma conta grátis na Vercel ou no GitHub Pages",
+    "O projeto pronto que acha negócios sem site e o que gera a página",
+    "1 hora por site, depois de pegar o jeito"
+   ],
+   "primeiro_cliente": [
+    "Escolha um nicho e uma cidade: clínicas de estética da sua cidade, por exemplo.",
+    "Rode o buscador de negócios sem site e separe 10 que só têm Instagram.",
+    "Gere a página-prévia de cada um com o gerador de página e publique num link.",
+    "Mande no WhatsApp: o link da prévia, uma frase e o preço. Sem textão.",
+    "Quem responder, combine por escrito o que entra, o prazo e a manutenção."
+   ],
+   "prompt": "Você é um vendedor educado de sites para pequenos negócios. Escreva uma mensagem de WhatsApp de até 4 linhas para o dono da [negócio] em [cidade]. Diga que eu montei uma prévia do site dele (link: [link]), que ela já mostra o WhatsApp e o endereço, e que o site no ar custa R$ [preço] com R$ [manutenção]/mês de manutenção. Termine com uma pergunta simples. Sem emoji e sem exagero.",
+   "cuidados": [
+    "Combine por escrito o que entra, o prazo e quantas mudanças estão incluídas.",
+    "O domínio fica no nome do cliente, não no seu."
+   ],
+   "projetos": [
+    "garimpo",
+    "pagecraft",
+    "chicote",
+    "cara-propria"
+   ],
+   "mapa": "vender-mais",
+   "fonte_crescimento": [
+    {
+     "texto": "Sebrae, Transformação Digital nos Pequenos Negócios 2025",
+     "data": "2025",
+     "url": "https://ro.agenciasebrae.com.br/inovacao-e-tecnologia/sebrae-apresenta-pesquisa-inedita-sobre-uso-de-inteligencia-artificial-nos-pequenos-negocios/"
+    },
+    {
+     "texto": "Sebrae, investimento em tecnologia nos próximos 12 meses (O Tempo)",
+     "data": "21/10/2026",
+     "url": "https://www.otempo.com.br/economia/2026/10/21/pequenos-negocios-planejam-ampliar-investimentos-em-tecnologia-nos-proximos-12-meses"
+    }
+   ]
+  },
+  {
+   "id": "atendente-whatsapp",
+   "ordem": 2,
+   "nome": "Atendente de WhatsApp com IA",
+   "linha": "Você liga uma IA no WhatsApp do negócio que responde, tira dúvida e marca horário a qualquer hora.",
+   "capa": "assets/midia/capas/renda/atendente-whatsapp.webp",
+   "tipos": [
+    "mensalidade",
+    "servico"
+   ],
+   "quem_paga": "Quem vende pelo WhatsApp: delivery, loja on-line, imobiliária, clínica, prestador de serviço.",
+   "faixa": "R$ 89–199/mês pronto · implantação R$ 699–999",
+   "preco": [
+    {
+     "texto": "Plano pronto R$ 89–199/mês; bot por nicho com implantação de R$ 699–999.",
+     "fonte": "CodexShop",
+     "data": "02/04/2026",
+     "url": "https://codexshop.com.br/blog/quanto-custa-chatbot-whatsapp"
+    },
+    {
+     "texto": "Agente sob medida: implantação R$ 8.000–25.000 + R$ 800–2.500/mês.",
+     "fonte": "DVW",
+     "data": "22/05/2026",
+     "url": "https://dvw.com.br/blog/quanto-custa-implementar-ia-na-empresa"
+    }
+   ],
+   "por_que_cresce": "Chatbot está entre as habilidades de IA que mais cresceram no freelance em 2025: +71% (Upwork).",
+   "o_que_precisa": [
+    "O projeto pronto de atendente de WhatsApp",
+    "O cardápio ou a tabela de serviços do cliente",
+    "Um número de WhatsApp só para o atendimento"
+   ],
+   "primeiro_cliente": [
+    "Escolha um negócio que você conhece e que responde tarde no WhatsApp.",
+    "Suba o atendente com o cardápio ou a tabela de serviços dele.",
+    "Ofereça 7 dias de teste. Combine que, se ele gostar, paga a mensalidade.",
+    "No fim dos 7 dias, mostre quantas conversas o atendente respondeu fora do horário."
+   ],
+   "prompt": "Você é o atendente do WhatsApp da [negócio]. Responda só com as informações abaixo. Se a pergunta não estiver aqui, diga que um humano responde no horário comercial e pergunte o nome da pessoa. Tom: [tom]. Informações: [cardápio, preços, horários, endereço, formas de pagamento].",
+   "cuidados": [
+    "Mandar mensagem em massa para quem não pediu leva o número a ser bloqueado.",
+    "A API oficial do WhatsApp cobra por conversa: inclua esse custo no preço."
+   ],
+   "projetos": [
+    "zapflow"
+   ],
+   "mapa": "atendimento-automatico",
+   "fonte_crescimento": [
+    {
+     "texto": "Upwork, In-Demand Skills 2026 (dados de 2025)",
+     "data": "02/2026",
+     "url": "https://www.upwork.com/press/releases/upworks-in-demand-skills-2026-demand-for-top-ai-skills-more-than-doubles-as-ai-is-embedded-into-everyday-work"
+    }
+   ]
+  },
+  {
+   "id": "sistema-clinica",
+   "ordem": 3,
+   "nome": "Sistema para clínica, com a TV da recepção",
+   "linha": "Você instala agenda com sinal no Pix, lembrete no WhatsApp e a TV da recepção que chama o paciente pelo nome.",
+   "capa": "assets/midia/capas/renda/sistema-clinica.webp",
+   "tipos": [
+    "mensalidade",
+    "servico"
+   ],
+   "quem_paga": "Clínicas e consultórios pequenos: estética, odonto, psicologia, fisioterapia.",
+   "faixa": "Concorrentes R$ 99–697/mês · TV R$ 19,90–24,90 por tela",
+   "preco": [
+    {
+     "texto": "O que a clínica já paga: iClinic R$ 99–299 por profissional; Feegow R$ 129–249; Doctoralia a partir de R$ 429/mês.",
+     "fonte": "comparativo ByDoctor",
+     "data": "27/07/2026",
+     "url": "https://bydoctor.com.br/alternativas/agenda-medica-online"
+    },
+    {
+     "texto": "WCare R$ 247, 447 ou 697 por mês por filial; implantação à parte.",
+     "fonte": "WCare",
+     "data": "2026",
+     "url": "https://wcare.com.br/"
+    },
+    {
+     "texto": "TV de recepção: a partir de R$ 19,90 e R$ 24,90 por tela/mês.",
+     "fonte": "Smile Cast e PlayTVi",
+     "data": "2026",
+     "url": "https://smilecast.com.br/"
+    }
+   ],
+   "por_que_cresce": "Muita clínica pequena ainda chama o paciente pelo nome em voz alta e agenda no papel. O sistema e a TV de recepção vendem juntos.",
+   "o_que_precisa": [
+    "O sistema de clínica e a TV de recepção (projetos prontos)",
+    "Uma TV com navegador ou um TV Box de cerca de R$ 90",
+    "Dados de exemplo para a demonstração"
+   ],
+   "primeiro_cliente": [
+    "Monte uma demonstração com dados de exemplo: agenda, sinal no Pix e lembrete.",
+    "Grave 2 minutos de tela mostrando a TV chamando um paciente.",
+    "Mande o vídeo para 3 clínicas da sua cidade, com o preço da implantação e da mensalidade.",
+    "Comece pela TV, que é mais simples, e ofereça o sistema depois."
+   ],
+   "prompt": "Escreva um roteiro de 2 minutos para eu gravar a tela do sistema de clínica. Mostre, nesta ordem: o paciente marcando pelo link, o sinal pago no Pix, o lembrete no WhatsApp na véspera e a TV da recepção chamando o nome dele. Uma frase por cena, falando com a dona da clínica.",
+   "cuidados": [
+    "Prontuário é dado de saúde: antes de vender esse módulo, resolva onde fica guardado, o backup e o contrato.",
+    "Use só dados de exemplo na demonstração."
+   ],
+   "projetos": [
+    "pulse",
+    "painel",
+    "zapflow"
+   ],
+   "mapa": "atendimento-automatico"
+  },
+  {
+   "id": "grupo-de-ofertas",
+   "ordem": 4,
+   "nome": "Grupo de ofertas com link de afiliado",
+   "linha": "Um robô garimpa promoção, troca o link pelo seu e posta no grupo.",
+   "capa": "assets/midia/capas/renda/grupo-de-ofertas.webp",
+   "tipos": [
+    "produto"
+   ],
+   "quem_paga": "As lojas: Amazon, Mercado Livre e Shopee pagam comissão sobre a venda feita pelo seu link.",
+   "faixa": "Comissão Amazon 7–13% · Mercado Livre até 16%",
+   "preco": [
+    {
+     "texto": "Amazon Associados: 7% a 13% conforme a categoria. Mercado Livre: até 16% (moda, beleza, esportes), 12% (casa), 5% (eletrônicos).",
+     "fonte": "ConnectWeek, tabelas oficiais",
+     "data": "13/10/2026",
+     "url": "https://www.connectweek.com.br/artigo/amazon-associados-e-afiliados-do-mercado-livre-como-funcionam"
+    },
+    {
+     "texto": "Afiliados pagam R$ 69,90 a R$ 269,90 por mês por um robô de ofertas pronto.",
+     "fonte": "Manda Boa",
+     "data": "2026",
+     "url": "https://mandaboa.com/"
+    }
+   ],
+   "por_que_cresce": "O robô que garimpa e posta oferta roda sozinho e custa pouco. O trabalho que sobra é escolher o nicho e trazer gente.",
+   "o_que_precisa": [
+    "Cadastro no Amazon Associados e no Mercado Livre Afiliados",
+    "O robô de ofertas (projeto pronto)",
+    "Um nicho: pet, bebê, casa, ferramentas"
+   ],
+   "primeiro_cliente": [
+    "Cadastre-se nos dois programas de afiliado.",
+    "Configure o robô para um nicho só.",
+    "Abra 1 grupo com amigos e família e poste 3 ofertas por dia durante 2 semanas.",
+    "Veja no painel de cada loja quais ofertas venderam e ajuste o nicho."
+   ],
+   "prompt": "Reescreva esta oferta para um grupo de WhatsApp de [nicho]. Até 3 linhas: o produto, o preço de antes e o de agora, e por que vale a pena. No fim, o link [link]. Sem CAIXA ALTA e sem \"corre que acaba\" se não houver prazo.",
+   "cuidados": [
+    "A comissão depende de quantas pessoas compram: não há ganho garantido.",
+    "Confira nos termos de cada programa se a divulgação em grupo é permitida.",
+    "Grupo que recebe spam esvazia: poucas ofertas boas por dia."
+   ],
+   "projetos": [
+    "pega-oferta"
+   ],
+   "mapa": "primeiro-dinheiro"
+  },
+  {
+   "id": "agente-de-voz",
+   "ordem": 5,
+   "nome": "Agente de voz para atender o telefone",
+   "linha": "Você põe um agente de voz que atende a ligação e marca o horário direto na agenda.",
+   "capa": "assets/midia/capas/renda/agente-de-voz.webp",
+   "tipos": [
+    "mensalidade",
+    "servico"
+   ],
+   "quem_paga": "Clínica, imobiliária, escritório: quem perde dinheiro em ligação não atendida.",
+   "faixa": "Sem faixa em reais com fonte confiável",
+   "preco": [
+    {
+     "texto": "O software custa de US$ 29 a cerca de US$ 400 por mês; a maioria das pequenas empresas gasta US$ 50–200. Não achamos preço do serviço de implantação no Brasil.",
+     "fonte": "CloudTalk",
+     "data": "2026",
+     "url": "https://www.cloudtalk.io/pt-br/blog/quanto-custa-servico-de-atendimento-com-ia/"
+    }
+   ],
+   "por_que_cresce": "A busca por agentes de voz cresceu 49% no Fiverr no primeiro semestre de 2026.",
+   "o_que_precisa": [
+    "Uma plataforma de agente de voz com número brasileiro",
+    "O roteiro de atendimento do cliente: horários, serviços, preços",
+    "O atendente de WhatsApp como base para o texto"
+   ],
+   "primeiro_cliente": [
+    "Ligue para 5 clínicas ou imobiliárias fora do horário e anote quantas não atendem.",
+    "Monte um agente de voz de demonstração com os dados de uma delas.",
+    "Mostre ao dono a ligação sendo atendida e o horário caindo na agenda.",
+    "Cobre a implantação e uma mensalidade que cubra o custo do software."
+   ],
+   "prompt": "Escreva o roteiro de um agente de voz que atende o telefone da [negócio]. Ele se apresenta como assistente virtual, pergunta o nome e o que a pessoa precisa, oferece 2 horários livres e confirma. Se a pessoa pedir um humano, anota o telefone e avisa que retornam até [prazo]. Frases curtas, como se fala ao telefone.",
+   "cuidados": [
+    "Avise no começo da ligação que quem atende é uma IA.",
+    "Combine o que o agente nunca decide sozinho, como preço fora da tabela."
+   ],
+   "projetos": [
+    "zapflow"
+   ],
+   "mapa": "atendimento-automatico",
+   "fonte_crescimento": [
+    {
+     "texto": "Fiverr, Business Trends Index (nov/2025 a abr/2026)",
+     "data": "09/06/2026",
+     "url": "https://www.stocktitan.net/news/FVRR/businesses-race-to-hire-claude-code-specialists-as-demand-surges-6x7lep85s2n8.html"
+    }
+   ]
+  },
+  {
+   "id": "criativos-carrosseis",
+   "ordem": 6,
+   "nome": "Criativos e carrosséis para marcas",
+   "linha": "Você entrega posts e carrosséis feitos com IA na identidade da marca, sem cara de IA.",
+   "capa": "assets/midia/capas/renda/criativos-carrosseis.webp",
+   "tipos": [
+    "servico",
+    "mensalidade"
+   ],
+   "quem_paga": "Pequenas marcas, profissionais liberais, infoprodutores e lojas no Instagram.",
+   "faixa": "Carrossel R$ 80–250 · pacote R$ 500–2.500/mês",
+   "preco": [
+    {
+     "texto": "Carrossel R$ 80–250 por peça; pacote mensal R$ 500–1.200 (iniciante) e R$ 1.200–2.500 (experiente).",
+     "fonte": "Drive Digital",
+     "data": "03/11/2026",
+     "url": "https://www.drivedigital.com.br/quanto-custa-um-social-media/"
+    },
+    {
+     "texto": "Tabela pública de agência: carrossel de até 5 slides R$ 200; 10 criativos R$ 800.",
+     "fonte": "TagX",
+     "data": "2026",
+     "url": "https://www.tagx.com.br/servicos/tabela-de-precos-gerenciamento-de-redes-sociais"
+    }
+   ],
+   "por_que_cresce": "A marca precisa postar quase todo dia e não tem designer na equipe.",
+   "o_que_precisa": [
+    "O gerador de identidade visual (projeto pronto)",
+    "Canva ou Figma",
+    "3 carrosséis de amostra no seu portfólio"
+   ],
+   "primeiro_cliente": [
+    "Escolha uma marca real do seu nicho que posta pouco.",
+    "Faça 3 carrosséis de amostra com o visual dela.",
+    "Mande por mensagem direta com a proposta de um pacote mensal.",
+    "Feche o primeiro mês com número de peças e dia de entrega por escrito."
+   ],
+   "prompt": "Monte o roteiro de um carrossel de 7 slides para [marca], que vende [produto] para [público]. Slide 1: um gancho que para a rolagem. Slides 2 a 6: uma ideia por slide, no máximo 20 palavras cada. Slide 7: uma chamada para [ação]. Diga também que imagem vai em cada slide.",
+   "cuidados": [
+    "Combine quantas rodadas de ajuste estão no preço.",
+    "Use foto real do produto do cliente sempre que houver."
+   ],
+   "projetos": [
+    "cara-propria",
+    "pagecraft"
+   ],
+   "mapa": "conteudo-que-traz-cliente"
+  },
+  {
+   "id": "video-curto-ugc",
+   "ordem": 7,
+   "nome": "Vídeo curto e anúncio UGC com IA",
+   "linha": "Você entrega vídeos curtos e anúncios feitos com IA, sem estúdio nem gravação de produto.",
+   "capa": "assets/midia/capas/renda/video-curto-ugc.webp",
+   "tipos": [
+    "servico",
+    "mensalidade"
+   ],
+   "quem_paga": "E-commerce, infoprodutores e marcas que anunciam no Instagram e no TikTok.",
+   "faixa": "4 Reels R$ 600–900/mês · UGC R$ 150 por vídeo (mediana pedida)",
+   "preco": [
+    {
+     "texto": "Edição de Reels em pacote: 4 vídeos R$ 600–900; 8 vídeos R$ 1.200–2.000.",
+     "fonte": "Clapbase",
+     "data": "27/09/2026",
+     "url": "https://clapbase.com.br/blog/quanto-cobrar-por-edicao-de-video/"
+    },
+    {
+     "texto": "UGC: mediana pedida de R$ 150 por vídeo curto em pesquisa com 428 criadores (preço pedido, não fechado).",
+     "fonte": "Veeras",
+     "data": "13/10/2026",
+     "url": "https://veeras.com.br/blog/quanto-cobrar-por-ugc"
+    }
+   ],
+   "por_que_cresce": "Vídeo com IA cresceu 329% na Upwork e anúncio UGC com IA, 265% no Fiverr (2025–2026).",
+   "o_que_precisa": [
+    "Celular com boa câmera e luz de janela",
+    "CapCut ou outro editor",
+    "O projeto de vídeo que avança com a rolagem, para a versão premium"
+   ],
+   "primeiro_cliente": [
+    "Escolha 1 produto de uma loja local.",
+    "Grave e edite 3 versões de anúncio de 15 segundos, em pé (9:16).",
+    "Ofereça um teste pago de 3 vídeos.",
+    "Se a loja anunciar, peça o resultado do anúncio para o seu portfólio."
+   ],
+   "prompt": "Escreva 3 roteiros de anúncio de 15 segundos, em pé, para [produto] da [loja]. Cada um com: gancho falado nos 2 primeiros segundos, 3 cenas descritas (o que aparece na tela) e a frase final. Ângulos diferentes: problema, demonstração, comparação.",
+   "cuidados": [
+    "Avatar ou \"cliente\" feito por IA não pode se passar por depoimento real.",
+    "Combine se o cliente pode usar o vídeo em anúncio pago: isso muda o preço."
+   ],
+   "projetos": [
+    "scroll-video"
+   ],
+   "mapa": "conteudo-que-traz-cliente",
+   "fonte_crescimento": [
+    {
+     "texto": "Upwork, In-Demand Skills 2026 (dados de 2025)",
+     "data": "02/2026",
+     "url": "https://www.upwork.com/press/releases/upworks-in-demand-skills-2026-demand-for-top-ai-skills-more-than-doubles-as-ai-is-embedded-into-everyday-work"
+    },
+    {
+     "texto": "Fiverr, Business Trends Index (nov/2025 a abr/2026)",
+     "data": "09/06/2026",
+     "url": "https://www.stocktitan.net/news/FVRR/businesses-race-to-hire-claude-code-specialists-as-demand-surges-6x7lep85s2n8.html"
+    }
+   ]
+  },
+  {
+   "id": "prospeccao-servico",
+   "ordem": 8,
+   "nome": "Prospecção como serviço",
+   "linha": "Você entrega reuniões marcadas para empresas que vendem caro.",
+   "capa": "assets/midia/capas/renda/prospeccao-servico.webp",
+   "tipos": [
+    "mensalidade",
+    "servico"
+   ],
+   "quem_paga": "Empresas B2B com ticket alto: agências, software, serviços para empresas.",
+   "faixa": "R$ 1.000–8.000/mês · R$ 300–1.200 por reunião",
+   "preco": [
+    {
+     "texto": "Fee mensal R$ 1.000–8.000; R$ 300–1.200 por reunião agendada. Planos publicados: R$ 1.000/mês (até 300 mensagens) e R$ 2.500/mês (até 1.000).",
+     "fonte": "Futuree Growth (fonte única, de fornecedor)",
+     "data": "2026",
+     "url": "https://futureegrowth.com/blog/quanto-custa-terceirizar-a-prospeccao"
+    }
+   ],
+   "por_que_cresce": "Achar e qualificar contato virou tarefa que um agente faz em minutos. A empresa paga pela reunião, não pela lista.",
+   "o_que_precisa": [
+    "O buscador de negócios e a skill de prospecção (projetos prontos)",
+    "Um nicho B2B que você entende",
+    "Uma planilha para acompanhar contatos e respostas"
+   ],
+   "primeiro_cliente": [
+    "Escolha 1 nicho B2B e levante 50 empresas com o buscador.",
+    "Ofereça a uma empresa que vende para esse nicho um piloto de 2 semanas.",
+    "Cobre só por reunião marcada no piloto.",
+    "No fim, mostre a planilha: contatos, respostas, reuniões."
+   ],
+   "prompt": "Você é um SDR. Para cada empresa da lista abaixo, escreva uma primeira mensagem de até 3 linhas que cite algo específico do site dela e faça uma pergunta sobre [problema]. Não venda na primeira mensagem. Lista: [empresas e sites].",
+   "cuidados": [
+    "Contato frio em massa no WhatsApp leva a bloqueio. Prefira poucos contatos bem escolhidos.",
+    "Lista de contatos tem dado pessoal: guarde com cuidado e não revenda."
+   ],
+   "projetos": [
+    "garimpo",
+    "skill-prospeccao",
+    "zapflow"
+   ],
+   "mapa": "vender-mais"
+  },
+  {
+   "id": "automacao-empresas",
+   "ordem": 9,
+   "nome": "Automação e agentes para empresas, começando pela tarefa que mais toma tempo",
+   "linha": "Você mostra ao dono quantas horas por semana uma tarefa come, e automatiza essa tarefa.",
+   "capa": "assets/midia/capas/renda/automacao-empresas.webp",
+   "tipos": [
+    "servico",
+    "mensalidade"
+   ],
+   "quem_paga": "Pequenas e médias empresas com tarefa repetitiva: atendimento, financeiro, cadastro, relatórios.",
+   "faixa": "Diagnóstico R$ 3–10 mil · implantação R$ 8–25 mil + R$ 800–2.500/mês",
+   "preco": [
+    {
+     "texto": "Diagnóstico ou consultoria de IA R$ 3.000–10.000; implantação de agente R$ 8.000–25.000 + operação R$ 800–2.500/mês.",
+     "fonte": "DVW",
+     "data": "22/05/2026",
+     "url": "https://dvw.com.br/blog/quanto-custa-implementar-ia-na-empresa"
+    },
+    {
+     "texto": "O Sebraetec cobre até 70% de consultorias feitas por prestadores credenciados.",
+     "fonte": "Agência Sebrae BA",
+     "data": "26/05/2026",
+     "url": "https://ba.agenciasebrae.com.br/cultura-empreendedora/sebraetec-conecta-pequenos-negocios-a-especialistas-e-solucoes-inovadoras/"
+    }
+   ],
+   "por_que_cresce": "Integração de IA cresceu 178% na Upwork e automação com n8n, 125% no Fiverr. O Sebrae já tem ficha de consultoria com agente de IA.",
+   "o_que_precisa": [
+    "O guia \"Um processo da sua empresa rodando com um agente\"",
+    "n8n ou a central de agentes (projeto pronto)",
+    "Um processo que você já fez à mão"
+   ],
+   "primeiro_cliente": [
+    "Escolha 1 processo repetitivo de um negócio conhecido, como confirmar pedidos.",
+    "Meça quanto tempo ele leva por semana, à mão.",
+    "Automatize só esse processo e meça de novo.",
+    "Leve a diferença de horas para o dono: esse número é a sua proposta."
+   ],
+   "prompt": "Vou automatizar este processo de uma empresa: [descreva o passo a passo como é feito hoje]. Me devolva: 1) quanto tempo por semana ele deve levar à mão; 2) quais passos dá para automatizar e com que ferramenta; 3) o que precisa continuar com uma pessoa; 4) como eu meço o antes e o depois.",
+   "cuidados": [
+    "Comece por 1 processo pequeno e mostre o número antes de vender o resto.",
+    "Combine por escrito quem cuida do sistema quando algo quebrar."
+   ],
+   "projetos": [
+    "central",
+    "zapflow",
+    "skill-prospeccao"
+   ],
+   "mapa": "atendimento-automatico",
+   "fonte_crescimento": [
+    {
+     "texto": "Upwork, In-Demand Skills 2026 (dados de 2025)",
+     "data": "02/2026",
+     "url": "https://www.upwork.com/press/releases/upworks-in-demand-skills-2026-demand-for-top-ai-skills-more-than-doubles-as-ai-is-embedded-into-everyday-work"
+    },
+    {
+     "texto": "Fiverr, Business Trends Index (nov/2025 a abr/2026)",
+     "data": "09/06/2026",
+     "url": "https://www.stocktitan.net/news/FVRR/businesses-race-to-hire-claude-code-specialists-as-demand-surges-6x7lep85s2n8.html"
+    }
+   ]
+  },
+  {
+   "id": "google-maps-e-ias",
+   "ordem": 10,
+   "nome": "Aparecer no Google Maps e nas respostas das IAs",
+   "linha": "Você arruma o perfil no Google e o site para o negócio aparecer no Maps e nas respostas das IAs.",
+   "capa": "assets/midia/capas/renda/google-maps-e-ias.webp",
+   "tipos": [
+    "mensalidade",
+    "servico"
+   ],
+   "quem_paga": "Negócio que depende de ser achado: dentista, restaurante, academia, escritório.",
+   "faixa": "Perfil no Google R$ 400–1.200/mês · GEO R$ 3–15 mil/mês",
+   "preco": [
+    {
+     "texto": "Gestão do perfil da empresa no Google R$ 400–1.200/mês.",
+     "fonte": "Be On Digital",
+     "data": "15/08/2026",
+     "url": "https://www.beonmarketingfortaleza.com.br/blog/gestao-perfil-empresa-google-quanto-custa.html"
+    },
+    {
+     "texto": "Otimização básica do perfil R$ 500–1.500 (projeto único).",
+     "fonte": "Alan SEO",
+     "data": "27/08/2026",
+     "url": "https://alanseo.com.br/blog/quanto-custa-seo-local/"
+    },
+    {
+     "texto": "GEO (aparecer em ChatGPT, Gemini e outras IAs): agência R$ 3.000–15.000/mês.",
+     "fonte": "Mapa do GEO",
+     "data": "16/11/2026",
+     "url": "https://mapadogeo.com.br/guias/quanto-custa-geo"
+    }
+   ],
+   "por_que_cresce": "As pessoas começam a perguntar para a IA \"onde tem…\". Quem não aparece ali perde o cliente sem saber.",
+   "o_que_precisa": [
+    "O auditor de site (projeto pronto)",
+    "O guia de SEO e GEO com equipe de agentes",
+    "Acesso ao perfil do Google do cliente"
+   ],
+   "primeiro_cliente": [
+    "Audite o perfil do Google de 5 negócios do nicho na sua cidade: fotos, horário, avaliações, site.",
+    "Pergunte ao ChatGPT e ao Gemini por esse tipo de negócio na sua cidade e veja quem aparece.",
+    "Mande a cada dono um diagnóstico de 1 página com o que falta.",
+    "Ofereça arrumar o perfil num preço fechado e cuidar dele por mês."
+   ],
+   "prompt": "Faça um diagnóstico de 1 página do perfil do Google da [negócio]: [cole as informações do perfil]. Liste o que falta em 5 itens (fotos, horário, categoria, respostas às avaliações, site), em ordem de impacto, e para cada um escreva o que eu faria em 1 frase.",
+   "cuidados": [
+    "Nunca compre avaliação nem escreva avaliação falsa: o Google derruba o perfil.",
+    "Mostre o antes e o depois com print da busca."
+   ],
+   "projetos": [
+    "chicote",
+    "garimpo",
+    "pagecraft"
+   ],
+   "mapa": "vender-mais"
+  },
+  {
+   "id": "freelancer-claude-code",
+   "ordem": 11,
+   "nome": "Freelancer de Claude Code e automação",
+   "linha": "Você entrega um sistema ou um fluxo pronto, feito com um agente de programação.",
+   "capa": "assets/midia/capas/renda/freelancer-claude-code.webp",
+   "tipos": [
+    "servico"
+   ],
+   "quem_paga": "Empresas e agências que precisam de um software, uma integração ou um fluxo funcionando.",
+   "faixa": "Automação R$ 500–1.500 · sistema R$ 4–10 mil · hora R$ 100–200",
+   "preco": [
+    {
+     "texto": "Automação simples R$ 500–1.500; sistema com mais de 10 fluxos R$ 4.000–10.000.",
+     "fonte": "Freela Sem Crise",
+     "data": "2026",
+     "url": "https://web.archive.org/web/20260809142144/https://www.freelasemcrise.com.br/quanto-cobrar/automacao-n8n-zapier"
+    },
+    {
+     "texto": "Hora técnica R$ 100–200.",
+     "fonte": "Hora de Codar",
+     "data": "2026",
+     "url": "https://horadecodar.com.br/quanto-cobrar-mes-manutencao-n8n/"
+    }
+   ],
+   "por_que_cresce": "A busca por especialistas em Claude Code cresceu 938% no Fiverr no primeiro semestre de 2026.",
+   "o_que_precisa": [
+    "Claude Code instalado (mapa Seu software com IA)",
+    "2 ou 3 projetos prontos rodando, como portfólio",
+    "Um perfil no 99Freelas, na Workana ou no Fiverr"
+   ],
+   "primeiro_cliente": [
+    "Instale e adapte 2 projetos prontos para um negócio fictício. Esse é o portfólio.",
+    "Grave 1 minuto de tela de cada um funcionando.",
+    "Responda 5 pedidos por dia no 99Freelas com o vídeo do projeto parecido.",
+    "Cobre por entrega com prazo, não por hora, no primeiro trabalho."
+   ],
+   "prompt": "Li este pedido de freelance: [cole o pedido]. Me devolva: 1) o que o cliente quer de verdade, em 2 linhas; 2) as perguntas que eu preciso fazer antes de dar preço; 3) um plano de entrega em 3 etapas com prazo; 4) uma resposta curta para eu mandar, citando meu projeto parecido: [link do vídeo].",
+   "cuidados": [
+    "Revise todo código que o agente escreve antes de entregar: o problema é seu, não da IA.",
+    "Senhas e chaves do cliente nunca vão para o código nem para o GitHub."
+   ],
+   "projetos": [
+    "pulse",
+    "zapflow",
+    "central",
+    "pagecraft"
+   ],
+   "mapa": "seu-software",
+   "fonte_crescimento": [
+    {
+     "texto": "Fiverr, Business Trends Index (nov/2025 a abr/2026)",
+     "data": "09/06/2026",
+     "url": "https://www.stocktitan.net/news/FVRR/businesses-race-to-hire-claude-code-specialists-as-demand-surges-6x7lep85s2n8.html"
+    }
+   ]
+  },
+  {
+   "id": "produto-digital",
+   "ordem": 12,
+   "nome": "Produto digital: skill, template ou código",
+   "linha": "Você empacota algo que já usa e vende para quem quer o atalho.",
+   "capa": "assets/midia/capas/renda/produto-digital.webp",
+   "tipos": [
+    "produto"
+   ],
+   "quem_paga": "Profissionais, criadores e agências que preferem comprar pronto e adaptar.",
+   "faixa": "Pack de prompts R$ 27 · código white label R$ 999",
+   "preco": [
+    {
+     "texto": "Pack de prompts na Hotmart: R$ 27 (preço de lançamento).",
+     "fonte": "Hotmart",
+     "data": "2026",
+     "url": "https://hotmart.com/pt-br/marketplace/produtos/200-prompts-chatgpt-para-vendedores-mercado-livre-shopee-e-hotmart-titulos-descricoes-anuncios-e-atendimento/W104058599X"
+    },
+    {
+     "texto": "Código white label de atendimento com IA: R$ 999. Micro-SaaS: não achamos preço praticado confiável.",
+     "fonte": "CodexShop",
+     "data": "02/04/2026",
+     "url": "https://codexshop.com.br/blog/quanto-custa-chatbot-whatsapp"
+    }
+   ],
+   "por_que_cresce": "Quem não programa prefere comprar pronto e adaptar a passar semanas montando.",
+   "o_que_precisa": [
+    "Uma skill, um template ou um código que você já usa",
+    "Uma página de venda (o gerador de página faz)",
+    "Conta na Hotmart, na Kiwify ou na Cakto"
+   ],
+   "primeiro_cliente": [
+    "Escolha 1 coisa que você já usa toda semana e que outra pessoa pagaria para ter.",
+    "Escreva o \"como usar\" em 1 página e grave 1 minuto mostrando o resultado.",
+    "Monte a página de venda com preço de teste.",
+    "Mostre para 10 pessoas do seu nicho antes de anunciar."
+   ],
+   "prompt": "Quero vender [produto] para [público]. Escreva a página de venda em 6 blocos curtos: o resultado que a pessoa tem, para quem é e para quem não é, o que vem dentro, como usar em 3 passos, o preço e a garantia de 7 dias. Sem depoimento inventado e sem prazo falso.",
+   "cuidados": [
+    "O que se vende é a adaptação, o suporte e o nicho: deixe claro o que o comprador recebe.",
+    "Nada de depoimento inventado ou escassez falsa na página."
+   ],
+   "projetos": [
+    "cara-propria",
+    "pagecraft",
+    "scroll-video",
+    "chicote"
+   ],
+   "mapa": "seu-software"
+  }
+ ],
+ "rota": "#/renda",
+ "rota_antiga": "#/ganhar-dinheiro"
+}

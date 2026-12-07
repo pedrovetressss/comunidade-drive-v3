@@ -1,0 +1,92 @@
+// Planos (ARQUITETURA 3.12): Free e Pro, as 3 opções da Cakto, comparativo, garantia e perguntas.
+// O checkout é a Cakto; o WhatsApp é só suporte. #/bem-vindo-pro é o redirecionamento da Cakto.
+import { MARCA } from '../marca.js';
+import { esc, ic, img, toast } from '../ui.js';
+import * as C from '../conta.js';
+import * as D from '../dados.js';
+import { render } from '../app.js';
+
+// Pacote com todos os prompts (Pro): montado no navegador, a partir dos mesmos dados das telas
+export async function baixarPacote() {
+  const [m, g, r] = await Promise.all([D.mapas(), D.guias(), D.renda()]);
+  const L = [`# Pacote de prompts · ${MARCA.nome}`, '', 'Troque o que está entre colchetes pelos seus dados antes de colar.', ''];
+  let n = 0;
+  for (const mp of m.mapas.filter((x) => x.etapas)) {
+    const ps = mp.etapas.flatMap((e) => e.passos.filter((p) => p.prompt).map((p) => ({ e, p })));
+    if (!ps.length) continue;
+    L.push(`## Mapa: ${mp.titulo}`, '');
+    for (const { e, p } of ps) { n += 1; L.push(`### ${n}. Etapa ${e.numero}: ${e.titulo}`, '', p.texto, '', '```', p.prompt, '```', ''); }
+  }
+  L.push('## Guias', '');
+  for (const gg of g.guias) for (const p of gg.passos) for (const x of p.prompts) { n += 1; L.push(`### ${n}. ${gg.titulo} · passo ${p.n}${x.titulo ? `: ${x.titulo}` : ''}`, '', '```', x.texto, '```', ''); }
+  L.push('## Renda com IA', '');
+  for (const md of r.modelos.filter((x) => x.prompt)) { n += 1; L.push(`### ${n}. ${md.nome}`, '', '```', md.prompt, '```', ''); }
+  const blob = new Blob([L.join('\n')], { type: 'text/markdown;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'pacote-de-prompts-comunidade-drive.md';
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast(`Pacote baixado: ${n} prompts.`, 'download');
+}
+document.addEventListener('click', (e) => { if (e.target.closest('[data-pacote]')) { e.preventDefault(); if (C.pro()) baixarPacote(); else location.hash = '#/planos'; } });
+
+export async function planos() {
+  const p = await D.planos();
+  const pro = C.pro();
+  return {
+    titulo: p.titulo,
+    html: `<header class="card largo" style="margin-bottom:24px"><div class="midia">${img(p.capa.src, p.capa.src_640, p.capa.legenda, { eager: true })}</div>
+        <div class="largo-corpo"><h1>${esc(p.titulo)}</h1><p class="mudo" style="font-size:1.0625rem">${esc(p.linha)}</p>
+        ${pro ? `<p class="ok-msg">${ic('circle-check')} ${C.admin() ? 'Conta de administrador: tudo liberado.' : 'Seu Pro está ligado.'}</p>` : `<p class="fraco">Você está no Free: ${C.saldo()} de ${p.limite_free} conteúdos para abrir hoje.</p>`}</div></header>
+      <div class="planos">
+        <section class="card plano"><h2>${esc(p.free.nome)}</h2><p class="preco">${esc(p.free.preco)}<small>${esc(p.free.periodo)}</small></p>
+          <p class="mudo">${esc(p.free.resumo)}</p><ul>${p.free.itens.map((x) => `<li>${ic('check', 'p')}<span>${esc(x)}</span></li>`).join('')}</ul>
+          <p class="fraco">${esc(p.o_que_conta_no_limite)}</p>${pro ? '' : '<p class="etiqueta" style="justify-self:start">O seu plano agora</p>'}</section>
+        <section class="card plano"><h2>${esc(p.pro.nome)}</h2><p class="mudo">${esc(p.pro.resumo)}</p>
+          <ul>${p.pro.itens.map((x) => `<li>${ic('check', 'p')}<span><b>${esc(x.titulo)}.</b> ${esc(x.texto)}</span></li>`).join('')}</ul>
+          <div class="opcoes">${p.pro.opcoes.map((o) => `<div class="opcao ${o.destaque ? 'destaque' : ''}">
+            <b>${esc(o.nome)}</b>${o.selo ? `<span class="selo-economia">${esc(o.selo)}</span>` : ''}
+            <p class="preco">${esc(o.preco)}<small>${esc(o.periodo)}</small></p><p class="nota">${esc(o.nota)}<br>${esc(o.pagamento)}</p>
+            <a class="btn ${o.destaque ? 'acao' : ''} largo" href="${esc(o.checkout)}" target="_blank" rel="noopener" data-plano="${o.id}">${esc(o.botao)}${ic('external-link')}</a></div>`).join('')}</div>
+          <p class="fraco">${esc(p.pro.iguais)} ${esc(p.pro.taxa_checkout)} Use no checkout o mesmo e-mail da sua conta.</p>
+          <p>${ic('shield', 'p')} ${esc(p.pro.garantia)}</p></section>
+      </div>
+      <section class="secao"><h2>Free × Pro</h2><div class="card" style="overflow-x:auto"><table class="tabela"><thead><tr><th>O que</th><th>Free</th><th>Pro</th></tr></thead>
+        <tbody>${p.comparativo.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></div></section>
+      <section class="secao faq"><h2>Perguntas</h2>${p.perguntas.map((x) => `<details><summary>${esc(x.p)}${ic('chevron-down')}</summary><p>${esc(x.r)}</p></details>`).join('')}</section>
+      <section class="secao card pad" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${ic('message-circle', 'g')}<p style="flex:1">${esc(p.suporte.texto)}</p>
+        <a class="btn fantasma" href="${esc(p.suporte.whatsapp)}" target="_blank" rel="noopener">Suporte no WhatsApp</a></section>`,
+  };
+}
+
+let espera = null;
+export async function bemVindoPro() {
+  const p = await D.planos();
+  const b = p.bem_vindo_pro;
+  if (espera) { clearInterval(espera); espera = null; }
+  if (C.pro()) {
+    return {
+      titulo: b.titulo,
+      html: `<section class="card largo"><div class="midia">${img(b.capa.src, b.capa.src_640, 'O Pro ligado', { eager: true })}</div>
+        <div class="largo-corpo"><span class="selo-pro" style="justify-self:start">PRO</span><h1>${esc(b.titulo)}</h1><p class="mudo">${esc(b.texto)}</p>
+        <div class="acoes"><a class="btn acao" href="#/inicio">${esc(b.botao)}${ic('arrow-right')}</a>
+          <button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Ver o certificado</a></div></div></section>`,
+    };
+  }
+  const inicio = Date.now();
+  return {
+    titulo: 'Confirmando o pagamento',
+    html: `<section class="card largo"><div class="midia">${img(b.capa.src, b.capa.src_640, '', { eager: true })}</div>
+      <div class="largo-corpo"><h1>Quase lá</h1><p class="mudo" id="bv-texto"><span class="giro" style="display:inline-block;vertical-align:middle;margin-right:8px"></span>${esc(b.esperando)}</p>
+      <p class="fraco" id="bv-demora" hidden>${esc(b.nao_chegou)} <a href="${esc(p.suporte.whatsapp)}" target="_blank" rel="noopener">Suporte no WhatsApp</a></p>
+      <div class="acoes"><a class="btn fantasma" href="#/inicio">Voltar ao início</a></div></div></section>`,
+    montar: () => {
+      espera = setInterval(async () => {
+        if (location.hash !== '#/bem-vindo-pro') { clearInterval(espera); espera = null; return; }
+        try { await C.recarregar(); } catch { /* tenta de novo no próximo ciclo */ }
+        if (C.pro()) { clearInterval(espera); espera = null; render(); return; }
+        if (Date.now() - inicio > 10 * 60 * 1000) { const d = document.getElementById('bv-demora'); if (d) d.hidden = false; }
+      }, 5000);
+    },
+  };
+}

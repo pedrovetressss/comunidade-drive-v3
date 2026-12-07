@@ -1,0 +1,1179 @@
+{
+ "versao": 3,
+ "titulo": "Projetos prontos",
+ "linha": "Sistemas abertos que você instala e usa no seu negócio. Cada um com o prompt que instala por você.",
+ "como_usar": "Você só cola o prompt de instalação no seu agente (Claude Code, Codex ou Cursor). Ele faz o resto. O passo a passo abaixo serve para você conferir que cada parte deu certo.",
+ "total": 11,
+ "estrelas_total": 1649,
+ "itens": [
+  {
+   "slug": "painel",
+   "titulo": "TV da recepção com avisos e chamada por voz",
+   "o_que_faz": "Sua recepção chama o cliente na TV, com a voz, sem papel. Você sobe fotos, vídeos e avisos pelo computador e eles aparecem na TV, mesmo se a internet cair.",
+   "ganho": "Tira da recepção o trabalho de gritar nome e trocar cartaz. Vende como serviço de instalação para clínicas e lojas.",
+   "cenario": "Antes: a recepcionista grita o nome do paciente e troca cartaz de papel na parede. Depois: a TV chama o nome com voz e passa os avisos que você sobe pelo computador.",
+   "renda": {
+    "id": "sistema-clinica",
+    "nome": "Sistema para clínica, com a TV da recepção",
+    "link": "#/renda/sistema-clinica"
+   },
+   "quem_usa": [
+    "clínica",
+    "consultório",
+    "laboratório de exames",
+    "loja",
+    "restaurante",
+    "quem instala para clientes"
+   ],
+   "categoria": "Operação e atendimento",
+   "nivel": "Praticante",
+   "capa": "assets/midia/projetos/painel/capa.webp",
+   "capa_640": "assets/midia/projetos/painel/capa-640.webp",
+   "midia": [
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/painel/tv-chamando.webp",
+     "src_640": "assets/midia/projetos/painel/tv-chamando-640.webp",
+     "legenda": "A TV da recepção chamando o próximo da fila"
+    }
+   ],
+   "acao": [
+    {
+     "tipo": "link",
+     "rotulo": "Abrir no GitHub",
+     "url": "https://github.com/matheusmongarde/painel"
+    },
+    {
+     "tipo": "copiar",
+     "rotulo": "Copiar o link",
+     "texto": "https://github.com/matheusmongarde/painel"
+    }
+   ],
+   "precisa": "Um computador com Node.js 20.9 ou mais novo, uma TV Box ou TV Android e os dois na mesma rede Wi-Fi. Não tem custo.",
+   "tempo": "30 min",
+   "primeiro_passo": {
+    "rotulo": "Copiar o prompt de instalação",
+    "prompt": "Instale o Painel Digital (https://github.com/matheusmongarde/painel) neste computador. Siga o README: clone o repositório, rode o instalador do meu sistema (install.bat no Windows, install.sh no Mac/Linux) e inicie o painel. Confira cada passo pela mensagem esperada (\"Instalação concluída.\" e o painel abrindo em http://localhost:3000). Depois me explique como instalar o app na TV e parear pelo código de 6 dígitos. Não abra a porta 3000 para a internet.",
+    "resultado": "O painel abre em http://localhost:3000 e a TV mostra um código de 6 dígitos para você aceitar."
+   },
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto",
+     "acao": "git clone https://github.com/matheusmongarde/painel.git\ncd painel",
+     "como_saber": "Aparece a pasta painel no seu computador."
+    },
+    {
+     "n": 2,
+     "titulo": "Instale",
+     "acao": "Windows: install.bat\nMac/Linux: chmod +x install.sh && ./install.sh",
+     "como_saber": "Termina com a mensagem \"Instalação concluída.\""
+    },
+    {
+     "n": 3,
+     "titulo": "Ligue o painel",
+     "acao": "Windows: INICIAR_PAINEL.bat\nMac/Linux: npm start",
+     "como_saber": "Abrindo http://localhost:3000 aparece o painel, ainda sem telas."
+    },
+    {
+     "n": 4,
+     "titulo": "Instale o app na TV",
+     "acao": "Na TV Box, instale \"APLICATIVO PRONTO/Painel Digital Player.apk\" e escolha \"localizar o Painel\".",
+     "como_saber": "A TV mostra um código de 6 dígitos (vale 15 min)."
+    },
+    {
+     "n": 5,
+     "titulo": "Aceite a TV e publique",
+     "acao": "No painel: aceite o aparelho, crie a tela, envie uma foto, monte a playlist e clique em Publicar.",
+     "como_saber": "A foto aparece na TV. Salvar rascunho não manda nada: precisa publicar."
+    }
+   ],
+   "primeiros_testes": [
+    "Suba uma foto e um vídeo MP4 e publique numa tela horizontal.",
+    "Ponha um aviso com a sua logo por cima do conteúdo.",
+    "Chame a senha A001 com voz e depois desligue o Wi-Fi: a TV continua tocando."
+   ],
+   "cuidados": [
+    "Feito para rede local: não abra a porta 3000 para a internet. Para acessar de fora, use VPN.",
+    "De outro aparelho da rede, o painel pede a senha que aparece na janela do servidor e em painel/storage/senha-do-painel.txt.",
+    "A pasta painel/storage guarda as mídias e os acessos: faça backup.",
+    "Rede de convidados pode impedir a TV de achar o painel sozinha. Aí use a conexão manual com o IP do computador."
+   ],
+   "detalhes_tecnicos": {
+    "codinome": "Painel Digital",
+    "repositorio": "https://github.com/matheusmongarde/painel",
+    "clone": "git clone https://github.com/matheusmongarde/painel.git",
+    "stack": "Next.js 16, React 19, TypeScript; app da TV em Expo/React Native",
+    "linguagem": "TypeScript",
+    "estrelas": 17,
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "atualizado": "2026-12-05",
+    "demo": null
+   },
+   "pdf": true
+  },
+  {
+   "slug": "pulse",
+   "titulo": "Sistema completo de clínica: agenda com Pix, prontuário e WhatsApp",
+   "o_que_faz": "O paciente marca pelo site e paga o sinal no Pix; a recepção vê o caixa do dia, o médico abre o prontuário e o WhatsApp responde com IA. Roda no seu computador ou servidor, sem mensalidade.",
+   "ganho": "Menos falta (sinal no Pix e lembrete) e recuperação de retornos pelo CRM. Vende como sistema para clínicas.",
+   "cenario": "Antes: agenda no caderno, paciente que marca e não aparece e retorno esquecido. Depois: o paciente marca pelo site, paga o sinal no Pix e recebe lembrete; o retorno vira tarefa no CRM.",
+   "renda": {
+    "id": "sistema-clinica",
+    "nome": "Sistema para clínica, com a TV da recepção",
+    "link": "#/renda/sistema-clinica"
+   },
+   "quem_usa": [
+    "clínica particular",
+    "clínica que atende SUS",
+    "consultório",
+    "agência que monta sistema para clínicas"
+   ],
+   "categoria": "Sistemas de gestão (SaaS)",
+   "nivel": "Profissional",
+   "capa": "assets/midia/projetos/pulse/capa.webp",
+   "capa_640": "assets/midia/projetos/pulse/capa-640.webp",
+   "midia": [
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/pulse/conversas.webp",
+     "src_640": "assets/midia/projetos/pulse/conversas-640.webp",
+     "legenda": "Conversas de WhatsApp por setor, com IA"
+    },
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/pulse/financeiro.webp",
+     "src_640": "assets/midia/projetos/pulse/financeiro-640.webp",
+     "legenda": "Financeiro: recebido, sobra do mês e repasse"
+    },
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/pulse/prontuario.webp",
+     "src_640": "assets/midia/projetos/pulse/prontuario-640.webp",
+     "legenda": "Prontuário com o corpo em 3D"
+    },
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/pulse/sinal-pix.webp",
+     "src_640": "assets/midia/projetos/pulse/sinal-pix-640.webp",
+     "legenda": "Recepção recebendo no Pix"
+    },
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/pulse/tv.webp",
+     "src_640": "assets/midia/projetos/pulse/tv-640.webp",
+     "legenda": "TV da recepção chamando o paciente"
+    }
+   ],
+   "acao": [
+    {
+     "tipo": "link",
+     "rotulo": "Abrir no GitHub",
+     "url": "https://github.com/matheusmongarde/pulse"
+    },
+    {
+     "tipo": "copiar",
+     "rotulo": "Copiar o link",
+     "texto": "https://github.com/matheusmongarde/pulse"
+    }
+   ],
+   "precisa": "Node.js 22.13 ou mais novo (ou Docker) e a chave Pix da clínica. WhatsApp e IA são opcionais e pagos ao provedor que você escolher, com teto de gasto configurável.",
+   "tempo": "30 min",
+   "primeiro_passo": {
+    "rotulo": "Copiar o prompt de instalação",
+    "prompt": "Instale o Pulso (https://github.com/matheusmongarde/pulse) neste computador. Siga o README: clone, rode o instalador do meu sistema (instalar.ps1 no Windows, instalar.sh no Mac/Linux) e inicie com npm start. Confira que aparece \"Pronto! Inicie com: npm start\" e que http://127.0.0.1:4320/admin abre. Antes de criar a conta, me mostre o modo demonstração (/admin?demo). Não publique a pasta data/ nem coloque chave de API em arquivo que vá para o GitHub.",
+    "resultado": "O sistema abre em http://127.0.0.1:4320 com uma clínica de exemplo com 3 meses de dados para você explorar."
+   },
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto",
+     "acao": "git clone https://github.com/matheusmongarde/pulse.git\ncd pulse",
+     "como_saber": "Aparece a pasta pulse."
+    },
+    {
+     "n": 2,
+     "titulo": "Instale",
+     "acao": "Windows: powershell -ExecutionPolicy Bypass -File instalar.ps1\nMac/Linux: ./instalar.sh",
+     "como_saber": "Termina com \"Pronto! Inicie com: npm start (http://127.0.0.1:4320)\"."
+    },
+    {
+     "n": 3,
+     "titulo": "Ligue o sistema",
+     "acao": "npm start",
+     "como_saber": "O terminal fica rodando, sem erro vermelho."
+    },
+    {
+     "n": 4,
+     "titulo": "Veja a clínica de exemplo",
+     "acao": "Abra http://127.0.0.1:4320/admin?demo",
+     "como_saber": "Aparece uma clínica com 3 meses de dados. Troque para ?demo=recepcao, ?demo=enfermagem e ?demo=medico."
+    },
+    {
+     "n": 5,
+     "titulo": "Crie a sua clínica",
+     "acao": "Abra http://127.0.0.1:4320/admin, crie a conta do dono e siga o assistente: clínica, horário, equipe, serviços e Pix.",
+     "como_saber": "O painel abre com a sua clínica. Cada passo do assistente pode ser pulado."
+    }
+   ],
+   "primeiros_testes": [
+    "No modo demonstração, troque entre recepção, enfermagem e médico e veja o que cada um enxerga.",
+    "Cadastre a chave Pix e gere um QR na recepção, no botão Receber.",
+    "Abra o site da clínica em http://127.0.0.1:4320, marque um horário e veja chegar na agenda."
+   ],
+   "cuidados": [
+    "Dado de saúde é sensível: a clínica responde por ele. O sistema traz aviso de privacidade pronto e os botões \"Baixar dados\" e \"Remover\" na ficha do paciente.",
+    "Use disco e backup criptografados para a pasta data/. Nunca publique data/, chaves ou a sessão do WhatsApp.",
+    "WhatsApp por QR, Evolution, Z-API, UAZAPI e WAHA podem ter o número bloqueado. Só a API oficial da Meta não tem esse risco."
+   ],
+   "detalhes_tecnicos": {
+    "codinome": "Pulso",
+    "repositorio": "https://github.com/matheusmongarde/pulse",
+    "clone": "git clone https://github.com/matheusmongarde/pulse.git",
+    "stack": "React 19, TypeScript, Vite, three.js; Node.js + Express 5; SQLite; Baileys; Pix",
+    "linguagem": "TypeScript",
+    "estrelas": 91,
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "atualizado": "2026-12-05",
+    "demo": null
+   },
+   "pdf": true
+  },
+  {
+   "slug": "scroll-video",
+   "titulo": "Página em que o vídeo anda conforme a pessoa rola",
+   "o_que_faz": "Converte o vídeo do imóvel, do carro ou do produto numa página em que o vídeo avança com a rolagem, no estilo das páginas da Apple. Você pede ao Claude Code e ele converte o vídeo, monta a página e testa.",
+   "ganho": "Uma página que prende o olho para quem vende imóvel, carro ou produto bonito. Vende como landing premium.",
+   "cenario": "Antes: o vídeo do imóvel fica parado num player que ninguém aperta. Depois: o vídeo avança conforme a pessoa rola a página, e ela vê o imóvel inteiro sem clicar em nada.",
+   "renda": {
+    "id": "site-negocio-local",
+    "nome": "Site e página de venda para negócio local",
+    "link": "#/renda/site-negocio-local"
+   },
+   "quem_usa": [
+    "imobiliária e corretor",
+    "arquiteto",
+    "concessionária",
+    "pousada e hotel",
+    "cafeteria",
+    "agência e freelancer"
+   ],
+   "categoria": "LP e criativos",
+   "nivel": "Praticante",
+   "capa": "assets/midia/projetos/scroll-video/capa.webp",
+   "capa_640": "assets/midia/projetos/scroll-video/capa-640.webp",
+   "midia": [
+    {
+     "tipo": "video",
+     "src": "assets/midia/video/scrollvideo-landing-rolagem.mp4",
+     "poster": "assets/midia/video/scrollvideo-landing-rolagem-poster.webp",
+     "legenda": "A página rolando: o vídeo anda junto"
+    },
+    {
+     "tipo": "video",
+     "src": "assets/midia/video/scrollvideo-casa-mirante.mp4",
+     "poster": "assets/midia/video/scrollvideo-casa-mirante-poster.webp",
+     "legenda": "Tour de apartamento"
+    },
+    {
+     "tipo": "video",
+     "src": "assets/midia/video/scrollvideo-rosso.mp4",
+     "poster": "assets/midia/video/scrollvideo-rosso-poster.webp",
+     "legenda": "Carro com a velocidade ligada à rolagem"
+    }
+   ],
+   "acao": [
+    {
+     "tipo": "link",
+     "rotulo": "Abrir no GitHub",
+     "url": "https://github.com/matheusmongarde/scroll-video"
+    },
+    {
+     "tipo": "copiar",
+     "rotulo": "Copiar o link",
+     "texto": "https://github.com/matheusmongarde/scroll-video"
+    }
+   ],
+   "precisa": "Claude Code, Node 18 ou mais novo e o ffmpeg. Os comandos do repositório são de Mac; no Windows, peça ao Claude Code para adaptar. Grátis, fora o uso do seu plano do Claude.",
+   "tempo": "30 min",
+   "primeiro_passo": {
+    "rotulo": "Copiar o prompt de instalação",
+    "prompt": "Instale a skill Scroll Video (https://github.com/matheusmongarde/scroll-video) no meu Claude Code. Clone o repositório, copie a pasta skills/scroll-video para a minha pasta de skills do Claude Code (~/.claude/skills/) e confira se o ffmpeg está instalado; se não estiver, me diga como instalar no meu sistema. Depois rode /scroll-video para montar uma landing de [o que você vende] com [o seu vídeo ou um do Pexels], e abra a página no navegador.",
+    "resultado": "No Claude Code aparece o comando /scroll-video e você vê as 6 páginas de exemplo."
+   },
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto",
+     "acao": "git clone https://github.com/matheusmongarde/scroll-video.git\ncd scroll-video",
+     "como_saber": "Aparece a pasta scroll-video."
+    },
+    {
+     "n": 2,
+     "titulo": "Instale a skill",
+     "acao": "cp -R skills/scroll-video ~/.claude/skills/",
+     "como_saber": "No Claude Code, ao digitar /scroll aparece a skill /scroll-video."
+    },
+    {
+     "n": 3,
+     "titulo": "Veja os exemplos",
+     "acao": "cd demos && python3 -m http.server 8787\nAbra http://127.0.0.1:8787",
+     "como_saber": "Aparece a lista com 6 páginas de exemplo para rolar."
+    },
+    {
+     "n": 4,
+     "titulo": "Faça a sua página",
+     "acao": "/scroll-video landing de imobiliária com tour do apartamento",
+     "como_saber": "Sai uma pasta com index.html, scroll-video.js, scroll-video.css e media/."
+    }
+   ],
+   "primeiros_testes": [
+    "Abra os 6 exemplos e role no computador e no celular.",
+    "Use um vídeo seu de câmera andando, sem cortes, e confira a versão do celular.",
+    "Junte 3 vídeos num filme com make-film.sh e ajuste o texto de cada capítulo."
+   ],
+   "cuidados": [
+    "Vídeo com corte ou câmera parada fica estranho. O ideal é movimento lento e contínuo, de gimbal ou drone.",
+    "A pasta media/ tem de subir junto na hospedagem. Vídeo acima de 25 MB deixa a página lenta.",
+    "O Safari é o navegador mais sensível: teste nele.",
+    "Vídeo do Pexels leva crédito no rodapé (a skill já põe)."
+   ],
+   "detalhes_tecnicos": {
+    "codinome": "Scroll Video",
+    "repositorio": "https://github.com/matheusmongarde/scroll-video",
+    "clone": "git clone https://github.com/matheusmongarde/scroll-video.git",
+    "stack": "JavaScript puro, sem dependências; scripts com ffmpeg; Node",
+    "linguagem": "JavaScript",
+    "estrelas": 32,
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "atualizado": "2026-12-05",
+    "demo": null
+   },
+   "pdf": true
+  },
+  {
+   "slug": "garimpo",
+   "titulo": "Ache negócios sem site no Maps e mande uma prévia pronta para cada um",
+   "o_que_faz": "Busca negócios no Google Maps (por exemplo, os que não têm site), gera uma prévia de site para cada um, conversa no WhatsApp, mostra quem abriu a prévia e cobra por link ou Pix.",
+   "ganho": "A prospecção do primeiro contato ao pagamento num lugar só, para quem vende site ou serviço para negócio local.",
+   "cenario": "Antes: você procura negócio no Maps, copia telefone para planilha e manda a mesma mensagem para todos. Depois: a lista sai pronta, cada negócio recebe uma prévia de site e você vê quem abriu.",
+   "renda": {
+    "id": "prospeccao-servico",
+    "nome": "Prospecção como serviço",
+    "link": "#/renda/prospeccao-servico"
+   },
+   "quem_usa": [
+    "agência",
+    "freelancer de site",
+    "social media",
+    "consultor que vende para negócio local"
+   ],
+   "categoria": "Vendas e prospecção",
+   "nivel": "Praticante",
+   "capa": "assets/midia/projetos/garimpo/capa.webp",
+   "capa_640": "assets/midia/projetos/garimpo/capa-640.webp",
+   "midia": [
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/garimpo/inicio.webp",
+     "src_640": "assets/midia/projetos/garimpo/inicio-640.webp",
+     "legenda": "Visão geral dos negócios em andamento"
+    }
+   ],
+   "acao": [
+    {
+     "tipo": "link",
+     "rotulo": "Abrir no GitHub",
+     "url": "https://github.com/matheusmongarde/garimpo"
+    },
+    {
+     "tipo": "copiar",
+     "rotulo": "Copiar o link",
+     "texto": "https://github.com/matheusmongarde/garimpo"
+    }
+   ],
+   "precisa": "Node.js 20.19 ou mais novo. Banco local já vem pronto. WhatsApp, busca, IA, e-mail e cobrança são opcionais, com as suas contas; vários têm opção grátis.",
+   "tempo": "30 min",
+   "primeiro_passo": {
+    "rotulo": "Copiar o prompt de instalação",
+    "prompt": "Instale o Garimpo (https://github.com/matheusmongarde/garimpo) neste computador seguindo o README: clone, npm install, npm run setup (escolha o banco local SQLite) e npm run tudo. Confira que o setup termina com \"Tudo pronto.\" e que http://localhost:3000 abre a tela de criar conta. Ligue o modo teste do WhatsApp antes de qualquer envio e não mande mensagem para ninguém sem eu aprovar.",
+    "resultado": "O sistema abre na tela de criar conta, com a busca no Maps e o WhatsApp prontos para conectar."
+   },
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto",
+     "acao": "git clone https://github.com/matheusmongarde/garimpo.git\ncd garimpo",
+     "como_saber": "Aparece a pasta garimpo."
+    },
+    {
+     "n": 2,
+     "titulo": "Instale",
+     "acao": "npm install",
+     "como_saber": "Termina sem erro vermelho."
+    },
+    {
+     "n": 3,
+     "titulo": "Configure",
+     "acao": "npm run setup",
+     "como_saber": "Escolha 1 (SQLite). Termina com \"✓ .env escrito\" e \"Tudo pronto.\""
+    },
+    {
+     "n": 4,
+     "titulo": "Ligue tudo",
+     "acao": "npm run tudo",
+     "como_saber": "Sobem o sistema, a busca no Maps, o WhatsApp e a voz."
+    },
+    {
+     "n": 5,
+     "titulo": "Crie a conta",
+     "acao": "Abra http://localhost:3000",
+     "como_saber": "Aparece a tela de criar conta e depois os passos de conexão, todos com \"pular por agora\"."
+    }
+   ],
+   "primeiros_testes": [
+    "Busque \"pet shop\" na sua cidade marcando \"só sem site\" e veja o mapa de oportunidades.",
+    "Gere a prévia de um negócio e abra o link /p/...: a visita aparece no rastreamento.",
+    "Conecte o WhatsApp por QR com o modo teste ligado e mande uma mensagem simulada."
+   ],
+   "cuidados": [
+    "Mensagem fria em volume pode bloquear o número de WhatsApp. Use o modo teste, o limite por dia, o intervalo e a lista negra.",
+    "O Google pode pedir captcha na busca: resolva na janela do navegador e diminua o limite por hora.",
+    "Ponha um teto de gasto diário de IA nas travas e acompanhe em Custos.",
+    "Nunca publique dados/, .env ou a sessão do WhatsApp. Faça backup de dados/ antes de atualizar."
+   ],
+   "detalhes_tecnicos": {
+    "codinome": "Garimpo",
+    "repositorio": "https://github.com/matheusmongarde/garimpo",
+    "clone": "git clone https://github.com/matheusmongarde/garimpo.git",
+    "stack": "Next.js 16, React 19, TypeScript, Tailwind 4, Prisma 7, Playwright, Baileys",
+    "linguagem": "TypeScript",
+    "estrelas": 444,
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "atualizado": "2026-12-05",
+    "demo": "https://mamaevireidev.com.br/p/garimpo"
+   },
+   "pdf": true
+  },
+  {
+   "slug": "zapflow",
+   "titulo": "Seu WhatsApp vira CRM: resposta com IA, funil, Pix e agenda",
+   "o_que_faz": "O cliente manda mensagem e recebe resposta automática ou da IA, a conversa vira um card no funil e você cobra no Pix e marca na agenda, tudo num painel, sem mensalidade.",
+   "ganho": "Nenhum cliente esquecido no WhatsApp e cobrança no mesmo lugar da conversa. Vende como atendente de WhatsApp para negócios.",
+   "cenario": "Antes: cliente esquecido no meio das conversas e cobrança feita em outro app. Depois: cada conversa vira um card no funil, a IA responde o básico e o Pix sai da própria conversa.",
+   "renda": {
+    "id": "atendente-whatsapp",
+    "nome": "Atendente de WhatsApp com IA",
+    "link": "#/renda/atendente-whatsapp"
+   },
+   "quem_usa": [
+    "clínica",
+    "loja",
+    "prestador de serviço",
+    "infoprodutor",
+    "agência"
+   ],
+   "categoria": "Vendas e prospecção",
+   "nivel": "Praticante",
+   "capa": "assets/midia/projetos/zapflow/capa.webp",
+   "capa_640": "assets/midia/projetos/zapflow/capa-640.webp",
+   "midia": [],
+   "acao": [
+    {
+     "tipo": "link",
+     "rotulo": "Abrir no GitHub",
+     "url": "https://github.com/matheusmongarde/zapflow"
+    },
+    {
+     "tipo": "copiar",
+     "rotulo": "Copiar o link",
+     "texto": "https://github.com/matheusmongarde/zapflow"
+    }
+   ],
+   "precisa": "Node.js 22.13 ou mais novo (o instalador cuida disso) ou Docker. WhatsApp, IA, Google Agenda e Pix são opcionais; IA e API da Meta são pagas ao provedor.",
+   "tempo": "30 min",
+   "primeiro_passo": {
+    "rotulo": "Copiar o prompt de instalação",
+    "prompt": "Instale o ZapFlow (https://github.com/matheusmongarde/zapflow) neste computador. Siga o README: clone, rode o instalador do meu sistema (instalar.ps1 no Windows, instalar.sh no Mac/Linux) e inicie com npm start. Confira que aparece \"OK ZapFlow instalado.\" e que http://127.0.0.1:4180 abre o cadastro. Para o WhatsApp, use um número secundário pelo QR só para teste e não ligue disparo em massa.",
+    "resultado": "O painel abre em http://127.0.0.1:4180 no cadastro do administrador e, depois do WhatsApp de teste, a mensagem de boas-vindas chega."
+   },
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto",
+     "acao": "git clone https://github.com/matheusmongarde/zapflow.git\ncd zapflow",
+     "como_saber": "Aparece a pasta zapflow."
+    },
+    {
+     "n": 2,
+     "titulo": "Instale",
+     "acao": "Windows: powershell -ExecutionPolicy Bypass -File instalar.ps1\nMac/Linux: ./instalar.sh",
+     "como_saber": "Termina com \"OK ZapFlow instalado.\""
+    },
+    {
+     "n": 3,
+     "titulo": "Ligue",
+     "acao": "npm start",
+     "como_saber": "Abrindo http://127.0.0.1:4180 aparece o cadastro do administrador."
+    },
+    {
+     "n": 4,
+     "titulo": "Configure a empresa",
+     "acao": "Crie a conta, preencha o perfil (tom de voz, palavras proibidas) e vá em Conexões.",
+     "como_saber": "O painel abre com o funil vazio."
+    },
+    {
+     "n": 5,
+     "titulo": "Conecte o WhatsApp de teste",
+     "acao": "Em Conexões, leia o QR com um número secundário.",
+     "como_saber": "Mandando mensagem de outro celular, chega a boas-vindas."
+    }
+   ],
+   "primeiros_testes": [
+    "Mande uma mensagem de outro celular e veja a resposta de boas-vindas.",
+    "Crie uma regra para a palavra \"preço\", teste, e depois ligue a IA com a sua chave.",
+    "Mova um contato no funil e gere uma cobrança Pix copia e cola."
+   ],
+   "cuidados": [
+    "WhatsApp por QR não é oficial: disparo em massa pode bloquear o número. Para produção, use a API oficial; o QR fica para teste ou volume baixo num número secundário.",
+    "No Docker, crie a conta de administrador logo depois de subir: até lá, qualquer pessoa que abrir o endereço cria.",
+    "Nunca publique a pasta data/. Na VPS: HTTPS, senha forte e só as portas 443 e SSH abertas."
+   ],
+   "detalhes_tecnicos": {
+    "codinome": "ZapFlow",
+    "repositorio": "https://github.com/matheusmongarde/zapflow",
+    "clone": "git clone https://github.com/matheusmongarde/zapflow.git",
+    "stack": "React 19, TypeScript, Vite; Node.js + Express 5; SQLite; Baileys, Meta Cloud API, Google Calendar",
+    "linguagem": "JavaScript",
+    "estrelas": 389,
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "atualizado": "2026-12-05",
+    "demo": null
+   },
+   "pdf": true
+  },
+  {
+   "slug": "pega-oferta",
+   "titulo": "Grupo de ofertas no piloto automático, com o seu link de afiliado",
+   "o_que_faz": "Garimpa promoções, troca o link pela sua tag de afiliado e posta no WhatsApp, no Telegram e nas redes, respeitando limite e horário. Mostra de qual grupo veio cada comissão.",
+   "ganho": "O trabalho diário de um grupo de ofertas sai das suas mãos. Liga direto ao modelo Grupo de ofertas.",
+   "cenario": "Antes: horas por dia caçando promoção, trocando link à mão e postando grupo por grupo. Depois: as ofertas chegam, o link já sai com a sua tag e os posts saem no horário que você marcou.",
+   "renda": {
+    "id": "grupo-de-ofertas",
+    "nome": "Grupo de ofertas com link de afiliado",
+    "link": "#/renda/grupo-de-ofertas"
+   },
+   "quem_usa": [
+    "afiliado Amazon, Mercado Livre, Shopee, AliExpress e Awin",
+    "dono de grupo ou canal de ofertas"
+   ],
+   "categoria": "Afiliados e renda",
+   "nivel": "Praticante",
+   "capa": "assets/midia/projetos/pega-oferta/capa.webp",
+   "capa_640": "assets/midia/projetos/pega-oferta/capa-640.webp",
+   "midia": [
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/pega-oferta/acesso.webp",
+     "src_640": "assets/midia/projetos/pega-oferta/acesso-640.webp",
+     "legenda": "Os módulos: espelho de grupos, trocador de links, cupons e monitor de preço"
+    },
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/pega-oferta/inicio.webp",
+     "src_640": "assets/midia/projetos/pega-oferta/inicio-640.webp",
+     "legenda": "A tela inicial do painel"
+    }
+   ],
+   "acao": [
+    {
+     "tipo": "link",
+     "rotulo": "Abrir no GitHub",
+     "url": "https://github.com/matheusmongarde/pega-oferta"
+    },
+    {
+     "tipo": "copiar",
+     "rotulo": "Copiar o link",
+     "texto": "https://github.com/matheusmongarde/pega-oferta"
+    }
+   ],
+   "precisa": "Node.js 22.5 ou mais novo, as suas contas de afiliado e uma máquina ligada para o WhatsApp. Telegram e Buffer são opcionais. Grátis.",
+   "tempo": "30 min",
+   "primeiro_passo": {
+    "rotulo": "Copiar o prompt de instalação",
+    "prompt": "Instale o Pega Oferta (https://github.com/matheusmongarde/pega-oferta) neste computador seguindo o README: clone e rode o instalador do meu sistema (instalar.bat no Windows, instalar.sh no Mac/Linux). Confira que ele abre sozinho http://localhost:3000/instalar. Me guie no assistente (WhatsApp, tags de afiliado, fontes) e deixe o modo teste ligado: nada é enviado de verdade até eu mandar.",
+    "resultado": "O painel abre em http://localhost:3000 com a Esteira e as ofertas passando em modo de teste, sem enviar nada."
+   },
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto",
+     "acao": "git clone https://github.com/matheusmongarde/pega-oferta.git\ncd pega-oferta",
+     "como_saber": "Aparece a pasta pega-oferta."
+    },
+    {
+     "n": 2,
+     "titulo": "Instale e ligue",
+     "acao": "Windows: instalar.bat\nMac/Linux: ./instalar.sh",
+     "como_saber": "Mostra [1/3], [2/3], [3/3] e abre http://localhost:3000/instalar."
+    },
+    {
+     "n": 3,
+     "titulo": "Siga o assistente",
+     "acao": "Crie a conta e siga: WhatsApp (QR) → Afiliados (suas tags) → Fontes BR → Pronto.",
+     "como_saber": "O painel abre com a Esteira vazia."
+    },
+    {
+     "n": 4,
+     "titulo": "Teste sem enviar",
+     "acao": "Com o modo teste ligado: Ofertas → Sincronizar agora.",
+     "como_saber": "As ofertas entram na Esteira (Chegaram → Na fila → Enviadas) com envio simulado."
+    },
+    {
+     "n": 5,
+     "titulo": "Nas próximas vezes",
+     "acao": "npm run tudo",
+     "como_saber": "O painel volta a abrir em http://localhost:3000."
+    }
+   ],
+   "primeiros_testes": [
+    "Cole as suas tags em Contas de Afiliado e teste o extrator com um link do portal da loja.",
+    "Sincronize as ofertas em modo teste e acompanhe a Esteira.",
+    "Adicione um canal público do Telegram em Fontes e crie um Monitor de Preço para um produto."
+   ],
+   "cuidados": [
+    "O risco de bloqueio no WhatsApp é seu: comece no modo teste e use intervalo, limite diário e janela de horário.",
+    "O envio é bloqueado se o link não tiver a sua tag. Só domínios oficiais das lojas passam.",
+    "Na VPS, não abra a porta 3000. Faça cópia de dados/ e da sessão do WhatsApp antes de atualizar."
+   ],
+   "detalhes_tecnicos": {
+    "codinome": "Pega Oferta",
+    "repositorio": "https://github.com/matheusmongarde/pega-oferta",
+    "clone": "git clone https://github.com/matheusmongarde/pega-oferta.git",
+    "stack": "Next.js 15, React 19, TypeScript, Tailwind 4, SQLite; Baileys; extensão do Chrome",
+    "linguagem": "TypeScript",
+    "estrelas": 249,
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "atualizado": "2026-12-05",
+    "demo": null
+   },
+   "pdf": true
+  },
+  {
+   "slug": "central",
+   "titulo": "Uma equipe de 7 agentes cuidando da empresa, e você só aprova",
+   "o_que_faz": "Sete agentes acham a sua empresa no Google Maps e comparam com os vizinhos, planejam as redes, escrevem mensagens de venda e propostas, avaliam preço e leem os números do mês. Tudo cai numa tela de Decisões: nada sai sem você aprovar.",
+   "ganho": "O trabalho de marketing, venda e números da semana pronto para você só decidir. Vende como automação para empresas.",
+   "cenario": "Antes: marketing, proposta e números do mês dependem de você sentar e fazer. Depois: os agentes deixam tudo pronto numa tela de decisões e você só aprova ou pede ajuste.",
+   "renda": {
+    "id": "automacao-empresas",
+    "nome": "Automação e agentes para empresas, começando pela tarefa que mais toma tempo",
+    "link": "#/renda/automacao-empresas"
+   },
+   "quem_usa": [
+    "pequeno negócio que vende pelas redes e pelo WhatsApp",
+    "loja",
+    "clínica",
+    "academia",
+    "agência que adapta para clientes"
+   ],
+   "categoria": "Agentes e operação",
+   "nivel": "Profissional",
+   "capa": "assets/midia/projetos/central/capa.webp",
+   "capa_640": "assets/midia/projetos/central/capa-640.webp",
+   "midia": [
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/central/decisoes.webp",
+     "src_640": "assets/midia/projetos/central/decisoes-640.webp",
+     "legenda": "Decisões: aprovar, ajustar ou passar"
+    },
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/central/post.webp",
+     "src_640": "assets/midia/projetos/central/post-640.webp",
+     "legenda": "Post com as métricas contra a média da conta"
+    },
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/central/vendas.webp",
+     "src_640": "assets/midia/projetos/central/vendas-640.webp",
+     "legenda": "As ações do agente de vendas"
+    }
+   ],
+   "acao": [
+    {
+     "tipo": "link",
+     "rotulo": "Abrir no GitHub",
+     "url": "https://github.com/matheusmongarde/central"
+    },
+    {
+     "tipo": "copiar",
+     "rotulo": "Copiar o link",
+     "texto": "https://github.com/matheusmongarde/central"
+    }
+   ],
+   "precisa": "Node.js 20.19 ou mais novo e uma chave de IA sua (Claude, OpenAI, Gemini, DeepSeek, xAI ou OpenRouter), paga ao provedor. O sistema é grátis.",
+   "tempo": "30 min",
+   "primeiro_passo": {
+    "rotulo": "Copiar o prompt de instalação",
+    "prompt": "Instale a Central (https://github.com/matheusmongarde/central) neste computador seguindo o README: clone, npm install, npm run setup (escolha o banco local SQLite e aceite instalar o Rastro) e npm run tudo. Confira que o setup termina com \"Tudo pronto.\" e que http://localhost:3000 abre a tela de criar conta. Me guie no onboarding e me peça a chave de IA só na hora de colar no painel, nunca em arquivo.",
+    "resultado": "A Central abre na tela de criar conta e o onboarding pede, um por vez, a chave de IA, as redes e a empresa."
+   },
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto",
+     "acao": "git clone https://github.com/matheusmongarde/central.git\ncd central",
+     "como_saber": "Aparece a pasta central."
+    },
+    {
+     "n": 2,
+     "titulo": "Instale",
+     "acao": "npm install",
+     "como_saber": "Termina sem erro vermelho."
+    },
+    {
+     "n": 3,
+     "titulo": "Configure",
+     "acao": "npm run setup",
+     "como_saber": "Escolha 1 (SQLite). Termina com \"✓ .env escrito\", \"✓ Rastro pronto\" e \"Tudo pronto.\""
+    },
+    {
+     "n": 4,
+     "titulo": "Ligue",
+     "acao": "npm run tudo",
+     "como_saber": "Sobem a Central e o Rastro (a busca no Maps)."
+    },
+    {
+     "n": 5,
+     "titulo": "Crie a conta e siga o onboarding",
+     "acao": "Abra http://localhost:3000",
+     "como_saber": "Depois da conta vêm, um por vez: chave de IA, redes, empresa e Buffer. Todos podem ser pulados."
+    }
+   ],
+   "primeiros_testes": [
+    "No onboarding, deixe o Rastro achar a sua empresa no Google Maps e preencher a ficha.",
+    "Peça o plano do mês das redes e aprove ou peça ajuste em Decisões.",
+    "Em Conexões › API e MCP, crie uma chave e teste a API com curl."
+   ],
+   "cuidados": [
+    "As chaves de IA ficam cifradas no banco. O .env nunca vai para o GitHub.",
+    "A busca no Maps abre um navegador de verdade, com limite de 20 buscas por hora. Na Vercel ela não roda; lá, use a chave do Google Places.",
+    "O Buffer só publica imagem com a Central num endereço público. No seu computador, só o texto vai.",
+    "Dê a cada chave de API só o escopo que ela precisa."
+   ],
+   "detalhes_tecnicos": {
+    "codinome": "Central",
+    "repositorio": "https://github.com/matheusmongarde/central",
+    "clone": "git clone https://github.com/matheusmongarde/central.git",
+    "stack": "Next.js 16, React 19, Prisma 7 (SQLite ou Postgres), Playwright; PM2 ou Docker",
+    "linguagem": "TypeScript",
+    "estrelas": 161,
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "atualizado": "2026-12-05",
+    "demo": null
+   },
+   "pdf": true
+  },
+  {
+   "slug": "skill-prospeccao",
+   "titulo": "Seu agente de IA prospectando e negociando sem virar spam",
+   "o_que_faz": "Ensina o seu agente a prospectar por WhatsApp, LinkedIn, e-mail e Direct: pesquisa o cliente, escreve a primeira mensagem sem empurrar venda, responde objeção e faz follow-up, parando no primeiro \"não\".",
+   "ganho": "Prospecção diária que você só aprova. Liga ao modelo Prospecção como serviço.",
+   "cenario": "Antes: prospecção parada porque não dá tempo, ou mensagem genérica que vira spam. Depois: o agente pesquisa cada cliente, escreve a primeira mensagem e o follow-up, e você só aprova.",
+   "renda": {
+    "id": "prospeccao-servico",
+    "nome": "Prospecção como serviço",
+    "link": "#/renda/prospeccao-servico"
+   },
+   "quem_usa": [
+    "agência",
+    "consultoria",
+    "software para empresas",
+    "profissional liberal",
+    "serviço local",
+    "comércio B2B"
+   ],
+   "categoria": "Vendas e prospecção",
+   "nivel": "Aprendiz",
+   "capa": "assets/midia/projetos/skill-prospeccao/capa.webp",
+   "capa_640": "assets/midia/projetos/skill-prospeccao/capa-640.webp",
+   "midia": [],
+   "acao": [
+    {
+     "tipo": "link",
+     "rotulo": "Abrir no GitHub",
+     "url": "https://github.com/matheusmongarde/skill-prospeccao"
+    },
+    {
+     "tipo": "copiar",
+     "rotulo": "Copiar o link",
+     "texto": "https://github.com/matheusmongarde/skill-prospeccao"
+    }
+   ],
+   "precisa": "Um agente que leia arquivos (Claude Code, Codex, Cursor ou OpenBot). Não tem código para instalar: são 8 arquivos de texto. Uns 3 minutos.",
+   "tempo": "15 min",
+   "primeiro_passo": {
+    "rotulo": "Copiar o prompt de instalação",
+    "prompt": "Instale a skill de prospecção (https://github.com/matheusmongarde/skill-prospeccao) no meu agente: clone o repositório e copie a pasta skills/ para a minha pasta de skills. Confira que as skills 01-prospeccao-fria até 08-arquitetura-operacao-24-7 aparecem. Depois me entreviste para preencher o bloco de configuração da skill 06 (minha oferta, ticket, canais, nichos, região bloqueada e limites diários). Toda primeira mensagem passa por mim antes de sair.",
+    "resultado": "O seu agente lista as 8 skills de prospecção e responde qual é a sua oferta e o seu limite diário."
+   },
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto",
+     "acao": "git clone https://github.com/matheusmongarde/skill-prospeccao.git",
+     "como_saber": "Aparece a pasta skill-prospeccao com a pasta skills/."
+    },
+    {
+     "n": 2,
+     "titulo": "Instale no seu agente",
+     "acao": "Copie a pasta skills/ para a pasta de skills do seu agente (no Claude Code: ~/.claude/skills/).",
+     "como_saber": "O agente lista as skills 01-prospeccao-fria até 08-arquitetura-operacao-24-7."
+    },
+    {
+     "n": 3,
+     "titulo": "Configure a sua oferta",
+     "acao": "Preencha o bloco no início de skills/06-lista-negra-e-governanca/SKILL.md: oferta, ticket, canais, nichos, região bloqueada e limite por dia.",
+     "como_saber": "Pergunte ao agente \"qual é a minha oferta e o meu limite diário?\" e ele responde com o que você preencheu."
+    }
+   ],
+   "primeiros_testes": [
+    "Peça o dossiê de 5 minutos de um cliente real (skill 02) e confira se ele marca [não verificado] no que não achou.",
+    "Peça a primeira mensagem de WhatsApp para esse cliente: sem link, sem preço, sem jargão.",
+    "Responda \"tá caro\" e veja a resposta. Depois diga \"me tira da lista\": o agente encerra e bloqueia o contato."
+   ],
+   "cuidados": [
+    "Risco de bloqueio no WhatsApp: aqueça o número por 14 a 21 dias e só então vá para 10 a 20 contatos novos por dia, no máximo 1 a 3 por hora, das 8h às 20h.",
+    "Nada de link ou anexo no primeiro contato. Varie o texto e espere de 15 a 45 minutos entre contatos novos.",
+    "Quem pediu para sair entra na lista negra de todos os canais, para sempre.",
+    "A base guarda telefone e e-mail: proteja esse banco."
+   ],
+   "detalhes_tecnicos": {
+    "codinome": "Prospecção (skill)",
+    "repositorio": "https://github.com/matheusmongarde/skill-prospeccao",
+    "clone": "git clone https://github.com/matheusmongarde/skill-prospeccao.git",
+    "stack": "Só Markdown (8 SKILL.md)",
+    "linguagem": "Markdown",
+    "estrelas": 108,
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "atualizado": "2026-12-05",
+    "demo": null
+   },
+   "pdf": true
+  },
+  {
+   "slug": "pagecraft",
+   "titulo": "Edite a sua landing page com o mouse, sem gastar IA",
+   "o_que_faz": "Abre a sua página no navegador para editar como no Canva: texto, cor, fonte, seções prontas, efeitos e ícones. Editar não gasta nada de IA; ela só entra quando você pede para refazer um elemento.",
+   "ganho": "Ajuste fino de página em minutos, sem pagar token por cada vírgula. Vende junto com o site para negócio local.",
+   "cenario": "Antes: cada vírgula da página vira um pedido para a IA, que às vezes muda o que não devia. Depois: você clica no texto, na cor ou na seção e ajusta com o mouse, sem gastar IA.",
+   "renda": {
+    "id": "site-negocio-local",
+    "nome": "Site e página de venda para negócio local",
+    "link": "#/renda/site-negocio-local"
+   },
+   "quem_usa": [
+    "dono de negócio com página em HTML",
+    "afiliado",
+    "agência e freelancer que entregam landing page"
+   ],
+   "categoria": "LP e criativos",
+   "nivel": "Praticante",
+   "capa": "assets/midia/projetos/pagecraft/capa.webp",
+   "capa_640": "assets/midia/projetos/pagecraft/capa-640.webp",
+   "midia": [],
+   "acao": [
+    {
+     "tipo": "link",
+     "rotulo": "Abrir no GitHub",
+     "url": "https://github.com/matheusmongarde/pagecraft"
+    },
+    {
+     "tipo": "copiar",
+     "rotulo": "Copiar o link",
+     "texto": "https://github.com/matheusmongarde/pagecraft"
+    }
+   ],
+   "precisa": "Node 18 ou mais novo e o Claude Code ou o Codex. Editar é grátis; pedidos à IA gastam do seu plano.",
+   "tempo": "15 min",
+   "primeiro_passo": {
+    "rotulo": "Copiar o prompt de instalação",
+    "prompt": "Instale o PageCraft (https://github.com/matheusmongarde/pagecraft) neste computador: clone o repositório e rode node scripts/install-skill.mjs. Confira que aparece \"PageCraft instalado:\" e \"Use: Claude Code → /pagecraft\". Depois abra a minha página [caminho do arquivo .html] com /pagecraft e me mostre onde fica o botão Salvar e o histórico.",
+    "resultado": "O editor abre em http://127.0.0.1:4174 com a sua página pronta para editar."
+   },
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto",
+     "acao": "git clone https://github.com/matheusmongarde/pagecraft.git\ncd pagecraft",
+     "como_saber": "Aparece a pasta pagecraft."
+    },
+    {
+     "n": 2,
+     "titulo": "Instale a skill",
+     "acao": "node scripts/install-skill.mjs",
+     "como_saber": "Aparece \"PageCraft instalado:\" e \"Use: Claude Code → /pagecraft\"."
+    },
+    {
+     "n": 3,
+     "titulo": "Abra a sua página",
+     "acao": "No Claude Code: /pagecraft caminho/da/pagina.html",
+     "como_saber": "O editor abre em http://127.0.0.1:4174 com a sua página."
+    }
+   ],
+   "primeiros_testes": [
+    "Troque um texto e uma cor, clique em Salvar e confira o backup em .pagecraft/history.",
+    "Aplique uma das 194 paletas ou troque uma seção por uma das 248 prontas.",
+    "Rode \"Tirar slop\" → \"Corrigir tudo\" e depois peça à IA para refazer um elemento: vêm 2 versões."
+   ],
+   "cuidados": [
+    "O servidor precisa rodar fora do sandbox do agente, porque chama o Claude ou o Codex com a sua conta.",
+    "O modo terminal custa mais: cada pedido leva a conversa inteira.",
+    "O editor só escuta no seu computador (127.0.0.1)."
+   ],
+   "detalhes_tecnicos": {
+    "codinome": "PageCraft",
+    "repositorio": "https://github.com/matheusmongarde/pagecraft",
+    "clone": "git clone https://github.com/matheusmongarde/pagecraft.git",
+    "stack": "React 19, Vite 6, TypeScript; servidor em Node puro",
+    "linguagem": "TypeScript",
+    "estrelas": 68,
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "atualizado": "2026-12-05",
+    "demo": null
+   },
+   "pdf": true
+  },
+  {
+   "slug": "chicote",
+   "titulo": "Landing que vende no celular, testada em velocidade, leitura e botão",
+   "o_que_faz": "O Claude Code faz a página com botão de WhatsApp sempre à vista no celular, letra legível para quem tem mais idade e carregamento rápido. Depois testa num navegador de verdade, num celular de 360 px com internet ruim, e refaz até a nota chegar a 100 de 100.",
+   "ganho": "Página de negócio local que converte no celular, sem você revisar item por item. Liga ao modelo Site para negócio local.",
+   "cenario": "Antes: a página fica bonita no computador e quebrada no celular do cliente, com o botão escondido. Depois: a página abre rápido no 4G, a letra se lê sem zoom e o botão do WhatsApp está sempre à vista.",
+   "renda": {
+    "id": "site-negocio-local",
+    "nome": "Site e página de venda para negócio local",
+    "link": "#/renda/site-negocio-local"
+   },
+   "quem_usa": [
+    "negócio local que recebe cliente pelo Maps e pelo WhatsApp",
+    "clínica com público mais velho",
+    "agência e freelancer"
+   ],
+   "categoria": "LP e criativos",
+   "nivel": "Praticante",
+   "capa": "assets/midia/projetos/chicote/capa.webp",
+   "capa_640": "assets/midia/projetos/chicote/capa-640.webp",
+   "midia": [
+    {
+     "tipo": "video",
+     "src": "assets/midia/video/chicote-pagina-celular.mp4",
+     "poster": "assets/midia/video/chicote-pagina-celular-poster.webp",
+     "legenda": "A página que o Chicote gerou, no celular"
+    },
+    {
+     "tipo": "video",
+     "src": "assets/midia/video/chicote-antes-depois.mp4",
+     "poster": "assets/midia/video/chicote-antes-depois-poster.webp",
+     "legenda": "Antes e depois"
+    },
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/chicote/antes-celular.webp",
+     "src_640": "assets/midia/projetos/chicote/antes-celular-640.webp",
+     "legenda": "Antes: a página genérica no celular"
+    },
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/chicote/depois-celular.webp",
+     "src_640": "assets/midia/projetos/chicote/depois-celular-640.webp",
+     "legenda": "Depois: a página do Chicote no celular"
+    }
+   ],
+   "acao": [
+    {
+     "tipo": "link",
+     "rotulo": "Abrir no GitHub",
+     "url": "https://github.com/matheusmongarde/chicote"
+    },
+    {
+     "tipo": "copiar",
+     "rotulo": "Copiar o link",
+     "texto": "https://github.com/matheusmongarde/chicote"
+    }
+   ],
+   "precisa": "Node.js 18 ou mais novo e o Claude Code (ou Codex/Cursor apontando para o SKILL.md). Fotos do Pexels saem sem chave.",
+   "tempo": "20 min",
+   "primeiro_passo": {
+    "rotulo": "Copiar o prompt de instalação",
+    "prompt": "Instale o Chicote (https://github.com/matheusmongarde/chicote) no meu Claude Code seguindo o README: clone, npm install e npm run instalar. Confira que aparece \"Pronto. Abra uma conversa nova no Claude Code\". Depois rode npm run teste e me mostre a nota dos 3 exemplos. Por fim, me pergunte a história do meu negócio (nicho, público, o que conta como venda, provas reais) para eu usar o /chicote.",
+    "resultado": "O Claude Code mostra \"Pronto\" e, no teste dos exemplos, cada página termina com a nota e o que falta."
+   },
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto",
+     "acao": "git clone https://github.com/matheusmongarde/chicote.git ~/chicote\ncd ~/chicote",
+     "como_saber": "Aparece a pasta chicote na sua pasta de usuário."
+    },
+    {
+     "n": 2,
+     "titulo": "Instale",
+     "acao": "npm install",
+     "como_saber": "Termina sem erro vermelho."
+    },
+    {
+     "n": 3,
+     "titulo": "Ligue no Claude Code",
+     "acao": "npm run instalar",
+     "como_saber": "Aparece \"Pronto. Abra uma conversa nova no Claude Code…\"."
+    },
+    {
+     "n": 4,
+     "titulo": "Teste a régua",
+     "acao": "npm run teste",
+     "como_saber": "Cada exemplo termina com \"100. Pode entregar.\" ou com a nota e o que falta."
+    },
+    {
+     "n": 5,
+     "titulo": "Faça a sua página",
+     "acao": "/chicote Clínica de fisioterapia no Cambuí, Campinas. Pacientes de 25 a 70 anos… (conte a história completa)",
+     "como_saber": "Sai a página, com o relatório de medição."
+    }
+   ],
+   "primeiros_testes": [
+    "Meça o site que você já tem: node scripts/chicotada.mjs https://seusite.com.br --publico geral",
+    "Baixe fotos: node scripts/pexels.mjs --busca \"physiotherapy clinic warm light\" --quantos 6 --larguras 640,1280",
+    "Peça \"/chicote chicoteia o hero de https://seusite.com.br\" e compare com os exemplos da pasta exemplos/ do projeto."
+   ],
+   "cuidados": [
+    "Ele faz no máximo 5 rodadas. Se não chegar a 100, diz o que faltou.",
+    "No Windows, o instalador cria um atalho que pode pedir permissão extra.",
+    "Não invente prova: use só avaliações e números reais."
+   ],
+   "detalhes_tecnicos": {
+    "codinome": "Chicote",
+    "repositorio": "https://github.com/matheusmongarde/chicote",
+    "clone": "git clone https://github.com/matheusmongarde/chicote.git",
+    "stack": "Node (scripts .mjs) e Playwright; efeitos em CSS/JS puro",
+    "linguagem": "JavaScript",
+    "estrelas": 54,
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "atualizado": "2026-12-05",
+    "demo": null
+   },
+   "pdf": true
+  },
+  {
+   "slug": "cara-propria",
+   "titulo": "Sites e telas com identidade própria, sem cara de feito por IA",
+   "o_que_faz": "Faz o agente criar ou refazer sites, painéis e telas com identidade visual própria, sem o roxo e os três cards iguais de todo site de IA. Deixa um DESIGN.md no projeto para tudo seguir igual daqui para frente.",
+   "ganho": "Entrega que não parece template, para cobrar mais pelo mesmo trabalho. Liga ao modelo Freelancer com Claude Code.",
+   "cenario": "Antes: o site sai com gradiente roxo e três cards iguais, e o cliente percebe que foi feito por IA. Depois: a página tem identidade própria e um DESIGN.md que mantém tudo igual nas próximas telas.",
+   "renda": {
+    "id": "freelancer-claude-code",
+    "nome": "Freelancer de Claude Code e automação",
+    "link": "#/renda/freelancer-claude-code"
+   },
+   "quem_usa": [
+    "dono de negócio com site ou painel genérico",
+    "agência",
+    "freelancer",
+    "quem tem sistema interno com cara de template"
+   ],
+   "categoria": "Design system",
+   "nivel": "Praticante",
+   "capa": "assets/midia/projetos/cara-propria/capa.webp",
+   "capa_640": "assets/midia/projetos/cara-propria/capa-640.webp",
+   "midia": [
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/cara-propria/celular.webp",
+     "src_640": "assets/midia/projetos/cara-propria/celular-640.webp",
+     "legenda": "Um site feito com o método, no celular"
+    },
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/cara-propria/deidegraca.webp",
+     "src_640": "assets/midia/projetos/cara-propria/deidegraca-640.webp",
+     "legenda": "deidegraca.com.br, feito com o método"
+    }
+   ],
+   "acao": [
+    {
+     "tipo": "link",
+     "rotulo": "Abrir no GitHub",
+     "url": "https://github.com/matheusmongarde/cara-propria"
+    },
+    {
+     "tipo": "copiar",
+     "rotulo": "Copiar o link",
+     "texto": "https://github.com/matheusmongarde/cara-propria"
+    }
+   ],
+   "precisa": "Um agente (Claude Code, Codex, Cursor, Windsurf, Gemini CLI) e Node 18 ou mais novo para os scripts. Sem npm install.",
+   "tempo": "15 min",
+   "primeiro_passo": {
+    "rotulo": "Copiar o prompt de instalação",
+    "prompt": "Instale a skill Cara Própria (https://github.com/matheusmongarde/cara-propria) no meu agente: clone o repositório e ligue na minha pasta de skills (no Claude Code, ~/.claude/skills/cara-propria; no Windows, faça o equivalente ao comando ln -s do README). Depois rode node scripts/varredura.mjs no meu projeto [pasta] e me mostre o que denuncia cara de IA. Por fim, use /cara-propria para escrever o DESIGN.md do projeto a partir do código.",
+    "resultado": "Ao digitar /cara no Claude Code aparece /cara-propria, e ele lista o que hoje denuncia IA na sua tela."
+   },
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Baixe e ligue no Claude Code",
+     "acao": "git clone https://github.com/matheusmongarde/cara-propria.git ~/cara-propria\nln -s ~/cara-propria ~/.claude/skills/cara-propria",
+     "como_saber": "Ao digitar /cara no Claude Code aparece /cara-propria."
+    },
+    {
+     "n": 2,
+     "titulo": "Veja o que denuncia IA",
+     "acao": "node ~/cara-propria/scripts/varredura.mjs ./meu-projeto",
+     "como_saber": "Sai a lista: gradiente roxo, emoji como ícone, fonte pequena e o resto."
+    },
+    {
+     "n": 3,
+     "titulo": "Peça a identidade",
+     "acao": "/cara-propria painel de agendamento para estúdio de tatuagem. O dono usa no celular entre uma sessão e outra. Odeio cara de template e roxo.",
+     "como_saber": "O agente escreve a ficha e o \"mundo\" antes de desenhar e termina gravando o DESIGN.md."
+    }
+   ],
+   "primeiros_testes": [
+    "Rode a varredura num projeto seu e conte os erros.",
+    "Cole scripts/medir-no-navegador.js no console da página em 360, 390 e 1440 px.",
+    "Peça \"/cara-propria escreve o DESIGN.md deste projeto a partir do código\"."
+   ],
+   "cuidados": [
+    "A varredura sai com erro quando acha problema: se puser no CI, ela quebra o build de propósito.",
+    "Se o projeto já tem DESIGN.md, AGENTS.md ou CLAUDE.md, a skill segue esses arquivos como regra.",
+    "Sem navegador, a conferência visual não acontece (a skill avisa).",
+    "Os scripts só leem: não mudam a página nem mandam dados para fora."
+   ],
+   "detalhes_tecnicos": {
+    "codinome": "Cara Própria",
+    "repositorio": "https://github.com/matheusmongarde/cara-propria",
+    "clone": "git clone https://github.com/matheusmongarde/cara-propria.git",
+    "stack": "Markdown e Node puro; tokens em variáveis CSS, compatíveis com Tailwind",
+    "linguagem": "JavaScript",
+    "estrelas": 36,
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "atualizado": "2026-12-05",
+    "demo": null
+   },
+   "pdf": true
+  }
+ ]
+}

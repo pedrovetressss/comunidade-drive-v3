@@ -1,0 +1,240 @@
+{
+ "versao": "v3",
+ "titulo": "Aprenda em 1 min",
+ "frase": "O que eu levei meses aprendendo, você aprende em 1 minuto.",
+ "linha": "Um insight por card. Leia o ruim, veja o bom, use hoje.",
+ "midia_topo": {
+  "tipo": "imagem",
+  "src": "assets/midia/capas/telas/aprenda-1-min.webp",
+  "src_640": "assets/midia/capas/telas/aprenda-1-min-640.webp",
+  "legenda": "Ampulheta de estrelas do Claude: o que levou meses cabe em 1 minuto."
+ },
+ "filtros": [
+  "Todos",
+  "Aprendiz",
+  "Praticante",
+  "Profissional"
+ ],
+ "cards": [
+  {
+   "id": "prompt-ruim-bom",
+   "obrigatorio": true,
+   "nivel": "Aprendiz",
+   "titulo": "Diga quem, o quê, para quem e em que formato",
+   "ruim": {
+    "texto": "Faz um post sobre o meu estúdio de pilates.",
+    "resultado": "Volta um texto que serve para qualquer estúdio do Brasil."
+   },
+   "bom": {
+    "texto": "Você escreve posts de Instagram para um estúdio de pilates de bairro. Escreva uma legenda de até 60 palavras para divulgar a aula experimental grátis às terças, 19h. Público: mulheres de 30 a 55 anos com dor nas costas, do Jardim América. Tom direto, no máximo 1 emoji. Termine com \"Agende pelo WhatsApp\". Me dê 3 versões.",
+    "resultado": "3 legendas com o dia, o horário e o bairro, prontas para escolher."
+   },
+   "por_que": "A IA não sabe nada do seu negócio. Contexto, tarefa, formato e como termina: com os quatro, ela para de chutar.",
+   "copiar": true
+  },
+  {
+   "id": "entenda-antes-de-pedir",
+   "obrigatorio": true,
+   "nivel": "Aprendiz",
+   "titulo": "Entenda o que a IA faz por trás antes de pedir",
+   "ruim": {
+    "texto": "Faz o site da minha clínica, do jeito que eu te expliquei semana passada.",
+    "resultado": "A IA não lembra da semana passada. Ela preenche o que falta com palpite e entrega um site genérico, com serviço e preço inventados."
+   },
+   "bom": {
+    "texto": "Quero uma landing page para a minha clínica de fisioterapia. Público: [quem]. Serviços e preços: [lista]. WhatsApp: [número]. Vai ser em HTML, CSS e JavaScript num arquivo só, para eu publicar no Netlify. Se faltar algum dado, me pergunte antes; não invente. Antes de escrever, me diga em 5 linhas o que vai fazer.",
+    "resultado": "Um arquivo que você abre no navegador e publica arrastando a pasta em app.netlify.com/drop, sem nenhum dado inventado."
+   },
+   "por_que": "Sabendo como ela funciona, você manda o que importa, pede para ela perguntar em vez de inventar e percebe na hora quando ela foi para o lado errado.",
+   "copiar": true,
+   "por_tras": [
+    "Ela prevê o texto mais provável a partir do que está na conversa. Não consulta a sua empresa.",
+    "Ela não lembra de outras conversas. O que não está na conversa, não existe para ela.",
+    "Ela lê até um limite. Conversa longa demais faz ela esquecer o começo.",
+    "Quando falta dado, ela chuta com confiança. Por isso você pede para ela perguntar."
+   ]
+  },
+  {
+   "id": "contexto-demais",
+   "obrigatorio": true,
+   "nivel": "Praticante",
+   "titulo": "Contexto demais faz a IA inventar",
+   "ruim": {
+    "texto": "[anexa o PDF de 60 páginas da empresa, 3 planilhas e a conversa inteira do WhatsApp] Com base nisso, faz a proposta para o cliente.",
+    "resultado": "A proposta mistura preço antigo com serviço que você nem oferece mais."
+   },
+   "bom": {
+    "texto": "Use só a tabela de preços de dezembro (anexo, página 3) e as 3 últimas mensagens do cliente, coladas abaixo. Monte a proposta com serviço, prazo e valor. Se faltar alguma informação, pergunte em vez de completar.",
+    "resultado": "Uma proposta com os preços certos e uma pergunta sobre o prazo que o cliente não disse."
+   },
+   "por_que": "Quanto mais coisa sem relação na conversa, mais a IA mistura e completa com o que parece provável. Mande só o que a tarefa usa.",
+   "copiar": true
+  },
+  {
+   "id": "pular-etapa-loop",
+   "obrigatorio": true,
+   "nivel": "Praticante",
+   "titulo": "Pular etapas vira loop infinito",
+   "ruim": {
+    "texto": "Faz o sistema da clínica completo: agenda, login, pagamento no Pix e lembrete no WhatsApp.",
+    "resultado": "Vem tudo junto, algo quebra, você pede \"arruma\", quebra outra coisa. Três horas depois, nada funciona."
+   },
+   "bom": {
+    "texto": "Etapa 1, só ela: a agenda funcionando com dados de exemplo. Pronto quer dizer: eu consigo marcar e desmarcar um horário na tela. Pare aí e me mostre o print. A etapa 2 só começa depois.",
+    "resultado": "Uma agenda que funciona. Se der erro, você sabe que está nela, e não em quatro lugares."
+   },
+   "por_que": "Uma etapa por vez, com o que precisa estar pronto para passar, deixa cada erro pequeno e fácil de achar.",
+   "copiar": true
+  },
+  {
+   "id": "plano-antes-do-codigo",
+   "nivel": "Praticante",
+   "titulo": "Peça o plano antes do código",
+   "ruim": {
+    "texto": "Conecta o meu site no banco de dados.",
+    "resultado": "O agente muda 12 arquivos, cria tabela, mexe na senha, e você aceita tudo sem saber o que foi feito."
+   },
+   "bom": {
+    "texto": "Quero salvar os pedidos do formulário no Supabase. Antes de mexer: liste os arquivos que você vai criar ou mudar, o que cada mudança faz e o que pode quebrar. Não escreva código ainda.",
+    "resultado": "Um plano de 6 linhas. Você vê que ele ia colocar a chave secreta no navegador e corrige antes."
+   },
+   "por_que": "Corrigir um plano leva 1 minuto. Corrigir 300 linhas de código leva uma tarde.",
+   "copiar": true
+  },
+  {
+   "id": "exemplo-de-formato",
+   "nivel": "Aprendiz",
+   "titulo": "Mostre um exemplo do formato que você quer",
+   "ruim": {
+    "texto": "Organiza esses gastos para mim. [cola o extrato]",
+    "resultado": "Vem um texto corrido, cada mês num formato diferente."
+   },
+   "bom": {
+    "texto": "Organize os gastos numa tabela igual a esta:\n| Data | Descrição | Categoria | Valor |\n| 03/12 | iFood | Alimentação | R$ 42,90 |\nCategorias, só estas: Alimentação, Transporte, Casa, Outros. No fim, o total de cada categoria.",
+    "resultado": "Uma tabela que você cola direto na planilha, com os totais certos."
+   },
+   "por_que": "Uma linha de exemplo explica mais que três parágrafos descrevendo o que você quer.",
+   "copiar": true
+  },
+  {
+   "id": "uma-tarefa-por-conversa",
+   "nivel": "Praticante",
+   "titulo": "Uma tarefa por conversa",
+   "ruim": {
+    "texto": "Na mesma conversa de 2 horas: o post de ontem, a planilha de hoje, o código do site e agora a resposta para um cliente.",
+    "resultado": "A resposta ao cliente sai com o tom do post e cita um preço da planilha."
+   },
+   "bom": {
+    "texto": "Conversa nova, começando assim: \"Contexto: loja de roupa feminina em Goiânia, público de 25 a 45 anos. Tarefa de hoje: 5 respostas curtas para perguntas sobre troca e devolução.\"",
+    "resultado": "5 respostas no tom da loja, sem resto de outra tarefa."
+   },
+   "por_que": "Conversa longa enche a memória da IA e ela começa a esquecer ou misturar o começo.",
+   "copiar": true
+  },
+  {
+   "id": "peca-a-prova",
+   "nivel": "Praticante",
+   "titulo": "Peça o print ou o link, não o \"pronto\"",
+   "ruim": {
+    "texto": "Ficou pronto?\n— Sim! Está tudo funcionando.",
+    "resultado": "Você publica. O formulário não envia nada."
+   },
+   "bom": {
+    "texto": "Me mostre a prova: o link publicado, o print da tela no celular e o resultado do teste de envio do formulário. Se não conseguiu testar alguma coisa, diga o que ficou sem testar.",
+    "resultado": "Você vê que o envio não foi testado, testa e acha o erro antes do cliente."
+   },
+   "por_que": "A IA diz \"pronto\" com a mesma confiança quando acertou e quando errou. A prova é o que separa um do outro.",
+   "copiar": true
+  },
+  {
+   "id": "revise-antes-de-publicar",
+   "nivel": "Aprendiz",
+   "titulo": "Confira números, nomes e promessas antes de publicar",
+   "ruim": {
+    "texto": "Copia o texto da IA e posta direto.",
+    "resultado": "Vai ao ar \"[NOME DA EMPRESA]\" no meio da legenda e o preço do mês passado."
+   },
+   "bom": {
+    "texto": "Antes de postar: \"Liste todos os números, nomes, datas e promessas que aparecem neste texto.\" Confira cada item da lista com a sua tabela.",
+    "resultado": "Em 1 minuto você acha o preço errado e o colchete esquecido."
+   },
+   "por_que": "A IA erra com cara de certa. Quem responde pelo que vai ao ar é você.",
+   "copiar": true
+  },
+  {
+   "id": "corrija-com-o-erro",
+   "nivel": "Profissional",
+   "titulo": "Errou? Corrija uma vez, com o erro na mão",
+   "ruim": {
+    "texto": "não funcionou, arruma\nnão funcionou ainda\narruma de novo",
+    "resultado": "A cada \"arruma\" a IA chuta uma causa diferente e mexe em coisa que estava boa."
+   },
+   "bom": {
+    "texto": "O botão \"Agendar\" dá este erro no console: [cole o erro]. Acontece quando clico sem escolher um horário. Corrija só isso, sem mexer no resto, e me diga como eu confiro. Se não resolver, me diga o que mais você precisa ver.",
+    "resultado": "Uma correção pequena, no lugar certo, com o teste para conferir."
+   },
+   "por_que": "Com a mensagem de erro e o passo que causa, a IA acha a causa. Se a segunda tentativa falhar, mude a abordagem em vez de insistir.",
+   "copiar": true
+  },
+  {
+   "id": "criterio-de-pronto",
+   "nivel": "Profissional",
+   "titulo": "Diga o que é \"pronto\" antes de começar",
+   "ruim": {
+    "texto": "Melhora essa página.",
+    "resultado": "Muda a cor, troca o título que estava bom e acrescenta uma seção que você não pediu."
+   },
+   "bom": {
+    "texto": "Pronto quer dizer: abre em menos de 2 segundos no celular, o botão do WhatsApp aparece sem rolar a tela e o título diz o preço. Mude só o que for preciso para isso e me diga o que mudou.",
+    "resultado": "Três mudanças, todas medidas. O resto da página fica igual."
+   },
+   "por_que": "Sem critério, a IA melhora para sempre, ou mexe no que já funcionava.",
+   "copiar": true
+  },
+  {
+   "id": "regras-num-arquivo",
+   "nivel": "Profissional",
+   "titulo": "Guarde as regras num arquivo, não na sua cabeça",
+   "ruim": {
+    "texto": "Explicar de novo, em toda conversa, o que a empresa faz, o tom, os preços e o que nunca dizer.",
+    "resultado": "Um dia você esquece de falar do preço novo e a IA usa o antigo."
+   },
+   "bom": {
+    "texto": "Crie um Projeto no Claude (ou um CLAUDE.md no Claude Code) com 4 blocos: o que a empresa faz, o tom de voz, a tabela de preços atual e a lista \"nunca faça\". Toda conversa começa lendo isso.",
+    "resultado": "Cada conversa já começa sabendo o preço atual. Mudou o preço, você muda num lugar só."
+   },
+   "por_que": "A IA não lembra das conversas antigas. O arquivo lembra por ela.",
+   "copiar": false
+  },
+  {
+   "id": "automatize-o-que-repete",
+   "nivel": "Profissional",
+   "titulo": "Só automatize o que você já fez à mão 3 vezes",
+   "ruim": {
+    "texto": "Quero automatizar a minha empresa inteira com IA.",
+    "resultado": "Semanas montando fluxos que ninguém sabe se estão certos."
+   },
+   "bom": {
+    "texto": "Fiz o relatório de vendas à mão nas últimas 3 segundas. Os passos foram: 1) baixar a planilha do sistema; 2) somar por vendedor; 3) mandar no grupo. Automatize exatamente isso e me mande o relatório no e-mail toda segunda às 8h.",
+    "resultado": "Um fluxo que você sabe conferir, porque conhece o resultado certo."
+   },
+   "por_que": "Se você nunca fez à mão, não sabe dizer se o automático está certo.",
+   "copiar": true
+  },
+  {
+   "id": "pergunte-o-que-falta",
+   "nivel": "Aprendiz",
+   "titulo": "Peça para a IA perguntar o que falta",
+   "ruim": {
+    "texto": "Faz uma proposta de site para um salão.",
+    "resultado": "Vem uma proposta com preço, prazo e escopo inventados."
+   },
+   "bom": {
+    "texto": "Vou fazer uma proposta de site para um salão de beleza. Antes de escrever, me faça até 5 perguntas sobre o que você precisa saber. Depois escreva a proposta só com as minhas respostas.",
+    "resultado": "5 perguntas boas (páginas, prazo, quem faz as fotos, domínio, preço) e uma proposta sem nada inventado."
+   },
+   "por_que": "Você não precisa saber tudo o que dizer. A IA sabe o que falta, se você pedir para ela perguntar.",
+   "copiar": true
+  }
+ ]
+}

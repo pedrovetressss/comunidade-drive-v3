@@ -1,0 +1,212 @@
+{
+ "versao": "v3",
+ "titulo": "Seu nível",
+ "intro": "Seu nível sobe com o que você faz, não com pontos. Cada etapa termina numa entrega: um link ou um print e 3 linhas sobre o que você fez.",
+ "niveis": [
+  {
+   "n": 1,
+   "nome": "Aprendiz",
+   "frase": "Você está começando a usar IA nas suas tarefas.",
+   "escopo": "Você",
+   "entregas_acumuladas": 0,
+   "entregas_no_nivel": 0,
+   "tipo_exigido": null,
+   "exemplos": [],
+   "abre": [
+    "Fase 1 do Mapa de Engenharia de IA: Fundamentos"
+   ],
+   "capa": "assets/midia/capas/niveis/nivel-1.webp"
+  },
+  {
+   "n": 2,
+   "nome": "Praticante",
+   "frase": "A IA já faz parte do seu trabalho toda semana.",
+   "escopo": "Sua rotina",
+   "entregas_acumuladas": 2,
+   "entregas_no_nivel": 2,
+   "tipo_exigido": "qualquer",
+   "exemplos": [
+    "Uma mensagem de cliente reescrita com IA, com o antes e o depois",
+    "Uma planilha de gastos montada com IA a partir de um extrato",
+    "O resumo de uma reunião ou de um áudio longo"
+   ],
+   "abre": [
+    "Fase 2 do Mapa de Engenharia de IA: Busca em documentos (RAG)",
+    "Fase 3: Agentes"
+   ],
+   "capa": "assets/midia/capas/niveis/nivel-2.webp"
+  },
+  {
+   "n": 3,
+   "nome": "Profissional",
+   "frase": "Uma tarefa sua roda sozinha com IA.",
+   "escopo": "Um processo ou um cliente",
+   "entregas_acumuladas": 5,
+   "entregas_no_nivel": 3,
+   "tipo_exigido": "roda_sozinho",
+   "exemplos": [
+    "Uma resposta automática no WhatsApp que atende fora do horário",
+    "Um fluxo no n8n com o histórico de execuções aparecendo",
+    "Um relatório que chega sozinho no seu e-mail toda segunda"
+   ],
+   "abre": [
+    "Fase 4: Avaliação e segurança",
+    "Fase 5: Produção"
+   ],
+   "capa": "assets/midia/capas/niveis/nivel-3.webp"
+  },
+  {
+   "n": 4,
+   "nome": "Especialista",
+   "frase": "Outras pessoas usam um sistema de IA que você fez.",
+   "escopo": "Cliente, equipe",
+   "entregas_acumuladas": 9,
+   "entregas_no_nivel": 4,
+   "tipo_exigido": "outra_pessoa_usa",
+   "exemplos": [
+    "O link de algo que um amigo ou colega usa",
+    "A página de um cliente no ar",
+    "O print de alguém agradecendo pelo que você fez"
+   ],
+   "abre": [
+    "Fase 6: Fronteira e portfólio",
+    "Fase 7: Entrevista e carreira (opcional)"
+   ],
+   "capa": "assets/midia/capas/niveis/nivel-4.webp"
+  },
+  {
+   "n": 5,
+   "nome": "Referência",
+   "frase": "Outras pessoas aprendem com você ou pagam pelo que você faz com IA.",
+   "escopo": "Um negócio ou uma comunidade",
+   "entregas_acumuladas": 13,
+   "entregas_no_nivel": 4,
+   "tipo_exigido": "ensinar",
+   "exemplos": [
+    "Uma dica ou um guia curto publicado na comunidade",
+    "O print de alguém que você ajudou a resolver um problema",
+    "Alguém que você ensinou fez a primeira entrega"
+   ],
+   "abre": [],
+   "capa": "assets/midia/capas/niveis/nivel-5.webp"
+  }
+ ],
+ "tipos_de_entrega": [
+  {
+   "id": "qualquer",
+   "nome": "Qualquer entrega",
+   "pergunta": null
+  },
+  {
+   "id": "roda_sozinho",
+   "nome": "Algo que roda sem você apertar botão",
+   "pergunta": "Isso roda sozinho, sem você apertar um botão?"
+  },
+  {
+   "id": "outra_pessoa_usa",
+   "nome": "Algo que outra pessoa usa",
+   "pergunta": "Outra pessoa usa isso?"
+  },
+  {
+   "id": "ensinar",
+   "nome": "Ensinar ou ajudar alguém",
+   "pergunta": "Você ensinou ou ajudou alguém com isso?"
+  }
+ ],
+ "regra_de_subida": "Sobe quando a contagem de entregas chega ao acumulado do nível e pelo menos uma entrega desde o nível anterior é do tipo pedido. A conta é feita no servidor (função registrar_entrega).",
+ "entrega": {
+  "titulo": "Sua entrega",
+  "campos": [
+   {
+    "id": "link",
+    "rotulo": "Link do que você fez",
+    "ajuda": "Página no ar, planilha compartilhada, post, fluxo. Pode ser só o print."
+   },
+   {
+    "id": "print",
+    "rotulo": "Ou um print",
+    "ajuda": "PNG ou JPG, até 5 MB."
+   },
+   {
+    "id": "fiz",
+    "rotulo": "O que eu fiz",
+    "ajuda": "1 linha. Ex.: montei a planilha de gastos do mês."
+   },
+   {
+    "id": "ia_fez",
+    "rotulo": "O que a IA fez",
+    "ajuda": "1 linha. Ex.: separou os gastos por categoria a partir do extrato."
+   },
+   {
+    "id": "conferi",
+    "rotulo": "O que eu conferi",
+    "ajuda": "1 linha. Ex.: somei a coluna e bateu com o extrato."
+   }
+  ],
+  "minimo": "Link ou print, e as 3 linhas preenchidas.",
+  "mensagens": {
+   "aceita": "Entrega registrada. Próximo passo: {proxima_etapa}.",
+   "subiu": "Você agora é {nivel}. {frase}",
+   "vazia": "Falta o link ou o print, e as 3 linhas. É o mínimo para registrar.",
+   "repetida": "Você já registrou essa entrega. Mande outra coisa que você fez."
+  }
+ },
+ "subiu_de_nivel": {
+  "titulo": "Você agora é {nivel}",
+  "linhas": [
+   "A entrega que fechou o nível: {entrega}",
+   "O que abriu: {abre}"
+  ],
+  "acao": "Continuar",
+  "capa": "{capa do nível novo: niveis[].capa}"
+ },
+ "sequencia": {
+  "rotulo": "{n} dias seguidos",
+  "ajuda": "Conta os dias em que você conclui uma etapa, um guia ou um projeto, ou registra uma entrega. A cada 7 dias seguidos você ganha 1 escudo (até 2), que cobre um dia perdido. Não muda o seu nível.",
+  "detalhes": "conquistas.json › sequencia"
+ },
+ "portfolio": {
+  "titulo": "O que eu já fiz",
+  "vazio": "Suas entregas aparecem aqui. A primeira cabe em 20 minutos.",
+  "acao_vazio": "Fazer a etapa 1 do Comece aqui"
+ },
+ "certificado": {
+  "titulo": "Certificado de nível",
+  "texto": "Mostra o seu nível e as entregas que o justificam, com os links. Disponível no Pro.",
+  "pro": true
+ },
+ "de_onde_vem": {
+  "titulo": "De onde vêm esses níveis",
+  "texto": "Empresas como Dropbox, CircleCI e Zapier descrevem a carreira pelo tamanho do impacto: primeiro o seu trabalho, depois um processo, depois outras pessoas. Usamos a mesma escada para o uso de IA. Não usamos pontos porque eles medem tempo de tela, não o que você consegue fazer."
+ },
+ "migracao_v2": [
+  {
+   "de": "nivel_ia = Básico ou vazio",
+   "para": 1
+  },
+  {
+   "de": "nivel_ia = Pleno ou Avançado",
+   "para": 2
+  },
+  {
+   "de": "missão com evidência (progress.evidencia)",
+   "para": "vira entrega"
+  },
+  {
+   "de": "xp",
+   "para": "fica no banco, sem aparecer em lugar nenhum da v3"
+  },
+  {
+   "de": "badges, streak, melhor_streak, escudos",
+   "para": "continuam valendo: a sequência e o escudo aparecem na v3; das badges antigas, só as de sequência (mesmo id). As outras ficam no banco para a v1 e a v2"
+  }
+ ],
+ "admin": {
+  "ver_como": "Ver como nível",
+  "nota": "A conta de admin vê tudo liberado e pode simular cada nível. O nível real dela começa no 1, como o de todo mundo."
+ },
+ "conquistas": {
+  "onde": "conquistas.json",
+  "linha": "Badges, ranking e dias seguidos contam entregas, etapas, mapas, sequência e ajuda. Nunca pontos."
+ }
+}

@@ -1,0 +1,220 @@
+/* =====================================================================
+   Método DRIVE · Design tokens (fonte única da identidade visual)
+   Extraídos por engenharia reversa da LP https://pedrovetressss.github.io/metododrivev3/
+   Código-fonte: pedrovetressss/metododrivev3 (commit 990ab34) + estilos computados
+   no Chrome em 1440px e 390px. Valores EXATOS, nenhum aproximado.
+   Regra: nenhuma cor, fonte, raio ou sombra fora deste arquivo.
+   ===================================================================== */
+
+:root {
+  /* ---------- Cores de marca (:root da LP) ---------- */
+  --drive-roxo: #500397;          /* primária: hero, CTA final, botão do formulário, marcadores */
+  --drive-noite: #26004F;         /* texto padrão, seção DRIVE, rodapé, card do fundador */
+  --drive-lilas: #C9A8FF;         /* acento suave: letras do DRIVE, linhas, bordas tracejadas */
+  --drive-gelo: #F6F1FF;          /* fundo de seção clara e do card de formulário */
+  --drive-sol: #dfff3f;           /* acento de ação: botões, tags, números, foco */
+  --drive-branco: #fff;
+
+  /* ---------- Cores derivadas usadas na LP ---------- */
+  --drive-sol-hover: #ecff8a;     /* .sol:hover */
+  --drive-texto-sobre-roxo: #EADDFF;   /* parágrafos no hero, nos cards roxos e no CTA */
+  --drive-texto-sobre-noite: #D9C6FF;  /* parágrafos na seção DRIVE e no rodapé; borda de input */
+  --drive-texto-card-founder: #E3D3FF;
+  --drive-borda-input: #D9C6FF;
+  --drive-tela: #1b0039;          /* fundo de telas/mockups */
+  --drive-violeta-claro: #8a5cf0;
+  --drive-violeta: #7b3fe0;       /* card flutuante tipo A */
+  --drive-violeta-medio: #7a2bd6;
+  --drive-violeta-vivo: #a45cf0;
+  --drive-violeta-barra: #8b3df0;
+  --drive-passo-circulo: #3a0e6e; /* círculo da letra DRIVE apagado */
+  --drive-tinta-6: rgba(255,255,255,.06);
+  --drive-tinta-8: rgba(255,255,255,.08);
+  --drive-tinta-12: rgba(255,255,255,.12);
+  --drive-tinta-fc-e: #ffffff1f;  /* card flutuante tipo E (vidro) */
+  --drive-borda-fc-e: #ffffff44;
+  --drive-borda-fc-c: #ffffff22;
+  --drive-linha-rodape: rgba(255,255,255,.12);
+  --drive-linha-passo: rgba(201,168,255,.35);
+  --drive-linha-tracejada: #C9A8FF66;
+  --drive-hover-passo: rgba(255,255,255,.045);
+  --drive-etiqueta-escura: #00000030; /* fundo do <small> nos cards flutuantes escuros */
+  --drive-etiqueta-clara: #26004F1f;  /* fundo do <small> nos cards flutuantes claros */
+  --drive-sobreposicao-roxo: #26004Fd9;
+  --drive-texto-mockup: rgba(255,255,255,.85);
+
+  /* ---------- Gradientes ---------- */
+  --drive-grad-hero: radial-gradient(55% 70% at 76% 24%,rgba(201,168,255,.34),transparent 58%),radial-gradient(42% 55% at 18% 82%,rgba(138,92,240,.22),transparent 62%),linear-gradient(135deg,#500397 0%,#6812b5 55%,#3a0675 100%);
+  --drive-grad-hero-mobile: radial-gradient(70% 48% at 80% 18%,rgba(201,168,255,.28),transparent 62%),linear-gradient(155deg,#6812b5 0%,#500397 58%,#39066f 100%);
+  --drive-grad-hero-brilho: linear-gradient(115deg,transparent 0 48%,rgba(255,255,255,.025) 48% 49%,transparent 49% 100%);
+  --drive-grad-card: radial-gradient(120% 100% at 0% 0%,#6a1fc9 0,#46098a 48%,#2a0657 100%);
+  --drive-grad-card-alt: radial-gradient(120% 100% at 100% 0%,#8a5cf0 0,#5a30c8 45%,#34107a 100%);
+  --drive-grad-cena: radial-gradient(90% 70% at 50% 55%,#5a14ab 0,#2a0657 45%,#14002b 100%);
+  --drive-grad-listra-clara: repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px);
+  --drive-grad-listra-roxa: repeating-linear-gradient(135deg,rgba(80,3,151,.07) 0 14px,transparent 14px 28px);
+  --drive-grad-listra-noite: repeating-linear-gradient(135deg,rgba(38,0,79,.07) 0 14px,transparent 14px 28px);
+  --drive-grad-mockup-claro: linear-gradient(145deg,#E6D6FF,#CDB0FF);
+  --drive-grad-mockup-escuro: linear-gradient(145deg,#26004F,#500397);
+  --drive-grad-mockup-vivo: linear-gradient(145deg,#6a14c4,#3a0275);
+  --drive-grad-arte: linear-gradient(160deg,#7a2bd6,#2a0057);
+  --drive-grad-barra: linear-gradient(90deg,#8b3df0,#dfff3f);
+  --drive-grad-barra-grafico: linear-gradient(#C9A8FF,#7a2bd6);
+  --drive-grad-avatar: linear-gradient(135deg,#C9A8FF,#500397);
+  --drive-grad-trilho: linear-gradient(#dfff3f,#ecff8a);
+  --drive-grad-trilho-apagado: repeating-linear-gradient(#C9A8FF66 0 6px,transparent 6px 14px);
+
+  /* ---------- Tipografia ---------- */
+  --drive-font-display: 'Bricolage Grotesque','Arial Black',sans-serif; /* títulos 800 */
+  --drive-font-body: 'DM Sans',system-ui,sans-serif;                     /* corpo 400/500/700 */
+  --drive-font-codigo: ui-monospace,'Cascadia Mono',Consolas,monospace;  /* complemento da comunidade: blocos de código dos guias (a LP não tem código) */
+  --drive-font-url: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap';
+  --drive-root-size: clamp(16px,.55vw + 9px,20px);  /* html{font-size} */
+  --drive-body-size: 1.125rem;      /* ≤900px: 16px */
+  --drive-body-size-mobile: 16px;
+  --drive-body-lh: 1.6;
+  --drive-h1: clamp(2.6rem,5.4vw,6rem);
+  --drive-h1-mobile: clamp(2.25rem,10vw,2.75rem);
+  --drive-h2: clamp(2rem,4.4vw,3.4rem);
+  --drive-h2-mobile: clamp(1.75rem,7.5vw,2rem);
+  --drive-h3: 1.4rem;
+  --drive-h3-mobile: 1.25rem;
+  --drive-h3-passo: clamp(1.4rem,1.7vw,2rem);
+  --drive-h3-form: clamp(1.8rem,2.2vw,2.6rem);
+  --drive-h3-founder: clamp(2.6rem,4.2vw,4.6rem);
+  --drive-titulo-lh: 1.02;
+  --drive-h2-lh-mobile: 1.06;
+  --drive-h2-lh: 1.02;              /* ≤900px: 1.06 */
+  --drive-texto-secao-lh: 1.6;      /* ≤900px: 1.55 */
+  --drive-input-size: 1rem;         /* .diag input */
+  --drive-botao-pad: 16px 28px;     /* botões do hero ≤900px: 14px 10px */
+  --drive-botao-size: inherit;      /* botões do hero ≤900px: .9rem, line-height 1.2 */
+  --drive-botao-lh: inherit;
+  --drive-h3-lh: 1.15;
+  --drive-titulo-ls: -.02em;
+  --drive-lead: 1.25rem;            /* .hero p · ≤900px: .95rem/1.55 */
+  --drive-lead-mobile: .95rem;
+  --drive-texto-secao: 1.2rem;      /* .f p, .f li · ≤900px: .95rem */
+  --drive-texto-secao-lh-mobile: 1.55;
+  --drive-texto-pequeno: .95rem;
+  --drive-texto-legenda: .78rem;
+  --drive-texto-faq: clamp(1.3rem,1.6vw,1.8rem);
+  --drive-eyebrow-size: .8rem;
+  --drive-eyebrow-ls: .14em;
+  --drive-tag-size: .9rem;
+  --drive-tag-ls: .06em;
+  --drive-numero-passo: clamp(3.4rem,4vw,5rem);
+  --drive-peso-regular: 400;
+  --drive-peso-medio: 500;
+  --drive-peso-forte: 700;
+  --drive-peso-display: 800;
+
+  /* ---------- Layout e espaçamento ---------- */
+  --drive-container: 1760px;
+  --drive-container-pad: clamp(20px,4.5vw,96px);
+  --drive-container-card: min(1560px,calc(100% - 2*clamp(14px,3vw,56px)));
+  --drive-container-faq: 1240px;
+  --drive-container-founder: 1500px;
+  --drive-secao-card-pad: clamp(22px,3vw,46px);   /* .f (respiro em volta do card de seção) */
+  --drive-secao-pad: clamp(80px,9vw,140px);        /* .drive, .prova */
+  --drive-secao-cta-pad: clamp(88px,9vw,130px);
+  --drive-hero-pad: 150px 0 110px;                 /* ≤900px: 120px no topo */
+  --drive-card-pad: clamp(24px,4.2vw,84px);         /* ≤900px: 24px 18px */
+  --drive-card-pad-mobile: 24px 18px;
+  --drive-card-gap: clamp(48px,6vw,110px);
+  --drive-form-pad: 56px 30px 30px;
+  --drive-founder-pad: clamp(32px,4vw,80px);
+  --drive-gap-lista: 12px;
+  --drive-gap-trio: 28px;
+  --drive-gap-mosaico: clamp(8px,1vw,16px);
+  --drive-nav-altura: 84px;
+  --drive-bp-xs: 380px;
+  --drive-bp-sm: 520px;
+  --drive-bp-md: 700px;
+  --drive-bp-lg: 900px;   /* o grande corte mobile/desktop da LP (≤900 / ≥901) */
+
+  /* ---------- Raios ---------- */
+  --drive-raio-pilula: 999px;
+  --drive-raio-secao: clamp(34px,5.4vw,104px);   /* card de seção .f .w · ≤900px: 34px */
+  --drive-raio-secao-mobile: 34px;
+  --drive-raio-founder: clamp(34px,5vw,96px);
+  --drive-raio-cena: clamp(28px,4.2vw,78px);     /* ≤900px: 24–28px */
+  --drive-raio-form: clamp(28px,4vw,64px);       /* ≤900px: 28px */
+  --drive-raio-midia: clamp(26px,3.4vw,56px);    /* cards da prova */
+  --drive-raio-arte: clamp(16px,2vw,30px);       /* fotos do mosaico */
+  --drive-raio-flutuante: clamp(18px,1.7vw,28px);/* cards flutuantes · ≤900px: 20px */
+  --drive-raio-input: 12px;
+  --drive-raio-tela: 16px;
+  --drive-raio-kpi: 10px;
+  --drive-raio-barra: 999px;
+  --drive-corte: polygon(0 40px,40px 0,100% 0,100% 100%,0 100%); /* canto chanfrado de assinatura */
+  --drive-corte-pequeno: polygon(0 22px,22px 0,100% 0,100% 100%,0 100%);
+  --drive-corte-cta: polygon(0 60px,100% 0,100% 100%,0 100%);    /* topo inclinado do CTA */
+  --drive-corte-hero-base: polygon(0 100%,100% 100%,100% 0);
+
+  /* ---------- Sombras e anéis ---------- */
+  --drive-sombra-secao: 0 40px 80px #26004f33;
+  --drive-anel-form: 0 0 0 clamp(8px,1.1vw,20px) #ffffff2e;
+  --drive-anel-founder: 0 0 0 clamp(8px,1.1vw,20px) #26004f14;
+  --drive-anel-cena: 0 0 0 clamp(8px,1.1vw,20px) #C9A8FF38,0 26px 50px #0005;
+  --drive-sombra-flutuante: 0 10px 24px #0004;
+  --drive-sombra-sticker: drop-shadow(0 24px 40px rgba(0,0,0,.45));
+  --drive-sombra-icone3d: drop-shadow(0 8px 14px #0006);
+  --drive-sombra-adesivo: drop-shadow(0 12px 18px #0008);
+  --drive-brilho-sol: 0 0 0 8px #dfff3f22,0 0 24px #dfff3f66;
+  --drive-brilho-trilho: 0 0 12px #dfff3f88;
+  --drive-foco: 3px solid #dfff3f;
+  --drive-foco-offset: 3px;
+
+  /* ---------- Movimento ---------- */
+  --drive-ease: cubic-bezier(.2,.7,.2,1);        /* entradas (sobe, entra, reveal) */
+  --drive-ease-mola: cubic-bezier(.3,1.6,.5,1);  /* pop, ícones 3D */
+  --drive-ease-mola-forte: cubic-bezier(.3,1.7,.5,1); /* número do passo */
+  --drive-ease-suave: cubic-bezier(.2,.8,.2,1);  /* barras de progresso */
+  --drive-dur-botao: .15s;
+  --drive-dur-rapida: .2s;
+  --drive-dur-reveal: .45s;
+  --drive-dur-media: .5s;
+  --drive-dur-entrada: .8s;
+  --drive-dur-barra: .9s;
+  --drive-dur-flutuar: 6s;
+  --drive-dur-bob: 5s;
+  --drive-hover-sobe: translateY(-2px);
+}
+
+/* Breakpoint principal da LP: abaixo de 900px os tokens responsivos assumem o valor mobile */
+@media (max-width: 900px) {
+  :root {
+    --drive-body-size: var(--drive-body-size-mobile);
+    --drive-h1: var(--drive-h1-mobile);
+    --drive-h2: var(--drive-h2-mobile);
+    --drive-h3: var(--drive-h3-mobile);
+    --drive-lead: var(--drive-lead-mobile);
+    --drive-texto-secao: .95rem;
+    --drive-h2-lh: var(--drive-h2-lh-mobile);
+    --drive-texto-secao-lh: var(--drive-texto-secao-lh-mobile);
+    --drive-botao-pad: 14px 10px;
+    --drive-botao-size: .9rem;
+    --drive-botao-lh: 1.2;
+    --drive-raio-secao: var(--drive-raio-secao-mobile);
+    --drive-raio-founder: 34px;
+    --drive-raio-cena: 28px;
+    --drive-raio-form: 28px;
+    --drive-raio-midia: 26px;
+    --drive-raio-flutuante: 20px;
+    --drive-card-pad: var(--drive-card-pad-mobile);
+    --drive-card-gap: 40px;
+    --drive-hero-pad: 120px 0 110px;
+    --drive-anel-form: 0 0 0 8px #ffffff2e;
+    --drive-anel-founder: 0 0 0 8px #26004f14;
+    --drive-anel-cena: 0 0 0 8px #C9A8FF38,0 18px 36px #0005;
+    --drive-grad-hero: var(--drive-grad-hero-mobile);
+  }
+}
+
+@keyframes drive-sobe { from { opacity: 0; transform: translateY(28px) } }
+@keyframes drive-entra { from { opacity: 0; transform: translateX(40px) rotate(2deg) } }
+@keyframes drive-flut { 50% { transform: rotate(-3deg) translateY(-10px) } }
+@keyframes drive-bob { 50% { translate: 0 -10px } }
+@keyframes drive-pop { from { transform: scale(.3); opacity: 0 } }
+@keyframes drive-num { from { transform: scale(.4); opacity: 0 } }
+@keyframes drive-preenche { to { transform: scaleY(1) } }

@@ -1,0 +1,117 @@
+// Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
+import { MARCA } from '../marca.js';
+import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js';
+import * as C from '../conta.js';
+import * as D from '../dados.js';
+import { render } from '../app.js';
+import { linhaNivel } from './nivel.js';
+import './planos.js'; // botão do pacote de prompts
+
+const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
+  <div class="senha-campo"><input type="password" id="${id}" autocomplete="new-password" minlength="8">
+  <button type="button" data-mostrar="${id}" aria-label="Mostrar a senha">${ic('eye')}</button></div></div>`;
+
+export async function perfil() {
+  const p = C.E.perfil || {};
+  const vis = C.visitante();
+  const email = C.E.usuario?.email || '';
+  return {
+    titulo: 'Perfil',
+    classe: 'estreito',
+    html: `<header class="cab"><h1>Perfil</h1><p>${vis ? 'Você está explorando sem conta. Crie a sua para não perder o que já fez.' : 'Seus dados, o tema, a senha e o plano.'}</p></header>
+      ${C.admin() ? `<p class="card pad">${ic('key-round', 'p')} <b>Conta de administrador.</b> Tudo liberado e sem limite. O nível real começa no 1, como o de todo mundo; use "Ver como" no topo para simular outro.</p>` : ''}
+      ${vis ? `<section class="secao card pad"><h2>Criar a sua conta</h2><p class="mudo">O que você fez até aqui continua na conta nova.</p>
+        <form id="f-conta" novalidate style="display:grid;gap:14px;margin-top:12px">
+          <div class="campo"><label for="c-nome">Como quer ser chamado</label><input type="text" id="c-nome" maxlength="60" autocomplete="name"></div>
+          <div class="campo"><label for="c-email">E-mail</label><input type="email" id="c-email" autocomplete="email"></div>
+          ${senhaCampo('c-senha', 'Senha (mínimo 8 caracteres)')}
+          <p class="erro" role="alert" hidden></p><div class="acoes"><button class="btn acao" type="submit">Criar conta grátis</button></div></form></section>`
+    : `<section class="secao card pad"><h2>Seus dados</h2>
+        <form id="f-nome" novalidate style="display:grid;gap:14px;margin-top:12px">
+          <div class="campo"><label for="p-nome">Nome</label><input type="text" id="p-nome" maxlength="60" value="${esc(p.nome || '')}" autocomplete="name"></div>
+          <div class="campo"><label>E-mail</label><input type="email" value="${esc(email)}" disabled><small>Para trocar o e-mail, fale com o suporte.</small></div>
+          <p class="erro" role="alert" hidden></p><div class="acoes"><button class="btn" type="submit">${ic('check')}Salvar o nome</button></div></form></section>
+      <section class="secao card pad" id="seguranca"><h2>Segurança</h2><p class="mudo">Troque a senha quando quiser. A nova vale no próximo login.</p>
+        <form id="f-senha" novalidate style="display:grid;gap:14px;margin-top:12px">
+          ${senhaCampo('s1', 'Senha nova (mínimo 8 caracteres)')}${senhaCampo('s2', 'Repita a senha nova')}
+          <p class="erro" role="alert" hidden></p><div class="acoes"><button class="btn" type="submit">${ic('key-round')}Trocar a senha</button></div></form></section>`}
+      <section class="secao card pad"><h2>Tema</h2><p class="mudo">Fica salvo neste navegador.</p><div style="margin-top:12px">${temasHTML()}</div></section>
+      <section class="secao card pad" style="display:grid;gap:10px"><h2>Plano</h2>
+        ${C.pro() ? `<p>${C.admin() ? 'Administrador: tudo liberado.' : `<span class="selo-pro">PRO</span> Seu Pro está ligado.`}</p>
+          <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de nível</a></div>`
+        : `<p>Free · ${C.saldo()} de ${C.E.acessos.limite || 3} conteúdos para abrir hoje.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
+      <section class="secao card pad" style="display:grid;gap:10px"><h2>Seu plano de estudo</h2>
+        <p class="mudo">${p.onboarding_ok ? 'Você já respondeu as 5 perguntas. Refaça se o seu objetivo mudou.' : 'Responda as 5 perguntas para ter o seu plano.'}</p>
+        <div class="acoes"><a class="btn" href="#/quiz${p.onboarding_ok ? '/refazer' : ''}">${ic('repeat')}${p.onboarding_ok ? 'Refazer as 5 perguntas' : 'Responder as 5 perguntas'}</a></div></section>
+      <section class="secao card pad" style="display:grid;gap:10px"><h2>Ajuda</h2>
+        <div class="acoes"><a class="btn fantasma" href="${MARCA.whatsapp}" target="_blank" rel="noopener">${ic('message-circle')}Suporte no WhatsApp</a>
+        <a class="btn fantasma" href="${MARCA.diagnostico}" target="_blank" rel="noopener">${ic('external-link')}Diagnóstico gratuito</a></div></section>
+      <section class="secao"><button class="btn fantasma" id="sair">${ic('log-out')}Sair da conta</button></section>`,
+    montar: (el) => {
+      el.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-mostrar]');
+        if (!b) return;
+        const inp = $(`#${b.dataset.mostrar}`, el); const ver = inp.type === 'password';
+        inp.type = ver ? 'text' : 'password'; b.innerHTML = ic(ver ? 'eye-off' : 'eye');
+      });
+      $('#sair', el).onclick = async () => { await C.sair(); location.hash = '#/entrar'; };
+      const form = (id, fn) => $(id, el)?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const f = e.target; const msg = $('.erro', f); const bt = $('button[type=submit]', f);
+        msg.hidden = true; bt.disabled = true;
+        try { await fn(f); } catch (erro) { msg.hidden = false; msg.textContent = erro.message; }
+        bt.disabled = false;
+      });
+      form('#f-nome', async () => { const n = $('#p-nome', el).value.trim(); if (!n) throw new Error('Escreva o seu nome.'); await C.salvarNome(n); toast('Nome salvo.'); render(); });
+      form('#f-senha', async (f) => {
+        const s1 = $('#s1', f).value; const s2 = $('#s2', f).value;
+        if (s1.length < 8) throw new Error('A senha precisa ter pelo menos 8 caracteres.');
+        if (s1 !== s2) throw new Error('As duas senhas estão diferentes.');
+        await C.novaSenha(s1); f.reset(); toast('Senha trocada. Use a nova no próximo login.', 'key-round');
+      });
+      form('#f-conta', async () => {
+        const n = $('#c-nome', el).value.trim(); const em = $('#c-email', el).value.trim(); const s = $('#c-senha', el).value;
+        if (!n || !/.+@.+\..+/.test(em)) throw new Error('Preencha o nome e um e-mail válido.');
+        if (s.length < 8) throw new Error('A senha precisa ter pelo menos 8 caracteres.');
+        await C.criarContaDoVisitante(n, em, s);
+        toast('Conta criada. Se pedirmos confirmação, o link chega no seu e-mail.', 'mail', 7000);
+        await C.recarregar(); render();
+      });
+    },
+  };
+}
+
+// Aba "Você" do celular: o que no desktop fica no grupo "você" e no rodapé do menu
+export async function voce() {
+  const L = await linhaNivel();
+  const nome = C.visitante() ? 'Visitante' : primeiroNome(C.E.perfil?.nome);
+  const item = (href, icone, t, s) => `<a class="card pad" href="${href}" style="display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-decoration:none;color:var(--texto)">${ic(icone, 'g')}<span><b>${t}</b><small class="fraco" style="display:block">${s}</small></span>${ic('chevron-right')}</a>`;
+  return {
+    titulo: 'Você',
+    html: `<header class="cab"><h1>${esc(nome)}</h1><p>Nível ${L.n} · ${esc(L.atual.nome)} · ${esc(L.txt)}</p></header>
+      <div style="display:grid;gap:10px">
+        ${item('#/nivel', 'trending-up', 'Seu nível', 'Entregas, o que abre e o que você já fez')}
+        ${item('#/conquistas', 'trophy', 'Conquistas', 'Badges, dias seguidos e ranking')}
+        ${C.pro() ? '' : item('#/planos', 'credit-card', 'Planos', `Hoje: ${C.saldo()} de ${C.E.acessos.limite || 3} para abrir`)}
+        ${item('#/perfil', 'user', 'Perfil', 'Dados, tema, senha e plano')}
+      </div>
+      <section class="secao card pad"><h2>Tema</h2><div style="margin-top:12px">${temasHTML()}</div></section>`,
+  };
+}
+
+export async function creditos() {
+  const [p, b] = await Promise.all([D.projetos(), D.biblioteca()]);
+  return {
+    titulo: 'Créditos',
+    classe: 'estreito',
+    html: `<header class="cab"><h1>Créditos</h1><p>O que a ${MARCA.nome} usa e de quem é.</p></header>
+      <section class="secao card pad texto-md">
+        <h3>Projetos prontos</h3><p>Código aberto de terceiros. Cada um mantém a licença e o aviso de copyright do autor:</p>
+        <ul>${p.itens.map((x) => `<li>${esc(x.detalhes_tecnicos?.codinome || x.slug)} · ${esc(x.detalhes_tecnicos?.autor || '')} · licença ${esc(x.detalhes_tecnicos?.licenca || 'ver o repositório')} · <a href="${esc(x.detalhes_tecnicos?.repositorio || '#')}" target="_blank" rel="noopener">GitHub</a></li>`).join('')}</ul>
+        <h3>Biblioteca</h3><p>${b.itens.length} ferramentas abertas, cada uma com o link do repositório e a licença na própria página.</p>
+        <h3>Mapa de Engenharia de IA</h3><p>Baseado no AI Engineering Roadmap da CampusX, adaptado para o português.</p>
+        <h3>Ícones e fontes</h3><p>Ícones Lucide (licença ISC). Fontes Bricolage Grotesque e DM Sans (SIL Open Font License), servidas pelo Google Fonts.</p>
+        <h3>Imagens</h3><p>Capas geradas para a ${MARCA.nome}. Prints de projetos e ferramentas vêm dos próprios repositórios.</p>
+      </section>`,
+  };
+}
