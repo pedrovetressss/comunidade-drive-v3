@@ -75,7 +75,7 @@ export function modal(html, { classe = '' } = {}) {
 
 // ---------- Tema (Marca é o padrão; a escolha fica no navegador) ----------
 export const TEMAS = [
-  { id: 'marca', nome: 'Marca', icone: 'palette' },
+  { id: 'marca', nome: 'Drive', icone: 'palette' },
   { id: 'escuro', nome: 'Escuro', icone: 'moon' },
   { id: 'claro', nome: 'Claro', icone: 'sun' },
 ];

@@ -50,7 +50,7 @@ export async function projetos() {
   return {
     titulo: p.titulo,
     html: `<header class="cab"><h1>${esc(p.titulo)}</h1><p>${esc(p.linha)}</p></header>
-      <p class="card pad mudo" style="margin-bottom:20px">${ic('info', 'p')} ${esc(p.como_usar)}</p>
+      <p class="fraco" style="margin:-12px 0 20px;max-width:760px">${esc(p.como_usar)}</p>
       ${filtrosHTML('Filtrar por nível', niveisP, (f) => (f === 'Todos' ? p.itens.length : p.itens.filter((x) => x.nivel === f).length))}
       <div class="grade">${p.itens.map((x) => `<div data-grupo="${esc(x.nivel)}">${F.card({
         href: `#/projetos/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.o_que_faz,
@@ -86,15 +86,16 @@ export async function projeto(slug) {
         <p><b>Quem usa:</b> ${p.quem_usa.map(esc).join(', ')}.</p>
         <p><b>O que você ganha:</b> ${esc(p.ganho)}${p.renda?.link ? ` <a href="${p.renda.link}">Ver em Renda com IA: ${esc(p.renda.nome)}</a>` : ''}</p>${galeria}`, 'O que faz por você')}
       ${F.bloco('prompt_pronto', fechado ? F.porta('projeto', p.slug) : `<p class="mudo">${esc(todos.como_usar)}</p>
-        <div id="pp-wrap">${F.prompt({ texto: p.primeiro_passo.prompt, resultado: p.primeiro_passo.resultado, rotulo: 'Prompt de instalação para o Claude Code, o Codex ou o Cursor' }).replace(/<pre id="[^"]+">/, `<pre id="pp-${esc(p.slug)}">`)}</div>`, 'Prompt de instalação')}
-      ${F.bloco('precisa', F.trio({ precisa: `<p>${esc(p.precisa)}</p>`, testes: p.primeiros_testes }), 'O que você precisa')}
+        <div id="pp-wrap">${F.prompt({ grande: true, texto: p.primeiro_passo.prompt, resultado: p.primeiro_passo.resultado, rotulo: 'Prompt de instalação para o Claude Code, o Codex ou o Cursor' }).replace(/<pre id="[^"]+">/, `<pre id="pp-${esc(p.slug)}">`)}</div>`, 'Prompt de instalação')}
+      ${F.resumo({ precisa: `<p>${esc(p.precisa)}</p>`, testes: p.primeiros_testes })}
       ${fechado ? '' : F.bloco('passo_a_passo', passos)}
-      ${p.cuidados?.length ? F.bloco('boas_praticas', `<ul>${p.cuidados.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`) : ''}
+      ${F.praticas(p.cuidados, 'Cuidados')}
       ${fechado ? '' : F.bloco('entrega', await F.formEntrega({ refTipo: 'projeto', ref: p.slug, pedido: 'Usou este projeto? Registre o que você pôs para rodar: conta para o seu nível.', tipo: 'roda_sozinho' }), 'Usei isso')}
       ${F.recolhe('Detalhes técnicos', `<dl class="precisa">
         ${[['Nome do repositório', dt.codinome], ['Autor', dt.autor], ['Licença', dt.licenca ? `${dt.licenca} (copyright do autor; mantenha o aviso de licença ao usar)` : ''], ['Stack', dt.stack], ['Linguagem', dt.linguagem], ['Atualizado', dt.atualizado]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
         ${dt.repositorio ? `<div><dt>GitHub</dt><dd><a href="${esc(dt.repositorio)}" target="_blank" rel="noopener">${esc(dt.repositorio)}</a></dd></div>` : ''}</dl>
         ${dt.clone ? F.cmd(dt.clone) : ''}`)}
+      ${await F.dicaDe('projeto', p.slug)}${F.aviso()}
     </div>${F.indice()}</div>`,
     montar: (el) => F.montarIndice(el),
   };
@@ -140,14 +141,16 @@ export async function guia(slug) {
       ${g.primeiro_resultado ? `<p class="card pad" style="margin-top:16px">${ic('flag', 'p')} <b>Primeiro resultado:</b> ${esc(g.primeiro_resultado)}</p>` : ''}
       <div class="indice-movel"></div>
       ${s.has('demo') && g.demo?.length ? F.bloco('demo', F.demo(g.demo)) : ''}
-      ${s.has('prompt_pronto') && pp && !fechado ? F.bloco('prompt_pronto', F.prompt({ texto: pp, resultado: g.prompt_pronto.resultado_esperado })) : ''}
-      ${F.bloco('faz_por_voce', F.trio({ faz: g.faz_por_voce, naoFaz: g.nao_faz, precisa: F.precisaDL(g.precisa), testes: g.primeiros_testes }))}
+      ${s.has('prompt_pronto') && pp && !fechado ? F.bloco('prompt_pronto', F.prompt({ grande: true, texto: pp, resultado: g.prompt_pronto.resultado_esperado })) : ''}
+      ${F.resumo({ faz: g.faz_por_voce, naoFaz: g.nao_faz, precisa: F.precisaDL(g.precisa), testes: g.primeiros_testes })}
       ${antes ? F.recolhe('Entenda em 1 min', antes) : ''}
       ${F.bloco('passo_a_passo', fechado ? F.porta('guia', g.slug) : passos)}
       ${s.has('resultado_esperado') && g.resultado_esperado ? F.bloco('resultado_esperado', `<p>${F.mdl(g.resultado_esperado)}</p>`) : ''}
-      ${g.boas_praticas_md ? F.bloco('boas_praticas', `<div class="texto-md">${F.mdTexto(g.boas_praticas_md)}</div>`, g.boas_praticas_titulo || 'Cuidados') : ''}
+      ${F.praticas(g.boas_praticas_md, g.boas_praticas_titulo || 'Boas práticas')}
       ${fechado ? '' : F.bloco('entrega', await F.formEntrega({ refTipo: 'guia', ref: g.slug, pedido: 'Usou este guia? Registre o que você fez: conta para o seu nível.' }), 'Usei isso')}
-      ${depois || rel ? F.recolhe('Para ir além', `${depois}${rel}`) : ''}
+      ${await F.dicaDe('guia', g.slug)}
+      ${depois || rel ? F.bloco('depois', `<div class="texto-md">${depois}</div>${rel}`) : ''}
+      ${F.aviso()}
     </div>${F.indice()}</div>`,
     montar: (el) => F.montarIndice(el),
   };
@@ -190,7 +193,7 @@ export async function ferramenta(slug) {
         acoes: `<button class="btn acao" data-copiar="#${idp}">${ic('copy')}Copiar o prompt de primeiro uso</button>${F.botaoAcao(f.acao)}${f.acao_2?.url && f.acao_2.url !== f.acao?.url ? F.botaoAcao(f.acao_2, 'btn fantasma') : ''}` })}
       <div class="indice-movel"></div>
       ${F.bloco('faz_por_voce', `<p>${esc(f.o_que_e)}</p><p><b>Como a comunidade usa:</b> ${esc(f.como_a_comunidade_usa)}</p>`, 'O que faz')}
-      ${F.bloco('prompt_pronto', F.prompt({ texto: f.prompt_primeiro_uso, resultado: 'Um resumo do que a ferramenta faz e do que você precisa, e a instalação passo a passo, parando antes de qualquer custo.' }).replace(/<pre id="[^"]+">/, `<pre id="${idp}">`), 'Prompt de primeiro uso')}
+      ${F.bloco('prompt_pronto', F.prompt({ grande: true, texto: f.prompt_primeiro_uso, resultado: 'Um resumo do que a ferramenta faz e do que você precisa, e a instalação passo a passo, parando antes de qualquer custo.' }).replace(/<pre id="[^"]+">/, `<pre id="${idp}">`), 'Prompt de primeiro uso')}
       ${F.bloco('passo_a_passo', passos)}
       ${F.bloco('precisa', `<dl class="precisa">${[['Licença', f.licenca], ['Uso comercial', f.uso_comercial === 'sim' ? 'Permitido pela licença' : f.uso_comercial === 'nao' ? 'Não permitido pela licença' : 'Confira a licença'], ['Linguagem', f.linguagem], ['Atualizado', f.ultima_atualizacao], ['No GitHub', f.estrelas ? `${n(f.estrelas)} estrelas` : '']].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`, 'Detalhes')}
     </div>${F.indice()}</div>`,

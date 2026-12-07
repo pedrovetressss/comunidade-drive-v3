@@ -3,13 +3,10 @@
 .lp-in { width: min(1180px, 100%); margin: 0 auto; padding: 0 24px; }
 .lp-estreito { width: min(820px, 100%); }
 html:has(body.lp) { scroll-padding-top: 84px; }
-/* Header como o da LP 2P: transparente sobre o roxo do herói; ganha fundo só depois de rolar */
+/* Header: só a logo, o nome (some no celular) e o Entrar; transparente sobre o herói, ganha fundo depois de rolar */
 .lp-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: transparent; border-bottom: 1px solid transparent; transition: background-color .2s, border-color .2s; }
 .lp-nav.rolou { background: color-mix(in srgb, var(--fundo) 90%, transparent); backdrop-filter: blur(10px); border-bottom-color: var(--borda); }
 .lp-nav-in { display: flex; align-items: center; gap: 28px; min-height: 80px; }
-.lp-nav nav { display: flex; gap: 26px; margin-left: auto; }
-.lp-nav nav a { color: #e6dbff; text-decoration: none; font-weight: 500; font-size: 1rem; }
-.lp-nav nav a:hover { color: #fff; }
 .lp-nav .marca-link { display: inline-flex; align-items: center; gap: 12px; padding: 0; color: #fff; text-decoration: none; }
 .lp-nav .marca-link b { font-size: 1.125rem; }
 
@@ -38,7 +35,7 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 .lp-pilula.grande { min-height: 58px; padding: 15px 30px; font-size: 1.0625rem; }
 .lp-pilula.contorno { background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, .9); }
 .lp-pilula.contorno:hover { background: rgba(255, 255, 255, .1); color: #fff; }
-.lp-nav .lp-pilula { min-height: 48px; padding: 10px 26px; font-size: 1rem; }
+.lp-nav .lp-pilula { margin-left: auto; min-height: 48px; padding: 10px 26px; font-size: 1rem; }
 
 .lp-secao { padding: 88px 0 0; }
 .lp-secao h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 10px; }
@@ -72,12 +69,10 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 @media (max-width: 1000px) {
   .lp-dentro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-duas, .lp-planos { grid-template-columns: 1fr; }
-  .lp-nav nav { display: none; }
-  .lp-nav .btn { margin-left: auto; }
 }
 @media (max-width: 700px) {
   .lp-nav-in { min-height: 68px; }
-  .lp-nav .marca-link b { font-size: 1rem; }
+  .lp-nav .marca-link b { display: none; }
   /* celular: texto em cima; a arte continua sendo o fundo e aparece inteira embaixo, fundida no roxo */
   .lp-nav .marca-link img { height: 32px !important; }
   /* celular: a arte é o fundo do herói inteiro, como um pôster; o texto fica na parte escura de baixo da própria arte */

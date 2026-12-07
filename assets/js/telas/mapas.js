@@ -54,10 +54,7 @@ export async function lista() {
     <section class="secao"><a class="card largo" href="#/engenharia">
       <div class="midia">${img(eng.capa, v640(eng.capa), eng.titulo)}</div>
       <div class="largo-corpo"><span class="etiqueta">${esc(eng.selo)}</span><h2>${esc(eng.titulo)}</h2><p class="mudo">${esc(eng.resultado)}</p>
-      <p class="fraco">${esc(eng.linha)} ${pe.feitas ? `· ${pe.feitas} de ${pe.total} feitas` : ''}</p><span class="item-pe">Abrir o curso ${ic('arrow-right', 'p')}</span></div></a></section>
-    <section class="secao"><h2>Fora de ordem</h2><div class="grade dois">
-      <a class="card pad" href="#/guias" style="display:grid;gap:6px">${ic('book-open', 'g')}<h3>Guias</h3><p class="mudo">Uma tarefa avulsa de até 30 minutos, com o prompt dentro do passo.</p></a>
-      <a class="card pad" href="#/1-minuto" style="display:grid;gap:6px">${ic('timer', 'g')}<h3>Aprenda em 1 min</h3><p class="mudo">Um insight por card: o pedido ruim, o bom e por que funciona.</p></a></div></section>`,
+      <p class="fraco">${esc(eng.linha)} ${pe.feitas ? `· ${pe.feitas} de ${pe.total} feitas` : ''}</p><span class="item-pe">Abrir o curso ${ic('arrow-right', 'p')}</span></div></a></section>`,
   };
 }
 
@@ -73,7 +70,7 @@ export async function mapa(id) {
   if (s.has('prompt_pronto') && mp.prompt_pronto?.etapa) {
     const alvo = await D.etapa(mp.prompt_pronto.etapa);
     const p = alvo?.etapa.passos[mp.prompt_pronto.passo - 1]?.prompt;
-    if (p) promptHTML = F.bloco('prompt_pronto', `${F.prompt({ texto: p, resultado: mp.prompt_pronto.resultado_esperado })}
+    if (p) promptHTML = F.bloco('prompt_pronto', `${F.prompt({ grande: true, texto: p, resultado: mp.prompt_pronto.resultado_esperado })}
       <p class="fraco">É o prompt principal da <a href="#/mapas/${mp.id}/${alvo.etapa.numero}">etapa ${alvo.etapa.numero}: ${esc(alvo.etapa.titulo)}</a>.</p>`);
   }
   const acaoRot = prox ? (feitas ? `Continuar na etapa ${prox.numero}` : `Começar a etapa ${prox.numero}`) : 'Rever a etapa 1';
@@ -97,11 +94,12 @@ export async function mapa(id) {
       }).join('')}</ol>`, 'As etapas')}
       ${s.has('demo') ? F.bloco('demo', F.demo(mp.demo)) : ''}
       ${promptHTML}
-      ${F.bloco('faz_por_voce', F.trio({ faz: mp.faz_por_voce, naoFaz: mp.nao_faz, precisa: F.precisaDL(mp.precisa), testes: mp.primeiros_testes }))}
+      ${F.resumo({ faz: mp.faz_por_voce, naoFaz: mp.nao_faz, precisa: F.precisaDL(mp.precisa), testes: mp.primeiros_testes })}
       ${s.has('no_fim') ? F.bloco('no_fim', `<ul>${mp.o_que_voce_tem_no_fim.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`) : ''}
-      ${s.has('boas_praticas') && mp.boas_praticas?.length ? F.bloco('boas_praticas', `<ul>${mp.boas_praticas.map((x) => `<li>${F.mdl(x)}</li>`).join('')}</ul>`) : ''}
+      ${s.has('boas_praticas') ? F.praticas(mp.boas_praticas) : ''}
       ${rel ? F.bloco('relacionados', rel, 'Guias e projetos deste mapa') : ''}
       ${renda ? F.bloco('renda', renda) : ''}
+      ${await F.dicaDe('mapa', mp.id)}${F.aviso()}
     </div>${F.indice()}</div>`,
     montar: (el) => F.montarIndice(el),
   };
@@ -138,13 +136,15 @@ export async function etapa(mapaId, n) {
         acoes: `${F.botaoAcao(e.acao, 'btn')}${pp && !fechado ? `<button class="btn" data-copiar="${esc(pp)}">${ic('copy')}Copiar o prompt</button>` : ''}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       <div class="indice-movel"></div>
       ${s.has('demo') ? F.bloco('demo', F.demo(e.demo)) : ''}
-      ${s.has('prompt_pronto') && pp && !fechado ? F.bloco('prompt_pronto', F.prompt({ texto: pp, resultado: e.prompt_pronto.resultado_esperado })) : ''}
-      ${F.bloco('faz_por_voce', F.trio({ faz: e.faz_por_voce, naoFaz: e.nao_faz, precisa: F.precisaDL(e.precisa), testes: e.primeiros_testes }))}
+      ${s.has('prompt_pronto') && pp && !fechado ? F.bloco('prompt_pronto', F.prompt({ grande: true, texto: pp, resultado: e.prompt_pronto.resultado_esperado })) : ''}
+      ${F.resumo({ faz: e.faz_por_voce, naoFaz: e.nao_faz, precisa: F.precisaDL(e.precisa), testes: e.primeiros_testes })}
       ${e.entenda_md ? F.recolhe('Entenda em 1 min', F.mdTexto(e.entenda_md)) : ''}
       ${F.bloco('passo_a_passo', fechado ? F.porta('etapa', e.id) : passos)}
-      ${e.boas_praticas?.length ? F.bloco('boas_praticas', `<ul>${e.boas_praticas.map((x) => `<li>${F.mdl(x)}</li>`).join('')}</ul>`) : ''}
+      ${F.praticas(e.boas_praticas)}
       ${s.has('entrega') && !fechado ? F.bloco('entrega', await F.formEntrega({ refTipo: 'etapa', ref: e.id, pedido: e.entrega.pedido, exemplo: e.entrega.exemplo, tipo: e.entrega.tipo })) : ''}
-      ${e.para_ir_alem || rel ? F.recolhe('Para ir além', `${e.para_ir_alem ? `<p>${F.mdl(e.para_ir_alem)}</p>` : ''}${rel}`) : ''}
+      ${await F.dicaDe('etapa', e.id)}
+      ${e.para_ir_alem || rel ? F.bloco('depois', `${e.para_ir_alem ? `<p class="mudo">${F.mdl(e.para_ir_alem)}</p>` : ''}${rel}`) : ''}
+      ${F.aviso()}
       <nav class="acoes" style="justify-content:space-between;margin-top:32px" aria-label="Etapas">
         ${ant ? `<a class="btn fantasma" href="#/mapas/${mp.id}/${ant.numero}">${ic('arrow-left')}Etapa ${ant.numero}</a>` : '<span></span>'}
         ${seg ? `<a class="btn fantasma" href="#/mapas/${mp.id}/${seg.numero}">Etapa ${seg.numero}${ic('arrow-right')}</a>` : `<a class="btn fantasma" href="#/mapas/${mp.id}">Voltar ao mapa</a>`}</nav>

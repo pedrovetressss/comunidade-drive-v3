@@ -64,12 +64,12 @@ export async function mapa() {
       ${F.bloco('progresso', `<p><b>${feitas} de ${eng.etapas.length} etapas</b> · seu nível: ${C.nivel()}</p>${F.barra(feitas, eng.etapas.length)}<p class="fraco">${esc(eng.ordem_recomendada)}</p>`)}
       ${F.bloco('passo_a_passo', `<div style="display:grid;gap:16px">${fases.join('')}</div>`, 'As 7 fases')}
       ${F.bloco('demo', F.demo(eng.demo))}
-      ${F.bloco('prompt_pronto', `${F.prompt({ texto: promptTutor(eng, e0, modTutor), resultado: eng.prompt_pronto.resultado_esperado, rotulo: 'Prompt do tutor (cada módulo tem o seu)' })}
+      ${F.bloco('prompt_pronto', `${F.prompt({ grande: true, texto: promptTutor(eng, e0, modTutor), resultado: eng.prompt_pronto.resultado_esperado, rotulo: 'Prompt do tutor (cada módulo tem o seu)' })}
         <p class="fraco">${esc(eng.sessao)}</p>`)}
-      ${F.bloco('faz_por_voce', F.trio({ faz: eng.faz_por_voce, naoFaz: eng.nao_faz, precisa: F.precisaDL(eng.precisa), testes: eng.primeiros_testes }))}
+      ${F.resumo({ faz: eng.faz_por_voce, naoFaz: eng.nao_faz, precisa: F.precisaDL(eng.precisa), testes: eng.primeiros_testes })}
       ${F.bloco('boas_praticas', `<ul>${eng.boas_praticas.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`)}
       ${renda ? F.bloco('renda', renda) : ''}
-      <p class="fraco" style="margin-top:24px">${esc(eng.credito)}.</p>
+      <p class="fb-aviso">${esc(eng.credito)}.</p>
     </div>${F.indice()}</div>`,
     montar: (el) => F.montarIndice(el),
   };
@@ -112,16 +112,17 @@ export async function etapa(id) {
         acoes: `<a class="btn" href="#m-${esc(mod1.id)}" data-ir="m-${esc(mod1.id)}">${ic('chevron-down')}${esc(e.acao?.rotulo || 'Começar o módulo 1')}</a>${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       <div class="indice-movel"></div>
       ${F.bloco('demo', F.demo(e.demo))}
-      ${F.bloco('prompt_pronto', F.prompt({ texto: promptTutor(eng, e, mod1.tipo === 'modulo' ? mod1 : e.modulos[0]), resultado: e.prompt_pronto.resultado_esperado, rotulo: 'Prompt do tutor, já preenchido com o módulo 1' }))}
-      ${F.bloco('faz_por_voce', F.trio({ faz: e.faz_por_voce, naoFaz: e.nao_faz, precisa: F.precisaDL(e.precisa), testes: e.primeiros_testes }))}
+      ${F.bloco('prompt_pronto', F.prompt({ grande: true, texto: promptTutor(eng, e, mod1.tipo === 'modulo' ? mod1 : e.modulos[0]), resultado: e.prompt_pronto.resultado_esperado, rotulo: 'Prompt do tutor, já preenchido com o módulo 1' }))}
+      ${F.resumo({ faz: e.faz_por_voce, naoFaz: e.nao_faz, precisa: F.precisaDL(e.precisa), testes: e.primeiros_testes })}
       ${F.recolhe('Quanto pesa', `<dl class="precisa">${peso('entrevista')}${peso('trabalho')}<div><dt>Antes</dt><dd>${esc(e.pre)}</dd></div></dl>`)}
       ${F.bloco('passo_a_passo', `<ol class="passos">${modulos}</ol>${F.deuCerto({ tipo: 'eng_etapa', ref: e.id, titulo: e.titulo })}`, 'Os módulos')}
-      ${F.bloco('boas_praticas', `<ul>${e.boas_praticas.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`)}
+      ${F.praticas(e.boas_praticas)}
       ${F.bloco('entrega', await F.formEntrega({ refTipo: 'eng_etapa', ref: e.id, pedido: 'O link do repositório do projeto desta etapa e as 3 linhas.', tipo: 'qualquer' }))}
       <nav class="acoes" style="justify-content:space-between;margin-top:32px" aria-label="Etapas">
         ${ant ? `<a class="btn fantasma" href="#/engenharia/${ant.id}">${ic('arrow-left')}Etapa ${ant.numero}</a>` : '<span></span>'}
         ${seg ? `<a class="btn fantasma" href="#/engenharia/${seg.id}">Etapa ${seg.numero}${ic('arrow-right')}</a>` : '<a class="btn fantasma" href="#/engenharia">Voltar ao mapa</a>'}</nav>
-      <p class="fraco" style="margin-top:24px">${esc(eng.credito)}.</p>
+      ${await F.dicaDe('eng_etapa', e.id)}
+      <p class="fb-aviso">${esc(eng.credito)}.</p>
     </div>${F.indice()}</div>`,
     montar: (el) => F.montarIndice(el),
   };

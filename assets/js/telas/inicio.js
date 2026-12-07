@@ -1,69 +1,59 @@
-// Início (ARQUITETURA 3.14): no máximo 3 blocos na primeira dobra e uma só ação limão ("Continuar").
-// 1 linha do nível · 2 seu próximo passo · 3 insight do dia · 4 resto do mapa · 5 projeto da sua situação
-// · 6 renda do seu mapa · 7 casos reais · 8 sequência e a badge mais perto.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js';
+// Início no estilo Zero Code: a pergunta do dia, 4 cartões grandes com o que mais procuram hoje
+// (pedido do Pedro: JARVIS, página de vendas, carrosséis automáticos, posts e anúncios virais),
+// depois "continue de onde parou" com o nível, e o insight do dia numa linha.
+import { esc, ic, img, primeiroNome } from '../ui.js';
 import * as C from '../conta.js';
 import * as D from '../dados.js';
 import * as F from './forbia.js';
 import { linhaNivel } from './nivel.js';
-import { cardInsight, doDia } from './aprenda.js';
-import { cardRenda } from './mapas.js';
-import { maisPerto, sequenciaHTML } from './conquistas.js';
+import { doDia } from './aprenda.js';
 
 export async function inicio() {
-  const [L, a, m, conq, casos, q] = await Promise.all([linhaNivel(), D.aprenda(), D.mapas(), D.conquistas(), D.casos(), D.quiz()]);
+  const [L, a, q, jarvis, pagina, social, conteudo] = await Promise.all([linhaNivel(), D.aprenda(), D.quiz(),
+    D.guia('jarvis-gratis-stack'), D.projeto('chicote'), D.guia('time-social-media-agentes'), D.mapa('conteudo-que-traz-cliente')]);
   const p = C.E.perfil || {};
   const quiz = p.quiz_v3 || {};
   const prox = await F.proximaEtapa();
   // O primeiro passo do quiz vale enquanto não foi feito; depois, a próxima etapa do mapa
   let passo = null;
   const pq = quiz.primeiro_passo;
-  if (pq && !C.lembrado('passo-quiz-ok') && C.E.feitos.size === 0) passo = { rotulo: 'Seu primeiro passo de hoje', titulo: pq.titulo, href: pq.href, meta: pq.tempo, capa: null };
-  if (!passo && prox) passo = { rotulo: 'Seu próximo passo', titulo: prox.etapa.titulo, href: prox.href, meta: `${prox.etapa.tempo} · ${prox.mapa.titulo}, etapa ${prox.etapa.numero} de ${prox.mapa.etapas.length}`, capa: prox.etapa.capa || prox.mapa.capa, objetivo: prox.etapa.objetivo };
-  if (passo && !passo.capa && prox) passo.capa = prox.mapa.capa;
-  const ultimo = C.lembrado('ultimo');
-  const mapaMeu = m.mapas.find((x) => x.id === (p.trilha_recomendada || 'comece-aqui'));
-  const mapaDoPasso = prox?.mapa;
-  const resto = mapaDoPasso ? mapaDoPasso.etapas.filter((e) => !C.feito('etapa', e.id) && e.id !== prox.etapa.id).slice(0, 3) : [];
+  if (pq && !C.lembrado('passo-quiz-ok') && C.E.feitos.size === 0) passo = { rotulo: 'Seu primeiro passo', titulo: pq.titulo, href: pq.href, meta: pq.tempo };
+  if (!passo && prox) passo = { rotulo: C.E.feitos.size ? 'Continue de onde parou' : 'Comece por aqui', titulo: prox.etapa.titulo, href: prox.href, meta: `${prox.etapa.tempo} · ${prox.mapa.titulo}, etapa ${prox.etapa.numero} de ${prox.mapa.etapas.length}` };
   const ins = doDia(a.cards);
-  // projeto da situação (P3 do quiz); sem quiz, o atendente de WhatsApp
-  let ind = quiz.indicacao;
-  if (!ind) { const pr = await D.projeto('zapflow'); ind = pr && { href: `#/projetos/${pr.slug}`, titulo: pr.titulo, texto: 'Um atendente no seu WhatsApp' }; }
-  const indProj = ind?.href?.startsWith('#/projetos/') ? await D.projeto(ind.href.split('/').pop()) : null;
-  const indGuia = ind?.href?.startsWith('#/guias/') ? await D.guia(ind.href.split('/').pop()) : null;
-  const indCapa = indProj?.capa || indGuia?.capa || null;
-  const rendaId = mapaMeu?.renda || q.renda_do_mapa[p.trilha_recomendada] || 'site-negocio-local';
-  const [renda, perto] = await Promise.all([cardRenda(rendaId, mapaMeu?.renda_rotulo || 'O modelo de renda do seu mapa'), maisPerto()]);
   const nome = C.visitante() ? '' : primeiroNome(p.nome);
+  const ganchos = conteudo?.etapas?.find((e) => e.numero === 3);
+  const cartoes = [
+    { c: 'c1', titulo: 'Seu JARVIS', texto: 'Seu próprio assistente de IA, estilo Homem de Ferro e de graça: ele ouve, fala, lembra e executa. Você usa pelo celular.',
+      tempo: jarvis?.tempo, capa: jarvis?.capa, capa640: jarvis?.capa_640, href: '#/guias/jarvis-gratis-stack', cta: 'Criar meu JARVIS' },
+    { c: 'c2', titulo: 'Página de vendas', texto: 'Landing de conversão, cardápio digital ou página de serviço, com botão de WhatsApp e rápida no celular.',
+      tempo: pagina?.tempo, capa: pagina?.capa, href: '#/projetos/chicote', cta: 'Criar minha página' },
+    { c: 'c3', titulo: 'Carrosséis automáticos', texto: 'Uma equipe de agentes deixa as ideias, os rascunhos e o carrossel no seu visual prontos toda manhã.',
+      tempo: social?.tempo, capa: social?.capa, capa640: social?.capa_640, href: '#/guias/time-social-media-agentes', cta: 'Montar meus carrosséis' },
+    { c: 'c4', titulo: 'Posts e anúncios virais', texto: '10 ganchos tirados do que já funcionou no seu nicho e 5 anúncios com ângulos diferentes para testar.',
+      tempo: ganchos?.tempo, capa: conteudo?.capa, href: '#/mapas/conteudo-que-traz-cliente/3', cta: 'Criar meus posts' },
+  ];
   return {
     titulo: 'Início',
-    html: `${!p.onboarding_ok && !C.admin() ? `<p class="card pad" style="margin-bottom:16px">${ic('info', 'p')} ${esc(q.pulou.aviso)} <a href="#/quiz">Responder agora</a></p>` : ''}
-      <h1 class="sr">Início${nome ? `, ${esc(nome)}` : ''}</h1>
-      <a class="card linha-nivel" href="#/nivel" style="text-decoration:none;color:var(--texto)">
-        ${img(L.atual.capa, null, '', { sizes: '56px' })}
-        <div><b>${nome ? `${esc(nome)}, você` : 'Você'} é ${esc(L.atual.nome)}</b> <span class="mudo">· ${esc(L.txt)}</span>${L.prox ? F.barra(L.feitos, L.alvoN) : ''}</div>
-        <span class="fraco">Seu nível ${ic('chevron-right', 'p')}</span></a>
-      ${passo ? `<section class="secao card largo" aria-label="${esc(passo.rotulo)}">
-        <div class="midia">${img(passo.capa, v640(passo.capa), '', { eager: true })}</div>
-        <div class="largo-corpo"><span class="rotulo">${esc(passo.rotulo)}</span><h2>${esc(passo.titulo)}</h2>
-          ${passo.objetivo ? `<p class="mudo">${esc(passo.objetivo)}</p>` : ''}<p class="meta"><span>${ic('clock')}${esc(passo.meta || '')}</span></p>
-          <div class="acoes"><a class="btn acao" href="${passo.href}" data-passo>Continuar${ic('arrow-right')}</a>
-          ${ultimo && ultimo.href !== passo.href ? `<a class="btn fantasma" href="${ultimo.href}">Voltar para "${esc(ultimo.titulo)}"</a>` : ''}</div></div></section>`
-    : `<section class="secao card pad"><h2>Você terminou os seus mapas</h2><p class="mudo">Escolha outro mapa ou um guia avulso.</p><div class="acoes"><a class="btn acao" href="#/mapas">Continuar</a></div></section>`}
-      <section class="secao"><div class="secao-cab"><h2>O insight do dia</h2><a href="#/1-minuto">Ver os ${a.cards.length}</a></div>${cardInsight(ins, { curto: true })}</section>
-      ${resto.length ? `<section class="secao"><div class="secao-cab"><h2>O resto do mapa: ${esc(mapaDoPasso.titulo)}</h2><a href="#/mapas/${mapaDoPasso.id}">Ver o mapa</a></div>
-        <ol class="etapas">${resto.map((e) => `<li class="etapa"><a href="#/mapas/${mapaDoPasso.id}/${e.numero}"><span class="n">${e.numero}</span><span><b>${esc(e.titulo)}</b><small>${esc(e.tempo)}</small></span>${ic('chevron-right')}</a></li>`).join('')}</ol></section>` : ''}
-      ${ind ? `<section class="secao"><div class="secao-cab"><h2>Para a sua situação</h2></div>
-        <a class="card largo" href="${ind.href}">${indCapa ? `<div class="midia">${img(indCapa, v640(indCapa), '')}</div>` : ''}
-        <div class="largo-corpo"><span class="rotulo">${esc(ind.texto && ind.texto !== ind.titulo ? ind.texto : 'Indicado para você')}</span><h3>${esc(ind.titulo)}</h3>
-        ${indProj ? `<p class="mudo">${esc(indProj.o_que_faz)}</p>` : indGuia ? `<p class="mudo">${esc(indGuia.ganho)}</p>` : ''}<span class="item-pe">Abrir ${ic('arrow-right', 'p')}</span></div></a></section>` : ''}
-      ${renda ? `<section class="secao">${renda}</section>` : ''}
-      ${casos.casos.length ? `<section class="secao"><h2>${esc(casos.titulo)}</h2><p class="mudo">${esc(casos.linha)}</p>
-        <div class="grade">${casos.casos.map((c) => `<article class="card pad"><h3>${esc(c.titulo || '')}</h3><p>${esc(c.resultado || '')}</p></article>`).join('')}</div></section>`
-    : C.admin() ? `<section class="secao"><div class="placeholder-admin">${ic('info', 'p')} <b>Só o administrador vê este espaço.</b> "Casos reais" aparece aqui quando houver caso real em <code>data/casos.json</code> (com autorização do cliente). Veja 08-revisao-v3/CASOS-COMO-PREENCHER.md.</div></section>` : ''}
-      <section class="secao"><div class="secao-cab"><h2>Sua sequência</h2><a href="#/conquistas">Conquistas</a></div>
-        ${sequenciaHTML(conq, { curto: true })}
-        ${perto ? `<a class="card badge falta" href="#/conquistas" style="margin-top:10px;text-decoration:none;color:var(--texto)"><span class="badge-ic">${ic(perto.b.icone)}</span><div><b>${esc(perto.texto)}</b><small>${esc(perto.b.descricao)}</small></div></a>` : ''}</section>`,
-    montar: (el) => el.querySelector('[data-passo]')?.addEventListener('click', () => { if (passo?.rotulo.startsWith('Seu primeiro')) C.lembrar('passo-quiz-ok', true); }),
+    html: `${!p.onboarding_ok && !C.admin() ? `<p class="aviso-quiz">${ic('info', 'p')}<span>${esc(q.pulou.aviso)}</span><a class="btn pequeno" href="#/quiz">Responder agora</a></p>` : ''}
+      <header class="hoje">
+        <h1>O que a IA vai fazer por você <em>hoje</em>?</h1>
+        <p>${nome ? `${esc(nome)}, escolha` : 'Escolha'} um. Você segue o passo a passo e sai com o resultado pronto para usar.</p>
+      </header>
+      <div class="hoje-grade">${cartoes.map((k) => `<a class="hoje-card ${k.c}" href="${k.href}">
+          <span class="hoje-topo"><h2>${esc(k.titulo)}</h2>${k.tempo ? `<span class="hoje-tempo">~${esc(k.tempo)}</span>` : ''}</span>
+          <p>${esc(k.texto)}</p>
+          ${k.capa ? `<span class="hoje-visual">${img(k.capa, k.capa640 || null, '', { sizes: '(max-width: 900px) 100vw, 420px' })}</span>` : ''}
+          <span class="hoje-cta"><span class="seta">${ic('arrow-right', 'p')}</span>${esc(k.cta)}</span></a>`).join('')}</div>
+      <section class="secao hoje-seguir" aria-label="Seu caminho">
+        ${passo ? `<div class="card seguir-passo"><span class="rotulo">${esc(passo.rotulo)}</span><h2>${esc(passo.titulo)}</h2>
+          <p class="meta"><span>${ic('clock')}${esc(passo.meta || '')}</span></p>
+          <div class="acoes"><a class="btn acao" href="${passo.href}" data-passo>Continuar${ic('arrow-right')}</a><a class="btn fantasma" href="#/mapas">Ver os mapas</a></div></div>`
+    : `<div class="card seguir-passo"><span class="rotulo">Mapas concluídos</span><h2>Você terminou os seus mapas</h2><div class="acoes"><a class="btn acao" href="#/mapas">Escolher outro</a></div></div>`}
+        <a class="card seguir-nivel" href="#/nivel">${img(L.atual.capa, null, '', { sizes: '56px' })}
+          <span><b>${nome ? `${esc(nome)}, você` : 'Você'} é ${esc(L.atual.nome)}</b><small>${esc(L.txt)}</small>${L.prox ? F.barra(L.feitos, L.alvoN) : ''}</span>${ic('chevron-right')}</a>
+      </section>
+      ${ins ? `<a class="card hoje-insight" href="#/1-minuto">${ic('timer', 'g')}<span><small>Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b></span>${ic('chevron-right')}</a>` : ''}
+      ${C.admin() ? '<p class="fraco" style="margin-top:32px">Só o administrador vê: "Casos reais" volta para o Início quando houver caso em <code>data/casos.json</code>.</p>' : ''}`,
+    montar: (el) => el.querySelector('[data-passo]')?.addEventListener('click', () => { if (passo?.rotulo === 'Seu primeiro passo') C.lembrar('passo-quiz-ok', true); }),
   };
 }

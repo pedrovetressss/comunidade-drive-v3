@@ -1,6 +1,6 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
 // mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, $, $$, toast } from '../ui.js';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js';
 import { md } from '../markdown.js';
 import * as C from '../conta.js';
 import * as D from '../dados.js';
@@ -10,20 +10,35 @@ let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
 
 export const TITULOS = {
-  progresso: 'Seu progresso', demo: 'Como funciona', prompt_pronto: 'Prompt pronto', faz_por_voce: 'Em resumo',
-  passo_a_passo: 'Passo a passo', resultado_esperado: 'Resultado esperado', boas_praticas: 'Cuidados', entrega: 'Sua entrega',
+  progresso: 'Seu progresso', demo: 'Como funciona', prompt_pronto: 'Prompt pronto', faz_por_voce: 'O que faz por você',
+  precisa: 'O que você precisa', testes: 'Primeiros testes',
+  passo_a_passo: 'Passo a passo', resultado_esperado: 'Resultado esperado', boas_praticas: 'Boas práticas', entrega: 'Sua entrega',
   no_fim: 'O que você tem no fim', renda: 'Se quiser vender isso', antes_de_comecar: 'Entenda em 1 min', depois: 'Para ir além',
 };
 
-export function voltar(href, rotulo) { return `<a class="trilha-voltar" href="${href}">${ic('chevron-left', 'p')}${esc(rotulo)}</a>`; }
+// ---------- Criador (modelo Forbia: foto com o círculo de story e o selo) ----------
+export const CRIADOR = 'pedrovetres';
+export const selo = () => `<svg class="fb-selo" viewBox="0 0 24 24" aria-label="Verificado" role="img"><path fill="#1d9bf0" d="M22.5 12.5c0-1.58-.88-2.95-2.15-3.6.15-.44.23-.92.23-1.4 0-2.21-1.71-4-3.83-4-.47 0-.92.08-1.34.25C14.81 2.48 13.5 1.5 12 1.5s-2.81.98-3.41 2.25c-.42-.17-.87-.25-1.34-.25-2.12 0-3.83 1.79-3.83 4 0 .48.08.96.23 1.4-1.27.65-2.15 2.02-2.15 3.6 0 1.5.8 2.8 1.96 3.48-.03.17-.04.34-.04.52 0 2.21 1.71 4 3.83 4 .47 0 .92-.08 1.34-.25.6 1.27 1.91 2.25 3.41 2.25s2.81-.98 3.41-2.25c.42.17.87.25 1.34.25 2.12 0 3.83-1.79 3.83-4 0-.18-.01-.35-.04-.52 1.16-.68 1.96-1.98 1.96-3.48z"/><path fill="#fff" d="M10.6 16.2l-3.7-3.7 1.4-1.4 2.3 2.3 5.4-5.4 1.4 1.4z"/></svg>`;
+export const avatar = (grande = false) => `<span class="fb-avatar${grande ? ' g' : ''}"><img src="${src(`assets/img/pedrovetres-${grande ? 192 : 96}.webp`)}" alt="" width="${grande ? 40 : 32}" height="${grande ? 40 : 32}"></span>`;
+const autor = () => `<span class="fb-autor">${avatar()}<b>${CRIADOR}</b>${selo()}</span>`;
+
+// Topo da página: "Voltar" no lugar do nome (como pediu o Pedro) e o criador à direita; o rótulo vira a etiqueta
+const TAG = { 'Projetos prontos': 'Projeto pronto', Guias: 'Guia', Biblioteca: 'Ferramenta da Biblioteca', Mapas: 'Mapa' };
+export function voltar(href, rotulo) {
+  return `<div class="fb-topo"><a class="fb-voltar" href="${href}">${ic('chevron-left', 'p')}Voltar</a>${autor()}</div>
+    ${rotulo ? `<span class="fb-tag">${esc(TAG[rotulo] || rotulo)}</span>` : ''}`;
+}
+
+export const voltarSimples = (href) => `<a class="fb-voltar" href="${href}">${ic('chevron-left', 'p')}Voltar</a>`;
 
 export function capa({ titulo, objetivo, midia = '', meta = [], acoes = '', voltarHTML = '' }) {
+  const m = meta.filter(Boolean);
   return `<header class="capa" id="topo">${voltarHTML}
-    ${midia ? `<div class="midia chanfro">${midia}</div>` : ''}
     <h1>${esc(titulo)}</h1>
     ${objetivo ? `<p class="objetivo">${md(objetivo).replace(/^<p>|<\/p>$/g, '')}</p>` : ''}
-    ${meta.length ? `<div class="meta">${meta.join('')}</div>` : ''}
-    ${acoes ? `<div class="acoes">${acoes}</div>` : ''}</header>`;
+    ${m.length ? `<div class="meta">${m.join('')}</div>` : ''}
+    ${acoes ? `<div class="acoes">${acoes}</div>` : ''}</header>
+    ${midia ? `<figure class="fb-midia" data-midia><div class="midia">${midia}</div></figure>` : ''}`;
 }
 export const metaItem = (icone, texto) => (texto ? `<span>${ic(icone)}${esc(texto)}</span>` : '');
 
@@ -31,33 +46,62 @@ export function bloco(id, conteudo, titulo = TITULOS[id]) {
   return `<section class="bloco" id="s-${id}" data-indice="${esc(titulo || '')}">${titulo ? `<h2>${esc(titulo)}</h2>` : ''}${conteudo}</section>`;
 }
 
-export const demo = (lista) => (lista?.length ? `<ol class="demo">${lista.map((d) => `<li>${esc(d)}</li>`).join('')}</ol>` : '');
+// "Como funciona": a mídia sobe para cá na montagem; embaixo, os 3 passos em fila (o primeiro em destaque)
+export const demo = (lista) => (lista?.length ? `<ol class="demo">${lista.map((d, k) => `<li><span class="fb-n">${k + 1}</span><span>${esc(d)}</span></li>`).join('')}</ol>` : '');
 
-// Prompt com o resultado esperado em cima (o "o que volta")
-export function prompt({ texto, resultado, rotulo = 'Prompt para colar no Claude, no ChatGPT ou no Gemini' }) {
+// Caixa de código/prompt com o botão de copiar ocupando a base, como na Forbia
+function caixa(texto, rotuloBotao, { classe = '' } = {}) {
   const id = uid('p');
-  return `<div class="prompt">${resultado ? `<div class="prompt-volta">${ic('circle-check')}<span><b>O que volta:</b> ${esc(resultado)}</span></div>` : ''}
-    <div class="prompt-cab"><span>${esc(rotulo)}</span><button type="button" class="btn pequeno" data-copiar="#${id}">${ic('copy')}Copiar</button></div>
-    <pre id="${id}">${esc(texto)}</pre></div>`;
+  return `<div class="fb-codigo ${classe}"><pre id="${id}">${esc(texto)}</pre><button type="button" class="fb-copiar" data-copiar="#${id}">${ic('copy', 'p')}${esc(rotuloBotao)}</button></div>`;
 }
-// No passo em que entra o prompt pronto (que já aparece inteiro no bloco "Prompt pronto"), só a referência e o botão
+// Prompt: o principal da página vem no bloco escuro grande; o de dentro de um passo vem na caixa simples
+export function prompt({ texto, resultado, rotulo = 'Prompt para colar no Claude, no ChatGPT ou no Gemini', grande = false }) {
+  if (grande) {
+    const onde = /Claude Code/.test(rotulo) ? 'Cola no Claude Code e aperta Enter' : /tutor/i.test(rotulo) ? 'Cola no Claude e começa o módulo' : 'Cola no Claude, no ChatGPT ou no Gemini';
+    return `<div class="fb-prompt"><span class="fb-pill">${esc(/instala/i.test(rotulo) ? 'Prompt de instalação' : 'Prompt pronto')}</span>
+      <h3>${esc(onde)}</h3>${resultado ? `<p><b>O que volta:</b> ${esc(resultado)}</p>` : ''}
+      ${caixa(texto, 'Copiar o prompt', { classe: 'claro' })}</div>`;
+  }
+  return `<div class="prompt">${resultado ? `<p class="prompt-volta">${ic('circle-check', 'p')}<span><b>O que volta:</b> ${esc(resultado)}</span></p>` : ''}
+    ${rotulo ? `<p class="prompt-rotulo">${esc(rotulo)}</p>` : ''}${caixa(texto, 'Copiar o prompt')}</div>`;
+}
+// No passo em que entra o prompt pronto (que já aparece inteiro no bloco escuro), só a referência e o botão
 export const promptRef = (texto) => `<div class="prompt-ref">${ic('copy', 'p')}<span>Aqui entra o <b>prompt pronto</b> do começo da página.</span><button type="button" class="btn pequeno" data-copiar="${esc(texto)}">${ic('copy')}Copiar</button></div>`;
-export const cmd = (t) => { const id = uid('c'); return `<pre class="cmd" id="${id}">${esc(t)}</pre><button type="button" class="btn pequeno fantasma" data-copiar="#${id}" style="margin-top:6px">${ic('copy')}Copiar</button>`; };
+export const cmd = (t) => caixa(t, 'Copiar comando');
 
-const lista = (arr) => `<ul>${arr.map((x) => `<li>${md(x).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul>`;
+const lista = (arr) => `<ul class="fb-lista">${arr.map((x) => `<li>${md(x).replace(/^<p>|<\/p>$/g, '')}</li>`).join('')}</ul>`;
 
-// Faz / precisa / testes lado a lado (C-COPY): blocos curtos, não seções em fila
-export function trio({ faz, naoFaz, precisa, testes }) {
-  const partes = [];
-  if (faz?.length) partes.push(`<div><h3>${ic('target', 'p')}O que faz por você</h3>${lista(faz)}${naoFaz?.length ? `<div class="nao"><b>Não faz:</b> ${naoFaz.map((x) => esc(x)).join(' ')}</div>` : ''}</div>`);
-  if (precisa) partes.push(`<div><h3>${ic('list-checks', 'p')}O que você precisa</h3>${precisa}</div>`);
-  if (testes?.length) partes.push(`<div><h3>${ic('flag', 'p')}Primeiros testes</h3>${lista(testes)}</div>`);
-  return partes.length ? `<div class="trio">${partes.join('')}</div>` : '';
+// Cards numerados (primeiros testes, boas práticas): "**Título.** texto" vira título e texto
+export function cardsNum(itens) {
+  if (!itens?.length) return '';
+  return `<ol class="fb-cards">${itens.map((x, k) => {
+    const m = String(x).match(/^\*\*(.+?)\*\*[\s:.-]*([\s\S]*)$/);
+    return `<li><span class="fb-n">${k + 1}</span><div>${m ? `<h3>${esc(m[1].replace(/[.:]$/, ''))}</h3>${m[2] ? `<p>${md(m[2]).replace(/^<p>|<\/p>$/g, '')}</p>` : ''}` : `<p>${md(x).replace(/^<p>|<\/p>$/g, '')}</p>`}</div></li>`;
+  }).join('')}</ol>`;
 }
+// Boas práticas: lista de frases ou markdown de lista; o que não for lista fica como texto
+export function praticas(fonte, titulo) {
+  if (!fonte || (Array.isArray(fonte) && !fonte.length)) return '';
+  if (Array.isArray(fonte)) return bloco('boas_praticas', cardsNum(fonte), titulo);
+  const linhas = String(fonte).split('\n').map((l) => l.trim()).filter(Boolean);
+  const itens = linhas.filter((l) => /^[-*] /.test(l)).map((l) => l.replace(/^[-*] /, ''));
+  const resto = linhas.filter((l) => !/^[-*] /.test(l)).join('\n\n');
+  return bloco('boas_praticas', `${resto ? `<div class="texto-md">${md(resto)}</div>` : ''}${itens.length ? cardsNum(itens) : ''}`, titulo);
+}
+
+// O que faz / o que não faz (caixa com borda) / o que você precisa / primeiros testes, como seções em fila
+export function resumo({ faz, naoFaz, precisa, testes }) {
+  return `${faz?.length || naoFaz?.length ? bloco('faz_por_voce', `${faz?.length ? lista(faz) : ''}
+      ${naoFaz?.length ? `<div class="fb-nao"><h3>O que não faz</h3>${lista(naoFaz)}</div>` : ''}`) : ''}
+    ${precisa ? bloco('precisa', precisa) : ''}
+    ${testes?.length ? bloco('testes', cardsNum(testes)) : ''}`;
+}
+// compatibilidade: telas que ainda chamam o trio
+export const trio = (o) => resumo(o);
 export function precisaDL(p) {
   if (!p) return '';
   const linhas = [['Contas', p.contas], ['Antes', p.antes], ['Custo', p.custo], ['Tempo', p.tempo]].filter(([, v]) => v);
-  return `<dl class="precisa">${p.contas_md ? `<div class="texto-md">${md(p.contas_md)}</div>` : ''}${linhas.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  return `${p.contas_md ? `<div class="texto-md">${md(p.contas_md)}</div>` : ''}<ul class="fb-lista">${linhas.map(([k, v]) => `<li><b>${k}:</b> ${esc(v)}</li>`).join('')}</ul>`;
 }
 
 export function recolhe(titulo, html, { aberto = false, icone = 'chevron-down' } = {}) {
@@ -65,33 +109,33 @@ export function recolhe(titulo, html, { aberto = false, icone = 'chevron-down' }
 }
 
 export function comoSaber(t, rotulo = 'Como saber que deu certo') {
-  return t ? `<p class="como-saber">${ic('circle-check')}<span><em>${rotulo}</em>${esc(t)}</span></p>` : '';
+  return t ? `<p class="como-saber"><em>${rotulo}</em><span>${esc(t)}</span></p>` : '';
 }
 
-// Índice "Nesse material" (sai das seções presentes na página)
-export function indice() {
-  return `<aside class="indice" aria-label="Nesse material"><b>Nesse material</b><ol id="indice-lista"></ol></aside>`;
+// Dica do criador: card com a foto, o nome e o selo, e a frase em destaque
+export function dica(texto) {
+  return texto ? `<aside class="fb-dica"><div class="fb-dica-cab">${avatar(true)}<div><b>${CRIADOR}${selo()}</b><small>Dica do criador</small></div></div><p>${esc(texto)}</p></aside>` : '';
 }
+export async function dicaDe(tipo, ref) {
+  try { const d = await D.json('dicas'); return dica(d[tipo]?.[ref]); } catch { return ''; }
+}
+export const aviso = (t = 'Planos, preços e telas das ferramentas mudam: confira sempre no site oficial.') => `<p class="fb-aviso">${esc(t)}</p>`;
+
+// Índice "Nesse material": card logo depois da capa, com as seções da página em ordem
+export function indice() { return ''; }
 export function montarIndice(raizEl) {
   const secs = $$('.bloco[data-indice]', raizEl).filter((s) => s.dataset.indice);
-  const ol = $('#indice-lista', raizEl);
   const movel = $('.indice-movel', raizEl);
-  const itens = secs.map((s) => `<li><a href="#${s.id}" data-ir="${s.id}">${esc(s.dataset.indice)}</a></li>`).join('');
-  if (ol) ol.innerHTML = itens;
-  if (movel) movel.innerHTML = secs.length >= 4 ? `<details class="recolhe"><summary>Nesse material${ic('chevron-down')}</summary><div class="dentro"><ol style="list-style:none;padding:0">${itens}</ol></div></details>` : '';
-  if (secs.length < 4 && ol) ol.closest('.indice').hidden = true;
+  // a mídia da capa sobe para "Como funciona", como o vídeo da Forbia
+  const midia = $('[data-midia]', raizEl); const dem = $('#s-demo', raizEl);
+  if (midia && dem) dem.querySelector('h2')?.after(midia);
+  if (movel) movel.innerHTML = secs.length >= 3 ? `<nav class="fb-indice" aria-label="Nesse material"><b>Nesse material</b><ol>${secs.map((s) => `<li><a href="#${s.id}" data-ir="${s.id}">${esc(s.dataset.indice)}</a></li>`).join('')}</ol></nav>` : '';
   raizEl.addEventListener('click', (e) => {
     const a = e.target.closest('[data-ir]');
     if (!a) return;
     e.preventDefault();
     document.getElementById(a.dataset.ir)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  if ('IntersectionObserver' in window && ol) {
-    const io = new IntersectionObserver((ents) => {
-      ents.forEach((en) => { if (en.isIntersecting) $$('a', ol).forEach((a) => a.classList.toggle('aqui', a.dataset.ir === en.target.id)); });
-    }, { rootMargin: '-20% 0px -70% 0px' });
-    secs.forEach((s) => io.observe(s));
-  }
 }
 
 // ---------- Trava do Free: abrir o passo a passo usa 1 dos 3 do dia ----------
@@ -235,10 +279,10 @@ export const barra = (feitos, total) => `<div class="barra" role="progressbar" a
 export async function relacionados(links = {}) {
   const [bib, pro, gui] = await Promise.all([D.biblioteca(), D.projetos(), D.guias()]);
   const l = [];
-  for (const s of links.projetos || []) { const p = pro.itens.find((x) => x.slug === s); if (p) l.push(`<li>${ic('package', 'p')} <a href="#/projetos/${p.slug}">${esc(p.titulo)}</a> <span class="fraco">· projeto pronto</span></li>`); }
-  for (const s of links.guias || []) { const g = gui.guias.find((x) => x.slug === s); if (g) l.push(`<li>${ic('book-open', 'p')} <a href="#/guias/${g.slug}">${esc(g.titulo)}</a> <span class="fraco">· guia</span></li>`); }
-  for (const s of links.biblioteca || []) { const b = bib.itens.find((x) => x.nome === s || x.slug === s); if (b) l.push(`<li>${ic('library', 'p')} <a href="#/biblioteca/${b.slug}">${esc(b.nome_curto || b.nome)}</a> <span class="fraco">· ${esc(b.o_que_e)}</span></li>`); }
-  return l.length ? `<ul style="list-style:none;padding:0;display:grid;gap:8px">${l.join('')}</ul>` : '';
+  for (const s of links.projetos || []) { const p = pro.itens.find((x) => x.slug === s); if (p) l.push(`<li><a href="#/projetos/${p.slug}">${esc(p.titulo)}</a> <span>· projeto pronto</span></li>`); }
+  for (const s of links.guias || []) { const g = gui.guias.find((x) => x.slug === s); if (g) l.push(`<li><a href="#/guias/${g.slug}">${esc(g.titulo)}</a> <span>· guia</span></li>`); }
+  for (const s of links.biblioteca || []) { const b = bib.itens.find((x) => x.nome === s || x.slug === s); if (b) l.push(`<li><a href="#/biblioteca/${b.slug}">${esc(b.nome_curto || b.nome)}</a> <span>· ${esc(b.o_que_e)}</span></li>`); }
+  return l.length ? `<ol class="fb-links">${l.join('')}</ol>` : '';
 }
 
 // Botão de ação externa ou interna

@@ -75,7 +75,7 @@ function saldoHTML() {
   if (!C.E.perfil) return '';
   if (C.pro()) return `<span class="saldo">${C.admin() ? 'Admin · sem limite' : 'Pro · sem limite'}</span>`;
   const s = C.saldo();
-  return `<a class="saldo" href="#/planos" title="${esc('Conteúdos que você ainda pode abrir hoje. Reabrir não conta.')}">Hoje: <b>${s} de ${C.E.acessos.limite || 3}</b> para abrir</a>`;
+  return `<a class="saldo" href="#/planos" title="${esc('Conteúdos que você ainda pode abrir hoje. Reabrir não conta.')}"><b>${s} de ${C.E.acessos.limite || 3}</b> conteúdos livres hoje</a>`;
 }
 function contaHTML() {
   const p = C.E.perfil || {};
@@ -90,11 +90,11 @@ function montarShell() {
     <div class="shell">
       <nav class="lateral" aria-label="Menu principal">
         ${marcaHTML()}
-        ${MENU.map((g) => `${g.grupo ? `<div class="menu-grupo">${g.grupo}</div>` : ''}${g.itens.map((i) =>
+        ${MENU.map((g) => `${g.grupo ? '<hr class="menu-sep">' : ''}${g.itens.map((i) =>
           `<a class="menu-item" data-sec="${i.id}" href="${i.rota}">${ic(i.icone)}<span>${i.nome}</span></a>`).join('')}`).join('')}
         <div class="lateral-pe">
           <div id="saldo-lat"></div>
-          <a class="btn acao" id="btn-planos" href="#/planos">${ic('credit-card')}Planos</a>
+          <a class="btn" id="btn-planos" href="#/planos">${ic('star')}Ver o Pro</a>
           ${temasHTML()}
           <div id="conta-lat"></div>
         </div>

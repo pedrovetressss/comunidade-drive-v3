@@ -74,7 +74,7 @@ export async function nivel() {
 export async function certificado() {
   const niv = await D.niveis();
   if (!C.pro()) {
-    return { titulo: niv.certificado.titulo, html: `${F.voltar('#/nivel', 'Seu nível')}<div class="card porta">${ic('award', 'g')}<h1 style="font-size:1.75rem">${esc(niv.certificado.titulo)}</h1>
+    return { titulo: niv.certificado.titulo, html: `${F.voltarSimples('#/nivel')}<div class="card porta">${ic('award', 'g')}<h1 style="font-size:1.75rem">${esc(niv.certificado.titulo)}</h1>
       <p class="mudo">${esc(niv.certificado.texto)}</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>` };
   }
   const n = C.nivelReal();
@@ -84,7 +84,7 @@ export async function certificado() {
   return {
     titulo: niv.certificado.titulo,
     classe: 'estreito',
-    html: `<div class="acoes nao-imprime" style="margin-bottom:16px">${F.voltar('#/nivel', 'Seu nível')}<button class="btn" onclick="window.print()">${ic('download')}Baixar em PDF</button></div>
+    html: `<div class="acoes nao-imprime" style="margin-bottom:16px">${F.voltarSimples('#/nivel')}<button class="btn" onclick="window.print()">${ic('download')}Baixar em PDF</button></div>
       <article class="card pad certificado" style="display:grid;gap:16px">
         <div>${logoImg(34)}</div>
         <span class="rotulo">${esc(niv.certificado.titulo)} · ${MARCA.nome}</span>
