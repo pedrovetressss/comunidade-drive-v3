@@ -2,7 +2,7 @@
  "versao": "v3",
  "titulo": "Aprenda em 1 min",
  "frase": "O que eu levei meses aprendendo, você aprende em 1 minuto.",
- "linha": "A base para entender a IA e os erros que todo mundo comete: o pedido que frustra, o que funciona e o que acontece por trás.",
+ "linha": "A base para entender a IA e os erros que todo mundo comete: o pedido que frustra, o que funciona e os bastidores da IA.",
  "midia_topo": {
   "tipo": "imagem",
   "src": "assets/midia/capas/telas/aprenda-1-min.webp",
@@ -21,185 +21,97 @@
    "id": "base-llm",
    "base": true,
    "nivel": "Aprendiz",
-   "titulo": "LLM: por que a IA erra o que é de hoje",
-   "ruim": {
-    "texto": "Qual a cotação do dólar hoje?",
-    "resultado": "Um valor velho, do tempo em que ela foi treinada, dito com certeza."
-   },
-   "bom": {
-    "texto": "Pesquise na web a cotação do dólar agora e me dê o valor, o link da fonte e o horário da consulta.",
-    "resultado": "O valor de hoje, com a fonte para você conferir."
-   },
-   "por_que": "O LLM sabe o que leu até a data do treino. O que é de hoje, ele precisa buscar.",
-   "copiar": true,
-   "por_tras": [
-    "LLM (modelo de linguagem grande) é o motor por trás do ChatGPT, do Claude e do Gemini: um programa que aprendeu a prever a próxima palavra lendo uma parte enorme da internet.",
-    "Ele para de aprender na data do treino. O que aconteceu depois, ele não sabe, a não ser que pesquise na web ou que você cole na conversa.",
-    "Por isso o mesmo modelo acerta conceito e erra o preço de hoje: o conceito estava no treino, o preço não."
-   ],
-   "arte": "assets/midia/aprenda/base-llm.webp?v=3",
-   "arte_640": "assets/midia/aprenda/base-llm-640.webp?v=3"
+   "titulo": "LLM: o cérebro por trás do ChatGPT, do Claude e do Gemini",
+   "termo": "LLM",
+   "frase": "O cérebro por trás do ChatGPT, do Claude e do Gemini",
+   "o_que_e": "Um programa que leu uma parte enorme da internet e aprendeu a escrever como gente.",
+   "pensa_assim": "Um aluno que leu tudo até uma data. O que aconteceu depois, ele não sabe, a não ser que pesquise.",
+   "arte": "assets/midia/aprenda/base-llm.webp?v=4",
+   "arte_640": "assets/midia/aprenda/base-llm-640.webp?v=4"
   },
   {
    "id": "base-open-source",
    "base": true,
    "nivel": "Aprendiz",
-   "titulo": "Open source: não peça do zero o que já existe",
-   "ruim": {
-    "texto": "Cria do zero um sistema de agenda com lembrete no WhatsApp.",
-    "resultado": "Semanas de tentativa e, no fim, um sistema cheio de buraco."
-   },
-   "bom": {
-    "texto": "No Claude Code: clone o repositório [link do GitHub], leia o README e instale no meu computador, um passo por vez, me dizendo o que conferir em cada um.",
-    "resultado": "Um sistema que outras pessoas já testaram, rodando na sua máquina."
-   },
-   "por_que": "Alguém já resolveu e testou. Partir de um projeto aberto economiza meses.",
-   "copiar": true,
-   "por_tras": [
-    "Open source é código aberto: o autor publica tudo, normalmente no GitHub, e qualquer pessoa pode usar e adaptar.",
-    "A licença diz o que você pode fazer. MIT e Apache deixam usar até em projeto comercial, mantendo o aviso do autor.",
-    "Antes de escolher, veja se ele foi atualizado nos últimos meses e se o README explica a instalação. Projeto parado dá dor de cabeça."
-   ],
-   "arte": "assets/midia/aprenda/base-open-source.webp?v=3",
-   "arte_640": "assets/midia/aprenda/base-open-source-640.webp?v=3"
+   "titulo": "Open source: código aberto, de graça para usar",
+   "termo": "Open source",
+   "frase": "Código aberto, de graça para usar",
+   "o_que_e": "Um programa que o autor publica para qualquer pessoa usar e adaptar. Quase sempre fica no GitHub.",
+   "pensa_assim": "Uma receita publicada: em vez de inventar o bolo do zero, você segue a que já deu certo.",
+   "arte": "assets/midia/aprenda/base-open-source.webp?v=4",
+   "arte_640": "assets/midia/aprenda/base-open-source-640.webp?v=4"
   },
   {
    "id": "base-cli",
    "base": true,
    "nivel": "Praticante",
-   "titulo": "Chat ou CLI: onde a IA consegue fazer",
-   "ruim": {
-    "texto": "Pedir no chat \"arruma meu site\" e colar o código de volta, arquivo por arquivo.",
-    "resultado": "Você cola no lugar errado e quebra o que funcionava."
-   },
-   "bom": {
-    "texto": "Abra o Claude Code dentro da pasta do site e peça: ache por que o formulário não envia e corrija. Depois me mostre o que mudou.",
-    "resultado": "Ela lê os arquivos, corrige no lugar certo e mostra a diferença."
-   },
-   "por_que": "No chat a IA só vê o que você cola. Na CLI ela trabalha dentro da sua pasta.",
-   "copiar": true,
-   "por_tras": [
-    "CLI é um programa que roda no terminal, aquela tela de comandos. Claude Code, Codex e Gemini CLI são IAs que rodam ali.",
-    "Rodando no terminal, dentro da pasta do projeto, ela lê e edita os arquivos de verdade, roda comandos e testa.",
-    "O chat é melhor para pensar e escrever. A CLI é melhor para fazer: mexer em arquivos, instalar e testar."
-   ],
-   "arte": "assets/midia/aprenda/base-cli.webp?v=3",
-   "arte_640": "assets/midia/aprenda/base-cli-640.webp?v=3"
+   "titulo": "CLI: a IA trabalhando no terminal",
+   "termo": "CLI",
+   "frase": "A IA trabalhando no terminal",
+   "o_que_e": "Um programa que roda na tela de comandos do computador. Claude Code, Codex e Gemini CLI são IAs assim.",
+   "pensa_assim": "No chat, a IA só vê o que você cola. Na CLI, ela entra na sua pasta e mexe nos arquivos.",
+   "arte": "assets/midia/aprenda/base-cli.webp?v=4",
+   "arte_640": "assets/midia/aprenda/base-cli-640.webp?v=4"
   },
   {
    "id": "base-mcp",
    "base": true,
    "nivel": "Praticante",
    "titulo": "MCP: a tomada que liga a IA nas suas ferramentas",
-   "ruim": {
-    "texto": "Cola o link da planilha: vê quanto eu vendi este mês.",
-    "resultado": "\"Não consigo acessar links.\" Ou pior: um número inventado."
-   },
-   "bom": {
-    "texto": "Ligue o conector do Google Drive no Claude (Configurações, Conectores) e peça: na planilha Vendas 2026, some a coluna Valor de dezembro e me mostre como calculou.",
-    "resultado": "O total real, lido da sua planilha."
-   },
-   "por_que": "Sem conector, a IA não entra nas suas ferramentas. O MCP é a tomada padrão para isso.",
-   "copiar": true,
-   "por_tras": [
-    "MCP (Model Context Protocol) é um padrão aberto para ligar a IA a ferramentas: Drive, Gmail, Notion, banco de dados, CRM.",
-    "Funciona como uma tomada: quem faz a ferramenta cria o conector uma vez, e qualquer IA compatível usa.",
-    "Com o conector, a IA lê e age de verdade na ferramenta. Dê só o acesso necessário e confira antes de deixar ela enviar ou apagar."
-   ],
-   "arte": "assets/midia/aprenda/base-mcp.webp?v=3",
-   "arte_640": "assets/midia/aprenda/base-mcp-640.webp?v=3"
+   "termo": "MCP",
+   "frase": "A tomada que liga a IA nas suas ferramentas",
+   "o_que_e": "Um padrão para conectar a IA no Drive, no Gmail, no Notion ou na sua planilha.",
+   "pensa_assim": "Uma tomada universal: ligou o conector, a IA lê e mexe na ferramenta de verdade.",
+   "arte": "assets/midia/aprenda/base-mcp.webp?v=4",
+   "arte_640": "assets/midia/aprenda/base-mcp-640.webp?v=4"
   },
   {
    "id": "base-api",
    "base": true,
    "nivel": "Praticante",
-   "titulo": "API: quando o seu sistema fala com a IA sozinho",
-   "ruim": {
-    "texto": "Colar 200 avaliações no chat, uma por uma, e copiar cada resposta para a planilha.",
-    "resultado": "Uma tarde inteira, e no mês que vem você faz tudo de novo."
-   },
-   "bom": {
-    "texto": "No Claude Code: crie um script que lê avaliacoes.csv, manda cada avaliação para a API do Claude classificar em elogio, reclamação ou dúvida e grava o resultado numa coluna nova.",
-    "resultado": "200 avaliações classificadas em minutos, sempre que você rodar."
-   },
-   "por_que": "Chat é você conversando. API é o seu programa conversando com a IA, sem você no meio.",
-   "copiar": true,
-   "por_tras": [
-    "API é uma porta para um programa falar com outro. A IA tem a dela: o seu código manda o pedido e recebe a resposta.",
-    "Ela é cobrada por uso, separada da assinatura do chat. Você cria a chave no painel do provedor; o Gemini tem um plano grátis para testar.",
-    "Use a API quando a tarefa se repete muitas vezes ou precisa rodar sozinha, como num site, num WhatsApp ou numa planilha."
-   ],
-   "arte": "assets/midia/aprenda/base-api.webp?v=3",
-   "arte_640": "assets/midia/aprenda/base-api-640.webp?v=3"
+   "titulo": "API: a porta para um programa falar com outro",
+   "termo": "API",
+   "frase": "A porta para um programa falar com outro",
+   "o_que_e": "O jeito de o seu site, planilha ou WhatsApp usar a IA sozinho, sem você copiar e colar.",
+   "pensa_assim": "O chat é você pedindo no balcão. A API é o pedido que chega sozinho pelo aplicativo.",
+   "arte": "assets/midia/aprenda/base-api.webp?v=4",
+   "arte_640": "assets/midia/aprenda/base-api-640.webp?v=4"
   },
   {
    "id": "base-agente",
    "base": true,
    "nivel": "Praticante",
-   "titulo": "Agente não é chatbot: ele faz a tarefa",
-   "ruim": {
-    "texto": "Organiza a minha caixa de e-mail.",
-    "resultado": "Ela te dá 10 dicas de organização. Nada foi feito."
-   },
-   "bom": {
-    "texto": "Com o Gmail conectado: leia os e-mails não lidos de hoje, separe em responder, pagar e ignorar, e escreva aqui as respostas dos 3 mais urgentes. Não envie nada.",
-    "resultado": "A caixa separada e 3 respostas esperando o seu sim."
-   },
-   "por_que": "Chatbot responde. Agente usa ferramentas, em várias etapas, até terminar a tarefa.",
-   "copiar": true,
-   "por_tras": [
-    "Agente é uma IA com ferramentas (ler e-mail, abrir arquivo, pesquisar) que decide sozinha os próximos passos até concluir.",
-    "Ela trabalha em ciclo: pensa, usa uma ferramenta, olha o resultado e decide o que fazer em seguida.",
-    "Como ele age, precisa de limite: deixe claro o que pode fazer sozinho e o que espera o seu sim, como enviar e apagar."
-   ],
-   "arte": "assets/midia/aprenda/base-agente.webp?v=3",
-   "arte_640": "assets/midia/aprenda/base-agente-640.webp?v=3"
+   "titulo": "Agente: a IA que faz, não só responde",
+   "termo": "Agente",
+   "frase": "A IA que faz, não só responde",
+   "o_que_e": "Uma IA que usa ferramentas e segue vários passos sozinha até terminar a tarefa.",
+   "pensa_assim": "O chatbot te explica como marcar a consulta. O agente abre a agenda e marca.",
+   "arte": "assets/midia/aprenda/base-agente.webp?v=4",
+   "arte_640": "assets/midia/aprenda/base-agente-640.webp?v=4"
   },
   {
    "id": "base-langgraph",
    "base": true,
    "nivel": "Profissional",
-   "titulo": "LangChain e LangGraph: quando o agente vira produto",
-   "ruim": {
-    "texto": "Atender clientes com um prompt gigante colado no chat.",
-    "resultado": "Funciona na demonstração e se perde quando o cliente foge do roteiro."
-   },
-   "bom": {
-    "texto": "No Claude Code: monte em LangGraph um agente de atendimento com 3 etapas: entender o pedido, consultar o estoque e responder. Se não souber, passe para um humano. Explique o grafo antes do código.",
-    "resultado": "Um agente com etapas claras, que você testa e corrige parte por parte."
-   },
-   "por_que": "Prompt gigante não tem controle. O framework divide o agente em passos que você enxerga.",
-   "copiar": true,
-   "por_tras": [
-    "LangChain é uma biblioteca de código para ligar um LLM a documentos, ferramentas e memória sem escrever tudo do zero.",
-    "LangGraph, do mesmo time, desenha o agente como um mapa de etapas: cada caixa faz uma coisa e as setas dizem para onde ir depois.",
-    "Para uso pessoal, o Claude Code basta. Framework vale quando o agente vai atender outras pessoas e precisa ser previsível, testado e medido."
-   ],
-   "arte": "assets/midia/aprenda/base-langgraph.webp?v=3",
-   "arte_640": "assets/midia/aprenda/base-langgraph-640.webp?v=3"
+   "titulo": "LangChain e LangGraph: kits para montar agentes",
+   "termo": "LangChain e LangGraph",
+   "frase": "Kits para montar agentes",
+   "o_que_e": "Bibliotecas de código que montam um agente em passos, com controle de cada um.",
+   "pensa_assim": "Peças de Lego: em vez de um prompt gigante, você encaixa passo por passo e sabe onde quebrou.",
+   "arte": "assets/midia/aprenda/base-langgraph.webp?v=4",
+   "arte_640": "assets/midia/aprenda/base-langgraph-640.webp?v=4"
   },
   {
    "id": "base-tokens",
    "base": true,
    "nivel": "Profissional",
-   "titulo": "Token: a moeda que a IA cobra e lê",
-   "ruim": {
-    "texto": "Mandar o projeto inteiro e o histórico todo em cada pedido para a API.",
-    "resultado": "A conta da API vem alta e a resposta fica lenta."
-   },
-   "bom": {
-    "texto": "Use só o arquivo precos.md e responda em até 5 linhas: [o seu pedido].",
-    "resultado": "Respostas mais rápidas, mais certas e mais baratas."
-   },
-   "por_que": "Tudo o que entra e sai é contado em tokens: menos ruído é menos custo e menos erro.",
-   "copiar": true,
-   "por_tras": [
-    "Token é um pedaço de palavra. Em português, uma palavra costuma virar mais de um token.",
-    "A API cobra pelos tokens que entram (o que você manda) e pelos que saem (a resposta). O limite da conversa também é medido em tokens.",
-    "Mandar só o que a tarefa usa reduz o custo, deixa mais rápido e diminui a chance de a IA misturar as coisas."
-   ],
-   "arte": "assets/midia/aprenda/base-tokens.webp?v=3",
-   "arte_640": "assets/midia/aprenda/base-tokens-640.webp?v=3"
+   "titulo": "Token: o pedaço de texto que a IA lê e cobra",
+   "termo": "Token",
+   "frase": "O pedaço de texto que a IA lê e cobra",
+   "o_que_e": "A IA não lê palavra inteira: lê pedaços de palavra. É por eles que ela conta o limite e o preço.",
+   "pensa_assim": "Como os minutos do celular: tudo o que entra e sai gasta. Texto maior gasta mais.",
+   "arte": "assets/midia/aprenda/base-tokens.webp?v=4",
+   "arte_640": "assets/midia/aprenda/base-tokens-640.webp?v=4"
   },
   {
    "id": "texto-na-imagem",

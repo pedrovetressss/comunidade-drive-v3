@@ -453,6 +453,56 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .cadeado { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
 .cadeado .ic { width: 32px; height: 32px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
 
+/* Seu caminho: os 5 níveis como paradas de uma trilha. Largo: trilha em curva (SVG) com o avatar andando. Estreito: trilha vertical. */
+.caminho-sec { container-type: inline-size; }
+.caminho-sec > h2 { margin-bottom: 8px; }
+.caminho { position: relative; aspect-ratio: 1000 / 600; border-radius: 20px; background: radial-gradient(60% 70% at 50% 55%, var(--apagado), transparent 70%); }
+.trilha { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.trilha path { fill: none; stroke-linecap: round; }
+.trilha-base { stroke: var(--borda-forte); stroke-width: 4; stroke-dasharray: 10 14; }
+.trilha-feita { stroke: var(--destaque); stroke-width: 6; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--destaque) 45%, transparent)); }
+.paradas { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.parada { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+.parada-ponto { position: absolute; left: 0; top: 0; width: 92px; height: 92px; transform: translate(-50%, -50%); }
+.parada-ponto .midia { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--superficie); box-shadow: 0 0 0 2px var(--borda-forte); }
+.parada-ponto .midia img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.parada.feito .parada-ponto .midia { box-shadow: 0 0 0 3px var(--destaque); }
+.parada.atual .parada-ponto .midia { box-shadow: 0 0 0 4px var(--destaque), 0 0 28px color-mix(in srgb, var(--destaque) 55%, transparent); }
+.parada.futuro .parada-ponto .midia img { opacity: .5; filter: grayscale(.5); }
+.parada-ok { position: absolute; right: -2px; bottom: -2px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--acao); color: var(--acao-texto); border: 3px solid var(--fundo); }
+.parada-ok .ic { width: 14px; height: 14px; stroke-width: 3; }
+.parada-txt { position: absolute; left: -120px; width: 240px; display: grid; gap: 4px; justify-items: center; text-align: center; }
+.parada.alta .parada-txt { bottom: 58px; }
+.parada.baixa .parada-txt { top: 58px; }
+.parada-txt b { font-size: .9375rem; }
+.parada-txt small { font-size: .8125rem; line-height: 1.4; }
+.parada.futuro .parada-txt b { color: var(--texto-2); }
+.etiqueta-voce { font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--acao-texto); background: var(--acao); padding: 3px 9px; border-radius: 99px; }
+.parada-fases { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; justify-items: center; }
+.parada-fases a { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: .75rem; font-weight: 700; color: var(--texto-3); border: 1px solid var(--borda); border-radius: 99px; padding: 3px 9px; text-decoration: none; }
+.parada-fases a.aberta { color: var(--texto); border-color: var(--borda-forte); background: var(--apagado); }
+.parada-fases a:hover { border-color: var(--destaque); }
+.parada-fases .ic { width: 12px; height: 12px; flex: none; }
+.voce-trilha, .voce-aqui { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--acao); color: var(--acao-texto); font-weight: 800; font-size: 1rem; border: 3px solid var(--fundo); z-index: 2; }
+.voce-trilha { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 0 color-mix(in srgb, var(--acao) 60%, transparent); animation: voce-pulsa 2s ease-out infinite; }
+.voce-aqui { position: absolute; left: -10px; top: -10px; width: 34px; height: 34px; font-size: .875rem; }
+.caminho:has(.voce-trilha) .voce-aqui { display: none; }
+@keyframes voce-pulsa { 70% { box-shadow: 0 0 0 14px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .voce-trilha { animation: none; } }
+@container (max-width: 860px) {
+  .caminho { aspect-ratio: auto; background: none; }
+  .trilha, .voce-trilha { display: none; }
+  .caminho:has(.voce-trilha) .voce-aqui { display: grid; }
+  .paradas { position: static; display: grid; }
+  .parada { position: relative; left: auto; top: auto; width: auto; height: auto; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding-bottom: 26px; }
+  .parada:not(:last-child)::before { content: ''; position: absolute; left: 34px; top: 76px; bottom: 4px; width: 4px; border-radius: 4px;
+    background: linear-gradient(var(--destaque) var(--frac), var(--borda-forte) var(--frac)); }
+  .parada-ponto { position: relative; width: 72px; height: 72px; transform: none; }
+  .parada-txt, .parada.alta .parada-txt, .parada.baixa .parada-txt { position: static; width: auto; justify-items: start; text-align: left; padding-top: 6px; }
+  .parada-fases { justify-items: start; }
+  .parada-fases a { white-space: normal; }
+}
+
 /* ---------- Conquistas ---------- */
 .badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
 .badge { padding: 16px; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; }
@@ -869,7 +919,16 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .fb-bonus { display: grid; gap: 12px; padding: 22px 24px; border-radius: 18px; border: 1px solid var(--destaque); background: color-mix(in srgb, var(--destaque) 7%, transparent); }
 .fb-bonus h3 { font-size: 1.1875rem; }
 .fb-bonus p { color: var(--texto); line-height: 1.6; }
-.insight-pe { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
-.insight-pe .recolhe { margin: 0; }
-.insight-pe .por-tras { display: grid; gap: 8px; padding-left: 18px; margin-top: 10px; color: var(--texto-2); line-height: 1.55; }
+.insight-pe { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 12px 16px; }
+/* Bastidores da IA: o card rola por dentro; depois do "Por que funciona" da arte vem o texto, nas cores da arte */
+.insight-rola { aspect-ratio: 4 / 5; overflow-y: auto; background: #1c003a; container-type: inline-size; scrollbar-width: thin; scrollbar-color: rgba(201, 168, 255, .35) transparent; }
+.insight-rola:focus-visible { outline-offset: -3px; }
+.bastidores { display: grid; gap: 2.4cqw; margin: 0 7.8cqw; padding: 6cqw 0 9cqw; color: #eaddff; border-top: 1px solid rgba(201, 168, 255, .18); }
+.bastidores > span { color: var(--drive-sol); font-weight: 700; font-size: max(11px, 2.05cqw); letter-spacing: .14em; text-transform: uppercase; }
+.bastidores ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2.2cqw; font-size: max(14px, 2.85cqw); line-height: 1.5; }
+.bastidores li::marker { color: var(--drive-sol); }
+.rola-dica { display: inline-flex; align-items: center; gap: 6px; color: var(--texto-2); font-size: .8125rem; font-weight: 700; }
+.rola-dica .ic { width: 15px; height: 15px; color: var(--destaque); animation: rola-dica 1.6s ease-in-out infinite; }
+@keyframes rola-dica { 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .rola-dica .ic { animation: none; } }
 #s-bonus .fb-bonus + .fb-bonus { margin-top: 14px; }

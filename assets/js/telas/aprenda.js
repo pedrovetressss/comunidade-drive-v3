@@ -1,16 +1,21 @@
-// Aprenda em 1 min (ARQUITETURA 3.5): um insight por card, Ruim × Bom lado a lado e "por que funciona".
+// Aprenda em 1 min (ARQUITETURA 3.5): um insight por card, Ruim × Bom lado a lado, "por que funciona" e os bastidores da IA rolando no card.
 // Desktop: 2 artes por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612080300';
-import * as D from '../dados.js?v=202612080300';
+import { esc, ic, img, $$ } from '../ui.js?v=202612070902';
+import * as D from '../dados.js?v=202612070902';
 
-// Cada insight é uma arte (o Ruim × Bom desenhado, como um post); o texto inteiro vai no alt e o pedido bom no botão de copiar
-const altDe = (c) => `${c.titulo}. Ruim: ${c.ruim.texto} O que volta: ${c.ruim.resultado} Bom: ${c.bom.texto} O que volta: ${c.bom.resultado} Por que funciona: ${c.por_que}`;
+// Cada insight é uma arte (o Ruim × Bom desenhado, como um post); o texto inteiro vai no alt e o pedido bom no botão de copiar.
+// Os cards de "A base" são só o termo explicado: o que é e uma comparação fácil.
+// Os outros rolam dentro do próprio card: depois do "Por que funciona" da arte vêm os "Bastidores da IA".
+const altDe = (c) => (c.base ? `${c.termo}: ${c.frase}. O que é: ${c.o_que_e} Pensa assim: ${c.pensa_assim}`
+  : `${c.titulo}. Ruim: ${c.ruim.texto} O que volta: ${c.ruim.resultado} Bom: ${c.bom.texto} O que volta: ${c.bom.resultado} Por que funciona: ${c.por_que}`);
 export function cardInsight(c) {
+  const arte = `<div class="midia">${img(c.arte, c.arte_640, altDe(c), { sizes: '(max-width: 700px) 100vw, 470px' })}</div>`;
+  const bastidores = !c.base && c.por_tras?.length;
   return `<article class="card insight-arte" id="i-${esc(c.id)}">
-    <div class="midia">${img(c.arte, c.arte_640, altDe(c), { sizes: '(max-width: 700px) 100vw, 470px' })}</div>
-    <div class="insight-pe">
-      ${c.por_tras?.length ? `<details class="recolhe"><summary>O que acontece por trás${ic('chevron-down')}</summary><ul class="por-tras">${c.por_tras.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
-      ${c.copiar ? `<button type="button" class="btn pequeno fantasma" data-copiar="${esc(c.bom.texto)}" aria-label="Copiar o pedido bom">${ic('copy')}Copiar</button>` : ''}</div>
+    ${bastidores ? `<div class="insight-rola" tabindex="0" aria-label="${esc(c.titulo)}: role o card para ver os bastidores da IA">${arte}
+        <section class="bastidores"><span>Bastidores da IA</span><ul>${c.por_tras.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section></div>` : arte}
+    ${bastidores || (c.copiar && !c.base) ? `<div class="insight-pe">${bastidores ? `<span class="rola-dica">${ic('chevron-down', 'p')}Role o card: bastidores da IA</span>` : '<span></span>'}
+      ${c.copiar && !c.base ? `<button type="button" class="btn pequeno fantasma" data-copiar="${esc(c.bom.texto)}" aria-label="Copiar o pedido bom">${ic('copy')}Copiar</button>` : ''}</div>` : ''}
   </article>`;
 }
 
