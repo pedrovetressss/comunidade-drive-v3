@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
 // mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612080100';
-import { md } from '../markdown.js?v=202612080100';
-import * as C from '../conta.js?v=202612080100';
-import * as D from '../dados.js?v=202612080100';
-import { celebrar, atualizarSaldo, render } from '../app.js?v=202612080100';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612080200';
+import { md } from '../markdown.js?v=202612080200';
+import * as C from '../conta.js?v=202612080200';
+import * as D from '../dados.js?v=202612080200';
+import { celebrar, atualizarSaldo, render } from '../app.js?v=202612080200';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -123,9 +123,10 @@ export async function dicaDe(tipo, ref) {
 export async function bonusDe(tipo, ref, { fechado = false } = {}) {
   try {
     const b = (await D.json('bonus'))[tipo]?.[ref];
-    if (!b) return '';
-    return bloco('bonus', `<div class="fb-bonus"><h3>${esc(b.titulo)}</h3><p>${esc(b.texto)}</p>
-      ${b.prompt && !fechado ? prompt({ texto: b.prompt, rotulo: 'Prompt do bônus' }) : ''}</div>`, 'Insight bônus');
+    const lista = Array.isArray(b) ? b : b ? [b] : [];
+    if (!lista.length) return '';
+    return bloco('bonus', lista.map((x) => `<div class="fb-bonus"><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p>
+      ${x.prompt && !fechado ? prompt({ texto: x.prompt, rotulo: 'Prompt do bônus' }) : ''}</div>`).join(''), lista.length > 1 ? 'Insights bônus' : 'Insight bônus');
   } catch { return ''; }
 }
 export const aviso = (t = 'Planos, preços e telas das ferramentas mudam: confira sempre no site oficial.') => `<p class="fb-aviso">${esc(t)}</p>`;

@@ -1,12 +1,12 @@
 // Início no estilo Zero Code: a pergunta do dia, 4 cartões grandes com o que mais procuram hoje
 // (pedido do Pedro: JARVIS, página de vendas, carrosséis automáticos, posts e anúncios virais),
 // depois "continue de onde parou" com o nível, e o insight do dia numa linha.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612080100';
-import * as C from '../conta.js?v=202612080100';
-import * as D from '../dados.js?v=202612080100';
-import * as F from './forbia.js?v=202612080100';
-import { linhaNivel } from './nivel.js?v=202612080100';
-import { doDia } from './aprenda.js?v=202612080100';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612080200';
+import * as C from '../conta.js?v=202612080200';
+import * as D from '../dados.js?v=202612080200';
+import * as F from './forbia.js?v=202612080200';
+import { linhaNivel } from './nivel.js?v=202612080200';
+import { doDia } from './aprenda.js?v=202612080200';
 
 export async function inicio() {
   const [L, a, q, jarvis, pagina, social, conteudo] = await Promise.all([linhaNivel(), D.aprenda(), D.quiz(),

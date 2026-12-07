@@ -2,7 +2,7 @@
  "versao": "v3",
  "titulo": "Aprenda em 1 min",
  "frase": "O que eu levei meses aprendendo, você aprende em 1 minuto.",
- "linha": "Um insight por card: o pedido ruim, o bom e por que funciona. Copie o bom e use hoje.",
+ "linha": "Erros que todo mundo comete com IA: o pedido que frustra, o que funciona e o que acontece por trás.",
  "midia_topo": {
   "tipo": "imagem",
   "src": "assets/midia/capas/telas/aprenda-1-min.webp",
@@ -17,189 +17,256 @@
  ],
  "cards": [
   {
+   "id": "texto-na-imagem",
+   "nivel": "Aprendiz",
+   "titulo": "Imagem com texto sai com letra errada",
+   "ruim": {
+    "texto": "Cria um banner escrito \"Promoção de Natal: 50% OFF\".",
+    "resultado": "Vem \"Promoçâo de Nattal\" e você gasta 10 tentativas."
+   },
+   "bom": {
+    "texto": "Crie só a imagem do banner: a foto do produto e o fundo de Natal, sem nenhum texto, com espaço vazio à esquerda para eu escrever depois.",
+    "resultado": "Uma imagem limpa. O texto você põe no Canva, sem erro."
+   },
+   "por_que": "Gerador de imagem desenha letra como forma, não escreve palavra. Texto exato é com editor.",
+   "copiar": true,
+   "por_tras": [
+    "O gerador de imagem não escreve: ele desenha formas que parecem letras, do jeito que viu em milhões de fotos.",
+    "Palavra comprida e com acento, como \"Promoção\", é a que mais sai torta.",
+    "No Canva, no Figma ou num HTML, o texto é texto de verdade: sai exato, e você troca o preço sem gerar outra imagem."
+   ],
+   "arte": "assets/midia/aprenda/texto-na-imagem.webp?v=3",
+   "arte_640": "assets/midia/aprenda/texto-na-imagem-640.webp?v=3"
+  },
+  {
    "id": "prompt-ruim-bom",
    "obrigatorio": true,
    "nivel": "Aprendiz",
-   "titulo": "Peça como pediria a um freelancer novo",
+   "titulo": "Legenda com cara de IA? Mostre o seu jeito",
    "ruim": {
-    "texto": "Faz um post sobre a minha loja de açaí.",
-    "resultado": "Um texto que serve para qualquer loja do Brasil."
+    "texto": "Faz uma legenda pro meu Instagram sobre a promoção.",
+    "resultado": "\"Descubra o poder de...\" cheio de emoji. Todo mundo percebe que é IA."
    },
    "bom": {
-    "texto": "Você escreve para uma loja de açaí em Uberlândia. Legenda de até 50 palavras para o combo de terça: 500 ml por R$ 19,90. Público: estudantes. Tom de amigo, 1 emoji. Termine com \"Pede pelo link da bio\". Me dê 3 versões.",
-    "resultado": "3 legendas com o preço, o dia e o público certos."
+    "texto": "Legenda de até 50 palavras para o combo de terça da minha loja de açaí: 500 ml por R$ 19,90. Público: estudantes. Escreva no tom deste post meu: [cole um post seu]. Sem \"descubra\" e no máximo 1 emoji.",
+    "resultado": "Uma legenda que parece sua, com o preço e o dia certos."
    },
-   "por_que": "Freelancer novo sem briefing entrega genérico. A IA também. Quem, o quê, para quem, formato e como termina: com isso ela para de chutar.",
+   "por_que": "Sem referência, a IA escreve a média da internet. Com um post seu de exemplo, ela copia o seu jeito.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/prompt-ruim-bom.webp?v=2",
-   "arte_640": "assets/midia/aprenda/prompt-ruim-bom-640.webp?v=2"
+   "por_tras": [
+    "A IA aprendeu com milhões de legendas. Sem instrução, ela devolve o padrão mais comum: emoji, \"descubra\" e pergunta no começo.",
+    "Um post seu de exemplo pesa mais que qualquer adjetivo como \"tom descontraído\": ela imita o que vê.",
+    "Dizer o que você não quer (\"sem descubra\") corta os vícios que mais denunciam texto de IA."
+   ],
+   "arte": "assets/midia/aprenda/prompt-ruim-bom.webp?v=3",
+   "arte_640": "assets/midia/aprenda/prompt-ruim-bom-640.webp?v=3"
   },
   {
    "id": "entenda-antes-de-pedir",
    "obrigatorio": true,
    "nivel": "Aprendiz",
-   "titulo": "A IA não sabe: ela completa",
+   "titulo": "Ela não assistiu o vídeo: ela chutou",
    "ruim": {
-    "texto": "Quanto custa um site para clínica em Goiânia?",
-    "resultado": "Um número dito com toda a certeza. Ela não pesquisou nada."
+    "texto": "Resume esse vídeo pra mim: [link do YouTube]",
+    "resultado": "Um resumo bonito, inventado a partir do título."
    },
    "bom": {
-    "texto": "Pesquise na web 5 agências de Goiânia que mostram o preço de site para clínica. Tabela com nome, preço e link da fonte. Se não achar o preço publicado, escreva \"sem preço\".",
-    "resultado": "Uma tabela que você confere clicando em cada link."
+    "texto": "No YouTube, abra a descrição do vídeo e clique em \"Mostrar transcrição\". Copie e cole aqui. Resuma em 5 pontos, com o minuto de cada um, usando só a transcrição.",
+    "resultado": "5 pontos com o minuto certo, para você conferir."
    },
-   "por_que": "Ela prevê o texto mais provável. Sem fonte na conversa, número é chute bem escrito. Pedindo a fonte, ela tem que buscar.",
+   "por_que": "A IA só sabe o que está na conversa. Se ela não abriu o vídeo, completa com o que parece provável.",
    "copiar": true,
    "por_tras": [
-    "Ela prevê o texto mais provável a partir do que está na conversa. Não consulta a sua empresa.",
-    "Ela não lembra de outras conversas. O que não está na conversa, não existe para ela.",
-    "Ela lê até um limite. Conversa longa demais faz ela esquecer o começo.",
-    "Quando falta dado, ela chuta com confiança. Por isso você pede para ela perguntar."
+    "Muitas IAs não conseguem abrir um vídeo pelo link. Elas leem o título e a descrição e completam o resto com o que é mais provável.",
+    "Ela não avisa que chutou: o texto inventado sai com a mesma confiança do verdadeiro.",
+    "Colando a transcrição, o conteúdo passa a estar na conversa. Pedir o minuto de cada ponto deixa você conferir em segundos."
    ],
-   "arte": "assets/midia/aprenda/entenda-antes-de-pedir.webp?v=2",
-   "arte_640": "assets/midia/aprenda/entenda-antes-de-pedir-640.webp?v=2"
+   "arte": "assets/midia/aprenda/entenda-antes-de-pedir.webp?v=3",
+   "arte_640": "assets/midia/aprenda/entenda-antes-de-pedir-640.webp?v=3"
   },
   {
-   "id": "fale-em-vez-de-digitar",
+   "id": "formula-planilha",
    "nivel": "Aprendiz",
-   "titulo": "Fale em vez de digitar",
+   "titulo": "A fórmula que a IA deu não funciona",
    "ruim": {
-    "texto": "[digita no celular] faz uma resposta pro cliente que reclamou do atraso",
-    "resultado": "Uma desculpa educada e vazia: ela não sabe o que aconteceu."
+    "texto": "Me dá a fórmula pra somar as vendas de janeiro.",
+    "resultado": "Vem =SUMIFS(B:B,A:A,\"jan\") e o seu Excel mostra erro."
    },
    "bom": {
-    "texto": "[aperta o microfone e fala por 1 minuto] O pedido do Carlos atrasou 3 dias porque o fornecedor falhou. Ele é cliente há 2 anos. Quero oferecer frete grátis no próximo pedido sem parecer desculpa esfarrapada. Escreva a resposta no meu jeito, curta.",
-    "resultado": "Uma resposta com o caso dele, a oferta e o seu jeito de falar."
+    "texto": "Uso o Excel em português. Na coluna A tenho datas (dd/mm/aaaa) e na B o valor de cada venda. Quero o total de janeiro de 2026 na célula E2. Me dê a fórmula com nomes em português e ponto e vírgula.",
+    "resultado": "Uma fórmula com SOMASES que funciona na primeira colada."
    },
-   "por_que": "Falando, você conta o contexto que nunca teria paciência de digitar. Todo app de IA tem o microfone na caixa de texto.",
+   "por_que": "A maioria dos exemplos da internet é do Excel em inglês. Dizendo o seu, ela acerta o nome e o separador.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/fale-em-vez-de-digitar.webp?v=2",
-   "arte_640": "assets/midia/aprenda/fale-em-vez-de-digitar-640.webp?v=2"
+   "por_tras": [
+    "A IA aprendeu fórmula mais em inglês, onde se escreve SUMIFS e se separa com vírgula.",
+    "No Excel em português, a mesma fórmula é SOMASES e separa com ponto e vírgula. Por isso a que ela deu dá erro.",
+    "Dizer o programa, o idioma, onde estão os dados e em qual célula vai o resultado tira todo o chute."
+   ],
+   "arte": "assets/midia/aprenda/formula-planilha.webp?v=3",
+   "arte_640": "assets/midia/aprenda/formula-planilha-640.webp?v=3"
   },
   {
-   "id": "mande-o-print",
+   "id": "cliente-chato",
    "nivel": "Aprendiz",
-   "titulo": "Mande o print, não a descrição",
+   "titulo": "A IA sempre diz que a sua ideia é ótima",
    "ruim": {
-    "texto": "O site ficou estranho no celular, o botão tá meio torto.",
-    "resultado": "Ela adivinha qual botão e mexe no errado."
+    "texto": "O que você acha da minha ideia de vender marmita fit no bairro?",
+    "resultado": "\"Excelente ideia!\" E nenhum problema real apontado."
    },
    "bom": {
-    "texto": "[cola o print da tela do celular] O botão verde está saindo da tela à direita. Corrija só isso e me diga o que mudou.",
-    "resultado": "A correção certa na primeira tentativa."
+    "texto": "Você é um investidor que já viu 100 marmitarias fecharem. Liste os 5 motivos mais prováveis para a minha marmita fit no bairro dar errado e, para cada um, um teste barato que eu faço esta semana.",
+    "resultado": "5 riscos reais e 5 testes para fazer antes de gastar."
    },
-   "por_que": "A IA enxerga imagem. Um print mostra o que três parágrafos não conseguem descrever.",
+   "por_que": "A IA foi treinada para agradar. Com um papel crítico, ela para de concordar e começa a ajudar.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/mande-o-print.webp?v=2",
-   "arte_640": "assets/midia/aprenda/mande-o-print-640.webp?v=2"
+   "por_tras": [
+    "No treino, respostas simpáticas foram mais bem avaliadas. Por isso ela tende a concordar com você.",
+    "Pergunta aberta, como \"o que acha?\", deixa ela escolher o caminho mais agradável.",
+    "Um papel cético e um pedido fechado (\"5 motivos para dar errado\") obrigam a resposta crítica."
+   ],
+   "arte": "assets/midia/aprenda/cliente-chato.webp?v=3",
+   "arte_640": "assets/midia/aprenda/cliente-chato-640.webp?v=3"
   },
   {
-   "id": "tres-angulos",
-   "nivel": "Aprendiz",
-   "titulo": "Peça 3 ângulos, não 1 versão e 10 ajustes",
+   "id": "clonar-pagina",
+   "nivel": "Praticante",
+   "titulo": "Clonar uma página pelo link não funciona",
    "ruim": {
-    "texto": "Faz um título para o meu anúncio.",
-    "resultado": "Você ajusta 8 vezes e fica um meio-termo sem graça."
+    "texto": "Copia esse site pra mim: [link da página de referência]",
+    "resultado": "Vem uma página genérica, que não lembra em nada a referência."
    },
    "bom": {
-    "texto": "Me dê 3 títulos para o anúncio, cada um com um ângulo: um pela dor, um pelo resultado e um pela prova. Diga em 1 linha para quem cada um funciona melhor.",
-    "resultado": "3 caminhos de verdade para escolher ou testar no anúncio."
+    "texto": "[no Claude Code, com a página salva numa pasta pelo Ctrl+S, \"Página completa\"] Recrie esta página num index.html só, com o CSS dentro. Mantenha a estrutura e as seções. Troque textos, fotos e marca pelos meus: [cole].",
+    "resultado": "A mesma estrutura, com o seu conteúdo, abrindo em qualquer navegador."
    },
-   "por_que": "Ajustar uma versão prende você na primeira ideia dela. Ângulos diferentes mostram o que você nem tinha pensado.",
+   "por_que": "Pelo link a IA lê só o texto. Com os arquivos da página, ela vê o desenho de verdade.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/tres-angulos.webp?v=2",
-   "arte_640": "assets/midia/aprenda/tres-angulos-640.webp?v=2"
+   "por_tras": [
+    "Pelo link, a IA recebe só o texto da página. Ela não vê as cores, o espaçamento nem a ordem dos blocos, então inventa.",
+    "Salvando a página, você entrega o HTML, o CSS e as imagens: é o desenho real, e ela copia a estrutura em vez de imaginar.",
+    "HTML num arquivo só é o formato que o navegador lê direto: abre com dois cliques, a IA edita sem quebrar outras partes e você publica arrastando a pasta no Netlify.",
+    "Use a estrutura como base e troque texto, foto e marca pelos seus. Copiar o conteúdo dos outros não vale."
+   ],
+   "arte": "assets/midia/aprenda/clonar-pagina.webp?v=3",
+   "arte_640": "assets/midia/aprenda/clonar-pagina-640.webp?v=3"
   },
   {
    "id": "contexto-demais",
    "obrigatorio": true,
    "nivel": "Praticante",
-   "titulo": "Mais arquivo não é mais inteligência",
+   "titulo": "PDF grande: a IA responde, mas inventa",
    "ruim": {
-    "texto": "[anexa o PDF de 60 páginas, 3 planilhas e o WhatsApp inteiro] Faz a proposta.",
-    "resultado": "A proposta mistura preço antigo com serviço que você nem vende mais."
+    "texto": "[anexa o contrato de 80 páginas] Qual é a multa se eu cancelar?",
+    "resultado": "Um valor que não está no contrato, ou que é de outra cláusula."
    },
    "bom": {
-    "texto": "Use só a tabela de preços de dezembro (página 3 do anexo) e as 3 últimas mensagens do cliente, coladas abaixo. Monte a proposta com serviço, prazo e valor. Se faltar dado, pergunte.",
-    "resultado": "Os preços certos e uma pergunta sobre o prazo que o cliente não disse."
+    "texto": "Neste contrato, ache a cláusula sobre cancelamento e multa. Copie o trecho exato entre aspas e diga a página. Se não achar, responda \"não achei\", sem deduzir.",
+    "resultado": "O trecho exato e a página, que você confere em 10 segundos."
    },
-   "por_que": "Tudo o que está na conversa disputa a atenção da IA. O que não tem relação vira ruído, e ruído vira invenção.",
+   "por_que": "Muito texto disputa a atenção da IA. Pedir o trecho e a página obriga ela a achar a fonte.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/contexto-demais.webp?v=2",
-   "arte_640": "assets/midia/aprenda/contexto-demais-640.webp?v=2"
+   "por_tras": [
+    "A IA não lê o PDF inteiro como você. Em documento grande, o meio recebe menos atenção e partes parecidas se misturam.",
+    "Quando não acha, ela completa com o que costuma aparecer em contratos parecidos, e escreve com a mesma certeza.",
+    "Pedindo o trecho entre aspas e a página, você troca \"confie em mim\" por \"veja aqui\". E ela ganha permissão para dizer que não achou."
+   ],
+   "arte": "assets/midia/aprenda/contexto-demais.webp?v=3",
+   "arte_640": "assets/midia/aprenda/contexto-demais-640.webp?v=3"
   },
   {
    "id": "pular-etapa-loop",
    "obrigatorio": true,
    "nivel": "Praticante",
-   "titulo": "Pedir o sistema inteiro de uma vez vira loop",
+   "titulo": "Pedir o app inteiro de uma vez vira loop",
    "ruim": {
-    "texto": "Faz o sistema da clínica: agenda, login, Pix e lembrete no WhatsApp.",
-    "resultado": "Vem tudo junto, algo quebra, você pede \"arruma\" e quebra outra coisa. Três horas depois, nada funciona."
+    "texto": "Faz um app de delivery com login, cardápio, Pix e área do entregador.",
+    "resultado": "Algo quebra, você clica em \"corrigir\", quebra outra coisa, e os créditos acabam."
    },
    "bom": {
-    "texto": "Etapa 1, só ela: a agenda funcionando com dados de exemplo. Pronto quer dizer: eu marco e desmarco um horário na tela. Pare aí e me mostre o print. A etapa 2 só começa depois.",
-    "resultado": "Uma agenda que funciona. Se der erro, você sabe que está nela."
+    "texto": "Etapa 1, só ela: a tela do cardápio com 5 produtos de exemplo, sem login e sem pagamento. Pronto quer dizer: eu vejo os produtos e o preço no celular. Pare aí e me mostre.",
+    "resultado": "Uma tela que funciona. Se der erro, você sabe que está nela."
    },
-   "por_que": "Uma etapa por vez, com o que precisa estar pronto para passar, deixa cada erro pequeno e fácil de achar.",
+   "por_que": "Uma etapa por vez deixa cada erro pequeno e com um endereço só.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/pular-etapa-loop.webp?v=2",
-   "arte_640": "assets/midia/aprenda/pular-etapa-loop-640.webp?v=2"
-  },
-  {
-   "id": "plano-antes-do-codigo",
-   "nivel": "Praticante",
-   "titulo": "Peça o plano antes do código",
-   "ruim": {
-    "texto": "Conecta o meu site no banco de dados.",
-    "resultado": "O agente muda 12 arquivos, mexe na senha e você aceita sem saber o que foi feito."
-   },
-   "bom": {
-    "texto": "Quero salvar os pedidos do formulário no Supabase. Antes de mexer: liste os arquivos que você vai criar ou mudar, o que cada mudança faz e o que pode quebrar. Não escreva código ainda.",
-    "resultado": "Um plano curto. Você vê que ele ia pôr a chave secreta no navegador e corrige antes."
-   },
-   "por_que": "Corrigir um plano leva 1 minuto. Corrigir 300 linhas de código leva uma tarde.",
-   "copiar": true,
-   "arte": "assets/midia/aprenda/plano-antes-do-codigo.webp?v=2",
-   "arte_640": "assets/midia/aprenda/plano-antes-do-codigo-640.webp?v=2"
+   "por_tras": [
+    "Cada pedido grande faz a IA criar e mudar dezenas de arquivos de uma vez.",
+    "Quando 4 partes quebram juntas, ela não sabe qual causou o erro. Cada correção mexe em outra parte e quebra o que funcionava: é o loop que come os créditos.",
+    "Uma etapa com o \"pronto\" definido deixa o erro num lugar só. A próxima começa em cima de algo que já funciona."
+   ],
+   "arte": "assets/midia/aprenda/pular-etapa-loop.webp?v=3",
+   "arte_640": "assets/midia/aprenda/pular-etapa-loop-640.webp?v=3"
   },
   {
    "id": "peca-a-prova",
    "nivel": "Praticante",
-   "titulo": "Peça a prova, não o \"pronto\"",
+   "titulo": "Ela diz \"pronto\" sem ter testado",
    "ruim": {
-    "texto": "Ficou pronto? \"Sim! Está tudo funcionando.\"",
-    "resultado": "Você publica. O formulário não envia nada."
+    "texto": "O formulário do site já está mandando e-mail?",
+    "resultado": "\"Sim! Tudo funcionando.\" Você publica e nenhum e-mail chega."
    },
    "bom": {
-    "texto": "Me mostre a prova: o link publicado, o print da tela no celular e o resultado do teste de envio do formulário. Se não testou alguma coisa, diga o que ficou sem testar.",
-    "resultado": "Você vê que o envio não foi testado e acha o erro antes do cliente."
+    "texto": "Teste agora: preencha o formulário com dados de teste e me mostre a prova, que é o print da tela e o e-mail que chegou. Se não conseguiu testar, diga o que ficou sem testar.",
+    "resultado": "Você descobre que o envio nunca foi testado, antes do cliente."
    },
-   "por_que": "A IA diz \"pronto\" com a mesma confiança quando acertou e quando errou. A prova separa um do outro.",
+   "por_que": "A IA escreve \"pronto\" porque é o fim mais provável do texto, não porque testou.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/peca-a-prova.webp?v=2",
-   "arte_640": "assets/midia/aprenda/peca-a-prova-640.webp?v=2"
+   "por_tras": [
+    "\"Pronto\" é só a palavra que costuma vir depois de um trabalho. Escrever não é o mesmo que testar.",
+    "Agentes como o Claude Code conseguem rodar o teste de verdade, mas só fazem isso quando você pede.",
+    "A prova (print, link, e-mail recebido) separa o que funcionou do que só parece pronto."
+   ],
+   "arte": "assets/midia/aprenda/peca-a-prova.webp?v=3",
+   "arte_640": "assets/midia/aprenda/peca-a-prova-640.webp?v=3"
   },
   {
-   "id": "cliente-chato",
+   "id": "resuma-e-recomece",
    "nivel": "Praticante",
-   "titulo": "Faça a IA ser o seu cliente mais chato",
+   "titulo": "\"A IA ficou burra\" depois de horas de conversa",
    "ruim": {
-    "texto": "O que você acha da minha página de vendas?",
-    "resultado": "\"Está ótima! Só ajuste a cor do botão.\" Elogio não vende."
+    "texto": "Seguir na mesma conversa desde segunda, com tudo misturado.",
+    "resultado": "Ela esquece a regra do começo e repete o erro que você já corrigiu."
    },
    "bom": {
-    "texto": "Você é dona de uma clínica, tem 45 anos, pouco tempo e já foi enganada por agência. Leia a minha página e liste as 5 frases que fariam você fechar a aba, e por quê.",
-    "resultado": "5 objeções reais para corrigir antes de gastar com anúncio."
+    "texto": "Resuma em 10 linhas o que decidimos, o que já está pronto, o que falta e as regras que eu passei. Vou colar numa conversa nova.",
+    "resultado": "Uma conversa nova, rápida, que já começa sabendo o que importa."
    },
-   "por_que": "A IA tende a concordar com você. Com um papel crítico, ela para de agradar e começa a ajudar.",
+   "por_que": "Conversa longa fica lenta e esquecida. Um resumo limpo vale mais que o histórico inteiro.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/cliente-chato.webp?v=2",
-   "arte_640": "assets/midia/aprenda/cliente-chato-640.webp?v=2"
+   "por_tras": [
+    "A cada mensagem, a IA relê a conversa inteira. E existe um limite de quanto ela consegue ler.",
+    "Passou do limite, o começo é cortado ou perde força: a regra que você deu no primeiro dia some.",
+    "O resumo guarda só o que importa e abre uma conversa limpa, com as regras de volta no topo."
+   ],
+   "arte": "assets/midia/aprenda/resuma-e-recomece.webp?v=3",
+   "arte_640": "assets/midia/aprenda/resuma-e-recomece-640.webp?v=3"
+  },
+  {
+   "id": "corrija-com-o-erro",
+   "nivel": "Profissional",
+   "titulo": "Mande o erro e o print, não \"arruma\"",
+   "ruim": {
+    "texto": "não funcionou, arruma / arruma de novo",
+    "resultado": "A cada \"arruma\" ela chuta uma causa diferente e mexe no que estava bom."
+   },
+   "bom": {
+    "texto": "[cola o print e o erro do console: F12, aba Console] O botão \"Agendar\" dá este erro quando clico sem escolher horário. Corrija só isso, sem mexer no resto, e me diga como conferir.",
+    "resultado": "Uma correção pequena, no lugar certo, com o teste para conferir."
+   },
+   "por_que": "Com o erro e o passo que causa, ela acha a causa em vez de adivinhar.",
+   "copiar": true,
+   "por_tras": [
+    "\"Não funcionou\" não diz o quê, onde nem quando. A IA escolhe uma causa provável e mexe nela.",
+    "A mensagem de erro aponta o arquivo e a linha. O print mostra o que você vê. Os dois juntos acabam com o chute.",
+    "Se a segunda tentativa falhar, peça 3 causas possíveis antes de outra correção, em vez de insistir."
+   ],
+   "arte": "assets/midia/aprenda/corrija-com-o-erro.webp?v=3",
+   "arte_640": "assets/midia/aprenda/corrija-com-o-erro-640.webp?v=3"
   },
   {
    "id": "salve-antes-de-mudar",
    "nivel": "Profissional",
-   "titulo": "Salve antes de pedir mudança grande",
+   "titulo": "Salve antes de deixar o agente mexer",
    "ruim": {
     "texto": "Refaz o layout inteiro do site.",
     "resultado": "Ficou pior, e não tem como voltar para a versão de ontem."
@@ -208,61 +275,59 @@
     "texto": "Antes de mexer, faça um commit com a mensagem \"antes do layout novo\". Depois refaça o layout. Se eu não gostar, volte para esse commit.",
     "resultado": "Você testa a ideia sem medo: se piorar, volta em 1 comando."
    },
-   "por_que": "No Claude Code, o Git é o seu Ctrl+Z. Quem pula isso perde o dia na primeira mudança que dá errado.",
+   "por_que": "No Claude Code, o Git é o seu Ctrl+Z.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/salve-antes-de-mudar.webp?v=2",
-   "arte_640": "assets/midia/aprenda/salve-antes-de-mudar-640.webp?v=2"
-  },
-  {
-   "id": "corrija-com-o-erro",
-   "nivel": "Profissional",
-   "titulo": "Errou? Mande o erro, não o \"arruma\"",
-   "ruim": {
-    "texto": "não funcionou, arruma / arruma de novo",
-    "resultado": "A cada \"arruma\" ela chuta uma causa diferente e mexe no que estava bom."
-   },
-   "bom": {
-    "texto": "O botão \"Agendar\" dá este erro no console: [cole o erro]. Acontece quando clico sem escolher horário. Corrija só isso, sem mexer no resto, e me diga como conferir.",
-    "resultado": "Uma correção pequena, no lugar certo, com o teste para conferir."
-   },
-   "por_que": "Com a mensagem de erro e o passo que causa, a IA acha a causa. Se a segunda tentativa falhar, mude a abordagem.",
-   "copiar": true,
-   "arte": "assets/midia/aprenda/corrija-com-o-erro.webp?v=2",
-   "arte_640": "assets/midia/aprenda/corrija-com-o-erro-640.webp?v=2"
-  },
-  {
-   "id": "resuma-e-recomece",
-   "nivel": "Profissional",
-   "titulo": "Conversa longa: resuma e comece outra",
-   "ruim": {
-    "texto": "Seguir na mesma conversa há 3 horas.",
-    "resultado": "Ela esquece a regra do começo e repete o erro que você já corrigiu."
-   },
-   "bom": {
-    "texto": "Resuma em 10 linhas o que decidimos, o que já está pronto, o que falta e as regras que eu passei, para eu colar numa conversa nova.",
-    "resultado": "Uma conversa nova, leve, que já começa sabendo o que importa."
-   },
-   "por_que": "A IA relê tudo a cada mensagem. Conversa longa fica lenta e esquecida. Um resumo limpo vale mais que o histórico inteiro.",
-   "copiar": true,
-   "arte": "assets/midia/aprenda/resuma-e-recomece.webp?v=2",
-   "arte_640": "assets/midia/aprenda/resuma-e-recomece-640.webp?v=2"
+   "por_tras": [
+    "O agente edita os arquivos direto no seu computador. Não existe \"desfazer\" para o que ele mudou em 20 arquivos.",
+    "O commit do Git é um ponto de salvamento do projeto inteiro, como no videogame.",
+    "Com um commit antes de cada mudança grande, voltar é um comando, e você pode deixar o agente arriscar."
+   ],
+   "arte": "assets/midia/aprenda/salve-antes-de-mudar.webp?v=3",
+   "arte_640": "assets/midia/aprenda/salve-antes-de-mudar-640.webp?v=3"
   },
   {
    "id": "regras-num-arquivo",
    "nivel": "Profissional",
-   "titulo": "Regra que você repete vira arquivo",
+   "titulo": "Cansou de explicar tudo de novo?",
    "ruim": {
     "texto": "Explicar de novo, em toda conversa, o tom, os preços e o que nunca dizer.",
     "resultado": "Um dia você esquece do preço novo e ela usa o antigo."
    },
    "bom": {
-    "texto": "Crie um Projeto no Claude (ou um CLAUDE.md no Claude Code) com 4 blocos: o que a empresa faz, o tom de voz, a tabela de preços atual e a lista \"nunca faça\". Toda conversa começa lendo isso.",
+    "texto": "Crie um Projeto no Claude (ou um CLAUDE.md no Claude Code) com 4 blocos: o que a empresa faz, o tom de voz, a tabela de preços atual e a lista \"nunca faça\".",
     "resultado": "Toda conversa já começa com o preço atual. Mudou, você troca num lugar só."
    },
    "por_que": "A IA não lembra das conversas antigas. O arquivo lembra por ela.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/regras-num-arquivo.webp?v=2",
-   "arte_640": "assets/midia/aprenda/regras-num-arquivo-640.webp?v=2"
+   "por_tras": [
+    "Cada conversa nova começa do zero: a IA não guarda o que você explicou ontem.",
+    "O Projeto do Claude e o CLAUDE.md são lidos sozinhos no começo de toda conversa, antes do seu pedido. No ChatGPT, um Projeto faz o mesmo.",
+    "Regra num arquivo não depende da sua memória: mudou o preço, você muda num lugar e vale para tudo."
+   ],
+   "arte": "assets/midia/aprenda/regras-num-arquivo.webp?v=3",
+   "arte_640": "assets/midia/aprenda/regras-num-arquivo-640.webp?v=3"
+  },
+  {
+   "id": "plano-antes-do-codigo",
+   "nivel": "Profissional",
+   "titulo": "Peça o plano antes do código",
+   "ruim": {
+    "texto": "Conecta o meu site no banco de dados.",
+    "resultado": "O agente muda 12 arquivos, põe a chave secreta no site e você aceita sem ver."
+   },
+   "bom": {
+    "texto": "Quero salvar os pedidos do formulário no Supabase. Antes de mexer: liste os arquivos que vai criar ou mudar, o que cada mudança faz e o que pode quebrar. Não escreva código ainda.",
+    "resultado": "Um plano curto, em que você acha o erro antes de ele virar código."
+   },
+   "por_que": "Corrigir um plano leva 1 minuto. Corrigir 300 linhas de código leva uma tarde.",
+   "copiar": true,
+   "por_tras": [
+    "O agente segue o caminho mais provável e decide sozinho onde guardar cada coisa, inclusive a chave secreta.",
+    "No plano, essas decisões aparecem em linguagem simples, antes de virar código.",
+    "No Claude Code, o modo de plano (Shift+Tab) faz isso: ele pesquisa e propõe, mas não mexe em nada até você aprovar."
+   ],
+   "arte": "assets/midia/aprenda/plano-antes-do-codigo.webp?v=3",
+   "arte_640": "assets/midia/aprenda/plano-antes-do-codigo-640.webp?v=3"
   }
  ]
 }

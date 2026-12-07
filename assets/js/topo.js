@@ -1,11 +1,11 @@
 // Topo do app, à direita: a barra de nível (abre a escada dos 5 níveis) e o sino de notificações.
 // As notificações saem do estado do membro (nível, badges, sequência, conteúdos do dia, próximo passo)
 // e de data/novidades.json. O que já foi lido e o que está ligado ficam guardados neste aparelho, por conta.
-import { esc, ic, img, v640, $$ } from './ui.js?v=202612080100';
-import * as C from './conta.js?v=202612080100';
-import * as D from './dados.js?v=202612080100';
-import { linhaNivel } from './telas/nivel.js?v=202612080100';
-import { proximaEtapa } from './telas/forbia.js?v=202612080100';
+import { esc, ic, img, v640, $$ } from './ui.js?v=202612080200';
+import * as C from './conta.js?v=202612080200';
+import * as D from './dados.js?v=202612080200';
+import { linhaNivel } from './telas/nivel.js?v=202612080200';
+import { proximaEtapa } from './telas/forbia.js?v=202612080200';
 
 // ---------- Tipos e preferências ----------
 export const TIPOS = [

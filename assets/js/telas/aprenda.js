@@ -1,15 +1,16 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card, Ruim × Bom lado a lado e "por que funciona".
 // Desktop: 2 artes por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612080100';
-import * as D from '../dados.js?v=202612080100';
+import { esc, ic, img, $$ } from '../ui.js?v=202612080200';
+import * as D from '../dados.js?v=202612080200';
 
 // Cada insight é uma arte (o Ruim × Bom desenhado, como um post); o texto inteiro vai no alt e o pedido bom no botão de copiar
 const altDe = (c) => `${c.titulo}. Ruim: ${c.ruim.texto} O que volta: ${c.ruim.resultado} Bom: ${c.bom.texto} O que volta: ${c.bom.resultado} Por que funciona: ${c.por_que}`;
 export function cardInsight(c) {
   return `<article class="card insight-arte" id="i-${esc(c.id)}">
     <div class="midia">${img(c.arte, c.arte_640, altDe(c), { sizes: '(max-width: 700px) 100vw, 470px' })}</div>
-    <div class="insight-pe">${c.copiar ? `<button type="button" class="btn acao" data-copiar="${esc(c.bom.texto)}">${ic('copy')}Copiar o pedido bom</button>` : ''}
-      ${c.por_tras?.length ? `<details class="recolhe"><summary>O que a IA faz por trás${ic('chevron-down')}</summary><ul class="por-tras">${c.por_tras.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}</div>
+    <div class="insight-pe">
+      ${c.por_tras?.length ? `<details class="recolhe"><summary>O que acontece por trás${ic('chevron-down')}</summary><ul class="por-tras">${c.por_tras.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
+      ${c.copiar ? `<button type="button" class="btn pequeno fantasma" data-copiar="${esc(c.bom.texto)}" aria-label="Copiar o pedido bom">${ic('copy')}Copiar</button>` : ''}</div>
   </article>`;
 }
 
