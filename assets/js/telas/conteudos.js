@@ -1,8 +1,8 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612071730';
-import * as C from '../conta.js?v=202612071730';
-import * as D from '../dados.js?v=202612071730';
-import * as F from './forbia.js?v=202612071730';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612071800';
+import * as C from '../conta.js?v=202612071800';
+import * as D from '../dados.js?v=202612071800';
+import * as F from './forbia.js?v=202612071800';
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
 
@@ -79,7 +79,7 @@ export async function projeto(slug) {
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/projetos', 'Projetos prontos'), titulo: p.titulo, objetivo: p.o_que_faz, midia,
         meta: [F.metaItem('gauge', p.nivel), C.feito('projeto', p.slug) ? F.metaItem('circle-check', 'Você já usou') : ''],
-        acoes: `${acaoLimao}${p.acao.filter((a) => a.tipo === 'link').map((a) => F.botaoAcao(a)).join('')}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
+        acoes: `${acaoLimao}${p.acao.filter((a) => a.tipo === 'link' && !F.ehGithub(a)).map((a) => F.botaoAcao(a)).join('')}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       ${m0?.legenda ? `<p class="legenda">${esc(m0.legenda)}</p>` : ''}
       <div class="indice-movel"></div>
       ${F.bloco('faz_por_voce', `<p>${esc(p.cenario)}</p>
@@ -90,12 +90,12 @@ export async function projeto(slug) {
       ${F.resumo({ precisa: `<p>${esc(p.precisa)}</p>`, testes: p.primeiros_testes })}
       ${fechado ? '' : F.bloco('passo_a_passo', passos)}
       ${F.praticas(p.cuidados, 'Cuidados')}
-      ${fechado ? '' : F.bloco('entrega', await F.formEntrega({ refTipo: 'projeto', ref: p.slug, pedido: 'Usou este projeto? Registre o que você pôs para rodar: conta para o seu nível.', tipo: 'roda_sozinho' }), 'Usei isso')}
       ${F.recolhe('Detalhes técnicos', `<dl class="precisa">
         ${[['Nome do repositório', dt.codinome], ['Autor', dt.autor], ['Licença', dt.licenca ? `${dt.licenca} (copyright do autor; mantenha o aviso de licença ao usar)` : ''], ['Stack', dt.stack], ['Linguagem', dt.linguagem], ['Atualizado', dt.atualizado]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
         ${dt.repositorio ? `<div><dt>GitHub</dt><dd><a href="${esc(dt.repositorio)}" target="_blank" rel="noopener">${esc(dt.repositorio)}</a></dd></div>` : ''}</dl>
         ${dt.clone ? F.cmd(dt.clone) : ''}`)}
       ${await F.dicaDe('projeto', p.slug)}${F.aviso()}
+      ${F.linksFinais(p.acao.filter((a) => a.tipo === 'link' && F.ehGithub(a)))}
     </div>${F.indice()}</div>`,
     montar: (el) => F.montarIndice(el),
   };
@@ -147,7 +147,6 @@ export async function guia(slug) {
       ${F.bloco('passo_a_passo', fechado ? F.porta('guia', g.slug) : passos)}
       ${s.has('resultado_esperado') && g.resultado_esperado ? F.bloco('resultado_esperado', `<p>${F.mdl(g.resultado_esperado)}</p>`) : ''}
       ${F.praticas(g.boas_praticas_md, g.boas_praticas_titulo || 'Boas práticas')}
-      ${fechado ? '' : F.bloco('entrega', await F.formEntrega({ refTipo: 'guia', ref: g.slug, pedido: 'Usou este guia? Registre o que você fez: conta para o seu nível.' }), 'Usei isso')}
       ${await F.dicaDe('guia', g.slug)}
       ${depois || rel ? F.bloco('depois', `<div class="texto-md">${depois}</div>${rel}`) : ''}
       ${F.aviso()}
@@ -177,6 +176,8 @@ export async function ferramenta(slug) {
   const f = b.itens.find((x) => x.slug === slug);
   if (!f) return null;
   const idp = `pu-${f.slug}`;
+  // botões da ferramenta sem repetir o mesmo link; o GitHub vai discreto para o fim da página
+  const botoes = [f.acao, f.acao_2].filter((a, k, l) => a?.url && l.findIndex((b) => b?.url === a.url) === k);
   const passos = `<ol class="passos">${f.passos.map((p) => {
     let acao = '';
     if (p.acao?.tipo === 'link') acao = `<a class="btn pequeno" href="${esc(p.acao.url)}" target="_blank" rel="noopener">${ic('external-link')}Abrir</a>`;
@@ -190,12 +191,13 @@ export async function ferramenta(slug) {
       ${F.capa({ voltarHTML: F.voltar('#/biblioteca', 'Biblioteca'), titulo: f.nome_curto || f.nome, objetivo: f.o_que_e,
         midia: img(f.midia, f.midia_640, `Print de ${f.nome}`, { eager: true }),
         meta: [F.metaItem('gauge', f.nivel), F.metaItem('layout-grid', f.categoria)],
-        acoes: `<button class="btn acao" data-copiar="#${idp}">${ic('copy')}Copiar</button>${F.botaoAcao(f.acao)}${f.acao_2?.url && f.acao_2.url !== f.acao?.url ? F.botaoAcao(f.acao_2, 'btn fantasma') : ''}` })}
+        acoes: `<button class="btn acao" data-copiar="#${idp}">${ic('copy')}Copiar</button>${botoes.filter((a) => !F.ehGithub(a)).map((a) => F.botaoAcao(a)).join('')}` })}
       <div class="indice-movel"></div>
       ${F.bloco('faz_por_voce', `<p>${esc(f.o_que_e)}</p><p><b>Como a comunidade usa:</b> ${esc(f.como_a_comunidade_usa)}</p>`, 'O que faz')}
       ${F.bloco('prompt_pronto', F.prompt({ grande: true, texto: f.prompt_primeiro_uso, resultado: 'Um resumo do que a ferramenta faz e do que você precisa, e a instalação passo a passo, parando antes de qualquer custo.' }).replace(/<pre id="[^"]+">/, `<pre id="${idp}">`), 'Prompt de primeiro uso')}
       ${F.bloco('passo_a_passo', passos)}
       ${F.bloco('precisa', `<dl class="precisa">${[['Licença', f.licenca], ['Uso comercial', f.uso_comercial === 'sim' ? 'Permitido pela licença' : f.uso_comercial === 'nao' ? 'Não permitido pela licença' : 'Confira a licença'], ['Linguagem', f.linguagem], ['Atualizado', f.ultima_atualizacao], ['No GitHub', f.estrelas ? `${n(f.estrelas)} estrelas` : '']].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`, 'Detalhes')}
+      ${F.linksFinais(botoes.filter(F.ehGithub))}
     </div>${F.indice()}</div>`,
     montar: (el) => F.montarIndice(el),
   };

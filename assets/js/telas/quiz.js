@@ -1,9 +1,9 @@
 // As 5 perguntas do primeiro acesso (ARQUITETURA 3.4). Uma por tela, com voltar, "Pular por agora"
 // e a linha "Isso muda". O resultado sai dos dados (níveis, mapas, projetos, guias, renda, insights).
-import { MARCA, marcaHTML } from '../marca.js?v=202612071730';
-import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612071730';
-import * as C from '../conta.js?v=202612071730';
-import * as D from '../dados.js?v=202612071730';
+import { MARCA, marcaHTML } from '../marca.js?v=202612071800';
+import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612071800';
+import * as C from '../conta.js?v=202612071800';
+import * as D from '../dados.js?v=202612071800';
 
 // Monta o plano a partir das respostas (a mesma conta do servidor para o nível)
 export async function plano(r) {

@@ -754,7 +754,8 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .bloco + details.recolhe, .fb-cards + details.recolhe { margin-top: 24px; }
 
 /* ---------- Topo do app: barra de nível (abre a escada dos 5 níveis) e sino de notificações ---------- */
-.topo-app { display: flex; justify-content: flex-end; padding: 16px 40px 0; max-width: 1200px; margin: 0 auto; }
+/* no canto superior direito da área de conteúdo, sem centralizar */
+.topo-app { display: flex; justify-content: flex-end; padding: 16px 24px 0; }
 .topo-acoes { position: relative; display: flex; align-items: center; gap: 10px; }
 .topo-acoes:empty { display: none; }
 .nivel-chip {
@@ -848,3 +849,9 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .topo-movel .marca-link small { display: none; }
 }
 @media print { .topo-app, .topo-acoes { display: none !important; } }
+
+/* Link discreto no fim da página (Abrir no GitHub) */
+.links-finais { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--borda); font-size: .875rem; }
+.links-finais a { display: inline-flex; align-items: center; gap: 6px; color: var(--texto-3); text-decoration: none; }
+.links-finais a:hover { color: var(--texto); }
+.links-finais .ic { width: 15px; height: 15px; }

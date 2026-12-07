@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
 // mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612071730';
-import { md } from '../markdown.js?v=202612071730';
-import * as C from '../conta.js?v=202612071730';
-import * as D from '../dados.js?v=202612071730';
-import { celebrar, atualizarSaldo, render } from '../app.js?v=202612071730';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612071800';
+import { md } from '../markdown.js?v=202612071800';
+import * as C from '../conta.js?v=202612071800';
+import * as D from '../dados.js?v=202612071800';
+import { celebrar, atualizarSaldo, render } from '../app.js?v=202612071800';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -193,7 +193,7 @@ document.addEventListener('click', async (e) => {
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }
 });
 
-// ---------- Entrega (fim da etapa; "Usei isso" em guia e projeto; entrega livre em Seu nível) ----------
+// ---------- Entrega (fim da etapa; entrega livre em Seu nível) ----------
 export async function formEntrega({ refTipo, ref, pedido, exemplo, tipo = 'qualquer', titulo = 'Sua entrega' }) {
   const niv = await D.niveis();
   const ja = C.E.entregas.filter((x) => x.ref_tipo === refTipo && x.ref === ref);
@@ -286,6 +286,12 @@ export async function relacionados(links = {}) {
 }
 
 // Botão de ação externa ou interna
+// Link discreto no fim da página (ex.: "Abrir no GitHub"), fora dos botões do topo
+export function linksFinais(acoes = []) {
+  const l = acoes.filter((a) => a?.url);
+  return l.length ? `<p class="links-finais">${l.map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${ic('github', 'p')}${esc(a.rotulo)}${ic('external-link', 'p')}</a>`).join('')}</p>` : '';
+}
+export const ehGithub = (a) => /github/i.test(`${a?.rotulo || ''} ${a?.url || ''}`) && /github\.com/i.test(a?.url || '');
 export function botaoAcao(a, classe = 'btn') {
   if (!a?.url) return '';
   const ext = /^https?:/.test(a.url);
