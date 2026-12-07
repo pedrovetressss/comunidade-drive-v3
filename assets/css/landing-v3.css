@@ -1,39 +1,40 @@
 /* Landing pública da v3: usa os tokens do tema Marca (v3.css) e só acrescenta a página. */
 .lp { background: var(--fundo); }
-.lp-in { width: min(1280px, 100%); margin: 0 auto; padding: 0 24px; }
+.lp-in { width: min(1180px, 100%); margin: 0 auto; padding: 0 24px; }
 .lp-estreito { width: min(820px, 100%); }
 html:has(body.lp) { scroll-padding-top: 84px; }
 /* Header como o da LP 2P: transparente sobre o roxo do herói; ganha fundo só depois de rolar */
 .lp-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: transparent; border-bottom: 1px solid transparent; transition: background-color .2s, border-color .2s; }
 .lp-nav.rolou { background: color-mix(in srgb, var(--fundo) 90%, transparent); backdrop-filter: blur(10px); border-bottom-color: var(--borda); }
-.lp-nav-in { display: flex; align-items: center; gap: 32px; min-height: 88px; }
-.lp-nav nav { display: flex; gap: 30px; margin-left: auto; }
-.lp-nav nav a { color: #e6dbff; text-decoration: none; font-weight: 500; font-size: 1.0625rem; }
+.lp-nav-in { display: flex; align-items: center; gap: 28px; min-height: 80px; }
+.lp-nav nav { display: flex; gap: 26px; margin-left: auto; }
+.lp-nav nav a { color: #e6dbff; text-decoration: none; font-weight: 500; font-size: 1rem; }
 .lp-nav nav a:hover { color: #fff; }
 .lp-nav .marca-link { display: inline-flex; align-items: center; gap: 12px; padding: 0; color: #fff; text-decoration: none; }
-.lp-nav .marca-link b { font-size: 1.1875rem; }
+.lp-nav .marca-link b { font-size: 1.125rem; }
 
 /* Herói: a arte é o fundo, ancorada à direita; o gradiente só cobre a área do texto e funde a borda da arte */
 .lp-heroi { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center;
   min-height: clamp(720px, 88vh, 880px); padding: 128px 0 132px; background: #1d0b4c;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 72px), 0 100%); }
-.lp-heroi-arte { position: absolute; z-index: -2; top: 0; bottom: 0; right: 0; height: 100%; aspect-ratio: 1536 / 1580; max-width: 78%;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%); }
+/* a arte fica junto do conteúdo (borda direita do container), não colada na borda da tela */
+.lp-heroi-arte { position: absolute; z-index: -2; top: 0; bottom: 0; right: max(0px, calc((100vw - 1180px) / 2 - 85px)); height: 100%; aspect-ratio: 1536 / 1580; max-width: 78%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 86%, transparent 100%); }
 .lp-heroi-arte img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .lp-heroi::before { content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, #3b0a7e 0%, rgba(52, 10, 112, .88) 26%, rgba(40, 12, 90, .45) 42%, rgba(29, 11, 76, 0) 56%); }
 .lp-heroi-in { display: grid; }
-.lp-heroi-texto { display: grid; gap: 26px; justify-items: start; max-width: 660px; }
-.lp-heroi h1 { font-size: clamp(2.75rem, 4.6vw, 4.375rem); line-height: 1.02; letter-spacing: -.025em; color: #fff; text-wrap: pretty; text-shadow: 0 2px 24px rgba(20, 0, 50, .35); }
-.lp-sub { font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.55; color: #f1e9ff; max-width: 34em; text-wrap: pretty; }
+.lp-heroi-texto { display: grid; gap: 24px; justify-items: start; max-width: 600px; }
+.lp-heroi h1 { font-size: clamp(2.5rem, 4.1vw, 3.625rem); line-height: 1.02; letter-spacing: -.025em; color: #fff; text-wrap: pretty; text-shadow: 0 2px 24px rgba(20, 0, 50, .35); }
+.lp-sub { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.55; color: #f1e9ff; max-width: 34em; text-wrap: pretty; }
 .lp-heroi .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
 .lp-heroi .fraco { color: #dccbfb; font-size: 1rem; }
 /* Botões em pílula, como os da LP 2P */
 .lp-pilula { border-radius: 999px; padding: 10px 22px; font-weight: 700; }
-.lp-pilula.grande { min-height: 64px; padding: 18px 34px; font-size: 1.125rem; }
+.lp-pilula.grande { min-height: 58px; padding: 15px 30px; font-size: 1.0625rem; }
 .lp-pilula.contorno { background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, .9); }
 .lp-pilula.contorno:hover { background: rgba(255, 255, 255, .1); color: #fff; }
-.lp-nav .lp-pilula { min-height: 52px; padding: 12px 30px; font-size: 1.0625rem; }
+.lp-nav .lp-pilula { min-height: 48px; padding: 10px 26px; font-size: 1rem; }
 
 .lp-secao { padding: 88px 0 0; }
 .lp-secao h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 10px; }
@@ -58,9 +59,6 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 .lp-rodape nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .lp-rodape a { color: var(--texto-2); }
 
-@media (min-width: 1600px) {
-  .lp-heroi-texto { max-width: 740px; }
-}
 @media (max-width: 1100px) {
   .lp-heroi::before { background: linear-gradient(90deg, #3b0a7e 0%, rgba(52, 10, 112, .9) 34%, rgba(40, 12, 90, .5) 54%, rgba(29, 11, 76, 0) 70%); }
   .lp-heroi-texto { max-width: 560px; }
@@ -76,11 +74,11 @@ html:has(body.lp) { scroll-padding-top: 84px; }
   .lp-nav .marca-link b { font-size: 1rem; }
   /* celular: texto em cima; a arte continua sendo o fundo e aparece inteira embaixo, fundida no roxo */
   .lp-nav .marca-link img { height: 32px !important; }
-  .lp-heroi { display: block; min-height: 0; padding: 100px 0 calc(125vw - 24px); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%); }
-  .lp-heroi-arte { top: auto; left: 0; right: 0; width: 100%; max-width: none; aspect-ratio: 4 / 5; height: auto;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 9%); mask-image: linear-gradient(180deg, transparent 0%, #000 9%); }
+  /* celular: a arte é o fundo do herói inteiro, como um pôster; o texto fica na parte escura de baixo da própria arte */
+  .lp-heroi { display: block; min-height: 0; padding: 104vw 0 56px; background: #0e0820; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%); }
+  .lp-heroi-arte { top: 0; bottom: auto; left: 0; right: 0; width: 100%; max-width: none; aspect-ratio: 1536 / 2752; height: auto; -webkit-mask-image: none; mask-image: none; }
   .lp-heroi-arte img { object-position: center top; }
-  .lp-heroi::before { background: linear-gradient(180deg, #3b0a7e 0%, #2a0b62 40%, rgba(29, 11, 76, 0) 60%); }
+  .lp-heroi::before { background: linear-gradient(180deg, rgba(14, 8, 32, 0) 0, rgba(14, 8, 32, 0) 96vw, rgba(14, 8, 32, .82) 118vw, #0e0820 150vw, #1b0039 100%); }
   .lp-heroi-texto { gap: 18px; }
   .lp-heroi h1 { font-size: 2.5rem; }
   .lp-sub { font-size: 1.0625rem; }
@@ -92,5 +90,6 @@ html:has(body.lp) { scroll-padding-top: 84px; }
   .lp-dentro .item-corpo p { display: none; }
   .lp-planos .opcoes { grid-template-columns: 1fr; }
   .lp-secao { padding-top: 64px; }
+  .lp-heroi + .lp-secao { padding-top: 36px; }
   .lp-final-arte { background-image: url('../midia/capas/telas/login-vertical.webp'); }
 }

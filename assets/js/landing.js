@@ -10,7 +10,7 @@ const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }
   <div class="item-corpo"><h3>${esc(titulo)}</h3>${linha ? `<p>${esc(linha)}</p>` : ''}${meta}${pe(rodape)}</div></a>`;
 
 async function montar() {
-  $('#lp-marca').insertAdjacentHTML('afterbegin', logoImg(40));
+  $('#lp-marca').insertAdjacentHTML('afterbegin', logoImg(36));
   // header transparente sobre o herói; ganha fundo depois de rolar
   const nav = $('.lp-nav');
   const rolou = () => nav.classList.toggle('rolou', scrollY > 24);
