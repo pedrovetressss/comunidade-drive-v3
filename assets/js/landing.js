@@ -11,6 +11,10 @@ const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }
 
 async function montar() {
   $('#lp-marca').insertAdjacentHTML('afterbegin', logoImg(30));
+  // header transparente sobre o herói; ganha fundo depois de rolar
+  const nav = $('.lp-nav');
+  const rolou = () => nav.classList.toggle('rolou', scrollY > 24);
+  addEventListener('scroll', rolou, { passive: true }); rolou();
   const [m, eng, pro, gui, bib, ren, apr, niv, pla, cas] = await Promise.all([D.mapas(), D.engenharia(), D.projetos(), D.guias(), D.biblioteca(), D.renda(), D.aprenda(), D.niveis(), D.planos(), D.casos()]);
   const mapas = m.mapas.filter((x) => x.etapas);
   const nEtapas = mapas.reduce((a, x) => a + x.etapas.length, 0);

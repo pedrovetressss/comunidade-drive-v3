@@ -1,21 +1,36 @@
 /* Landing pública da v3: usa os tokens do tema Marca (v3.css) e só acrescenta a página. */
 .lp { background: var(--fundo); }
-.lp-in { width: min(1180px, 100%); margin: 0 auto; padding: 0 24px; }
+.lp-in { width: min(1280px, 100%); margin: 0 auto; padding: 0 24px; }
 .lp-estreito { width: min(820px, 100%); }
-.lp-nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--fundo) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--borda); }
+html:has(body.lp) { scroll-padding-top: 84px; }
+/* Header como o da LP 2P: transparente sobre o roxo do herói; ganha fundo só depois de rolar */
+.lp-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: transparent; border-bottom: 1px solid transparent; transition: background-color .2s, border-color .2s; }
+.lp-nav.rolou { background: color-mix(in srgb, var(--fundo) 90%, transparent); backdrop-filter: blur(10px); border-bottom-color: var(--borda); }
 .lp-nav-in { display: flex; align-items: center; gap: 24px; min-height: 68px; }
 .lp-nav nav { display: flex; gap: 22px; margin-left: auto; }
-.lp-nav nav a { color: var(--texto-2); text-decoration: none; font-weight: 500; }
-.lp-nav nav a:hover { color: var(--texto); }
+.lp-nav nav a { color: #e6dbff; text-decoration: none; font-weight: 500; }
+.lp-nav nav a:hover { color: #fff; }
 .lp-nav .marca-link { display: inline-flex; align-items: center; gap: 10px; color: var(--texto); text-decoration: none; }
 
-.lp-heroi { position: relative; isolation: isolate; min-height: min(760px, 92vh); display: grid; align-items: center; overflow: hidden; }
-.lp-heroi-arte { position: absolute; inset: 0; z-index: -1; background: #120028 url('../midia/capas/telas/landing.webp') center right / cover no-repeat; }
-.lp-heroi-arte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18, 0, 40, .96) 0%, rgba(18, 0, 40, .9) 34%, rgba(18, 0, 40, .35) 52%, rgba(18, 0, 40, 0) 68%); }
-.lp-heroi-in { display: grid; gap: 22px; padding-top: 72px; padding-bottom: 72px; }
-.lp-heroi h1 { font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1.06; max-width: 15ch; color: #fff; }
-.lp-sub { font-size: 1.125rem; color: #e6dbff; max-width: 42ch; }
-.lp-heroi .fraco { color: #cdb8f5; }
+/* Herói como o da LP 2P: roxo da marca com luz no alto à direita, texto à esquerda, arte inteira à direita, corte diagonal embaixo */
+.lp-heroi { position: relative; padding: 132px 0 140px;
+  background: radial-gradient(ellipse 60% 70% at 78% 12%, rgba(141, 72, 214, .55) 0%, rgba(141, 72, 214, 0) 70%),
+              linear-gradient(165deg, #500397 0%, #5d0ba7 45%, #6110ad 70%, #440884 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 72px), 0 100%); }
+.lp-heroi-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+.lp-heroi-texto { display: grid; gap: 24px; justify-items: start; }
+.lp-heroi h1 { font-size: clamp(2.5rem, 4vw, 3.5rem); line-height: 1.03; letter-spacing: -.02em; color: #fff; text-wrap: pretty; }
+.lp-sub { font-size: 1.1875rem; line-height: 1.55; color: #efe6ff; text-wrap: pretty; }
+.lp-heroi .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
+.lp-heroi .fraco { color: #d9c6fa; font-size: .9375rem; }
+.lp-heroi-arte { display: block; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(20, 0, 50, .6); }
+.lp-heroi-arte img { display: block; width: 100%; height: auto; }
+/* Botões em pílula, como os da LP 2P */
+.lp-pilula { border-radius: 999px; padding: 10px 22px; font-weight: 700; }
+.lp-pilula.grande { min-height: 60px; padding: 16px 30px; font-size: 1.0625rem; }
+.lp-pilula.contorno { background: transparent; color: #fff; border: 2px solid rgba(255, 255, 255, .9); }
+.lp-pilula.contorno:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.lp-nav .lp-pilula { min-height: 44px; padding: 8px 22px; }
 
 .lp-secao { padding: 88px 0 0; }
 .lp-secao h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 10px; }
@@ -40,6 +55,10 @@
 .lp-rodape nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .lp-rodape a { color: var(--texto-2); }
 
+@media (max-width: 900px) {
+  .lp-heroi-in { grid-template-columns: 1fr; gap: 40px; }
+  .lp-heroi-texto { max-width: 640px; }
+}
 @media (max-width: 1000px) {
   .lp-dentro { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-duas, .lp-planos { grid-template-columns: 1fr; }
@@ -47,9 +66,16 @@
   .lp-nav .btn { margin-left: auto; }
 }
 @media (max-width: 700px) {
-  .lp-heroi-arte { background-image: url('../midia/capas/telas/landing-vertical.webp'); background-position: center bottom; }
-  .lp-heroi-arte::after { background: linear-gradient(180deg, rgba(18, 0, 40, .95) 0%, rgba(18, 0, 40, .85) 48%, rgba(18, 0, 40, .1) 82%); }
-  .lp-heroi { align-items: start; min-height: 900px; }
+  .lp-heroi { padding: 104px 0 88px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 40px), 0 100%); }
+  .lp-heroi-in { gap: 32px; }
+  .lp-heroi-texto { gap: 18px; }
+  .lp-heroi h1 { font-size: 2.5rem; }
+  .lp-sub { font-size: 1.0625rem; }
+  .lp-heroi .acoes { width: 100%; flex-wrap: nowrap; gap: 10px; }
+  .lp-heroi .acoes .lp-pilula { flex: 1 1 auto; white-space: nowrap; }
+  .lp-pilula.grande { min-height: 56px; padding: 12px 18px; font-size: 1rem; justify-content: center; }
+  .lp-nav .lp-pilula { padding: 6px 18px; }
+  .lp-heroi-arte { border-radius: 22px; }
   .lp-dentro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .lp-dentro .item-corpo p { display: none; }
   .lp-planos .opcoes { grid-template-columns: 1fr; }

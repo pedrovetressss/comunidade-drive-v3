@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/v3.css">
   <link rel="stylesheet" href="assets/css/landing-v3.css">
-  <link rel="preload" as="image" href="assets/midia/capas/telas/landing.webp" media="(min-width: 701px)">
+  <link rel="preload" as="image" href="assets/midia/capas/telas/landing.webp" imagesrcset="assets/midia/capas/telas/landing-1000.webp 1000w, assets/midia/capas/telas/landing.webp 1600w" imagesizes="(max-width: 900px) 100vw, 620px" media="(min-width: 701px)">
   <link rel="preload" as="image" href="assets/midia/capas/telas/landing-vertical.webp" media="(max-width: 700px)">
 </head>
 <body class="lp">
@@ -36,21 +36,26 @@
       <a href="#planos">Planos</a>
       <a href="#perguntas">Perguntas</a>
     </nav>
-    <a class="btn fantasma" href="app/#/entrar">Entrar</a>
+    <a class="btn lp-pilula contorno" href="app/#/entrar">Entrar</a>
   </div>
 </header>
 
 <main id="principal">
   <section class="lp-heroi">
-    <div class="lp-heroi-arte" aria-hidden="true"></div>
     <div class="lp-in lp-heroi-in">
+      <div class="lp-heroi-texto">
       <h1>Use IA no seu trabalho e no seu negócio, uma etapa de 20 minutos por vez.</h1>
       <p class="lp-sub">Mapas em ordem até um resultado, projetos prontos que você instala, guias e o curso completo de Engenharia de IA. Seu nível sobe com o que você entrega, não com pontos.</p>
       <div class="acoes">
-        <a class="btn acao" href="app/#/cadastro">Criar conta grátis</a>
-        <a class="btn fantasma" href="app/#/entrar">Entrar</a>
+        <a class="btn acao lp-pilula grande" href="app/#/cadastro">Criar conta grátis</a>
+        <a class="btn lp-pilula contorno grande" href="app/#/entrar">Entrar</a>
       </div>
       <p class="fraco">Grátis, sem cartão. 3 conteúdos por dia no Free; todo o catálogo aberto para olhar.</p>
+      </div>
+      <picture class="lp-heroi-arte">
+        <source media="(max-width: 700px)" srcset="assets/midia/capas/telas/landing-vertical.webp" width="1080" height="1350">
+        <img src="assets/midia/capas/telas/landing.webp" srcset="assets/midia/capas/telas/landing-1000.webp 1000w, assets/midia/capas/telas/landing.webp 1600w" sizes="(max-width: 900px) 100vw, 620px" width="1600" height="1117" alt="Uma pessoa rege o Claude, o n8n e o ChatGPT com fios de luz" fetchpriority="high">
+      </picture>
     </div>
   </section>
 
