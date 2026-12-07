@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA, logoImg } from '../marca.js?v=202612071006';
-import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612071006';
-import * as C from '../conta.js?v=202612071006';
-import * as D from '../dados.js?v=202612071006';
-import { provaDe } from '../dados.js?v=202612071006';
-import * as F from './forbia.js?v=202612071006';
+import { MARCA, logoImg } from '../marca.js?v=202612071157';
+import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612071157';
+import * as C from '../conta.js?v=202612071157';
+import * as D from '../dados.js?v=202612071157';
+import { provaDe } from '../dados.js?v=202612071157';
+import * as F from './forbia.js?v=202612071157';
 
 export async function linhaNivel() {
   const niv = await D.niveis();
@@ -15,7 +15,7 @@ export async function linhaNivel() {
   const total = C.etapasFeitas();
   const faltam = prox ? Math.max(0, prox.etapas_acumuladas - total) : 0;
   const txt = !prox ? 'Você está no nível mais alto. Agora é ensinar e ajudar outras pessoas.'
-    : faltam ? `faltam ${faltam} ${faltam === 1 ? 'etapa' : 'etapas'} para ${prox.nome}` : `a próxima etapa concluída confirma ${prox.nome}`;
+    : faltam ? `Conclua mais ${faltam} ${faltam === 1 ? 'etapa' : 'etapas'} para chegar a ${prox.nome}` : `a próxima etapa concluída confirma ${prox.nome}`;
   const base = Math.min(atual.etapas_acumuladas, total);
   const alvo = prox ? prox.etapas_acumuladas : base;
   return { niv, n, atual, prox, total, faltam, txt, feitos: Math.min(total, alvo) - base, alvoN: alvo - base };
@@ -24,7 +24,7 @@ export async function linhaNivel() {
 // Mapa das fases: as 7 fases do Mapa de Engenharia de IA como ilhas flutuantes ligadas por uma trilha.
 // A pessoa aparece na ilha em que está; as próximas ficam abertas ou trancadas pelo nível.
 // Largo: 7 ilhas em zigue-zague (viewBox 1000 × 540). Estreito: uma ilha por linha, alternando os lados (viewBox 360 × 7·200).
-const LARGO = Array.from({ length: 7 }, (_, i) => [150 + i * 116.7, i % 2 ? 375 : 175]);
+const LARGO = Array.from({ length: 7 }, (_, i) => [140 + i * 120, i % 2 ? 375 : 175]); // fases mais afastadas (Etapa 1.10)
 const ESTREITO = Array.from({ length: 7 }, (_, i) => [i % 2 ? 252 : 108, 100 + i * 200]);
 function trilha(P, ate, vertical) {
   let d = `M${P[0][0]},${P[0][1]}`;
@@ -87,7 +87,7 @@ function escada(L, eng) {
     ${F.recolhe('Os 5 níveis', `<div class="escada">${niv.niveis.map((x) => {
       const abre = eng.fases.filter((f) => f.abre_no_nivel === x.n).map((f) => f.n);
       return `<div class="card degrau ${x.n === atual.n ? 'atual' : ''} ${x.n > atual.n + 1 ? 'longe' : ''}">
-        <div class="midia">${img(v640(x.capa), null, '')}</div>${x.n === atual.n ? '<span class="etiqueta-voce">Você está aqui</span>' : ''}<b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small>
+        <div class="midia">${img(x.capa, v640(x.capa), '')}</div>${x.n === atual.n ? '<span class="etiqueta-voce">Você está aqui</span>' : ''}<b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small>
         <small><b>Para chegar:</b> ${esc(provaDe(niv, x))}</small>
         <small class="fraco">${abre.length ? `Abre ${abre.length === 1 ? 'a fase' : 'as fases'} ${abre.join(' e ')}` : 'Já com todas as fases abertas'}</small></div>`;
     }).join('')}</div>`, { aberto: true })}</section>`;
@@ -100,7 +100,7 @@ export async function nivel() {
   return {
     titulo: 'Seu nível',
     html: `<section class="nivel-topo">
-        <div class="midia chanfro">${img(v640(atual.capa), null, `Nível ${atual.n}: ${atual.nome}`, { eager: true })}</div>
+        <div class="midia chanfro">${img(atual.capa, v640(atual.capa), `Nível ${atual.n}: ${atual.nome}`, { eager: true })}</div>
         <div style="display:grid;gap:10px"><span class="rotulo">Nível ${atual.n} de 5${C.E.verComo ? ' · simulação do admin' : ''}</span><h1>${esc(atual.nome)}</h1>
           <p class="mudo" style="font-size:1.0625rem">${esc(atual.frase)}</p>
           <p><b>${L.total} ${L.total === 1 ? 'etapa concluída' : 'etapas concluídas'}</b> · ${esc(L.txt)}</p>${prox ? F.barra(L.feitos, L.alvoN) : ''}

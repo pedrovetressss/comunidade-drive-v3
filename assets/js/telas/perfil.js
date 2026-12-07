@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612071006';
-import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612071006';
-import * as C from '../conta.js?v=202612071006';
-import * as D from '../dados.js?v=202612071006';
-import { render } from '../app.js?v=202612071006';
-import { linhaNivel } from './nivel.js?v=202612071006';
+import { MARCA } from '../marca.js?v=202612071157';
+import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612071157';
+import * as C from '../conta.js?v=202612071157';
+import * as D from '../dados.js?v=202612071157';
+import { render } from '../app.js?v=202612071157';
+import { linhaNivel } from './nivel.js?v=202612071157';
 import './planos.js'; // botão do pacote de prompts
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -94,8 +94,27 @@ export async function voce() {
         ${item('#/conquistas', 'trophy', 'Conquistas', 'Medalhas e dias seguidos')}
         ${C.pro() ? '' : item('#/planos', 'credit-card', 'Planos', `Hoje: ${C.saldo()} de ${C.E.acessos.limite || 3} para abrir`)}
         ${item('#/perfil', 'user', 'Perfil', 'Dados, tema, senha e plano')}
-      </div>
-      <section class="secao card pad"><h2>Tema</h2><div style="margin-top:12px">${temasHTML()}</div></section>`,
+      </div>`,
+  };
+}
+
+// Como funciona (pedido do Pedro: "explicar o que é a comunidade, como ela vai ajudar ele, os níveis e como usar, de jeito fácil")
+export async function comoFunciona() {
+  const passo = (n, t, s) => `<li class="card pad" style="display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start"><span class="passo-n">${n}</span><span><b>${t}</b><small class="fraco" style="display:block;margin-top:4px">${s}</small></span></li>`;
+  return {
+    titulo: 'Como funciona',
+    classe: 'estreito',
+    html: `<header class="cab"><h1>Como funciona</h1>
+        <p>A ${esc(MARCA.nome)} ensina você a usar IA no seu trabalho e no seu negócio, com o passo a passo pronto.</p></header>
+      <section class="secao"><h2>Como ela ajuda</h2>
+        <p class="mudo">Cada etapa termina com algo pronto para usar: uma página de vendas no ar, um assistente respondendo no WhatsApp, um mês de posts planejado.</p></section>
+      <section class="secao"><h2>Como usar, em 3 passos</h2><ol style="display:grid;gap:10px;list-style:none;padding:0;margin-top:12px">
+        ${passo(1, 'Escolha um tema', 'No Início ou em Mapas: o que você quer ter pronto.')}
+        ${passo(2, 'Siga a etapa de 20 minutos', 'Copie o prompt pronto, cole na IA e confira o resultado.')}
+        ${passo(3, 'Clique em "Deu certo"', 'A etapa fica marcada e conta para o seu nível.')}</ol></section>
+      <section class="secao"><h2>Os níveis</h2>
+        <p class="mudo">Você sobe concluindo etapas; cada nível abre fases novas do Mapa de Engenharia.</p></section>
+      <div class="acoes" style="margin-top:24px"><a class="btn acao" href="#/inicio">Escolher um tema${ic('arrow-right')}</a><a class="btn fantasma" href="#/nivel">Ver seu nível</a></div>`,
   };
 }
 

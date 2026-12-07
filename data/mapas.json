@@ -1,7 +1,7 @@
 {
  "versao": "v3",
  "titulo": "Mapas",
- "linha": "Caminhos em ordem até um resultado. Cada etapa leva até 20 minutos e termina numa entrega. O Mapa de Engenharia de IA é diferente: um curso longo, em sessões de cerca de 1 hora.",
+ "linha": "Caminhos em ordem até um resultado. Cada etapa leva até 20 minutos e termina com o resultado pronto e um \"Deu certo\". O Mapa de Engenharia de IA é diferente: um curso longo, em sessões de cerca de 1 hora.",
  "etapa_comum": "comece-aqui",
  "mapas": [
   {
@@ -57,11 +57,6 @@
       }
      ],
      "como_saber": "Você tem um resultado que vai usar de verdade (uma mensagem, um resumo, uma planilha) e sabe quanto tempo ele levaria à mão.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print do resultado que você usou e as 3 linhas: o que você fez, o que a IA fez e o que você conferiu.",
-      "exemplo": "Print: o resumo de um áudio de 6 minutos de um cliente, em 5 tópicos. Fiz: transcrevi o áudio e colei. A IA fez: separou pedido, prazo e dúvidas. Conferi: ouvi de novo o trecho do prazo e estava certo. Levava 20 min, levou 4."
-     },
      "entenda_md": "**O que é.** Um modelo de linguagem (como Claude, ChatGPT ou Gemini) foi treinado com uma quantidade enorme de texto e aprendeu a prever qual é a próxima palavra mais provável dado tudo o que veio antes. Dessa previsão nasce a capacidade de escrever, resumir, traduzir, programar e raciocinar passo a passo.\n\n**Como funciona na prática.** Tudo o que você manda (a pergunta, os arquivos, o histórico da conversa) vira o **contexto**. A IA responde com base nesse contexto e no que aprendeu no treino. Por isso a regra de ouro é: **resposta boa depende de contexto bom**. Pedir \"faça um post\" gera algo genérico; pedir \"faça um post para minha clínica de estética em Brasília, público mulheres de 30 a 45, tom acolhedor, objetivo agendar avaliação\" gera algo usável.\n\n**Para que serve.** Pense em três modos de uso:\n- **Automação:** a IA faz uma tarefa inteira que você só confere (legendas, respostas padrão, resumos de reunião).\n- **Aumento:** você pensa junto com ela (estratégia, roteiro, revisão de proposta).\n- **Agência:** você configura a IA para agir sozinha dentro de limites (um agente que responde no WhatsApp e agenda).",
      "para_ir_alem": "Delegue 3 tarefas reais da sua semana para a IA e registre o antes e depois: quanto tempo levava, quanto levou, o que precisou corrigir.",
      "links": {
@@ -123,8 +118,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -154,11 +148,6 @@
       }
      ],
      "como_saber": "O pedido novo ganhou em pelo menos 2 dos 3 casos e está salvo num lugar que você abre todo dia.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print das duas respostas lado a lado num dos casos, e as 3 linhas: o que você fez, o que a IA fez e o que você conferiu.",
-      "exemplo": "Print: resposta antiga (genérica) × nova (com prazo e preço certos) para \"cliente pedindo desconto\". Fiz: comparei nos 3 casos. A IA fez: reescreveu o pedido com contexto e formato. Conferi: o novo ganhou nos 3; salvei num Projeto."
-     },
      "entenda_md": "**A estrutura de um prompt profissional:**\n1. **Papel e objetivo:** quem a IA é e qual resultado de negócio importa.\n2. **Contexto:** dados do negócio, público, restrições, o que já foi tentado.\n3. **Tarefa:** o que fazer, em passos se for complexo.\n4. **Formato da saída:** estrutura, tamanho, tom, idioma.\n5. **Critérios de qualidade:** como saber que ficou bom.\n6. **Exemplos:** 1 a 3 exemplos do que é bom (e do que não é).\n7. **Regras de incerteza:** \"se faltar dado, pergunte; não invente\".\n\n**Técnicas que mudam o resultado:** separar o contexto em blocos com tags (`<contexto>`, `<dados>`); pedir para pensar antes de responder em tarefas de raciocínio; quebrar tarefas grandes em cadeia (pesquisar → resumir → escrever → revisar); pedir autocrítica com critérios (\"avalie de 0 a 10 em clareza e prova, e reescreva o que tiver nota abaixo de 8\"); e fixar o formato com um modelo de saída.",
      "para_ir_alem": "Converta seu prompt mais usado num prompt de sistema testado com 5 casos.",
      "links": {
@@ -219,8 +208,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -250,11 +238,6 @@
       }
      ],
      "como_saber": "Você tem o desenho em uma tela e a primeira etapa já rodou uma vez.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print do desenho e do resultado da primeira etapa, e as 3 linhas: o que você fez, o que a IA fez e o que você conferiu.",
-      "exemplo": "Print: fluxo \"confirmar agendamentos\" em 4 etapas e a lista do dia gerada. Fiz: descrevi como faço hoje. A IA fez: desenhou o fluxo e montou a lista. Conferi: bati a lista com a agenda; faltava 1 horário e corrigi."
-     },
      "entenda_md": "**Pareto (80/20):** em quase tudo, uma minoria das causas gera a maioria dos efeitos. Poucos clientes trazem a maior parte do lucro; poucos posts trazem a maior parte dos seguidores; poucos tipos de pergunta respondem a maior parte do atendimento. A proporção exata varia; o princípio é **achar os poucos que importam e concentrar neles**.\n\n**Como aplicar em qualquer coisa útil:**\n1. Liste os itens (clientes, produtos, posts, tarefas, canais).\n2. Coloque ao lado o resultado de cada um (faturamento, lucro, leads, tempo gasto).\n3. Ordene do maior para o menor e calcule o acumulado.\n4. Marque os itens que somam cerca de 80% do resultado.\n5. Decida: dobrar a aposta neles, automatizar ou delegar o resto, cortar o que só consome.\n\n**Workflow com IA = gatilho → etapas → controle → saída.** Exemplo semanal de conteúdo:\n- Segunda: a IA lê as métricas da semana e lista os 20% de posts que mais renderam.\n- Terça: gera 10 ideias derivadas dos campeões.\n- Quarta a sexta: produção em lote (roteiro → gravação → legenda).\n- Sábado: agendamento.\n- Domingo: revisão humana de 30 minutos.\nO mesmo desenho serve para atendimento, prospecção e relatório.",
      "para_ir_alem": "Faça a análise 80/20 de uma área real do seu negócio e coloque 1 etapa do workflow para rodar com IA por 2 semanas.",
      "links": {
@@ -316,8 +299,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     }
    ],
@@ -423,11 +405,6 @@
       }
      ],
      "como_saber": "Você sabe a sua etapa com a maior queda, em porcentagem, e tem 1 teste escolhido para ela.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print da tabela do funil com o gargalo e o teste escolhido.",
-      "exemplo": "Print: 400 viram, 38 chamaram, 20 receberam proposta, 4 compraram. Gargalo: proposta → compra (20%). Teste: mandar a proposta com o preço parcelado. Conferi as contas na calculadora."
-     },
      "entenda_md": "**Funil é o caminho que uma pessoa faz de \"nunca ouvi falar\" até \"paguei e indiquei\".** Ele tem esse nome porque em cada etapa sai gente: de 1.000 pessoas que veem um post, 30 clicam, 10 chamam no WhatsApp, 4 agendam, 3 comparecem e 1 compra.\n\nAs etapas clássicas, em linguagem de negócio:\n1. **Atenção (topo):** a pessoa te descobre (post, anúncio, indicação, Google).\n2. **Interesse:** consome algo seu e quer saber mais (perfil, página, vídeo longo).\n3. **Conversa (meio):** entra em contato (WhatsApp, formulário, DM).\n4. **Decisão:** recebe proposta, diagnóstico ou orçamento.\n5. **Compra (fundo):** paga.\n6. **Pós-venda:** recebe, gosta, compra de novo e indica.\n\n**Taxa de conversão** é a porcentagem que passa de uma etapa para a outra. É ela que mostra o gargalo. Se 100 pessoas chamam no WhatsApp e só 5 agendam, o problema não é falta de tráfego: é atendimento ou oferta. Colocar mais anúncio aí só aumenta o desperdício.\n\n**O erro mais comum do empresário** é olhar só para o topo (\"preciso de mais seguidores\") quando o vazamento está no meio (\"ninguém responde em menos de 2 horas\"). Por isso você começa achando o gargalo: para não gastar energia na etapa errada.",
      "para_ir_alem": "Desenhe o funil do seu negócio com números reais e escolha o primeiro teste para a etapa-gargalo.",
      "links": {
@@ -489,8 +466,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -520,11 +496,6 @@
       }
      ],
      "como_saber": "As 8 seções estão escritas e não sobrou nenhum [colchete] nem promessa que você não consegue provar.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O link do documento com as 8 seções, ou o print, e as 3 linhas: o que você fez, o que a IA fez e o que você conferiu.",
-      "exemplo": "Documento com a copy da página de uma escola de inglês: título \"Inglês para viajar em 12 semanas, aulas de 1 h à noite\", 3 fotos reais da turma e 5 perguntas respondidas. Conferi preços e horários com a tabela."
-     },
      "entenda_md": "**Uma LP tem um único objetivo.** Menu com 8 links, três botões diferentes e \"conheça nossa história\" distraem. Toda a página empurra para **uma** ação.\n\n**As seções, na ordem que mais funciona para serviço e infoproduto:**\n1. **Hero:** título com o resultado (\"Marketing e vendas no mesmo ritmo.\"), subtítulo que explica como, botão principal e uma imagem que mostra a pessoa ou o produto.\n2. **Problema e identificação:** a dor do cliente com as palavras dele.\n3. **Solução / método:** como você resolve, em etapas (como as 5 etapas do Método DRIVE).\n4. **Prova:** depoimentos, prints de resultado, números, logos de clientes.\n5. **Oferta:** o que a pessoa recebe, para quem é e para quem não é.\n6. **Quem está por trás:** foto e história curta do fundador (confiança).\n7. **FAQ:** as objeções respondidas.\n8. **CTA final:** repete a ação com uma frase forte.\n\n**Regras de copy:** título fala de resultado, não de você; frases curtas; um benefício por bloco; botão com verbo e ganho (\"Quero meu diagnóstico gratuito\" converte melhor que \"Enviar\").\n\n**Regras de design:** muito contraste no botão (na identidade DRIVE, o limão sobre roxo), leitura confortável no celular, fotos reais em vez de banco genérico quando possível, e a mesma ação repetida a cada 2 ou 3 seções.",
      "para_ir_alem": "Monte o esqueleto completo da sua LP com copy e imagens reais.",
      "links": {
@@ -586,8 +557,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -613,11 +583,6 @@
       }
      ],
      "como_saber": "Você tem um tokens.css com 1 cor principal, 1 de ação, os neutros e 2 fontes, e as combinações de texto passam no contraste.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print do tokens.css e da tabela de contraste.",
-      "exemplo": "tokens.css com --marca-principal #1F3A5F, --marca-acao #F2A541 e Inter + Lora. A combinação texto cinza claro sobre branco reprovou e troquei por #4A4A4A."
-     },
      "entenda_md": "**Design system** é o conjunto de decisões visuais da marca, escritas de forma que qualquer pessoa (ou IA) consiga repetir. **Design tokens** são essas decisões em forma de variáveis: `--drive-roxo: #500397`, `--drive-raio-pilula: 999px`. Em vez de escolher a cor na hora, todo mundo usa o token.\n\n**Por que isso importa com IA:** sem tokens, cada pedido gera uma cor, uma fonte e um estilo diferentes, e a marca vira colcha de retalhos. Com tokens, você manda o arquivo junto do pedido e tudo sai com a mesma cara.\n\n**Os tokens mínimos:**\n- **Cores:** primária (a cor da marca), fundo escuro, fundo claro, texto, acento de ação (botões) e cores de apoio. Exemplo: roxo `#500397`, noite `#26004F`, gelo `#F6F1FF`, lilás `#C9A8FF` e o limão `#dfff3f` **só para ação e destaque**.\n- **Tipografia:** uma fonte de título (na DRIVE, Bricolage Grotesque 800) e uma de texto (DM Sans), com tamanhos definidos para título, subtítulo, texto e legenda.\n- **Espaçamentos:** uma escala (8, 12, 16, 24, 32, 48…).\n- **Raios e sombras:** cantos (pílula nos botões, cards bem arredondados) e sombras.\n\n**Contraste e acessibilidade:** texto precisa de contraste suficiente com o fundo (a regra WCAG AA pede 4,5:1 para texto normal). Ferramentas gratuitas calculam isso; a IA também.",
      "para_ir_alem": "Crie o tokens.css da sua marca com contraste verificado.",
      "links": {
@@ -681,8 +646,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -712,11 +676,6 @@
       }
      ],
      "como_saber": "O link abre no celular em poucos segundos, o botão do WhatsApp aparece sem rolar a tela e leva para a conversa certa.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O link da página no ar e as 3 linhas: o que você fez, o que a IA fez e o que você conferiu.",
-      "exemplo": "Link: inglesparaviajar.netlify.app. Fiz: juntei copy e tokens. A IA fez: o HTML e a otimização das fotos. Conferi: abri no celular com o 4G, o botão abriu o WhatsApp com a mensagem pronta."
-     },
      "entenda_md": "**Caminho mais simples com IA:** um agente de programação (Claude Code ou Codex) gera a página em HTML, CSS e JS a partir da copy e do seu `tokens.css`. Você revisa no navegador e publica no Netlify ou no GitHub Pages, os dois com plano grátis. Para ajustar texto e cor com o mouse sem gastar IA, veja o projeto **Edite a sua landing page com o mouse**.\n\n**Velocidade é venda.** A maior parte das visitas chega pelo celular, muitas vezes em 4G instável, e cada segundo a mais de carregamento derruba quem clica. O que mais pesa: imagens grandes (use WebP e `loading=\"lazy\"`), fontes demais, scripts de terceiros e vídeo no topo. O projeto **Landing que vende no celular** testa a página num celular de 360 px com internet ruim e corrige até passar.\n\n**Formulário que não espanta:** só os campos que você vai usar (4 ou 5), telefone com máscara e, depois do envio, uma mensagem dizendo o que acontece agora.",
      "para_ir_alem": "Coloque a página num domínio seu e peça a 3 pessoas que abram no celular delas e te digam onde travaram.",
      "links": {
@@ -779,8 +738,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -806,11 +764,6 @@
       }
      ],
      "como_saber": "O seu clique de teste aparece no relatório em tempo real, com a origem \"instagram\".",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print do relatório com o clique de teste.",
-      "exemplo": "Print do GA4 em tempo real: 1 evento clique_whatsapp, origem instagram. Conferi que o link do Instagram tinha a UTM certa."
-     },
      "entenda_md": "**Sem medição, você muda a página no escuro.** Duas peças bastam para começar: um **evento** no clique do botão principal (no Google Analytics 4 e, se você anuncia, no Pixel da Meta) e **links com UTM** para cada canal.\n\n**UTM em 1 linha:** é um pedaço no fim do link que diz de onde a pessoa veio, como `?utm_source=instagram&utm_medium=bio`. Cada canal ganha o seu link. No relatório, você vê quantos cliques vieram de cada um.\n\n**A conta que importa:** taxa de clique no botão = cliques ÷ visitas. Anote a sua taxa desta semana: ela é o ponto de partida dos testes da etapa 7.\n\n**Erros comuns:** testar com bloqueador de anúncio ligado (o evento não aparece), usar o mesmo link em todos os canais e esquecer de publicar de novo depois de mudar o código.",
      "para_ir_alem": "Crie um link com UTM para cada lugar onde a página aparece e confira, depois de 7 dias, qual canal trouxe mais cliques.",
      "links": {
@@ -872,8 +825,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -899,11 +851,6 @@
       }
      ],
      "como_saber": "A oferta nova responde para quem é, o resultado, o prazo e o risco, e o convite saiu para 3 pessoas.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "A oferta escolhida e o print de 1 convite enviado (sem o nome da pessoa).",
-      "exemplo": "Oferta: \"Sua clínica com a agenda cheia em 30 dias: página, WhatsApp e lembrete. Se não subir o número de consultas, você não paga a mensalidade.\" Convite mandado para 3 contatos antigos; 1 respondeu."
-     },
      "entenda_md": "**1. O dono na frente.** Clientes seguem pessoas, não logos. Perfil de marca disputa atenção com todo mundo; perfil de quem faz cria confiança, e é a confiança que faz o cliente responder, agendar e fechar. Na prática: você aparece explicando, opinando e mostrando bastidor, sem virar blogueiro. Esse conteúdo aquece a pessoa antes da primeira conversa.\n\n**2. Oferta bem montada.** Uma oferta forte responde a 5 perguntas: para quem é, qual resultado entrega, em quanto tempo, com que prova e com que risco para o cliente. Um resultado concreto (\"agenda cheia em 30 dias\") vale mais que \"marketing completo\". O motivo para decidir agora tem de ser real, como a capacidade do seu time, nunca urgência falsa.\n\n**3. Conversa de diagnóstico.** Em vez de mandar preço no WhatsApp, você oferece uma conversa de 20 a 30 minutos para mostrar onde a venda trava. O cliente sai com valor mesmo se não comprar, e você entende se ele tem perfil.\n\n**Apoio:** resposta em menos de 5 minutos no horário comercial e follow-up em D+1, D+3 e D+7 com algo útil.",
      "para_ir_alem": "Grave 3 vídeos curtos seus explicando um erro comum do seu cliente e poste antes de mandar os próximos convites.",
      "links": {
@@ -963,8 +910,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -994,11 +940,6 @@
       }
      ],
      "como_saber": "As duas versões estão no ar, com uma diferença só, e o diário diz quando você vai decidir.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "Os 2 links e o print do diário de testes.",
-      "exemplo": "Hipótese: o preço escondido assusta. B mostra \"a partir de R$ 45\" no título. Decisão depois de 200 visitas em cada. Conferi que só o título mudou."
-     },
      "entenda_md": "**CRO é método, não palpite.** Cada mudança na página é um experimento: hipótese → variação → tráfego dividido → resultado → decisão.\n\n**O que testar primeiro (maior impacto):** título do hero, a oferta (o que vem junto), a prova próxima do botão, o texto do botão, o tamanho do formulário e a imagem do hero. Cor de botão costuma ter impacto pequeno; não comece por ela.\n\n**Como testar sem ferramenta cara:** duplique a página (`/a` e `/b`), divida os anúncios entre as duas com o mesmo orçamento e compare a taxa de conversão. Espere volume mínimo antes de decidir: algo como 100 conversões somadas, ou pelo menos 2 semanas com tráfego estável. Decidir com 10 conversões é sorteio.\n\n**Ler o comportamento:** ferramentas de mapa de calor e gravação de sessão (Microsoft Clarity é gratuita) mostram até onde as pessoas rolam, onde clicam e onde desistem. Se 70% saem antes da oferta, a página está longa ou o meio está fraco.\n\n**Páginas por público (mensagem igual ao anúncio):** quem clicou num anúncio sobre \"agenda vazia\" deve cair numa página que fala de agenda vazia. Com IA, você gera variações de hero e prova para cada segmento em minutos. A IA também pode ler as gravações resumidas e as respostas do formulário para sugerir hipóteses.",
      "para_ir_alem": "Rode 2 testes A/B completos na sua LP e registre no diário de testes.",
      "links": {
@@ -1060,8 +1001,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -1087,11 +1027,6 @@
       }
      ],
      "como_saber": "O e-mail de teste chegou com as taxas certas e o acionador aparece como semanal.",
-     "entrega": {
-      "tipo": "roda_sozinho",
-      "pedido": "O print do e-mail que chegou e do acionador semanal.",
-      "exemplo": "Print: e-mail \"Funil da semana: gargalo em proposta → compra (18%, era 22%)\" e o acionador \"toda segunda, 8h às 9h\". Conferi a taxa na planilha."
-     },
      "entenda_md": "**Relatório que chega sozinho** acaba com a desculpa de não olhar os números. A planilha guarda uma linha por semana; um script lê, calcula e te manda o resumo.\n\n**Como funciona o Google Apps Script:** é um código que mora dentro da sua planilha do Google e roda nos servidores do Google, sem você deixar o computador ligado. O **acionador de tempo** é o despertador dele: toda segunda às 8h, ele roda.\n\n**O que o e-mail tem de dizer em 5 linhas:** a taxa de cada etapa do funil, a comparação com a semana anterior e qual etapa caiu mais. Número sem comparação não ajuda a decidir.\n\n**Antes de confiar:** rode uma vez na mão, confira 1 taxa na calculadora e veja se o acionador aparece como semanal. Na primeira vez, o Google pede para você autorizar o script na sua própria conta.",
      "para_ir_alem": "Acrescente ao e-mail os cliques por canal da etapa 5 e o resultado do teste da etapa 7.",
      "links": {
@@ -1153,8 +1088,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     }
    ],
@@ -1264,11 +1198,6 @@
       }
      ],
      "como_saber": "Dentro do Projeto, a resposta já sai com os seus preços e o seu tom, sem você explicar nada.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print das duas respostas lado a lado.",
-      "exemplo": "Print: fora do Projeto, resposta genérica sobre \"nossos serviços\"; dentro, a resposta com o preço do pacote mensal e o horário certo. Conferi o preço com a tabela."
-     },
      "entenda_md": "**O problema:** cada conversa nova começa do zero. Você repete quem é, o que vende, o tom de voz, e a resposta sai genérica quando esquece algum detalhe.\n\n**A solução no app do Claude:**\n- **Projetos:** um espaço com instruções e arquivos que valem para todas as conversas dentro dele. Crie um projeto por frente de trabalho (ex.: \"Conteúdo da marca\", \"Comercial\", \"Atendimento\").\n- **Instruções do projeto:** o \"manual\" que o Claude lê antes de responder. Inclua: quem você é, o negócio, o público, o tom de voz, palavras proibidas, formato padrão das respostas e a regra \"se faltar informação, pergunte\".\n- **Arquivos de conhecimento:** catálogo de produtos, tabela de preços, perguntas frequentes, exemplos de posts que funcionaram, o seu design system.\n- **Preferências pessoais:** nas configurações, um texto curto sobre você que vale em todas as conversas.\n- **Memória:** quando ativada, o Claude pode lembrar de informações de conversas anteriores; revise o que ele guardou de tempos em tempos.\n\n**Boas práticas:** instruções curtas e objetivas (uma página vale mais que dez); exemplos reais de bom resultado; um arquivo por assunto com nome claro; e revise as instruções quando a resposta errar sempre no mesmo ponto.",
      "para_ir_alem": "Configure 1 projeto completo e use por uma semana em tarefas reais.",
      "links": {
@@ -1327,8 +1256,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -1358,11 +1286,6 @@
       }
      ],
      "como_saber": "O processo tem etapas numeradas, responsável e critério de pronto, e você sabe quais etapas vão sair das suas mãos.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print do fluxograma e a lista do que vai ser delegado.",
-      "exemplo": "Fluxograma \"do orçamento ao pagamento\" em 7 etapas; 3 marcadas para a IA (montar orçamento, lembrete, recibo). Conferi com o que fiz no último pedido."
-     },
      "entenda_md": "**Processo é a receita do negócio.** Toda empresa tem 3 grandes blocos:\n1. **Atrair e vender (comercial):** marketing, atendimento, proposta, fechamento.\n2. **Entregar (operação):** produção ou execução do serviço, qualidade, prazo.\n3. **Sustentar (administrativo):** financeiro, cobrança, pessoas, ferramentas.\n\n**Como mapear com IA:** você fala (ditado por voz) como faz o processo hoje, com detalhes, e a IA organiza em etapas, responsáveis, ferramentas, entradas e saídas. Depois desenha um fluxograma. O método é o mesmo do guia \"Automatize qualquer processo\": **objetivo primeiro, processo depois, critério de pronto sempre**.\n\n**O que dá para delegar:** a etapa que se repete igual toda vez, tem entrada e saída claras (entra um pedido, sai um orçamento) e não depende de uma decisão só sua. A etapa que pede julgamento, como dar desconto ou aceitar um cliente, fica com você até virar uma regra escrita.",
      "para_ir_alem": "Mapeie os 3 processos mais importantes da sua empresa com fluxograma.",
      "links": {
@@ -1425,8 +1348,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -1452,11 +1374,6 @@
       }
      ],
      "como_saber": "Você tem a primeira resposta, as 5 perguntas de qualificação e as respostas para as 5 objeções num documento só.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O link ou o print do roteiro.",
-      "exemplo": "Roteiro da loja: primeira resposta em 2 linhas, 5 perguntas, follow-ups D+1, D+3 e D+7 e a resposta para \"está caro\". Conferi com as conversas reais."
-     },
      "entenda_md": "**Roteiro de atendimento** é o jeito certo de responder, escrito para que qualquer pessoa (ou um agente) atenda igual. Ele tem 4 partes:\n1. **Primeira resposta:** cumprimenta, diz em 1 linha o que você faz e faz 1 pergunta.\n2. **Qualificação:** 3 perguntas que separam quem vai comprar de quem só está olhando (o que precisa, para quando, quanto pode investir).\n3. **Respostas às objeções:** as 5 que mais aparecem, cada uma com a resposta que já funcionou.\n4. **Próximo passo:** toda conversa termina com uma ação marcada (orçamento, visita, pagamento).\n\n**Objeção é pergunta, não recusa.** \"Está caro\" quase sempre quer dizer \"não entendi o que levo\": a resposta boa mostra o que está incluído e o resultado antes de falar em desconto. \"Vou pensar\" pede uma pergunta: \"o que falta para você decidir?\".\n\n**Onde estão as objeções reais:** nas últimas 20 conversas do seu WhatsApp. Cole os trechos na IA e peça as 5 dúvidas que mais se repetem, com a frase exata do cliente.",
      "para_ir_alem": "Teste o roteiro em 10 conversas reais e reescreva a resposta da objeção que não funcionou.",
      "links": {
@@ -1518,8 +1435,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -1549,11 +1465,6 @@
       }
      ],
      "como_saber": "A mensagem de teste recebeu a resposta automática, com o link do catálogo, sem você tocar no celular.",
-     "entrega": {
-      "tipo": "roda_sozinho",
-      "pedido": "O print da resposta automática chegando no celular de outra pessoa.",
-      "exemplo": "Print: mensagem às 22h14, resposta automática com o catálogo e \"respondo às 8h\". Conferi o link do catálogo."
-     },
      "entenda_md": "**Mensagem de ausência** é a resposta que o WhatsApp Business manda sozinho fora do horário que você marcou. É grátis e já vem no aplicativo.\n\n**O que uma boa resposta fora do horário tem:** diz que recebeu, diz quando você volta (\"respondo até as 9h\"), e entrega algo útil agora: o link do catálogo, a tabela de preços ou o endereço.\n\n**Mensagem de saudação e respostas rápidas:** a saudação vai para quem chama pela primeira vez. As respostas rápidas são atalhos: você digita \"/preco\" e o texto inteiro aparece. As 5 perguntas que mais chegam viram 5 atalhos.\n\n**Cuidado:** prometa só o horário que você consegue cumprir. Uma promessa de retorno quebrada pesa mais do que nenhuma promessa.",
      "para_ir_alem": "Olhe, depois de 1 semana, quantas conversas chegaram fora do horário e quantas viraram venda no dia seguinte.",
      "links": {
@@ -1613,8 +1524,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -1644,11 +1554,6 @@
       }
      ],
      "como_saber": "A skill foi acionada sozinha e o resultado saiu no formato do seu exemplo.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print da skill sendo usada e as 3 linhas: o que você fez, o que a IA fez e o que você conferiu.",
-      "exemplo": "Skill \"orcamento-loja\": pedi \"orçamento para 30 camisetas\" e saiu a tabela no nosso modelo. Conferi os preços unitários."
-     },
      "entenda_md": "**Skill é um pedido que o Claude guarda e usa sozinho.** Em vez de colar o mesmo prompt toda semana, você cria uma skill (por exemplo, \"carrossel no padrão da marca\" ou \"proposta comercial\") e o Claude a carrega quando a tarefa pede.\n\n**Do que ela é feita:** uma pasta com um arquivo `SKILL.md`, que tem:\n- **nome** curto;\n- **descrição** de quando usar: é por ela que o Claude decide carregar a skill, então escreva as palavras que você usaria ao pedir;\n- **instruções** em passos, com o formato da resposta e um exemplo bom;\n- arquivos de apoio, se precisar (um modelo, uma tabela de preços).\n\n**Qual tarefa vira skill:** a que você pede pelo menos 1 vez por semana, sempre do mesmo jeito, e que hoje exige colar contexto (tom de voz, preços, modelo).\n\n**Como saber se funciona:** peça a tarefa com palavras do dia a dia, sem citar a skill. Se o Claude não usar a skill, a descrição está vaga: reescreva com as palavras que você usou.",
      "para_ir_alem": "Crie uma segunda skill e use as duas por uma semana em tarefas reais.",
      "links": {
@@ -1710,8 +1615,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -1737,11 +1641,6 @@
       }
      ],
      "como_saber": "O e-mail de teste chegou com os compromissos de hoje na ordem certa.",
-     "entrega": {
-      "tipo": "roda_sozinho",
-      "pedido": "O print do e-mail que chegou e do acionador.",
-      "exemplo": "Print: \"Seu dia: 9h reunião com fornecedor, 14h entrega; tarefas: orçamento, Pix, post\" e acionador diário 7h–8h. Conferi com a agenda."
-     },
      "entenda_md": "**Um \"Jarvis\" tem 5 peças:**\n1. **Cérebro:** o modelo de IA que entende e decide (via API grátis com limite, como a do Gemini, ou um modelo local rodando no seu computador).\n2. **Canal:** por onde você fala com ele (Telegram, WhatsApp, terminal, um app no navegador).\n3. **Ferramentas:** o que ele consegue fazer (ler agenda, criar lembrete, pesquisar na web, mandar mensagem).\n4. **Memória:** o que ele lembra sobre você e sobre as conversas.\n5. **Voz (opcional):** fala para texto e texto para fala.\n\n**Stack 100% grátis para a primeira versão:**\n- **Cérebro:** API do Gemini (camada gratuita com limites) ou um modelo local (Ollama com um modelo pequeno, se o computador aguentar).\n- **Canal:** bot do Telegram (gratuito, simples de criar com o BotFather).\n- **Agente pronto:** projetos abertos como Nanobot ou OpenJarvis já trazem o laço de conversa e ferramentas.\n- **Automação:** n8n auto-hospedado ou planilhas do Google como banco simples.\n\n**Por que grátis tem limite:** APIs gratuitas têm cota por minuto e por dia; modelos locais dependem do seu computador. Para uso pessoal, isso costuma bastar. Comece pequeno e só pague quando o uso justificar.",
      "para_ir_alem": "Coloque seu Jarvis versão 1 no ar no Telegram com 1 ferramenta funcionando.",
      "links": {
@@ -1803,8 +1702,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -1834,11 +1732,6 @@
       }
      ],
      "como_saber": "O agente preparou a ação, esperou o seu sim e o log mostra o que foi feito.",
-     "entrega": {
-      "tipo": "roda_sozinho",
-      "pedido": "O print da aprovação e do log.",
-      "exemplo": "Print: o agente preparou a ata da reunião e mandou \"Aprovar / Recusar\" no Telegram; aprovei e ela foi para o grupo. Mudei 1 nome errado antes."
-     },
      "entenda_md": "**Do assistente ao chefe de gabinete.** No nível avançado, o Jarvis não só responde: ele **age**. Exemplos: prepara a pauta antes de cada reunião com o histórico do cliente; participa da chamada e gera a ata com tarefas; responde mensagens simples no WhatsApp e escala as importantes; abre o computador e executa uma rotina (gerar relatório, organizar pastas).\n\n**Peças avançadas:**\n- **Ferramentas via MCP:** cada ação (ler CRM, criar tarefa, enviar mensagem) vira uma ferramenta com descrição e permissões.\n- **Canais extras:** WhatsApp (por apps que conectam agentes, como o Selene, ou por API oficial), reuniões (agentes que entram no Meet e no Zoom, como Agentcall e Vibeconf).\n- **Roteador de modelos:** um gateway que manda tarefas simples para modelos grátis ou baratos e as difíceis para modelos melhores (OmniRoute).\n- **Execução local:** agentes que rodam 100% no seu PC (Linger) quando a privacidade é prioridade.",
      "para_ir_alem": "Coloque 1 ação real para rodar com aprovação humana e log por 2 semanas.",
      "links": {
@@ -1899,8 +1792,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     }
    ],
@@ -2004,11 +1896,6 @@
       }
      ],
      "como_saber": "Você sabe quais temas e formatos chegam a quem não te segue, com o número de cada um.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print das 3 conclusões e da tabela.",
-      "exemplo": "Conclusões: 1) antes e depois chega 4× mais em quem não segue; 2) carrossel salva mais que foto; 3) post com preço gera conversa. Conferi nos 5 melhores."
-     },
      "entenda_md": "**As redes distribuem em ondas.** O post vai primeiro para um grupo pequeno (parte dos seus seguidores e pessoas com interesses parecidos). Se esse grupo reage bem, a rede mostra para um grupo maior, e assim por diante. \"Viralizar\" é passar por várias ondas seguidas.\n\n**Os sinais que mais pesam (em todas as grandes redes, com variações):**\n- **Retenção:** quanto do vídeo as pessoas assistem e se assistem de novo. Os 3 primeiros segundos decidem quase tudo.\n- **Compartilhamento:** mandar para alguém é o sinal mais forte de que o conteúdo vale.\n- **Salvamento:** \"quero ver de novo\".\n- **Comentários com conversa** (não só emoji).\n- **Seguir depois de ver:** o conteúdo trouxe gente nova.\n\n**Por que posts de marca circulam menos.** As pessoas compartilham o que as faz parecer espertas, engraçadas ou bem informadas, ou o que ajuda um amigo. Propaganda direta raramente cumpre isso. Conteúdo de **pessoa** (o fundador opinando, ensinando, mostrando bastidor) gera identificação e conversa. É a base do Founder-Led Growth: o empresário vira o rosto e a voz da marca, sem precisar virar blogueiro.",
      "para_ir_alem": "Analise seus 30 últimos posts e publique 7 novos aplicando as conclusões.",
      "links": {
@@ -2068,8 +1955,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -2095,11 +1981,6 @@
       }
      ],
      "como_saber": "Cada dia tem formato, gancho, roteiro e horário, e os 3 pilares (ensinar, bastidores, prova) aparecem.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print do calendário.",
-      "exemplo": "Planilha com 14 linhas: 5 ensinar, 5 bastidores, 4 prova; horários 12h e 19h. Conferi que não repetiu tema."
-     },
      "entenda_md": "**Frequência: constância vence volume.** Os números abaixo são **pontos de partida** usados por quem cresce nas redes; o seu próprio painel de métricas é quem dá a palavra final.\n\n| Rede | Formato que mais cresce | Frequência inicial sustentável |\n|---|---|---|\n| Instagram | Reels (alcance) + carrossel (salvamento) + stories (relacionamento) | 4 a 5 posts por semana no feed e stories todos os dias |\n| TikTok | Vídeo curto vertical | 1 por dia (até 3 se tiver estoque) |\n| YouTube | Shorts (descoberta) + vídeo longo (autoridade) | 1 Short por dia ou 3 por semana; 1 longo por semana |\n| LinkedIn | Texto com opinião, carrossel em PDF | 3 a 5 por semana, em dias úteis |\n| X | Texto curto e fio (thread) | 1 a 3 por dia |\n\n**Horários.** Comece pelos horários em que o seu público está fora do trabalho: início da manhã (7h–9h), almoço (12h–13h) e noite (19h–21h), no fuso dele. Depois de 30 dias, abra as métricas da conta (\"quando seus seguidores estão online\") e mova os posts para os 2 melhores horários. Horário ajuda, mas **gancho e conteúdo pesam muito mais**.",
      "para_ir_alem": "Publique 7 posts em 7 dias seguindo o calendário e preencha a planilha com alcance, salvamentos e conversas.",
      "links": {
@@ -2159,8 +2040,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -2187,11 +2067,6 @@
       }
      ],
      "como_saber": "Você tem 10 ganchos de 5 tipos diferentes e sabe qual padrão eles seguem.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print dos 10 ganchos com os 3 que você escolheu marcados.",
-      "exemplo": "10 ganchos para \"como escolher tinta\": 2 de curiosidade, 2 de dor, 2 de número... Escolhi \"3 erros que fazem a parede descascar em 6 meses\". Conferi que nenhum promete o que não entrego."
-     },
      "entenda_md": "**Referência serve para engenharia reversa.** Você olha 10 peças que funcionaram e responde: qual é o gancho? Qual é a estrutura? Qual é a promessa? Qual emoção ativa? Qual é a chamada? O padrão que se repete é o que você leva; texto, marca e imagem do outro ficam com ele.\n\n**Onde achar referência que já provou resultado:**\n- Posts com muito salvamento e comentário em relação ao número de seguidores do perfil (fora da curva).\n- Biblioteca de Anúncios da Meta: anúncios no ar há muito tempo e com várias variações (ninguém paga por meses um anúncio que dá prejuízo).\n- Os vídeos mais vistos de um perfil, ordenados por visualização.\n- Páginas de venda de quem fatura no seu nicho.\n\n**Ficha de análise (use em cada referência):** gancho · problema · promessa · prova · estrutura (ordem dos blocos) · formato (duração, cortes, texto na tela) · chamada para ação · por que funciona.",
      "para_ir_alem": "Analise 10 referências do seu nicho e publique 1 peça baseada no padrão encontrado.",
      "links": {
@@ -2255,8 +2130,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -2286,11 +2160,6 @@
       }
      ],
      "como_saber": "O carrossel está publicado, cada slide tem uma ideia só e o texto dá para ler no celular sem dar zoom.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O link do carrossel publicado.",
-      "exemplo": "Link do carrossel \"5 sinais de que o seu carro precisa de alinhamento\", 8 slides. Conferi a fonte no celular antes de postar."
-     },
      "entenda_md": "**Por que carrossel funciona.** É o formato do \"vou salvar para ler depois\": passo a passo, lista, comparação e checklist. Salvamento e compartilhamento são sinais fortes de valor para o algoritmo, e cada slide passado aumenta o tempo na publicação.\n\n**Estrutura que funciona:**\n1. **Capa:** gancho grande, poucas palavras, promessa clara (\"5 erros que fazem seu cliente sumir depois do orçamento\").\n2. **Slide 2:** reforça o problema ou o porquê, e convida a continuar.\n3. **Slides de conteúdo:** uma ideia por slide, título curto e no máximo 2 ou 3 linhas de apoio.\n4. **Penúltimo:** resumo ou o \"pulo do gato\".\n5. **Último:** chamada para ação (salvar, comentar uma palavra, chamar no WhatsApp) e sua foto ou marca.\n\n**Regras de design:** fonte grande (legível no celular), muito contraste, mesma estrutura em todos os slides, cores e fontes da marca, formato 4:5 (1080 × 1350) para ocupar mais tela no feed.\n\n**Onde a IA entra:** gera os ganchos da capa, o roteiro slide a slide, a legenda e as hashtags; e pode gerar ilustrações no seu estilo. O Canva tem modelos e recursos de IA para montar rápido.",
      "para_ir_alem": "Publique 2 carrosséis em 1 semana usando o processo e o modelo da marca.",
      "links": {
@@ -2353,8 +2222,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -2384,11 +2252,6 @@
       }
      ],
      "como_saber": "O vídeo tem até 30 segundos, legenda e um gancho nos 3 primeiros segundos.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O link do vídeo publicado.",
-      "exemplo": "Link do Reels \"o erro que faz seu bolo afundar\", 28 s. Conferi a legenda automática: corrigi 2 palavras."
-     },
      "entenda_md": "**A estrutura de um vídeo curto que segura:**\n- **0 a 3 s, gancho:** a frase ou imagem que faz parar de rolar. Fale o resultado ou o problema logo de cara.\n- **3 a 20 s, entrega:** o conteúdo em passos rápidos, um por corte.\n- **Últimos segundos, chamada:** uma ação só (comentar, salvar, chamar no WhatsApp).\n\n**Gravação com celular:** luz de frente (janela ou ring light), câmera na altura dos olhos, áudio com microfone de lapela barato (o som ruim derruba mais que a imagem ruim), vertical 9:16, e grave cada frase separada para facilitar o corte.\n\n**Onde a IA entra:**\n- **Roteiro:** gera ganchos e a estrutura a partir do tema.\n- **Teleprompter:** cole o roteiro num app de teleprompter.\n- **Edição:** CapCut e similares cortam silêncios, geram legenda automática e sugerem cortes.\n- **Legenda do post:** a IA escreve a partir da transcrição.\n- **Narração:** se não quiser aparecer num vídeo específico, use texto para fala; para a sua marca pessoal, a sua voz e o seu rosto valem mais (é a base do Founder-Led Growth).\n\n**Vocabulário de motion básico:** corte seco, zoom de ênfase, texto cinético (palavras aparecendo no ritmo da fala), transição de deslize e B-roll (imagens de apoio). Saber o nome certo faz a IA e o editor entenderem o que você quer.",
      "para_ir_alem": "Publique 3 vídeos curtos em uma semana usando o processo.",
      "links": {
@@ -2452,8 +2315,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -2479,11 +2341,6 @@
       }
      ],
      "como_saber": "Os 5 criativos falam com o mesmo público, mas cada um por um ângulo diferente (dor, desejo, prova…).",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print dos 5 criativos lado a lado.",
-      "exemplo": "5 criativos da loja de suplementos: dor, prova, contraste, objeção e curiosidade. Conferi que nenhum promete resultado garantido."
-     },
      "entenda_md": "**No anúncio, o criativo é a segmentação.** As plataformas mostram o anúncio para quem reage a ele; por isso, criativos diferentes encontram públicos diferentes. Testar ângulos vale mais do que ajustar interesses.\n\n**Ângulos para testar:** dor (\"sua agenda está vazia?\"), desejo (\"agenda cheia em 30 dias\"), prova (\"de 3 para 12 agendamentos por semana\"), contraste (\"sem agência e sem designer\"), autoridade (o fundador falando), objeção (\"não tenho tempo para aparecer\") e curiosidade.\n\n**Formatos:** imagem única com texto curto, carrossel de benefícios, vídeo curto com rosto (geralmente o mais forte para serviço), antes e depois, e print de conversa ou resultado (com autorização).\n\n**Imagem com IA:** defina um **estilo fixo** (luz, paleta da marca, enquadramento) e reaproveite o mesmo prompt-base. Para texto dentro da imagem, prefira modelos que escrevem bem (Ideogram, GPT Image) ou coloque o texto no editor. Para pessoas reais, use fotos reais com autorização; imagem gerada de \"cliente satisfeito\" que não existe é propaganda enganosa.\n\n**Modelar, não copiar:** na Biblioteca de Anúncios da Meta, procure anúncios do seu nicho no ar há muito tempo e com várias variações. Leve a estrutura e o ângulo; refaça com sua marca, sua oferta e sua voz.",
      "para_ir_alem": "Produza e teste 5 criativos com ângulos diferentes.",
      "links": {
@@ -2545,8 +2402,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -2572,11 +2428,6 @@
       }
      ],
      "como_saber": "Saíram cortes, carrossel, posts de texto e um artigo, todos com a sua voz e sem caso inventado.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print do calendário da semana com as peças.",
-      "exemplo": "Uma live de 40 min virou 3 cortes, 2 carrosséis, 2 posts e 1 artigo. Conferi que todos os números citados estavam na live."
-     },
      "entenda_md": "**Uma ideia, muitas peças (pirâmide de conteúdo):** um conteúdo-mãe longo (vídeo de 10 a 20 minutos, live ou artigo) vira cortes verticais, carrosséis, posts de texto, newsletter e um artigo para o blog. A IA transcreve, encontra os melhores trechos, escreve as versões e adapta para cada rede.\n\n**SEO (buscadores):** responda às perguntas que o seu cliente digita no Google com páginas ou artigos claros, com título que repete a pergunta, resposta direta no começo e dados reais. Perfil no Google atualizado com fotos e respostas às avaliações.\n\n**GEO (respostas de IA):** cada vez mais gente pergunta para ChatGPT, Claude, Gemini e Perplexity em vez de buscar. Para ser citado: conteúdo bem estruturado (títulos, listas, perguntas e respostas), autoridade (presença consistente em vários lugares), dados próprios e a marca associada claramente ao tema. O guia \"SEO e GEO com equipe de agentes\" mostra o passo a passo.\n\n**Equipe de agentes de conteúdo:** pesquisador (tendências e perguntas do público), roteirista, editor de cortes, redator de SEO, adaptador por rede e analista de métricas. Você grava e aprova; os agentes multiplicam.",
      "para_ir_alem": "Rode a pirâmide de conteúdo por 4 semanas seguidas.",
      "links": {
@@ -2640,8 +2491,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     }
    ],
@@ -2752,11 +2602,6 @@
       }
      ],
      "como_saber": "Você tem 1 caminho escolhido e uma oferta de 1 frase com preço.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "A oferta de 1 frase e o print da comparação.",
-      "exemplo": "\"Página de venda para escritório de contabilidade, no ar em 3 dias, R$ 600 + R$ 150/mês.\" Escolhi pelo prazo: 2 semanas. Conferi a faixa na página do modelo."
-     },
      "entenda_md": "**Primeiro, a verdade:** não existe dinheiro fácil com IA. Existe **dinheiro mais rápido** para quem usa IA para entregar mais, em menos tempo, algo que alguém já paga para ter. Desconfie de qualquer promessa de renda garantida.\n\n**Os 5 métodos mais diretos:**\n1. **Serviço com entrega acelerada por IA:** sites e LPs para negócios locais, gestão de redes, edição de vídeo, textos, atendimento automatizado no WhatsApp. Você vende o resultado; a IA reduz o seu tempo de entrega. É o mais rápido para o primeiro real.\n2. **Prospecção ativa:** encontrar negócios que precisam do seu serviço (ex.: empresas no Google Maps sem site) e abordar com uma prévia pronta. O projeto **Ache negócios sem site no Maps** faz isso de ponta a ponta.\n3. **Grupo de ofertas de afiliado:** um grupo de WhatsApp ou Telegram que recebe promoções com o seu link de afiliado. Um motor como o projeto **Grupo de ofertas no piloto automático** automatiza o garimpo e o disparo; a renda vem das comissões.\n4. **Produto digital:** pacote de prompts, templates, planilhas ou mini-curso sobre algo que você domina. Escala bem, mas exige audiência ou tráfego.\n5. **Diagnóstico pago ou consultoria curta:** sessões de 1 hora resolvendo um problema específico com IA (configurar o Claude da empresa, montar um funil).",
      "para_ir_alem": "Escolha seu método, escreva a oferta mínima com preço e mostre para 5 potenciais clientes.",
      "links": {
@@ -2817,8 +2662,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -2848,11 +2692,6 @@
       }
      ],
      "como_saber": "O projeto roda no seu computador ou num link, com a sua marca, e o vídeo de 1 minuto está salvo.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O vídeo ou o print do projeto com a sua marca.",
-      "exemplo": "Vídeo de 1 min do gerador de página criando a página de uma ótica de demonstração. Conferi que nenhum texto do autor original ficou na tela."
-     },
      "entenda_md": "**Os Projetos são sistemas prontos** que você instala com um prompt e usa com a sua marca. Escolha pela dor do cliente que você quer atender:\n- **Vender sites:** \"Landing que vende no celular\" e \"Edite a sua landing page com o mouse\".\n- **Prospectar:** \"Ache negócios sem site no Maps\" e \"Seu agente de IA prospectando\".\n- **Atender e vender no WhatsApp:** \"Seu WhatsApp vira CRM\".\n- **Renda com afiliados:** \"Grupo de ofertas no piloto automático\".\n- **Clínicas e recepção:** \"Sistema completo de clínica\" e \"TV da recepção\".\n\n**Como colocar de pé do jeito certo:**\n1. **Leia antes de rodar.** Código de terceiros é dado não confiável até você entender o que ele faz. Peça ao agente o mapa do projeto.\n2. **Configure os segredos no .env** seguindo o README; nunca no código.\n3. **Rode no seu computador** e teste a função principal.\n4. **Ponha a sua marca:** cores, textos, imagens, preços e mensagens do seu cliente.",
      "para_ir_alem": "Coloque 1 projeto rodando com a sua marca e teste com uma pessoa de verdade.",
      "links": {
@@ -2914,8 +2753,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -2940,11 +2778,6 @@
       }
      ],
      "como_saber": "A planilha tem 20 negócios e cada um tem um problema que dá para ver, não um palpite.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print da planilha (pode borrar os telefones).",
-      "exemplo": "20 pet shops de Taguatinga: 11 sem site, 6 com site que não abre no celular, 3 sem resposta às avaliações. Conferi abrindo cada link."
-     },
      "entenda_md": "**Por que prospecção ativa levanta caixa rápido:** você não espera o cliente te achar. Vai até quem tem o problema que você resolve, com prova pronta na mão.\n\n**O processo em 5 etapas:**\n1. **Lista:** negócios de um nicho e cidade no Google Maps (ex.: clínicas em Brasília) com um sinal de problema: sem site, site lento, poucas avaliações, sem resposta no WhatsApp.\n2. **Qualificação:** o negócio está ativo? Tem avaliações recentes? Tem cara de que pode pagar?\n3. **Prévia:** um rascunho de site ou um diagnóstico de 1 página feito com IA para aquele negócio. É o \"presente\" que abre a conversa.\n4. **Abordagem:** mensagem curta, personalizada, mostrando a prévia e pedindo permissão para conversar. Nada de textão nem de mensagem em massa.\n5. **Conversa e fechamento:** diagnóstico rápido, proposta com preço claro e prazo, e entrada via Pix.\n\n**Regras de ouro:**\n- **Respeito e lei:** use dados públicos de empresas, aborde de forma individual, aceite o \"não\" e nunca compre listas de contatos pessoais. A LGPD vale para você.\n- **Volume com qualidade:** 20 abordagens personalizadas por dia batem 500 mensagens genéricas, que ainda levam ao bloqueio do número.\n- **Follow-up:** 1 lembrete em D+2 e 1 em D+5, e pronto.",
      "para_ir_alem": "Faça 50 abordagens personalizadas em 5 dias e registre o funil.",
      "links": {
@@ -3001,8 +2834,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -3027,11 +2859,6 @@
       }
      ],
      "como_saber": "A prévia tem o nome, o endereço e o WhatsApp do negócio certo e abre bem no celular.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O link da prévia.",
-      "exemplo": "Link da prévia do \"Pet Shop Amigo Fiel\" com fotos do Instagram dele e o botão do WhatsApp. Conferi telefone e endereço."
-     },
      "entenda_md": "**A prévia é o que faz o dono responder.** Mensagem que só oferece serviço parece todas as outras. Mensagem que mostra o resultado pronto, feito para aquele negócio, é difícil de ignorar.\n\n**O que conta como prévia:** um rascunho da página com o nome, as fotos públicas e o WhatsApp do negócio; ou as 5 respostas do atendente para as perguntas que os clientes dele fazem; ou 1 página dizendo onde a venda dele trava, com 3 ajustes.\n\n**Feita em 20 minutos, não em 2 dias:** use o projeto pronto do seu serviço. A prévia não precisa estar perfeita; precisa mostrar que você olhou o negócio dele.\n\n**Antes de mandar:** abra no celular, como o dono vai abrir. Se demorar a carregar ou tiver erro no nome do negócio, corrija primeiro.",
      "para_ir_alem": "Faça a prévia dos negócios 2 e 3 da sua lista e compare o tempo que cada uma levou.",
      "links": {
@@ -3087,8 +2914,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -3114,11 +2940,6 @@
       }
      ],
      "como_saber": "A mensagem saiu com a prévia, tem até 4 linhas e pede permissão para conversar.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print da mensagem enviada (borre o número).",
-      "exemplo": "Print: \"Oi, Carla! Montei uma prévia do site do Amigo Fiel: [link]. Posso te mostrar em 10 min?\" Follow-ups marcados para quinta e segunda."
-     },
      "entenda_md": "**Primeira mensagem curta ganha.** Até 4 linhas: quem é você, o que você viu no negócio dele, o link da prévia e um pedido pequeno (\"posso te mostrar em 10 minutos?\"). Nada de preço, nada de textão.\n\n**Pessoal de verdade:** cite uma coisa que só aquele negócio tem, como uma avaliação, um produto ou o bairro. É isso que separa você da mensagem em massa.\n\n**Follow-up sem pressão:** um lembrete em D+2 e outro em D+5, cada um com algo novo (um detalhe da prévia, uma dúvida comum do nicho). Depois disso, pare. Quem diz \"não\" sai da lista.\n\n**O que anotar:** enviado, respondeu, conversa marcada, proposta, fechou. Com 20 envios você já sabe se o problema está na mensagem ou na prévia.",
      "para_ir_alem": "Mande para os negócios 2 a 5 da lista e anote quem respondeu.",
      "links": {
@@ -3180,8 +3001,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -3207,11 +3027,6 @@
       }
      ],
      "como_saber": "Você tem o guia em português, com os passos que dependem de versão marcados, e o primeiro passo deu certo.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print do guia e do primeiro passo feito.",
-      "exemplo": "Guia \"agente de voz com Vapi\" em 9 passos, com Pix no lugar de Stripe. Fiz o passo 1 (número de teste). Conferi o preço em reais."
-     },
      "entenda_md": "**Por que olhar para fora.** Muitas ferramentas e métodos de IA aparecem primeiro em inglês, em posts no X, vídeos no YouTube e repositórios no GitHub. Quem acompanha essas fontes chega antes, e quem adapta bem para o Brasil vira referência. Foi assim que os Guias desta comunidade foram montados.\n\n**Onde procurar:**\n- **X:** criadores que mostram o passo a passo com prints e código.\n- **YouTube:** tutoriais com o processo inteiro em tela.\n- **GitHub:** repositórios com README detalhado e exemplos.\n- **Newsletters e blogs de engenharia** das empresas de IA.\n\n**Filtro de qualidade:** o tutorial mostra o processo inteiro (não só o resultado)? É recente (ferramentas de IA mudam a cada mês)? O autor mostra limitações? Tem código ou prompt que dá para reproduzir?\n\n**Traduzir não é só trocar idioma.** Adaptar para o Brasil significa: trocar meios de pagamento (Pix, boleto), canais (WhatsApp no lugar de SMS e e-mail), moeda e impostos, leis (LGPD) e exemplos de negócio que fazem sentido aqui.\n\n**Ferramentas:** a análise de vídeo com IA gera a transcrição e o resumo com tempos; o Claude ou o ChatGPT traduzem e reorganizam em passos; e você testa antes de ensinar.",
      "para_ir_alem": "Aplique um tutorial gringo do começo ao fim e escreva o seu guia adaptado.",
      "links": {
@@ -3274,8 +3089,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -3304,11 +3118,6 @@
       }
      ],
      "como_saber": "Uma oferta chegou ao grupo com o seu link de afiliado, sem você postar nada.",
-     "entrega": {
-      "tipo": "roda_sozinho",
-      "pedido": "O print da oferta no grupo e do link com a sua tag.",
-      "exemplo": "Print: oferta de ração 15 kg postada às 10h no grupo \"Ofertas Pet\", link com a minha tag. Conferi o preço na loja."
-     },
      "entenda_md": "**Três motores recorrentes:**\n\n**1. Grupo de ofertas de afiliado.** Um motor (como o projeto **Grupo de ofertas no piloto automático**) garimpa promoções em lojas com programa de afiliados, troca o link pelo seu e dispara no WhatsApp e no Telegram ao longo do dia. A receita é comissão por venda; o crescimento vem de tráfego pago para uma LP de entrada no grupo, medido pela métrica \"Conversão LP\" (leads ÷ visualizações da página). O guia \"Grupo de ofertas que enche em semanas\" traz o passo a passo completo. Riscos: regras de cada programa de afiliados, excesso de mensagens (gente sai do grupo) e dependência de uma plataforma.\n\n**2. Produto digital.** Empacote o que você já entrega: templates, prompts, planilhas, mini-curso. Venda com LP + checkout de plataforma brasileira e entregue automaticamente. Comece com um preço baixo para validar e use os primeiros compradores para gerar depoimentos.\n\n**3. Serviço por assinatura.** Em vez de projetos avulsos, uma mensalidade com entrega previsível (ex.: 12 posts + relatório por mês, agente de WhatsApp com manutenção). A IA padroniza a entrega e você atende mais clientes com a mesma equipe.",
      "para_ir_alem": "Coloque 1 motor recorrente para rodar por 30 dias e meça a margem.",
      "links": {
@@ -3365,8 +3174,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     }
    ],
@@ -3477,11 +3285,6 @@
       }
      ],
      "como_saber": "O script respondeu, a chave está só no .env e você sabe explicar cada linha.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print do script rodando e do .gitignore (sem a chave).",
-      "exemplo": "Print: o terminal com o resumo de um texto de 3 parágrafos e o .gitignore com .env. Conferi que a chave não aparece no código."
-     },
      "entenda_md": "**API (interface de programação):** a \"porta de serviço\" de um software. Em vez de clicar na tela, outro programa pede coisas por ali: \"me dê os pedidos de hoje\", \"envie esta mensagem\". Toda API tem um endereço, um formato de pedido e, quase sempre, uma **chave** que identifica quem está pedindo.\n\n**CLI (linha de comando):** o mesmo software operado por comandos de texto no terminal. É o jeito mais fácil para um agente de IA usar uma ferramenta: ele digita o comando e lê a resposta. Projetos como o CLI-Anything geram uma CLI até para softwares que não têm API.\n\n**MCP (Model Context Protocol):** um padrão aberto para ligar a IA a ferramentas e dados. Um \"servidor MCP\" expõe ações com nome e descrição (ex.: `buscar_cliente`, `criar_tarefa`) e o assistente decide quando usá-las. É como uma tomada universal: um conector serve para vários assistentes compatíveis.\n\n**Quando usar cada um:**\n- Integração entre sistemas, sem IA no meio → **API** (ou automação no n8n).\n- O agente precisa operar uma ferramenta no computador → **CLI**.\n- O assistente (Claude e outros) precisa usar a ferramenta na conversa → **MCP**.",
      "para_ir_alem": "Faça sua primeira integração por API com a chave protegida e use 1 servidor MCP numa tarefa real.",
      "links": {
@@ -3542,8 +3345,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -3573,11 +3375,6 @@
       }
      ],
      "como_saber": "O site abre num link público e você sabe dizer o que cada arquivo faz.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O link do site e o link do repositório.",
-      "exemplo": "Links: usuario.github.io/oficina e o repositório. Fiz: pedi o site e 3 ajustes. A IA fez: o HTML e os comandos do Git. Conferi no celular."
-     },
      "entenda_md": "**O que é um agente de programação.** Diferente do chat, o agente (Claude Code, Codex, Gemini CLI, Cursor) trabalha dentro da pasta do seu projeto: lê arquivos, cria, edita, roda comandos e testa. Você descreve o que quer; ele propõe e executa, pedindo permissão nas ações sensíveis.\n\n**O mínimo que você precisa entender (sem virar programador):**\n- **Pasta do projeto:** onde ficam os arquivos. Um site simples tem `index.html` (estrutura), `style.css` (aparência) e `script.js` (comportamento).\n- **Terminal:** a janela onde você digita comandos. O agente roda nela.\n- **Git:** o \"salvar versões\" do código. Cada commit é um ponto de restauração.\n- **GitHub:** onde o código fica guardado online e de onde pode ser publicado.\n- **Deploy:** colocar no ar (GitHub Pages, Netlify, Vercel têm plano grátis).\n\n**Como pedir bem:** um objetivo por vez (\"crie a página inicial com estas 4 seções\"), com contexto (\"é para uma clínica veterinária em Goiânia, tutores de cães e gatos de 25 a 45\"), referências (\"o estilo é este tokens.css\") e critério de pronto (\"funciona no celular de 390 px\").",
      "para_ir_alem": "Publique sua primeira página feita com agente de programação.",
      "links": {
@@ -3639,8 +3436,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -3666,11 +3462,6 @@
       }
      ],
      "como_saber": "O MAPA.md explica o projeto em 1 página e um pedido novo ao agente cita os arquivos certos sem você dizer onde estão.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print do MAPA.md e do CLAUDE.md.",
-      "exemplo": "MAPA.md com 6 pastas e o diagrama; CLAUDE.md com \"rode npm test antes de dizer pronto\". Pedi uma mudança no formulário e ele foi direto em src/telas/contato.js."
-     },
      "entenda_md": "**Avaliar um projeto aberto antes de usar:** atividade recente (último commit), issues respondidas, quantas pessoas mantêm, segurança (dependências e permissões que ele pede) e documentação. Um MCP que pede acesso total ao seu e-mail precisa de muito mais confiança que um que só lê o clima.\n\n**Arquitetura que a IA entende:** pastas com nomes claros por responsabilidade (interface, regras, dados, integrações), arquivos pequenos, um `CLAUDE.md` com as regras e um `docs/MAPA.md` com diagrama. A IA erra muito menos num projeto organizado, e você gasta menos tokens explicando.",
      "para_ir_alem": "Reorganize o projeto inteiro seguindo o MAPA.md, uma pasta por vez, rodando o app depois de cada mudança.",
      "links": {
@@ -3732,8 +3523,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -3763,11 +3553,6 @@
       }
      ],
      "como_saber": "O teste com 2 usuários falhou do jeito certo: um não vê os dados do outro.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print do teste com os 2 usuários e das tabelas com RLS.",
-      "exemplo": "Print: usuário B tentando ler os pedidos de A e recebendo lista vazia. RLS ligado nas 3 tabelas. Conferi que a chave secret (antiga service_role) não está no front-end."
-     },
      "entenda_md": "**A pilha mais simples para um sistema pequeno:** front-end estático (HTML/JS ou React) + **Supabase** (banco Postgres, login e armazenamento, com plano grátis) + deploy no GitHub Pages ou Vercel. É a mesma base da Comunidade DRIVE.\n\n**Conceitos que você precisa dominar:**\n- **Autenticação:** quem é o usuário (cadastro, login, sessão, \"esqueci a senha\").\n- **Autorização:** o que ele pode ver e fazer. No Supabase, isso é feito com **RLS (Row Level Security)**: regras no banco que dizem \"cada usuário só lê e altera as próprias linhas\".\n- **Chaves:** a chave pública (anon) pode ir no front-end; a chave de serviço (service role) **nunca** vai para o navegador nem para o GitHub.\n- **Variáveis de ambiente:** segredos ficam no `.env`, que fica no `.gitignore`.\n\n**Ler código herdado ou gerado:** antes de mudar um sistema que você não escreveu, peça ao agente um mapa: pastas, camadas, fluxos principais e riscos. É o método do guia \"Entender código herdado\". Use os projetos abertos do catálogo (o sistema de clínica e a equipe de agentes) para treinar.\n\n**Revisão de segurança mínima:** RLS ligado em todas as tabelas; nenhuma chave secreta no front; validação de entrada nos formulários; dependências atualizadas; e um teste manual tentando ler dados de outro usuário.",
      "para_ir_alem": "Coloque um sistema com login e RLS no ar e prove que os dados estão isolados.",
      "links": {
@@ -3829,8 +3614,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -3857,11 +3641,6 @@
       }
      ],
      "como_saber": "O jogo abre num link, dá para jogar no celular e você construiu uma fatia por vez.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O link do jogo.",
-      "exemplo": "Link do jogo \"Desvia do cone\", 2 fatias prontas. Conferi no celular: o toque funcionou depois de um ajuste."
-     },
      "entenda_md": "**Stack recomendada para jogo web:** Phaser (2D) ou Three.js (3D) com JavaScript, rodando no navegador, sem instalação. Para 3D com agentes, motores abertos como o Claw3D aceleram. Um agente de programação gera o esqueleto, a física básica e a tela de pontuação a partir do seu documento de 1 página.\n\n**Construir em fatias jogáveis:**\n1. Quadrado que se move com o teclado e o toque (já é um jogo).\n2. Obstáculos e colisão.\n3. Pontuação e recorde salvo no navegador.\n4. Dificuldade progressiva.\n5. Tela de início, fim e \"jogar de novo\" em 1 toque.\n6. Arte, som e efeitos (o \"suco\": tremida de tela, partículas, som de acerto).\nTeste cada fatia antes de seguir.\n\nEvite qualquer personagem ou marca de terceiros.\n\n**Publicar:** itch.io aceita qualquer jogo web na hora; portais como Poki e CrazyGames têm processo de envio e avaliação, com exigências de qualidade e de SDK de anúncios. Leia as regras de cada portal antes.\n\n**Celular primeiro:** a maior parte dos jogos web é jogada no celular. Controles por toque, tela vertical e carregamento rápido.",
      "para_ir_alem": "Publique seu jogo no itch.io e colete o feedback de 10 jogadores.",
      "links": {
@@ -3924,8 +3703,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -3955,11 +3733,6 @@
       }
      ],
      "como_saber": "O CI passou na versão boa e falhou na versão quebrada.",
-     "entrega": {
-      "tipo": "roda_sozinho",
-      "pedido": "O print do CI verde e do CI vermelho.",
-      "exemplo": "Print: Actions com \"3 testes passaram\" e depois \"1 falhou: login sem senha\". Desfiz a quebra."
-     },
      "entenda_md": "**Divisão de trabalho entre agentes:** um planejador quebra a funcionalidade em tarefas; implementadores trabalham em partes independentes (de preferência em cópias isoladas do repositório, como *git worktrees*); um revisor confere com critérios; um testador escreve e roda testes. Você faz o papel de líder técnico: define o objetivo, aprova o plano e decide nos conflitos.\n\n**Testes como contrato:** peça os testes **antes** ou junto da funcionalidade. Testes unitários para regras de negócio (cálculo de preço, pontuação), testes de ponta a ponta (Playwright) para fluxos críticos (cadastro, pagamento). Um agente com testes erra menos porque tem como se verificar.\n\n**Arquitetura que escala (sem exagero):**\n- Separe **interface**, **regras de negócio** e **acesso a dados**. Trocar o banco ou a tela não deve exigir reescrever tudo.\n- Comece monolítico e modular; microserviço só quando houver dor real.\n- Configuração por ambiente (desenvolvimento, produção) e segredos fora do código.\n- Logs e alertas para saber quando algo quebrou antes do cliente.\n\n**Integração contínua:** a cada push, o GitHub Actions roda testes e só publica se passarem. O agente pode escrever esse arquivo para você.",
      "para_ir_alem": "Entregue uma funcionalidade feita por 2 agentes em paralelo, com testes e CI rodando.",
      "links": {
@@ -4021,8 +3794,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     },
     {
@@ -4048,11 +3820,6 @@
       }
      ],
      "como_saber": "O custo caiu e a qualidade das 3 respostas ficou igual.",
-     "entrega": {
-      "tipo": "qualquer",
-      "pedido": "O print da planilha antes e depois.",
-      "exemplo": "Planilha: de US$ 0,42 para US$ 0,11 nas 3 tarefas, nota de qualidade igual (8, 8, 9). Conferi as respostas uma a uma."
-     },
      "entenda_md": "**Memória de longo prazo, em camadas:**\n1. **Instruções fixas** (CLAUDE.md, prompt de sistema): o que nunca muda.\n2. **Memória de fatos:** decisões, preferências e aprendizados, com data e fonte, guardados em arquivos ou banco e revisáveis.\n3. **Memória de documentos (RAG):** busca nos seus documentos e traz só os trechos relevantes para a pergunta.\n4. **Memória de trabalho:** o resumo da sessão atual, para retomar depois sem reler tudo.\nFerramentas abertas como gbrain, open-second-brain (no Obsidian) e tm-second-brain implementam essas camadas para agentes.\n\n**Regras de uma boa memória:** guardar pouco e certo; registrar data e origem; deixar o humano ver e apagar; e reconsolidar de tempos em tempos (juntar duplicados, apagar o que ficou velho).",
      "para_ir_alem": "Implemente memória em camadas e reduza o custo do seu agente com medição antes e depois.",
      "links": {
@@ -4113,8 +3880,7 @@
       "precisa",
       "passo_a_passo",
       "primeiros_testes",
-      "boas_praticas",
-      "entrega"
+      "boas_praticas"
      ]
     }
    ],

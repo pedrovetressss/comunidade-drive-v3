@@ -1,6 +1,6 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612071006';
-import { raiz } from './marca.js?v=202612071006';
+import { ICONES } from './icones.js?v=202612071157';
+import { raiz } from './marca.js?v=202612071157';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);
@@ -27,7 +27,7 @@ export function selo(texto, classe = '') {
 }
 
 // Imagem 16:9 com versão de 640 px quando existe
-export function img(p, p640, alt = '', { eager = false, sizes = eager ? '(max-width: 900px) 100vw, 960px' : '(max-width: 900px) 100vw, 400px' } = {}) {
+export function img(p, p640, alt = '', { eager = false, sizes = eager ? '(max-width: 900px) 100vw, 960px' : '(max-width: 900px) 100vw, 800px' } = {}) {
   if (!p) return '';
   const set = p640 && p640 !== p ? ` srcset="${src(p640)} 640w, ${src(p)} 1600w" sizes="${sizes}"` : '';
   return `<img src="${src(p640 || p)}"${set} alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;

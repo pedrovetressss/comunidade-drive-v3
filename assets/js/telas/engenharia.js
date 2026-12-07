@@ -1,10 +1,10 @@
 // Mapa de Engenharia de IA (ARQUITETURA 3.9): 7 fases, 16 etapas. A fase abre só pelo nível.
 // Fase trancada aparece com cadeado, o nome e o que ela ensina, e a linha "Abre quando você for X. Faltam N etapas".
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612071006';
-import * as C from '../conta.js?v=202612071006';
-import * as D from '../dados.js?v=202612071006';
-import * as F from './forbia.js?v=202612071006';
-import { cardRenda } from './mapas.js?v=202612071006';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612071157';
+import * as C from '../conta.js?v=202612071157';
+import * as D from '../dados.js?v=202612071157';
+import * as F from './forbia.js?v=202612071157';
+import { cardRenda } from './mapas.js?v=202612071157';
 
 const aberta = (fase) => (C.admin() && !C.E.verComo) || fase.abre_no_nivel <= C.nivel();
 
@@ -68,18 +68,16 @@ export async function mapa() {
         midia: img(eng.capa, v640(eng.capa), eng.titulo, { eager: true }),
         meta: [`<span class="etiqueta">${esc(eng.selo)} · com certificado</span>`, F.metaItem('layers', `${eng.totais.etapas} etapas em 7 fases`), F.metaItem('clock', `${eng.totais.sessoes} sessões de estudo de cerca de 1 hora`)],
         acoes: `<a class="btn acao" href="#/engenharia/${(prox || e0).id}">${feitas ? `Continuar na etapa ${(prox || e0).numero}` : esc(eng.acao.rotulo)}${ic('arrow-right')}</a>${F.botaoCopiarLink()}` })}
-      <div class="indice-movel"></div>
       ${F.bloco('progresso', `<p><b>${feitas} de ${eng.etapas.length} etapas</b> · seu nível: ${C.nivel()}</p>${F.barra(feitas, eng.etapas.length)}<p class="fraco">${esc(eng.ordem_recomendada)}</p>${await linhaCertificado(eng)}`)}
       ${F.bloco('passo_a_passo', `<div style="display:grid;gap:16px">${fases.join('')}</div>`, 'As 7 fases')}
-      ${F.bloco('demo', F.demo(eng.demo))}
+      ${F.recolhe('Mais sobre o curso', `${F.bloco('demo', F.demo(eng.demo))}
       ${F.bloco('prompt_pronto', `${F.prompt({ grande: true, texto: promptTutor(eng, e0, modTutor), resultado: eng.prompt_pronto.resultado_esperado, rotulo: 'Prompt do tutor (cada módulo tem o seu)' })}
         <p class="fraco">${esc(eng.sessao)}</p>`)}
       ${F.resumo({ faz: eng.faz_por_voce, naoFaz: eng.nao_faz, precisa: F.precisaDL(eng.precisa), testes: eng.primeiros_testes })}
       ${F.bloco('boas_praticas', `<ul>${eng.boas_praticas.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`)}
-      ${renda ? F.bloco('renda', renda) : ''}
+      ${renda ? F.bloco('renda', renda) : ''}`)}
       <p class="fb-aviso">${esc(eng.credito)}.</p>
-    </div>${F.indice()}</div>`,
-    montar: (el) => F.montarIndice(el),
+    </div></div>`,
   };
 }
 
@@ -123,11 +121,11 @@ export async function etapa(id) {
       ${F.bloco('prompt_pronto', F.prompt({ grande: true, texto: promptTutor(eng, e, mod1.tipo === 'modulo' ? mod1 : e.modulos[0]), resultado: e.prompt_pronto.resultado_esperado, rotulo: 'Prompt do tutor, já preenchido com o módulo 1' }))}
       ${F.resumo({ faz: e.faz_por_voce, naoFaz: e.nao_faz, precisa: F.precisaDL(e.precisa), testes: e.primeiros_testes })}
       ${F.recolhe('Quanto pesa', `<dl class="precisa">${peso('entrevista')}${peso('trabalho')}<div><dt>Antes</dt><dd>${esc(e.pre)}</dd></div></dl>`)}
-      ${F.bloco('passo_a_passo', `<ol class="passos">${modulos}</ol>${F.deuCerto({ tipo: 'eng_etapa', ref: e.id, titulo: e.titulo })}`, 'Os módulos')}
+      ${F.bloco('passo_a_passo', `<ol class="passos">${modulos}</ol>${F.deuCerto({ tipo: 'eng_etapa', ref: e.id, titulo: e.titulo, proxima: seg ? { href: `#/engenharia/${seg.id}`, rotulo: `Próxima etapa: ${seg.numero}` } : null })}`, 'Os módulos')}
       ${F.praticas(e.boas_praticas)}
       <nav class="acoes" style="justify-content:space-between;margin-top:32px" aria-label="Etapas">
         ${ant ? `<a class="btn fantasma" href="#/engenharia/${ant.id}">${ic('arrow-left')}Etapa ${ant.numero}</a>` : '<span></span>'}
-        ${seg ? `<a class="btn fantasma" href="#/engenharia/${seg.id}">Etapa ${seg.numero}${ic('arrow-right')}</a>` : '<a class="btn fantasma" href="#/engenharia">Voltar ao mapa</a>'}</nav>
+        ${seg ? '' : '<a class="btn fantasma" href="#/engenharia">Voltar ao mapa</a>'}</nav>
       ${await F.dicaDe('eng_etapa', e.id)}
       <p class="fb-aviso">${esc(eng.credito)}.</p>
     </div>${F.indice()}</div>`,

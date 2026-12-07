@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
 // mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612071006';
-import { md } from '../markdown.js?v=202612071006';
-import * as C from '../conta.js?v=202612071006';
-import * as D from '../dados.js?v=202612071006';
-import { celebrar, atualizarSaldo, render } from '../app.js?v=202612071006';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612071157';
+import { md } from '../markdown.js?v=202612071157';
+import * as C from '../conta.js?v=202612071157';
+import * as D from '../dados.js?v=202612071157';
+import { celebrar, atualizarSaldo, render } from '../app.js?v=202612071157';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -156,9 +156,28 @@ export function montarIndice(raizEl) {
 export function precisaAbrir(tipo, ref) {
   return !C.pro() && !C.abertoHoje(tipo, ref) && !C.feito(tipo, ref);
 }
+// Pedido do Pedro (sem abre-e-abre): a etapa abre direto no passo a passo. Com saldo, usa 1 do dia ao abrir;
+// reabrir no mesmo dia não conta (abertoHoje). Sem saldo, a tela mostra o aviso do limite (porta).
+export async function abrirDireto(tipo, ref) {
+  if (!precisaAbrir(tipo, ref) || C.saldo() <= 0) return precisaAbrir(tipo, ref);
+  try { await C.abrir(tipo, ref); setTimeout(() => atualizarSaldo(), 0); } catch { /* sem rede: mostra a porta */ }
+  return precisaAbrir(tipo, ref);
+}
+// Bateu o limite do dia: registra (uma vez por conteúdo) e abre o cartão de sinal na hora, uma vez por dia
+const limiteVisto = new Set();
+function bateuLimite(tipo, ref) {
+  if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
+  limiteVisto.add(`${tipo}:${ref}`);
+  import('../uso.js?v=202612071157').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  const hoje = new Date().toDateString();
+  if (C.lembrado('sinal-limite') === hoje) return;
+  C.lembrar('sinal-limite', hoje);
+  setTimeout(() => import('../sinal.js?v=202612071157').then((m) => m.mostrarSinal('limite')), 600);
+}
 export function porta(tipo, ref) {
   const s = C.saldo();
   if (s <= 0) {
+    bateuLimite(tipo, ref);
     return `<div class="card porta">${ic('lock', 'g')}<h3>Você já abriu 3 conteúdos hoje</h3>
       <p class="mudo">O passo a passo deste conteúdo abre amanhã, ou agora com o Pro. Capa, resumo e listas continuam abertos.</p>
       <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a><a class="btn" href="#/1-minuto">Ler um insight enquanto isso</a></div></div>`;
@@ -180,12 +199,13 @@ document.addEventListener('click', async (e) => {
 });
 
 // ---------- Deu certo / travei aqui ----------
-export function deuCerto({ tipo, ref, titulo }) {
+export function deuCerto({ tipo, ref, titulo, proxima = null }) {
   const feito = C.feito(tipo, ref);
   const travei = `Travei no conteúdo "${titulo}". O passo em que parei foi: [número e nome do passo]. O que eu fiz: [cole o que você fez]. O que apareceu: [cole a mensagem de erro ou descreva a tela]. Me diga a causa mais provável e UMA correção para eu testar. Depois de eu testar, me diga como conferir se deu certo. Não reescreva tudo do zero.`;
   return `<div class="card deu-certo">
       <div><b>${feito ? `${ic('circle-check')} Você já concluiu este conteúdo` : 'Chegou ao fim?'}</b><p class="fraco">Marque como concluído: conta para o seu nível e para a sua sequência de dias.</p></div>
       <div class="acoes">${feito ? '' : `<button class="btn" data-concluir-tipo="${tipo}" data-concluir-ref="${esc(ref)}">${ic('check')}Deu certo</button>`}
+        ${proxima ? `<a class="btn acao" href="${proxima.href}">${esc(proxima.rotulo || 'Próxima etapa')}${ic('arrow-right')}</a>` : ''}
         <button class="btn fantasma" data-travei>${ic('life-buoy')}Travei aqui</button></div></div>
     <div class="card travei" hidden><h3>Travou? Faça assim</h3>
       <ol class="passos-num"><li>Releia o "como saber que deu certo" do passo em que parou: ele diz o que deveria aparecer.</li>

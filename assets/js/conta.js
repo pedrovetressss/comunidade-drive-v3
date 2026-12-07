@@ -1,12 +1,12 @@
-// Conta e estado do membro na v3: login, perfil, progresso, entregas, badges e limite do dia.
+// Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612071006';
+import { sb } from './supabase.js?v=202612071157';
+import { evento } from './uso.js?v=202612071157';
 
 export const E = {
   usuario: null,
   perfil: null,
   feitos: new Set(),       // "etapa:vender-mais-4", "guia:slug", "projeto:slug", "eng_etapa:e04"
-  entregas: [],            // mais recentes primeiro
   badges: new Map(),       // id -> data
   acessos: { usados: 0, limite: 3, refs: [] },
   verComo: null,           // admin: "ver como nível X"
@@ -23,8 +23,6 @@ function traduzir(erro) {
     [/email not confirmed/i, 'Confirme o e-mail pelo link que enviamos antes de entrar.'],
     [/anonymous sign-ins are disabled/i, 'O modo de explorar sem cadastro está desligado agora. Crie a sua conta grátis.'],
     [/same password|different from the old/i, 'A nova senha precisa ser diferente da anterior.'],
-    [/ENTREGA_VAZIA/, 'Falta o link ou o print, e as 3 linhas. É o mínimo para registrar.'],
-    [/ENTREGA_REPETIDA/, 'Você já registrou essa entrega. Mande outra coisa que você fez.'],
     [/failed to fetch|network/i, 'Sem conexão com o servidor. Confira a internet e tente de novo.'],
   ];
   const achou = regras.find(([re]) => re.test(m));
@@ -77,17 +75,15 @@ function ler({ data, error }, oque) { if (error) throw new Error(`Falha ao carre
 
 export async function carregar(usuario) {
   E.usuario = usuario || null;
-  if (!usuario) { Object.assign(E, { perfil: null, feitos: new Set(), entregas: [], badges: new Map() }); return; }
-  const [perfil, feitos, entregas, badges, acessos] = await Promise.all([
+  if (!usuario) { Object.assign(E, { perfil: null, feitos: new Set(), badges: new Map() }); return; }
+  const [perfil, feitos, badges, acessos] = await Promise.all([
     sb.from('profiles').select('*').eq('id', usuario.id).single(),
     sb.from('progresso_v3').select('tipo,ref,feito_em'),
-    sb.from('entregas').select('*').order('criada_em', { ascending: false }),
     sb.from('badges').select('badge,ganho_em'),
     sb.rpc('acessos_hoje_v3'),
   ]);
   E.perfil = ler(perfil, 'o perfil');
   E.feitos = new Set(ler(feitos, 'o progresso').map((f) => `${f.tipo}:${f.ref}`));
-  E.entregas = ler(entregas, 'as entregas');
   E.badges = new Map(ler(badges, 'as badges').map((b) => [b.badge, b.ganho_em]));
   E.acessos = ler(acessos, 'os acessos do dia');
   try { const v = Number(localStorage.getItem('drive-ver-como')); E.verComo = E.perfil.is_admin && v >= 1 && v <= 5 ? v : null; } catch { E.verComo = null; }
@@ -97,7 +93,10 @@ export const recarregar = () => carregar(E.usuario);
 export const logado = () => Boolean(E.usuario);
 export const visitante = () => Boolean(E.usuario?.is_anonymous || E.perfil?.visitante);
 export const admin = () => Boolean(E.perfil?.is_admin);
-export const pro = () => E.perfil?.plano === 'pro' || admin();
+// Pro por 24 h (sinal VERMELHO): vale enquanto pro_ate estiver no futuro; o servidor confere o mesmo (registrar_acesso_v3)
+export const proAte = () => { const t = Date.parse(E.perfil?.pro_ate || ''); return t > Date.now() ? new Date(t) : null; };
+export const proTemporario = () => E.perfil?.plano !== 'pro' && !admin() && Boolean(proAte());
+export const pro = () => E.perfil?.plano === 'pro' || admin() || Boolean(proAte());
 export const feito = (tipo, ref) => E.feitos.has(`${tipo}:${ref}`);
 // Etapas concluídas (dos mapas e do Mapa de Engenharia): é o que faz o nível subir (nivel_por_etapas no servidor)
 export const etapasFeitas = () => [...E.feitos].filter((x) => x.startsWith('etapa:') || x.startsWith('eng_etapa:')).length;
@@ -119,11 +118,13 @@ async function rpc(nome, args) {
 }
 export async function abrir(tipo, ref) {
   const r = await rpc('registrar_acesso_v3', { p_tipo: tipo, p_ref: ref });
+  evento(r?.permitido ? 'abriu' : 'bateu_limite', `${tipo}:${ref}`);
   E.acessos = await rpc('acessos_hoje_v3');
   return r;
 }
 export async function concluir(tipo, ref) {
   const r = await rpc('concluir_v3', { p_tipo: tipo, p_ref: ref });
+  evento('concluiu', `${tipo}:${ref}`);
   await recarregar();
   return r;
 }
@@ -132,7 +133,14 @@ export async function salvarQuiz(respostas) {
   await recarregar();
   return r;
 }
-export const ranking = (periodo, aba) => rpc('ranking_v3', { p_periodo: periodo, p_aba: aba });
+
+// Sinais (final-sinais.sql): o servidor decide a cor e a oferta; o resgate do Pro por 24 h confere tudo no servidor
+export const sinal = (momento) => rpc('sinal_v3', { p_momento: momento });
+export async function resgatarSinal(oferta, variante) {
+  const r = await rpc('resgatar_sinal', { p_oferta: oferta, p_variante: variante });
+  await recarregar();
+  return r;
+}
 
 // Sequência ainda viva (estudou hoje ou ontem, ou os escudos cobrem os dias perdidos)
 export function sequencia(p = E.perfil) {

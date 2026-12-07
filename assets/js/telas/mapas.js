@@ -1,8 +1,8 @@
 // Mapas: a lista, a página do mapa e a página da etapa (ARQUITETURA 3.7 e 3.14; layout da C-COPY).
-import { esc, ic, img, v640, src, selo } from '../ui.js?v=202612071006';
-import * as C from '../conta.js?v=202612071006';
-import * as D from '../dados.js?v=202612071006';
-import * as F from './forbia.js?v=202612071006';
+import { esc, ic, img, v640, src, selo } from '../ui.js?v=202612071157';
+import * as C from '../conta.js?v=202612071157';
+import * as D from '../dados.js?v=202612071157';
+import * as F from './forbia.js?v=202612071157';
 
 const feitasDo = (mp) => (mp.etapas || []).filter((e) => C.feito('etapa', e.id)).length;
 const proximaDo = (mp) => (mp.etapas || []).find((e) => !C.feito('etapa', e.id)) || null;
@@ -73,18 +73,22 @@ export async function mapa(id) {
     if (p) promptHTML = F.bloco('prompt_pronto', `${F.prompt({ grande: true, texto: p, resultado: mp.prompt_pronto.resultado_esperado })}
       <p class="fraco">É o prompt principal da <a href="#/mapas/${mp.id}/${alvo.etapa.numero}">etapa ${alvo.etapa.numero}: ${esc(alvo.etapa.titulo)}</a>.</p>`);
   }
-  const acaoRot = prox ? (feitas ? `Continuar na etapa ${prox.numero}` : `Começar a etapa ${prox.numero}`) : 'Rever a etapa 1';
+  const acaoRot = prox ? (feitas ? `Continuar na etapa ${prox.numero}` : 'Começar') : 'Rever a etapa 1';
   const acaoHref = `#/mapas/${mp.id}/${prox ? prox.numero : 1}`;
   const [renda, rel] = await Promise.all([s.has('renda') ? cardRenda(mp.renda, mp.renda_rotulo) : '', F.relacionados({ guias: mp.guias, projetos: mp.projetos })]);
+  // Pedido do Pedro: o mapa é uma tela só (o que você tem no fim, o tempo, o botão e a lista); clicar na etapa abre o conteúdo
+  const extras = [s.has('demo') ? F.bloco('demo', F.demo(mp.demo)) : '', promptHTML,
+    F.resumo({ faz: mp.faz_por_voce, naoFaz: mp.nao_faz, precisa: F.precisaDL(mp.precisa), testes: mp.primeiros_testes }),
+    s.has('no_fim') ? F.bloco('no_fim', `<ul>${mp.o_que_voce_tem_no_fim.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`) : '',
+    s.has('boas_praticas') ? F.praticas(mp.boas_praticas) : '',
+    rel ? F.bloco('relacionados', rel, 'Guias e projetos deste mapa') : '', renda ? F.bloco('renda', renda) : '',
+    await F.bonusDe('mapa', mp.id), await F.dicaDe('mapa', mp.id)].join('');
   return {
     titulo: mp.titulo,
     html: `<div class="pagina"><div class="pagina-corpo">
-      ${F.capa({ voltarHTML: F.voltar('#/mapas', 'Mapas'), titulo: mp.titulo, objetivo: `${mp.resultado}. ${mp.linha}`,
-        midia: img(mp.capa, v640(mp.capa), mp.titulo, { eager: true }),
-        meta: [F.metaItem('list-checks', `${total} etapas de até 20 min`), F.metaItem('clock', mp.tempo_total)],
-        acoes: `<a class="btn acao" href="${acaoHref}">${esc(acaoRot)}${ic('arrow-right')}</a>${F.botaoCopiarLink()}` })}
-      <div class="indice-movel"></div>
-      ${F.bloco('progresso', `<p><b>${feitas} de ${total} etapas</b>${feitas === total ? ' · mapa concluído' : ''}</p>${F.barra(feitas, total)}`)}
+      ${F.capa({ voltarHTML: F.voltar('#/mapas', 'Mapas'), titulo: mp.titulo, objetivo: `No fim: ${mp.resultado.charAt(0).toLowerCase()}${mp.resultado.slice(1).replace(/\.$/, '')}.`,
+        meta: [F.metaItem('list-checks', `${total} etapas`), F.metaItem('clock', `${tempoTotal(mp)} no total`), feitas ? F.metaItem('circle-check', `${feitas} de ${total} feitas`) : ''],
+        acoes: `<a class="btn acao" href="${acaoHref}">${esc(acaoRot)}${ic('arrow-right')}</a>` })}
       ${F.bloco('passo_a_passo', `<ol class="etapas">${mp.etapas.map((e) => {
         const f = C.feito('etapa', e.id); const pr = prox && e.id === prox.id;
         return `<li class="etapa ${f ? 'feita' : ''} ${pr ? 'proxima' : ''}"><a href="#/mapas/${mp.id}/${e.numero}">
@@ -92,18 +96,17 @@ export async function mapa(id) {
           <span><b>${esc(e.titulo)}</b><small>${esc(e.tempo)}${pr ? ' · próxima' : ''}</small><span class="saber">${ic('circle-check', 'p')} ${esc(e.como_saber)}</span></span>
           ${ic('chevron-right')}</a></li>`;
       }).join('')}</ol>`, 'As etapas')}
-      ${s.has('demo') ? F.bloco('demo', F.demo(mp.demo)) : ''}
-      ${promptHTML}
-      ${F.resumo({ faz: mp.faz_por_voce, naoFaz: mp.nao_faz, precisa: F.precisaDL(mp.precisa), testes: mp.primeiros_testes })}
-      ${s.has('no_fim') ? F.bloco('no_fim', `<ul>${mp.o_que_voce_tem_no_fim.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`) : ''}
-      ${s.has('boas_praticas') ? F.praticas(mp.boas_praticas) : ''}
-      ${rel ? F.bloco('relacionados', rel, 'Guias e projetos deste mapa') : ''}
-      ${renda ? F.bloco('renda', renda) : ''}
-      ${await F.bonusDe('mapa', mp.id)}
-      ${await F.dicaDe('mapa', mp.id)}${F.aviso()}
-    </div>${F.indice()}</div>`,
-    montar: (el) => F.montarIndice(el),
+      ${extras ? F.recolhe('Mais sobre este mapa', extras) : ''}
+      ${F.aviso()}
+    </div></div>`,
   };
+}
+
+// Tempo total do mapa: soma dos minutos das etapas ("20 min" → 20)
+function tempoTotal(mp) {
+  const min = mp.etapas.reduce((a, e) => a + (parseInt(e.tempo, 10) || 0), 0);
+  const h = Math.floor(min / 60); const r = min % 60;
+  return h ? `cerca de ${h} h${r ? ` ${r} min` : ''}` : `${min} min`;
 }
 
 // ---------- Página da etapa ----------
@@ -113,7 +116,7 @@ export async function etapa(mapaId, n) {
   if (!e) return null;
   C.lembrar('ultimo', { href: `#/mapas/${mp.id}/${e.numero}`, titulo: e.titulo, mapa: mp.titulo });
   const s = new Set(e.secoes);
-  const fechado = F.precisaAbrir('etapa', e.id);
+  const fechado = await F.abrirDireto('etapa', e.id);
   const pp = e.prompt_pronto && e.passos[e.prompt_pronto.passo - 1]?.prompt;
   const mostraPP = s.has('prompt_pronto') && !!pp;
   const ant = mp.etapas.find((x) => x.numero === n - 1);
@@ -122,7 +125,7 @@ export async function etapa(mapaId, n) {
       <p>${F.mdl(p.texto)}</p>${!p.prompt ? '' : mostraPP && k + 1 === e.prompt_pronto?.passo ? F.promptRef(p.prompt) : F.prompt({ texto: p.prompt })}
       ${F.comoSaber(p.como_saber)}</div></li>`).join('')}</ol>
     ${F.comoSaber(e.como_saber, 'No fim desta etapa')}
-    ${F.deuCerto({ tipo: 'etapa', ref: e.id, titulo: e.titulo })}`;
+    ${F.deuCerto({ tipo: 'etapa', ref: e.id, titulo: e.titulo, proxima: seg ? { href: `#/mapas/${mp.id}/${seg.numero}`, rotulo: `Próxima etapa: ${seg.numero}` } : { href: `#/mapas/${mp.id}`, rotulo: 'Voltar ao mapa' } })}`;
   const rel = await F.relacionados(e.links);
   // a etapa só mostra imagem própria (print, vídeo ou capa dela); repetir a capa do mapa em cada etapa não diz nada
   const fonte = e.midia || e.capa;
@@ -147,7 +150,7 @@ export async function etapa(mapaId, n) {
       ${F.aviso()}
       <nav class="acoes" style="justify-content:space-between;margin-top:32px" aria-label="Etapas">
         ${ant ? `<a class="btn fantasma" href="#/mapas/${mp.id}/${ant.numero}">${ic('arrow-left')}Etapa ${ant.numero}</a>` : '<span></span>'}
-        ${seg ? `<a class="btn fantasma" href="#/mapas/${mp.id}/${seg.numero}">Etapa ${seg.numero}${ic('arrow-right')}</a>` : `<a class="btn fantasma" href="#/mapas/${mp.id}">Voltar ao mapa</a>`}</nav>
+        ${!fechado ? '' : seg ? `<a class="btn fantasma" href="#/mapas/${mp.id}/${seg.numero}">Etapa ${seg.numero}${ic('arrow-right')}</a>` : `<a class="btn fantasma" href="#/mapas/${mp.id}">Voltar ao mapa</a>`}</nav>
     </div>${F.indice()}</div>`,
     montar: (el) => F.montarIndice(el),
   };

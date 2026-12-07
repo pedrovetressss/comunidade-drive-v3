@@ -1,10 +1,11 @@
 // Planos (ARQUITETURA 3.12): Free e Pro, as 3 opções da Cakto, comparativo, garantia e perguntas.
 // O checkout é a Cakto; o WhatsApp é só suporte. #/bem-vindo-pro é o redirecionamento da Cakto.
-import { MARCA } from '../marca.js?v=202612071006';
-import { esc, ic, img, toast } from '../ui.js?v=202612071006';
-import * as C from '../conta.js?v=202612071006';
-import * as D from '../dados.js?v=202612071006';
-import { render } from '../app.js?v=202612071006';
+import { MARCA } from '../marca.js?v=202612071157';
+import { esc, ic, img, toast } from '../ui.js?v=202612071157';
+import * as C from '../conta.js?v=202612071157';
+import * as D from '../dados.js?v=202612071157';
+import { render } from '../app.js?v=202612071157';
+import { evento, enviar } from '../uso.js?v=202612071157';
 
 // Pacote com todos os prompts (Pro): montado no navegador, a partir dos mesmos dados das telas
 export async function baixarPacote() {
@@ -30,14 +31,20 @@ export async function baixarPacote() {
 }
 document.addEventListener('click', (e) => { if (e.target.closest('[data-pacote]')) { e.preventDefault(); if (C.pro()) baixarPacote(); else location.hash = '#/planos'; } });
 
+// Coleta de uso: clicou no checkout de um plano (conta como intenção de compra para o sinal VERDE)
+document.addEventListener('click', (e) => { const a = e.target.closest('[data-plano]'); if (a) { evento('clicou_checkout', a.dataset.plano); enviar(); } });
+
 export async function planos() {
   const p = await D.planos();
-  const pro = C.pro();
+  const pro = C.pro() && !C.proTemporario();
+  if (!C.pro()) evento('viu_planos');
   return {
     titulo: p.titulo,
     html: `<header class="card largo" style="margin-bottom:24px"><div class="midia">${img(p.capa.src, p.capa.src_640, p.capa.legenda, { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(p.titulo)}</h1><p class="mudo" style="font-size:1.0625rem">${esc(p.linha)}</p>
-        ${pro ? `<p class="ok-msg">${ic('circle-check')} ${C.admin() ? 'Conta de administrador: tudo liberado.' : 'Seu Pro está ligado.'}</p>` : `<p class="fraco">Você está no Free: ${C.saldo()} de ${p.limite_free} conteúdos para abrir hoje.</p>`}</div></header>
+        ${pro ? `<p class="ok-msg">${ic('circle-check')} ${C.admin() ? 'Conta de administrador: tudo liberado.' : 'Seu Pro está ligado.'}</p>` : C.proTemporario()
+          ? `<p class="ok-msg">${ic('key-round')} Seu Pro por 24 horas vai até ${C.proAte().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}. Para continuar depois, escolha um plano abaixo.</p>`
+          : `<p class="fraco">Você está no Free: ${C.saldo()} de ${p.limite_free} conteúdos para abrir hoje.</p>`}</div></header>
       <div class="planos">
         <section class="card plano"><h2>${esc(p.free.nome)}</h2><p class="preco">${esc(p.free.preco)}<small>${esc(p.free.periodo)}</small></p>
           <p class="mudo">${esc(p.free.resumo)}</p><ul>${p.free.itens.map((x) => `<li>${ic('check', 'p')}<span>${esc(x)}</span></li>`).join('')}</ul>
@@ -46,7 +53,7 @@ export async function planos() {
           <ul>${p.pro.itens.map((x) => `<li>${ic('check', 'p')}<span><b>${esc(x.titulo)}.</b> ${esc(x.texto)}</span></li>`).join('')}</ul>
           <div class="opcoes">${p.pro.opcoes.map((o) => `<div class="opcao ${o.destaque ? 'destaque' : ''}">
             <b>${esc(o.nome)}</b>${o.selo ? `<span class="selo-economia">${esc(o.selo)}</span>` : ''}
-            <p class="preco">${esc(o.preco)}<small>${esc(o.periodo)}</small></p><p class="nota">${esc(o.nota)}<br>${esc(o.pagamento)}</p>
+            <p class="preco">${esc(o.preco)}<small>${esc(o.periodo)}</small></p><p class="nota">${esc(o.nota)}</p>
             <a class="btn ${o.destaque ? 'acao' : ''} largo" href="${esc(o.checkout)}" target="_blank" rel="noopener" data-plano="${o.id}">${esc(o.botao)}${ic('external-link')}</a></div>`).join('')}</div>
           <p class="fraco">${esc(p.pro.iguais)} ${esc(p.pro.taxa_checkout)} Use no checkout o mesmo e-mail da sua conta.</p>
           <p>${ic('shield', 'p')} ${esc(p.pro.garantia)}</p></section>

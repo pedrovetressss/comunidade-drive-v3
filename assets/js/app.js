@@ -1,10 +1,11 @@
 // Área do membro da v3: shell, rotas e travas (login, primeiro acesso).
-import { MARCA, marcaHTML } from './marca.js?v=202612071006';
-import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome, v640, selo } from './ui.js?v=202612071006';
-import * as C from './conta.js?v=202612071006';
-import * as D from './dados.js?v=202612071006';
+import { MARCA, marcaHTML } from './marca.js?v=202612071157';
+import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome, v640, selo } from './ui.js?v=202612071157';
+import * as C from './conta.js?v=202612071157';
+import * as D from './dados.js?v=202612071157';
+import { evento } from './uso.js?v=202612071157';
 // topo.js usa telas que importam este arquivo: carregar sob demanda evita o ciclo na abertura
-const atualizarTopo = () => import('./topo.js?v=202612071006').then((m) => m.atualizarTopo());
+const atualizarTopo = () => import('./topo.js?v=202612071157').then((m) => m.atualizarTopo());
 
 aplicarTema();
 
@@ -22,6 +23,7 @@ const MENU = [
     { id: 'biblioteca', rota: '#/biblioteca', nome: 'Biblioteca', icone: 'library' },
   ] },
   { grupo: 'você', itens: [
+    { id: 'como-funciona', rota: '#/como-funciona', nome: 'Como funciona', icone: 'circle-help' },
     { id: 'nivel', rota: '#/nivel', nome: 'Seu nível', icone: 'trending-up' },
     { id: 'conquistas', rota: '#/conquistas', nome: 'Conquistas', icone: 'trophy' },
   ] },
@@ -31,37 +33,38 @@ const ABAS = [
   { id: 'mapas', rota: '#/mapas', nome: 'Mapas', icone: 'map', tambem: ['1-minuto', 'engenharia'] },
   { id: 'projetos', rota: '#/projetos', nome: 'Projetos', icone: 'package', tambem: ['guias', 'biblioteca'] },
   { id: 'renda', rota: '#/renda', nome: 'Renda', icone: 'wallet' },
-  { id: 'voce', rota: '#/voce', nome: 'Você', icone: 'user', tambem: ['nivel', 'conquistas', 'planos', 'perfil', 'certificado'] },
+  { id: 'voce', rota: '#/voce', nome: 'Você', icone: 'user', tambem: ['nivel', 'conquistas', 'planos', 'perfil', 'certificado', 'como-funciona'] },
 ];
 
 // ---------- Rotas ----------
 const ROTAS = [
-  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612071006').then((m) => m.inicio())],
-  [/^#\/mapas$/, () => import('./telas/mapas.js?v=202612071006').then((m) => m.lista())],
+  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612071157').then((m) => m.inicio())],
+  [/^#\/mapas$/, () => import('./telas/mapas.js?v=202612071157').then((m) => m.lista())],
   [/^#\/mapas\/engenharia-de-ia$/, () => { location.replace('#/engenharia'); return null; }],
-  [/^#\/mapas\/([\w-]+)$/, (id) => import('./telas/mapas.js?v=202612071006').then((m) => m.mapa(id))],
-  [/^#\/mapas\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/mapas.js?v=202612071006').then((m) => m.etapa(id, Number(n)))],
-  [/^#\/engenharia$/, () => import('./telas/engenharia.js?v=202612071006').then((m) => m.mapa())],
-  [/^#\/engenharia\/(e\d\d)$/, (id) => import('./telas/engenharia.js?v=202612071006').then((m) => m.etapa(id))],
-  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612071006').then((m) => m.aprenda(i))],
-  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612071006').then((m) => m.projetos())],
-  [/^#\/projetos\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612071006').then((m) => m.projeto(s))],
-  [/^#\/guias$/, () => import('./telas/conteudos.js?v=202612071006').then((m) => m.guias())],
-  [/^#\/guias\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612071006').then((m) => m.guia(s))],
-  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612071006').then((m) => m.biblioteca())],
-  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612071006').then((m) => m.ferramenta(s))],
-  [/^#\/renda$/, () => import('./telas/renda.js?v=202612071006').then((m) => m.lista())],
-  [/^#\/renda\/([\w-]+)$/, (id) => import('./telas/renda.js?v=202612071006').then((m) => m.modelo(id))],
+  [/^#\/mapas\/([\w-]+)$/, (id) => import('./telas/mapas.js?v=202612071157').then((m) => m.mapa(id))],
+  [/^#\/mapas\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/mapas.js?v=202612071157').then((m) => m.etapa(id, Number(n)))],
+  [/^#\/engenharia$/, () => import('./telas/engenharia.js?v=202612071157').then((m) => m.mapa())],
+  [/^#\/engenharia\/(e\d\d)$/, (id) => import('./telas/engenharia.js?v=202612071157').then((m) => m.etapa(id))],
+  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612071157').then((m) => m.aprenda(i))],
+  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612071157').then((m) => m.projetos())],
+  [/^#\/projetos\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612071157').then((m) => m.projeto(s))],
+  [/^#\/guias$/, () => import('./telas/conteudos.js?v=202612071157').then((m) => m.guias())],
+  [/^#\/guias\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612071157').then((m) => m.guia(s))],
+  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612071157').then((m) => m.biblioteca())],
+  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612071157').then((m) => m.ferramenta(s))],
+  [/^#\/renda$/, () => import('./telas/renda.js?v=202612071157').then((m) => m.lista())],
+  [/^#\/renda\/([\w-]+)$/, (id) => import('./telas/renda.js?v=202612071157').then((m) => m.modelo(id))],
   [/^#\/ganhar-dinheiro(\/[\w-]+)?$/, (sub) => { location.replace(`#/renda${sub || ''}`); return null; }],
-  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612071006').then((m) => m.nivel())],
-  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612071006').then((m) => m.certificado())],
-  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612071006').then((m) => m.certificadoEngenharia())],
-  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612071006').then((m) => m.conquistas())],
-  [/^#\/planos$/, () => import('./telas/planos.js?v=202612071006').then((m) => m.planos())],
-  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612071006').then((m) => m.bemVindoPro())],
-  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612071006').then((m) => m.perfil())],
-  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612071006').then((m) => m.voce())],
-  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612071006').then((m) => m.creditos())],
+  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612071157').then((m) => m.nivel())],
+  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612071157').then((m) => m.certificado())],
+  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612071157').then((m) => m.certificadoEngenharia())],
+  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612071157').then((m) => m.conquistas())],
+  [/^#\/planos$/, () => import('./telas/planos.js?v=202612071157').then((m) => m.planos())],
+  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612071157').then((m) => m.bemVindoPro())],
+  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612071157').then((m) => m.perfil())],
+  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612071157').then((m) => m.voce())],
+  [/^#\/como-funciona$/, () => import('./telas/perfil.js?v=202612071157').then((m) => m.comoFunciona())],
+  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612071157').then((m) => m.creditos())],
 ];
 const TELAS_SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz)/;
 const TELAS_ABERTAS = /^#\/(entrar|cadastro|esqueci)$/;
@@ -76,6 +79,10 @@ function secaoAtiva(hash) {
 // ---------- Shell ----------
 function saldoHTML() {
   if (!C.E.perfil) return '';
+  if (C.proTemporario()) {
+    const ate = C.proAte(); const hora = ate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    return `<a class="saldo" href="#/planos"><b>Pro até ${ate.toDateString() === new Date().toDateString() ? '' : 'amanhã, '}${hora}</b> sem limite</a>`;
+  }
   if (C.pro()) return `<span class="saldo">${C.admin() ? 'Admin · sem limite' : 'Pro · sem limite'}</span>`;
   const s = C.saldo();
   return `<a class="saldo" href="#/planos" title="${esc('Conteúdos que você ainda pode abrir hoje. Reabrir não conta.')}"><b>${s} de ${C.E.acessos.limite || 3}</b> conteúdos livres hoje</a>`;
@@ -126,7 +133,7 @@ function atualizarShell(hash) {
   $('#conta-lat').innerHTML = contaHTML();
   atualizarTopo().catch((e) => console.error(e));
   // O botão de Planos é a ação limão do menu; dentro de Planos ele some para não competir com a tela
-  $('#btn-planos').hidden = sec === 'planos' || sec === 'bem-vindo-pro' || C.pro();
+  $('#btn-planos').hidden = sec === 'planos' || sec === 'bem-vindo-pro' || (C.pro() && !C.proTemporario());
   $('#barra-admin').innerHTML = C.admin() ? `<div class="barra-admin" role="region" aria-label="Administrador">${ic('key-round', 'p')}
     <b>Conta de administrador</b><span>Tudo liberado, sem limite.</span>
     <label>Ver como <select id="ver-como"><option value="">meu nível real (${C.nivelReal()})</option>${[1, 2, 3, 4, 5].map((n) =>
@@ -145,13 +152,15 @@ export const rodape = () => `<footer class="rodape-app">
   <a href="${MARCA.diagnostico}" target="_blank" rel="noopener">Diagnóstico gratuito</a>
   <a href="#/creditos">Créditos</a></footer>`;
 
-// ---------- Depois de concluir ou entregar: um aviso só, ou a tela de nível novo ----------
+// ---------- Depois de concluir: um aviso só, ou a tela de nível novo ----------
 export async function celebrar(r) {
   if (!r) return;
   atualizarTopo().catch(() => {});
   const [niv, conq] = await Promise.all([D.niveis(), D.conquistas()]);
   const todas = conq.grupos.flatMap((g) => g.badges);
   const novas = (r.badges || []).map((id) => todas.find((b) => b.id === id)).filter(Boolean);
+  // Momento de intenção (Etapa 2.3): subiu de nível ou fechou uma fase → o cartão de sinal vem depois da festa
+  if (r.fase_concluida || r.subiu) import('./sinal.js?v=202612071157').then((m) => m.mostrarSinal('nivel'));
   if (r.fase_concluida) { await festaFase(r, niv, novas); return; }
   if (r.subiu) {
     const n = niv.niveis[r.nivel - 1];
@@ -203,6 +212,7 @@ document.addEventListener('click', (e) => {
   if (!b) return;
   const alvo = b.dataset.copiar.startsWith('#') ? $(b.dataset.copiar) : null;
   copiar(alvo ? alvo.textContent : b.dataset.copiar, b);
+  evento('copiou_prompt', location.hash);
   e.preventDefault();
 });
 
@@ -235,7 +245,9 @@ export async function render() {
   const rota = ROTAS.find(([re]) => re.test(hash));
   try {
     const t = rota ? await rota[1](...hash.match(rota[0]).slice(1)) : { html: naoAchou() };
-    if (id !== renderId || !t) return;
+    if (id !== renderId) return;
+    // null = redirecionou (o hash mudou) ou o item não existe (ex.: etapa 4 de um mapa de 3): sem isso ficava "Carregando"
+    if (!t) { if (location.hash === hash) { main.className = 'conteudo'; main.innerHTML = naoAchou() + rodape(); } return; }
     main.className = `conteudo ${t.classe || ''}`;
     main.innerHTML = subnavMovel(hash) + t.html + rodape();
     document.title = `${t.titulo ? `${t.titulo} · ` : ''}${MARCA.nome}`;
@@ -257,6 +269,21 @@ function subnavMovel(hash) {
 }
 const naoAchou = () => `<div class="card vazio">${ic('compass', 'g')}<h2>Essa página não existe</h2><p>O link pode ter mudado.</p><a class="btn" href="#/inicio">Voltar ao início</a></div>`;
 
+// ---------- Entrada (Etapa 2.3): login, ou voltar ao app depois de 30 min fora. Trocar de tela não conta ----------
+const ENTRADA_MS = 30 * 60 * 1000;
+let ultimaMarca = 0;
+function marcarAtividade() { if (C.logado() && Date.now() - ultimaMarca > 60000) { ultimaMarca = Date.now(); C.lembrar('ultima-atividade', Date.now()); } }
+function checarEntrada(login = false) {
+  if (!C.logado()) return;
+  const ult = Number(C.lembrado('ultima-atividade')) || 0;
+  ultimaMarca = 0; marcarAtividade();
+  if (!login && Date.now() - ult < ENTRADA_MS) return;
+  evento('sessao', login ? 'login' : 'volta');
+  if (!C.pro()) setTimeout(() => import('./sinal.js?v=202612071157').then((m) => m.mostrarSinal('entrada')), 1200);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checarEntrada(); else { ultimaMarca = 0; marcarAtividade(); } });
+document.addEventListener('pointerdown', marcarAtividade, { passive: true });
+
 // ---------- Início ----------
 async function iniciar() {
   const s = await C.sessao();
@@ -265,10 +292,11 @@ async function iniciar() {
     if (ev === 'PASSWORD_RECOVERY') recuperando = true;
     if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'USER_UPDATED' || ev === 'PASSWORD_RECOVERY') {
       const mudou = (s2?.user?.id || null) !== (C.E.usuario?.id || null);
-      if (mudou || ev === 'USER_UPDATED') { await C.carregar(s2?.user || null); if (mudou) render(); }
+      if (mudou || ev === 'USER_UPDATED') { await C.carregar(s2?.user || null); if (mudou) { render(); if (ev === 'SIGNED_IN') checarEntrada(true); } }
     }
   });
-  window.addEventListener('hashchange', render);
+  if (s?.user) checarEntrada();
+  window.addEventListener('hashchange', () => { marcarAtividade(); render(); });
   render();
 }
 iniciar();

@@ -13,14 +13,14 @@
   "nome": "Free",
   "preco": "R$ 0",
   "periodo": "sem cartão",
-  "resumo": "Todo o catálogo para olhar e 3 conteúdos abertos por dia.",
+  "resumo": "3 conteúdos abertos por dia, sem cartão e sem prazo para acabar.",
   "itens": [
-   "Os 6 mapas e o Comece aqui: 39 etapas de até 20 minutos",
+   "Os 5 mapas e o Comece aqui: 39 etapas de até 20 minutos",
    "17 guias, 11 projetos prontos e 101 ferramentas na Biblioteca",
    "12 modelos de renda com preço e fonte",
    "3 conteúdos abertos por dia, com o saldo sempre à vista",
    "Quiz de 5 perguntas que monta o seu plano",
-   "Níveis por entrega, do Aprendiz ao Referência",
+   "Níveis por etapas concluídas, do Aprendiz ao Referência",
    "Mapa de Engenharia de IA até a fase do seu nível"
   ],
   "botao": "Criar conta grátis"
@@ -55,38 +55,26 @@
    {
     "id": "mensal",
     "nome": "Mensal",
-    "preco": "R$ 47",
+    "preco": "R$ 47,90",
     "periodo": "por mês",
-    "nota": "Cobra todo mês. Cancele quando quiser.",
-    "pagamento": "Cartão ou Pix",
+    "nota": "Você paga R$ 47,90 todo mês, no cartão ou no Pix. Cancele quando quiser.",
     "checkout": "https://pay.cakto.com.br/iu75r45_1424472",
     "botao": "Assinar o mensal"
    },
    {
     "id": "anual",
     "nome": "Anual",
-    "preco": "R$ 397",
+    "preco": "R$ 297,90",
     "periodo": "por ano",
-    "nota": "Sai a R$ 33,08 por mês.",
-    "pagamento": "Cartão (até 12x) ou Pix",
+    "nota": "Você paga R$ 297,90 uma vez por ano (R$ 24,83 por mês), no Pix ou no cartão em até 12x com juros da Cakto.",
     "destaque": true,
-    "selo": "Economiza R$ 167",
-    "checkout": "https://pay.cakto.com.br/9aao86o",
+    "selo": "Economiza R$ 276",
+    "checkout": "https://pay.cakto.com.br/ikzz97x",
     "botao": "Assinar o anual"
-   },
-   {
-    "id": "unica",
-    "nome": "Compra única",
-    "preco": "R$ 697",
-    "periodo": "pagamento único",
-    "nota": "Paga uma vez e o Pro não vence.",
-    "pagamento": "Cartão (até 12x), Pix ou cartão + Pix",
-    "checkout": "https://pay.cakto.com.br/qntp22g_1424486",
-    "botao": "Comprar acesso vitalício"
    }
   ],
-  "iguais": "Os 3 planos liberam exatamente o mesmo. Muda só o jeito de pagar.",
-  "taxa_checkout": "A Cakto, que processa o pagamento, soma R$ 0,99 de taxa de serviço no checkout."
+  "iguais": "Os 2 planos liberam exatamente o mesmo. Muda só o jeito de pagar.",
+  "taxa_checkout": "O preço já inclui R$ 0,99 de taxa de serviço da Cakto, que processa o pagamento."
  },
  "comparativo": [
   [
@@ -110,7 +98,7 @@
    "Sim"
   ],
   [
-   "Níveis e entregas",
+   "Níveis por etapas concluídas",
    "Sim",
    "Sim"
   ],
@@ -172,5 +160,6 @@
    "src": "assets/midia/capas/telas/bem-vindo-pro.webp",
    "src_640": "assets/midia/capas/telas/bem-vindo-pro-640.webp"
   }
- }
+ },
+ "a_partir": "R$ 24,83"
 }

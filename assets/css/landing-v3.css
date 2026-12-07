@@ -54,10 +54,12 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 .lp-dentro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .lp-bloco .midia { aspect-ratio: 16 / 9; }
 .lp-bloco .midia img { width: 100%; height: 100%; object-fit: cover; }
+.lp-bloco.jarvis .midia img { object-position: 50% 38%; }
+.lp-dentro .item-corpo p { -webkit-line-clamp: 3; }
 .lp-duas { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
 .lp-fases { padding-left: 20px; display: grid; gap: 6px; margin-top: 14px; }
 .lp-planos { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.55fr); gap: 20px; align-items: start; }
-.lp-planos .opcoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.lp-planos .opcoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 #lp-niveis .degrau .midia { aspect-ratio: 1 / 1; }
 
 .lp-final { position: relative; isolation: isolate; margin-top: 96px; padding: 120px 0; overflow: hidden; }
@@ -104,6 +106,7 @@ html:has(body.lp) { scroll-padding-top: 84px; }
   .lp-nav .lp-pilula { min-height: 44px; padding: 6px 20px; font-size: 1rem; }
   .lp-dentro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .lp-dentro .item-corpo p { display: none; }
+  .lp-dentro .item h3 { -webkit-line-clamp: 3; }
   .lp-planos .opcoes { grid-template-columns: 1fr; }
   .lp-secao { padding-top: 64px; }
   .lp-heroi + .lp-secao { padding-top: 20px; }

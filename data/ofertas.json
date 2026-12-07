@@ -1,0 +1,59 @@
+{
+ "versao": 1,
+ "nota": "Configuração dos sinais (Parte 2). Os links da Cakto e os preços especiais não ficam aqui: estão no banco e chegam só à conta elegível, pela sinal_v3(). O bloco motor é copiado para o banco pelo 08-revisao-v3/_p3/sinais_cfg.py.",
+ "motor": {
+  "min_base": 20,
+  "janela_dias": 14,
+  "volta_dias": 3,
+  "boas_vindas_dias": 3,
+  "queda_forte": 0.5,
+  "queda_min": 3,
+  "cortes": { "vermelho_abaixo": 33, "verde_a_partir": 67 },
+  "fixos": { "vermelho_dias_7": 1, "vermelho_abertos_7": 2, "verde_dias_7": 4, "verde_limite": 2, "verde_etapas": 3 },
+  "fadiga": { "fechou": 2, "pausa_dias": 3 },
+  "aprende": { "min_vistos": 30, "melhor": 0.8 },
+  "validade_h": { "vermelho": 48, "amarelo": 72, "verde": 48 },
+  "pro24": { "horas": 24, "intervalo_dias": 30 }
+ },
+ "entrada_minutos": 30,
+ "numero": { "vermelho_min_x": 10, "verde_max_top": 40, "nota": "Com menos de 20 membros ativos (cortes fixos), o cartão usa o texto sem número." },
+ "preco_normal": "R$ 297,90",
+ "cores": {
+  "vermelho": {
+   "rotulo": "Sinal vermelho",
+   "variantes": {
+    "a": { "titulo": "Você está ficando para trás", "texto": "{x}% {quem} já concluíram mais etapas do que você.", "sem_numero": "Você ainda está no começo. Uma etapa leva até 20 minutos e já conta para o seu nível." },
+    "b": { "titulo": "Sinal vermelho: hora de voltar", "texto": "Enquanto você estava fora, {x}% {quem} avançaram mais. Dá para virar o jogo hoje.", "sem_numero": "Seu ritmo caiu. Uma etapa de 20 minutos hoje já coloca você de volta no caminho." }
+   }
+  },
+  "amarelo": {
+   "rotulo": "Sinal amarelo",
+   "variantes": {
+    "a": { "titulo": "Você está no meio do caminho", "texto": "Faltam {n} {etapas} para o próximo nível: {nivel}.", "sem_numero": "Você já está no nível mais alto. Cada etapa concluída mantém o seu ritmo." },
+    "b": { "titulo": "Sinal amarelo: falta pouco", "texto": "Mais {n} {etapas} e você chega a {nivel}. Cada etapa leva até 20 minutos.", "sem_numero": "Você já está no nível mais alto. Cada etapa concluída mantém o seu ritmo." }
+   }
+  },
+  "verde": {
+   "rotulo": "Sinal verde",
+   "variantes": {
+    "a": { "titulo": "Sinal verde", "texto": "Você está entre os {top}% que mais usam a comunidade. Por isso liberamos uma chave só para a sua conta.", "sem_numero": "Liberamos uma chave só para a sua conta." },
+    "b": { "titulo": "Sinal verde: sua chave chegou", "texto": "Seu uso está acima de {p}% dos membros. A chave abaixo foi liberada só para a sua conta.", "sem_numero": "A chave abaixo foi liberada só para a sua conta." }
+   }
+  }
+ },
+ "motivos": {
+  "boas_vindas": "Presente dos seus primeiros dias na comunidade.",
+  "intencao": "Você chegou perto do Pro hoje.",
+  "sumiu": "Faz {volta} dias que você não aparece por aqui.",
+  "caiu": "Esta semana você usou menos que na anterior."
+ },
+ "quem": { "coorte": "dos membros que entraram junto com você", "ativos": "dos membros ativos" },
+ "oferta": {
+  "pro24": { "titulo": "Pro liberado por 24 horas", "texto": "Sem limite no dia, PDF, certificados e o pacote de prompts por 24 horas. Só para a sua conta, sem cartão.", "botao": "Liberar meu Pro agora", "validade": "Resgate até {quando}." },
+  "preco": { "titulo": "Pro anual por {preco}", "texto": "Em vez de {normal} por ano, enquanto você assinar. Só para a sua conta.", "botao": "Garantir por {preco}", "validade": "Válida até {quando}." },
+  "pausa": "A sua oferta volta em breve. Enquanto isso, o próximo passo está aqui.",
+  "resgatado": "Seu Pro está ligado até {quando}."
+ },
+ "fechar": "Agora não",
+ "continuar": "Ir para a próxima etapa"
+}

@@ -1,7 +1,7 @@
 // Conquistas (ARQUITETURA 3.14, C-GAM): sequência com escudos e medalhas por grupo (sem ranking, pedido do Pedro). Nenhuma ação limão.
-import { esc, ic, data } from '../ui.js?v=202612071006';
-import * as C from '../conta.js?v=202612071006';
-import * as D from '../dados.js?v=202612071006';
+import { esc, ic, data } from '../ui.js?v=202612071157';
+import * as C from '../conta.js?v=202612071157';
+import * as D from '../dados.js?v=202612071157';
 
 // Quanto falta para cada medalha (o servidor é quem concede; aqui é só para mostrar o caminho)
 export async function progressoBadge(b) {
@@ -28,17 +28,6 @@ export async function progressoBadge(b) {
   return { ok, atual: Math.min(atual, meta), meta, falta, unidade, quando: C.E.badges.get(b.id) };
 }
 const faltaTexto = (p) => `Falta ${p.falta} ${p.falta === 1 ? p.unidade.replace(/^(\w+)s(?= |$)/, '$1').replace('seguidos', 'seguido') : p.unidade}`;
-
-// A medalha mais perto (Início)
-export async function maisPerto() {
-  const conq = await D.conquistas();
-  let melhor = null;
-  for (const g of conq.grupos) for (const b of g.badges) {
-    const p = await progressoBadge(b);
-    if (!p.ok && (!melhor || p.falta < melhor.p.falta)) melhor = { b, p };
-  }
-  return melhor && { ...melhor, texto: `${faltaTexto(melhor.p)} para ${melhor.b.nome}` };
-}
 
 export function sequenciaHTML(conq, { curto = false } = {}) {
   const s = C.sequencia();

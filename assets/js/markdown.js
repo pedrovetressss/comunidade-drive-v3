@@ -1,7 +1,7 @@
 // Markdown → HTML seguro (escapa todo o texto antes de formatar).
 // Cobre o que as aulas, os guias e a matriz de qualificação usam: títulos, parágrafos, listas
 // (inclusive aninhadas), citações, blocos de código, tabelas, linhas, negrito, itálico, código e links.
-import { esc } from './ui.js?v=202612071006';
+import { esc } from './ui.js?v=202612071157';
 
 function inline(texto) {
   const codigos = [];
@@ -125,6 +125,3 @@ export function md(fonte) {
   }
   return html;
 }
-
-// Remove o "> " do prompt pronto para ele ir limpo para a área de transferência
-export const textoPrompt = (prompt) => String(prompt || '').split('\n').map((l) => l.replace(/^\s*>\s?/, '')).join('\n').trim();

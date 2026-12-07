@@ -8,10 +8,6 @@
    "nome": "Aprendiz",
    "frase": "Você está começando a usar IA nas suas tarefas.",
    "escopo": "Você",
-   "entregas_acumuladas": 0,
-   "entregas_no_nivel": 0,
-   "tipo_exigido": null,
-   "exemplos": [],
    "abre": [
     "Fase 1 do Mapa de Engenharia de IA: Fundamentos"
    ],
@@ -23,14 +19,6 @@
    "nome": "Praticante",
    "frase": "A IA já faz parte do seu trabalho toda semana.",
    "escopo": "Sua rotina",
-   "entregas_acumuladas": 2,
-   "entregas_no_nivel": 2,
-   "tipo_exigido": "qualquer",
-   "exemplos": [
-    "Uma mensagem de cliente reescrita com IA, com o antes e o depois",
-    "Uma planilha de gastos montada com IA a partir de um extrato",
-    "O resumo de uma reunião ou de um áudio longo"
-   ],
    "abre": [
     "Fase 2 do Mapa de Engenharia de IA: Busca em documentos (RAG)",
     "Fase 3: Agentes"
@@ -43,14 +31,6 @@
    "nome": "Profissional",
    "frase": "Uma tarefa sua roda sozinha com IA.",
    "escopo": "Um processo ou um cliente",
-   "entregas_acumuladas": 5,
-   "entregas_no_nivel": 3,
-   "tipo_exigido": "roda_sozinho",
-   "exemplos": [
-    "Uma resposta automática no WhatsApp que atende fora do horário",
-    "Um fluxo no n8n com o histórico de execuções aparecendo",
-    "Um relatório que chega sozinho no seu e-mail toda segunda"
-   ],
    "abre": [
     "Fase 4: Avaliação e segurança",
     "Fase 5: Produção"
@@ -63,14 +43,6 @@
    "nome": "Especialista",
    "frase": "Outras pessoas usam um sistema de IA que você fez.",
    "escopo": "Cliente, equipe",
-   "entregas_acumuladas": 9,
-   "entregas_no_nivel": 4,
-   "tipo_exigido": "outra_pessoa_usa",
-   "exemplos": [
-    "O link de algo que um amigo ou colega usa",
-    "A página de um cliente no ar",
-    "O print de alguém agradecendo pelo que você fez"
-   ],
    "abre": [
     "Fase 6: Fronteira e portfólio",
     "Fase 7: Entrevista e carreira (opcional)"
@@ -83,79 +55,12 @@
    "nome": "Referência",
    "frase": "Outras pessoas aprendem com você ou pagam pelo que você faz com IA.",
    "escopo": "Um negócio ou uma comunidade",
-   "entregas_acumuladas": 13,
-   "entregas_no_nivel": 4,
-   "tipo_exigido": "ensinar",
-   "exemplos": [
-    "Uma dica ou um guia curto publicado na comunidade",
-    "O print de alguém que você ajudou a resolver um problema",
-    "Alguém que você ensinou fez a primeira entrega"
-   ],
    "abre": [],
    "capa": "assets/midia/capas/niveis/nivel-5.webp",
    "etapas_acumuladas": 20
   }
  ],
- "tipos_de_entrega": [
-  {
-   "id": "qualquer",
-   "nome": "Qualquer entrega",
-   "pergunta": null
-  },
-  {
-   "id": "roda_sozinho",
-   "nome": "Algo que roda sem você apertar botão",
-   "pergunta": "Isso roda sozinho, sem você apertar um botão?"
-  },
-  {
-   "id": "outra_pessoa_usa",
-   "nome": "Algo que outra pessoa usa",
-   "pergunta": "Outra pessoa usa isso?"
-  },
-  {
-   "id": "ensinar",
-   "nome": "Ensinar ou ajudar alguém",
-   "pergunta": "Você ensinou ou ajudou alguém com isso?"
-  }
- ],
  "regra_de_subida": "Sobe quando a soma de etapas concluídas (mapas + Mapa de Engenharia de IA) chega a 4, 7, 12 e 20. A conta é feita no servidor (nivel_por_etapas); o nível nunca desce. Com essa conta, quem segue só o curso de Engenharia nunca trava: terminar as fases abertas sempre abre as próximas.",
- "entrega": {
-  "titulo": "Sua entrega",
-  "campos": [
-   {
-    "id": "link",
-    "rotulo": "Link do que você fez",
-    "ajuda": "Página no ar, planilha compartilhada, post, fluxo. Pode ser só o print."
-   },
-   {
-    "id": "print",
-    "rotulo": "Ou um print",
-    "ajuda": "PNG ou JPG, até 5 MB."
-   },
-   {
-    "id": "fiz",
-    "rotulo": "O que eu fiz",
-    "ajuda": "1 linha. Ex.: montei a planilha de gastos do mês."
-   },
-   {
-    "id": "ia_fez",
-    "rotulo": "O que a IA fez",
-    "ajuda": "1 linha. Ex.: separou os gastos por categoria a partir do extrato."
-   },
-   {
-    "id": "conferi",
-    "rotulo": "O que eu conferi",
-    "ajuda": "1 linha. Ex.: somei a coluna e bateu com o extrato."
-   }
-  ],
-  "minimo": "Link ou print, e as 3 linhas preenchidas.",
-  "mensagens": {
-   "aceita": "Entrega registrada. Próximo passo: {proxima_etapa}.",
-   "subiu": "Você agora é {nivel}. {frase}",
-   "vazia": "Falta o link ou o print, e as 3 linhas. É o mínimo para registrar.",
-   "repetida": "Você já registrou essa entrega. Mande outra coisa que você fez."
-  }
- },
  "subiu_de_nivel": {
   "titulo": "Você agora é {nivel}",
   "linhas": [
@@ -169,11 +74,6 @@
   "rotulo": "{n} dias seguidos",
   "ajuda": "Conta os dias em que você conclui uma etapa, um guia ou um projeto. A cada 7 dias seguidos você ganha 1 escudo (até 2), que cobre um dia perdido. Não muda o seu nível.",
   "detalhes": "conquistas.json › sequencia"
- },
- "portfolio": {
-  "titulo": "O que eu já fiz",
-  "vazio": "Suas entregas aparecem aqui. A primeira cabe em 20 minutos.",
-  "acao_vazio": "Fazer a etapa 1 do Comece aqui"
  },
  "certificado": {
   "titulo": "Certificado Método DRIVE",
@@ -208,7 +108,7 @@
   },
   {
    "de": "missão com evidência (progress.evidencia)",
-   "para": "vira entrega"
+   "para": "fica no banco, sem uso na v3"
   },
   {
    "de": "xp",
@@ -225,6 +125,6 @@
  },
  "conquistas": {
   "onde": "conquistas.json",
-  "linha": "Medalhas, ranking e dias seguidos contam etapas, níveis, mapas, fases e sequência. Nunca pontos."
+  "linha": "Medalhas e dias seguidos contam etapas, níveis, mapas, fases e sequência. Nunca pontos."
  }
 }

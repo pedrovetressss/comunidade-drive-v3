@@ -4,7 +4,7 @@
  "intro": "Cada medalha marca algo que você fez de verdade: etapas concluídas, um nível novo, um mapa ou uma fase terminada, dias seguidos. Nada aqui é ponto.",
  "regras": [
   "Não existe ponto nem placar de pontos em lugar nenhum.",
-  "Medalhas, ranking e sequência contam só: etapas concluídas, níveis, mapas e fases concluídos e dias seguidos.",
+  "Medalhas e sequência contam só: etapas concluídas, níveis, mapas e fases concluídos e dias seguidos.",
   "O servidor confere cada medalha antes de gravar: o navegador não consegue se dar medalha.",
   "Medalha não muda o nível. O nível sobe com etapas concluídas (niveis.json)."
  ],
@@ -284,38 +284,6 @@
   "falta": "Falta {n} {unidade}",
   "bloqueada_visual": "Medalha ainda não conquistada aparece em cinza, com o que falta. Nunca escondida."
  },
- "ranking": {
-  "titulo": "Ranking",
-  "linha": "Quem mais concluiu etapas, nos mapas e no curso. Nada de pontos.",
-  "abas": [
-   {
-    "id": "etapas",
-    "titulo": "Mais etapas",
-    "ordem": [
-     "etapas",
-     "melhor_sequencia"
-    ],
-    "coluna": "{n} etapas",
-    "desempate": "Empate em etapas: quem tem a maior sequência de dias."
-   }
-  ],
-  "periodos": [
-   {
-    "id": "semana",
-    "titulo": "Esta semana",
-    "regra": "Conta as etapas concluídas de segunda 00h até agora (horário de Brasília)."
-   },
-   {
-    "id": "total",
-    "titulo": "Desde o começo"
-   }
-  ],
-  "sua_posicao": "Você está em {posicao}º de {total}.",
-  "quem_esta_acima": "Faltam {faltam} etapas para passar {nome}.",
-  "vazio": "Ninguém concluiu etapa nesta semana ainda. A sua pode ser a primeira.",
-  "privacidade": "Aparece só o primeiro nome e a inicial do sobrenome. Visitantes sem conta não entram no ranking.",
-  "admin": "A conta de admin não entra no ranking."
- },
  "sequencia": {
   "rotulo": "{n} dias seguidos",
   "conta_o_dia": "O dia conta quando você conclui uma etapa, um guia ou um projeto.",
@@ -340,7 +308,6 @@
    "semana-em-chamas",
    "mes-de-ferro"
   ],
-  "regra": "Badges da v2 continuam na tabela badges (a v1 e a v2 seguem lendo). A tela da v3 mostra só os ids desta lista; das antigas, só as de sequência, que têm o mesmo id e a mesma regra.",
-  "missao_com_evidencia": "Missão da v2 com evidência já vira entrega (niveis.json › migracao_v2), então conta para as badges de entregas."
+  "regra": "Badges da v2 continuam na tabela badges (a v1 e a v2 seguem lendo). A tela da v3 mostra só os ids desta lista; das antigas, só as de sequência, que têm o mesmo id e a mesma regra."
  }
 }

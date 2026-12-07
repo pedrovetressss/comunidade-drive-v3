@@ -1,7 +1,7 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card: Ruim × Bom, "por que funciona" e, de lado, os bastidores da IA.
 // Desktop: 2 cards por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612071006';
-import * as D from '../dados.js?v=202612071006';
+import { esc, ic, img, $$ } from '../ui.js?v=202612071157';
+import * as D from '../dados.js?v=202612071157';
 
 // Cada insight é um card no visual de post (roxo-noite, Bricolage, "Bom" em amarelo-sol), montado em HTML.
 // "A base": só o termo explicado (o que é e uma comparação fácil).
@@ -11,7 +11,7 @@ const cab = (rotulo, n, total) => `<div class="post-cab"><span>${rotulo}</span><
 export function cardInsight(c, n = 1, total = 1) {
   if (c.base) {
     return `<article class="card insight-post" id="i-${esc(c.id)}"><div class="post">
-      ${cab('Aprenda em 1 min · A base', n, total)}
+      ${cab('Aprenda em 1 minuto · A base', n, total)}
       <h3 class="post-termo">${esc(c.termo)}</h3><p class="post-frase">${esc(c.frase)}</p>
       <div class="post-ruim"><span class="post-rot">O que é</span><p>${esc(c.o_que_e)}</p></div>
       <div class="post-bom"><span class="post-rot">Pensa assim</span><p>${esc(c.pensa_assim)}</p></div>
@@ -19,7 +19,7 @@ export function cardInsight(c, n = 1, total = 1) {
   }
   const bast = c.por_tras?.length;
   const insight = `<div class="post">
-      ${cab('Aprenda em 1 min', n, total)}
+      ${cab('Aprenda em 1 minuto', n, total)}
       <h3 class="post-titulo">${esc(c.titulo)}</h3>
       <div class="post-ruim"><span class="post-rot">${ic('x', 'p')}Ruim</span><p>${esc(c.ruim.texto)}</p><p class="post-volta">→ ${esc(c.ruim.resultado)}</p></div>
       <div class="post-bom"><span class="post-rot">${ic('check', 'p')}Bom</span><p>${esc(c.bom.texto)}</p></div>
