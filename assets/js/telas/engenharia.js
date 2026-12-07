@@ -1,10 +1,10 @@
 // Mapa de Engenharia de IA (ARQUITETURA 3.9): 7 fases, 16 etapas. A fase abre só pelo nível.
 // Fase trancada aparece com cadeado, o nome e o que ela ensina, e a linha "Abre quando você for X. Faltam N etapas".
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612070957';
-import * as C from '../conta.js?v=202612070957';
-import * as D from '../dados.js?v=202612070957';
-import * as F from './forbia.js?v=202612070957';
-import { cardRenda } from './mapas.js?v=202612070957';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612071006';
+import * as C from '../conta.js?v=202612071006';
+import * as D from '../dados.js?v=202612071006';
+import * as F from './forbia.js?v=202612071006';
+import { cardRenda } from './mapas.js?v=202612071006';
 
 const aberta = (fase) => (C.admin() && !C.E.verComo) || fase.abre_no_nivel <= C.nivel();
 

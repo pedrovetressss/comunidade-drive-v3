@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612070957';
-import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612070957';
-import * as C from '../conta.js?v=202612070957';
-import * as D from '../dados.js?v=202612070957';
-import { render } from '../app.js?v=202612070957';
-import { linhaNivel } from './nivel.js?v=202612070957';
+import { MARCA } from '../marca.js?v=202612071006';
+import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612071006';
+import * as C from '../conta.js?v=202612071006';
+import * as D from '../dados.js?v=202612071006';
+import { render } from '../app.js?v=202612071006';
+import { linhaNivel } from './nivel.js?v=202612071006';
 import './planos.js'; // botão do pacote de prompts
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -91,7 +91,7 @@ export async function voce() {
     html: `<header class="cab"><h1>${esc(nome)}</h1><p>Nível ${L.n} · ${esc(L.atual.nome)} · ${esc(L.txt)}</p></header>
       <div style="display:grid;gap:10px">
         ${item('#/nivel', 'trending-up', 'Seu nível', 'Seu mapa das fases, os 5 níveis e o certificado')}
-        ${item('#/conquistas', 'trophy', 'Conquistas', 'Medalhas, dias seguidos e ranking')}
+        ${item('#/conquistas', 'trophy', 'Conquistas', 'Medalhas e dias seguidos')}
         ${C.pro() ? '' : item('#/planos', 'credit-card', 'Planos', `Hoje: ${C.saldo()} de ${C.E.acessos.limite || 3} para abrir`)}
         ${item('#/perfil', 'user', 'Perfil', 'Dados, tema, senha e plano')}
       </div>
