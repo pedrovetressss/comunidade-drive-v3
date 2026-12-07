@@ -1,7 +1,7 @@
 // Conquistas (ARQUITETURA 3.14, C-GAM): sequência com escudos, badges por grupo e ranking. Nenhuma ação limão.
-import { esc, ic, data, $, $$ } from '../ui.js?v=202612080030';
-import * as C from '../conta.js?v=202612080030';
-import * as D from '../dados.js?v=202612080030';
+import { esc, ic, data, $, $$ } from '../ui.js?v=202612080100';
+import * as C from '../conta.js?v=202612080100';
+import * as D from '../dados.js?v=202612080100';
 
 // Quanto falta para cada badge (o servidor é quem concede; aqui é só para mostrar o caminho)
 export async function progressoBadge(b) {

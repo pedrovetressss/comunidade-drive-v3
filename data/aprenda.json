@@ -31,8 +31,8 @@
    },
    "por_que": "Freelancer novo sem briefing entrega genérico. A IA também. Quem, o quê, para quem, formato e como termina: com isso ela para de chutar.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/prompt-ruim-bom.webp",
-   "arte_640": "assets/midia/aprenda/prompt-ruim-bom-640.webp"
+   "arte": "assets/midia/aprenda/prompt-ruim-bom.webp?v=2",
+   "arte_640": "assets/midia/aprenda/prompt-ruim-bom-640.webp?v=2"
   },
   {
    "id": "entenda-antes-de-pedir",
@@ -55,8 +55,8 @@
     "Ela lê até um limite. Conversa longa demais faz ela esquecer o começo.",
     "Quando falta dado, ela chuta com confiança. Por isso você pede para ela perguntar."
    ],
-   "arte": "assets/midia/aprenda/entenda-antes-de-pedir.webp",
-   "arte_640": "assets/midia/aprenda/entenda-antes-de-pedir-640.webp"
+   "arte": "assets/midia/aprenda/entenda-antes-de-pedir.webp?v=2",
+   "arte_640": "assets/midia/aprenda/entenda-antes-de-pedir-640.webp?v=2"
   },
   {
    "id": "fale-em-vez-de-digitar",
@@ -72,8 +72,8 @@
    },
    "por_que": "Falando, você conta o contexto que nunca teria paciência de digitar. Todo app de IA tem o microfone na caixa de texto.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/fale-em-vez-de-digitar.webp",
-   "arte_640": "assets/midia/aprenda/fale-em-vez-de-digitar-640.webp"
+   "arte": "assets/midia/aprenda/fale-em-vez-de-digitar.webp?v=2",
+   "arte_640": "assets/midia/aprenda/fale-em-vez-de-digitar-640.webp?v=2"
   },
   {
    "id": "mande-o-print",
@@ -89,8 +89,8 @@
    },
    "por_que": "A IA enxerga imagem. Um print mostra o que três parágrafos não conseguem descrever.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/mande-o-print.webp",
-   "arte_640": "assets/midia/aprenda/mande-o-print-640.webp"
+   "arte": "assets/midia/aprenda/mande-o-print.webp?v=2",
+   "arte_640": "assets/midia/aprenda/mande-o-print-640.webp?v=2"
   },
   {
    "id": "tres-angulos",
@@ -106,8 +106,8 @@
    },
    "por_que": "Ajustar uma versão prende você na primeira ideia dela. Ângulos diferentes mostram o que você nem tinha pensado.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/tres-angulos.webp",
-   "arte_640": "assets/midia/aprenda/tres-angulos-640.webp"
+   "arte": "assets/midia/aprenda/tres-angulos.webp?v=2",
+   "arte_640": "assets/midia/aprenda/tres-angulos-640.webp?v=2"
   },
   {
    "id": "contexto-demais",
@@ -124,8 +124,8 @@
    },
    "por_que": "Tudo o que está na conversa disputa a atenção da IA. O que não tem relação vira ruído, e ruído vira invenção.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/contexto-demais.webp",
-   "arte_640": "assets/midia/aprenda/contexto-demais-640.webp"
+   "arte": "assets/midia/aprenda/contexto-demais.webp?v=2",
+   "arte_640": "assets/midia/aprenda/contexto-demais-640.webp?v=2"
   },
   {
    "id": "pular-etapa-loop",
@@ -142,8 +142,8 @@
    },
    "por_que": "Uma etapa por vez, com o que precisa estar pronto para passar, deixa cada erro pequeno e fácil de achar.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/pular-etapa-loop.webp",
-   "arte_640": "assets/midia/aprenda/pular-etapa-loop-640.webp"
+   "arte": "assets/midia/aprenda/pular-etapa-loop.webp?v=2",
+   "arte_640": "assets/midia/aprenda/pular-etapa-loop-640.webp?v=2"
   },
   {
    "id": "plano-antes-do-codigo",
@@ -159,8 +159,8 @@
    },
    "por_que": "Corrigir um plano leva 1 minuto. Corrigir 300 linhas de código leva uma tarde.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/plano-antes-do-codigo.webp",
-   "arte_640": "assets/midia/aprenda/plano-antes-do-codigo-640.webp"
+   "arte": "assets/midia/aprenda/plano-antes-do-codigo.webp?v=2",
+   "arte_640": "assets/midia/aprenda/plano-antes-do-codigo-640.webp?v=2"
   },
   {
    "id": "peca-a-prova",
@@ -176,8 +176,8 @@
    },
    "por_que": "A IA diz \"pronto\" com a mesma confiança quando acertou e quando errou. A prova separa um do outro.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/peca-a-prova.webp",
-   "arte_640": "assets/midia/aprenda/peca-a-prova-640.webp"
+   "arte": "assets/midia/aprenda/peca-a-prova.webp?v=2",
+   "arte_640": "assets/midia/aprenda/peca-a-prova-640.webp?v=2"
   },
   {
    "id": "cliente-chato",
@@ -193,8 +193,8 @@
    },
    "por_que": "A IA tende a concordar com você. Com um papel crítico, ela para de agradar e começa a ajudar.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/cliente-chato.webp",
-   "arte_640": "assets/midia/aprenda/cliente-chato-640.webp"
+   "arte": "assets/midia/aprenda/cliente-chato.webp?v=2",
+   "arte_640": "assets/midia/aprenda/cliente-chato-640.webp?v=2"
   },
   {
    "id": "salve-antes-de-mudar",
@@ -210,8 +210,8 @@
    },
    "por_que": "No Claude Code, o Git é o seu Ctrl+Z. Quem pula isso perde o dia na primeira mudança que dá errado.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/salve-antes-de-mudar.webp",
-   "arte_640": "assets/midia/aprenda/salve-antes-de-mudar-640.webp"
+   "arte": "assets/midia/aprenda/salve-antes-de-mudar.webp?v=2",
+   "arte_640": "assets/midia/aprenda/salve-antes-de-mudar-640.webp?v=2"
   },
   {
    "id": "corrija-com-o-erro",
@@ -227,8 +227,8 @@
    },
    "por_que": "Com a mensagem de erro e o passo que causa, a IA acha a causa. Se a segunda tentativa falhar, mude a abordagem.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/corrija-com-o-erro.webp",
-   "arte_640": "assets/midia/aprenda/corrija-com-o-erro-640.webp"
+   "arte": "assets/midia/aprenda/corrija-com-o-erro.webp?v=2",
+   "arte_640": "assets/midia/aprenda/corrija-com-o-erro-640.webp?v=2"
   },
   {
    "id": "resuma-e-recomece",
@@ -244,8 +244,8 @@
    },
    "por_que": "A IA relê tudo a cada mensagem. Conversa longa fica lenta e esquecida. Um resumo limpo vale mais que o histórico inteiro.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/resuma-e-recomece.webp",
-   "arte_640": "assets/midia/aprenda/resuma-e-recomece-640.webp"
+   "arte": "assets/midia/aprenda/resuma-e-recomece.webp?v=2",
+   "arte_640": "assets/midia/aprenda/resuma-e-recomece-640.webp?v=2"
   },
   {
    "id": "regras-num-arquivo",
@@ -261,8 +261,8 @@
    },
    "por_que": "A IA não lembra das conversas antigas. O arquivo lembra por ela.",
    "copiar": true,
-   "arte": "assets/midia/aprenda/regras-num-arquivo.webp",
-   "arte_640": "assets/midia/aprenda/regras-num-arquivo-640.webp"
+   "arte": "assets/midia/aprenda/regras-num-arquivo.webp?v=2",
+   "arte_640": "assets/midia/aprenda/regras-num-arquivo-640.webp?v=2"
   }
  ]
 }

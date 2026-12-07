@@ -1,10 +1,10 @@
 // Área do membro da v3: shell, rotas e travas (login, primeiro acesso).
-import { MARCA, marcaHTML } from './marca.js?v=202612080030';
-import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome } from './ui.js?v=202612080030';
-import * as C from './conta.js?v=202612080030';
-import * as D from './dados.js?v=202612080030';
+import { MARCA, marcaHTML } from './marca.js?v=202612080100';
+import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome } from './ui.js?v=202612080100';
+import * as C from './conta.js?v=202612080100';
+import * as D from './dados.js?v=202612080100';
 // topo.js usa telas que importam este arquivo: carregar sob demanda evita o ciclo na abertura
-const atualizarTopo = () => import('./topo.js?v=202612080030').then((m) => m.atualizarTopo());
+const atualizarTopo = () => import('./topo.js?v=202612080100').then((m) => m.atualizarTopo());
 
 aplicarTema();
 
@@ -36,31 +36,31 @@ const ABAS = [
 
 // ---------- Rotas ----------
 const ROTAS = [
-  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612080030').then((m) => m.inicio())],
-  [/^#\/mapas$/, () => import('./telas/mapas.js?v=202612080030').then((m) => m.lista())],
+  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612080100').then((m) => m.inicio())],
+  [/^#\/mapas$/, () => import('./telas/mapas.js?v=202612080100').then((m) => m.lista())],
   [/^#\/mapas\/engenharia-de-ia$/, () => { location.replace('#/engenharia'); return null; }],
-  [/^#\/mapas\/([\w-]+)$/, (id) => import('./telas/mapas.js?v=202612080030').then((m) => m.mapa(id))],
-  [/^#\/mapas\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/mapas.js?v=202612080030').then((m) => m.etapa(id, Number(n)))],
-  [/^#\/engenharia$/, () => import('./telas/engenharia.js?v=202612080030').then((m) => m.mapa())],
-  [/^#\/engenharia\/(e\d\d)$/, (id) => import('./telas/engenharia.js?v=202612080030').then((m) => m.etapa(id))],
-  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612080030').then((m) => m.aprenda(i))],
-  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612080030').then((m) => m.projetos())],
-  [/^#\/projetos\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612080030').then((m) => m.projeto(s))],
-  [/^#\/guias$/, () => import('./telas/conteudos.js?v=202612080030').then((m) => m.guias())],
-  [/^#\/guias\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612080030').then((m) => m.guia(s))],
-  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612080030').then((m) => m.biblioteca())],
-  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612080030').then((m) => m.ferramenta(s))],
-  [/^#\/renda$/, () => import('./telas/renda.js?v=202612080030').then((m) => m.lista())],
-  [/^#\/renda\/([\w-]+)$/, (id) => import('./telas/renda.js?v=202612080030').then((m) => m.modelo(id))],
+  [/^#\/mapas\/([\w-]+)$/, (id) => import('./telas/mapas.js?v=202612080100').then((m) => m.mapa(id))],
+  [/^#\/mapas\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/mapas.js?v=202612080100').then((m) => m.etapa(id, Number(n)))],
+  [/^#\/engenharia$/, () => import('./telas/engenharia.js?v=202612080100').then((m) => m.mapa())],
+  [/^#\/engenharia\/(e\d\d)$/, (id) => import('./telas/engenharia.js?v=202612080100').then((m) => m.etapa(id))],
+  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612080100').then((m) => m.aprenda(i))],
+  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612080100').then((m) => m.projetos())],
+  [/^#\/projetos\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612080100').then((m) => m.projeto(s))],
+  [/^#\/guias$/, () => import('./telas/conteudos.js?v=202612080100').then((m) => m.guias())],
+  [/^#\/guias\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612080100').then((m) => m.guia(s))],
+  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612080100').then((m) => m.biblioteca())],
+  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612080100').then((m) => m.ferramenta(s))],
+  [/^#\/renda$/, () => import('./telas/renda.js?v=202612080100').then((m) => m.lista())],
+  [/^#\/renda\/([\w-]+)$/, (id) => import('./telas/renda.js?v=202612080100').then((m) => m.modelo(id))],
   [/^#\/ganhar-dinheiro(\/[\w-]+)?$/, (sub) => { location.replace(`#/renda${sub || ''}`); return null; }],
-  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612080030').then((m) => m.nivel())],
-  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612080030').then((m) => m.certificado())],
-  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612080030').then((m) => m.conquistas())],
-  [/^#\/planos$/, () => import('./telas/planos.js?v=202612080030').then((m) => m.planos())],
-  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612080030').then((m) => m.bemVindoPro())],
-  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612080030').then((m) => m.perfil())],
-  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612080030').then((m) => m.voce())],
-  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612080030').then((m) => m.creditos())],
+  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612080100').then((m) => m.nivel())],
+  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612080100').then((m) => m.certificado())],
+  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612080100').then((m) => m.conquistas())],
+  [/^#\/planos$/, () => import('./telas/planos.js?v=202612080100').then((m) => m.planos())],
+  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612080100').then((m) => m.bemVindoPro())],
+  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612080100').then((m) => m.perfil())],
+  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612080100').then((m) => m.voce())],
+  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612080100').then((m) => m.creditos())],
 ];
 const TELAS_SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz)/;
 const TELAS_ABERTAS = /^#\/(entrar|cadastro|esqueci)$/;

@@ -1,7 +1,7 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card, Ruim × Bom lado a lado e "por que funciona".
 // Desktop: 2 artes por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612080030';
-import * as D from '../dados.js?v=202612080030';
+import { esc, ic, img, $$ } from '../ui.js?v=202612080100';
+import * as D from '../dados.js?v=202612080100';
 
 // Cada insight é uma arte (o Ruim × Bom desenhado, como um post); o texto inteiro vai no alt e o pedido bom no botão de copiar
 const altDe = (c) => `${c.titulo}. Ruim: ${c.ruim.texto} O que volta: ${c.ruim.resultado} Bom: ${c.bom.texto} O que volta: ${c.bom.resultado} Por que funciona: ${c.por_que}`;
