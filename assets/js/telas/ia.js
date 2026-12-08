@@ -1,16 +1,16 @@
-// IA DRIVE-ON: o chat da comunidade e os geradores (página de vendas, posts e anúncios, animação em motion e carrossel).
+// DRIVE AI: o chat da comunidade e os geradores (página de vendas, posts e anúncios, animação em motion e carrossel).
 // Motion: o Gemini escolhe as cenas da biblioteca do motor, a prévia roda num iframe sandbox e o vídeo é gravado aqui.
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos da pessoa ficam no navegador.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só lê o próprio histórico (chat_v3) e o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612082012';
-import { sb } from '../supabase.js?v=202612082012';
-import { md } from '../markdown.js?v=202612082012';
-import * as C from '../conta.js?v=202612082012';
-import { esfera } from '../esfera.js?v=202612082012';
-import { voltarSimples } from './forbia.js?v=202612082012';
-import * as MO from '../motion.js?v=202612082012';
-import { ICONES } from '../icones.js?v=202612082012';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612082030';
+import { sb } from '../supabase.js?v=202612082030';
+import { md } from '../markdown.js?v=202612082030';
+import * as C from '../conta.js?v=202612082030';
+import { esfera } from '../esfera.js?v=202612082030';
+import { voltarSimples } from './forbia.js?v=202612082030';
+import * as MO from '../motion.js?v=202612082030';
+import { ICONES } from '../icones.js?v=202612082030';
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -29,14 +29,14 @@ function limiteHTML(uso, tipo) {
   if (uso?.pro) return `<div class="card porta ia-porta">${ic('clock', 'g')}<h3>Você usou ${msg ? `as ${uso.lim_geracoes} gerações` : `as ${uso.lim_mensagens} mensagens`} de hoje</h3>
     <p class="mudo">O limite volta amanhã, à meia-noite de Brasília.</p></div>`;
   return `<div class="card porta ia-porta">${ic('lock', 'g')}<h3>${msg ? 'Sua geração grátis de hoje já foi' : `Suas ${uso?.lim_mensagens || 5} mensagens grátis de hoje acabaram`}</h3>
-    <p class="mudo">Volta amanhã, ou agora com o Pro: 100 mensagens e 10 gerações por dia na IA DRIVE-ON, e tudo da comunidade sem limite.</p>
+    <p class="mudo">Volta amanhã, ou agora com o Pro: 100 mensagens e 10 gerações por dia na DRIVE AI, e tudo da comunidade sem limite.</p>
     <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>`;
 }
 function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612082012').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612082030').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -61,10 +61,10 @@ export async function chat() {
   const bolha = (m) => `<div class="ia-msg ${m.papel === 'user' ? 'eu' : 'ela'}">${m.papel === 'user' ? `<p>${esc(m.texto)}</p>` : `<div class="ia-md">${md(m.texto)}</div>`}</div>`;
   const resta = uso ? uso.lim_mensagens - uso.mensagens : null;
   return {
-    titulo: 'IA DRIVE-ON',
+    titulo: 'DRIVE AI',
     classe: 'estreito ia-tela',
     html: `<section class="ia-chat${msgs.length ? '' : ' vazio'}" data-ia>
-        <div class="ia-topo"><h1 class="sr">IA DRIVE-ON</h1><canvas class="ia-esfera" aria-hidden="true"></canvas></div>
+        <div class="ia-topo"><h1 class="sr">DRIVE AI</h1><canvas class="ia-esfera" aria-hidden="true"></canvas></div>
         <div class="ia-msgs" aria-live="polite">${msgs.map(bolha).join('')}</div>
         <div class="ia-sugestoes" aria-label="Sugestões para começar">${SUGESTOES.map(([r, t]) => `<button type="button" data-sugestao="${esc(t)}">${esc(r)}</button>`).join('')}</div>
         <div class="ia-entrada">${uso && resta <= 0 ? limiteHTML(uso, 'mensagem') : formHTML(uso)}</div>
@@ -75,7 +75,7 @@ export async function chat() {
 function formHTML(uso) {
   const resta = uso ? uso.lim_mensagens - uso.mensagens : null;
   return `<form class="ia-form" novalidate>
-      <label class="sr" for="ia-texto">Sua mensagem para a IA DRIVE-ON</label>
+      <label class="sr" for="ia-texto">Sua mensagem para a DRIVE AI</label>
       <textarea id="ia-texto" rows="1" maxlength="2000" placeholder="Pergunte ou peça algo…" required></textarea>
       <button class="btn acao" type="submit" aria-label="Enviar">${ic('send')}</button>
       <nav class="ia-criar" aria-label="Criar com a IA">${CRIAR.map(([h, i, t]) => `<a href="${h}">${ic(i)}<span>${t}</span></a>`).join('')}</nav>
@@ -99,7 +99,7 @@ function montarChat(el, usoInicial) {
     ocupado = true;
     raiz.classList.remove('vazio');
     core.medir();
-    lista.insertAdjacentHTML('beforeend', `<div class="ia-msg eu"><p>${esc(texto)}</p></div><div class="ia-msg ela pensando" role="status"><span class="ia-pontos"><i></i><i></i><i></i></span><span class="sr">A IA DRIVE-ON está pensando</span></div>`);
+    lista.insertAdjacentHTML('beforeend', `<div class="ia-msg eu"><p>${esc(texto)}</p></div><div class="ia-msg ela pensando" role="status"><span class="ia-pontos"><i></i><i></i><i></i></span><span class="sr">A DRIVE AI está pensando</span></div>`);
     rolar();
     core.estado('pensando');
     const form = raiz.querySelector('.ia-form'); const ta = form?.querySelector('textarea'); const bt = form?.querySelector('button');
@@ -415,7 +415,7 @@ const ROT_ANG = { dor: 'Dor', desejo: 'Desejo', prova: 'Prova', 'objeção': 'Ob
 const ganchoTxt = (g, i) => `${i + 1}. ${g.gancho}\nFormato: ${g.formato}\nPrimeira frase: "${g.primeira_frase}"`;
 const anuncioTxt = (a) => `${ROT_ANG[a.angulo] || a.angulo}: ${a.titulo}\n${a.texto}\nBotão: ${a.cta}`;
 function postsMD(r) {
-  return `# Posts e anúncios · IA DRIVE-ON\n\n## 10 ganchos\n\n${r.ganchos.map((g, i) => `### ${i + 1}. ${g.gancho}\n- **Formato:** ${g.formato}\n- **Primeira frase:** "${g.primeira_frase}"`).join('\n\n')}\n\n## 5 anúncios\n\n${r.anuncios.map((a) => `### ${ROT_ANG[a.angulo] || a.angulo}: ${a.titulo}\n${a.texto}\n\n**Botão:** ${a.cta}`).join('\n\n')}\n`;
+  return `# Posts e anúncios · DRIVE AI\n\n## 10 ganchos\n\n${r.ganchos.map((g, i) => `### ${i + 1}. ${g.gancho}\n- **Formato:** ${g.formato}\n- **Primeira frase:** "${g.primeira_frase}"`).join('\n\n')}\n\n## 5 anúncios\n\n${r.anuncios.map((a) => `### ${ROT_ANG[a.angulo] || a.angulo}: ${a.titulo}\n${a.texto}\n\n**Botão:** ${a.cta}`).join('\n\n')}\n`;
 }
 const marcarPreencha = (s) => esc(s).replace(/\[preencha:[^\]]*\]/g, (m) => `<mark class="preencha">${m}</mark>`).replace(/\n/g, '<br>');
 function resultadoPosts(r) {

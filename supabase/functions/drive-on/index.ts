@@ -1,4 +1,4 @@
-// Comunidade DRIVE v3 · IA DRIVE-ON.
+// Comunidade DRIVE v3 · DRIVE AI.
 // Uma função, 5 ações: 'chat' (persona.md), 'lp' (lp-gerador.md + banco de imagens do Freepik/Magnific), 'posts' (posts-anuncios.md),
 // 'motion' (motion.md: a IA escolhe as cenas da biblioteca do motor do site, que o navegador grava em vídeo) e 'carrossel'
 // (carrossel.md: o texto dos slides; a arte da capa sai do texto para imagem do Freepik e, se falhar, do banco de imagens).

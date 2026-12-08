@@ -1,4 +1,4 @@
-// AI core da IA DRIVE-ON: a esfera do JARVIS do Matheus, clonada do original
+// AI core da DRIVE AI: a esfera do JARVIS do Matheus, clonada do original
 // (08-revisao-v3/_referencias/jarvis-core/index-original.html, <canvas id="esfera">, script das linhas 196 a 276).
 // O desenho é o mesmo (2.400 pontos em espiral de Fibonacci, rotação, inclinação, onda e brilho). Mudou só o que o pedido manda:
 // - fica só a bolinha: sem voz, sem microfone e sem áudio; o "volume" virou um pulso pelo estado (repouso, pensando, respondendo);

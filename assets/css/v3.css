@@ -669,6 +669,7 @@ details.recolhe + details.recolhe { margin-top: 10px; }
     position: sticky; top: 0; z-index: 30; padding: 10px 16px; background: var(--fundo); border-bottom: 1px solid var(--borda);
   }
   .topo-movel .marca-link { padding: 0; }
+  .marca-link img, [data-tema] .marca-link img { display: none !important; } /* Pedro (08/12): "na versão mobile retire o logo da 2P" */
   .topo-movel .saldo { padding: 0; text-align: right; }
   .abas-movel {
     display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; /* Ajustes 3: 6 abas com Salvos */
@@ -1190,7 +1191,7 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 @media (max-width: 900px) { .hoje-seguir { grid-template-columns: minmax(0, 1fr); } }
 
 /* Menu lateral sem barra de rolagem (pedido do Pedro: "uma barra rolavel no menu lateral, isso é ruim").
-   Cabe inteiro em 1366×768 e acima, já com o espaço de mais um item (IA DRIVE-ON, Parte 3). Mais baixo que isso,
+   Cabe inteiro em 1366×768 e acima, já com o espaço de mais um item (DRIVE AI, Parte 3). Mais baixo que isso,
    rola sem barra visível; rolagem horizontal, nunca. */
 .lateral { overflow-x: hidden; overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; gap: 2px; padding: 14px 14px 12px; }
 .lateral::-webkit-scrollbar { display: none; width: 0; height: 0; }
@@ -1219,22 +1220,25 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .lateral .conta { min-height: 36px; }
 }
 
-/* ---------- Ajustes 3 · Parte 3 · IA DRIVE-ON ---------- */
+/* ---------- Ajustes 3 · Parte 3 · DRIVE AI ---------- */
 /* Menu: o item da IA fica logo abaixo do Início, com o ícone na cor de destaque */
 .menu-item.menu-ia .ic { color: var(--destaque); }
 /* Celular: 7 abas (com IA e Salvos) */
 @media (max-width: 900px) { .abas-movel a { font-size: .65rem; padding-inline: 0; } }
 
 /* Chat: a esfera no centro com a conversa vazia; com mensagens, ela fica pequena no topo, ao lado do título */
-.ia-chat { display: grid; gap: 16px; width: 100%; }
+.conteudo.ia-tela:has(> .ia-chat) { padding-bottom: 0; }
+/* Coluna da altura da tela: esfera em cima, conversa no meio, caixa de texto presa embaixo. Zera o .vazio genérico (padding e alinhamento à esquerda) */
+.ia-chat, .ia-chat.vazio { display: flex; flex-direction: column; gap: 16px; width: 100%; padding: 0; color: inherit; min-height: calc(100dvh - 91px); }
+.ia-chat > * { width: 100%; max-width: 760px; margin-inline: auto; }
 .ia-entrada, .ia-form { width: 100%; }
-.ia-chat.vazio .ia-entrada { position: static; order: 1; width: 100%; max-width: 680px; justify-self: center; }
-.ia-chat.vazio .ia-sugestoes { order: 2; }
+.ia-chat.vazio .ia-topo { flex: 1; align-content: center; }
+.ia-chat.vazio .ia-sugestoes { order: 3; }
 /* Parte 3.6: sem o header; o AI core é o topo da tela, grande no começo e sempre à vista durante a conversa */
 .ia-topo { display: grid; justify-items: center; }
 .ia-esfera { display: block; width: min(100%, 420px); height: 220px; margin: 0; color: var(--texto); }
 .ia-chat:not(.vazio) .ia-topo { position: sticky; top: 0; z-index: 4; background: linear-gradient(var(--fundo) 78%, transparent); }
-.ia-chat.vazio .ia-esfera { width: min(100%, 620px); height: clamp(300px, 46vh, 480px); }
+.ia-chat.vazio .ia-esfera { width: min(100%, 620px); height: clamp(260px, 44vh, 460px); }
 .ia-chat.vazio .ia-topo { background: radial-gradient(closest-side, color-mix(in srgb, var(--drive-roxo) 55%, transparent), transparent); }
 .ia-chat:not(.vazio) .ia-sugestoes { display: none; }
 /* Sugestões: uma linha só, rola de lado no celular */
@@ -1264,7 +1268,7 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .ia-pontos i:nth-child(2) { animation-delay: .15s; } .ia-pontos i:nth-child(3) { animation-delay: .3s; }
 @keyframes ia-ponto { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
 @keyframes ia-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.ia-entrada { position: sticky; bottom: 12px; z-index: 5; order: 4; }
+.ia-entrada { position: sticky; bottom: 0; z-index: 5; order: 4; margin-top: auto; padding: 12px 0 16px; background: linear-gradient(transparent, var(--fundo) 24px); }
 .ia-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; padding: 10px; border-radius: 22px; background: var(--superficie); border: 1px solid var(--borda-forte); box-shadow: var(--sombra); }
 .ia-form textarea { width: 100%; min-height: 44px; max-height: 180px; resize: none; border: 0; background: transparent; color: var(--texto); font: inherit; padding: 10px 10px; }
 .ia-form textarea:focus { outline: none; }
@@ -1274,11 +1278,12 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .ia-aviso { margin-top: 6px; text-align: center; }
 .ia-porta { box-shadow: var(--sombra); }
 @media (max-width: 900px) {
-  .ia-entrada { bottom: 76px; }
-  .ia-chat.vazio .ia-esfera { height: 260px; }
-  .ia-sugestoes { justify-content: flex-start; }
-  .ia-criar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .ia-criar a { flex: none; }
+  .ia-chat, .ia-chat.vazio { min-height: calc(100dvh - 85px); padding-bottom: calc(61px + env(safe-area-inset-bottom)); }
+  .ia-entrada { bottom: calc(61px + env(safe-area-inset-bottom)); padding-bottom: 10px; }
+  .ia-chat.vazio .ia-esfera { height: 240px; }
+  .ia-sugestoes { justify-content: flex-start; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .ia-criar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .ia-criar a { justify-content: center; gap: 4px; padding: 7px 4px; font-size: .75rem; }
   .ia-esfera { height: 150px; }
   .ia-chat:not(.vazio) .ia-topo { top: var(--topo-movel, 57px); }
   .ia-msg { max-width: 92%; }

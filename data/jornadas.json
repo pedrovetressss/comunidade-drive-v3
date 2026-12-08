@@ -726,11 +726,11 @@
        "titulo": "Gere as artes do carrossel",
        "resultado": "as lâminas prontas em imagem",
        "problema": "horas no Canva por carrossel",
-       "fonte": "gerador de carrossel da IA DRIVE-ON (#/ia/carrossel)",
+       "fonte": "gerador de carrossel da DRIVE AI (#/ia/carrossel)",
        "conteudo": {
         "passos": [
          {
-          "texto": "Abra o [gerador de carrossel](#/ia/carrossel) da IA DRIVE-ON. Preencha o seu negócio e o público, e no campo **Tema** cole o assunto do carrossel-1.md. Escolha o objetivo, o formato e quantos slides quer."
+          "texto": "Abra o [gerador de carrossel](#/ia/carrossel) da DRIVE AI. Preencha o seu negócio e o público, e no campo **Tema** cole o assunto do carrossel-1.md. Escolha o objetivo, o formato e quantos slides quer."
          },
          {
           "texto": "Antes de gerar, suba a sua logo e, se tiver, uma foto sua ou do produto: ela vira a capa. Clique em gerar e escolha o visual com as cores da sua marca."
