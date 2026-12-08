@@ -1,7 +1,7 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612081926';
-import { evento } from './uso.js?v=202612081926';
+import { sb } from './supabase.js?v=202612081956';
+import { evento } from './uso.js?v=202612081956';
 
 export const E = {
   usuario: null,
@@ -22,7 +22,6 @@ function traduzir(erro) {
     [/email.*invalid|invalid.*email|unable to validate email/i, 'Confira o e-mail: ele parece inválido.'],
     [/rate limit|too many|security purposes/i, 'Muitas tentativas seguidas. Espere um minuto e tente de novo.'],
     [/email not confirmed/i, 'Confirme o e-mail pelo link que enviamos antes de entrar.'],
-    [/anonymous sign-ins are disabled/i, 'O modo de explorar sem cadastro está desligado agora. Crie a sua conta grátis.'],
     [/same password|different from the old/i, 'A nova senha precisa ser diferente da anterior.'],
     [/failed to fetch|network/i, 'Sem conexão com o servidor. Confira a internet e tente de novo.'],
   ];
@@ -42,10 +41,6 @@ export async function cadastrar(nome, email, senha) {
   if (error) throw traduzir(error);
   if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error('Este e-mail já tem conta. Entre ou recupere a senha.');
   return { confirmado: Boolean(data.session) };
-}
-export async function explorar() {
-  const { error } = await sb.auth.signInAnonymously({ options: { data: { nome: 'Visitante' } } });
-  if (error) throw traduzir(error);
 }
 export async function sair() { await sb.auth.signOut(); }
 export async function esqueci(email) {
