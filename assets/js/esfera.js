@@ -49,9 +49,9 @@ export function esfera(tela) {
 
     ctx.clearRect(0, 0, W, H);
     const cx = W / 2, cy = H / 2;
-    const R = Math.min(W, H) * 0.3 * (1 + nivel * 0.3); // no original, 0.2 da janela inteira; aqui o quadro é menor que a janela (Ajustes 3 · Parte 4: "bolinha pequena e apagada")
+    const R = Math.min(W, H) * 0.38 * (1 + nivel * 0.3); // no original, 0.2 da janela inteira; aqui o quadro é menor que a janela (Ajustes 3 · Parte 4: "bolinha pequena e apagada"; parte 3.6: maior, sem o header)
 
-    const brilho = ctx.createRadialGradient(cx, cy, R * 0.05, cx, cy, R * 2.1);
+    const brilho = ctx.createRadialGradient(cx, cy, R * 0.05, cx, cy, Math.min(R * 2.1, Math.min(W, H) / 2)); // o brilho some antes da borda do quadro (sem caixa visível)
     brilho.addColorStop(0, `rgba(${cor},${0.09 + nivel * 0.22})`);
     brilho.addColorStop(0.4, `rgba(${cor},${0.025 + nivel * 0.05})`);
     brilho.addColorStop(1, `rgba(${cor},0)`);

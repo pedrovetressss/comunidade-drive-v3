@@ -1,26 +1,26 @@
 // Planos (ARQUITETURA 3.12): Free e Pro, as 3 opções da Cakto, comparativo, garantia e perguntas.
 // O checkout é a Cakto; o WhatsApp é só suporte. #/bem-vindo-pro é o redirecionamento da Cakto.
-import { MARCA } from '../marca.js?v=202612080404';
-import { esc, ic, img, toast } from '../ui.js?v=202612080404';
-import * as C from '../conta.js?v=202612080404';
-import * as D from '../dados.js?v=202612080404';
-import { render } from '../app.js?v=202612080404';
-import { evento, enviar } from '../uso.js?v=202612080404';
+import { MARCA } from '../marca.js?v=202612081429';
+import { esc, ic, img, toast } from '../ui.js?v=202612081429';
+import * as C from '../conta.js?v=202612081429';
+import * as D from '../dados.js?v=202612081429';
+import { render } from '../app.js?v=202612081429';
+import { evento, enviar } from '../uso.js?v=202612081429';
 
 // Pacote com todos os prompts (Pro): montado no navegador, a partir dos mesmos dados das telas
 export async function baixarPacote() {
-  const [m, g, r] = await Promise.all([D.mapas(), D.guias(), D.renda()]);
+  const [{ jornadas: js }, g, r] = await Promise.all([D.jornadas(), D.guias(), D.negocios()]);
   const L = [`# Pacote de prompts · ${MARCA.nome}`, '', 'Troque o que está entre colchetes pelos seus dados antes de colar.', ''];
   let n = 0;
-  for (const mp of m.mapas.filter((x) => x.etapas)) {
-    const ps = mp.etapas.flatMap((e) => e.passos.filter((p) => p.prompt).map((p) => ({ e, p })));
+  for (const j of js) {
+    const ps = D.missoesDe(j).flatMap((m) => (m.conteudo?.passos || []).filter((p) => p.prompt).map((p) => ({ m, p })));
     if (!ps.length) continue;
-    L.push(`## Mapa: ${mp.titulo}`, '');
-    for (const { e, p } of ps) { n += 1; L.push(`### ${n}. Etapa ${e.numero}: ${e.titulo}`, '', p.texto, '', '```', p.prompt, '```', ''); }
+    L.push(`## Jornada: ${j.titulo}`, '');
+    for (const { m, p } of ps) { n += 1; L.push(`### ${n}. Missão ${m.numero}: ${m.titulo}`, '', p.texto, '', '```', p.prompt, '```', ''); }
   }
   L.push('## Guias', '');
   for (const gg of g.guias) for (const p of gg.passos) for (const x of p.prompts) { n += 1; L.push(`### ${n}. ${gg.titulo} · passo ${p.n}${x.titulo ? `: ${x.titulo}` : ''}`, '', '```', x.texto, '```', ''); }
-  L.push('## Renda com IA', '');
+  L.push('## Negócios com IA', '');
   for (const md of r.modelos.filter((x) => x.prompt)) { n += 1; L.push(`### ${n}. ${md.nome}`, '', '```', md.prompt, '```', ''); }
   const blob = new Blob([L.join('\n')], { type: 'text/markdown;charset=utf-8' });
   const a = document.createElement('a');
@@ -41,7 +41,7 @@ export async function planos() {
   return {
     titulo: p.titulo,
     html: `<header class="card largo" style="margin-bottom:24px"><div class="midia">${img(p.capa.src, p.capa.src_640, p.capa.legenda, { eager: true })}</div>
-        <div class="largo-corpo"><h1>${esc(p.titulo)}</h1><p class="subtitulo">${esc(p.linha)}${pro || C.proTemporario() ? '' : ` Hoje, no Free, você ainda abre ${C.saldo()} de ${p.limite_free} conteúdos.`}</p>
+        <div class="largo-corpo"><h1>${esc(p.titulo)}</h1><p class="subtitulo">${esc(p.linha)}</p>
         ${pro ? `<p class="ok-msg">${ic('circle-check')} ${C.admin() ? 'Conta de administrador: tudo liberado.' : 'Seu Pro está ligado.'}</p>` : C.proTemporario()
           ? `<p class="ok-msg">${ic('key-round')} Seu Pro por 24 horas vai até ${C.proAte().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}. Para continuar depois, escolha um plano abaixo.</p>` : ''}</div></header>
       <div class="planos">

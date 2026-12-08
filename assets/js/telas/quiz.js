@@ -1,33 +1,29 @@
 // As 5 perguntas do primeiro acesso (ARQUITETURA 3.4). Uma por tela, com voltar, "Pular por agora"
-// e a linha "Isso muda". O resultado sai dos dados (níveis, mapas, projetos, guias, renda, insights).
-import { MARCA, marcaHTML } from '../marca.js?v=202612080404';
-import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612080404';
-import * as C from '../conta.js?v=202612080404';
-import * as D from '../dados.js?v=202612080404';
+// e a linha "Isso muda". O resultado sai dos dados (níveis, jornadas, projetos, guias, negócios, insights).
+import { MARCA, marcaHTML } from '../marca.js?v=202612081429';
+import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612081429';
+import * as C from '../conta.js?v=202612081429';
+import * as D from '../dados.js?v=202612081429';
 
 // Monta o plano a partir das respostas (a mesma conta do servidor para o nível)
 export async function plano(r) {
-  const [q, niv, mp] = await Promise.all([D.quiz(), D.niveis(), D.mapas()]);
+  const [q, niv] = await Promise.all([D.quiz(), D.niveis()]);
   const p1 = r.p1 || [];
   const qtd = p1.filter((x) => x !== 'nenhuma').length;
   const forte = q.perguntas[0].opcoes.some((o) => o.forte && p1.includes(o.id));
   const n = qtd >= 3 || forte ? 2 : 1;
   const op = (pid, id) => q.perguntas.find((x) => x.id === pid).opcoes.find((o) => o.id === id);
   const o2 = op('p2', r.p2); const o3 = op('p3', r.p3); const o4 = op('p4', r.p4); const o5 = op('p5', r.p5);
-  const mapaId = o2?.mapa || 'comece-aqui';
-  const rendaId = q.renda_do_mapa[mapaId];
+  const j = await D.jornada(o2?.jornada || 'jarvis');
+  const negocioId = q.negocio_da_jornada[j.id];
   const resolver = async (x) => {
     if (!x) return null;
-    if (x.tipo === 'renda_do_mapa') { const m = await D.modeloRenda(rendaId); return m && { ...x, href: `#/renda/${m.id}`, titulo: m.nome, capa: m.capa }; }
-    if (x.tipo === 'etapa') { const e = await D.etapa(x.id); return e && { ...x, href: `#/mapas/${e.mapa.id}/${e.etapa.numero}`, titulo: e.etapa.titulo, capa: e.etapa.capa || e.mapa.capa }; }
-    // Ajustes 3 (Parte 2): a 1ª etapa do mapa escolhido na P2 (no curso, a 1ª etapa da fase 1)
-    if (x.tipo === 'mapa_do_quiz') {
-      if (mapaId === 'engenharia-de-ia') {
-        const eng = await D.engenharia(); const e0 = eng.etapas.find((y) => y.id === eng.acao?.etapa) || eng.etapas[0];
-        return e0 && { ...x, href: `#/engenharia/${e0.id}`, titulo: e0.titulo, capa: null };
-      }
-      const m = mp.mapas.find((y) => y.id === mapaId); const e1 = m?.etapas?.[0];
-      return e1 && { ...x, href: `#/mapas/${m.id}/${e1.numero}`, titulo: e1.titulo, capa: e1.capa || m.capa };
+    if (x.tipo === 'negocio_da_jornada') { const m = await D.modeloNegocio(negocioId); return m && { ...x, href: `#/negocios/${m.id}`, titulo: m.nome, capa: m.capa }; }
+    if (x.tipo === 'missao') { const e = await D.missao(x.id); return e && { ...x, href: `#/jornada/${e.jornada.id}/${e.missao.numero}`, titulo: e.missao.titulo, capa: e.jornada.capa }; }
+    // Ajustes 3 (Parte 2): a 1ª missão da jornada escolhida na P2
+    if (x.tipo === 'jornada_do_quiz') {
+      const m1 = D.missoesDe(j)[0];
+      return m1 && { ...x, href: `#/jornada/${j.id}/${m1.numero}`, titulo: m1.titulo, capa: j.capa };
     }
     if (x.tipo === 'guia') { const g = await D.guia(x.id); return g && { ...x, href: `#/guias/${g.slug}`, titulo: g.titulo, capa: g.capa }; }
     if (x.tipo === 'projeto') { const p = await D.projeto(x.id); return p && { ...x, href: `#/projetos/${p.slug}`, titulo: p.titulo, capa: p.capa }; }
@@ -35,15 +31,14 @@ export async function plano(r) {
     if (x.tipo === 'pagina') return { ...x, href: `#/${x.id}`, titulo: x.texto, capa: null };
     return null;
   };
-  // quem marcou que nunca fez nada com IA começa pelo mapa Do zero (Ajustes 3, 1.6), mesmo que a P4 diga outra coisa
+  // quem marcou que nunca fez nada com IA começa pela jornada Do zero (Ajustes 3, 1.6), mesmo que a P4 diga outra coisa
   const zero = qtd === 0 ? (q.primeiro_passo_zero || op('p4', 'nao_usei')?.primeiro_passo) : null;
   const passoBase = zero || (o4 ? (o4.se_p3?.[r.p3] || o4.primeiro_passo) : null);
   const passo = await resolver(passoBase);
   const indicacao = await resolver(o3?.indicacao);
   return {
     n, nivel: niv.niveis[n - 1],
-    mapa: mapaId === 'engenharia-de-ia' ? { id: mapaId, titulo: 'Mapa de Engenharia de IA', href: '#/engenharia', capa: (await D.engenharia()).fases[0].capa }
-      : (() => { const m = mp.mapas.find((x) => x.id === mapaId); return m && { id: m.id, titulo: m.titulo, href: `#/mapas/${m.id}`, capa: m.capa, resultado: m.resultado || m.o_que_voce_tem_no_fim }; })(),
+    jornada: { id: j.id, titulo: j.titulo, href: `#/jornada/${j.id}`, capa: j.capa, resultado: j.subtitulo },
     passo,
     // a indicação igual ao primeiro passo não aparece duas vezes no resultado
     indicacao: indicacao && passo && indicacao.href === passo.href ? null : indicacao,
@@ -108,7 +103,7 @@ export async function tela(hash, { aoTerminar }) {
     raizEl.innerHTML = `${topo()}<div class="carregando"><span class="giro"></span>Montando o seu plano</div>`;
     const pl = await plano(r);
     try {
-      await C.salvarQuiz({ ...r, mapa: pl.mapa?.id, primeiro_passo: pl.passo && { href: pl.passo.href, titulo: pl.passo.titulo, tipo: pl.passo.tipo },
+      await C.salvarQuiz({ ...r, jornada: pl.jornada?.id, primeiro_passo: pl.passo && { href: pl.passo.href, titulo: pl.passo.titulo, tipo: pl.passo.tipo },
         indicacao: pl.indicacao && { href: pl.indicacao.href, titulo: pl.indicacao.titulo, texto: pl.indicacao.texto }, ritmo: pl.ritmo });
       C.lembrar('quiz-depois', null);
     } catch (erro) {
@@ -122,14 +117,14 @@ export async function tela(hash, { aoTerminar }) {
     const nivelTexto = nivelTitulo.replace('{nivel}', pl.nivel.nome).trim().replace(/\.$/, '');
     raizEl.innerHTML = `${topo()}
       <div class="resultado-quiz">
-        ${pl.mapa?.capa ? `<div class="midia chanfro">${img(pl.mapa.capa, v640(pl.mapa.capa), pl.mapa.titulo, { eager: true })}</div>` : ''}
+        ${pl.jornada?.capa ? `<div class="midia chanfro">${img(pl.jornada.capa, v640(pl.jornada.capa), pl.jornada.titulo, { eager: true })}</div>` : ''}
         <span class="rotulo">${esc(R.titulo)}</span>
         <h1>${esc(nivelTexto)}</h1><p class="mudo" style="font-size:1.0625rem;margin-top:-8px">${esc(pl.nivel.frase)}</p>
         ${pl.passo ? `<section class="card pad" style="display:grid;gap:10px"><span class="rotulo">${esc(R.primeiro_passo)}</span>
           <h2>${esc(pl.passo.titulo)}</h2>
           <div class="acoes"><a class="btn acao" href="${pl.passo.href}" data-sair>${esc(R.acao)}${ic('arrow-right')}</a></div></section>` : ''}
         <div class="grade dois">
-          ${pl.mapa ? `<a class="card item" href="${pl.mapa.href}" data-sair><div class="item-corpo"><span class="rotulo">${esc(R.mapa)}</span><h3>${esc(pl.mapa.titulo)}</h3>${pl.mapa.resultado ? `<p>${esc(pl.mapa.resultado)}</p>` : ''}<div class="item-pe"><span>Ver o mapa</span>${ic('arrow-right', 'p')}</div></div></a>` : ''}
+          ${pl.jornada ? `<a class="card item" href="${pl.jornada.href}" data-sair><div class="item-corpo"><span class="rotulo">${esc(R.jornada)}</span><h3>${esc(pl.jornada.titulo)}</h3>${pl.jornada.resultado ? `<p>${esc(pl.jornada.resultado)}</p>` : ''}<div class="item-pe"><span>Ver a jornada</span>${ic('arrow-right', 'p')}</div></div></a>` : ''}
           ${pl.indicacao ? `<a class="card item" href="${pl.indicacao.href}" data-sair><div class="item-corpo"><span class="rotulo">${esc(R.indicacao)}</span><h3>${esc(pl.indicacao.texto)}</h3>${pl.indicacao.titulo !== pl.indicacao.texto ? `<p>${esc(pl.indicacao.titulo)}</p>` : ''}<div class="item-pe"><span>Abrir</span>${ic('arrow-right', 'p')}</div></div></a>` : ''}
         </div>
         ${pl.ritmo ? `<p class="isso-muda">${ic('clock', 'p')}<span><b>${esc(R.ritmo)}:</b> ${esc(pl.ritmo.texto)}</span></p>` : ''}

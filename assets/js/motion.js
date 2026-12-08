@@ -322,6 +322,100 @@ export function motor() {
     if (i === D.cenas.length - 1) M.pilula(ctx, T, { p: faixa(p, 0, 0.3), efeito: 'spring' });
     else M.texto(ctx, T, { efeito: c.efeito, p: faixa(p, 0, 0.4), tam: 0.1 });
   }
+  // ---------- Biblioteca fixa de cenas (parte 3.5) ----------
+  // Clone da estrutura do HyperFrames (heygen-com/hyperframes, registry/examples/product-promo): abertura com a marca
+  // (peças que convergem dos cantos com back.out e stagger 0,05 s, anel que abre e some, pulso de 1,05), o miolo
+  // (legenda que entra com power3.out, quadro que cresce com back.out(1.4), cartões que carimbam com back.out(1.5))
+  // e o encerramento (marca entra da direita com power4.out, pulso de 1,15 e a chamada em pílula). A IA só escolhe a cena.
+  const voltar = (x, s) => { x = clamp(x, 0, 1); const c = s ?? 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const p3 = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3), p4 = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 4);
+  const IMG = {};
+  ['logo', 'foto'].forEach((k) => { if (D[k]) { const im = new Image(); im.src = D[k]; IMG[k] = im; } });
+  const pronta = (k) => IMG[k] && IMG[k].complete && IMG[k].naturalWidth > 0;
+  function cobrir(ctx, im, x, y, w, h) {
+    const k = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * k, ih = im.naturalHeight * k;
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); ctx.restore();
+  }
+  // A marca: o logo da pessoa, ou 5 peças da paleta (sem logo nada de texto inventado)
+  function marca(ctx, M, cx, cy, tam, q, s) {
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
+    if (pronta('logo')) {
+      const im = IMG.logo, k = Math.min(tam * 1.6 / im.naturalWidth, tam / im.naturalHeight);
+      ctx.globalAlpha = clamp(q * 3, 0, 1);
+      ctx.drawImage(im, -im.naturalWidth * k / 2, -im.naturalHeight * k / 2, im.naturalWidth * k, im.naturalHeight * k);
+    } else {
+      // 4 peças (quadrados arredondados) que vêm dos cantos e se encaixam: back.out(1.1), stagger 0,05 s em 0,6 s
+      const d = 0.05 / 0.6, dur = 1 - 3 * d, lado = tam * 0.44, gap = tam * 0.06;
+      const cores = [M.cor.destaque, M.cor.texto, M.cor.texto, M.cor.destaque];
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sy], i) => {
+        const k = voltar(faixa(q, i * d, i * d + dur), 1.1);
+        const x = mix(sx * M.W * 0.6, sx * (lado / 2 + gap / 2), k), y = mix(sy * M.H * 0.6, sy * (lado / 2 + gap / 2), k);
+        ctx.globalAlpha = i === 1 || i === 2 ? 0.9 : 1;
+        ret.call(M, ctx, x - lado / 2, y - lado / 2, lado, lado, lado * 0.28, cores[i]);
+      });
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+  }
+  const BIB = {
+    abertura(ctx, p, M, T, c, i) {
+      M.fundo(ctx, M.cor.fundo, M.cor.fundo, 90);
+      const s0 = p * M.d, tam = M.min * 0.22, cx = M.W / 2, cy = M.H / 2;
+      const anelK = faixa(s0, 0.8, 1.2);
+      if (anelK > 0 && anelK < 1) { ctx.save(); ctx.globalAlpha = 1 - anelK; ctx.beginPath(); ctx.arc(cx, cy, tam * mix(0.2, 2.5, p3(anelK)), 0, Math.PI * 2); ctx.strokeStyle = M.cor.texto; ctx.lineWidth = M.min * 0.006; ctx.stroke(); ctx.restore(); }
+      const pulso = s0 < 0.8 ? 1 : s0 < 0.95 ? mix(1, 1.05, p3(faixa(s0, 0.8, 0.95))) : mix(1.05, 1, E.entrada(faixa(s0, 0.95, 1.1)));
+      const sai = M.d > 1.6 ? 1 - E.entrada(faixa(s0, M.d - 0.35, M.d - 0.05)) : 1;
+      marca(ctx, M, cx, cy, tam, faixa(s0, 0, 0.6), pulso * sai);
+      if (T) M.texto(ctx, T, { efeito: 'fade in', p: faixa(s0, 1.1, 1.5), y: 0.82, tam: 0.06 });
+    },
+    manchete(ctx, p, M, T, c, i) {
+      M.fundo(ctx, M.cor.fundo, M.cor.fundo2, 120 + i * 30 + M.t * 4);
+      M.luz(ctx, M.W * (0.25 + 0.5 * rand(i)), M.H * 0.3, M.min * 0.8, M.cor.destaque, 0.2);
+      M.texto(ctx, T, { efeito: c.efeito || 'slide up', p: faixa(p * M.d, 0, 0.8) , tam: 0.12, marcar: [-1] });
+    },
+    numero(ctx, p, M, T, c, i) {
+      M.fundo(ctx, M.cor.fundo, M.cor.fundo2, 160);
+      M.anel(ctx, M.W / 2, M.area.y + M.area.h * 0.28, M.min * 0.16, M.min * 0.022, M.cor.destaque, E.suave(faixa(p, 0, 0.7)));
+      M.texto(ctx, T, { efeito: /\d/.test(T) ? 'counter' : 'slide up', p: faixa(p, 0, 0.6), y: 0.72, tam: 0.1, marcar: [-1] });
+    },
+    cartao(ctx, p, M, T, c, i) {
+      M.fundo(ctx, M.cor.fundo2, M.cor.fundo, 200);
+      const s0 = p * M.d, k = voltar(faixa(s0, 0.1, 0.7), 1.5);
+      const w = M.area.w * 0.94, h = M.area.h * 0.46, x = M.W / 2, y = M.area.y + M.area.h / 2;
+      ctx.save(); ctx.translate(x, y); ctx.rotate((1 - k) * -0.08); ctx.scale(Math.max(0, k), Math.max(0, k));
+      ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = M.min * 0.05; ctx.shadowOffsetY = M.min * 0.02;
+      M.ret(ctx, -w / 2, -h / 2, w, h, M.min * 0.05, M.cor.texto);
+      ctx.restore(); limpar(ctx);
+      if (k > 0.6) M.texto(ctx, T, { efeito: 'fade in', p: faixa(s0, 0.45, 0.9), tam: 0.09, larg: 0.84, alt: 0.4, cor: M.cor.fundo });
+    },
+    produto(ctx, p, M, T, c, i) {
+      M.fundo(ctx, M.cor.fundo, M.cor.fundo2, 140);
+      const s0 = p * M.d, k = voltar(faixa(s0, 0.1, 0.7), 1.4);
+      const w = M.area.w, h = Math.min(M.area.h * 0.5, w * 0.8), x = M.area.x, y = M.area.y + M.area.h * 0.06;
+      ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(Math.max(0, k), Math.max(0, k)); ctx.translate(-(x + w / 2), -(y + h / 2));
+      rr(ctx, x, y, w, h, M.min * 0.04); ctx.save(); ctx.clip();
+      if (pronta('foto')) { const z = 1 + 0.06 * p; ctx.translate(x + w / 2, y + h / 2); ctx.scale(z, z); ctx.translate(-(x + w / 2), -(y + h / 2)); cobrir(ctx, IMG.foto, x, y, w, h); }
+      else { fundo.call(M, ctx, M.cor.fundo2, M.cor.destaque, 45); luz.call(M, ctx, x + w * 0.7, y + h * 0.3, h, M.cor.texto, 0.25); }
+      ctx.restore(); ctx.restore(); limpar(ctx);
+      M.texto(ctx, T, { efeito: 'slide up', p: faixa(s0, 0.6, 1.2), y: 0.8, tam: 0.09, alt: 0.3, marcar: [-1] });
+    },
+    passo(ctx, p, M, T, c, i) {
+      M.fundo(ctx, M.cor.fundo, M.cor.fundo2, 100);
+      const n = D.cenas.slice(0, i + 1).filter((x) => x.cena === 'passo').length;
+      const k = voltar(faixa(p * M.d, 0, 0.5), 1.7), r = M.min * 0.11, cx = M.W / 2, cy = M.area.y + M.area.h * 0.24;
+      M.circ(ctx, cx, cy, r * Math.max(0, k), M.cor.destaque);
+      if (k > 0.2) { ctx.save(); ctx.globalAlpha = clamp(k, 0, 1); ctx.font = `800 ${r * 1.1}px ${FONTE}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = M.cor.fundo; ctx.fillText(String(n), cx, cy + r * 0.06); ctx.restore(); }
+      M.texto(ctx, T, { efeito: 'slide up', p: faixa(p * M.d, 0.3, 1), y: 0.66, tam: 0.1 });
+    },
+    encerramento(ctx, p, M, T, c, i) {
+      M.fundo(ctx, M.cor.fundo, M.cor.fundo, 90);
+      const s0 = p * M.d, tam = M.min * 0.2, cy = M.area.y + M.area.h * 0.3;
+      const x = mix(M.W * 1.3, M.W / 2, p4(faixa(s0, 0, 1.2)));
+      const pulso = s0 < 1.2 ? 1 : s0 < 1.7 ? mix(1, 1.15, voltar(faixa(s0, 1.2, 1.7), 1.7)) : mix(1.15, 1, E.suave(faixa(s0, 1.7, 2.1)));
+      marca(ctx, M, x, cy, tam, 1, pulso);
+      M.pilula(ctx, T, { efeito: 'spring', p: faixa(s0, Math.min(1.4, M.d * 0.35), Math.min(2.2, M.d * 0.6)), y: 0.72 });
+    },
+  };
   function limpar(ctx) {
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     ctx.filter = 'none'; ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
@@ -335,7 +429,7 @@ export function motor() {
     ctx.save();
     const desde = M.caixas.length; M.aneis = [];
     try {
-      if (C[i]) C[i](ctx, p, M.W, M.H, M, T, s); else padrao(ctx, p, M, T, c, i);
+      if (c.cena && BIB[c.cena]) BIB[c.cena](ctx, p, M, T, c, i); else if (C[i]) C[i](ctx, p, M.W, M.H, M, T, s); else padrao(ctx, p, M, T, c, i);
       aneisNoFim(ctx, M, M.caixas.slice(desde));
     } catch (e) {
       M.aneis = null;
@@ -387,11 +481,11 @@ export function motor() {
     const cv = document.createElement('canvas'); cv.width = 108; cv.height = Math.round(108 * D.h / D.w);
     const ctx = cv.getContext('2d');
     D.cenas.forEach((c, i) => {
-      if (!C[i]) { if (c.codigo !== false) quebradas.push(i); return; }
+      if (!C[i] && !(c.cena && BIB[c.cena])) { if (c.codigo !== false) quebradas.push(i); return; }
       for (const p of [0, 0.1, 0.25, 0.5, 0.75, 0.95, 1]) {
         falhas.clear();
         try { desenhar(ctx, c.inicio + p * (c.fim - c.inicio - 0.001), cv.width, cv.height); } catch (e) { falhas.add(i); }
-        if (falhas.has(i)) { C[i] = null; quebradas.push(i); break; }
+        if (falhas.has(i)) { C[i] = null; c.cena = null; quebradas.push(i); break; }
       }
     });
   })();
@@ -458,7 +552,8 @@ export function motor() {
     }
   });
   const fonte = document.fonts && document.fonts.load ? document.fonts.load(`800 60px ${FONTE}`).catch(() => null) : Promise.resolve();
-  Promise.race([fonte, new Promise((r) => setTimeout(r, 2500))]).then(() => {
+  const imagens = Promise.all(Object.values(IMG).map((im) => (im.decode ? im.decode().catch(() => null) : null)));
+  Promise.race([Promise.all([fonte, imagens]), new Promise((r) => setTimeout(r, 2500))]).then(() => {
     layouts.clear();
     pronto = true;
     botao.hidden = tocando;
@@ -486,10 +581,13 @@ const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&
 // Última barreira antes de pôr o código da cena no HTML (o servidor já conferiu): nada que feche o <script>
 const cenaSegura = (c) => typeof c === 'string' && c.trim() && !/<\/|<!--|<script/i.test(c);
 
-export function montarHTML(r, fonte = '') {
+// Logo e foto da pessoa (parte 3.5): só data URL de imagem, que a CSP do HTML aceita (img-src data:)
+const imagemSegura = (u) => (typeof u === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u) ? u : null);
+export function montarHTML(r, fonte = '', midia = {}) {
   const dados = {
     formato: r.formato, w: r.w, h: r.h, fps: r.fps || 30, duracao: r.duracao, paleta: r.paleta, textos: r.textos,
-    cenas: r.cenas.map((c) => ({ inicio: c.inicio, fim: c.fim, frase: c.frase, efeito: c.efeito, transicao: c.transicao, codigo: cenaSegura(c.codigo) ? true : false })),
+    cenas: r.cenas.map((c) => ({ inicio: c.inicio, fim: c.fim, frase: c.frase, efeito: c.efeito, transicao: c.transicao, cena: c.cena || null, codigo: cenaSegura(c.codigo) ? true : false })),
+    logo: imagemSegura(midia.logo), foto: imagemSegura(midia.imagens?.[0]),
   };
   const json = JSON.stringify(dados).replace(/</g, '\\u003c');
   const cenas = r.cenas.map((c, i) => (cenaSegura(c.codigo) ? `<script>__C[${i}]=function(ctx,p,W,H,M,T,s){\n${c.codigo}\n};</script>` : '')).join('\n');

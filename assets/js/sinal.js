@@ -1,10 +1,10 @@
 // Cartões SINAL VERMELHO, AMARELO e VERDE (Workflow final, Etapa 2.3).
 // Quem decide a cor, a variante e a oferta é o servidor (sinal_v3, a partir do uso real da conta); o link e o
 // preço especial chegam só por ele. Aqui o cartão é montado com os textos de ofertas.json e os números reais.
-import { esc, ic, modal, toast, $ } from './ui.js?v=202612080404';
-import * as C from './conta.js?v=202612080404';
-import * as D from './dados.js?v=202612080404';
-import { evento, enviar } from './uso.js?v=202612080404';
+import { esc, ic, modal, toast, $ } from './ui.js?v=202612081429';
+import * as C from './conta.js?v=202612081429';
+import * as D from './dados.js?v=202612081429';
+import { evento, enviar } from './uso.js?v=202612081429';
 
 const SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz|bem-vindo-pro)/;
 let ocupado = false;
@@ -17,7 +17,7 @@ function quando(iso) {
   const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   return d.toDateString() === new Date().toDateString() ? `hoje às ${hora}` : `${dia} às ${hora}`;
 }
-// Espera outro aviso grande (nível novo, fase concluída) fechar antes de abrir o cartão
+// Espera outro aviso grande (nível novo, ilha conquistada) fechar antes de abrir o cartão
 const semModal = () => new Promise((ok) => { const t = setInterval(() => { if (!$('.modal-fundo')) { clearInterval(t); ok(); } }, 400); });
 
 // Teste de tela (prints automáticos) pode desligar o cartão com localStorage "drive-sem-sinal" = "1"
@@ -32,8 +32,8 @@ export async function mostrarSinal(momento = 'entrada') {
     await enviar();
     const [s, cfg, planos] = await Promise.all([C.sinal(momento), D.ofertas(), D.planos()]);
     if (!s?.mostrar) return;
-    const [{ linhaNivel }, F] = await Promise.all([import('./telas/nivel.js?v=202612080404'), import('./telas/forbia.js?v=202612080404')]);
-    const [L, prox] = await Promise.all([linhaNivel(), F.proximaEtapa()]);
+    const [{ linhaNivel }, F] = await Promise.all([import('./telas/nivel.js?v=202612081429'), import('./telas/forbia.js?v=202612081429')]);
+    const [L, prox] = await Promise.all([linhaNivel(), F.proximaMissao()]);
     await semModal();
     if (C.pro() || SEM_SHELL.test(location.hash)) return;
     const preco = (id) => (planos.opcoes || []).find((x) => x.id === id)?.preco;
@@ -58,12 +58,12 @@ function textoDa(s, cfg, L) {
   else if (s.cor === 'verde') usa = !s.fixos && s.motivo !== 'boas_vindas' && top <= n.verde_max_top;
   else usa = Boolean(L.prox);
   const faltam = Math.max(1, L.faltam);
-  const d14 = m.dias_14 || 0, e14 = m.etapas_14 || 0;
+  const d14 = m.dias_14 || 0, e14 = m.missoes_14 || 0;
   // o que a pessoa fez nos últimos 14 dias, só com o que não é zero
-  const feito = [d14 && `${d14} ${plural(d14, 'dia ativo', 'dias ativos')}`, e14 && `${e14} ${plural(e14, 'etapa concluída', 'etapas concluídas')}`]
-    .filter(Boolean).join(' e ') || `${L.total} ${plural(L.total, 'etapa concluída', 'etapas concluídas')}`;
-  const vals = { x: s.x, quem: cfg.quem[s.base] || cfg.quem.ativos, top, p: s.percentil, n: faltam, etapas: plural(faltam, 'etapa', 'etapas'),
-    nivel: L.prox?.nome, atual: L.atual?.nome, feitas: L.total, etapas_feitas: plural(L.total, 'etapa', 'etapas'), volta: s.volta,
+  const feito = [d14 && `${d14} ${plural(d14, 'dia ativo', 'dias ativos')}`, e14 && `${e14} ${plural(e14, 'missão concluída', 'missões concluídas')}`]
+    .filter(Boolean).join(' e ') || `${L.total} ${plural(L.total, 'missão concluída', 'missões concluídas')}`;
+  const vals = { x: s.x, quem: cfg.quem[s.base] || cfg.quem.ativos, top, p: s.percentil, n: faltam, missoes: plural(faltam, 'missão', 'missões'),
+    nivel: L.prox?.nome, atual: L.atual?.nome, feitas: L.total, missoes_feitas: plural(L.total, 'missão', 'missões'), volta: s.volta,
     feito, d7: m.dias_7 || 0, dias7: plural(m.dias_7 || 0, 'dia', 'dias'), dant: m.dias_ant || 0 };
   const linha = usa ? v.texto : (s.cor === 'amarelo' ? v.sem_numero : (cfg.motivos[s.motivo] || cfg.motivos[s.cor]));
   const o = s.oferta;
@@ -95,7 +95,7 @@ function abrirCartao(s, cfg, L, prox, barra) {
       <ul class="sinal-inclui">${(cfg.oferta.inclui || []).map((x) => `<li>${ic('check')}${esc(x)}</li>`).join('')}</ul></div>`;
   // Visitante (tipo "conta"): o Pro por 24 h só sai para conta com e-mail; o botão leva para criar a conta (Perfil).
   // Preço especial: o link da Cakto não vem com o cartão; sai do servidor só no clique (C.sinalLink).
-  // Sem oferta (pausa): o único botão é seguir para a próxima etapa.
+  // Sem oferta (pausa): o único botão é seguir para a próxima missão.
   const botao = !o ? (prox ? `<a class="btn acao" href="${prox.href}" data-fechar data-sinal-seguir>${esc(cfg.continuar)}${ic('arrow-right')}</a>`
       : `<button class="btn acao" data-fechar>${esc(cfg.fechar)}</button>`)
     : o.tipo === 'pro24'
@@ -109,7 +109,7 @@ function abrirCartao(s, cfg, L, prox, barra) {
       <span class="sinal-rotulo">${esc(cfg.cores[s.cor].rotulo)}</span>
       <button class="sinal-x" data-fechar aria-label="Fechar">${ic('x')}</button></div>
     <div class="modal-corpo">
-      <h2>${t.titulo}</h2><p class="sinal-linha">${t.premio ? `<span class="sinal-pq">${esc(cfg.recompensa.por_que)}</span>` : ''}${t.linha}</p>
+      <h2>${t.titulo}</h2><p class="sinal-linha">${t.linha}</p>
       ${s.cor === 'amarelo' && L.prox ? barra(L.feitos, L.alvoN) : ''}
       ${ofertaHTML}
       <div class="acoes">${botao}</div></div>`, { classe: `sinal sinal-${s.cor}` });
@@ -142,7 +142,7 @@ function abrirCartao(s, cfg, L, prox, barra) {
         const r = await C.resgatarSinal(o.id, s.variante);
         fechar();
         toast(preencher(cfg.oferta.resgatado, { quando: quando(r.pro_ate) }), 'key-round', 6000);
-        (await import('./app.js?v=202612080404')).render();
+        (await import('./app.js?v=202612081429')).render();
       } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }
     }
   }, { capture: true }); // antes do clique do modal, para a ação ficar marcada antes de o cartão sumir

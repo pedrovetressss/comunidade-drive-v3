@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="marca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exporte pronto para o X e o Reels · Crie vídeos e animações com Claude</title>
+  <meta name="description" content="Exporte pronto para o X e o Reels: arquivo no formato certo para postar. Passo a passo com IA, grátis na Comunidade DRIVE.">
+  <link rel="canonical" href="https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/3/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Comunidade DRIVE">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Exporte pronto para o X e o Reels · Crie vídeos e animações com Claude">
+  <meta property="og:description" content="Exporte pronto para o X e o Reels: arquivo no formato certo para postar. Passo a passo com IA, grátis na Comunidade DRIVE.">
+  <meta property="og:url" content="https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/3/">
+  <meta property="og:image" content="https://pedrovetressss.github.io/comunidade-drive-v3/assets/midia/capas/guias/motion-com-ia-vocabulario-arte.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1b0039">
+  <link rel="icon" href="../../../assets/img/favicon-2p.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css?v=202612081429">
+  <link rel="stylesheet" href="../../../assets/css/v3.css?v=202612081429">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Jornadas", "item": "https://pedrovetressss.github.io/comunidade-drive-v3/jornada/"}, {"@type": "ListItem", "position": 2, "name": "Crie vídeos e animações com Claude", "item": "https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/"}, {"@type": "ListItem", "position": 3, "name": "Exporte pronto para o X e o Reels", "item": "https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/3/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Exporte pronto para o X e o Reels", "description": "Exporte pronto para o X e o Reels: arquivo no formato certo para postar. Passo a passo com IA, grátis na Comunidade DRIVE.", "inLanguage": "pt-BR", "url": "https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/3/", "image": "https://pedrovetressss.github.io/comunidade-drive-v3/assets/midia/capas/guias/motion-com-ia-vocabulario-arte.webp", "step": [{"@type": "HowToStep", "position": 1, "name": "Converta para o formato que o X aceita sem estragar:", "text": "Converta para o formato que o X aceita sem estragar: H.264 High, yuv420p, até 60 fps, som AAC e faststart (o vídeo começa a tocar antes de baixar inteiro). Na pasta do loop:", "url": "https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/3/#passo-1"}]}</script>
+</head>
+<body class="pub">
+<header class="pub-topo"><a href="../../../index.html" class="pub-marca">Comunidade DRIVE</a>
+  <a class="btn acao pequeno" href="../../../app/#/cadastro">Entrar grátis</a></header>
+<main class="pub-in">
+<nav class="pub-trilha" aria-label="Você está em"><a href="../../">Jornadas</a> › <a href="../">Crie vídeos e animações com Claude</a> › Missão 3</nav>
+<header class="cab"><span class="rotulo">Motion por código · missão 3 de 10</span><h1>Exporte pronto para o X e o Reels</h1>
+<p>Resultado: arquivo no formato certo para postar.</p></header>
+<section class="card pad pub-oque"><h2>O problema que ela resolve</h2><p>Vídeo que a rede comprime e estraga.</p></section><section class="card pad pub-passo" id="passo-1"><h2>Passo 1</h2><p>Converta para o formato que o X aceita sem estragar: H.264 High, <code>yuv420p</code>, até 60 fps, som AAC e <code>faststart</code> (o vídeo começa a tocar antes de baixar inteiro). Na pasta do loop:</p><pre class="pub-code"><code>ffmpeg -i film.mp4 -c:v libx264 -profile:v high -pix_fmt yuv420p -r 60 -crf 18 -c:a aac -b:a 192k -movflags +faststart film_x.mp4</code></pre><p class="fraco">Como saber se deu certo: Apareceu o film_x.mp4 na pasta.</p></section><section class="card pad pub-cta"><div><h2>Faça os 3 passos na comunidade</h2><p class="mudo">Grátis: os comandos e prompts prontos para copiar, e a IA DRIVE-ON para tirar dúvida.</p></div><a class="btn acao" href="../../../app/#/cadastro" data-destino="#/jornada/video-e-motion/3">Entrar e começar</a></section>
+</main>
+<footer class="pub-rodape"><a href="../../../jornada/">Todas as jornadas</a> · <a href="../../../index.html">Comunidade DRIVE</a> · <a href="../../../termos.html">Termos</a></footer>
+<script>document.addEventListener('click',function(ev){var a=ev.target.closest('[data-destino]');if(!a)return;try{localStorage.setItem('drive-destino',JSON.stringify({h:a.dataset.destino,em:Date.now()}))}catch(x){}});</script>
+</body>
+</html>

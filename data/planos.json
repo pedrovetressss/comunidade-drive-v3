@@ -5,23 +5,22 @@
  "capa": {
   "src": "assets/midia/capas/telas/planos.webp",
   "src_640": "assets/midia/capas/telas/planos-640.webp",
-  "legenda": "Mapas, projetos, renda e o curso: tudo isso abre no Pro."
+  "legenda": "Jornadas, projetos e Negócios com IA: tudo isso abre no Pro."
  },
- "limite_free": 3,
- "o_que_conta_no_limite": "Conta ao abrir o passo a passo de uma etapa, guia ou projeto. Reabrir no mesmo dia não conta. O resto é sempre livre.",
+ "o_que_conta_no_limite": "Missão nunca conta. Guia ou projeto: abriu, saiu, abre de novo amanhã.",
  "free": {
   "nome": "Free",
   "preco": "R$ 0",
   "periodo": "sem cartão",
   "resumo": "Sem prazo para acabar.",
   "itens": [
-   "Todos os mapas: 44 etapas com prompt pronto",
-   "17 guias, 11 projetos e 101 ferramentas",
+   "A ilha 1 de todas as 13 jornadas, sem limite",
+   "Guias e projetos: cada um abre 1 vez por dia",
+   "Biblioteca com 101 ferramentas",
    "12 maneiras de ganhar dinheiro com IA",
-   "3 conteúdos abertos por dia",
    "IA DRIVE-ON: 5 mensagens e 1 criação diária",
    "5 perguntas que montam o seu plano",
-   "Níveis por etapas concluídas, do Aprendiz ao Referência",
+   "Níveis por missões concluídas, do Aprendiz ao Referência",
    "Engenharia de IA até o seu nível"
   ],
   "botao": "Criar conta grátis"
@@ -31,7 +30,7 @@
   "resumo": "Tudo liberado, sem limite no dia.",
   "itens": [
    {
-    "titulo": "Sem limite diário de conteúdos",
+    "titulo": "Todas as ilhas, guias e projetos, sem limite",
     "texto": ""
    },
    {
@@ -39,11 +38,11 @@
     "texto": ""
    },
    {
-    "titulo": "Todas as fases da Engenharia de IA abertas",
+    "titulo": "A Engenharia de IA inteira aberta",
     "texto": ""
    },
    {
-    "titulo": "PDF de guias, etapas e projetos",
+    "titulo": "PDF de guias, missões e projetos",
     "texto": ""
    },
    {
@@ -87,13 +86,23 @@
  },
  "comparativo": [
   [
-   "Mapas, guias, projetos, Biblioteca e modelos de renda",
+   "Jornadas, guias, projetos, Biblioteca e Negócios com IA",
    "Tudo aberto para olhar",
    "Tudo aberto para olhar"
   ],
   [
-   "Conteúdos abertos por dia",
-   "3",
+   "Ilha 1 de cada jornada",
+   "Sem limite",
+   "Sem limite"
+  ],
+  [
+   "As outras ilhas e os conteúdos Pro",
+   "Não",
+   "Sim"
+  ],
+  [
+   "Guias e projetos",
+   "1 vez por dia cada",
    "Sem limite"
   ],
   [
@@ -102,27 +111,22 @@
    "100 e 10"
   ],
   [
-   "Reabrir o que já abriu hoje",
-   "Não conta",
-   "Não conta"
-  ],
-  [
    "Quiz e plano recomendado",
    "Sim",
    "Sim"
   ],
   [
-   "Níveis por etapas concluídas",
+   "Níveis por missões concluídas",
    "Sim",
    "Sim"
   ],
   [
-   "Mapa de Engenharia de IA",
-   "Até a fase do seu nível",
-   "Todas as fases do Mapa de Engenharia liberadas na hora"
+   "Engenharia de IA",
+   "Ilha 1",
+   "Todas as 7 ilhas"
   ],
   [
-   "PDF de guias, etapas e projetos",
+   "PDF de guias, missões e projetos",
    "Não",
    "Sim"
   ],
@@ -157,7 +161,7 @@
   },
   {
    "p": "O nível sobe mais rápido no Pro?",
-   "r": "Não. O nível sobe com etapas concluídas, igual para todo mundo."
+   "r": "Não. O nível sobe com missões concluídas, igual para todo mundo."
   }
  ],
  "suporte": {

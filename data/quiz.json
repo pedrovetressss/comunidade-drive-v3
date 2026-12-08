@@ -2,7 +2,7 @@
  "versao": "v3",
  "capa": {
   "titulo": "Seu perfil de IA em 5 perguntas",
-  "linha": "Leva 1 minuto: o que você já fez com IA, o que quer ter em 30 dias e quanto tempo tem. No fim você recebe o seu nível inicial, o primeiro passo de hoje e o mapa que combina com o que você quer.",
+  "linha": "Leva 1 minuto: o que você já fez com IA, o que quer ter em 30 dias e quanto tempo tem. No fim você recebe o seu nível inicial, o primeiro passo de hoje e a jornada que combina com o que você quer.",
   "acao": "Começar",
   "pular": "Pular por agora"
  },
@@ -48,37 +48,37 @@
    "id": "p2",
    "titulo": "O que você quer ter daqui a 30 dias?",
    "multipla": false,
-   "isso_muda": "Isso muda: o mapa que vamos sugerir.",
+   "isso_muda": "Isso muda: a jornada que vamos sugerir.",
    "opcoes": [
     {
      "id": "vendas",
      "texto": "Mais clientes e vendas",
-     "mapa": "vender-mais"
+     "jornada": "pagina-de-vendas"
     },
     {
      "id": "automatico",
      "texto": "Atendimento e rotina no automático",
-     "mapa": "atendimento-automatico"
+     "jornada": "atendimento-whatsapp"
     },
     {
      "id": "conteudo",
      "texto": "Conteúdo que traz cliente",
-     "mapa": "conteudo-que-traz-cliente"
+     "jornada": "carrosseis"
     },
     {
      "id": "dinheiro",
      "texto": "Meu primeiro dinheiro com IA",
-     "mapa": "primeiro-dinheiro"
+     "jornada": "venda-sites-locais"
     },
     {
      "id": "software",
      "texto": "Um software ou app meu",
-     "mapa": "seu-software"
+     "jornada": "crie-seu-app"
     },
     {
      "id": "fundo",
      "texto": "Saber construir sistemas de IA a fundo",
-     "mapa": "engenharia-de-ia"
+     "jornada": "engenharia-de-ia"
     }
    ]
   },
@@ -101,17 +101,17 @@
      "id": "empresa",
      "texto": "Trabalho em uma empresa",
      "indicacao": {
-      "tipo": "guia",
-      "id": "automatizar-qualquer-processo",
-      "texto": "Uma rotina da sua semana rodando sozinha"
+      "tipo": "missao",
+      "id": "openbot-1-1",
+      "texto": "Um bot seu fazendo uma tarefa da sua semana"
      }
     },
     {
      "id": "sem_fixo",
      "texto": "Estou sem trabalho fixo",
      "indicacao": {
-      "tipo": "renda_do_mapa",
-      "texto": "O modelo de renda do seu mapa"
+      "tipo": "negocio_da_jornada",
+      "texto": "O modelo de Negócios com IA da sua jornada"
      }
     },
     {
@@ -135,18 +135,18 @@
      "id": "nao_usei",
      "texto": "Não usei: não sabia por onde começar",
      "primeiro_passo": {
-      "tipo": "etapa",
-      "id": "comece-aqui-1",
-      "texto": "Seu primeiro resultado com IA"
+      "tipo": "missao",
+      "id": "jarvis-1-1",
+      "texto": "Converse por voz com o seu JARVIS"
      }
     },
     {
      "id": "generica",
      "texto": "A resposta veio genérica e eu refiz na mão",
      "primeiro_passo": {
-      "tipo": "etapa",
-      "id": "comece-aqui-2",
-      "texto": "Seu pedido mais usado, reescrito e testado"
+      "tipo": "missao",
+      "id": "claude-do-zero-2-1",
+      "texto": "Reescreva um pedido seu com contexto e exemplo"
      }
     },
     {
@@ -154,18 +154,18 @@
      "texto": "Fui longe, travou num erro e eu parei",
      "primeiro_passo": {
       "tipo": "insight",
-      "id": "pular-etapa-loop",
-      "texto": "Por que pular etapa vira loop, e como sair dele"
+      "id": "pedir-tudo-loop",
+      "texto": "Pedir o app inteiro de uma vez vira loop, e como sair dele"
      }
     },
     {
      "id": "sem_retorno",
      "texto": "Funcionou, mas não virou dinheiro nem tempo livre",
      "primeiro_passo": {
-      "tipo": "mapa_do_quiz",
-      "texto": "A primeira etapa do mapa que você escolheu"
+      "tipo": "jornada_do_quiz",
+      "texto": "A primeira missão da jornada que você escolheu"
      },
-     "regra": "Ajustes 3 (Parte 2): quem já usa IA e não teve retorno começa pela 1ª etapa do mapa da P2 (o objetivo dele). O modelo de renda fica como indicação da P3."
+     "regra": "Ajustes 3 (Parte 2): quem já usa IA e não teve retorno começa pela 1ª missão da jornada da P2 (o objetivo dele). O modelo de Negócios com IA fica como indicação da P3."
     }
    ]
   },
@@ -179,41 +179,41 @@
      "id": "pouco",
      "texto": "Até 30 minutos",
      "ritmo": {
-      "etapas_por_semana": 1,
-      "texto": "1 etapa por semana. Um mapa leva cerca de 2 meses."
+      "missoes_por_semana": 1,
+      "texto": "1 missão por semana."
      }
     },
     {
      "id": "medio",
      "texto": "De 1 a 2 horas",
      "ritmo": {
-      "etapas_por_semana": 4,
-      "texto": "4 etapas por semana. Um mapa leva cerca de 2 semanas."
+      "missoes_por_semana": 4,
+      "texto": "4 missões por semana."
      }
     },
     {
      "id": "muito",
      "texto": "3 horas ou mais",
      "ritmo": {
-      "etapas_por_semana": 8,
-      "texto": "8 etapas por semana. Um mapa leva cerca de 1 semana."
+      "missoes_por_semana": 8,
+      "texto": "8 missões por semana."
      }
     }
    ]
   }
  ],
  "primeiro_passo_zero": {
-  "tipo": "etapa",
-  "id": "do-zero-1",
-  "texto": "Sua conta no Claude, com o plano certo",
-  "regra": "Ajustes 3 (1.6): quem marca 'Nenhuma ainda' na P1 começa pelo mapa Do zero."
+  "tipo": "missao",
+  "id": "claude-do-zero-1-1",
+  "texto": "Tenha a primeira resposta útil sobre o seu trabalho",
+  "regra": "Ajustes 3 (1.6): quem marca 'Nenhuma ainda' na P1 começa pela jornada Do zero."
  },
- "renda_do_mapa": {
-  "vender-mais": "google-maps-e-ias",
-  "atendimento-automatico": "atendente-whatsapp",
-  "conteudo-que-traz-cliente": "criativos-carrosseis",
-  "primeiro-dinheiro": "site-negocio-local",
-  "seu-software": "freelancer-claude-code",
+ "negocio_da_jornada": {
+  "pagina-de-vendas": "google-maps-e-ias",
+  "atendimento-whatsapp": "atendente-whatsapp",
+  "carrosseis": "criativos-carrosseis",
+  "venda-sites-locais": "site-negocio-local",
+  "crie-seu-app": "freelancer-claude-code",
   "engenharia-de-ia": "automacao-empresas"
  },
  "resultado": {
@@ -221,7 +221,7 @@
   "nivel": "Você começa como {nivel}. {frase}",
   "primeiro_passo": "Seu primeiro passo de hoje",
   "acao": "Começar agora",
-  "mapa": "Seu mapa",
+  "jornada": "Sua jornada",
   "indicacao": "Para a sua situação",
   "ritmo": "Seu ritmo",
   "refazer": "Refazer as 5 perguntas",
@@ -238,7 +238,7 @@
   },
   {
    "pergunta": "p2",
-   "altera": "mapa sugerido (6 opções, 6 mapas)"
+   "altera": "jornada sugerida (6 opções, 6 jornadas)"
   },
   {
    "pergunta": "p3",
@@ -246,11 +246,11 @@
   },
   {
    "pergunta": "p4",
-   "altera": "primeiro passo de hoje: sempre uma etapa com \"Deu certo\" (sem retorno → 1ª etapa do mapa da P2), salvo quem travou num erro (insight do loop)"
+   "altera": "primeiro passo de hoje: sempre uma missão com \"Deu certo\" (sem retorno → 1ª missão da jornada da P2), salvo quem travou num erro (insight do loop)"
   },
   {
    "pergunta": "p5",
-   "altera": "ritmo: etapas por semana (1, 4 ou 8) e quanto tempo leva um mapa"
+   "altera": "ritmo: missões por semana (1, 4 ou 8)"
   }
  ]
 }

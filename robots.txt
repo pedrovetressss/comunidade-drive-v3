@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /comunidade-drive-v3/app/
+
+Sitemap: https://pedrovetressss.github.io/comunidade-drive-v3/sitemap.xml

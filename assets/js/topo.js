@@ -1,21 +1,20 @@
 // Topo do app, à direita: a barra de nível (abre a escada dos 5 níveis) e o sino de notificações.
 // As notificações saem do estado do membro (nível, badges, sequência, conteúdos do dia, próximo passo)
 // e de data/novidades.json. O que já foi lido e o que está ligado ficam guardados neste aparelho, por conta.
-import { esc, ic, img, v640, $$ } from './ui.js?v=202612080404';
-import * as C from './conta.js?v=202612080404';
-import * as D from './dados.js?v=202612080404';
-import { linhaNivel } from './telas/nivel.js?v=202612080404';
-import { proximaEtapa } from './telas/forbia.js?v=202612080404';
+import { esc, ic, $$ } from './ui.js?v=202612081429';
+import * as C from './conta.js?v=202612081429';
+import * as D from './dados.js?v=202612081429';
+import { linhaNivel } from './telas/nivel.js?v=202612081429';
+import { proximaMissao } from './telas/forbia.js?v=202612081429';
 
 // ---------- Tipos e preferências ----------
 export const TIPOS = [
-  { id: 'nivel', nome: 'Nível e conquistas', desc: 'Quando você sobe de nível, ganha uma medalha ou falta 1 etapa para o próximo nível.' },
+  { id: 'nivel', nome: 'Nível e conquistas', desc: 'Quando você sobe de nível, ganha uma medalha ou falta 1 missão para o próximo nível.' },
   { id: 'sequencia', nome: 'Sequência de dias', desc: 'No dia em que a sua sequência pode acabar.' },
-  { id: 'conteudos', nome: 'Conteúdos livres do dia', desc: 'Quando os seus conteúdos livres renovam.', soFree: true },
-  { id: 'passo', nome: 'Próximo passo', desc: 'A próxima etapa do seu mapa.' },
+  { id: 'passo', nome: 'Próximo passo', desc: 'A próxima missão da sua jornada.' },
   { id: 'novidades', nome: 'Novidades da comunidade', desc: 'Conteúdos, modelos e ferramentas novas.' },
 ];
-const prefs = () => ({ nivel: true, sequencia: true, conteudos: true, passo: true, novidades: true, ...(C.lembrado('notif-prefs') || {}) });
+const prefs = () => ({ nivel: true, sequencia: true, passo: true, novidades: true, ...(C.lembrado('notif-prefs') || {}) });
 const lidas = () => new Set(C.lembrado('notif-lidas') || []);
 function marcarLidas(ids) {
   const s = lidas(); ids.forEach((i) => s.add(i));
@@ -39,7 +38,7 @@ async function gerar() {
       out.push({ id: `nivel-${n.n}`, tipo: 'nivel', icone: 'trending-up', titulo: `Você chegou ao nível ${n.n}: ${n.nome}`, texto: n.frase, href: '#/nivel' });
     }
     if (L.prox && L.faltam === 1) {
-      out.push({ id: `quase-${L.prox.n}-${L.total}`, tipo: 'nivel', icone: 'flag', titulo: `Falta 1 etapa para ${L.prox.nome}`, texto: 'Conclua mais uma etapa e suba de nível.', href: '#/nivel' });
+      out.push({ id: `quase-${L.prox.n}-${L.total}`, tipo: 'nivel', icone: 'flag', titulo: `Falta 1 missão para ${L.prox.nome}`, texto: 'Conclua mais uma missão e suba de nível.', href: '#/nivel' });
     }
     const conq = await D.conquistas();
     const todas = conq.grupos.flatMap((g) => g.badges);
@@ -49,20 +48,16 @@ async function gerar() {
       if (b && new Date(em).getTime() >= limite) out.push({ id: `badge-${id}`, tipo: 'nivel', icone: b.icone || 'trophy', titulo: `Medalha nova: ${b.nome}`, texto: b.descricao, href: '#/conquistas', data: em });
     }
   }
-  const prox = p.passo || p.sequencia ? await proximaEtapa() : null;
+  const prox = p.passo || p.sequencia ? await proximaMissao() : null;
   if (p.sequencia) {
     const s = C.sequencia();
     const ultimo = C.E.perfil?.ultimo_dia_streak;
     if (s > 0 && ultimo && ultimo !== hojeSP()) {
-      out.push({ id: `seq-${hojeSP()}`, tipo: 'sequencia', icone: 'flame', titulo: `Sua sequência de ${s} ${s === 1 ? 'dia' : 'dias'} pode acabar hoje`, texto: 'Conclua uma etapa ou um conteúdo hoje para manter.', href: prox?.href || '#/mapas', data: hojeSP() });
+      out.push({ id: `seq-${hojeSP()}`, tipo: 'sequencia', icone: 'flame', titulo: `Sua sequência de ${s} ${s === 1 ? 'dia' : 'dias'} pode acabar hoje`, texto: 'Conclua uma missão ou um conteúdo hoje para manter.', href: prox?.href || '#/jornada', data: hojeSP() });
     }
   }
-  if (p.conteudos && !C.pro() && C.saldo() > 0) {
-    const s = C.saldo();
-    out.push({ id: `livres-${hojeSP()}`, tipo: 'conteudos', icone: 'lock-open', titulo: `${s} ${s === 1 ? 'conteúdo livre' : 'conteúdos livres'} hoje`, texto: 'Abra um projeto, guia ou etapa. Reabrir o que você já abriu não conta.', href: '#/projetos', data: hojeSP() });
-  }
   if (p.passo && prox) {
-    out.push({ id: `passo-${prox.etapa.id}`, tipo: 'passo', icone: 'footprints', titulo: `Seu próximo passo: ${prox.titulo}`, texto: `${prox.mapa.titulo} · etapa ${prox.etapa.numero}`, href: prox.href });
+    out.push({ id: `passo-${prox.missao.id}`, tipo: 'passo', icone: 'footprints', titulo: `Seu próximo passo: ${prox.titulo}`, texto: `${prox.jornada.titulo} · missão ${prox.missao.numero}`, href: prox.href });
   }
   if (p.novidades) {
     try {
@@ -77,26 +72,6 @@ async function gerar() {
 
 // ---------- HTML ----------
 let ultima = [];
-function nivelHTML(L) {
-  const pct = L.prox ? Math.round((L.feitos / Math.max(1, L.alvoN)) * 100) : 100;
-  const sub = L.prox ? `${L.total} de ${L.prox.etapas_acumuladas} etapas para ${L.prox.nome}` : 'Nível mais alto';
-  return `<button type="button" class="nivel-chip" data-topo="nivel" aria-expanded="false" aria-haspopup="true" title="Ver a escada dos 5 níveis">
-      <span class="nivel-n">${L.n}</span>
-      <span class="nivel-txt"><b>Nível ${L.n} · ${esc(L.atual.nome)}</b>
-        <span class="nivel-barra" aria-hidden="true"><i style="width:${pct}%"></i></span><small>${esc(sub)}</small></span>
-      ${ic('chevron-down', 'nivel-seta')}</button>`;
-}
-function escadaHTML(L) {
-  return `<div class="topo-painel-cab"><b>A escada dos 5 níveis</b><span class="fraco">Sobe a cada etapa que você conclui</span></div>
-    <ol class="escada-mini">${L.niv.niveis.map((x) => {
-      const est = x.n < L.n ? 'feito' : x.n === L.n ? 'atual' : '';
-      return `<li class="${est}"><span class="em-img">${img(v640(x.capa), null, '')}</span>
-        <span class="em-txt"><b>${x.n} · ${esc(x.nome)}</b><small>${esc(x.frase)}</small>
-        ${x.n === L.n ? `<span class="nivel-barra"><i style="width:${L.prox ? Math.round((L.feitos / Math.max(1, L.alvoN)) * 100) : 100}%"></i></span><small class="em-falta">${esc(L.txt)}</small>` : ''}</span>
-        ${x.n < L.n ? ic('circle-check', 'em-ok') : x.n === L.n ? '<span class="em-voce">você</span>' : `<small class="fraco">${x.etapas_acumuladas} etapas</small>`}</li>`;
-    }).join('')}</ol>
-    <a class="btn acao topo-painel-acao" href="#/nivel" data-fechar-topo>Ver seu nível${ic('arrow-right')}</a>`;
-}
 function listaHTML(itens) {
   const novas = itens.filter((x) => !x.lida).length;
   return `<div class="topo-painel-cab"><b>Notificações</b>${novas ? `<button type="button" class="link-botao" data-notif="todas">Marcar todas como lidas</button>` : ''}</div>
@@ -108,10 +83,11 @@ function listaHTML(itens) {
 function configHTML() {
   const p = prefs();
   return `<div class="topo-painel-cab"><button type="button" class="link-botao" data-notif="voltar">${ic('chevron-left', 'p')}Voltar</button><b>O que avisar</b></div>
-    <ul class="notif-prefs">${TIPOS.filter((t) => !(t.soFree && C.pro())).map((t) => `<li><label>
+    <ul class="notif-prefs"><li><label><span><b>Aviso das 21h no celular ou computador</b><small>Se a sua sequência estiver para acabar, o navegador avisa às 21h. Mesmo com a comunidade fechada.</small><small class="erro" data-push-erro hidden></small></span>
+      <input type="checkbox" class="chave" data-push></label></li>${TIPOS.filter((t) => !(t.soFree && C.pro())).map((t) => `<li><label>
       <span><b>${esc(t.nome)}</b><small>${esc(t.desc)}</small></span>
       <input type="checkbox" class="chave" data-pref="${t.id}" ${p[t.id] ? 'checked' : ''}></label></li>`).join('')}</ul>
-    <p class="fraco notif-nota">Os avisos aparecem aqui no sino, sempre que você abrir a comunidade. A escolha fica salva neste aparelho.</p>`;
+    <p class="fraco notif-nota">Os outros avisos aparecem aqui no sino, sempre que você abrir a comunidade. A escolha fica salva neste aparelho.</p>`;
 }
 const sinoHTML = (novas) => `<button type="button" class="sino" data-topo="sino" aria-expanded="false" aria-haspopup="true" aria-label="Notificações${novas ? `, ${novas} ${novas === 1 ? 'nova' : 'novas'}` : ''}">
     ${ic('bell')}${novas ? `<span class="sino-n">${novas > 9 ? '9+' : novas}</span>` : ''}</button>`;
@@ -122,14 +98,14 @@ export async function atualizarTopo() {
   const caixas = $$('[data-topo-acoes]');
   if (!caixas.length || !C.E.perfil) { caixas.forEach((c) => { c.innerHTML = ''; }); return; }
   const g = ++geracao;
-  const [L, itens] = await Promise.all([linhaNivel(), gerar()]);
+  const itens = await gerar();
   if (g !== geracao) return;
   ultima = itens;
   const novas = itens.filter((x) => !x.lida).length;
   caixas.forEach((c) => {
     const aberto = c.querySelector('.topo-painel:not([hidden])')?.dataset.vista;
-    c.innerHTML = `${nivelHTML(L)}${sinoHTML(novas)}<div class="topo-painel" hidden></div>`;
-    if (aberto) abrir(c, aberto, L);
+    c.innerHTML = `${sinoHTML(novas)}<div class="topo-painel" hidden></div>`;
+    if (aberto) abrir(c, aberto);
   });
 }
 function fechar(exceto) {
@@ -139,13 +115,14 @@ function fechar(exceto) {
     c.querySelectorAll('[aria-expanded]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
   });
 }
-async function abrir(c, vista, L) {
+async function abrir(c, vista) {
   const p = c.querySelector('.topo-painel');
   p.dataset.vista = vista;
-  p.className = `topo-painel ${vista === 'nivel' ? 'painel-nivel' : 'painel-notif'}`;
-  p.innerHTML = vista === 'nivel' ? escadaHTML(L || await linhaNivel()) : vista === 'config' ? configHTML() : listaHTML(ultima);
+  p.className = 'topo-painel painel-notif';
+  p.innerHTML = vista === 'config' ? configHTML() : listaHTML(ultima);
   p.hidden = false;
-  c.querySelectorAll('[data-topo]').forEach((b) => b.setAttribute('aria-expanded', String((b.dataset.topo === 'nivel') === (vista === 'nivel'))));
+  if (vista === 'config') import('./push.js?v=202612081429').then(async (P) => { const x = p.querySelector('[data-push]'); if (x) x.checked = await P.ligado(); });
+  c.querySelectorAll('[data-topo]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
 }
 
 document.addEventListener('click', async (e) => {
@@ -154,8 +131,8 @@ document.addEventListener('click', async (e) => {
   const botao = e.target.closest('[data-topo]');
   if (botao) {
     const p = c.querySelector('.topo-painel');
-    const vista = botao.dataset.topo === 'nivel' ? 'nivel' : 'lista';
-    const mesma = !p.hidden && (p.dataset.vista === vista || (vista === 'lista' && p.dataset.vista === 'config'));
+    const vista = 'lista';
+    const mesma = !p.hidden;
     fechar(c);
     if (mesma) fechar(); else await abrir(c, vista);
     return;
@@ -169,6 +146,7 @@ document.addEventListener('click', async (e) => {
   if (e.target.closest('[data-fechar-topo]')) fechar();
 });
 document.addEventListener('change', async (e) => {
+  if (e.target.matches?.('[data-push]')) { await alternarPush(e.target); return; }
   const k = e.target.dataset?.pref;
   if (!k) return;
   C.lembrar('notif-prefs', { ...prefs(), [k]: e.target.checked });
@@ -177,3 +155,15 @@ document.addEventListener('change', async (e) => {
   $$('[data-topo-acoes] .sino').forEach((s) => { s.outerHTML = sinoHTML(novas); });
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
+
+// Aviso das 21h: liga ou desliga neste aparelho (o mesmo botão do sino e do cartão da sequência)
+export async function alternarPush(caixa) {
+  const P = await import('./push.js?v=202612081429');
+  const erro = caixa.closest('li, .seq')?.querySelector('[data-push-erro]');
+  caixa.disabled = true;
+  let motivo = '';
+  try { motivo = caixa.checked ? await P.ligar() : (await P.desligar(), ''); } catch { motivo = caixa.checked ? 'Não deu para ligar neste navegador. Tente pelo Chrome ou pelo Edge.' : ''; }
+  caixa.disabled = false;
+  if (motivo) caixa.checked = false;
+  if (erro) { erro.textContent = motivo; erro.hidden = !motivo; }
+}

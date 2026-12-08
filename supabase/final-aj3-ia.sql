@@ -52,7 +52,8 @@ create index if not exists ia_chamadas_v3_tipo_criado on public.ia_chamadas_v3 (
 alter table public.ia_chamadas_v3 enable row level security;
 revoke all on public.ia_chamadas_v3 from anon, authenticated, public;
 
--- ---------- 4. Limite do dia (Free e visitante: 5 mensagens e 1 geração; Pro: 100 e 10) ----------
+-- ---------- 4. Limite do dia (Free e visitante: 5 mensagens e 1 geração, mais o bônus da sequência e da temporada; Pro: 100 e 10) ----------
+-- O bônus (ia_bonus_v3) mora em schema-v3-temporada.sql, que roda antes deste arquivo.
 -- p_tipo: 'mensagem' ou 'geracao'. p_delta: 1 reserva antes da chamada; -1 devolve se a IA não respondeu.
 -- Só a Edge Function (service_role) chama. A conta é atômica: duas abas ao mesmo tempo não passam do limite.
 create or replace function public.ia_consumir_v3(p_uid uuid, p_tipo text, p_delta int default 1) returns jsonb
@@ -66,7 +67,7 @@ begin
   select plano, is_admin, pro_ate into v_plano, v_admin, v_pro_ate from public.profiles where id = p_uid;
   v_pro := coalesce(v_plano = 'pro', false) or coalesce(v_admin, false) or coalesce(v_pro_ate > now(), false);
   v_lim_msg := case when v_pro then 100 else 5 end;
-  v_lim_ger := case when v_pro then 10 else 1 end;
+  v_lim_ger := case when v_pro then 10 else 1 + public.ia_bonus_v3(p_uid) end;
   insert into public.ia_uso_v3 (user_id, dia) values (p_uid, v_hoje) on conflict (user_id, dia) do nothing;
   if p_delta < 0 then
     update public.ia_uso_v3 set mensagens = greatest(0, mensagens + case when p_tipo = 'mensagem' then p_delta else 0 end),
@@ -100,7 +101,7 @@ begin
   v_pro := coalesce(v_plano = 'pro', false) or coalesce(v_admin, false) or coalesce(v_pro_ate > now(), false);
   select coalesce(mensagens, 0), coalesce(geracoes, 0) into v_msg, v_ger from public.ia_uso_v3 where user_id = v_uid and dia = public.hoje_br();
   return jsonb_build_object('pro', v_pro, 'mensagens', coalesce(v_msg, 0), 'geracoes', coalesce(v_ger, 0),
-    'lim_mensagens', case when v_pro then 100 else 5 end, 'lim_geracoes', case when v_pro then 10 else 1 end);
+    'lim_mensagens', case when v_pro then 100 else 5 end, 'lim_geracoes', case when v_pro then 10 else 1 + public.ia_bonus_v3(v_uid) end);
 end $$;
 revoke execute on function public.ia_uso_hoje_v3() from public, anon;
 grant execute on function public.ia_uso_hoje_v3() to authenticated;

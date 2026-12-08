@@ -9,7 +9,6 @@ export const MARCA = {
   logoLargura: 48, logoAltura: 29,
   favicon: 'assets/img/favicon-2p.png',
   whatsapp: 'https://wa.me/5561993384308',            // suporte (o checkout é a Cakto)
-  diagnostico: 'https://pedrovetressss.github.io/metododrivev3/#diag', // "Diagnóstico gratuito" (rodapé e Perfil)
 };
 
 // Prefixo até a raiz do site: '' na landing, '../' dentro de /app/

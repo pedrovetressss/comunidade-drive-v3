@@ -17,7 +17,7 @@
    "vermelho_abertos_7": 2,
    "verde_dias_7": 4,
    "verde_limite": 2,
-   "verde_etapas": 3
+   "verde_missoes": 3
   },
   "fadiga": {
    "fechou": 2,
@@ -50,12 +50,12 @@
    "rotulo": "Sinal vermelho",
    "variantes": {
     "a": {
-     "titulo_pausa": "Sua próxima etapa está pronta",
-     "texto": "{x}% {quem} já concluíram mais etapas que você."
+     "titulo_pausa": "Sua próxima missão está pronta",
+     "texto": "{x}% {quem} já concluíram mais missões que você."
     },
     "b": {
      "titulo_pausa": "Retome de onde parou",
-     "texto": "Você tem {feitas} {etapas_feitas}; {x}% {quem} já têm mais."
+     "texto": "Você tem {feitas} {missoes_feitas}; {x}% {quem} já têm mais."
     }
    }
   },
@@ -63,16 +63,16 @@
    "rotulo": "Sinal amarelo",
    "variantes": {
     "a": {
-     "titulo_pausa": "Faltam {n} {etapas} para você virar {nivel}",
+     "titulo_pausa": "Faltam {n} {missoes} para você virar {nivel}",
      "titulo_sem": "Você chegou ao nível mais alto",
-     "texto": "Faltam {n} {etapas} para você virar {nivel}, e você já fez {feitas}.",
-     "sem_numero": "{feitas} {etapas_feitas} concluídas até aqui."
+     "texto": "Faltam {n} {missoes} para você virar {nivel}, e você já fez {feitas}.",
+     "sem_numero": "{feitas} {missoes_feitas} concluídas até aqui."
     },
     "b": {
-     "titulo_pausa": "{nivel} está a {n} {etapas} de você",
+     "titulo_pausa": "{nivel} está a {n} {missoes} de você",
      "titulo_sem": "Você chegou ao nível mais alto",
-     "texto": "Você tem {feitas} {etapas_feitas}; {nivel} está a {n} {etapas}.",
-     "sem_numero": "{feitas} {etapas_feitas} concluídas até aqui."
+     "texto": "Você tem {feitas} {missoes_feitas}; {nivel} está a {n} {missoes}.",
+     "sem_numero": "{feitas} {missoes_feitas} concluídas até aqui."
     }
    }
   },
@@ -109,7 +109,7 @@
   "boas_vindas": "Você começou bem: {feito}.",
   "intencao": "{feito} em 14 dias.",
   "verde": "{feito} nos últimos 14 dias.",
-  "sumiu": "Você voltou depois de {volta} dias. Já tem {feitas} {etapas_feitas} no seu nível.",
+  "sumiu": "Você voltou depois de {volta} dias. Já tem {feitas} {missoes_feitas} no seu nível.",
   "caiu": "{d7} {dias7} de uso nesta semana, contra {dant} na anterior.",
   "vermelho": "{feito} nos últimos 14 dias."
  },
@@ -149,5 +149,5 @@
   "resgatado": "Seu Pro está ligado até {quando}."
  },
  "fechar": "Fechar",
- "continuar": "Ir para a próxima etapa"
+ "continuar": "Ir para a próxima missão"
 }

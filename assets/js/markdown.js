@@ -1,13 +1,13 @@
 // Markdown → HTML seguro (escapa todo o texto antes de formatar).
 // Cobre o que as aulas, os guias e a matriz de qualificação usam: títulos, parágrafos, listas
 // (inclusive aninhadas), citações, blocos de código, tabelas, linhas, negrito, itálico, código e links.
-import { esc } from './ui.js?v=202612080404';
+import { esc } from './ui.js?v=202612081429';
 
 function inline(texto) {
   const codigos = [];
   let t = esc(texto).replace(/`([^`]+)`/g, (_, c) => { codigos.push(c); return `\u0000${codigos.length - 1}\u0000`; });
   t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, rotulo, url) => {
-    // Rota interna sem acento: as rotas do site são todas sem acento, e a IA às vezes escreve "#/mapas/conteúdo-…" (Ajustes 3 · Parte 4)
+    // Rota interna sem acento: as rotas do site são todas sem acento, e a IA às vezes escreve "#/jornada/conteúdo-…" (Ajustes 3 · Parte 4)
     if (url.startsWith('#/')) url = url.normalize('NFD').replace(/[̀-ͯ]/g, '');
     const seguro = /^(https?:\/\/|#|\.{0,2}\/)/.test(url) ? url : '#';
     const externo = /^https?:\/\//.test(seguro);

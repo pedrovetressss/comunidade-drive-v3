@@ -272,7 +272,7 @@
    "arte_640": "assets/midia/aprenda/contexto-demais-640.webp?v=3"
   },
   {
-   "id": "pular-etapa-loop",
+   "id": "pedir-tudo-loop",
    "obrigatorio": true,
    "nivel": "Praticante",
    "titulo": "Pedir o app inteiro de uma vez vira loop",
@@ -281,18 +281,18 @@
     "resultado": "Algo quebra, você clica em \"corrigir\", quebra outra coisa, e os créditos acabam."
    },
    "bom": {
-    "texto": "Etapa 1, só ela: a tela do cardápio com 5 produtos de exemplo, sem login e sem pagamento. Pronto quer dizer: eu vejo os produtos e o preço no celular. Pare aí e me mostre.",
+    "texto": "Parte 1, só ela: a tela do cardápio com 5 produtos de exemplo, sem login e sem pagamento. Pronto quer dizer: eu vejo os produtos e o preço no celular. Pare aí e me mostre.",
     "resultado": "Uma tela que funciona. Se der erro, você sabe que está nela."
    },
-   "por_que": "Uma etapa por vez deixa cada erro pequeno e com um endereço só.",
+   "por_que": "Uma parte por vez deixa cada erro pequeno e com um endereço só.",
    "copiar": true,
    "por_tras": [
     "Cada pedido grande faz a IA criar e mudar dezenas de arquivos de uma vez.",
     "Quando 4 partes quebram juntas, ela não sabe qual causou o erro. Cada correção mexe em outra parte e quebra o que funcionava: é o loop que come os créditos.",
-    "Uma etapa com o \"pronto\" definido deixa o erro num lugar só. A próxima começa em cima de algo que já funciona."
+    "Uma parte com o \"pronto\" definido deixa o erro num lugar só. A próxima começa em cima de algo que já funciona."
    ],
-   "arte": "assets/midia/aprenda/pular-etapa-loop.webp?v=3",
-   "arte_640": "assets/midia/aprenda/pular-etapa-loop-640.webp?v=3"
+   "arte": "assets/midia/aprenda/pedir-tudo-loop.webp?v=3",
+   "arte_640": "assets/midia/aprenda/pedir-tudo-loop-640.webp?v=3"
   },
   {
    "id": "peca-a-prova",

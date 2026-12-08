@@ -1,6 +1,6 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612080404';
-import { raiz } from './marca.js?v=202612080404';
+import { ICONES } from './icones.js?v=202612081429';
+import { raiz } from './marca.js?v=202612081429';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);
@@ -70,11 +70,11 @@ export async function copiar(texto, botao) {
 }
 
 // Modal simples (nível novo, Pro ligado)
-export function modal(html, { classe = '' } = {}) {
+export function modal(html, { classe = '', aoFechar = null } = {}) {
   const f = document.createElement('div');
   f.className = 'modal-fundo';
   f.innerHTML = `<div class="card modal ${classe}" role="dialog" aria-modal="true">${html}</div>`;
-  const fechar = () => { f.remove(); document.removeEventListener('keydown', esc_); };
+  const fechar = () => { if (!f.isConnected) return; f.remove(); document.removeEventListener('keydown', esc_); aoFechar?.(); };
   const esc_ = (e) => { if (e.key === 'Escape') fechar(); };
   f.addEventListener('click', (e) => { if (e.target === f || e.target.closest('[data-fechar]')) fechar(); });
   document.addEventListener('keydown', esc_);

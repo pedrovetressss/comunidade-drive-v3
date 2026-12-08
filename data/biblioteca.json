@@ -986,7 +986,7 @@
    "tipo": "repositorio",
    "nome": "mcmespinaa/folder-structure-protocol",
    "url": "https://github.com/mcmespinaa/folder-structure-protocol",
-   "o_que_e": "Skills para o Claude avaliar a arquitetura de pastas e rodar workflows de IA em etapas, com hierarquia de contexto em 5 camadas.",
+   "o_que_e": "Skills para o Claude avaliar a arquitetura de pastas e rodar workflows de IA em passos, com hierarquia de contexto em 5 camadas.",
    "categoria": "Programação com IA e Claude Code",
    "categoria_id": 2,
    "nivel": "Praticante",
@@ -1018,7 +1018,7 @@
     "rotulo": "Abrir o site",
     "url": "https://mcmespinaa.github.io/folder-structure-protocol/"
    },
-   "prompt_primeiro_uso": "Quero usar o mcmespinaa/folder-structure-protocol (https://github.com/mcmespinaa/folder-structure-protocol). O que ele é: skills para o Claude avaliar a arquitetura de pastas e rodar workflows de IA em etapas, com hierarquia de contexto em 5 camadas. Como a comunidade usa: organizar projetos para a IA entender melhor.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "prompt_primeiro_uso": "Quero usar o mcmespinaa/folder-structure-protocol (https://github.com/mcmespinaa/folder-structure-protocol). O que ele é: skills para o Claude avaliar a arquitetura de pastas e rodar workflows de IA em passos, com hierarquia de contexto em 5 camadas. Como a comunidade usa: organizar projetos para a IA entender melhor.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
    "passos": [
     {
      "n": 1,
@@ -1027,7 +1027,7 @@
       "tipo": "link",
       "url": "https://github.com/mcmespinaa/folder-structure-protocol"
      },
-     "como_saber": "A página do GitHub abre e o README fala de: skills para o Claude avaliar a arquitetura de pastas e rodar workflows de IA em etapas, com hierarquia de contexto em 5 camadas."
+     "como_saber": "A página do GitHub abre e o README fala de: skills para o Claude avaliar a arquitetura de pastas e rodar workflows de IA em passos, com hierarquia de contexto em 5 camadas."
     },
     {
      "n": 2,
@@ -1662,7 +1662,7 @@
     "vibe-design",
     "vibecoding"
    ],
-   "como_a_comunidade_usa": "Base do mapa Vender mais (design system): escrever o seu próprio DESIGN.md.",
+   "como_a_comunidade_usa": "Base da jornada Monte sua página de vendas (design system): escrever o seu próprio DESIGN.md.",
    "slug": "voltagent-awesome-design-md",
    "nome_curto": "VoltAgent/awesome-design-md",
    "midia": "assets/midia/biblioteca/voltagent-awesome-design-md.webp",
@@ -1675,7 +1675,7 @@
     "rotulo": "Abrir o site",
     "url": "https://getdesign.md/design-md-pro"
    },
-   "prompt_primeiro_uso": "Quero usar o VoltAgent/awesome-design-md (https://github.com/VoltAgent/awesome-design-md). O que ele é: coleção de arquivos DESIGN.md que descrevem design systems de marcas conhecidas para agentes gerarem UI no mesmo estilo. Como a comunidade usa: base do mapa Vender mais (design system): escrever o seu próprio DESIGN.md.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, aplique numa seção de uma página minha, como a de preços, e abra no navegador.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "prompt_primeiro_uso": "Quero usar o VoltAgent/awesome-design-md (https://github.com/VoltAgent/awesome-design-md). O que ele é: coleção de arquivos DESIGN.md que descrevem design systems de marcas conhecidas para agentes gerarem UI no mesmo estilo. Como a comunidade usa: base da jornada Monte sua página de vendas (design system): escrever o seu próprio DESIGN.md.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, aplique numa seção de uma página minha, como a de preços, e abra no navegador.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
    "passos": [
     {
      "n": 1,
@@ -4128,7 +4128,7 @@
     "generative-ai",
     "langchain"
    ],
-   "como_a_comunidade_usa": "Montar workflows de agentes com várias etapas, aprovação humana e checkpoints.",
+   "como_a_comunidade_usa": "Montar workflows de agentes com vários passos, aprovação humana e checkpoints.",
    "slug": "langchain-ai-langgraph",
    "nome_curto": "langchain-ai/langgraph",
    "midia": "assets/midia/biblioteca/langchain-ai-langgraph.webp",
@@ -4141,7 +4141,7 @@
     "rotulo": "Abrir o site",
     "url": "https://docs.langchain.com/oss/python/langgraph/"
    },
-   "prompt_primeiro_uso": "Quero usar o langchain-ai/langgraph (https://github.com/langchain-ai/langgraph). O que ele é: biblioteca para construir agentes com fluxos em grafo, estado persistente e retomada após falhas. Como a comunidade usa: montar workflows de agentes com várias etapas, aprovação humana e checkpoints.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, automatize uma tarefa que eu repito, como avisar no WhatsApp quando entra um pedido na planilha, e rode um teste.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "prompt_primeiro_uso": "Quero usar o langchain-ai/langgraph (https://github.com/langchain-ai/langgraph). O que ele é: biblioteca para construir agentes com fluxos em grafo, estado persistente e retomada após falhas. Como a comunidade usa: montar workflows de agentes com vários passos, aprovação humana e checkpoints.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, automatize uma tarefa que eu repito, como avisar no WhatsApp quando entra um pedido na planilha, e rode um teste.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
    "passos": [
     {
      "n": 1,
@@ -5439,7 +5439,7 @@
     "threejs",
     "webgl"
    ],
-   "como_a_comunidade_usa": "Base técnica para a etapa de jogos do mapa Seu software.",
+   "como_a_comunidade_usa": "Base técnica para a jornada Crie seu jogo.",
    "slug": "iamlukethedev-claw3d",
    "nome_curto": "iamlukethedev/Claw3D",
    "midia": "assets/midia/biblioteca/iamlukethedev-claw3d.webp",
@@ -5452,7 +5452,7 @@
     "rotulo": "Abrir o site",
     "url": "https://claw3d.ai"
    },
-   "prompt_primeiro_uso": "Quero usar o iamlukethedev/Claw3D (https://github.com/iamlukethedev/Claw3D). O que ele é: motor 3D open source sobre OpenClaw para criar jogos, simulações e apps 3D. Como a comunidade usa: base técnica para a etapa de jogos do mapa Seu software.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, crie um jogo simples de uma fase e abra no navegador.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "prompt_primeiro_uso": "Quero usar o iamlukethedev/Claw3D (https://github.com/iamlukethedev/Claw3D). O que ele é: motor 3D open source sobre OpenClaw para criar jogos, simulações e apps 3D. Como a comunidade usa: base técnica para a jornada Crie seu jogo.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, crie um jogo simples de uma fase e abra no navegador.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
    "passos": [
     {
      "n": 1,

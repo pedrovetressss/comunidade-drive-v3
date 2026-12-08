@@ -1,14 +1,14 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612080404';
-import { evento } from './uso.js?v=202612080404';
+import { sb } from './supabase.js?v=202612081429';
+import { evento } from './uso.js?v=202612081429';
 
 export const E = {
   usuario: null,
   perfil: null,
-  feitos: new Set(),       // "etapa:vender-mais-4", "guia:slug", "projeto:slug", "eng_etapa:e04"
+  feitos: new Set(),       // "missao:jarvis-1-2", "guia:slug", "projeto:slug"
   badges: new Map(),       // id -> data
-  acessos: { usados: 0, limite: 3, refs: [] },
+  acessos: { refs: [], liberados: [], baus: [] },
   verComo: null,           // admin: "ver como nível X"
   salvos: [],              // Ajustes 3 (1.4): { tipo, ref, titulo, href, criado_em }, o mais novo primeiro
 };
@@ -100,12 +100,11 @@ export const admin = () => Boolean(E.perfil?.is_admin);
 export const proAte = () => { const t = Date.parse(E.perfil?.pro_ate || ''); return t > Date.now() ? new Date(t) : null; };
 export const proTemporario = () => E.perfil?.plano !== 'pro' && !admin() && Boolean(proAte());
 export const pro = () => E.perfil?.plano === 'pro' || admin() || Boolean(proAte());
-// Fase do Mapa de Engenharia (Ajustes 3, 1.1, decisão do Pedro "Pro abre tudo já"): o Pro (pago ou o de 24 h) abre todas na hora;
-// o Free abre pelo nível. O admin vê tudo, ou o nível que simula em "Ver como". O servidor confere o mesmo (concluir_v3).
-export const faseAberta = (f) => (admin() ? !E.verComo || f.abre_no_nivel <= nivel() : pro() || f.abre_no_nivel <= nivel());
+// Ilha aberta (parte 3.3): a grátis, ou a Pro para quem é Pro ou liberou no baú (o nível é só título)
+export const ilhaAberta = (i) => !i.pro || pro() || liberado('ilha', i.id);
 export const feito = (tipo, ref) => E.feitos.has(`${tipo}:${ref}`);
-// Etapas concluídas (dos mapas e do Mapa de Engenharia): é o que faz o nível subir (nivel_por_etapas no servidor)
-export const etapasFeitas = () => [...E.feitos].filter((x) => x.startsWith('etapa:') || x.startsWith('eng_etapa:')).length;
+// Missões concluídas, em todas as jornadas: é o que faz o nível subir (atualizar_nivel_v3 no servidor)
+export const missoesFeitas = () => [...E.feitos].filter((x) => /^(missao|missao_antiga):/.test(x)).length;
 // Nível usado nas telas (o admin pode simular outro nível; o real não muda)
 export const nivel = () => E.verComo || E.perfil?.nivel || 1;
 export const nivelReal = () => E.perfil?.nivel || 1;
@@ -114,7 +113,11 @@ export function verComo(n) {
   try { if (n) localStorage.setItem('drive-ver-como', String(n)); else localStorage.removeItem('drive-ver-como'); } catch { /* sem armazenamento */ }
 }
 export const abertoHoje = (tipo, ref) => (E.acessos.refs || []).includes(`${tipo}:${ref}`);
-export const saldo = () => Math.max(0, (E.acessos.limite || 3) - (E.acessos.usados || 0));
+// Baú (parte 3.3): o que ele liberou para sempre (ilha, guia ou projeto) e as ilhas cujo baú já foi aberto
+export const liberado = (tipo, ref) => (E.acessos.liberados || []).includes(`${tipo}:${ref}`);
+export const bauAberto = (ilha) => (E.acessos.baus || []).includes(ilha);
+export const premiado = (premio) => (E.acessos.premios || []).includes(premio);
+export const primeiraSemana = () => Date.now() - Date.parse(E.perfil?.criado_em || 0) < 7 * 86400000;
 
 // ---------- Ações (servidor) ----------
 async function rpc(nome, args) {
@@ -126,6 +129,17 @@ export async function abrir(tipo, ref) {
   const r = await rpc('registrar_acesso_v3', { p_tipo: tipo, p_ref: ref });
   evento(r?.permitido ? 'abriu' : 'bateu_limite', `${tipo}:${ref}`);
   E.acessos = await rpc('acessos_hoje_v3');
+  return r;
+}
+export async function abrirBau(ilha, escolhas) {
+  const r = await rpc('abrir_bau_v3', { p_ilha: ilha, p_escolhas: escolhas });
+  E.acessos = await rpc('acessos_hoje_v3');
+  return r;
+}
+// Prêmio da temporada ou da sequência (schema-v3-temporada.sql): o servidor confere se a pessoa ganhou e entrega
+export async function resgatarPremio(premio, escolha = null) {
+  const r = await rpc('resgatar_premio_v3', { p_premio: premio, p_escolha: escolha });
+  await recarregar();
   return r;
 }
 export async function concluir(tipo, ref) {

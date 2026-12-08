@@ -1,8 +1,8 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612080404';
-import * as C from '../conta.js?v=202612080404';
-import * as D from '../dados.js?v=202612080404';
-import * as F from './forbia.js?v=202612080404';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612081429';
+import * as C from '../conta.js?v=202612081429';
+import * as D from '../dados.js?v=202612081429';
+import * as F from './forbia.js?v=202612081429';
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
 
@@ -61,8 +61,8 @@ export async function projetos() {
 export async function projeto(slug) {
   const [p, todos] = await Promise.all([D.projeto(slug), D.projetos()]);
   if (!p) return null;
-  C.lembrar('ultimo', { href: `#/projetos/${p.slug}`, titulo: p.titulo, mapa: 'Projetos prontos' });
-  const fechado = F.precisaAbrir('projeto', p.slug);
+  C.lembrar('ultimo', { href: `#/projetos/${p.slug}`, titulo: p.titulo, de: 'Projetos prontos' });
+  const fechado = await F.abrirDireto('projeto', p.slug, { pro: p.pro && !C.liberado('projeto', p.slug) });
   const m0 = p.midia.find((x) => x.tipo === 'video') || p.midia[0];
   const midia = m0?.tipo === 'video' ? video(m0) : img(m0?.src || p.capa, m0?.src_640 || p.capa_640, m0?.legenda || p.titulo, { eager: true });
   const galeria = p.midia.length > 1 ? `<div class="grade dois">${p.midia.slice(1).map((x) => `<figure style="margin:0"><div class="midia">${x.tipo === 'video' ? video(x) : img(x.src, x.src_640, x.legenda)}</div><figcaption class="legenda">${esc(x.legenda || '')}</figcaption></figure>`).join('')}</div>` : '';
@@ -70,12 +70,11 @@ export async function projeto(slug) {
   const passos = `<ol class="passos">${p.passos.map((s) => `<li class="passo"><span class="passo-n">${s.n}</span><div class="passo-txt">
       <h3>${esc(s.titulo)}</h3>${F.cmd(s.acao)}${F.comoSaber(s.como_saber)}</div></li>`).join('')}</ol>
     ${F.deuCerto({ tipo: 'projeto', ref: p.slug, titulo: p.titulo })}`;
-  const acaoLimao = fechado
-    ? `<button class="btn acao" data-abrir-tipo="projeto" data-abrir-ref="${esc(p.slug)}">${ic('lock-open')}Abrir · usa 1 de ${C.E.acessos.limite || 3} de hoje</button>`
+  const acaoLimao = fechado ? ''
     : `<button class="btn acao" data-copiar="#pp-${esc(p.slug)}">${ic('copy')}${esc(p.primeiro_passo.rotulo)}</button>`;
   return {
     titulo: p.titulo,
-    html: `<div class="pagina"><div class="pagina-corpo">
+    html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite('projeto', p.slug, fechado)}
       ${F.capa({ voltarHTML: F.voltar('#/projetos', 'Projetos prontos'), titulo: p.titulo, objetivo: p.o_que_faz, midia,
         meta: [F.metaItem('gauge', p.nivel), C.feito('projeto', p.slug) ? F.metaItem('circle-check', 'Você já usou') : ''],
         acoes: `${acaoLimao}${p.acao.filter((a) => a.tipo === 'link' && !F.ehGithub(a)).map((a) => F.botaoAcao(a)).join('')}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
@@ -83,8 +82,8 @@ export async function projeto(slug) {
       <div class="indice-movel"></div>
       ${F.bloco('faz_por_voce', `<p>${esc(p.cenario)}</p>
         <p><b>Quem usa:</b> ${p.quem_usa.map(esc).join(', ')}.</p>
-        <p><b>O que você ganha:</b> ${esc(p.ganho)}${p.renda?.link ? ` <a href="${p.renda.link}">Ver em Renda com IA: ${esc(p.renda.nome)}</a>` : ''}</p>${galeria}`, 'O que faz por você')}
-      ${F.bloco('prompt_pronto', fechado ? F.porta('projeto', p.slug) : `<p class="mudo">${esc(todos.como_usar)}</p>
+        <p><b>O que você ganha:</b> ${esc(p.ganho)}${p.negocio?.link ? ` <a href="${p.negocio.link}">Ver em Negócios com IA: ${esc(p.negocio.nome)}</a>` : ''}</p>${galeria}`, 'O que faz por você')}
+      ${F.bloco('prompt_pronto', fechado ? F.porta(fechado) : `<p class="mudo">${esc(todos.como_usar)}</p>
         <div id="pp-wrap">${F.prompt({ grande: true, texto: p.primeiro_passo.prompt, resultado: p.primeiro_passo.resultado, rotulo: 'Prompt de instalação para o Claude Code, o Codex ou o Cursor' }).replace(/<pre id="[^"]+">/, `<pre id="pp-${esc(p.slug)}">`)}</div>`, 'Prompt de instalação')}
       ${F.resumo({ precisa: `<p>${esc(p.precisa)}</p>`, testes: p.primeiros_testes })}
       ${fechado ? '' : F.bloco('passo_a_passo', passos)}
@@ -93,8 +92,7 @@ export async function projeto(slug) {
         ${[['Nome do repositório', dt.codinome], ['Autor', dt.autor], ['Licença', dt.licenca ? `${dt.licenca} (copyright do autor; mantenha o aviso de licença ao usar)` : ''], ['Stack', dt.stack], ['Linguagem', dt.linguagem], ['Atualizado', dt.atualizado]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
         ${dt.repositorio ? `<div><dt>GitHub</dt><dd><a href="${esc(dt.repositorio)}" target="_blank" rel="noopener">${esc(dt.repositorio)}</a></dd></div>` : ''}</dl>
         ${dt.clone ? F.cmd(dt.clone) : ''}`)}
-      ${await F.bonusDe('projeto', p.slug, { fechado })}
-      ${await F.dicaDe('projeto', p.slug)}${F.aviso()}
+      ${F.aviso()}
       ${F.linksFinais(p.acao.filter((a) => a.tipo === 'link' && F.ehGithub(a)))}
     </div>${F.indice()}</div>`,
     montar: (el) => F.montarIndice(el),
@@ -119,13 +117,13 @@ export async function guias() {
 export async function guia(slug) {
   const g = await D.guia(slug);
   if (!g) return null;
-  C.lembrar('ultimo', { href: `#/guias/${g.slug}`, titulo: g.titulo, mapa: 'Guias' });
+  C.lembrar('ultimo', { href: `#/guias/${g.slug}`, titulo: g.titulo, de: 'Guias' });
   const s = new Set(g.secoes);
-  const fechado = F.precisaAbrir('guia', g.slug);
+  const fechado = await F.abrirDireto('guia', g.slug, { pro: g.pro && !C.liberado('guia', g.slug) });
   const passoPP = g.prompt_pronto && g.passos.find((p) => p.n === g.prompt_pronto.passo);
   const pp = passoPP?.prompts?.[0]?.texto;
   const passos = `<ol class="passos">${g.passos.map((p) => `<li class="passo"><span class="passo-n">${p.n}</span><div class="passo-txt">
-      <h3>${esc(p.titulo)}</h3><div class="texto-md">${F.mdTexto(p.texto)}</div>
+      <h3>${esc(p.titulo)}</h3><div class="texto-md">${F.mdTexto(p.texto)}</div>${p.comando ? F.cmd(p.comando) : ''}
       ${(p.prompts || []).map((x) => (s.has('prompt_pronto') && pp && p.n === g.prompt_pronto?.passo && x === p.prompts[0] ? F.promptRef(x.texto) : F.prompt({ texto: x.texto, rotulo: x.titulo || undefined }))).join('')}
       ${F.comoSaber(p.como_saber)}</div></li>`).join('')}</ol>
     ${F.deuCerto({ tipo: 'guia', ref: g.slug, titulo: g.titulo })}`;
@@ -134,7 +132,7 @@ export async function guia(slug) {
   const depois = (g.depois || []).map((a) => `${a.titulo ? `<h3>${esc(a.titulo)}</h3>` : ''}${F.mdTexto(a.md)}`).join('');
   return {
     titulo: g.titulo,
-    html: `<div class="pagina"><div class="pagina-corpo">
+    html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite('guia', g.slug, fechado)}
       ${F.capa({ voltarHTML: F.voltar('#/guias', 'Guias'), titulo: g.titulo, objetivo: g.objetivo, midia: img(g.capa, g.capa_640, g.titulo, { eager: true }),
         meta: [F.metaItem('gauge', g.nivel), C.feito('guia', g.slug) ? F.metaItem('circle-check', 'Concluído') : ''],
         acoes: `${pp && !fechado ? `<button class="btn" data-copiar="${esc(pp)}">${ic('copy')}${esc(g.acao?.rotulo || 'Copiar')}</button>` : ''}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
@@ -144,11 +142,9 @@ export async function guia(slug) {
       ${s.has('prompt_pronto') && pp && !fechado ? F.bloco('prompt_pronto', F.prompt({ grande: true, texto: pp, resultado: g.prompt_pronto.resultado_esperado })) : ''}
       ${F.resumo({ faz: g.faz_por_voce, naoFaz: g.nao_faz, precisa: F.precisaDL(g.precisa), testes: g.primeiros_testes })}
       ${antes ? F.recolhe('Entenda em 1 min', antes) : ''}
-      ${F.bloco('passo_a_passo', fechado ? F.porta('guia', g.slug) : passos)}
+      ${F.bloco('passo_a_passo', fechado ? F.porta(fechado) : passos)}
       ${s.has('resultado_esperado') && g.resultado_esperado ? F.bloco('resultado_esperado', `<p>${F.mdl(g.resultado_esperado)}</p>`) : ''}
       ${F.praticas(g.boas_praticas_md, g.boas_praticas_titulo || 'Boas práticas')}
-      ${await F.bonusDe('guia', g.slug, { fechado })}
-      ${await F.dicaDe('guia', g.slug)}
       ${depois || rel ? F.bloco('depois', `<div class="texto-md">${depois}</div>${rel}`) : ''}
       ${F.aviso()}
     </div>${F.indice()}</div>`,

@@ -1,142 +1,107 @@
 {
- "versao": 3,
+ "versao": 4,
  "id": "engenharia-de-ia",
- "titulo": "Mapa de Engenharia de IA",
- "selo": "Curso completo",
- "capa": "assets/midia/capas/mapas/engenharia-de-ia.webp",
- "linha": "Aprenda a criar assistentes e agentes de IA que funcionam de verdade.",
- "intro": "Cada fase abre quando o seu nível sobe. No Pro, abre tudo na hora.",
- "aviso_fase_1": "Pede noções de programação. Se você nunca programou, faça antes a etapa 0.",
- "sessao": "Uma sessão é um bloco de estudo de mais ou menos uma hora e meia.",
+ "titulo": "Engenharia de IA",
  "credito": "Baseado no AI Engineering Roadmap da CampusX",
- "trava": {
-  "regra": "Free: a fase abre pelo nível. Pro (pago ou o de 24 h): todas abrem na hora (Ajustes 3, 1.1). A ordem das fases é recomendação, sem trava.",
-  "texto": "Abre agora no Pro, ou quando você for {nivel}. Faltam {faltam} etapas.",
-  "link": "#/nivel",
-  "link_texto": "Ver seu nível",
-  "admin": "Admin vê todas as fases abertas e pode usar \"Ver como nível\"."
- },
- "ordem_recomendada": "Comece pela fase 1. Já domina uma fase? Pule para a próxima aberta.",
  "peso_legenda": {
   "entrevista": "Peso na entrevista",
   "trabalho": "Peso no dia a dia",
   "escala": "de 0 a 10"
  },
- "fases": [
+ "ilhas": [
   {
    "n": 1,
    "nome": "Fundamentos",
-   "abre_no_nivel": 1,
-   "nome_do_nivel": "Aprendiz",
-   "ordem_recomendada": 1,
    "opcional": false,
    "por_que": "Para quem escolheu construir a fundo ter por onde começar no primeiro dia.",
-   "etapas": [
+   "estudos": [
     "e00",
     "e01",
     "e02",
     "e03"
    ],
    "sessoes": 67,
-   "capa": "assets/midia/capas/engenharia/fase-1.webp"
+   "capa": "assets/midia/capas/engenharia/ilha-1.webp"
   },
   {
    "n": 2,
    "nome": "Busca em documentos",
-   "abre_no_nivel": 2,
-   "nome_do_nivel": "Praticante",
-   "ordem_recomendada": 2,
    "opcional": false,
    "por_que": "Você já usa IA toda semana; agora ela passa a responder com os seus documentos.",
-   "etapas": [
+   "estudos": [
     "e04"
    ],
    "sessoes": 27,
-   "capa": "assets/midia/capas/engenharia/fase-2.webp"
+   "capa": "assets/midia/capas/engenharia/ilha-2.webp"
   },
   {
    "n": 3,
    "nome": "Agentes",
-   "abre_no_nivel": 2,
-   "nome_do_nivel": "Praticante",
-   "ordem_recomendada": 3,
    "opcional": false,
    "por_que": "Ensina a fazer algo que roda sozinho, que é o que o nível Profissional pede.",
-   "etapas": [
+   "estudos": [
     "e05",
     "e06"
    ],
    "sessoes": 35,
-   "capa": "assets/midia/capas/engenharia/fase-3.webp"
+   "capa": "assets/midia/capas/engenharia/ilha-3.webp"
   },
   {
    "n": 4,
    "nome": "Avaliação e segurança",
-   "abre_no_nivel": 3,
-   "nome_do_nivel": "Profissional",
-   "ordem_recomendada": 4,
    "opcional": false,
    "por_que": "Quem já tem algo rodando precisa testar e proteger.",
-   "etapas": [
+   "estudos": [
     "e07",
     "e08"
    ],
    "sessoes": 32,
-   "capa": "assets/midia/capas/engenharia/fase-4.webp"
+   "capa": "assets/midia/capas/engenharia/ilha-4.webp"
   },
   {
    "n": 5,
    "nome": "Produção",
-   "abre_no_nivel": 3,
-   "nome_do_nivel": "Profissional",
-   "ordem_recomendada": 5,
    "opcional": false,
    "por_que": "Ensina a pôr o sistema na mão de outras pessoas, que é o que o nível Especialista pede.",
-   "etapas": [
+   "estudos": [
     "e09",
     "e10",
     "e11"
    ],
    "sessoes": 57,
-   "capa": "assets/midia/capas/engenharia/fase-5.webp"
+   "capa": "assets/midia/capas/engenharia/ilha-5.webp"
   },
   {
    "n": 6,
    "nome": "Fronteira e projetos",
-   "abre_no_nivel": 4,
-   "nome_do_nivel": "Especialista",
-   "ordem_recomendada": 6,
    "opcional": false,
    "por_que": "Seu sistema já roda para outras pessoas; agora vira projeto público.",
-   "etapas": [
+   "estudos": [
     "e12",
     "e13",
     "e14"
    ],
    "sessoes": 52,
-   "capa": "assets/midia/capas/engenharia/fase-6.webp"
+   "capa": "assets/midia/capas/engenharia/ilha-6.webp"
   },
   {
    "n": 7,
    "nome": "Entrevista e carreira",
-   "abre_no_nivel": 4,
-   "nome_do_nivel": "Especialista",
-   "ordem_recomendada": 7,
    "opcional": true,
    "por_que": "Para quem quer um emprego de engenharia de IA. É opcional.",
-   "etapas": [
+   "estudos": [
     "e15"
    ],
    "sessoes": 16,
-   "capa": "assets/midia/capas/engenharia/fase-7.webp"
+   "capa": "assets/midia/capas/engenharia/ilha-7.webp"
   }
  ],
- "etapas": [
+ "estudos": [
   {
    "id": "e00",
    "numero": 0,
    "titulo": "Engenharia de software",
-   "fase": 1,
+   "ilha": 1,
    "modulos": [
     {
      "id": "M0.1",
@@ -591,26 +556,18 @@
      "porque": "A maior parte do dia é engenharia comum: APIs, banco, testes, depuração, deploy. A maioria dos incidentes em produção é bug comum, não problema do modelo."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-1.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M0.1"
-   },
    "demo": [
     "Você escreve um app Python pequeno, em vários arquivos e com testes.",
     "Expõe uma API com FastAPI que grava num PostgreSQL.",
     "Publica com Docker e entrega o repositório para outra pessoa rodar."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada tópico com código Python curto, uma pergunta por tópico e um exercício no fim, corrigido."
-   },
+   "resultado_do_tutor": "Explicação de cada tópico com código Python curto, uma pergunta por tópico e um exercício no fim, corrigido.",
    "faz_por_voce": [
     "Dá a base de engenharia que as vagas testam primeiro.",
     "Ensina a construir, depurar e publicar software de verdade."
    ],
    "nao_faz": [
-    "Não fala de LLM ainda: isso começa na etapa 1."
+    "Não fala de LLM ainda: isso começa na missão 1."
    ],
    "precisa": {
     "antes": "Nada. Esta é a largada.",
@@ -623,25 +580,13 @@
    "boas_praticas": [
     "Um commit por mudança, com mensagem clara.",
     "Segredo só em variável de ambiente."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e01",
    "numero": 1,
    "titulo": "Como um LLM funciona",
-   "fase": 1,
+   "ilha": 1,
    "modulos": [
     {
      "id": "M1.1",
@@ -901,7 +846,7 @@
         },
         {
          "titulo": "Onde o raciocínio ajuda",
-         "texto": "matemática difícil, código complexo, planejamento, lógica em várias etapas e problemas cheios de restrições."
+         "texto": "matemática difícil, código complexo, planejamento, lógica em vários passos e problemas cheios de restrições."
         },
         {
          "titulo": "Onde ele sobra",
@@ -1114,26 +1059,18 @@
      "porque": "Ajuda a decidir bem sobre custo, velocidade e comportamento do modelo, e a depurar respostas estranhas. Você usa como base, não todo dia."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-1.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M1.1"
-   },
    "demo": [
     "Você vê como o texto vira token e quanto cada pedido custa.",
     "Entende o que acontece entre a entrada e o próximo token.",
     "Escolhe modelo e parâmetros pela tarefa, não no chute."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada conceito com um exemplo (contagem de tokens, efeito da temperatura), uma pergunta por tópico e um exercício no fim."
-   },
+   "resultado_do_tutor": "Explicação de cada conceito com um exemplo (contagem de tokens, efeito da temperatura), uma pergunta por tópico e um exercício no fim.",
    "faz_por_voce": [
     "Dá o modelo mental de como o LLM funciona.",
     "Ajuda a decidir custo, velocidade e modelo."
    ],
    "nao_faz": [
-    "Não ensina a treinar modelo: isso é a etapa 13."
+    "Não ensina a treinar modelo: isso é a missão 13."
    ],
    "precisa": {
     "antes": "Nada.",
@@ -1146,25 +1083,13 @@
    "boas_praticas": [
     "Explique cada conceito em uma frase antes de seguir.",
     "Teste no modelo em vez de decorar número."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e02",
    "numero": 2,
    "titulo": "Programando com APIs de LLM",
-   "fase": 1,
+   "ilha": 1,
    "modulos": [
     {
      "id": "M2.1",
@@ -1508,11 +1433,11 @@
         },
         {
          "titulo": "Interação como rastro",
-         "texto": "uma conversa em várias etapas é um trace, não uma chamada solta."
+         "texto": "uma conversa em vários passos é um trace, não uma chamada solta."
         },
         {
-         "titulo": "Achar a etapa que falhou",
-         "texto": "qual etapa quebrou, qual chamada gastou mais tokens, que ferramenta foi escolhida e onde a demora se acumulou."
+         "titulo": "Achar o passo que falhou",
+         "texto": "qual passo quebrou, qual chamada gastou mais tokens, que ferramenta foi escolhida e onde a demora se acumulou."
         },
         {
          "titulo": "Rastrear o fluxo inteiro",
@@ -1525,8 +1450,8 @@
        ]
       }
      ],
-     "resultado": "Achar, pelo log, em qual etapa um fluxo falhou e quanto cada pedido custou.",
-     "como_saber": "Achar, pelo log, em qual etapa um fluxo falhou e quanto cada pedido custou."
+     "resultado": "Achar, pelo log, em qual passo um fluxo falhou e quanto cada pedido custou.",
+     "como_saber": "Achar, pelo log, em qual passo um fluxo falhou e quanto cada pedido custou."
     },
     {
      "id": "M2.11",
@@ -1608,8 +1533,8 @@
     }
    ],
    "sessoes": 19,
-   "pre": "Etapa 1 · Como um LLM funciona",
-   "resumo": "Converter chamadas soltas a um LLM em software confiável: mensagens, streaming, saída estruturada, ferramentas, fluxos em várias etapas, paralelismo, tratamento de falha e observabilidade. RAG e agentes vêm depois.",
+   "pre": "Missão 1 · Como um LLM funciona",
+   "resumo": "Converter chamadas soltas a um LLM em software confiável: mensagens, streaming, saída estruturada, ferramentas, fluxos em vários passos, paralelismo, tratamento de falha e observabilidade. RAG e agentes vêm depois.",
    "peso": {
     "entrevista": {
      "nota": 8,
@@ -1620,29 +1545,21 @@
      "porque": "É o centro do trabalho diário: chamar modelos, saída estruturada, ferramentas, novas tentativas, streaming, limite de uso e timeout. Quase toda funcionalidade passa por aqui."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-1.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M2.1"
-   },
    "demo": [
     "Você faz chamadas à API com streaming e saída estruturada.",
     "O modelo chama ferramentas suas, em sequência e em paralelo.",
     "O app aguenta timeout e erro, e registra custo e demora."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada tópico com código no SDK que você escolheu, uma pergunta por tópico e um exercício que prova o resultado do módulo."
-   },
+   "resultado_do_tutor": "Explicação de cada tópico com código no SDK que você escolheu, uma pergunta por tópico e um exercício que prova o resultado do módulo.",
    "faz_por_voce": [
     "Faz o seu app mostrar a resposta aos poucos, aguentar erro de API e chamar funções suas.",
     "Mostra quanto cada pedido custou e onde um fluxo falhou."
    ],
    "nao_faz": [
-    "Não faz busca em documentos nem agente: são as etapas 4 e 5."
+    "Não faz busca em documentos nem agente: são as missões 4 e 5."
    ],
    "precisa": {
-    "antes": "Etapa 1 · Como um LLM funciona",
+    "antes": "Missão 1 · Como um LLM funciona",
     "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso"
    },
    "primeiros_testes": [
@@ -1652,25 +1569,13 @@
    "boas_praticas": [
     "Chave só no servidor, nunca no front-end.",
     "Registre tokens e demora em todo pedido."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e03",
    "numero": 3,
    "titulo": "Engenharia de prompt",
-   "fase": 1,
+   "ilha": 1,
    "modulos": [
     {
      "id": "M3.1",
@@ -1749,7 +1654,7 @@
         },
         {
          "titulo": "Quebrar a tarefa",
-         "texto": "divida o problema em partes ou etapas intermediárias mais claras."
+         "texto": "divida o problema em partes ou passos intermediários mais claros."
         },
         {
          "titulo": "Pedindo para modelos de raciocínio",
@@ -1807,7 +1712,7 @@
         },
         {
          "titulo": "Quando o prompt não basta",
-         "texto": "quando a saída estruturada com schema (etapa 2) é mais confiável."
+         "texto": "quando a saída estruturada com schema (missão 2) é mais confiável."
         },
         {
          "titulo": "Instrução de sentido × imposição de formato",
@@ -1904,7 +1809,7 @@
         },
         {
          "titulo": "A defesa a fundo vem depois",
-         "texto": "na etapa de segurança."
+         "texto": "na missão de segurança."
         }
        ]
       }
@@ -1941,7 +1846,7 @@
     }
    ],
    "sessoes": 11,
-   "pre": "Etapa 2 · Programando com APIs de LLM",
+   "pre": "Missão 2 · Programando com APIs de LLM",
    "resumo": "Escrever instruções que deixam o comportamento do LLM mais confiável e previsível. Engenharia de contexto vem depois.",
    "peso": {
     "entrevista": {
@@ -1953,29 +1858,21 @@
      "porque": "Você escreve e ajusta prompt o tempo todo. Uma mudança pequena na instrução muitas vezes resolve mais rápido que mudar código."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-1.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M3.1"
-   },
    "demo": [
     "Você separa papel, instrução e dado no prompt.",
     "Monta um conjunto pequeno de testes.",
     "Compara versões e escolhe a melhor pela medição."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada técnica com um prompt antes e depois, uma pergunta por tópico e um exercício de melhorar um prompt real."
-   },
+   "resultado_do_tutor": "Explicação de cada técnica com um prompt antes e depois, uma pergunta por tópico e um exercício de melhorar um prompt real.",
    "faz_por_voce": [
     "Deixa o comportamento do modelo mais previsível.",
     "Ensina a escolher prompt por número, não por impressão."
    ],
    "nao_faz": [
-    "Não cobre engenharia de contexto: isso é a etapa 6."
+    "Não cobre engenharia de contexto: isso é a missão 6."
    ],
    "precisa": {
-    "antes": "Etapa 2 · Programando com APIs de LLM",
+    "antes": "Missão 2 · Programando com APIs de LLM",
     "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso"
    },
    "primeiros_testes": [
@@ -1985,25 +1882,13 @@
    "boas_praticas": [
     "Mude uma coisa por versão.",
     "Guarde os exemplos de teste junto do prompt."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e04",
    "numero": 4,
    "titulo": "Busca em documentos",
-   "fase": 2,
+   "ilha": 2,
    "modulos": [
     {
      "id": "M4.1",
@@ -2260,7 +2145,7 @@
        "itens": [
         {
          "titulo": "O pipeline na mão",
-         "texto": "um RAG completo com a busca feita antes nesta etapa."
+         "texto": "um RAG completo com a busca feita antes nesta missão."
         },
         {
          "titulo": "Buscar, montar, gerar",
@@ -2508,7 +2393,7 @@
     }
    ],
    "sessoes": 27,
-   "pre": "Etapa 3 · Engenharia de prompt",
+   "pre": "Missão 3 · Engenharia de prompt",
    "resumo": "Construir a camada de busca de que o RAG depende (ingestão, chunking, embeddings, busca vetorial e híbrida), usar essa busca para ancorar o LLM em conhecimento de fora, melhorar a qualidade e conhecer as arquiteturas de RAG além do \"busca e gera\" básico.",
    "peso": {
     "entrevista": {
@@ -2520,29 +2405,21 @@
      "porque": "A maior parte dos produtos de IA de empresa precisa responder com base nos dados da empresa. Muito do trabalho real é consertar busca ruim, dado velho e documento bagunçado."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-2.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M4.1"
-   },
    "demo": [
     "Você limpa e corta uma pilha de documentos reais.",
     "Gera embeddings e monta busca vetorial e híbrida.",
     "Pergunta e recebe a resposta com a fonte citada."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada tópico com código (ingestão, chunking, embeddings, busca), uma pergunta por tópico e um exercício com os seus documentos."
-   },
+   "resultado_do_tutor": "Explicação de cada tópico com código (ingestão, chunking, embeddings, busca), uma pergunta por tópico e um exercício com os seus documentos.",
    "faz_por_voce": [
     "Ensina o tema mais pedido nas vagas.",
     "Faz a IA responder com os dados da empresa, citando a fonte."
    ],
    "nao_faz": [
-    "Não garante resposta certa: a qualidade depende do documento e da busca, e isso se mede na etapa 7."
+    "Não garante resposta certa: a qualidade depende do documento e da busca, e isso se mede na missão 7."
    ],
    "precisa": {
-    "antes": "Etapa 3 · Engenharia de prompt",
+    "antes": "Missão 3 · Engenharia de prompt",
     "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso (bancos vetoriais com plano grátis)"
    },
    "primeiros_testes": [
@@ -2552,25 +2429,13 @@
    "boas_praticas": [
     "Olhe o que a busca trouxe antes de culpar o modelo.",
     "Guarde a fonte e a data de cada pedaço."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e05",
    "numero": 5,
    "titulo": "Agentes de IA",
-   "fase": 3,
+   "ilha": 3,
    "modulos": [
     {
      "id": "M5.1",
@@ -2591,7 +2456,7 @@
         },
         {
          "titulo": "Onde agente ajuda",
-         "texto": "tarefas abertas, em várias etapas, em que o caminho não dá para prever inteiro."
+         "texto": "tarefas abertas, em vários passos, em que o caminho não dá para prever inteiro."
         },
         {
          "titulo": "Quando um fluxo fixo é melhor",
@@ -2647,8 +2512,8 @@
        ]
       }
      ],
-     "resultado": "Um agente que resolve uma tarefa em várias etapas sem o caminho escrito à mão.",
-     "como_saber": "Um agente que resolve uma tarefa em várias etapas sem o caminho escrito à mão."
+     "resultado": "Um agente que resolve uma tarefa em vários passos sem o caminho escrito à mão.",
+     "como_saber": "Um agente que resolve uma tarefa em vários passos sem o caminho escrito à mão."
     },
     {
      "id": "M5.3",
@@ -2775,7 +2640,7 @@
         },
         {
          "titulo": "Compressão a fundo vem depois",
-         "texto": "na etapa de engenharia de contexto."
+         "texto": "na missão de engenharia de contexto."
         }
        ]
       }
@@ -3079,7 +2944,7 @@
         },
         {
          "titulo": "Opção B · Agente com MCP",
-         "texto": "um servidor MCP para um serviço real e um agente que usa as ferramentas e recursos dele em tarefas de várias etapas."
+         "texto": "um servidor MCP para um serviço real e um agente que usa as ferramentas e recursos dele em tarefas de vários passos."
         },
         {
          "titulo": "Opção C · Agente de código ou de dados",
@@ -3087,7 +2952,7 @@
         },
         {
          "titulo": "O que o projeto precisa ter",
-         "texto": "pelo menos 3 ferramentas úteis, execução autônoma em várias etapas, estado explícito, condições de parada, recuperação de falha, logs e progresso visíveis e pelo menos um ponto de aprovação humana para ações com consequência."
+         "texto": "pelo menos 3 ferramentas úteis, execução autônoma em vários passos, estado explícito, condições de parada, recuperação de falha, logs e progresso visíveis e pelo menos um ponto de aprovação humana para ações com consequência."
         },
         {
          "titulo": "Um framework, explicado por baixo",
@@ -3101,7 +2966,7 @@
     }
    ],
    "sessoes": 22,
-   "pre": "Etapa 4 · Busca em documentos",
+   "pre": "Missão 4 · Busca em documentos",
    "resumo": "Construir sistemas em que o modelo decide o próximo passo, usa ferramentas, guarda estado, se recupera de falhas e trabalha com outros agentes. Planejamento, ferramentas, MCP, memória, vários agentes e LangGraph.",
    "peso": {
     "entrevista": {
@@ -3113,29 +2978,21 @@
      "porque": "Cada vez mais comum, mas muita tarefa em produção fica melhor num fluxo fixo e simples. Saber quando não fazer um agente faz parte da habilidade."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-3.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M5.1"
-   },
    "demo": [
     "O modelo decide o próximo passo e usa ferramentas.",
     "Você expõe um sistema real por MCP e dá memória ao agente.",
     "Monta um fluxo com LangGraph que se recupera de falha."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada tópico com código de agente, uma pergunta por tópico e um exercício que mostra quando usar e quando não usar agente."
-   },
+   "resultado_do_tutor": "Explicação de cada tópico com código de agente, uma pergunta por tópico e um exercício que mostra quando usar e quando não usar agente.",
    "faz_por_voce": [
     "Ensina a construir agentes com ferramentas, memória e MCP.",
     "Ensina quando um fluxo fixo é melhor que um agente."
    ],
    "nao_faz": [
-    "Não protege o agente: segurança é a etapa 8."
+    "Não protege o agente: segurança é a missão 8."
    ],
    "precisa": {
-    "antes": "Etapa 4 · Busca em documentos",
+    "antes": "Missão 4 · Busca em documentos",
     "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso"
    },
    "primeiros_testes": [
@@ -3145,25 +3002,13 @@
    "boas_praticas": [
     "Limite de passos em todo agente.",
     "Aprovação humana antes de ação que envia, paga ou apaga."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e06",
    "numero": 6,
    "titulo": "Engenharia de contexto",
-   "fase": 3,
+   "ilha": 3,
    "modulos": [
     {
      "id": "M6.1",
@@ -3425,7 +3270,7 @@
         },
         {
          "titulo": "O que o harness impõe",
-         "texto": "o que é regra fixa (etapas, checagem de permissão, aprovação humana para ação arriscada, padrões seguros) e o que o modelo decide."
+         "texto": "o que é regra fixa (passos, checagem de permissão, aprovação humana para ação arriscada, padrões seguros) e o que o modelo decide."
         }
        ]
       },
@@ -3469,7 +3314,7 @@
        "itens": [
         {
          "titulo": "Uma tarefa longa que degrada",
-         "texto": "pegue um agente com ferramentas da etapa 5 e rode uma tarefa longa em que acumular tudo faz ele piorar."
+         "texto": "pegue um agente com ferramentas da missão 5 e rode uma tarefa longa em que acumular tudo faz ele piorar."
         },
         {
          "titulo": "Orçamento de contexto explícito",
@@ -3499,7 +3344,7 @@
     }
    ],
    "sessoes": 13,
-   "pre": "Etapa 5 · Agentes de IA",
+   "pre": "Missão 5 · Agentes de IA",
    "resumo": "Cuidar de propósito da janela de contexto, que é limitada: decidir o que entra, o que fica, o que é comprimido e o que vai para fora, e construir o \"harness\" do agente que aplica essas decisões em trabalhos longos.",
    "peso": {
     "entrevista": {
@@ -3511,29 +3356,21 @@
      "porque": "Quando o sistema cresce, a qualidade depende muito do que entra no modelo. Muitas vezes é a causa escondida de um sistema piorar com o tempo ou ficar caro."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-3.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M6.1"
-   },
    "demo": [
     "Você mede o que entra na janela de contexto.",
     "Escolhe, comprime e tira o que sobra.",
     "Guarda o estado fora da janela em tarefas longas."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada técnica com um exemplo de contexto antes e depois, uma pergunta por tópico e um exercício com um agente seu."
-   },
+   "resultado_do_tutor": "Explicação de cada técnica com um exemplo de contexto antes e depois, uma pergunta por tópico e um exercício com um agente seu.",
    "faz_por_voce": [
     "Mantém a qualidade quando o sistema cresce.",
     "Reduz custo de tarefas longas."
    ],
    "nao_faz": [
-    "Não substitui avaliação: para saber se melhorou, meça (etapa 7)."
+    "Não substitui avaliação: para saber se melhorou, meça (missão 7)."
    ],
    "precisa": {
-    "antes": "Etapa 5 · Agentes de IA",
+    "antes": "Missão 5 · Agentes de IA",
     "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso"
    },
    "primeiros_testes": [
@@ -3543,25 +3380,13 @@
    "boas_praticas": [
     "O menor contexto que resolve a decisão de agora.",
     "Resultado de ferramenta filtrado antes de entrar."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e07",
    "numero": 7,
    "titulo": "Avaliação de LLMs",
-   "fase": 4,
+   "ilha": 4,
    "modulos": [
     {
      "id": "M7.1",
@@ -3967,7 +3792,7 @@
         },
         {
          "titulo": "Taxa de tarefas concluídas",
-         "texto": "em pedidos complexos de várias etapas."
+         "texto": "em pedidos complexos de vários passos."
         }
        ]
       },
@@ -4027,7 +3852,7 @@
     }
    ],
    "sessoes": 17,
-   "pre": "Etapa 4 · Busca em documentos e Etapa 5 · Agentes de IA",
+   "pre": "Missão 4 · Busca em documentos e Missão 5 · Agentes de IA",
    "resumo": "Desenhar, rodar e automatizar avaliações de LLMs e de apps de IA para garantir qualidade, segurança e confiabilidade em produção.",
    "peso": {
     "entrevista": {
@@ -4039,20 +3864,12 @@
      "porque": "Sem avaliação, toda mudança é chute. Times que medem publicam mais rápido e com mais segurança, e é aqui que mora boa parte do trabalho sênior."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-4.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M7.1"
-   },
    "demo": [
     "Você monta um conjunto de testes do seu app.",
     "Avalia com métricas e com LLM como juiz.",
     "Trava a publicação quando a nota cai."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada método com um exemplo de avaliação em código, uma pergunta por tópico e um exercício de avaliar o seu RAG ou agente."
-   },
+   "resultado_do_tutor": "Explicação de cada método com um exemplo de avaliação em código, uma pergunta por tópico e um exercício de avaliar o seu RAG ou agente.",
    "faz_por_voce": [
     "Responde \"como você sabe que funciona?\".",
     "Pega regressão antes de publicar."
@@ -4061,7 +3878,7 @@
     "Não melhora o app sozinho: mostra onde ele piorou."
    ],
    "precisa": {
-    "antes": "Etapa 4 · Busca em documentos e Etapa 5 · Agentes de IA",
+    "antes": "Missão 4 · Busca em documentos e Missão 5 · Agentes de IA",
     "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso (ferramentas de avaliação abertas)"
    },
    "primeiros_testes": [
@@ -4071,25 +3888,13 @@
    "boas_praticas": [
     "Teste com casos reais, inclusive os difíceis.",
     "Mesmo conjunto de testes para comparar versões."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e08",
    "numero": 8,
    "titulo": "Segurança de IA",
-   "fase": 4,
+   "ilha": 4,
    "modulos": [
     {
      "id": "M8.1",
@@ -4388,7 +4193,7 @@
     }
    ],
    "sessoes": 15,
-   "pre": "Etapa 7 · Avaliação de LLMs",
+   "pre": "Missão 7 · Avaliação de LLMs",
    "resumo": "Proteger sistemas de LLM, RAG e agentes contra ataques próprios de modelos, ações perigosas, vazamento de dados e risco com as regras de proteção de dados.",
    "peso": {
     "entrevista": {
@@ -4400,20 +4205,12 @@
      "porque": "Prompt injection e vazamento de dados são riscos reais em qualquer sistema com ferramentas ou dados privados. Um incidente pode custar caro, mas o esforço do dia a dia é moderado, fora de setores regulados."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-4.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M8.1"
-   },
    "demo": [
     "Você mapeia as ameaças do seu app.",
     "Ataca o próprio app com prompt injection e jailbreak.",
     "Põe as defesas em camadas e testa de novo."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada ameaça com um ataque de exemplo e a defesa, uma pergunta por tópico e um exercício de atacar e proteger um app seu."
-   },
+   "resultado_do_tutor": "Explicação de cada ameaça com um ataque de exemplo e a defesa, uma pergunta por tópico e um exercício de atacar e proteger um app seu.",
    "faz_por_voce": [
     "Ensina a proteger app com ferramentas e dados privados.",
     "Mostra como atacar o próprio sistema antes de alguém fazer isso."
@@ -4422,7 +4219,7 @@
     "Não ensina a atacar sistema dos outros: os testes são no seu app."
    ],
    "precisa": {
-    "antes": "Etapa 7 · Avaliação de LLMs",
+    "antes": "Missão 7 · Avaliação de LLMs",
     "custo": "R$ 0 (ferramentas de red team abertas)"
    },
    "primeiros_testes": [
@@ -4432,25 +4229,13 @@
    "boas_praticas": [
     "Texto de fora é dado, nunca ordem.",
     "Ferramenta com o menor acesso que resolve."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e09",
    "numero": 9,
    "titulo": "Desenho de sistemas de IA",
-   "fase": 5,
+   "ilha": 5,
    "modulos": [
     {
      "id": "M9.1",
@@ -4800,7 +4585,7 @@
     }
    ],
    "sessoes": 16,
-   "pre": "Etapa 8 · Segurança de IA",
+   "pre": "Missão 8 · Segurança de IA",
    "resumo": "Desenhar uma aplicação de IA completa para produção e defender cada escolha de arquitetura em qualidade, demora, custo, confiabilidade e experiência de quem usa.",
    "peso": {
     "entrevista": {
@@ -4812,29 +4597,21 @@
      "porque": "Pesa em toda decisão de arquitetura: que modelo, quanta busca, custo × qualidade. Fica mais importante quanto mais sênior você fica."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-5.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M9.1"
-   },
    "demo": [
     "Você recebe um problema de produto de IA.",
     "Desenha a arquitetura: contexto, modelos, cache e monitoramento.",
     "Defende cada escolha em qualidade, demora, custo e confiabilidade."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada tópico com um caso real, uma pergunta por tópico e um exercício de escrever o documento de desenho de um sistema."
-   },
+   "resultado_do_tutor": "Explicação de cada tópico com um caso real, uma pergunta por tópico e um exercício de escrever o documento de desenho de um sistema.",
    "faz_por_voce": [
     "Ensina a desenhar um sistema de IA completo.",
     "Prepara para a entrevista de desenho de sistemas."
    ],
    "nao_faz": [
-    "Não publica nada: publicar é a etapa 10."
+    "Não publica nada: publicar é a missão 10."
    ],
    "precisa": {
-    "antes": "Etapa 8 · Segurança de IA",
+    "antes": "Missão 8 · Segurança de IA",
     "custo": "R$ 0"
    },
    "primeiros_testes": [
@@ -4844,25 +4621,13 @@
    "boas_praticas": [
     "Toda escolha com a troca que ela custa.",
     "Comece simples e diga quando complicaria."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e10",
    "numero": 10,
    "titulo": "LLMOps: do desenvolvimento à produção",
-   "fase": 5,
+   "ilha": 5,
    "modulos": [
     {
      "id": "M10.1",
@@ -4894,7 +4659,7 @@
          "texto": "no RAG, índice velho e busca que piora; no agente, laço sem fim e ferramenta falhando."
         },
         {
-         "titulo": "O ciclo desta etapa",
+         "titulo": "O ciclo desta missão",
          "texto": "rastrear → avaliar → proteger → servir → publicar → implantar → monitorar → melhorar."
         }
        ]
@@ -4915,7 +4680,7 @@
        "titulo": null,
        "itens": [
         {
-         "titulo": "Use os apps das etapas 4 e 5",
+         "titulo": "Use os apps das missões 4 e 5",
          "texto": "o RAG e o agente que você já fez são os dois sistemas operados aqui."
         },
         {
@@ -4931,7 +4696,7 @@
          "texto": "cada pedido carrega um ID, a versão do prompt e a do modelo."
         },
         {
-         "titulo": "O conjunto de avaliação da etapa 7 como régua",
+         "titulo": "O conjunto de avaliação da missão 7 como régua",
          "texto": "a medida fixa de toda mudança daqui para frente."
         }
        ]
@@ -5009,7 +4774,7 @@
        "itens": [
         {
          "titulo": "A suíte como testes do DeepEval",
-         "texto": "a avaliação da etapa 7 vira teste automático num executor de testes comum."
+         "texto": "a avaliação da missão 7 vira teste automático num executor de testes comum."
         },
         {
          "titulo": "Métricas de RAG e de agente",
@@ -5061,7 +4826,7 @@
        "titulo": "Validando entrada e saída",
        "itens": [
         {
-         "titulo": "As ameaças da etapa 8 viram checagens",
+         "titulo": "As ameaças da missão 8 viram checagens",
          "texto": "rodam em todo pedido, antes e depois do modelo."
         },
         {
@@ -5302,7 +5067,7 @@
         },
         {
          "titulo": "Falha volta para a suíte",
-         "texto": "falhas achadas nos traces e no feedback viram casos novos na avaliação da etapa 7."
+         "texto": "falhas achadas nos traces e no feedback viram casos novos na avaliação da missão 7."
         }
        ]
       }
@@ -5358,7 +5123,7 @@
        "itens": [
         {
          "titulo": "Um app, o ciclo inteiro",
-         "texto": "o agente da etapa 5 ou o RAG da etapa 4 passando por tudo desta etapa."
+         "texto": "o agente da missão 5 ou o RAG da missão 4 passando por tudo desta missão."
         },
         {
          "titulo": "Prompts versionados e execuções rastreadas",
@@ -5396,7 +5161,7 @@
     }
    ],
    "sessoes": 23,
-   "pre": "Etapas 0, 4, 5, 7 e 8",
+   "pre": "Missões 0, 4, 5, 7 e 8",
    "resumo": "Levar para produção o RAG e o agente que você já fez: versionados, avaliados a cada mudança, protegidos, em container, publicados na AWS e monitorados, e continuar melhorando quando chegarem usuários de verdade.",
    "peso": {
     "entrevista": {
@@ -5408,20 +5173,12 @@
      "porque": "Monitoramento, versões, controle de custo e publicação segura tomam boa parte do trabalho quando o produto tem usuários reais."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-5.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M10.1"
-   },
    "demo": [
     "Você versiona prompts e avalia a cada mudança.",
     "Põe o app em container e publica na AWS com CI/CD.",
     "Monitora e volta atrás quando algo quebra."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada tópico com os arquivos reais (Dockerfile, workflow do GitHub Actions), uma pergunta por tópico e um exercício de publicar o seu app."
-   },
+   "resultado_do_tutor": "Explicação de cada tópico com os arquivos reais (Dockerfile, workflow do GitHub Actions), uma pergunta por tópico e um exercício de publicar o seu app.",
    "faz_por_voce": [
     "Leva o seu RAG e o seu agente para produção.",
     "Ensina a operar depois que chegam usuários."
@@ -5430,7 +5187,7 @@
     "Não paga a nuvem: a AWS cobra pelo uso depois do nível grátis."
    ],
    "precisa": {
-    "antes": "Etapas 0, 4, 5, 7 e 8",
+    "antes": "Missões 0, 4, 5, 7 e 8",
     "custo": "Créditos grátis da AWS para conta nova; depois, pelo uso (crie um alerta de gasto antes)"
    },
    "primeiros_testes": [
@@ -5440,25 +5197,13 @@
    "boas_praticas": [
     "Alerta de gasto na AWS antes de publicar.",
     "Desligue o que não usa no fim do estudo."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e11",
    "numero": 11,
    "titulo": "Plataformas gerenciadas de IA",
-   "fase": 5,
+   "ilha": 5,
    "modulos": [
     {
      "id": "M11.1",
@@ -5613,7 +5358,7 @@
          "texto": "o que a plataforma registra, por quanto tempo, quem vê e se os seus dados podem melhorar um modelo."
         },
         {
-         "titulo": "Ligando com a etapa 8",
+         "titulo": "Ligando com a missão 8",
          "texto": "retenção, exclusão e terceiros processando dados já apareceram lá como requisitos."
         },
         {
@@ -5817,11 +5562,11 @@
         },
         {
          "titulo": "Busca gerenciada × a sua",
-         "texto": "compare com a que você fez na etapa 4 em controle do chunking, ajuste da busca, profundidade da avaliação e custo no tamanho do seu acervo."
+         "texto": "compare com a que você fez na missão 4 em controle do chunking, ajuste da busca, profundidade da avaliação e custo no tamanho do seu acervo."
         },
         {
          "titulo": "Agentes e fluxos gerenciados",
-         "texto": "o que assumem sobre ferramentas, memória e orquestração, comparado com os agentes da etapa 5."
+         "texto": "o que assumem sobre ferramentas, memória e orquestração, comparado com os agentes da missão 5."
         }
        ]
       },
@@ -5834,7 +5579,7 @@
         },
         {
          "titulo": "Avaliação gerenciada",
-         "texto": "as métricas dela respondem às perguntas da sua suíte da etapa 7?"
+         "texto": "as métricas dela respondem às perguntas da sua suíte da missão 7?"
         },
         {
          "titulo": "Fine-tuning e destilação gerenciados",
@@ -5966,7 +5711,7 @@
     }
    ],
    "sessoes": 18,
-   "pre": "Etapa 9 · Desenho de sistemas de IA e Etapa 10 · LLMOps",
+   "pre": "Missão 9 · Desenho de sistemas de IA e Missão 10 · LLMOps",
    "resumo": "Publicar um app de IA nas plataformas que as empresas compram de fato (a plataforma gerenciada de uma nuvem, um provedor de modelos abertos ou um roteador que junta vários) e saber o que entregar para a plataforma e o que manter com você.",
    "peso": {
     "entrevista": {
@@ -5978,20 +5723,12 @@
      "porque": "Muitas vezes é exigido, porque as empresas rodam IA dentro da nuvem que já usam, por regra interna. A plataforma específica você aprende no dia a dia."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-5.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M11.1"
-   },
    "demo": [
     "Você compara Bedrock, Vertex AI e Azure AI Foundry.",
     "Decide o que entregar à plataforma e o que manter com você.",
     "Publica um app numa plataforma gerenciada."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada plataforma com um exemplo de uso, uma pergunta por tópico e um exercício de escolher a plataforma para um caso."
-   },
+   "resultado_do_tutor": "Explicação de cada plataforma com um exemplo de uso, uma pergunta por tópico e um exercício de escolher a plataforma para um caso.",
    "faz_por_voce": [
     "Ensina as plataformas que as empresas compram.",
     "Ajuda a decidir fazer ou comprar."
@@ -6000,7 +5737,7 @@
     "Não escolhe a nuvem por você: a decisão depende do cliente."
    ],
    "precisa": {
-    "antes": "Etapa 9 · Desenho de sistemas de IA e Etapa 10 · LLMOps",
+    "antes": "Missão 9 · Desenho de sistemas de IA e Missão 10 · LLMOps",
     "custo": "Créditos grátis das nuvens para começar; depois, pelo uso"
    },
    "primeiros_testes": [
@@ -6010,25 +5747,13 @@
    "boas_praticas": [
     "Alerta de gasto em toda conta de nuvem.",
     "Evite prender o app num recurso que só uma plataforma tem."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e12",
    "numero": 12,
    "titulo": "Multimodal: além do texto",
-   "fase": 6,
+   "ilha": 6,
    "modulos": [
     {
      "id": "M12.1",
@@ -6359,7 +6084,7 @@
         },
         {
          "titulo": "Quem falou o quê (diarização)",
-         "texto": "uma etapa separada, que falha do jeito dela."
+         "texto": "um passo separado, que falha do jeito dele."
         },
         {
          "titulo": "Taxa de erro de palavras na prática",
@@ -6504,7 +6229,7 @@
         },
         {
          "titulo": "Buscar atravessando modalidades",
-         "texto": "imagem com uma frase, texto com uma imagem, usando a mesma busca vetorial da etapa 4."
+         "texto": "imagem com uma frase, texto com uma imagem, usando a mesma busca vetorial da missão 4."
         },
         {
          "titulo": "Busca cruzada × legendar e depois buscar",
@@ -6715,7 +6440,7 @@
     }
    ],
    "sessoes": 20,
-   "pre": "Etapas 1, 2 e 4",
+   "pre": "Missões 1, 2 e 4",
    "resumo": "Entender como os modelos lidam com imagem, áudio e vídeo, por que falham de um jeito diferente dos modelos de texto e como escolher e usar o modelo certo quando a tarefa deixa de ser só texto.",
    "peso": {
     "entrevista": {
@@ -6727,20 +6452,12 @@
      "porque": "Muito importante em algumas áreas (documentos, voz, visão) e desnecessário em muitas outras."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-6.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M12.1"
-   },
    "demo": [
     "Você vê como imagem, áudio e vídeo viram token.",
     "Usa visão em documentos e voz em tempo real.",
     "Publica um app que lê imagem ou fala."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada modalidade com um exemplo em código, uma pergunta por tópico e um exercício de app multimodal."
-   },
+   "resultado_do_tutor": "Explicação de cada modalidade com um exemplo em código, uma pergunta por tópico e um exercício de app multimodal.",
    "faz_por_voce": [
     "Ensina a usar modelo quando a tarefa não é só texto.",
     "Mostra onde cada modalidade falha."
@@ -6749,7 +6466,7 @@
     "Não ensina edição de vídeo: o foco é o modelo."
    ],
    "precisa": {
-    "antes": "Etapas 1, 2 e 4",
+    "antes": "Missões 1, 2 e 4",
     "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso (imagem e áudio custam mais que texto)"
    },
    "primeiros_testes": [
@@ -6759,25 +6476,13 @@
    "boas_praticas": [
     "Confira o que o modelo leu da imagem antes de usar.",
     "Avise quando a voz é de IA."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e13",
    "numero": 13,
    "titulo": "Fine-tuning",
-   "fase": 6,
+   "ilha": 6,
    "modulos": [
     {
      "id": "M13.1",
@@ -7126,7 +6831,7 @@
         },
         {
          "titulo": "Mesmo teste, mesmo juiz",
-         "texto": "todo candidato no mesmo teste guardado, com a avaliação da etapa 7, as mesmas métricas e o mesmo juiz."
+         "texto": "todo candidato no mesmo teste guardado, com a avaliação da missão 7, as mesmas métricas e o mesmo juiz."
         },
         {
          "titulo": "Além de uma nota só",
@@ -7275,7 +6980,7 @@
     }
    ],
    "sessoes": 16,
-   "pre": "Etapas 1, 7 e 11",
+   "pre": "Missões 1, 7 e 11",
    "resumo": "Ajustar um modelo só quando prompt, busca e orquestração esgotaram de forma medida, e provar com números de avaliação que o ajuste valeu o custo de dados, treino e operação.",
    "peso": {
     "entrevista": {
@@ -7287,20 +6992,12 @@
      "porque": "Quase nunca é preciso. Um prompt melhor, uma busca melhor ou outro modelo costumam resolver mais barato. Quem faz isso, em geral, são times especializados."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-6.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M13.1"
-   },
    "demo": [
     "Você prova que prompt e busca não bastam.",
     "Prepara os dados e treina um LoRA.",
     "Mede se o ajuste venceu o melhor prompt."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Explicação de cada técnica com o código de treino, uma pergunta por tópico e um exercício de ajustar e avaliar um modelo pequeno."
-   },
+   "resultado_do_tutor": "Explicação de cada técnica com o código de treino, uma pergunta por tópico e um exercício de ajustar e avaliar um modelo pequeno.",
    "faz_por_voce": [
     "Ensina a ajustar modelo só quando vale a pena.",
     "Mostra como provar o ganho com número."
@@ -7309,7 +7006,7 @@
     "Não começa por aqui: primeiro prompt, busca e orquestração."
    ],
    "precisa": {
-    "antes": "Etapas 1, 7 e 11",
+    "antes": "Missões 1, 7 e 11",
     "custo": "R$ 0 com GPU grátis do Google Colab para modelos pequenos; GPU paga para maiores"
    },
    "primeiros_testes": [
@@ -7319,25 +7016,13 @@
    "boas_praticas": [
     "Dados limpos valem mais que dados demais.",
     "Guarde a versão dos dados de cada treino."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e14",
    "numero": 14,
-   "titulo": "Projetos de portfólio",
-   "fase": 6,
+   "titulo": "Projetos para mostrar",
+   "ilha": 6,
    "modulos": [
     {
      "id": "M14.1",
@@ -7349,12 +7034,12 @@
        "titulo": null,
        "itens": [
         {
-         "titulo": "Junte a etapa 4 com FastAPI",
+         "titulo": "Junte a missão 4 com FastAPI",
          "texto": "um RAG com back-end de verdade, não um notebook."
         },
         {
          "titulo": "Avaliação da busca incluída",
-         "texto": "um conjunto de perguntas com gabarito e as métricas da etapa 7 rodando junto."
+         "texto": "um conjunto de perguntas com gabarito e as métricas da missão 7 rodando junto."
         },
         {
          "titulo": "Publicado na internet",
@@ -7408,7 +7093,7 @@
         },
         {
          "titulo": "Gestão de estado",
-         "texto": "o plano, as fontes e o rascunho guardados no estado do grafo, como na etapa 5."
+         "texto": "o plano, as fontes e o rascunho guardados no estado do grafo, como na missão 5."
         },
         {
          "titulo": "Relatório com fontes",
@@ -7458,7 +7143,7 @@
        "itens": [
         {
          "titulo": "Conte a história de operação",
-         "texto": "roteamento entre modelos, plano B, teto de custo e tracing, como na etapa 10."
+         "texto": "roteamento entre modelos, plano B, teto de custo e tracing, como na missão 10."
         },
         {
          "titulo": "Números à mostra",
@@ -7485,7 +7170,7 @@
        "itens": [
         {
          "titulo": "Um agente de voz em tempo real ou um pipeline de visão",
-         "texto": "como os da etapa 12."
+         "texto": "como os da missão 12."
         },
         {
          "titulo": "Entradas reais",
@@ -7504,38 +7189,42 @@
     {
      "id": "M14.7",
      "tipo": "modulo",
-     "titulo": "Portfólio e posicionamento",
+     "titulo": "Do projeto ao primeiro cliente",
      "sessoes": 1,
      "grupos": [
       {
        "titulo": null,
        "itens": [
         {
-         "titulo": "Escreva cada projeto",
-         "texto": "problema, decisões, números e o que deu errado."
+         "titulo": "Escolha o projeto e quem tem esse problema",
+         "texto": "um dos projetos desta missão e o tipo de empresa que perde tempo com ele hoje. A plataforma de perguntas sobre documentos e o agente de triagem servem a quem tem tarefa repetitiva (atendimento, cadastro, relatórios, seleção); o servidor MCP, a quem quer a IA mexendo na agenda, no CRM ou nas tarefas."
         },
         {
-         "titulo": "Publique no GitHub",
-         "texto": "README claro, para outra pessoa rodar sem a sua ajuda."
+         "titulo": "Monte a oferta e o preço",
+         "texto": "use as faixas de Negócios com IA. Sistema sob medida feito por freelancer: R$ 4.000 a 10.000 (Freela Sem Crise, 2026). Implantação de agente numa empresa: R$ 8.000 a 25.000, mais R$ 800 a 2.500 por mês de operação (DVW, 22/05/2026). Escreva numa frase o que a empresa recebe e o preço."
         },
         {
-         "titulo": "Grave as demonstrações",
-         "texto": "um vídeo curto de cada projeto funcionando."
+         "titulo": "Configure a skill de prospecção do @mongarde_",
+         "texto": "clone matheusmongarde/skill-prospeccao, copie a pasta skills/ para a pasta de skills do seu agente (Claude Code ou o Antigravity, grátis) e preencha o bloco da skill 06-lista-negra-e-governanca com a sua oferta, o ticket, os canais, o nicho, a região bloqueada e o teto por dia."
         },
         {
-         "titulo": "Apresente o trabalho",
-         "texto": "um texto curto por projeto para currículo, LinkedIn e conversas."
+         "titulo": "Faça as 10 primeiras abordagens",
+         "texto": "antes de cada uma, o dossiê de 5 minutos da skill 02. A primeira mensagem abre conversa com um fato público da empresa, sem link, sem preço e sem oferta (skill 01). Toda mensagem passa por você antes de sair. No WhatsApp, 1 a 3 contatos novos por hora, das 8h às 20h. Disse não ou pediu para sair: lista negra em todos os canais."
+        },
+        {
+         "titulo": "Revise o que travou e ajuste",
+         "texto": "depois das 10, leia o histórico e ache o gargalo: ninguém respondeu à abertura, travaram no preço ou sumiram depois da demonstração? Faça a análise de cada perda com o checklist da skill 06, reescreva na própria skill a abertura ou a pergunta que não funcionou e rode a próxima leva."
         }
        ]
       }
      ],
-     "resultado": "De 3 a 5 projetos públicos, documentados e com demonstração, prontos para abrir portas.",
-     "como_saber": "De 3 a 5 projetos públicos, documentados e com demonstração, prontos para abrir portas."
+     "resultado": "Um dos seus projetos virou oferta com preço de mercado, com as 10 primeiras abordagens feitas e a skill ajustada pelo que travou.",
+     "como_saber": "Um dos seus projetos virou oferta com preço de mercado, com as 10 primeiras abordagens feitas e a skill ajustada pelo que travou."
     }
    ],
    "sessoes": 16,
-   "pre": "Etapas 4, 5, 10 e 12",
-   "resumo": "Prova, não conceito. Projetos de portfólio que juntam as etapas anteriores. Publique de 3 a 5, abertos.",
+   "pre": "Missões 4, 5, 10 e 12",
+   "resumo": "Prova, não conceito. Projetos que juntam as missões anteriores. Publique de 3 a 5, abertos, e leve um deles ao primeiro cliente.",
    "peso": {
     "entrevista": {
      "nota": 10,
@@ -7543,32 +7232,24 @@
     },
     "trabalho": {
      "nota": 6,
-     "porque": "Construir de ponta a ponta dá o instinto que o trabalho pede, mas depois de contratado o trabalho real toma o lugar do portfólio."
+     "porque": "Construir de ponta a ponta dá o instinto que o trabalho pede, mas depois de contratado o trabalho real toma o lugar dos projetos de estudo."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-6.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M14.1"
-   },
    "demo": [
-    "Você escolhe de 3 a 5 projetos que juntam as etapas.",
+    "Você escolhe de 3 a 5 projetos que juntam as missões.",
     "Constrói, avalia e publica cada um, aberto.",
-    "Escreve o portfólio e o posicionamento."
+    "Leva um deles ao primeiro cliente, com oferta e preço."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Ajuda para planejar cada projeto, uma pergunta por decisão de arquitetura e a revisão do README e da demonstração."
-   },
+   "resultado_do_tutor": "Ajuda para planejar cada projeto, uma pergunta por decisão de arquitetura e a revisão do README e da demonstração.",
    "faz_por_voce": [
-    "Converte o que você estudou em prova.",
-    "Deixa o portfólio pronto para a vaga."
+    "Converte o que você estudou em projetos que funcionam.",
+    "Deixa um projeto pronto para mostrar a um cliente ou numa vaga."
    ],
    "nao_faz": [
     "Não ensina conceito novo: junta o que veio antes."
    ],
    "precisa": {
-    "antes": "Etapas 4, 5, 10 e 12",
+    "antes": "Missões 4, 5, 10 e 12",
     "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso; hospedagem grátis"
    },
    "primeiros_testes": [
@@ -7578,25 +7259,13 @@
    "boas_praticas": [
     "Projeto pequeno e terminado vale mais que grande e parado.",
     "README com o problema, a decisão e o número."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   },
   {
    "id": "e15",
    "numero": 15,
    "titulo": "Preparação para entrevista",
-   "fase": 7,
+   "ilha": 7,
    "modulos": [
     {
      "id": "M15.1",
@@ -7671,7 +7340,7 @@
          "texto": "treine essa pergunta de depuração, que cai muito."
         },
         {
-         "titulo": "Achar a etapa que falhou",
+         "titulo": "Achar o passo que falhou",
          "texto": "ingestão, busca, geração, dado que mudou, modelo que mudou ou infraestrutura."
         }
        ]
@@ -7691,7 +7360,7 @@
        "itens": [
         {
          "titulo": "Um agente para uma tarefa de negócio",
-         "texto": "com planejamento, ferramentas, memória e várias etapas."
+         "texto": "com planejamento, ferramentas, memória e vários passos."
         },
         {
          "titulo": "Fluxo fixo ou agente autônomo",
@@ -7878,7 +7547,7 @@
     {
      "id": "M15.8",
      "tipo": "modulo",
-     "titulo": "Defendendo projetos e portfólio",
+     "titulo": "Defendendo os seus projetos",
      "sessoes": 2,
      "grupos": [
       {
@@ -7976,7 +7645,7 @@
         },
         {
          "titulo": "Rodada 3, defesa de projeto",
-         "texto": "apresente um projeto grande do seu portfólio e aguente perguntas cada vez mais fundas sobre arquitetura, alternativas, custo, falhas, avaliação e escala."
+         "texto": "apresente um projeto grande dos que você publicou na missão 14 e aguente perguntas cada vez mais fundas sobre arquitetura, alternativas, custo, falhas, avaliação e escala."
         }
        ]
       }
@@ -7986,8 +7655,8 @@
     }
    ],
    "sessoes": 16,
-   "pre": "Etapa 14 · Projetos de portfólio",
-   "resumo": "Converter tudo o que você aprendeu em desempenho de entrevista. Esta etapa não ensina conceito de novo: treina perguntas de cenário, desenho de sistemas, casos de depuração, trocas e a defesa de decisões reais de engenharia sob pressão.",
+   "pre": "Missão 14 · Projetos para mostrar",
+   "resumo": "Converter tudo o que você aprendeu em desempenho de entrevista. Esta missão não ensina conceito de novo: treina perguntas de cenário, desenho de sistemas, casos de depuração, trocas e a defesa de decisões reais de engenharia sob pressão.",
    "peso": {
     "entrevista": {
      "nota": 9,
@@ -7998,20 +7667,12 @@
      "porque": "Não tem uso direto no trabalho, a não ser quando você for entrevistar alguém."
     }
    },
-   "capa": "assets/midia/capas/engenharia/fase-7.webp",
-   "acao": {
-    "rotulo": "Começar o módulo 1",
-    "modulo": "M15.1"
-   },
    "demo": [
     "Você treina perguntas de cenário e de desenho de sistemas.",
     "Defende os seus projetos sob pressão.",
     "Faz uma rodada completa de entrevista simulada."
    ],
-   "prompt_pronto": {
-    "modelo": "prompt_tutor",
-    "resultado_esperado": "Uma entrevista simulada, uma pergunta por vez, com retorno depois de cada resposta e uma nota no fim."
-   },
+   "resultado_do_tutor": "Uma entrevista simulada, uma pergunta por vez, com retorno depois de cada resposta e uma nota no fim.",
    "faz_por_voce": [
     "Converte o que você sabe em desempenho na entrevista.",
     "Treina a defesa das suas decisões."
@@ -8020,7 +7681,7 @@
     "Não ensina conceito de novo."
    ],
    "precisa": {
-    "antes": "Etapa 14 · Projetos de portfólio",
+    "antes": "Missão 14 · Projetos para mostrar",
     "custo": "R$ 0"
    },
    "primeiros_testes": [
@@ -8030,75 +7691,18 @@
    "boas_praticas": [
     "Responda com caso real e número.",
     "Diga a troca de cada decisão."
-   ],
-   "secoes": [
-    "capa",
-    "acao",
-    "indice",
-    "demo",
-    "prompt_pronto",
-    "faz_por_voce",
-    "precisa",
-    "passo_a_passo",
-    "primeiros_testes",
-    "boas_praticas"
    ]
   }
  ],
  "totais": {
-  "etapas": 16,
+  "estudos": 16,
   "modulos": 151,
   "projetos": 14,
-  "topicos": 1015,
+  "topicos": 1016,
   "sessoes": 286
  },
  "prompt_tutor": {
-  "texto": "Seja meu tutor de engenharia de IA. Estou na etapa \"{etapa}\", módulo \"{modulo}\". Os tópicos são: {topicos}. No fim do módulo eu preciso conseguir: {resultado}. (1) Me explique um tópico por vez, em português simples, com um exemplo curto em Python usando o SDK que eu tenho: [Gemini, OpenAI ou Anthropic]. (2) Depois de cada tópico, me faça 1 pergunta e espere a minha resposta antes de seguir. (3) No fim, me dê 1 exercício prático que prove o resultado e corrija a minha solução. Se eu errar, mostre onde, sem me dar a resposta pronta de primeira.",
-  "como_usar": "A tela troca {etapa}, {modulo}, {topicos} e {resultado} pelos dados do módulo aberto, e o botão copia o prompt pronto."
- },
- "acao": {
-  "rotulo": "Começar pela etapa 0",
-  "etapa": "e00"
- },
- "demo": [
-  "Você começa pela engenharia de software e por como um LLM funciona.",
-  "Constrói busca em documentos, agentes e avaliação, um projeto por etapa.",
-  "Publica, protege e opera em produção, e treina para a entrevista."
- ],
- "prompt_pronto": {
-  "modelo": "prompt_tutor",
-  "resultado_esperado": "O tutor explica cada tópico do módulo com código, faz uma pergunta por tópico e corrige um exercício no fim."
- },
- "faz_por_voce": [
-  "Leva você do código comum a sistemas de IA em produção.",
-  "Diz quanto cada etapa pesa na entrevista e no dia a dia."
- ],
- "nao_faz": [
-  "Não é atalho: é um curso longo, de 286 sessões.",
-  "Não é para quem só quer usar IA no negócio: para isso, os outros mapas."
- ],
- "precisa": {
-  "contas": "Python, Git, uma chave de API (a do Gemini é grátis) e noções de programação a partir da fase 1",
-  "custo": "R$ 0 nas fases 1 a 4 com o Gemini grátis (OpenAI e Anthropic cobram pelo uso); nuvem e GPU pelo uso nas fases 5 e 6"
- },
- "primeiros_testes": [
-  "Termine a etapa 0 e publique o primeiro repositório.",
-  "Use o prompt do tutor no primeiro módulo da etapa 1."
- ],
- "boas_praticas": [
-  "Estude 1 sessão por dia, no mesmo horário.",
-  "Publique o projeto de cada etapa no GitHub: é o seu portfólio."
- ],
- "secoes": [
-  "capa",
-  "acao",
-  "indice",
-  "demo",
-  "prompt_pronto",
-  "faz_por_voce",
-  "precisa",
-  "passo_a_passo",
-  "primeiros_testes",
-  "boas_praticas"
- ]
+  "texto": "Seja meu tutor de engenharia de IA. Estou na missão \"{missao}\", módulo \"{modulo}\". Os tópicos são: {topicos}. No fim do módulo eu preciso conseguir: {resultado}. (1) Me explique um tópico por vez, em português simples, com um exemplo curto em Python usando o SDK que eu tenho: [Gemini, OpenAI ou Anthropic]. (2) Depois de cada tópico, me faça 1 pergunta e espere a minha resposta antes de seguir. (3) No fim, me dê 1 exercício prático que prove o resultado e corrija a minha solução. Se eu errar, mostre onde, sem me dar a resposta pronta de primeira.",
+  "como_usar": "A tela troca {missao}, {modulo}, {topicos} e {resultado} pelos dados do módulo aberto, e o botão copia o prompt pronto."
+ }
 }

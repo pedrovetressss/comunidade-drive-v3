@@ -3,249 +3,80 @@
  "titulo": "Conquistas",
  "intro": "Cada medalha marca algo que você fez de verdade.",
  "regras": [
-  "Não existe ponto nem placar de pontos em lugar nenhum.",
-  "Medalhas e sequência contam só: etapas concluídas, níveis, mapas e fases concluídos e dias seguidos.",
-  "O servidor confere cada medalha antes de gravar: o navegador não consegue se dar medalha.",
-  "Medalha não muda o nível. O nível sobe com etapas concluídas (niveis.json)."
+  "Não existe ponto nem placar em lugar nenhum.",
+  "Medalhas contam ilhas conquistadas, missões concluídas, dias seguidos e temporadas concluídas.",
+  "O servidor confere cada medalha antes de gravar.",
+  "Medalha não muda o nível. O nível sobe com missões concluídas."
  ],
  "grupos": [
   {
-   "id": "niveis",
-   "titulo": "Níveis",
+   "id": "ilhas",
+   "titulo": "Ilhas conquistadas",
    "badges": [
     {
-     "id": "nivel-praticante",
-     "nome": "Praticante",
-     "descricao": "Chegou ao nível 2: a IA já faz parte do seu trabalho toda semana.",
-     "icone": "trending-up",
+     "id": "ilha-1",
+     "nome": "Primeira ilha",
+     "descricao": "Concluiu todas as missões de uma ilha.",
+     "icone": "flag",
      "conta": {
-      "tipo": "nivel",
-      "meta": 2
-     }
-    },
-    {
-     "id": "nivel-profissional",
-     "nome": "Profissional",
-     "descricao": "Chegou ao nível 3: uma tarefa sua roda sozinha com IA.",
-     "icone": "briefcase",
-     "conta": {
-      "tipo": "nivel",
-      "meta": 3
-     }
-    },
-    {
-     "id": "nivel-especialista",
-     "nome": "Especialista",
-     "descricao": "Chegou ao nível 4: outras pessoas usam um sistema de IA que você fez.",
-     "icone": "star",
-     "conta": {
-      "tipo": "nivel",
-      "meta": 4
-     }
-    },
-    {
-     "id": "nivel-referencia",
-     "nome": "Referência",
-     "descricao": "Chegou ao nível 5, o mais alto da comunidade.",
-     "icone": "trophy",
-     "conta": {
-      "tipo": "nivel",
-      "meta": 5
-     }
-    }
-   ]
-  },
-  {
-   "id": "etapas",
-   "titulo": "Etapas",
-   "badges": [
-    {
-     "id": "primeira-etapa",
-     "nome": "Primeiro passo",
-     "descricao": "Concluiu a primeira etapa de um mapa ou do curso.",
-     "icone": "footprints",
-     "conta": {
-      "tipo": "etapas",
+      "tipo": "ilhas",
       "meta": 1
      }
     },
     {
-     "id": "dez-etapas",
-     "nome": "Dez etapas",
-     "descricao": "10 etapas concluídas, nos mapas ou no curso.",
+     "id": "ilhas-5",
+     "nome": "Cinco ilhas",
+     "descricao": "5 ilhas conquistadas, em qualquer jornada.",
+     "icone": "map",
+     "conta": {
+      "tipo": "ilhas",
+      "meta": 5
+     }
+    },
+    {
+     "id": "ilhas-10",
+     "nome": "Dez ilhas",
+     "descricao": "10 ilhas conquistadas, em qualquer jornada.",
+     "icone": "mountain",
+     "conta": {
+      "tipo": "ilhas",
+      "meta": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "missoes",
+   "titulo": "Missões",
+   "badges": [
+    {
+     "id": "missoes-10",
+     "nome": "Dez missões",
+     "descricao": "10 missões concluídas.",
      "icone": "list-checks",
      "conta": {
-      "tipo": "etapas",
+      "tipo": "missoes",
       "meta": 10
      }
     },
     {
-     "id": "trinta-etapas",
-     "nome": "Trinta etapas",
-     "descricao": "30 etapas concluídas, nos mapas ou no curso.",
-     "icone": "mountain",
+     "id": "missoes-25",
+     "nome": "Vinte e cinco missões",
+     "descricao": "25 missões concluídas.",
+     "icone": "list-checks",
      "conta": {
-      "tipo": "etapas",
-      "meta": 30
-     }
-    }
-   ]
-  },
-  {
-   "id": "mapas",
-   "titulo": "Mapas concluídos",
-   "badges": [
-    {
-     "id": "mapa-comece-aqui",
-     "nome": "Primeira peça",
-     "descricao": "Terminou o Comece aqui.",
-     "icone": "puzzle",
-     "conta": {
-      "tipo": "mapa",
-      "mapa": "comece-aqui"
+      "tipo": "missoes",
+      "meta": 25
      }
     },
     {
-     "id": "mapa-vender-mais",
-     "nome": "Página no ar",
-     "descricao": "Terminou o mapa Vender mais.",
-     "icone": "magnet",
+     "id": "missoes-50",
+     "nome": "Cinquenta missões",
+     "descricao": "50 missões concluídas.",
+     "icone": "trophy",
      "conta": {
-      "tipo": "mapa",
-      "mapa": "vender-mais"
-     }
-    },
-    {
-     "id": "mapa-atendimento-automatico",
-     "nome": "Atende sozinho",
-     "descricao": "Terminou o mapa Atendimento e rotina no automático.",
-     "icone": "message-circle",
-     "conta": {
-      "tipo": "mapa",
-      "mapa": "atendimento-automatico"
-     }
-    },
-    {
-     "id": "mapa-conteudo-que-traz-cliente",
-     "nome": "Fábrica de posts",
-     "descricao": "Terminou o mapa Conteúdo que traz cliente.",
-     "icone": "layout-grid",
-     "conta": {
-      "tipo": "mapa",
-      "mapa": "conteudo-que-traz-cliente"
-     }
-    },
-    {
-     "id": "mapa-primeiro-dinheiro",
-     "nome": "Primeiro Pix",
-     "descricao": "Terminou o mapa Primeiro dinheiro com IA.",
-     "icone": "badge-dollar-sign",
-     "conta": {
-      "tipo": "mapa",
-      "mapa": "primeiro-dinheiro"
-     }
-    },
-    {
-     "id": "mapa-seu-software",
-     "nome": "App no ar",
-     "descricao": "Terminou o mapa Seu software com IA.",
-     "icone": "app-window",
-     "conta": {
-      "tipo": "mapa",
-      "mapa": "seu-software"
-     }
-    }
-   ]
-  },
-  {
-   "id": "engenharia",
-   "titulo": "Curso de Engenharia de IA",
-   "badges": [
-    {
-     "id": "engenharia-fase-1",
-     "nome": "Fundamentos de engenharia",
-     "descricao": "Concluiu a fase 1 do Mapa de Engenharia de IA: Fundamentos.",
-     "icone": "cpu",
-     "conta": {
-      "tipo": "fase_engenharia",
-      "fase": 1
-     }
-    },
-    {
-     "id": "engenharia-fase-2",
-     "nome": "Busca em documentos",
-     "descricao": "Concluiu a fase 2 do Mapa de Engenharia de IA: Busca em documentos.",
-     "icone": "search",
-     "conta": {
-      "tipo": "fase_engenharia",
-      "fase": 2
-     }
-    },
-    {
-     "id": "engenharia-fase-3",
-     "nome": "Agentes",
-     "descricao": "Concluiu a fase 3 do Mapa de Engenharia de IA: Agentes.",
-     "icone": "cog",
-     "conta": {
-      "tipo": "fase_engenharia",
-      "fase": 3
-     }
-    },
-    {
-     "id": "engenharia-fase-4",
-     "nome": "Avaliação e segurança",
-     "descricao": "Concluiu a fase 4 do Mapa de Engenharia de IA: Avaliação e segurança.",
-     "icone": "gauge",
-     "conta": {
-      "tipo": "fase_engenharia",
-      "fase": 4
-     }
-    },
-    {
-     "id": "engenharia-fase-5",
-     "nome": "Em produção",
-     "descricao": "Concluiu a fase 5 do Mapa de Engenharia de IA: Produção.",
-     "icone": "package",
-     "conta": {
-      "tipo": "fase_engenharia",
-      "fase": 5
-     }
-    },
-    {
-     "id": "engenharia-fase-6",
-     "nome": "Fronteira e projetos",
-     "descricao": "Concluiu a fase 6 do Mapa de Engenharia de IA: Fronteira e projetos.",
-     "icone": "layers",
-     "conta": {
-      "tipo": "fase_engenharia",
-      "fase": 6
-     }
-    },
-    {
-     "id": "engenharia-fase-7",
-     "nome": "Pronto para a entrevista",
-     "descricao": "Concluiu a fase 7 do Mapa de Engenharia de IA: Entrevista e carreira. (opcional)",
-     "icone": "user-check",
-     "conta": {
-      "tipo": "fase_engenharia",
-      "fase": 7
-     }
-    },
-    {
-     "id": "engenharia-completa",
-     "nome": "Engenharia de IA completa",
-     "descricao": "Concluiu as fases 1 a 6 do Mapa de Engenharia de IA (a 7 é opcional): o curso completo, com certificado.",
-     "icone": "graduation-cap",
-     "conta": {
-      "tipo": "fases_engenharia",
-      "fases": [
-       1,
-       2,
-       3,
-       4,
-       5,
-       6
-      ]
+      "tipo": "missoes",
+      "meta": 50
      }
     }
    ]
@@ -255,26 +86,49 @@
    "titulo": "Dias seguidos",
    "badges": [
     {
-     "id": "semana-em-chamas",
-     "nome": "Semana em chamas",
-     "descricao": "7 dias seguidos.",
+     "id": "dias-3",
+     "nome": "Três dias",
+     "descricao": "3 dias seguidos com pelo menos 1 missão.",
+     "icone": "flame",
+     "conta": {
+      "tipo": "melhor_sequencia",
+      "meta": 3
+     }
+    },
+    {
+     "id": "dias-7",
+     "nome": "Uma semana",
+     "descricao": "7 dias seguidos com pelo menos 1 missão.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
       "meta": 7
-     },
-     "id_v2": "semana-em-chamas"
+     }
     },
     {
-     "id": "mes-de-ferro",
-     "nome": "Mês de ferro",
-     "descricao": "30 dias seguidos.",
-     "icone": "shield",
+     "id": "dias-30",
+     "nome": "Um mês",
+     "descricao": "30 dias seguidos com pelo menos 1 missão.",
+     "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
       "meta": 30
-     },
-     "id_v2": "mes-de-ferro"
+     }
+    }
+   ]
+  },
+  {
+   "id": "temporada",
+   "titulo": "Temporada",
+   "badges": [
+    {
+     "id": "temporada",
+     "nome": "Temporada concluída",
+     "descricao": "Todas as missões da jornada de uma temporada.",
+     "icone": "trophy",
+     "conta": {
+      "tipo": "temporada"
+     }
     }
    ]
   }
@@ -286,7 +140,7 @@
  },
  "sequencia": {
   "rotulo": "{n} dias seguidos",
-  "conta_o_dia": "O dia conta quando você conclui uma etapa, um guia ou um projeto.",
+  "conta_o_dia": "O dia conta quando você conclui uma missão, um guia ou um projeto.",
   "escudo": {
    "nome": "Escudo",
    "regra": "7 dias seguidos valem 1 escudo (até 2). Se faltar um dia, ele cobre.",
@@ -295,19 +149,35 @@
    "icone": "shield"
   },
   "nao_muda_nivel": "Não muda o seu nível.",
-  "servidor": "Reaproveita a função registrar_dia() e as colunas streak, melhor_streak, ultimo_dia_streak e escudos da v2."
+  "servidor": "Reaproveita a função registrar_dia() e as colunas streak, melhor_streak, ultimo_dia_streak e escudos da v2.",
+  "premios": [
+   {
+    "dias": 3,
+    "premio": "ia",
+    "titulo": "+1 criação por dia na IA",
+    "texto": "enquanto a sequência durar"
+   },
+   {
+    "dias": 7,
+    "premio": "bau:dias-7",
+    "titulo": "1 baú",
+    "texto": "escolha 1 conteúdo Pro e fique com ele"
+   },
+   {
+    "dias": 30,
+    "premio": "pro:dias-30",
+    "titulo": "3 dias de Pro",
+    "texto": "tudo aberto, a partir do dia em que você resgatar"
+   }
+  ]
  },
  "onde_aparece": {
   "menu": "Grupo Você › Conquistas (#/conquistas).",
-  "inicio": "Sequência pequena com o escudo, e a próxima badge mais perto (ex.: 'Falta 1 etapa para Dez etapas').",
-  "seu_nivel": "Atalho 'Ver conquistas' e as badges do nível atual.",
+  "inicio": "Sequência pequena com o escudo, e a próxima medalha mais perto (ex.: 'Falta 1 missão para Dez missões').",
+  "seu_nivel": "Atalho 'Ver conquistas' com as medalhas que você já tem.",
   "ao_ganhar": "Aviso curto no canto, com o ícone da badge e a frase da descrição."
  },
  "migracao_v2": {
-  "manter": [
-   "semana-em-chamas",
-   "mes-de-ferro"
-  ],
-  "regra": "Badges da v2 continuam na tabela badges (a v1 e a v2 seguem lendo). A tela da v3 mostra só os ids desta lista; das antigas, só as de sequência, que têm o mesmo id e a mesma regra."
+  "regra": "Os ids antigos viram os novos na migração: dez-etapas → missoes-10, semana-em-chamas → dias-7, mes-de-ferro → dias-30."
  }
 }

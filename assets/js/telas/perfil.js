@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612080404';
-import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612080404';
-import * as C from '../conta.js?v=202612080404';
-import * as D from '../dados.js?v=202612080404';
-import { render } from '../app.js?v=202612080404';
-import { linhaNivel } from './nivel.js?v=202612080404';
+import { MARCA } from '../marca.js?v=202612081429';
+import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612081429';
+import * as C from '../conta.js?v=202612081429';
+import * as D from '../dados.js?v=202612081429';
+import { render } from '../app.js?v=202612081429';
+import { linhaNivel } from './nivel.js?v=202612081429';
 import './planos.js'; // botão do pacote de prompts
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -15,10 +15,12 @@ export async function perfil() {
   const p = C.E.perfil || {};
   const vis = C.visitante();
   const email = C.E.usuario?.email || '';
+  const L = await linhaNivel();
   return {
     titulo: 'Perfil',
     classe: 'estreito',
-    html: `<header class="cab"><h1>Perfil</h1><p>${vis ? 'Você está explorando sem conta. Crie a sua para não perder o que já fez.' : 'Seus dados, o tema, a senha e o plano.'}</p></header>
+    html: `<header class="cab"><h1>Perfil</h1><p>${vis ? 'Você está explorando sem conta. Crie a sua para não perder o que já fez.' : 'Seus dados, o tema, a senha e o plano.'}</p>
+        <p><a class="btn fantasma" href="#/nivel">${ic('trending-up')}${esc(L.atual.nome)} · nível ${L.n}</a></p></header>
       ${C.admin() ? `<p class="card pad">${ic('key-round', 'p')} <b>Conta de administrador.</b> Tudo liberado e sem limite. O nível real começa no 1, como o de todo mundo; use "Ver como" no topo para simular outro.</p>` : ''}
       ${vis ? `<section class="secao card pad"><h2>Criar a sua conta</h2><p class="mudo">O que você fez até aqui continua na conta nova.</p>
         <form id="f-conta" novalidate style="display:grid;gap:14px;margin-top:12px">
@@ -39,13 +41,12 @@ export async function perfil() {
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Plano</h2>
         ${C.pro() ? `<p>${C.admin() ? 'Administrador: tudo liberado.' : `<span class="selo-pro">PRO</span> Seu Pro está ligado.`}</p>
           <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de nível</a></div>`
-        : `<p>Free · ${C.saldo()} de ${C.E.acessos.limite || 3} conteúdos para abrir hoje.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
+        : `<p>Free · a ilha 1 de cada jornada sem limite; guias e projetos 1 vez por dia cada.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Seu plano de estudo</h2>
         <p class="mudo">${p.onboarding_ok ? 'Você já respondeu as 5 perguntas. Refaça se o seu objetivo mudou.' : 'Responda as 5 perguntas para ter o seu plano.'}</p>
         <div class="acoes"><a class="btn" href="#/quiz${p.onboarding_ok ? '/refazer' : ''}">${ic('repeat')}${p.onboarding_ok ? 'Refazer as 5 perguntas' : 'Responder as 5 perguntas'}</a></div></section>
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Ajuda</h2>
-        <div class="acoes"><a class="btn fantasma" href="${MARCA.whatsapp}" target="_blank" rel="noopener">${ic('message-circle')}Suporte no WhatsApp</a>
-        <a class="btn fantasma" href="${MARCA.diagnostico}" target="_blank" rel="noopener">${ic('external-link')}Diagnóstico gratuito</a></div></section>
+        <div class="acoes"><a class="btn fantasma" href="${MARCA.whatsapp}" target="_blank" rel="noopener">${ic('message-circle')}Suporte no WhatsApp</a></div></section>
       <section class="secao"><button class="btn fantasma" id="sair">${ic('log-out')}Sair da conta</button></section>`,
     montar: (el) => {
       el.addEventListener('click', (e) => {
@@ -90,9 +91,10 @@ export async function voce() {
     titulo: 'Você',
     html: `<header class="cab"><h1>${esc(nome)}</h1><p>Nível ${L.n} · ${esc(L.atual.nome)} · ${esc(L.txt)}</p></header>
       <div style="display:grid;gap:10px">
-        ${item('#/nivel', 'trending-up', 'Seu nível', 'Seu mapa das fases, os 5 níveis e o certificado')}
+        ${item('#/criadores', 'lock', 'Criadores', 'Em breve')}
+        ${item('#/nivel', 'trending-up', 'Seu nível', 'Os 5 títulos, suas medalhas e o certificado')}
         ${item('#/conquistas', 'trophy', 'Conquistas', 'Medalhas e dias seguidos')}
-        ${C.pro() ? '' : item('#/planos', 'credit-card', 'Planos', `Hoje: ${C.saldo()} de ${C.E.acessos.limite || 3} para abrir`)}
+        ${C.pro() ? '' : item('#/planos', 'credit-card', 'Planos', 'O que o Pro libera')}
         ${item('#/perfil', 'user', 'Perfil', 'Dados, tema, senha e plano')}
       </div>`,
   };
@@ -107,13 +109,15 @@ export async function comoFunciona() {
     html: `<header class="cab"><h1>Como funciona</h1>
         <p>A ${esc(MARCA.nome)} ensina você a usar IA no seu trabalho e no seu negócio, com o passo a passo pronto.</p></header>
       <section class="secao"><h2>Como ela ajuda</h2>
-        <p class="mudo">Cada etapa termina com algo pronto para usar: uma página de vendas no ar, um assistente respondendo no WhatsApp, um mês de posts planejado.</p></section>
+        <p class="mudo">Cada missão termina com algo pronto para usar: uma página de vendas no ar, um assistente respondendo no WhatsApp, um mês de posts planejado.</p></section>
       <section class="secao"><h2>Como usar, em 3 passos</h2><ol style="display:grid;gap:10px;list-style:none;padding:0;margin-top:12px">
-        ${passo(1, 'Abra o seu próximo passo', 'Mapas mostra a sua próxima etapa. Nunca usou IA? Comece pelo Claude do 0 ao Avançado.')}
+        ${passo(1, 'Escolha uma jornada', 'Jornada mostra a sua próxima missão. Nunca usou IA? Comece pelo Claude do 0 ao Avançado.')}
         ${passo(2, 'Siga o passo a passo', 'Copie o prompt pronto, cole na IA e confira o resultado.')}
-        ${passo(3, 'Clique em "Deu certo"', 'A etapa fica marcada e conta para o seu nível.')}</ol></section>
-      <section class="secao"><h2>Os níveis</h2>
-        <p class="mudo">Você sobe concluindo etapas; cada nível abre fases novas do Mapa de Engenharia. No Pro, todas as fases abrem na hora.</p></section>
+        ${passo(3, 'Clique em "Deu certo"', 'A missão fica marcada e conta para o seu nível.')}</ol></section>
+      <section class="secao"><h2>Ilhas, baús e sequência</h2>
+        <p class="mudo">Cada jornada tem ilhas. Concluiu todas as missões de uma ilha, você a conquista e abre um baú: escolhe um conteúdo Pro que fica liberado para sempre.</p>
+        <p class="mudo">Faça pelo menos 1 missão por dia para não perder a sequência. Todo mês tem uma temporada nova, com o assunto de IA do momento.</p>
+        <p class="mudo">Seu título no perfil sobe com 4, 7, 12 e 20 missões concluídas.</p></section>
       <div class="acoes" style="margin-top:24px"><a class="btn acao" href="#/inicio">Ver o meu próximo passo${ic('arrow-right')}</a><a class="btn fantasma" href="#/nivel">Ver seu nível</a></div>`,
   };
 }
@@ -128,7 +132,7 @@ export async function creditos() {
         <h3>Projetos prontos</h3><p>Código aberto de terceiros. Cada um mantém a licença e o aviso de copyright do autor:</p>
         <ul>${p.itens.map((x) => `<li>${esc(x.detalhes_tecnicos?.codinome || x.slug)} · ${esc(x.detalhes_tecnicos?.autor || '')} · licença ${esc(x.detalhes_tecnicos?.licenca || 'ver o repositório')} · <a href="${esc(x.detalhes_tecnicos?.repositorio || '#')}" target="_blank" rel="noopener">GitHub</a></li>`).join('')}</ul>
         <h3>Biblioteca</h3><p>${b.itens.length} ferramentas abertas, cada uma com o link do repositório e a licença na própria página.</p>
-        <h3>Mapa de Engenharia de IA</h3><p>Baseado no AI Engineering Roadmap da CampusX, adaptado para o português.</p>
+        <h3>Engenharia de IA</h3><p>Baseado no AI Engineering Roadmap da CampusX, adaptado para o português.</p>
         <h3>Ícones e fontes</h3><p>Ícones Lucide (licença ISC). Fontes Bricolage Grotesque e DM Sans (SIL Open Font License), servidas pelo Google Fonts.</p>
         <h3>Imagens</h3><p>Capas geradas para a ${MARCA.nome}. Prints de projetos e ferramentas vêm dos próprios repositórios.</p>
       </section>`,

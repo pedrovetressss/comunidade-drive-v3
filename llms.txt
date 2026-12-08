@@ -1,0 +1,72 @@
+# Comunidade DRIVE
+
+> Comunidade gratuita para aprender IA na prática: ganhar dinheiro com ela, vender mais e criar automações, programas e apps. O conteúdo é organizado em jornadas; cada jornada tem ilhas de missões, e cada missão termina com um resultado concreto. A ilha 1 de cada jornada é grátis; o Pro abre todas.
+
+Entrar: https://pedrovetressss.github.io/comunidade-drive-v3/app/#/cadastro
+
+## Jornadas
+- [Crie seu JARVIS](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/jarvis/): Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO de graça. 9 missões.
+- [Monte sua página de vendas](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/pagina-de-vendas/): Crie a página que faz o cliente chamar no WhatsApp ou comprar, testada no celular até a nota 100. 9 missões.
+- [Aprenda a gerar carrosséis automáticos com IA](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/carrosseis/): Monte um time de IA que pesquisa o que bombou, escreve na sua voz e prepara os carrosséis toda manhã: você só aprova. 8 missões.
+- [Monte sua equipe de IA que trabalha por você](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/openbot/): Monte no OpenBot uma equipe de bots que fazem tarefas por você, com sua aprovação, e rodam sozinhos todo dia. 11 missões.
+- [Crie vídeos e animações com Claude](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/): Crie com o Claude animações em vídeo, um mascote 3D da sua marca e a edição dos seus Reels, sem After Effects. 10 missões.
+- [Venda sites para negócios locais](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/venda-sites-locais/): Ache no Google Maps os negócios da sua cidade sem site, mande uma prévia pronta com o nome de cada um pelo WhatsApp e receba no Pix. 11 missões.
+- [Ponha uma IA para atender seu WhatsApp](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/atendimento-whatsapp/): Ponha uma IA respondendo o WhatsApp do seu negócio, com funil, cobrança Pix e agenda, usando o ZapFlow, que é grátis e roda no seu computador. 7 missões.
+- [Crie e analise seus anúncios com IA](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/anuncios-com-ia/): Conecte o Claude à sua conta da Meta para ler e ajustar campanhas, e crie anúncios estáticos e vídeos de pessoa falando com IA. 9 missões.
+- [Monte um grupo de ofertas que roda sozinho](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/grupo-de-ofertas/): Um robô no seu computador acha ofertas, troca o link pelo seu de afiliado e posta no seu grupo de WhatsApp; depois, anúncios na Meta enchem o grupo. 7 missões.
+- [Crie seu app de celular](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-app/): Crie um app de celular com IA, sem programar, e publique no Google Play e na App Store 8 missões.
+- [Crie seu jogo](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-jogo/): Crie um jogo de navegador com IA, teste com um robô e mande o link para qualquer pessoa jogar no celular ou no computador. 4 missões.
+- [Claude do 0 ao Avançado](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/): Use o Claude numa tarefa real do seu trabalho e chegue a um Claude Code com regras, travas, plugins e um time que testa e revisa. 13 missões.
+- [Vire engenheiro de IA](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/engenharia-de-ia/): Aprenda a criar assistentes e agentes de IA que funcionam de verdade 23 missões.
+
+## Missões grátis
+- [Converse por voz com o seu JARVIS](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/jarvis/1/): você fala no microfone e ele responde em voz, no seu computador (Crie seu JARVIS)
+- [Faça o JARVIS saber quem você é](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/jarvis/2/): ele responde sabendo seu trabalho, rotina e jeito (Crie seu JARVIS)
+- [Abra o JARVIS como aplicativo](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/jarvis/3/): o JARVIS abre por um ícone, sem terminal (Crie seu JARVIS)
+- [Prove que ele não age sem você](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/jarvis/4/): teste em que ele pede sua aprovação antes de apagar ou enviar (Crie seu JARVIS)
+- [Sua pergunta de todo dia num atalho](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/jarvis/5/): 1 atalho que traz a resposta que você pede todo dia (Crie seu JARVIS)
+- [Escreva a ficha da sua página](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/pagina-de-vendas/1/): nicho, quem compra, a ação que conta como venda e a prova real, numa ficha (Monte sua página de vendas)
+- [Diga o que você vende numa frase](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/pagina-de-vendas/2/): a frase do topo aprovada (Monte sua página de vendas)
+- [Monte a estrutura com a cara do seu nicho](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/pagina-de-vendas/3/): esqueleto da página com elementos do seu nicho, sem 3 cards iguais (Monte sua página de vendas)
+- [Descubra o que bombou no seu tema em 30 dias](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/carrosseis/1/): relatório da Last30Days com Reddit, X, YouTube e TikTok (Aprenda a gerar carrosséis automáticos com IA)
+- [Ache os posts que bombaram dos concorrentes](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/carrosseis/2/): lista dos posts fora da curva e o que os comentários pedem (Aprenda a gerar carrosséis automáticos com IA)
+- [Feche o plano de conteúdo da semana](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/carrosseis/3/): os temas e ângulos da semana definidos pelas marketing skills (Aprenda a gerar carrosséis automáticos com IA)
+- [Escreva o carrossel com a sua voz](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/carrosseis/4/): texto do carrossel com gancho, na voz da sua marca (Aprenda a gerar carrosséis automáticos com IA)
+- [Receba a primeira tarefa feita por um bot seu](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/openbot/1/): bot criado por prompt entregando uma tarefa da fila (Monte sua equipe de IA que trabalha por você)
+- [Rode sua equipe sem pagar nada](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/openbot/2/): bots rodando com modelo grátis do OpenCode (Monte sua equipe de IA que trabalha por você)
+- [Veja um bot usar o navegador por você](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/openbot/3/): bot pesquisando ou preenchendo num site pelo navegador embutido (Monte sua equipe de IA que trabalha por você)
+- [Gere seu primeiro loop animado](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/1/): animação rodando no navegador a partir do prompt inicial (Crie vídeos e animações com Claude)
+- [Renderize o MP4 sem travar](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/2/): vídeo MP4 quadro a quadro, conferido sem congelamento (Crie vídeos e animações com Claude)
+- [Exporte pronto para o X e o Reels](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/3/): arquivo no formato certo para postar (Crie vídeos e animações com Claude)
+- [Faça o vídeo da sua marca](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/4/): um loop com a sua marca, trocando o bloco da marca no prompt pronto (Crie vídeos e animações com Claude)
+- [Ache negócios sem site na sua cidade](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/venda-sites-locais/1/): lista de negócios sem site do Google Maps no Garimpo (Venda sites para negócios locais)
+- [Gere uma prévia com o nome de cada negócio](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/venda-sites-locais/2/): site de prévia com nome, telefone e endereço de cada um (Venda sites para negócios locais)
+- [Coloque as prévias no ar](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/venda-sites-locais/3/): link de cada prévia no Cloudflare Pages (Venda sites para negócios locais)
+- [Mande a primeira abordagem](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/venda-sites-locais/4/): primeira mensagem enviada pelo WhatsApp; a prévia vai quando o negócio responder (Venda sites para negócios locais)
+- [Veja a IA respondendo no seu WhatsApp](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/atendimento-whatsapp/1/): resposta da IA numa conversa de teste (Ponha uma IA para atender seu WhatsApp)
+- [Atenda fora do horário](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/atendimento-whatsapp/2/): resposta automática à noite e no fim de semana (Ponha uma IA para atender seu WhatsApp)
+- [Responda boas-vindas e perguntas comuns](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/atendimento-whatsapp/3/): boas-vindas e respostas por palavra-chave (Ponha uma IA para atender seu WhatsApp)
+- [Pergunte ao Claude como vão seus anúncios](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/anuncios-com-ia/1/): relatório da sua conta da Meta Ads respondido no Claude (Crie e analise seus anúncios com IA)
+- [Ache o anúncio que gasta e não vende](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/anuncios-com-ia/2/): lista dos anúncios com gasto alto e resultado baixo (Crie e analise seus anúncios com IA)
+- [Ajuste a campanha pelo Claude com seu ok](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/anuncios-com-ia/3/): orçamento ou status alterado depois da sua aprovação (Crie e analise seus anúncios com IA)
+- [Poste a primeira oferta com o seu link](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/grupo-de-ofertas/1/): oferta com seu link de afiliado no grupo de teste (Monte um grupo de ofertas que roda sozinho)
+- [Puxe ofertas de canais do Telegram](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/grupo-de-ofertas/2/): ofertas de canais do Telegram entrando sem login (Monte um grupo de ofertas que roda sozinho)
+- [Deixe postando sozinho sem tomar ban](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/grupo-de-ofertas/3/): postagem automática com a trava anti-ban (Monte um grupo de ofertas que roda sozinho)
+- [Abra seu app no seu celular](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-app/1/): app criado pelo Claude abrindo no Expo Go (Crie seu app de celular)
+- [Escolha uma foto da galeria no app](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-app/2/): app com abas e botão que abre a galeria (Crie seu app de celular)
+- [Arraste figurinhas na foto](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-app/3/): figurinhas que você arrasta e dobra de tamanho com dois toques (Crie seu app de celular)
+- [Salve a criação na galeria](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-app/4/): imagem salva na galeria do celular (Crie seu app de celular)
+- [Jogue seu jogo no navegador](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-jogo/1/): jogo rodando em localhost (Crie seu jogo)
+- [Deixe um robô testar o jogo](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-jogo/2/): teste em que um robô joga e acha o que quebra (Crie seu jogo)
+- [Peça uma mudança e jogue de novo](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-jogo/3/): fase, personagem ou regra nova feita pelo Claude (Crie seu jogo)
+- [Publique e mande o link](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-jogo/4/): jogo publicado no phaser.io (Crie seu jogo)
+- [Tenha a primeira resposta útil sobre o seu trabalho](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/1/): 1 tarefa sua resolvida no Claude (Claude do 0 ao Avançado)
+- [Peça ao Claude Code um arquivo na sua pasta](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/2/): arquivo criado pelo Claude Code no seu computador (Claude do 0 ao Avançado)
+- [Crie o CLAUDE.md do seu projeto](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/3/): arquivo com as regras do projeto que o Claude lê sempre (Claude do 0 ao Avançado)
+- [Reescreva um pedido seu com contexto e exemplo](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/4/): o mesmo pedido com resposta melhor, lado a lado (Claude do 0 ao Avançado)
+- [Faça o Claude dizer 'não sei'](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/5/): resposta que admite o que não sabe em vez de inventar (Claude do 0 ao Avançado)
+- [Escreva o SPEC.md antes de construir](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/6/): SPEC.md da sua ideia, feito em conversa com o Claude (Claude do 0 ao Avançado)
+- [Entregue um serviço REST sem IA](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/engenharia-de-ia/1/): API rodando com README que outra pessoa roda (Vire engenheiro de IA)
+- [Compare respostas com temperatura 0 e 1](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/engenharia-de-ia/2/): 5 respostas comparadas e a diferença explicada (Vire engenheiro de IA)
+- [Monte um assistente com streaming e ferramentas](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/engenharia-de-ia/3/): assistente que responde aos poucos e usa ferramentas (Vire engenheiro de IA)
+- [Otimize um prompt de verdade](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/engenharia-de-ia/4/): 2 versões medidas em 20 exemplos (Vire engenheiro de IA)

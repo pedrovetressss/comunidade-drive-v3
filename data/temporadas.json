@@ -1,0 +1,46 @@
+{
+ "premios": {
+  "gratis": [
+   {
+    "id": "ia",
+    "meta": 2,
+    "titulo": "+1 criação por dia na IA",
+    "texto": "até o fim da temporada"
+   },
+   {
+    "id": "pro",
+    "meta": "ilha",
+    "titulo": "3 dias de Pro",
+    "texto": "ao conquistar a ilha grátis da temporada"
+   },
+   {
+    "id": "bau",
+    "meta": 5,
+    "titulo": "1 baú",
+    "texto": "escolha 1 conteúdo Pro e fique com ele"
+   }
+  ],
+  "pro": [
+   {
+    "id": "ilhas",
+    "titulo": "As ilhas Pro da temporada",
+    "texto": "todas as missões abertas"
+   },
+   {
+    "id": "pacote",
+    "titulo": "O pacote da temporada",
+    "texto": "todos os prompts e comandos da jornada num arquivo"
+   }
+  ]
+ },
+ "temporadas": [
+  {
+   "id": "2026-12",
+   "titulo": "Vídeo e motion com IA",
+   "jornada": "video-e-motion",
+   "inicio": "2026-12-08",
+   "fim": "2027-01-07",
+   "fonte": "17 salvos do X desde meados de novembro (escolha do Pedro em 08/12)"
+  }
+ ]
+}

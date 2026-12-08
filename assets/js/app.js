@@ -1,24 +1,24 @@
 // Área do membro da v3: shell, rotas e travas (login, primeiro acesso).
-import { MARCA, marcaHTML } from './marca.js?v=202612080404';
-import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome, v640, selo } from './ui.js?v=202612080404';
-import * as C from './conta.js?v=202612080404';
-import * as D from './dados.js?v=202612080404';
-import { evento } from './uso.js?v=202612080404';
+import { MARCA, marcaHTML } from './marca.js?v=202612081429';
+import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome } from './ui.js?v=202612081429';
+import * as C from './conta.js?v=202612081429';
+import * as D from './dados.js?v=202612081429';
+import { evento } from './uso.js?v=202612081429';
 // topo.js usa telas que importam este arquivo: carregar sob demanda evita o ciclo na abertura
-const atualizarTopo = () => import('./topo.js?v=202612080404').then((m) => m.atualizarTopo());
+const atualizarTopo = () => import('./topo.js?v=202612081429').then((m) => m.atualizarTopo());
 
 aplicarTema();
 
 // ---------- Menu (ARQUITETURA 3.2): Início + 3 grupos. Ajustes 3 (1.4): entra "Salvos" e "Como funciona" vai para o fim ----------
 const MENU = [
   // Ajustes 3 (3.5): "IA DRIVE-ON" logo abaixo do Início, o lugar de destaque que a Parte 2 deixou medido
-  { grupo: null, itens: [{ id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' }, { id: 'ia', rota: '#/ia', nome: 'IA DRIVE-ON', icone: 'sparkles', classe: 'menu-ia' }] },
+  { grupo: null, itens: [{ id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' }, { id: 'ia', rota: '#/ia', nome: 'IA DRIVE-ON', icone: 'sparkles', classe: 'menu-ia' }, { id: 'criadores', rota: '#/criadores', nome: 'Criadores', icone: 'lock', classe: 'menu-cri' }] },
   { grupo: 'estudar', itens: [
-    { id: 'mapas', rota: '#/mapas', nome: 'Mapas', icone: 'map' },
+    { id: 'jornada', rota: '#/jornada', nome: 'Jornada', icone: 'map' },
     { id: '1-minuto', rota: '#/1-minuto', nome: 'Aprenda em 1 min', icone: 'timer' },
   ] },
   { grupo: 'pôr em prática', itens: [
-    { id: 'renda', rota: '#/renda', nome: 'Renda com IA', icone: 'wallet' },
+    { id: 'negocios', rota: '#/negocios', nome: 'Negócios com IA', icone: 'wallet' },
     { id: 'projetos', rota: '#/projetos', nome: 'Projetos prontos', icone: 'package' },
     { id: 'guias', rota: '#/guias', nome: 'Guias', icone: 'book-open' },
     { id: 'biblioteca', rota: '#/biblioteca', nome: 'Biblioteca', icone: 'library' },
@@ -33,47 +33,64 @@ const MENU = [
 const ABAS = [
   { id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' },
   { id: 'ia', rota: '#/ia', nome: 'IA', icone: 'sparkles' },
-  { id: 'mapas', rota: '#/mapas', nome: 'Mapas', icone: 'map', tambem: ['1-minuto', 'engenharia'] },
+  { id: 'jornada', rota: '#/jornada', nome: 'Jornada', icone: 'map', tambem: ['1-minuto'] },
   { id: 'projetos', rota: '#/projetos', nome: 'Projetos', icone: 'package', tambem: ['guias', 'biblioteca'] },
-  { id: 'renda', rota: '#/renda', nome: 'Renda', icone: 'wallet' },
+  { id: 'negocios', rota: '#/negocios', nome: 'Negócios', icone: 'wallet' },
   { id: 'salvos', rota: '#/salvos', nome: 'Salvos', icone: 'bookmark' },
-  { id: 'voce', rota: '#/voce', nome: 'Você', icone: 'user', tambem: ['nivel', 'conquistas', 'planos', 'perfil', 'certificado', 'como-funciona'] },
+  { id: 'voce', rota: '#/voce', nome: 'Você', icone: 'user', tambem: ['nivel', 'conquistas', 'planos', 'perfil', 'certificado', 'como-funciona', 'criadores'] },
 ];
 
 // ---------- Rotas ----------
+// Guias que viraram jornada: o link antigo leva para a 1ª missão da ilha
+const GUIA_VIROU = { 'jarvis-gratis-stack': 'jarvis/1', 'segundo-cerebro-claude-obsidian': 'jarvis/6', 'time-social-media-agentes': 'carrosseis/1', 'motion-com-ia-vocabulario': 'video-e-motion/1', 'trafego-pago-grupo-de-ofertas': 'grupo-de-ofertas/4', 'kit-inicial-claude-code': 'claude-do-zero/7', 'hooks-claude-code': 'claude-do-zero/7', 'time-de-agentes-programacao': 'claude-do-zero/11' };
+// Projetos que viraram jornada: o card leva para a jornada
+// Guias cortados na 1.2 (sem fonte): o link antigo leva para a lista
+const GUIA_SAIU = ['automatizar-qualquer-processo', 'clonar-ferramenta-com-ia', 'designer-de-ia-orientado-por-dados', 'diagnostico-empresa-7-blocos', 'entender-codigo-herdado', 'seo-geo-equipe-de-agentes'];
+const PROJETO_VIROU = { chicote: 'pagina-de-vendas/1', garimpo: 'venda-sites-locais/1', zapflow: 'atendimento-whatsapp/1', 'pega-oferta': 'grupo-de-ofertas/1', pagecraft: 'venda-sites-locais/7' };
+// Mapas antigos que viraram outra jornada (o mesmo de-para do schema-v3-jornadas-migracao.sql): o link antigo abre a jornada nova
+const JORNADA_VIROU = { 'comece-aqui': 'jarvis', 'do-zero': 'claude-do-zero', 'vender-mais': 'pagina-de-vendas', 'atendimento-automatico': 'atendimento-whatsapp',
+  'conteudo-que-traz-cliente': 'carrosseis', 'primeiro-dinheiro': 'venda-sites-locais', 'seu-software': 'crie-seu-app' };
 const ROTAS = [
-  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612080404').then((m) => m.inicio())],
-  [/^#\/mapas$/, () => import('./telas/mapas.js?v=202612080404').then((m) => m.lista())],
-  [/^#\/mapas\/engenharia-de-ia$/, () => { location.replace('#/engenharia'); return null; }],
-  [/^#\/mapas\/([\w-]+)$/, (id) => import('./telas/mapas.js?v=202612080404').then((m) => m.mapa(id))],
-  [/^#\/mapas\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/mapas.js?v=202612080404').then((m) => m.etapa(id, Number(n)))],
-  [/^#\/engenharia$/, () => import('./telas/engenharia.js?v=202612080404').then((m) => m.mapa())],
-  [/^#\/engenharia\/(e\d\d)$/, (id) => import('./telas/engenharia.js?v=202612080404').then((m) => m.etapa(id))],
-  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612080404').then((m) => m.aprenda(i))],
-  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612080404').then((m) => m.projetos())],
-  [/^#\/projetos\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612080404').then((m) => m.projeto(s))],
-  [/^#\/guias$/, () => import('./telas/conteudos.js?v=202612080404').then((m) => m.guias())],
-  [/^#\/guias\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612080404').then((m) => m.guia(s))],
-  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612080404').then((m) => m.biblioteca())],
-  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612080404').then((m) => m.ferramenta(s))],
-  [/^#\/renda$/, () => import('./telas/renda.js?v=202612080404').then((m) => m.lista())],
-  [/^#\/renda\/([\w-]+)$/, (id) => import('./telas/renda.js?v=202612080404').then((m) => m.modelo(id))],
-  [/^#\/ganhar-dinheiro(\/[\w-]+)?$/, (sub) => { location.replace(`#/renda${sub || ''}`); return null; }],
-  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612080404').then((m) => m.nivel())],
-  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612080404').then((m) => m.certificado())],
-  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612080404').then((m) => m.certificadoEngenharia())],
-  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612080404').then((m) => m.conquistas())],
-  [/^#\/planos$/, () => import('./telas/planos.js?v=202612080404').then((m) => m.planos())],
-  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612080404').then((m) => m.bemVindoPro())],
-  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612080404').then((m) => m.perfil())],
-  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612080404').then((m) => m.voce())],
-  [/^#\/como-funciona$/, () => import('./telas/perfil.js?v=202612080404').then((m) => m.comoFunciona())],
-  [/^#\/salvos$/, () => import('./telas/salvos.js?v=202612080404').then((m) => m.salvos())],
-  [/^#\/ia$/, () => import('./telas/ia.js?v=202612080404').then((m) => m.chat())],
-  [/^#\/ia\/pagina$/, () => import('./telas/ia.js?v=202612080404').then((m) => m.pagina())],
-  [/^#\/ia\/posts$/, () => import('./telas/ia.js?v=202612080404').then((m) => m.posts())],
-  [/^#\/ia\/motion$/, () => import('./telas/ia.js?v=202612080404').then((m) => m.motion())], // Parte 3C
-  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612080404').then((m) => m.creditos())],
+  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612081429').then((m) => m.inicio())],
+  // Links antigos: #/mapas virou #/jornada (parte 3.3); mapa que virou outra jornada abre a jornada nova
+  [/^#\/(?:mapas|jornada)\/(comece-aqui|do-zero|vender-mais|atendimento-automatico|conteudo-que-traz-cliente|primeiro-dinheiro|seu-software)(?:\/\d+)?$/, (id) => { location.replace(`#/jornada/${JORNADA_VIROU[id]}`); return null; }],
+  [/^#\/mapas(\/[\w/-]+)?$/, (sub) => { location.replace(`#/jornada${sub || ''}`); return null; }],
+  [/^#\/jornada$/, () => import('./telas/jornada.js?v=202612081429').then((m) => m.lista())],
+  [/^#\/jornada\/([\w-]+)$/, (id) => import('./telas/jornada.js?v=202612081429').then((m) => m.pagina(id))],
+  [/^#\/jornada\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/jornada.js?v=202612081429').then((m) => m.missao(id, Number(n)))],
+  // O curso de Engenharia virou a jornada engenharia-de-ia (parte 3.3)
+  [/^#\/engenharia(?:\/(e\d\d))?$/, async (estudo) => {
+    const j = await D.jornada('engenharia-de-ia');
+    const m = estudo && D.missoesDe(j).find((x) => x.estudo === estudo);
+    location.replace(`#/jornada/engenharia-de-ia${m ? `/${m.numero}` : ''}`); return null;
+  }],
+  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612081429').then((m) => m.aprenda(i))],
+  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612081429').then((m) => m.projetos())],
+  [/^#\/projetos\/([\w-]+)$/, (s) => PROJETO_VIROU[s] ? (location.replace(`#/jornada/${PROJETO_VIROU[s]}`), null) : import('./telas/conteudos.js?v=202612081429').then((m) => m.projeto(s))],
+  [/^#\/guias$/, () => import('./telas/conteudos.js?v=202612081429').then((m) => m.guias())],
+  [/^#\/guias\/([\w-]+)$/, (s) => s === 'chefe-de-gabinete-ia' ? (location.replace('#/guias/grok-bot'), null) : GUIA_VIROU[s] ? (location.replace(`#/jornada/${GUIA_VIROU[s]}`), null) : GUIA_SAIU.includes(s) ? (location.replace('#/guias'), null) : import('./telas/conteudos.js?v=202612081429').then((m) => m.guia(s))],
+  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612081429').then((m) => m.biblioteca())],
+  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612081429').then((m) => m.ferramenta(s))],
+  [/^#\/negocios$/, () => import('./telas/negocios.js?v=202612081429').then((m) => m.lista())],
+  [/^#\/negocios\/([\w-]+)$/, (id) => import('./telas/negocios.js?v=202612081429').then((m) => m.modelo(id))],
+  [/^#\/(?:renda|ganhar-dinheiro)(\/[\w-]+)?$/, (sub) => { location.replace(`#/negocios${sub || ''}`); return null; }], // nomes antigos
+  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612081429').then((m) => m.nivel())],
+  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612081429').then((m) => m.certificado())],
+  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612081429').then((m) => m.certificadoEngenharia())],
+  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612081429').then((m) => m.conquistas())],
+  [/^#\/planos$/, () => import('./telas/planos.js?v=202612081429').then((m) => m.planos())],
+  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612081429').then((m) => m.bemVindoPro())],
+  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612081429').then((m) => m.perfil())],
+  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612081429').then((m) => m.voce())],
+  [/^#\/como-funciona$/, () => import('./telas/perfil.js?v=202612081429').then((m) => m.comoFunciona())],
+  [/^#\/salvos$/, () => import('./telas/salvos.js?v=202612081429').then((m) => m.salvos())],
+  [/^#\/ia$/, () => import('./telas/ia.js?v=202612081429').then((m) => m.chat())],
+  [/^#\/ia\/pagina$/, () => import('./telas/ia.js?v=202612081429').then((m) => m.pagina())],
+  [/^#\/ia\/posts$/, () => import('./telas/ia.js?v=202612081429').then((m) => m.posts())],
+  [/^#\/ia\/motion$/, () => import('./telas/ia.js?v=202612081429').then((m) => m.motion())], // Parte 3C
+  [/^#\/ia\/carrossel$/, () => import('./telas/ia.js?v=202612081429').then((m) => m.carrossel())], // parte 3.5
+  [/^#\/criadores$/, () => import('./telas/criadores.js?v=202612081429').then((m) => m.criadores())],
+  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612081429').then((m) => m.creditos())],
 ];
 const TELAS_SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz)/;
 const TELAS_ABERTAS = /^#\/(entrar|cadastro|esqueci)$/;
@@ -81,8 +98,7 @@ const TELAS_ABERTAS = /^#\/(entrar|cadastro|esqueci)$/;
 let recuperando = new URLSearchParams(location.search).has('recuperar');
 
 function secaoAtiva(hash) {
-  const id = (hash.match(/^#\/([\w-]+)/) || [])[1] || 'inicio';
-  return id === 'engenharia' ? 'mapas' : id;
+  return (hash.match(/^#\/([\w-]+)/) || [])[1] || 'inicio';
 }
 
 // ---------- Shell ----------
@@ -159,7 +175,6 @@ export const atualizarSaldo = () => { if ($('#saldo-lat')) { $('#saldo-lat').inn
 export const rodape = () => `<footer class="rodape-app">
   <a href="../termos.html">Termos</a><a href="../privacidade.html">Privacidade</a>
   <a href="${MARCA.whatsapp}" target="_blank" rel="noopener">Suporte no WhatsApp</a>
-  <a href="${MARCA.diagnostico}" target="_blank" rel="noopener">Diagnóstico gratuito</a>
   <a href="#/creditos">Créditos</a></footer>`;
 
 // ---------- Depois de concluir: um aviso só, ou a tela de nível novo ----------
@@ -169,51 +184,26 @@ export async function celebrar(r) {
   const [niv, conq] = await Promise.all([D.niveis(), D.conquistas()]);
   const todas = conq.grupos.flatMap((g) => g.badges);
   const novas = (r.badges || []).map((id) => todas.find((b) => b.id === id)).filter(Boolean);
-  // Momento de intenção (Etapa 2.3): subiu de nível ou fechou uma fase → o cartão de sinal vem depois da festa
-  if (r.fase_concluida || r.subiu) import('./sinal.js?v=202612080404').then((m) => m.mostrarSinal('nivel'));
-  if (r.fase_concluida) { await festaFase(r, niv, novas); return; }
+  // Momento de intenção: subiu de nível → o cartão de sinal vem depois da festa
+  if (r.subiu) import('./sinal.js?v=202612081429').then((m) => m.mostrarSinal('nivel'));
+  // Ilha conquistada (parte 3.3): o baú; o cartão de sinal vem como recompensa depois dele
+  if (r.ilha_concluida && await import('./telas/bau.js?v=202612081429').then((m) => m.mostrarBau(r.ilha_concluida))) {
+    for (const b of novas) toast(`Medalha nova: <b>${esc(b.nome)}</b>. ${esc(b.descricao)}`, b.icone);
+    import('./sinal.js?v=202612081429').then((m) => m.mostrarSinal('nivel'));
+    return;
+  }
   if (r.subiu) {
     const n = niv.niveis[r.nivel - 1];
-    const abre = n.abre?.length ? n.abre.join(' · ') : 'O nível mais alto: agora é ensinar e ajudar outras pessoas.';
     modal(`<div class="midia quadro-4x3">${img(n.capa, null, `Nível ${n.n}: ${n.nome}`, { eager: true })}</div>
       <div class="modal-corpo"><span class="rotulo">Nível ${n.n}</span><h2>Você agora é ${esc(n.nome)}</h2>
-      <p class="mudo">${esc(n.frase)}</p><p><b>O que abriu:</b> ${esc(abre)}</p>
+      <p class="mudo">${esc(n.frase)}</p>
       ${novas.length ? `<p class="fraco">${novas.length === 1 ? 'Medalha nova' : 'Medalhas novas'}: ${novas.map((b) => esc(b.nome)).join(', ')}</p>` : ''}
       <div class="acoes"><button class="btn acao" data-fechar>Continuar</button><a class="btn" href="#/nivel" data-fechar>Ver seu nível</a></div></div>`, { classe: 'festa' });
     return;
   }
   for (const b of novas) toast(`Medalha nova: <b>${esc(b.nome)}</b>. ${esc(b.descricao)}`, b.icone);
   if (r.dia?.ganhou_escudo) toast('Você ganhou um escudo: ele cobre um dia perdido da sequência.', 'shield');
-  if (r.mapa_concluido && !novas.length) toast('Mapa concluído. Veja a medalha em Conquistas.', 'flag'); // com medalha nova, o aviso dela já basta
-}
-
-// Fase do Mapa de Engenharia concluída: a ilha acesa, o que abriu e o próximo passo (se subiu de nível, diz aqui também)
-async function festaFase(r, niv, novas) {
-  const eng = await D.engenharia();
-  const f = eng.fases[r.fase_concluida - 1];
-  const prox = eng.fases.slice(f.n).find((x) => x.etapas.some((id) => !C.feito('eng_etapa', id)));
-  const nivelAgora = niv.niveis[(r.nivel || C.nivelReal()) - 1];
-  const aberta = prox && (prox.abre_no_nivel <= (r.nivel || C.nivelReal()) || C.faseAberta(prox));
-  const alvo = prox && niv.niveis[prox.abre_no_nivel - 1];
-  const faltam = alvo ? Math.max(0, alvo.etapas_acumuladas - C.etapasFeitas()) : 0;
-  const cfg = niv.certificado.engenharia;
-  const cursoOk = cfg.fases.every((n) => eng.fases[n - 1].etapas.every((id) => C.feito('eng_etapa', id)));
-  const ilha = f.capa.replace(/\.webp$/, '-ilha.webp');
-  const linhaProx = !prox ? 'Você concluiu todas as fases do Mapa de Engenharia de IA.'
-    : aberta ? `Próxima: <b>fase ${prox.n} · ${esc(prox.nome)}</b>, já aberta para você.`
-      : `Próxima: <b>fase ${prox.n} · ${esc(prox.nome)}</b>. Ela abre agora no Pro, ou quando você for ${esc(alvo.nome)}: faltam ${faltam} ${faltam === 1 ? 'etapa' : 'etapas'}, nos mapas ou no curso.`;
-  const acao = cursoOk ? `<a class="btn acao" href="#/certificado/engenharia" data-fechar>${ic('award')}Ver o certificado do curso</a>`
-    : prox && aberta ? `<a class="btn acao" href="#/engenharia/${prox.etapas[0]}" data-fechar>Começar a fase ${prox.n}${ic('arrow-right')}</a>`
-      : '<button class="btn acao" data-fechar>Continuar</button>';
-  modal(`<div class="festa-fase-arte"><span class="festa-fase-luz" aria-hidden="true"></span>${img(ilha, v640(ilha), `Fase ${f.n}: ${f.nome}`, { eager: true })}
-      ${selo(`Fase ${f.n} concluída · ${f.nome}`, 'festa-fase-selo')}</div>
-    <div class="modal-corpo"><span class="rotulo">Fase ${f.n} de 7 concluída</span><h2>${esc(f.nome)}: feita</h2>
-      <p class="mudo">${f.etapas.length} ${f.etapas.length === 1 ? 'etapa' : 'etapas'} e ${f.sessoes} sessões de estudo. A ilha dela já aparece acesa no seu mapa.</p>
-      ${r.subiu ? `<p>${ic('trending-up', 'p')} <b>Você subiu para o nível ${nivelAgora.n}: ${esc(nivelAgora.nome)}.</b></p>` : ''}
-      <p>${linhaProx}</p>
-      ${cursoOk ? `<p>${ic('award', 'p')} Você concluiu as fases 1 a 6: o <b>Certificado do Mapa de Engenharia de IA</b> já pode ser emitido.</p>` : ''}
-      ${novas.length ? `<p class="fraco">${novas.length === 1 ? 'Medalha nova' : 'Medalhas novas'}: ${novas.map((b) => esc(b.nome)).join(', ')}</p>` : ''}
-      <div class="acoes">${acao}<a class="btn" href="#/nivel" data-fechar>Ver seu nível</a></div></div>`, { classe: 'festa festa-fase' });
+  if (r.jornada_concluida && !novas.length) toast('Jornada concluída. Veja a medalha em Conquistas.', 'flag'); // com medalha nova, o aviso dela já basta
 }
 
 // ---------- Copiar (qualquer botão com data-copiar) ----------
@@ -226,6 +216,26 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
 });
 
+// ---------- Destino (parte 3.1) ----------
+// O card da LP (landing.js) e o link da Cakto gravam aonde a pessoa quer ir; depois de entrar ou criar a conta, ela cai lá.
+// Fica no localStorage por 1 dia: sobrevive à confirmação do e-mail, que abre outra aba.
+const DESTINO = 'drive-destino';
+function guardarDestino(h) { try { localStorage.setItem(DESTINO, JSON.stringify({ h, em: Date.now() })); } catch { /* sem armazenamento */ } }
+function lerDestino() {
+  try { const d = JSON.parse(localStorage.getItem(DESTINO) || 'null'); localStorage.removeItem(DESTINO); return d && Date.now() - d.em < 86400000 && /^#\/[\w/-]+$/.test(d.h) ? d.h : null; } catch { return null; }
+}
+// quem chegou por um destino não cai no quiz nesta aba, nem se recarregar; as perguntas ficam para a próxima visita
+function veioDeCard(sim) { try { if (sim) sessionStorage.setItem('drive-veio-card', '1'); return sessionStorage.getItem('drive-veio-card') === '1'; } catch { return Boolean(sim); } }
+
+// ---------- Voltar (parte 3.1): volta para a tela de onde a pessoa veio; sem tela anterior no app, vai para o pai ----------
+let telaAtual = null; let telaAnterior = null;
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('.fb-voltar');
+  if (!a || !telaAnterior || e.ctrlKey || e.metaKey) return;
+  e.preventDefault();
+  history.back();
+});
+
 // ---------- Render ----------
 let renderId = 0;
 export async function render() {
@@ -236,10 +246,10 @@ export async function render() {
   // trava de login
   if (!C.logado()) {
     // guarda o destino (ex.: #/bem-vindo-pro, vindo da Cakto) para voltar a ele depois de entrar
-    if (!TELAS_ABERTAS.test(hash) && hash !== '#/nova-senha') { if (hash !== '#/inicio') sessionStorage.setItem('drive-destino', hash); location.replace('#/entrar'); return; }
-  } else if (TELAS_ABERTAS.test(hash)) { const d = sessionStorage.getItem('drive-destino'); sessionStorage.removeItem('drive-destino'); location.replace(d || '#/inicio'); return; }
-  // primeiro acesso: as 5 perguntas (com "Pular por agora")
-  if (C.logado() && !recuperando && !C.E.perfil?.onboarding_ok && !C.admin() && !C.lembrado('quiz-depois') && !hash.startsWith('#/quiz') && hash !== '#/bem-vindo-pro') {
+    if (!TELAS_ABERTAS.test(hash) && hash !== '#/nova-senha') { if (hash !== '#/inicio') guardarDestino(hash); location.replace('#/entrar'); return; }
+  } else if (TELAS_ABERTAS.test(hash)) { const d = lerDestino(); if (d) veioDeCard(true); location.replace(d || '#/inicio'); return; }
+  // primeiro acesso: as 5 perguntas (com "Pular por agora"). Quem veio de um card da LP vai direto ao conteúdo (planta 1.5)
+  if (C.logado() && !recuperando && !veioDeCard() && !C.E.perfil?.onboarding_ok && !C.admin() && !C.lembrado('quiz-depois') && !hash.startsWith('#/quiz') && hash !== '#/bem-vindo-pro') {
     location.replace('#/quiz'); return;
   }
   if (TELAS_SEM_SHELL.test(hash)) {
@@ -250,15 +260,18 @@ export async function render() {
     return;
   }
   atualizarShell(hash);
+  // a visita do dia (forbia.js) acaba quando a pessoa sai da tela do conteúdo
+  try { const v = JSON.parse(sessionStorage.getItem('drive-visita') || 'null'); if (v && v.hash !== hash) sessionStorage.removeItem('drive-visita'); } catch { /* sem armazenamento */ }
   const main = $('#conteudo');
   main.innerHTML = '<div class="carregando" role="status"><span class="giro"></span>Carregando</div>';
   const rota = ROTAS.find(([re]) => re.test(hash));
   try {
     const t = rota ? await rota[1](...hash.match(rota[0]).slice(1)) : { html: naoAchou() };
     if (id !== renderId) return;
-    // null = redirecionou (o hash mudou) ou o item não existe (ex.: etapa 4 de um mapa de 3): sem isso ficava "Carregando"
+    // null = redirecionou (o hash mudou) ou o item não existe (ex.: missão 4 de uma jornada de 3): sem isso ficava "Carregando"
     if (!t) { if (location.hash === hash) { main.className = 'conteudo'; main.innerHTML = naoAchou() + rodape(); } return; }
     main.className = `conteudo ${t.classe || ''}`;
+    if (telaAtual !== hash) { telaAnterior = telaAtual; telaAtual = hash; }
     main.innerHTML = subnavMovel(hash) + t.html + rodape();
     document.title = `${t.titulo ? `${t.titulo} · ` : ''}${MARCA.nome}`;
     window.scrollTo(0, 0);
@@ -289,7 +302,7 @@ function checarEntrada(login = false) {
   ultimaMarca = 0; marcarAtividade();
   if (!login && Date.now() - ult < ENTRADA_MS) return;
   evento('sessao', login ? 'login' : 'volta');
-  if (!C.pro()) setTimeout(() => import('./sinal.js?v=202612080404').then((m) => m.mostrarSinal('entrada')), 1200);
+  if (!C.pro()) setTimeout(() => import('./sinal.js?v=202612081429').then((m) => m.mostrarSinal('entrada')), 1200);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checarEntrada(); else { ultimaMarca = 0; marcarAtividade(); } });
 document.addEventListener('pointerdown', marcarAtividade, { passive: true });

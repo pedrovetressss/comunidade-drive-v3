@@ -12,10 +12,10 @@
    "o_que_faz": "Sua recepção chama o cliente na TV, com a voz, sem papel. Você sobe fotos, vídeos e avisos pelo computador e eles aparecem na TV, mesmo se a internet cair.",
    "ganho": "Tira da recepção o trabalho de gritar nome e trocar cartaz. Vende como serviço de instalação para clínicas e lojas.",
    "cenario": "Antes: a recepcionista grita o nome do paciente e troca cartaz de papel na parede. Depois: a TV chama o nome com voz e passa os avisos que você sobe pelo computador.",
-   "renda": {
+   "negocio": {
     "id": "sistema-clinica",
     "nome": "Sistema para clínica",
-    "link": "#/renda/sistema-clinica"
+    "link": "#/negocios/sistema-clinica"
    },
    "quem_usa": [
     "clínica",
@@ -115,14 +115,15 @@
   },
   {
    "slug": "pulse",
+   "pro": true,
    "titulo": "Sistema completo para clínica",
    "o_que_faz": "O paciente marca pelo site e paga o sinal no Pix; a recepção vê o caixa do dia, o médico abre o prontuário e o WhatsApp responde com IA. Roda no seu computador ou servidor, sem mensalidade.",
    "ganho": "Menos falta (sinal no Pix e lembrete) e recuperação de retornos pelo CRM. Vende como sistema para clínicas.",
    "cenario": "Antes: agenda no caderno, paciente que marca e não aparece e retorno esquecido. Depois: o paciente marca pelo site, paga o sinal no Pix e recebe lembrete; o retorno vira tarefa no CRM.",
-   "renda": {
+   "negocio": {
     "id": "sistema-clinica",
     "nome": "Sistema para clínica",
-    "link": "#/renda/sistema-clinica"
+    "link": "#/negocios/sistema-clinica"
    },
    "quem_usa": [
     "clínica particular",
@@ -247,10 +248,10 @@
    "o_que_faz": "Converte o vídeo do imóvel, do carro ou do produto numa página em que o vídeo avança com a rolagem, no estilo das páginas da Apple. Você pede ao Claude Code e ele converte o vídeo, monta a página e testa.",
    "ganho": "Uma página que prende o olho para quem vende imóvel, carro ou produto bonito. Vende como landing premium.",
    "cenario": "Antes: o vídeo do imóvel fica parado num player que ninguém aperta. Depois: o vídeo avança conforme a pessoa rola a página, e ela vê o imóvel inteiro sem clicar em nada.",
-   "renda": {
+   "negocio": {
     "id": "site-negocio-local",
     "nome": "Site para negócio local",
-    "link": "#/renda/site-negocio-local"
+    "link": "#/negocios/site-negocio-local"
    },
    "quem_usa": [
     "imobiliária e corretor",
@@ -360,10 +361,10 @@
    "o_que_faz": "Busca negócios no Google Maps (por exemplo, os que não têm site), gera uma prévia de site para cada um, conversa no WhatsApp, mostra quem abriu a prévia e cobra por link ou Pix.",
    "ganho": "A prospecção do primeiro contato ao pagamento num lugar só, para quem vende site ou serviço para negócio local.",
    "cenario": "Antes: você procura negócio no Maps, copia telefone para planilha e manda a mesma mensagem para todos. Depois: a lista sai pronta, cada negócio recebe uma prévia de site e você vê quem abriu.",
-   "renda": {
+   "negocio": {
     "id": "prospeccao-servico",
     "nome": "Prospecção como serviço",
-    "link": "#/renda/prospeccao-servico"
+    "link": "#/negocios/prospeccao-servico"
    },
    "quem_usa": [
     "agência",
@@ -461,21 +462,22 @@
   },
   {
    "slug": "zapflow",
-   "titulo": "WhatsApp com IA e funil",
-   "o_que_faz": "O cliente manda mensagem e recebe resposta automática ou da IA, a conversa vira um card no funil e você cobra no Pix e marca na agenda, tudo num painel, sem mensalidade.",
-   "ganho": "Nenhum cliente esquecido no WhatsApp e cobrança no mesmo lugar da conversa. Vende como atendente de WhatsApp para negócios.",
-   "cenario": "Antes: cliente esquecido no meio das conversas e cobrança feita em outro app. Depois: cada conversa vira um card no funil, a IA responde o básico e o Pix sai da própria conversa.",
-   "renda": {
+   "titulo": "Atenda, venda e feche contratos pelo WhatsApp com IA",
+   "o_que_faz": "O cliente fala no WhatsApp e a IA responde; a conversa vira card no funil, a proposta aceita vira contrato e o contrato vira processo com prazos. Cada pessoa da equipe abre o sistema no que é dela, e várias empresas ou unidades cabem num painel só, sem mensalidade.",
+   "ganho": "Atendimento, vendas, contratos e equipe no mesmo lugar, sem mensalidade. Vende como central de atendimento e operação para negócios.",
+   "cenario": "Antes: cliente esquecido no WhatsApp, proposta perdida no e-mail e cada funcionário perguntando o que fazer. Depois: a IA responde, a conversa vira card, a proposta aceita vira contrato com prazos e cada pessoa abre o sistema no que é dela.",
+   "negocio": {
     "id": "atendente-whatsapp",
     "nome": "Atendente de WhatsApp com IA",
-    "link": "#/renda/atendente-whatsapp"
+    "link": "#/negocios/atendente-whatsapp"
    },
    "quem_usa": [
     "clínica",
     "loja",
     "prestador de serviço",
     "infoprodutor",
-    "agência"
+    "agência",
+    "empresa com várias unidades"
    ],
    "categoria": "Vendas e prospecção",
    "nivel": "Praticante",
@@ -535,12 +537,14 @@
    "primeiros_testes": [
     "Mande uma mensagem de outro celular e veja a resposta de boas-vindas.",
     "Crie uma regra para a palavra \"preço\", teste, e depois ligue a IA com a sua chave.",
-    "Mova um contato no funil e gere uma cobrança Pix copia e cola."
+    "Mova um contato no funil e gere uma cobrança Pix copia e cola.",
+    "Aceite uma proposta na ficha do cliente e veja ela virar contrato e processo com prazos."
    ],
    "cuidados": [
     "WhatsApp por QR não é oficial: disparo em massa pode bloquear o número. Para produção, use a API oficial; o QR fica para teste ou volume baixo num número secundário.",
     "No Docker, crie a conta de administrador logo depois de subir: até lá, qualquer pessoa que abrir o endereço cria.",
-    "Nunca publique a pasta data/. Na VPS: HTTPS, senha forte e só as portas 443 e SSH abertas."
+    "Nunca publique a pasta data/. Na VPS: HTTPS, senha forte e só as portas 443 e SSH abertas.",
+    "Já usava o ZapFlow? Faça backup da pasta data/ antes de atualizar."
    ],
    "detalhes_tecnicos": {
     "codinome": "ZapFlow",
@@ -548,14 +552,14 @@
     "clone": "git clone https://github.com/matheusmongarde/zapflow.git",
     "stack": "React 19, TypeScript, Vite; Node.js + Express 5; SQLite; Baileys, Meta Cloud API, Google Calendar",
     "linguagem": "JavaScript",
-    "estrelas": 389,
+    "estrelas": 440,
     "autor": "Matheus Mongarde",
     "licenca": "MIT",
-    "atualizado": "2026-12-05",
+    "atualizado": "2026-12-08",
     "demo": null
    },
    "pdf": true,
-   "linha": "A IA responde, nenhum cliente fica esquecido e você cobra no Pix na conversa."
+   "linha": "A IA atende, a proposta vira contrato e cada pessoa da equipe abre o sistema no que é dela."
   },
   {
    "slug": "pega-oferta",
@@ -563,16 +567,16 @@
    "o_que_faz": "Garimpa promoções, troca o link pela sua tag de afiliado e posta no WhatsApp, no Telegram e nas redes, respeitando limite e horário. Mostra de qual grupo veio cada comissão.",
    "ganho": "O trabalho diário de um grupo de ofertas sai das suas mãos. Liga direto ao modelo Grupo de ofertas.",
    "cenario": "Antes: horas por dia caçando promoção, trocando link à mão e postando grupo por grupo. Depois: as ofertas chegam, o link já sai com a sua tag e os posts saem no horário que você marcou.",
-   "renda": {
+   "negocio": {
     "id": "grupo-de-ofertas",
     "nome": "Grupo de ofertas com afiliado",
-    "link": "#/renda/grupo-de-ofertas"
+    "link": "#/negocios/grupo-de-ofertas"
    },
    "quem_usa": [
     "afiliado Amazon, Mercado Livre, Shopee, AliExpress e Awin",
     "dono de grupo ou canal de ofertas"
    ],
-   "categoria": "Afiliados e renda",
+   "categoria": "Afiliados e ofertas",
    "nivel": "Praticante",
    "capa": "assets/midia/projetos/pega-oferta/capa.webp",
    "capa_640": "assets/midia/projetos/pega-oferta/capa-640.webp",
@@ -630,7 +634,7 @@
     {
      "n": 4,
      "titulo": "Teste sem enviar",
-     "acao": "Com o modo teste ligado: Ofertas → Sincronizar agora.",
+     "acao": "Ligue o Modo Simulação (ele vem desligado) e depois clique em Ofertas → Sincronizar agora.",
      "como_saber": "As ofertas entram na Esteira (Chegaram → Na fila → Enviadas) com envio simulado."
     },
     {
@@ -667,14 +671,15 @@
   },
   {
    "slug": "central",
+   "pro": true,
    "titulo": "Equipe de IA cuidando da empresa",
    "o_que_faz": "Sete agentes acham a sua empresa no Google Maps e comparam com os vizinhos, planejam as redes, escrevem mensagens de venda e propostas, avaliam preço e leem os números do mês. Tudo cai numa tela de Decisões: nada sai sem você aprovar.",
    "ganho": "O trabalho de marketing, venda e números da semana pronto para você só decidir. Vende como automação para empresas.",
    "cenario": "Antes: marketing, proposta e números do mês dependem de você sentar e fazer. Depois: os agentes deixam tudo pronto numa tela de decisões e você só aprova ou pede ajuste.",
-   "renda": {
+   "negocio": {
     "id": "automacao-empresas",
     "nome": "Automação para empresas",
-    "link": "#/renda/automacao-empresas"
+    "link": "#/negocios/automacao-empresas"
    },
    "quem_usa": [
     "pequeno negócio que vende pelas redes e pelo WhatsApp",
@@ -789,10 +794,10 @@
    "o_que_faz": "Ensina o seu agente a prospectar por WhatsApp, LinkedIn, e-mail e Direct: pesquisa o cliente, escreve a primeira mensagem sem empurrar venda, responde objeção e faz follow-up, parando no primeiro \"não\".",
    "ganho": "Prospecção diária que você só aprova. Liga ao modelo Prospecção como serviço.",
    "cenario": "Antes: prospecção parada porque não dá tempo, ou mensagem genérica que vira spam. Depois: o agente pesquisa cada cliente, escreve a primeira mensagem e o follow-up, e você só aprova.",
-   "renda": {
+   "negocio": {
     "id": "prospeccao-servico",
     "nome": "Prospecção como serviço",
-    "link": "#/renda/prospeccao-servico"
+    "link": "#/negocios/prospeccao-servico"
    },
    "quem_usa": [
     "agência",
@@ -877,10 +882,10 @@
    "o_que_faz": "Abre a sua página no navegador para editar como no Canva: texto, cor, fonte, seções prontas, efeitos e ícones. Editar não gasta nada de IA; ela só entra quando você pede para refazer um elemento.",
    "ganho": "Ajuste fino de página em minutos, sem pagar token por cada vírgula. Vende junto com o site para negócio local.",
    "cenario": "Antes: cada vírgula da página vira um pedido para a IA, que às vezes muda o que não devia. Depois: você clica no texto, na cor ou na seção e ajusta com o mouse, sem gastar IA.",
-   "renda": {
+   "negocio": {
     "id": "site-negocio-local",
     "nome": "Site para negócio local",
-    "link": "#/renda/site-negocio-local"
+    "link": "#/negocios/site-negocio-local"
    },
    "quem_usa": [
     "dono de negócio com página em HTML",
@@ -961,10 +966,10 @@
    "o_que_faz": "O Claude Code faz a página com botão de WhatsApp sempre à vista no celular, letra legível para quem tem mais idade e carregamento rápido. Depois testa num navegador de verdade, num celular de 360 px com internet ruim, e refaz até a nota chegar a 100 de 100.",
    "ganho": "Página de negócio local que converte no celular, sem você revisar item por item. Liga ao modelo Site para negócio local.",
    "cenario": "Antes: a página fica bonita no computador e quebrada no celular do cliente, com o botão escondido. Depois: a página abre rápido no 4G, a letra se lê sem zoom e o botão do WhatsApp está sempre à vista.",
-   "renda": {
+   "negocio": {
     "id": "site-negocio-local",
     "nome": "Site para negócio local",
-    "link": "#/renda/site-negocio-local"
+    "link": "#/negocios/site-negocio-local"
    },
    "quem_usa": [
     "negócio local que recebe cliente pelo Maps e pelo WhatsApp",
@@ -1082,10 +1087,10 @@
    "o_que_faz": "Faz o agente criar ou refazer sites, painéis e telas com identidade visual própria, sem o roxo e os três cards iguais de todo site de IA. Deixa um DESIGN.md no projeto para tudo seguir igual daqui para frente.",
    "ganho": "Entrega que não parece template, para cobrar mais pelo mesmo trabalho. Liga ao modelo Freelancer com Claude Code.",
    "cenario": "Antes: o site sai com gradiente roxo e três cards iguais, e o cliente percebe que foi feito por IA. Depois: a página tem identidade própria e um DESIGN.md que mantém tudo igual nas próximas telas.",
-   "renda": {
+   "negocio": {
     "id": "freelancer-claude-code",
     "nome": "Freelancer de Claude Code",
-    "link": "#/renda/freelancer-claude-code"
+    "link": "#/negocios/freelancer-claude-code"
    },
    "quem_usa": [
     "dono de negócio com site ou painel genérico",

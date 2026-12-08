@@ -1,10 +1,9 @@
-// Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
-// mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612080404';
-import { md } from '../markdown.js?v=202612080404';
-import * as C from '../conta.js?v=202612080404';
-import * as D from '../dados.js?v=202612080404';
-import { celebrar, atualizarSaldo, render } from '../app.js?v=202612080404';
+// Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612081429';
+import { md } from '../markdown.js?v=202612081429';
+import * as C from '../conta.js?v=202612081429';
+import * as D from '../dados.js?v=202612081429';
+import { celebrar, render } from '../app.js?v=202612081429';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -13,7 +12,7 @@ export const TITULOS = {
   progresso: 'Seu progresso', demo: 'Como funciona', prompt_pronto: 'Prompt pronto', faz_por_voce: 'O que faz por você',
   precisa: 'O que você precisa', testes: 'Primeiros testes',
   passo_a_passo: 'Passo a passo', resultado_esperado: 'Resultado esperado', boas_praticas: 'Boas práticas', 
-  no_fim: 'O que você tem no fim', renda: 'Se quiser vender isso', antes_de_comecar: 'Entenda em 1 min', depois: 'Para ir além',
+  no_fim: 'O que você tem no fim', negocio: 'Se quiser vender isso', antes_de_comecar: 'Entenda em 1 min', depois: 'Para ir além',
 };
 
 // ---------- Criador (modelo Forbia: foto com o círculo de story e o selo) ----------
@@ -23,7 +22,7 @@ export const avatar = (grande = false) => `<span class="fb-avatar${grande ? ' g'
 const autor = () => `<span class="fb-autor">${avatar()}<b>${CRIADOR}</b>${selo()}</span>`;
 
 // Topo da página: "Voltar" no lugar do nome (como pediu o Pedro) e o criador à direita; o rótulo vira a etiqueta
-const TAG = { 'Projetos prontos': 'Projeto pronto', Guias: 'Guia', Biblioteca: 'Ferramenta da Biblioteca', Mapas: 'Mapa' };
+const TAG = { 'Projetos prontos': 'Projeto pronto', Guias: 'Guia', Biblioteca: 'Ferramenta da Biblioteca', Jornada: 'Jornada' };
 export function voltar(href, rotulo) {
   return `<div class="fb-topo"><a class="fb-voltar" href="${href}">${ic('chevron-left', 'p')}Voltar</a>${autor()}</div>
     ${rotulo ? `<span class="fb-tag">${esc(TAG[rotulo] || rotulo)}</span>` : ''}`;
@@ -116,23 +115,6 @@ export function comoSaber(t, rotulo = 'Como saber que deu certo') {
   return t ? `<p class="como-saber"><em>${rotulo}</em><span>${esc(t)}</span></p>` : '';
 }
 
-// Dica do criador: card com a foto, o nome e o selo, e a frase em destaque
-export function dica(texto) {
-  return texto ? `<aside class="fb-dica"><div class="fb-dica-cab">${avatar(true)}<div><b>${CRIADOR}${selo()}</b><small>Dica do criador</small></div></div><p>${esc(texto)}</p></aside>` : '';
-}
-export async function dicaDe(tipo, ref) {
-  try { const d = await D.json('dicas'); return dica(d[tipo]?.[ref]); } catch { return ''; }
-}
-// Insight bônus: o "próximo nível" de cada guia, projeto e mapa (data/bonus.json). Com o conteúdo fechado, mostra só o texto.
-export async function bonusDe(tipo, ref, { fechado = false } = {}) {
-  try {
-    const b = (await D.json('bonus'))[tipo]?.[ref];
-    const lista = Array.isArray(b) ? b : b ? [b] : [];
-    if (!lista.length) return '';
-    return bloco('bonus', lista.map((x) => `<div class="fb-bonus"><h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p>
-      ${x.prompt && !fechado ? prompt({ texto: x.prompt, rotulo: 'Prompt do bônus' }) : ''}</div>`).join(''), lista.length > 1 ? 'Insights bônus' : 'Insight bônus');
-  } catch { return ''; }
-}
 export const aviso = (t = 'Planos, preços e telas das ferramentas mudam: confira sempre no site oficial.') => `<p class="fb-aviso">${esc(t)}</p>`;
 
 // Índice "Nesse material": card logo depois da capa, com as seções da página em ordem
@@ -152,51 +134,55 @@ export function montarIndice(raizEl) {
   });
 }
 
-// ---------- Trava do Free: abrir o passo a passo usa 1 dos 3 do dia ----------
-export function precisaAbrir(tipo, ref) {
-  return !C.pro() && !C.abertoHoje(tipo, ref) && !C.feito(tipo, ref);
+// ---------- Trava do Free (parte 3.1) ----------
+// Pro abre tudo. Missão: sempre aberta, menos a de ilha Pro (missão nunca gasta nada). Guia e projeto da lista Pro: só no Pro.
+// Os outros: 1 visita por dia (Pedro 08/12). Abriu, fica aberto nesta tela, mesmo recarregando; saiu e voltou no mesmo dia, abre amanhã.
+// A visita mora na aba (drive-visita); o app.js apaga quando a pessoa troca de tela.
+const VISITA = 'drive-visita';
+const lerVisita = () => { try { return JSON.parse(sessionStorage.getItem(VISITA) || 'null'); } catch { return null; } };
+const marcarVisita = (chave) => { try { sessionStorage.setItem(VISITA, JSON.stringify({ chave, hash: location.hash })); } catch { /* sem armazenamento */ } };
+// Devolve '' (aberto), 'pro' (só no Pro) ou 'visto' (já abriu hoje). Abre direto, sem botão no meio.
+export async function abrirDireto(tipo, ref, { pro = false } = {}) {
+  if (C.pro()) return '';
+  if (pro) { bateuLimite(tipo, ref); return 'pro'; }
+  if (tipo === 'missao' || C.feito(tipo, ref)) return '';
+  const chave = `${tipo}:${ref}`;
+  if (lerVisita()?.chave === chave) return '';
+  if (C.abertoHoje(tipo, ref)) { bateuLimite(tipo, ref); return 'visto'; }
+  try {
+    const r = await C.abrir(tipo, ref);
+    if (r && !r.permitido) { bateuLimite(tipo, ref); return r.motivo === 'pro' ? 'pro' : 'visto'; }
+  } catch { /* sem rede: abre; o conteúdo já está na tela */ }
+  marcarVisita(chave);
+  return '';
 }
-// Pedido do Pedro (sem abre-e-abre): a etapa abre direto no passo a passo. Com saldo, usa 1 do dia ao abrir;
-// reabrir no mesmo dia não conta (abertoHoje). Sem saldo, a tela mostra o aviso do limite (porta).
-export async function abrirDireto(tipo, ref) {
-  if (!precisaAbrir(tipo, ref) || C.saldo() <= 0) return precisaAbrir(tipo, ref);
-  try { await C.abrir(tipo, ref); setTimeout(() => atualizarSaldo(), 0); } catch { /* sem rede: mostra a porta */ }
-  return precisaAbrir(tipo, ref);
+// Aviso do limite no topo do conteúdo aberto (Pedro: "com o aviso do limite no topo")
+export function avisoLimite(tipo, ref, estado = '') {
+  const linha = (icone, t, link = 'No Pro, sem limite.') => `<p class="aviso-limite">${ic(icone, 'p')}<span>${t} <a href="#/planos">${link}</a></span></p>`;
+  if (estado === 'pro') return linha('lock', 'O passo a passo deste conteúdo abre no Pro.', 'Ver o Pro.');
+  if (estado === 'visto') return linha('lock', 'Você já abriu este conteúdo hoje: o passo a passo abre de novo amanhã.');
+  return C.pro() || tipo === 'missao' || C.feito(tipo, ref) ? '' : linha('clock', 'No grátis, este conteúdo abre 1 vez por dia: se sair, abre de novo amanhã.');
 }
-// Bateu o limite do dia: registra (uma vez por conteúdo) e abre o cartão de sinal na hora, uma vez por dia
+// Bateu na trava: registra (uma vez por conteúdo) e abre o cartão de sinal na hora, uma vez por dia
 const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612080404').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612081429').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
   const hoje = new Date().toDateString();
   if (C.lembrado('sinal-limite') === hoje) return;
   C.lembrar('sinal-limite', hoje);
-  setTimeout(() => import('../sinal.js?v=202612080404').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612081429').then((m) => m.mostrarSinal('limite')), 600);
 }
-export function porta(tipo, ref) {
-  const s = C.saldo();
-  if (s <= 0) {
-    bateuLimite(tipo, ref);
-    return `<div class="card porta">${ic('lock', 'g')}<h3>Você já abriu 3 conteúdos hoje</h3>
-      <p class="mudo">O passo a passo deste conteúdo abre amanhã, ou agora com o Pro. Capa, resumo e listas continuam abertos.</p>
-      <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a><a class="btn" href="#/1-minuto">Ler um insight enquanto isso</a></div></div>`;
-  }
-  return `<div class="card porta">${ic('lock-open', 'g')}<h3>Abrir o passo a passo</h3>
-    <p class="mudo">Usa 1 dos ${C.E.acessos.limite || 3} conteúdos de hoje. Você tem <b>${s}</b>. Reabrir hoje não conta de novo.</p>
-    <button class="btn acao" data-abrir-tipo="${tipo}" data-abrir-ref="${esc(ref)}">${ic('lock-open')}Abrir</button></div>`;
+export function porta(estado) {
+  return estado === 'pro'
+    ? `<div class="card porta">${ic('lock', 'g')}<h3>Este conteúdo abre no Pro</h3>
+      <p class="mudo">No Pro, abre agora, com todas as ilhas, guias e projetos sem limite.</p>
+      <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>`
+    : `<div class="card porta">${ic('lock', 'g')}<h3>Você já abriu este conteúdo hoje</h3>
+      <p class="mudo">No grátis, cada guia e projeto abre 1 vez por dia. Abre de novo amanhã, ou agora com o Pro.</p>
+      <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>`;
 }
-document.addEventListener('click', async (e) => {
-  const b = e.target.closest('[data-abrir-tipo]');
-  if (!b) return;
-  b.disabled = true;
-  try {
-    const r = await C.abrir(b.dataset.abrirTipo, b.dataset.abrirRef);
-    atualizarSaldo();
-    if (!r.permitido) toast('O limite de hoje acabou. Volte amanhã ou veja o Pro.', 'lock');
-    render();
-  } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }
-});
 
 // ---------- Deu certo / travei aqui ----------
 export function deuCerto({ tipo, ref, titulo, proxima = null }) {
@@ -206,7 +192,7 @@ export function deuCerto({ tipo, ref, titulo, proxima = null }) {
       <div><b>${feito ? `${ic('circle-check')} Você já concluiu este conteúdo` : 'Chegou ao fim?'}</b><p class="fraco">${feito && proxima?.titulo
         ? `Próximo passo: <b>${esc(proxima.titulo)}</b>` : 'Marque como concluído: conta para o seu nível e para a sua sequência de dias.'}</p></div>
       <div class="acoes">${feito ? '' : `<button class="btn" data-concluir-tipo="${tipo}" data-concluir-ref="${esc(ref)}">${ic('check')}Deu certo</button>`}
-        ${proxima ? `<a class="btn acao" href="${proxima.href}">${esc(proxima.rotulo || 'Próxima etapa')}${ic('arrow-right')}</a>` : ''}
+        ${proxima ? `<a class="btn acao" href="${proxima.href}">${esc(proxima.rotulo || 'Próxima missão')}${ic('arrow-right')}</a>` : ''}
         <button class="btn fantasma" data-travei>${ic('life-buoy')}Travei aqui</button></div></div>
     <div class="card travei" hidden><h3>Travou? Faça assim</h3>
       <ol class="passos-num"><li>Releia o "como saber que deu certo" do passo em que parou: ele diz o que deveria aparecer.</li>
@@ -221,32 +207,41 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   b.disabled = true;
   try {
-    const r = await C.concluir(b.dataset.concluirTipo, b.dataset.concluirRef);
-    toast(r.dia?.novo_dia ? `Concluído. Sequência: ${r.dia.streak} ${r.dia.streak === 1 ? 'dia' : 'dias'}.` : 'Concluído.', 'circle-check');
-    await celebrar(r);
+    const { concluirTipo: tipo, concluirRef: ref } = b.dataset;
+    const r = await C.concluir(tipo, ref);
+    const missao = tipo === 'missao';
+    if (!missao) toast(r.dia?.novo_dia ? `Concluído. Sequência: ${r.dia.streak} ${r.dia.streak === 1 ? 'dia' : 'dias'}.` : 'Concluído.', 'circle-check');
     // Ajustes 3 (Parte 2): a tela não volta ao topo; fica no card do "Deu certo", que agora mostra o próximo passo
     await render();
     document.querySelector('#conteudo .deu-certo')?.scrollIntoView({ block: 'center' });
+    // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
+    if (missao && r.novo !== false) {
+      const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
+      await import('./vitoria.js?v=202612081429').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+    }
+    await celebrar(r);
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }
 });
 
-// Próxima etapa do mapa da pessoa (Comece aqui primeiro)
-export async function proximaEtapa() {
-  const m = await D.mapas();
+// Missão do dia: a próxima missão da jornada da pessoa (pelo que ela já fez e onde parou)
+export async function proximaMissao() {
+  const { jornadas: js } = await D.jornadas();
   const meu = C.E.perfil?.trilha_recomendada;
   // Ajustes 3 (1.6): quem nunca usou IA (quiz) ou já começou o Do zero termina ele antes; para os outros, ele não entra na fila
-  const zero = m.mapas.find((x) => x.id === 'do-zero');
-  const comecouZero = zero && ((C.E.perfil?.quiz_v3?.p1 || []).includes('nenhuma') || zero.etapas.some((e) => C.feito('etapa', e.id)));
-  // Ajustes 3 (Parte 2): depois do Do zero, segue o mapa em que a pessoa está (última etapa aberta) e o do primeiro passo
-  // do quiz; só então o Comece aqui e o mapa do quiz. Antes, a fila voltava ao Comece aqui no meio do mapa escolhido.
-  const porHref = (h) => m.mapas.find((x) => x.id === (String(h || '').match(/^#\/mapas\/([\w-]+)\/\d+$/) || [])[1]);
-  const ultimo = porHref(C.lembrado('ultimo')?.href);
+  const zero = js.find((x) => x.id === 'claude-do-zero');
+  const comecouZero = zero && ((C.E.perfil?.quiz_v3?.p1 || []).includes('nenhuma') || D.missoesDe(zero).some((m) => C.feito('missao', m.id)));
+  // Ajustes 3 (Parte 2): depois do Do zero, segue a jornada em que a pessoa está (última missão aberta) e a do primeiro passo
+  // do quiz; só então o JARVIS e a jornada do quiz.
+  const porHref = (h) => js.find((x) => x.id === (String(h || '').match(/^#\/jornada\/([\w-]+)\/\d+$/) || [])[1]);
+  const ultima = porHref(C.lembrado('ultimo')?.href);
   const doQuiz = porHref(C.E.perfil?.quiz_v3?.primeiro_passo?.href);
-  const ordem = [comecouZero ? zero : null, ultimo, doQuiz, m.mapas.find((x) => x.id === 'comece-aqui'), m.mapas.find((x) => x.id === meu),
-    ...m.mapas.filter((x) => x.id !== 'do-zero')].filter((x) => x && x.etapas?.length);
-  for (const mp of ordem) {
-    const e = mp.etapas.find((x) => !C.feito('etapa', x.id));
-    if (e) return { mapa: mp, etapa: e, href: `#/mapas/${mp.id}/${e.numero}`, titulo: e.titulo };
+  const ordem = [comecouZero ? zero : null, ultima, doQuiz, js.find((x) => x.id === 'jarvis'), js.find((x) => x.id === meu),
+    ...js.filter((x) => x.id !== 'claude-do-zero')].filter(Boolean);
+  for (const j of ordem) {
+    const m = D.missoesDe(j).find((x) => !C.feito('missao', x.id));
+    // Ilha Pro trancada não é o próximo passo de quem é grátis: segue para outra jornada
+    const ilha = m && D.ilhaDe(j, m);
+    if (m && C.ilhaAberta(ilha)) return { jornada: j, missao: m, ilha, href: `#/jornada/${j.id}/${m.numero}`, titulo: m.titulo, ondeParou: j === ultima };
   }
   return null;
 }

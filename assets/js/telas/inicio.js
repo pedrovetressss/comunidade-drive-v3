@@ -1,57 +1,58 @@
-// Início no estilo Zero Code: a pergunta do dia, 4 cartões grandes com o que mais procuram hoje
-// (pedido do Pedro: JARVIS, página de vendas, carrosséis automáticos, posts e anúncios virais),
-// depois o nível e o insight do dia.
-// Ajustes 3 (3B), pedido do Pedro: "excluir esse 'comece por aqui' do inicio" (o card inteiro). Saem as 3 versões do card
-// de próximo passo e o "Mapas concluídos"; o próximo passo continua em Mapas e no fim de cada etapa. O lugar ao lado do
-// título fica pronto para o card "Criar animação em motion" (Parte 3C).
-// Ajustes 3 (3.5), pedido do Pedro: "exclua aquele '20min' do card": os cartões não mostram mais o tempo.
-// Ajustes 3 (3C), pedido do Pedro: "troque o card 'comece por aqui' por um card de 'criar animação em motion'": o card fica ao
-// lado do título (1440) ou logo abaixo dele (celular) e abre o gerador #/ia/motion. Os 4 cartões de baixo continuam.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612080404';
-import * as C from '../conta.js?v=202612080404';
-import * as D from '../dados.js?v=202612080404';
-import * as F from './forbia.js?v=202612080404';
-import { linhaNivel } from './nivel.js?v=202612080404';
-import { doDia } from './aprenda.js?v=202612080404';
+// Início: a pergunta do dia, os 4 cards da planta 1.4 (JARVIS, página de vendas,
+// carrosséis automáticos e vídeo), a missão do dia (com a sequência) e o insight do dia.
+// Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612081429';
+import * as C from '../conta.js?v=202612081429';
+import * as D from '../dados.js?v=202612081429';
+import * as F from './forbia.js?v=202612081429';
+import { doDia } from './aprenda.js?v=202612081429';
+
+// Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência
+function missaoDoDia(d, nome) {
+  const s = C.sequencia();
+  const fezHoje = C.E.perfil?.ultimo_dia_streak === new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+  const seq = fezHoje ? `Feito hoje: ${s} ${s === 1 ? 'dia seguido' : 'dias seguidos'}.`
+    : s ? `Faça hoje e chegue a ${s + 1} dias seguidos.` : 'Faça hoje e comece a sua sequência.';
+  const feitas = C.missoesFeitas();
+  return `<a class="card seguir-nivel missao-dia" href="${d.href}">${img(v640(d.jornada.capa), null, '')}
+    <span><small class="rotulo">${d.ondeParou ? 'Continue de onde parou' : nome ? `${esc(nome)}, sua missão de hoje` : 'Sua missão de hoje'}</small>
+      <b>${esc(d.titulo)}</b><small>${esc(d.jornada.titulo)} · ${esc(d.ilha.titulo)}</small>
+      <small>${ic('flame', 'p')} ${seq}${feitas ? ` Você já fez ${feitas} ${feitas === 1 ? 'missão' : 'missões'}.` : ''}</small></span>${ic('chevron-right')}</a>`;
+}
 
 export async function inicio() {
-  const [L, a, q, social, conteudo] = await Promise.all([linhaNivel(), D.aprenda(), D.quiz(),
-    D.guia('time-social-media-agentes'), D.mapa('conteudo-que-traz-cliente')]);
+  const [a, q, dia, jarvis, carrossel, video] = await Promise.all([D.aprenda(), D.quiz(), F.proximaMissao(), D.jornada('jarvis'), D.jornada('carrosseis'), D.jornada('video-e-motion')]);
   const p = C.E.perfil || {};
   const ins = doDia(a.cards);
   const nome = C.visitante() ? '' : primeiroNome(p.nome);
+  const m1 = (j) => D.missoesDe(j)[0];
+  // Os 4 cards da planta 1.4 (jornadas 1, 2, 3 e 5): cada um leva direto ao conteúdo; "abre" diz qual tela abre
+  const T = 'assets/midia/capas/telas/';
   const cartoes = [
-    { c: 'c1', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
-      capa: 'assets/midia/capas/telas/inicio-jarvis.webp', capa640: 'assets/midia/capas/telas/inicio-jarvis-640.webp', href: '#/guias/jarvis-gratis-stack', cta: 'Criar meu JARVIS' },
-    { c: 'c2', titulo: 'Crie sua página de vendas', texto: 'Responda 7 perguntas e a IA monta a página do seu negócio, pronta para pôr no ar.',
-      capa: 'assets/midia/capas/renda/site-negocio-local.webp', capa640: 'assets/midia/capas/renda/site-negocio-local-640.webp', href: '#/ia/pagina', cta: 'Criar minha página' },
-    // Ajustes 3 (3.3): o card gera a página na IA DRIVE-ON; a capa sai do print do Chicote (tinha "Barba feita…") para a arte da página com WhatsApp
-    { c: 'c3', titulo: 'Carrosséis automáticos', texto: 'Um time de IA monta toda manhã as ideias, os textos e o visual. Você só aprova.',
-      capa: social?.capa, capa640: social?.capa_640, href: '#/guias/time-social-media-agentes', cta: 'Montar meus carrosséis' },
-    { c: 'c4', titulo: 'Posts e anúncios virais', texto: 'Fale do seu negócio e receba 10 ideias de post com a primeira frase pronta e 5 anúncios.',
-      capa: conteudo?.capa, href: '#/ia/posts', cta: 'Criar meus posts' }, // Ajustes 3 (3.4): gera na IA DRIVE-ON
+    { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
+      capa: `${T}inicio-jarvis.webp`, capa640: `${T}inicio-jarvis-640.webp`, href: '#/jornada/jarvis/1', cta: 'Criar meu JARVIS', abre: `Missão 1: ${m1(jarvis).titulo}` },
+    { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Responda 5 perguntas e a IA monta a página do seu negócio, pronta para pôr no ar.',
+      capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', href: '#/ia/pagina', cta: 'Criar minha página', abre: 'O gerador de página, com as 5 perguntas' },
+    { id: 'carrossel', titulo: carrossel.titulo, texto: 'Imagina um time de IA que monta toda manhã seus carrosseis virais de forma automática, você só configura e aprova.',
+      capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', href: '#/ia/carrossel', cta: 'Montar meus carrosséis', abre: 'O gerador de carrossel, com o rascunho de toda manhã' },
+    { id: 'video', titulo: video.titulo, texto: video.subtitulo, capa: video.capa, href: '#/jornada/video-e-motion/1', cta: 'Criar meu vídeo', abre: `Missão 1: ${m1(video).titulo}` },
   ];
+  // Cards em bento com a capa de cada jornada; a cor vem do tema com um brilho do tom do card, sem fundo chapado
+  const grade = `<div class="ini-b">${cartoes.map((k) => `<a class="ini-b-card k-${k.id}" href="${k.href}">
+        <span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
+        ${k.capa ? `<span class="ini-b-capa">${img(k.capa, k.capa640 || null, '')}</span>` : ''}
+        <span class="ini-b-pe"><small>Abre: ${esc(k.abre)}</small><span class="btn acao pequeno">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></a>`).join('')}</div>`
+;
   return {
     titulo: 'Início',
     html: `${!p.onboarding_ok && !C.admin() ? `<p class="aviso-quiz">${ic('info', 'p')}<span>${esc(q.pulou.aviso)}</span><a class="btn pequeno" href="#/quiz">Responder agora</a></p>` : ''}
-      <div class="hoje-cab">
       <header class="hoje">
         <h1>Em que a IA pode te ajudar&nbsp;<em>hoje</em>?</h1>
         <p>Você segue o passo a passo e sai com o resultado pronto.</p>
       </header>
-      <a class="hoje-motion" href="#/ia/motion">
-        <span class="hm-tela" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
-        <span class="hm-txt"><h2>Criar animação em motion</h2><small>Um vídeo animado do seu negócio, pronto para postar</small></span>
-        <span class="seta" aria-hidden="true">${ic('arrow-right', 'p')}</span></a>
-      </div>
-      <div class="hoje-grade">${cartoes.map((k) => `<a class="hoje-card ${k.c}" href="${k.href}">
-          <span class="hoje-topo"><h2>${esc(k.titulo)}</h2></span>
-          <p>${esc(k.texto)}</p>
-          ${k.capa ? `<span class="hoje-visual">${img(k.capa, k.capa640 || null, '')}</span>` : ''}
-          <span class="hoje-cta"><span class="seta">${ic('arrow-right', 'p')}</span>${esc(k.cta)}</span></a>`).join('')}</div>
+      ${grade}
       <section class="secao hoje-seguir" aria-label="Seu caminho">
-        <a class="card seguir-nivel" href="#/nivel">${img(v640(L.atual.capa), null, '')}
-          <span><b>${nome ? `${esc(nome)}, você` : 'Você'} é ${esc(L.atual.nome)}</b><small>${esc(L.txt)}</small>${L.prox ? F.barra(L.feitos, L.alvoN) : ''}</span>${ic('chevron-right')}</a>
+        ${dia ? missaoDoDia(dia, nome) : ''}
         ${ins ? `<a class="card hoje-insight" href="#/1-minuto">${ic('timer', 'g')}<span><small>Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b></span>${ic('chevron-right')}</a>` : ''}
       </section>
       ${C.admin() ? '<p class="fraco" style="margin-top:32px">Só o administrador vê: "Casos reais" volta para o Início quando houver caso em <code>data/casos.json</code>.</p>' : ''}`,
