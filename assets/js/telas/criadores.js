@@ -1,6 +1,6 @@
 // Criadores: pedido do Pedro (08/12) "crie uma aba 'Criadores' e nela coloque um aviso 'EM BREVE' com atmosfera misteriosa que gere curiosidade".
 // Só o aviso: sem lista, sem formulário. Os cards atrás da névoa são silhuetas vazias, nada é revelado.
-import { ic } from '../ui.js?v=202612081638';
+import { ic } from '../ui.js?v=202612081656';
 
 export async function criadores() {
   const vulto = (n) => `<span class="cri-vulto" style="--i:${n}" aria-hidden="true"></span>`;
