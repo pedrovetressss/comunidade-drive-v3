@@ -1,7 +1,7 @@
 // Markdown → HTML seguro (escapa todo o texto antes de formatar).
 // Cobre o que as aulas, os guias e a matriz de qualificação usam: títulos, parágrafos, listas
 // (inclusive aninhadas), citações, blocos de código, tabelas, linhas, negrito, itálico, código e links.
-import { esc } from './ui.js?v=202612081656';
+import { esc } from './ui.js?v=202612081722';
 
 function inline(texto) {
   const codigos = [];

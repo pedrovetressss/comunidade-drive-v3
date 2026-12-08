@@ -1,7 +1,7 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612081656';
-import { evento } from './uso.js?v=202612081656';
+import { sb } from './supabase.js?v=202612081722';
+import { evento } from './uso.js?v=202612081722';
 
 export const E = {
   usuario: null,
