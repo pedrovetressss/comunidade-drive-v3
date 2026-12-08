@@ -1,5 +1,5 @@
 // Carrega os JSON de site-v3/data uma vez só (as telas e a landing leem os mesmos arquivos).
-import { raiz } from './marca.js?v=202612080327';
+import { raiz } from './marca.js?v=202612080404';
 
 const cache = new Map();
 export function json(nome) {

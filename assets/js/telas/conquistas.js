@@ -1,7 +1,7 @@
 // Conquistas (ARQUITETURA 3.14, C-GAM): sequência com escudos e medalhas por grupo (sem ranking, pedido do Pedro). Nenhuma ação limão.
-import { esc, ic, data } from '../ui.js?v=202612080327';
-import * as C from '../conta.js?v=202612080327';
-import * as D from '../dados.js?v=202612080327';
+import { esc, ic, data } from '../ui.js?v=202612080404';
+import * as C from '../conta.js?v=202612080404';
+import * as D from '../dados.js?v=202612080404';
 
 // Quanto falta para cada medalha (o servidor é quem concede; aqui é só para mostrar o caminho)
 export async function progressoBadge(b) {
