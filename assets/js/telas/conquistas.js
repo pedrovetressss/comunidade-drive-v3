@@ -1,7 +1,7 @@
 // Conquistas (parte 3.3): sequência com escudos e os prêmios dela, e medalhas de ilhas, missões, dias seguidos e temporada (sem ranking, pedido do Pedro). Nenhuma ação limão.
-import { esc, ic, data } from '../ui.js?v=202612081547';
-import * as C from '../conta.js?v=202612081547';
-import * as D from '../dados.js?v=202612081547';
+import { esc, ic, data } from '../ui.js?v=202612081638';
+import * as C from '../conta.js?v=202612081638';
+import * as D from '../dados.js?v=202612081638';
 
 // Quanto falta para cada medalha (o servidor é quem concede; aqui é só para mostrar o caminho)
 export async function progressoBadge(b) {
@@ -43,7 +43,7 @@ export function sequenciaHTML(conq, { curto = false, push = null } = {}) {
 
 export async function conquistas() {
   const conq = await D.conquistas();
-  const P = await import('../push.js?v=202612081547');
+  const P = await import('../push.js?v=202612081638');
   const push = P.suportado() && !C.visitante() ? await P.ligado() : null;
   const grupos = [];
   for (const g of conq.grupos) {
@@ -59,7 +59,7 @@ export async function conquistas() {
   return {
     titulo: conq.titulo,
     html: `<header class="cab"><h1>${esc(conq.titulo)}</h1><p>${esc(conq.intro)}</p></header>
-      <section class="secao">${sequenciaHTML(conq, { push })}${(await import('./temporada.js?v=202612081547')).premiosSequencia(conq)}</section>
+      <section class="secao">${sequenciaHTML(conq, { push })}${(await import('./temporada.js?v=202612081638')).premiosSequencia(conq)}</section>
       <section class="secao"><h2>Medalhas</h2>${grupos.join('')}</section>`,
   };
 }

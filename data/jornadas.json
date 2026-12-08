@@ -122,7 +122,8 @@
        "numero": 3,
        "ilha": "jarvis-1"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/jarvis-1.webp"
     },
     {
      "id": "jarvis-2",
@@ -172,7 +173,8 @@
        "numero": 5,
        "ilha": "jarvis-2"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/jarvis-2.webp"
     },
     {
      "id": "jarvis-3",
@@ -271,7 +273,8 @@
        "numero": 9,
        "ilha": "jarvis-3"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/jarvis-3.webp"
     }
    ],
    "fonte_principal": "matheustillimt-tech/jarvis (criador); kepano/kepano-obsidian e obsidianmd/obsidian-skills (CEO do Obsidian, #261, #174); Antigravity CLI (doc oficial do Google)",
@@ -388,7 +391,8 @@
        "numero": 3,
        "ilha": "pagina-de-vendas-1"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/pagina-de-vendas-1.webp"
     },
     {
      "id": "pagina-de-vendas-2",
@@ -474,7 +478,8 @@
        "numero": 6,
        "ilha": "pagina-de-vendas-2"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/pagina-de-vendas-2.webp"
     },
     {
      "id": "pagina-de-vendas-3",
@@ -544,7 +549,8 @@
        "numero": 9,
        "ilha": "pagina-de-vendas-3"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/pagina-de-vendas-3.webp"
     }
    ],
    "bau": [
@@ -706,7 +712,8 @@
        "numero": 4,
        "ilha": "carrosseis-1"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/carrosseis-1.webp"
     },
     {
      "id": "carrosseis-2",
@@ -825,7 +832,8 @@
        "numero": 8,
        "ilha": "carrosseis-2"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/carrosseis-2.webp"
     }
    ],
    "bau": [
@@ -965,7 +973,8 @@
        "numero": 3,
        "ilha": "openbot-1"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/openbot-1.webp"
     },
     {
      "id": "openbot-2",
@@ -1103,7 +1112,8 @@
        "numero": 7,
        "ilha": "openbot-2"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/openbot-2.webp"
     },
     {
      "id": "openbot-3",
@@ -1232,7 +1242,8 @@
        "numero": 11,
        "ilha": "openbot-3"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/openbot-3.webp"
     }
    ],
    "bau": [
@@ -1424,7 +1435,8 @@
        "numero": 4,
        "ilha": "video-e-motion-1"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/video-e-motion-1.webp"
     },
     {
      "id": "video-e-motion-2",
@@ -1550,7 +1562,8 @@
        "numero": 7,
        "ilha": "video-e-motion-2"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/video-e-motion-2.webp"
     },
     {
      "id": "video-e-motion-3",
@@ -1662,7 +1675,8 @@
        "numero": 10,
        "ilha": "video-e-motion-3"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/video-e-motion-3.webp"
     }
    ],
    "fonte_principal": "@flxrnc, The Fable 5.2 Motion Playbook (#136); @ogabezim, vídeo 3D no Blender (#60) + EL4CTEO/blender-skills (#271); gabrielgreco1/skills, diretor-de-edicao e motion-designer (#8); @magdiel_rb (#123); dicionário de efeitos de @douglasjanuario (#280)",
@@ -1848,7 +1862,8 @@
        "numero": 4,
        "ilha": "venda-sites-locais-1"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/venda-sites-locais-1.webp"
     },
     {
      "id": "venda-sites-locais-2",
@@ -1957,7 +1972,8 @@
        "numero": 7,
        "ilha": "venda-sites-locais-2"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/venda-sites-locais-2.webp"
     },
     {
      "id": "venda-sites-locais-3",
@@ -2077,7 +2093,8 @@
        "numero": 11,
        "ilha": "venda-sites-locais-3"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/venda-sites-locais-3.webp"
     }
    ],
    "bau": [
@@ -2233,7 +2250,8 @@
        "numero": 3,
        "ilha": "atendimento-whatsapp-1"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/atendimento-whatsapp-1.webp"
     },
     {
      "id": "atendimento-whatsapp-2",
@@ -2366,7 +2384,8 @@
        "numero": 7,
        "ilha": "atendimento-whatsapp-2"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/atendimento-whatsapp-2.webp"
     }
    ],
    "bau": [
@@ -2491,7 +2510,8 @@
        "numero": 3,
        "ilha": "anuncios-com-ia-1"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/anuncios-com-ia-1.webp"
     },
     {
      "id": "anuncios-com-ia-2",
@@ -2589,7 +2609,8 @@
        "numero": 6,
        "ilha": "anuncios-com-ia-2"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/anuncios-com-ia-2.webp"
     },
     {
      "id": "anuncios-com-ia-3",
@@ -2696,7 +2717,8 @@
        "numero": 9,
        "ilha": "anuncios-com-ia-3"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/anuncios-com-ia-3.webp"
     }
    ],
    "fonte_principal": "Ilha 1: MCP oficial da Meta (mcp.facebook.com/ads; developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server: get started, tools de reporting, ad creation, activity logs, rules). Ilhas 2 e 3: @codyschneider #15 e #16, skills static-ads e ugc-video de github.com/graphed-inc/marketing-skills (SKILL.md, generate.sh, make_ugc.py, fix_words.py, spoken.py, resize-grain.sh, prompts/seedance.txt).",
@@ -2834,7 +2856,8 @@
        "numero": 3,
        "ilha": "grupo-de-ofertas-1"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/grupo-de-ofertas-1.webp"
     },
     {
      "id": "grupo-de-ofertas-2",
@@ -2959,7 +2982,8 @@
        "numero": 7,
        "ilha": "grupo-de-ofertas-2"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/grupo-de-ofertas-2.webp"
     }
    ],
    "fonte_principal": "Matheus Mongarde (@mongarde_, #111): github.com/matheusmongarde/pega-oferta (README e histórico de versões até a 1.4.0). Tráfego: @williammelor (#167), passos 1 a 6.",
@@ -3154,7 +3178,8 @@
        "numero": 4,
        "ilha": "crie-seu-app-1"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/crie-seu-app-1.webp"
     },
     {
      "id": "crie-seu-app-2",
@@ -3311,7 +3336,8 @@
        "numero": 8,
        "ilha": "crie-seu-app-2"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/crie-seu-app-2.webp"
     }
    ],
    "bau": [
@@ -3489,7 +3515,8 @@
        "numero": 4,
        "ilha": "crie-seu-jogo-1"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/crie-seu-jogo-1.webp"
     }
    ],
    "bau": [
@@ -3630,7 +3657,8 @@
        "numero": 3,
        "ilha": "claude-do-zero-1"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/claude-do-zero-1.webp"
     },
     {
      "id": "claude-do-zero-2",
@@ -3729,7 +3757,8 @@
        "numero": 6,
        "ilha": "claude-do-zero-2"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/claude-do-zero-2.webp"
     },
     {
      "id": "claude-do-zero-3",
@@ -3885,7 +3914,8 @@
        "numero": 10,
        "ilha": "claude-do-zero-3"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/claude-do-zero-3.webp"
     },
     {
      "id": "claude-do-zero-4",
@@ -4008,7 +4038,8 @@
        "numero": 13,
        "ilha": "claude-do-zero-4"
       }
-     ]
+     ],
+     "capa": "assets/midia/capas/ilhas/claude-do-zero-4.webp"
     }
    ],
    "fonte_principal": "Docs oficiais da Anthropic: platform.claude.com (Prompting best practices: Be clear and direct, Use examples effectively; Reduce hallucinations) e code.claude.com (setup, best-practices, memory, discover-plugins, hooks-guide, sub-agents, costs). Hooks: #259 (@martynov014, artigo 'Hooks: how to turn your CLAUDE.md rules into checks the agent can't skip').",

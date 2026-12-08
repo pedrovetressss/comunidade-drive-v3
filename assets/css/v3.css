@@ -445,7 +445,7 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .ilhas { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
 .ilha { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
 .ilha a { color: inherit; text-decoration: none; }
-.ilha-img { position: absolute; left: 0; top: 0; width: calc(30 * var(--u, 1cqw)); aspect-ratio: 16 / 9; transform: translate(-50%, -50%) scale(var(--escala, 1)); display: block; pointer-events: none;
+.ilha-img { position: absolute; left: 0; top: 0; width: calc(18 * var(--u, 1cqw)); aspect-ratio: 1; transform: translate(-50%, -50%) scale(var(--escala, 1)); display: block; pointer-events: none;
   animation: ilha-flutua 5s ease-in-out infinite; animation-delay: calc(var(--atraso) * -1); transition: filter .2s; }
 .ilha-img img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 calc(1.2 * var(--u, 1cqw)) calc(1.6 * var(--u, 1cqw)) rgba(5, 0, 20, .55)); }
 .ilha a { pointer-events: auto; }
@@ -478,7 +478,7 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .ilhas-3d .trilha.larga { display: none; }
   .ilhas-3d .trilha.estreita { display: block; }
   .ilha { left: var(--mx); top: var(--my); }
-  .ilha-img { width: 70cqw; }
+  .ilha-img { width: 44cqw; }
   .ilha a::before { width: 36cqw; height: 30cqw; }
   .ilha.alta { --escala: 1; }
   .ilha-txt, .ilha.alta .ilha-txt, .ilha.baixa .ilha-txt, .ilha.atual.alta .ilha-txt { top: 0; bottom: auto; width: 40cqw; transform: translateY(-50%); }
@@ -497,7 +497,7 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 @container (max-width: 559px) {
   .jornada-ilhas .ilhas-3d { aspect-ratio: 360 / var(--h); }
   .ilha-img.redonda { width: 34cqw; }
-  .jornada-ilhas .ilha-img:not(.redonda) { width: 46cqw; }
+  .jornada-ilhas .ilha-img:not(.redonda) { width: 44cqw; }
 }
 /* coluna da página no desktop (560 a 700 px): ilhas lado a lado, texto embaixo de cada uma */
 @container (min-width: 560px) and (max-width: 700px) {
@@ -507,10 +507,13 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .jornada-ilhas .trilha.estreita { display: none; }
   .jornada-ilhas .ilha { left: var(--x); top: var(--y); }
   .jornada-ilhas .ilha-img.redonda { width: 17cqw; }
-  .jornada-ilhas .ilha-img:not(.redonda) { width: 21cqw; } /* arte própria 16:9 (Engenharia): cabe entre as vizinhas */
+  .jornada-ilhas .ilha-img:not(.redonda) { width: 25cqw; } /* arte da ilha (quadrada, recortada justa) */
+  .jornada-ilhas .ilhas-3d.muitas .ilha-img:not(.redonda) { width: 17cqw; }
   .jornada-ilhas .ilha a::before { width: 17cqw; height: 17cqw; }
   .jornada-ilhas .ilhas-3d .ilhas .ilha .ilha-txt { top: calc(8.5cqw + 10px); bottom: auto; left: 0; right: auto; width: 26cqw; transform: translateX(-50%); justify-items: center; text-align: center; }
   .jornada-ilhas .ilhas-3d.muitas .ilhas .ilha .ilha-txt { width: 22cqw; }
+  .jornada-ilhas .ilhas-3d .ilhas .ilha:has(.ilha-img:not(.redonda)) .ilha-txt { top: calc(13cqw + 6px); }
+  .jornada-ilhas .ilhas-3d.muitas .ilhas .ilha:has(.ilha-img:not(.redonda)) .ilha-txt { top: calc(9cqw + 6px); }
 }
 
 /* Baú (parte 3.3) */

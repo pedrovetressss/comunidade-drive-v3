@@ -1,7 +1,7 @@
 // Coleta de uso (pedido do Pedro: "entender o uso e comportamento do usuário no app"), no próprio Supabase, sem serviço de fora.
 // Tabela eventos_v3 (final-sinais.sql): cada pessoa grava e lê só os próprios eventos; a data é a do servidor.
 // Os eventos vão em lote, sem travar a tela. Se o envio falhar, somem em silêncio.
-import { sb } from './supabase.js?v=202612081547';
+import { sb } from './supabase.js?v=202612081638';
 
 const fila = [];
 let timer = null;
