@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612071335';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612071335';
-import * as D from './dados.js?v=202612071335';
+import { MARCA, logoImg } from './marca.js?v=202612072334';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612072334';
+import * as D from './dados.js?v=202612072334';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }) => `<a class="card item" href="app/#/cadastro">
@@ -21,7 +21,7 @@ async function montar() {
   const capaSocial = gui.guias.find((x) => x.slug === 'time-social-media-agentes');
   const capaConteudo = m.mapas.find((x) => x.id === 'conteudo-que-traz-cliente');
   $('#lp-dentro').innerHTML = [
-    ['app/#/cadastro', 'assets/midia/capas/telas/inicio-jarvis.webp', 'Crie seu JARVIS', 'Seu assistente JARVIS com IA, estilo Homem de Ferro.', 'jarvis'],
+    ['app/#/cadastro', 'assets/midia/capas/telas/inicio-jarvis.webp', 'Crie seu JARVIS', 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO.', 'jarvis'],
     ['app/#/cadastro', capaProj?.capa, 'Páginas de vendas', 'LP de conversão, cardápio digital e página de serviço.'],
     ['app/#/cadastro', capaSocial?.capa, 'Carrosséis automáticos', 'Agentes deixam seu carrossel pronto toda manhã.'],
     ['app/#/cadastro', capaConteudo?.capa, 'Posts e anúncios virais', 'Ganchos que já funcionam e anúncios para testar.'],
@@ -30,7 +30,7 @@ async function montar() {
     ['app/#/cadastro', capaDe(gui.guias, 'automatizar-qualquer-processo'), 'Guias', `${gui.guias.length} tarefas avulsas, com o prompt dentro do passo.`],
     ['#aprenda', apr.midia_topo?.src, 'Aprenda em 1 min', `${apr.cards.length} insights: o pedido ruim, o bom e por que funciona.`],
     ['#renda', ren.capa?.src, 'Renda com IA', `${ren.modelos.length} serviços que negócios já pagam, com a faixa de preço e a fonte.`],
-    ['#curso', eng.capa, 'Engenharia de IA', `${eng.totais.etapas} etapas em 7 fases. Cada fase abre quando você chega ao nível dela.`],
+    ['#curso', eng.capa, 'Engenharia de IA', `${eng.totais.etapas} etapas em 7 fases. Cada fase abre quando você chega ao nível dela, ou na hora no Pro.`],
     ['app/#/cadastro', bib.itens[0]?.midia, 'Biblioteca', `${bib.itens.length} ferramentas abertas, cada uma com o prompt de primeiro uso.`],
     ['#niveis', niv.niveis[1]?.capa, 'Seu nível', 'Aprendiz, Praticante, Profissional, Especialista e Referência. Sobe a cada etapa concluída.'],
   ].map(([h, c, t, l, k]) => `<a class="card item lp-bloco${k ? ` ${k}` : ''}" href="${h}">${c ? `<div class="midia">${img(c, /\/biblioteca\//.test(c) ? c : v640(c), '')}</div>` : ''}<div class="item-corpo"><h3>${t}</h3><p>${esc(l)}</p></div></a>`).join('');

@@ -1,7 +1,7 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612071335';
-import { evento } from './uso.js?v=202612071335';
+import { sb } from './supabase.js?v=202612072334';
+import { evento } from './uso.js?v=202612072334';
 
 export const E = {
   usuario: null,
@@ -10,6 +10,7 @@ export const E = {
   badges: new Map(),       // id -> data
   acessos: { usados: 0, limite: 3, refs: [] },
   verComo: null,           // admin: "ver como nível X"
+  salvos: [],              // Ajustes 3 (1.4): { tipo, ref, titulo, href, criado_em }, o mais novo primeiro
 };
 
 function traduzir(erro) {
@@ -75,17 +76,19 @@ function ler({ data, error }, oque) { if (error) throw new Error(`Falha ao carre
 
 export async function carregar(usuario) {
   E.usuario = usuario || null;
-  if (!usuario) { Object.assign(E, { perfil: null, feitos: new Set(), badges: new Map() }); return; }
-  const [perfil, feitos, badges, acessos] = await Promise.all([
+  if (!usuario) { Object.assign(E, { perfil: null, feitos: new Set(), badges: new Map(), salvos: [] }); return; }
+  const [perfil, feitos, badges, acessos, salvos] = await Promise.all([
     sb.from('profiles').select('*').eq('id', usuario.id).single(),
     sb.from('progresso_v3').select('tipo,ref,feito_em'),
     sb.from('badges').select('badge,ganho_em'),
     sb.rpc('acessos_hoje_v3'),
+    sb.from('salvos_v3').select('tipo,ref,titulo,href,criado_em').order('criado_em', { ascending: false }),
   ]);
   E.perfil = ler(perfil, 'o perfil');
   E.feitos = new Set(ler(feitos, 'o progresso').map((f) => `${f.tipo}:${f.ref}`));
   E.badges = new Map(ler(badges, 'as badges').map((b) => [b.badge, b.ganho_em]));
   E.acessos = ler(acessos, 'os acessos do dia');
+  E.salvos = salvos.error ? [] : salvos.data; // sem a lista de salvos, o resto do app segue
   try { const v = Number(localStorage.getItem('drive-ver-como')); E.verComo = E.perfil.is_admin && v >= 1 && v <= 5 ? v : null; } catch { E.verComo = null; }
 }
 export const recarregar = () => carregar(E.usuario);
@@ -97,6 +100,9 @@ export const admin = () => Boolean(E.perfil?.is_admin);
 export const proAte = () => { const t = Date.parse(E.perfil?.pro_ate || ''); return t > Date.now() ? new Date(t) : null; };
 export const proTemporario = () => E.perfil?.plano !== 'pro' && !admin() && Boolean(proAte());
 export const pro = () => E.perfil?.plano === 'pro' || admin() || Boolean(proAte());
+// Fase do Mapa de Engenharia (Ajustes 3, 1.1, decisão do Pedro "Pro abre tudo já"): o Pro (pago ou o de 24 h) abre todas na hora;
+// o Free abre pelo nível. O admin vê tudo, ou o nível que simula em "Ver como". O servidor confere o mesmo (concluir_v3).
+export const faseAberta = (f) => (admin() ? !E.verComo || f.abre_no_nivel <= nivel() : pro() || f.abre_no_nivel <= nivel());
 export const feito = (tipo, ref) => E.feitos.has(`${tipo}:${ref}`);
 // Etapas concluídas (dos mapas e do Mapa de Engenharia): é o que faz o nível subir (nivel_por_etapas no servidor)
 export const etapasFeitas = () => [...E.feitos].filter((x) => x.startsWith('etapa:') || x.startsWith('eng_etapa:')).length;
@@ -162,3 +168,17 @@ export function sequencia(p = E.perfil) {
 const chave = (k) => `drive3-${k}-${E.usuario?.id || 'anon'}`;
 export const lembrar = (k, v) => { try { localStorage.setItem(chave(k), JSON.stringify(v)); } catch { /* sem armazenamento */ } };
 export const lembrado = (k) => { try { return JSON.parse(localStorage.getItem(chave(k)) || 'null'); } catch { return null; } };
+
+// ---------- Salvos (Ajustes 3, 1.4): a lista fica no banco (salvos_v3, cada um vê só os seus) ----------
+export const salvo = (tipo, ref) => E.salvos.some((s) => s.tipo === tipo && s.ref === ref);
+export async function salvar({ tipo, ref, titulo, href }) {
+  const item = { tipo, ref: String(ref).slice(0, 120), titulo: String(titulo).slice(0, 200), href };
+  const { error } = await sb.from('salvos_v3').insert(item);
+  if (error && error.code !== '23505') throw traduzir(error); // 23505: já estava salvo
+  if (!salvo(tipo, ref)) E.salvos.unshift({ ...item, criado_em: new Date().toISOString() });
+}
+export async function tirarSalvo(tipo, ref) {
+  const { error } = await sb.from('salvos_v3').delete().eq('tipo', tipo).eq('ref', ref);
+  if (error) throw traduzir(error);
+  E.salvos = E.salvos.filter((s) => !(s.tipo === tipo && s.ref === ref));
+}

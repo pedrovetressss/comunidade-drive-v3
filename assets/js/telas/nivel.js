@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA, logoImg } from '../marca.js?v=202612071335';
-import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612071335';
-import * as C from '../conta.js?v=202612071335';
-import * as D from '../dados.js?v=202612071335';
-import { provaDe } from '../dados.js?v=202612071335';
-import * as F from './forbia.js?v=202612071335';
+import { MARCA, logoImg } from '../marca.js?v=202612072334';
+import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612072334';
+import * as C from '../conta.js?v=202612072334';
+import * as D from '../dados.js?v=202612072334';
+import { provaDe } from '../dados.js?v=202612072334';
+import * as F from './forbia.js?v=202612072334';
 
 export async function linhaNivel() {
   const niv = await D.niveis();
@@ -40,7 +40,7 @@ const ilhaDe = (capa) => capa.replace(/\.webp$/, '-ilha.webp');
 
 function mapaFases(L, eng) {
   const n = L.n;
-  const aberta = (f) => (C.admin() && !C.E.verComo) || f.abre_no_nivel <= n;
+  const aberta = (f) => C.faseAberta(f); // Ajustes 3 (1.1): no Pro, todas abertas
   const fases = eng.fases.map((f) => {
     const feitas = f.etapas.filter((id) => C.feito('eng_etapa', id)).length;
     return { ...f, feitas, total: f.etapas.length, ab: aberta(f), completa: feitas === f.etapas.length };
@@ -57,7 +57,7 @@ function mapaFases(L, eng) {
     const status = est === 'atual' ? `${f.feitas} de ${f.total} etapas`
       : est === 'feita' ? `${ic('check', 'p')}Concluída`
         : est === 'aberta' ? `Aberta · ${f.total} ${f.total === 1 ? 'etapa' : 'etapas'}`
-          : `${ic('lock', 'p')}Abre no nível ${f.abre_no_nivel} · ${esc(nivelDe(f).nome)}`;
+          : `${ic('lock', 'p')}Premium · abre no nível ${f.abre_no_nivel} · ${esc(nivelDe(f).nome)}`;
     const [x, y] = LARGO[i], [mx, my] = ESTREITO[i];
     return `<li class="ilha ${est} ${i % 2 ? 'baixa' : 'alta'} ${i % 2 ? 'dir' : 'esq'}" style="--x:${x / 10}%;--y:${(y / 540) * 100}%;--mx:${(mx / 360) * 100}%;--my:${(my / 1400) * 100}%;--atraso:${(i * 0.7) % 3}s">
       <a href="#/engenharia" aria-label="Fase ${f.n}: ${esc(f.nome)}. ${est === 'atual' ? 'Você está aqui. ' : ''}${status.replace(/<[^>]+>/g, '')}">
@@ -67,7 +67,7 @@ function mapaFases(L, eng) {
       </a></li>`;
   }).join('');
   const resumo = `Você está na <b>fase ${fases[atual].n} · ${esc(fases[atual].nome)}</b> (${fases[atual].feitas} de ${fases[atual].total} etapas).`
-    + (prox ? ` Próxima: <b>fase ${prox.n} · ${esc(prox.nome)}</b>${prox.ab ? '.' : `, que abre quando você for ${esc(nivelDe(prox).nome)}.`}` : ' Você terminou todas as fases.');
+    + (prox ? ` Próxima: <b>fase ${prox.n} · ${esc(prox.nome)}</b>${prox.ab ? '.' : `, que abre agora no Pro, ou quando você for ${esc(nivelDe(prox).nome)}.`}` : ' Você terminou todas as fases.');
   return `<section class="secao fases-sec">
     <div class="secao-cab"><h2>Seu mapa: as 7 fases</h2><a href="#/engenharia">Abrir o Mapa de Engenharia${ic('arrow-right', 'p')}</a></div>
     <p class="mudo fases-resumo">${resumo}</p>

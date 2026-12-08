@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
 // mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612071335';
-import { md } from '../markdown.js?v=202612071335';
-import * as C from '../conta.js?v=202612071335';
-import * as D from '../dados.js?v=202612071335';
-import { celebrar, atualizarSaldo, render } from '../app.js?v=202612071335';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612072334';
+import { md } from '../markdown.js?v=202612072334';
+import * as C from '../conta.js?v=202612072334';
+import * as D from '../dados.js?v=202612072334';
+import { celebrar, atualizarSaldo, render } from '../app.js?v=202612072334';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -168,11 +168,11 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612071335').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612072334').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
   const hoje = new Date().toDateString();
   if (C.lembrado('sinal-limite') === hoje) return;
   C.lembrar('sinal-limite', hoje);
-  setTimeout(() => import('../sinal.js?v=202612071335').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612072334').then((m) => m.mostrarSinal('limite')), 600);
 }
 export function porta(tipo, ref) {
   const s = C.saldo();
@@ -203,7 +203,8 @@ export function deuCerto({ tipo, ref, titulo, proxima = null }) {
   const feito = C.feito(tipo, ref);
   const travei = `Travei no conteúdo "${titulo}". O passo em que parei foi: [número e nome do passo]. O que eu fiz: [cole o que você fez]. O que apareceu: [cole a mensagem de erro ou descreva a tela]. Me diga a causa mais provável e UMA correção para eu testar. Depois de eu testar, me diga como conferir se deu certo. Não reescreva tudo do zero.`;
   return `<div class="card deu-certo">
-      <div><b>${feito ? `${ic('circle-check')} Você já concluiu este conteúdo` : 'Chegou ao fim?'}</b><p class="fraco">Marque como concluído: conta para o seu nível e para a sua sequência de dias.</p></div>
+      <div><b>${feito ? `${ic('circle-check')} Você já concluiu este conteúdo` : 'Chegou ao fim?'}</b><p class="fraco">${feito && proxima?.titulo
+        ? `Próximo passo: <b>${esc(proxima.titulo)}</b>` : 'Marque como concluído: conta para o seu nível e para a sua sequência de dias.'}</p></div>
       <div class="acoes">${feito ? '' : `<button class="btn" data-concluir-tipo="${tipo}" data-concluir-ref="${esc(ref)}">${ic('check')}Deu certo</button>`}
         ${proxima ? `<a class="btn acao" href="${proxima.href}">${esc(proxima.rotulo || 'Próxima etapa')}${ic('arrow-right')}</a>` : ''}
         <button class="btn fantasma" data-travei>${ic('life-buoy')}Travei aqui</button></div></div>
@@ -223,7 +224,9 @@ document.addEventListener('click', async (e) => {
     const r = await C.concluir(b.dataset.concluirTipo, b.dataset.concluirRef);
     toast(r.dia?.novo_dia ? `Concluído. Sequência: ${r.dia.streak} ${r.dia.streak === 1 ? 'dia' : 'dias'}.` : 'Concluído.', 'circle-check');
     await celebrar(r);
-    render();
+    // Ajustes 3 (Parte 2): a tela não volta ao topo; fica no card do "Deu certo", que agora mostra o próximo passo
+    await render();
+    document.querySelector('#conteudo .deu-certo')?.scrollIntoView({ block: 'center' });
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }
 });
 
@@ -231,7 +234,16 @@ document.addEventListener('click', async (e) => {
 export async function proximaEtapa() {
   const m = await D.mapas();
   const meu = C.E.perfil?.trilha_recomendada;
-  const ordem = [m.mapas.find((x) => x.id === 'comece-aqui'), m.mapas.find((x) => x.id === meu), ...m.mapas].filter((x) => x && x.etapas?.length);
+  // Ajustes 3 (1.6): quem nunca usou IA (quiz) ou já começou o Do zero termina ele antes; para os outros, ele não entra na fila
+  const zero = m.mapas.find((x) => x.id === 'do-zero');
+  const comecouZero = zero && ((C.E.perfil?.quiz_v3?.p1 || []).includes('nenhuma') || zero.etapas.some((e) => C.feito('etapa', e.id)));
+  // Ajustes 3 (Parte 2): depois do Do zero, segue o mapa em que a pessoa está (última etapa aberta) e o do primeiro passo
+  // do quiz; só então o Comece aqui e o mapa do quiz. Antes, a fila voltava ao Comece aqui no meio do mapa escolhido.
+  const porHref = (h) => m.mapas.find((x) => x.id === (String(h || '').match(/^#\/mapas\/([\w-]+)\/\d+$/) || [])[1]);
+  const ultimo = porHref(C.lembrado('ultimo')?.href);
+  const doQuiz = porHref(C.E.perfil?.quiz_v3?.primeiro_passo?.href);
+  const ordem = [comecouZero ? zero : null, ultimo, doQuiz, m.mapas.find((x) => x.id === 'comece-aqui'), m.mapas.find((x) => x.id === meu),
+    ...m.mapas.filter((x) => x.id !== 'do-zero')].filter((x) => x && x.etapas?.length);
   for (const mp of ordem) {
     const e = mp.etapas.find((x) => !C.feito('etapa', x.id));
     if (e) return { mapa: mp, etapa: e, href: `#/mapas/${mp.id}/${e.numero}`, titulo: e.titulo };
@@ -247,13 +259,45 @@ export function botaoPDF() {
 }
 export const botaoCopiarLink = () => `<button type="button" class="btn fantasma" data-copiar="${esc(location.href)}">${ic('link')}Copiar link</button>`;
 
+// ---------- Estrelas e salvar (Ajustes 3, 1.3 e 1.4) ----------
+// Pedido do Pedro: "coloque 5 estrelas em todos conteudos no canto dos cards" ("é 5 estrelas e ponto final"): só as 5 estrelas, sem texto.
+const ESTRELA = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+export const estrelas = (classe = '') => `<span class="estrelas ${classe}" aria-hidden="true">${ESTRELA.repeat(5)}</span>`;
+// Botão de salvar no canto de cima, à direita (fora do link do card: botão dentro de link não é HTML válido)
+export function botaoSalvar({ tipo, ref, titulo, href }) {
+  const on = C.salvo(tipo, ref);
+  return `<button type="button" class="salvar" data-salvar-tipo="${esc(tipo)}" data-salvar-ref="${esc(ref)}" data-salvar-titulo="${esc(titulo)}" data-salvar-href="${esc(href)}"
+    aria-pressed="${on}" aria-label="${on ? 'Tirar dos salvos' : 'Salvar'}: ${esc(titulo)}" title="${on ? 'Tirar dos salvos' : 'Salvar'}">${ic('bookmark')}</button>`;
+}
+export const salvavel = (html, s) => `<div class="salvavel">${html}${botaoSalvar(s)}</div>`;
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-salvar-tipo]');
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const s = { tipo: b.dataset.salvarTipo, ref: b.dataset.salvarRef, titulo: b.dataset.salvarTitulo, href: b.dataset.salvarHref };
+  const ligar = !C.salvo(s.tipo, s.ref);
+  b.disabled = true;
+  try {
+    if (ligar) await C.salvar(s); else await C.tirarSalvo(s.tipo, s.ref);
+    $$(`[data-salvar-tipo="${CSS.escape(s.tipo)}"][data-salvar-ref="${CSS.escape(s.ref)}"]`).forEach((x) => {
+      x.setAttribute('aria-pressed', String(ligar)); x.title = ligar ? 'Tirar dos salvos' : 'Salvar';
+      x.setAttribute('aria-label', `${ligar ? 'Tirar dos salvos' : 'Salvar'}: ${s.titulo}`);
+    });
+    toast(ligar ? 'Salvo. Está em <a href="#/salvos">Salvos</a>.' : 'Tirado dos salvos.', 'bookmark');
+    if (!ligar && location.hash === '#/salvos') render();
+  } catch (erro) { toast(esc(erro.message), 'triangle-alert'); }
+  b.disabled = false;
+});
+
 // ---------- Card de lista (3.7): miniatura 16:9, título com o resultado, 1 linha, tempo, 1 ação ----------
-export function card({ href, capa, capa640, titulo, linha, meta = [], pe = 'Abrir', feito = false, extra = '' }) {
-  return `<a class="card item" href="${href}">
+// Com `salvar`, o card ganha o botão de salvar no canto; as 5 estrelas ficam no pé, ao lado da seta.
+export function card({ href, capa, capa640, titulo, linha, meta = [], pe = 'Abrir', feito = false, extra = '', salvar = null }) {
+  const a = `<a class="card item" href="${href}">
     ${capa ? `<div class="midia">${img(capa, capa640 || null, '')}</div>` : ''}
     <div class="item-corpo">${extra}<h3>${esc(titulo)}</h3>${linha ? `<p>${esc(linha)}</p>` : ''}
       ${meta.length ? `<div class="meta">${meta.join('')}</div>` : ''}
-      <div class="item-pe"><span>${esc(pe)}</span>${feito ? `<span class="marca-feito">${ic('circle-check', 'p')}Feito</span>` : ic('arrow-right', 'p')}</div></div></a>`;
+      <div class="item-pe"><span>${esc(pe)}</span><span class="item-pe-dir">${estrelas()}${feito ? `<span class="marca-feito">${ic('circle-check', 'p')}Feito</span>` : ic('arrow-right', 'p')}</span></div></div></a>`;
+  return salvar ? salvavel(a, { titulo, href, ...salvar }) : a;
 }
 export const barra = (feitos, total) => `<div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${feitos}" aria-label="${feitos} de ${total}"><i style="width:${total ? Math.round((feitos / total) * 100) : 0}%"></i></div>`;
 

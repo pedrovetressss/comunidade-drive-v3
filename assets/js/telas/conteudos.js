@@ -1,8 +1,8 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612071335';
-import * as C from '../conta.js?v=202612071335';
-import * as D from '../dados.js?v=202612071335';
-import * as F from './forbia.js?v=202612071335';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612072334';
+import * as C from '../conta.js?v=202612072334';
+import * as D from '../dados.js?v=202612072334';
+import * as F from './forbia.js?v=202612072334';
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
 
@@ -50,11 +50,10 @@ export async function projetos() {
   return {
     titulo: p.titulo,
     html: `<header class="cab"><h1>${esc(p.titulo)}</h1><p>${esc(p.linha)}</p></header>
-      <p class="fraco" style="margin:-12px 0 20px;max-width:760px">${esc(p.como_usar)}</p>
       ${filtrosHTML('Filtrar por nível', niveisP, (f) => (f === 'Todos' ? p.itens.length : p.itens.filter((x) => x.nivel === f).length))}
       <div class="grade">${p.itens.map((x) => `<div data-grupo="${esc(x.nivel)}">${F.card({
         href: `#/projetos/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.o_que_faz,
-        meta: [F.metaItem('gauge', x.nivel)], pe: 'Ver', feito: C.feito('projeto', x.slug) })}</div>`).join('')}</div>${nada()}`,
+        meta: [F.metaItem('gauge', x.nivel)], pe: 'Ver', feito: C.feito('projeto', x.slug), salvar: { tipo: 'projeto', ref: x.slug } })}</div>`).join('')}</div>${nada()}`,
     montar: (el) => ligarFiltros(el),
   };
 }
@@ -112,7 +111,7 @@ export async function guias() {
       ${filtrosHTML('Filtrar por nível', niveis, (f) => (f === 'Todos' ? g.guias.length : g.guias.filter((x) => x.nivel === f).length))}
       <div class="grade">${g.guias.map((x) => `<div data-grupo="${esc(x.nivel)}">${F.card({
         href: `#/guias/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.ganho,
-        meta: [F.metaItem('gauge', x.nivel)], pe: 'Abrir', feito: C.feito('guia', x.slug) })}</div>`).join('')}</div>${nada()}`,
+        meta: [F.metaItem('gauge', x.nivel)], pe: 'Abrir', feito: C.feito('guia', x.slug), salvar: { tipo: 'guia', ref: x.slug } })}</div>`).join('')}</div>${nada()}`,
     montar: (el) => ligarFiltros(el),
   };
 }
@@ -163,12 +162,12 @@ export async function biblioteca() {
   const cats = Object.keys(b.categorias);
   return {
     titulo: b.titulo,
-    html: `<header class="cab"><h1>${esc(b.titulo)}</h1><p class="cab-destaque">${esc(b.linha)}</p><p>${esc((b.linha_2 || '').replace('{n}', b.itens.length))}</p></header>
+    html: `<header class="cab"><h1>${esc(b.titulo)}</h1><p>${esc(b.linha.replace('{n}', b.itens.length))}</p></header>
       <label class="busca">${ic('search')}<span class="sr">Buscar</span><input type="search" id="busca" placeholder="Buscar pelo nome ou pelo que faz"></label>
       ${filtrosHTML('Categoria', cats, (f) => (f === 'Todos' ? b.itens.length : b.categorias[f] || 0))}
       <div class="grade">${b.itens.map((x) => `<div data-grupo="${esc(x.categoria)}">${F.card({
         href: `#/biblioteca/${x.slug}`, capa: x.midia, capa640: x.midia_640, titulo: x.nome_curto || x.nome, linha: x.o_que_e,
-        meta: [F.metaItem('gauge', x.nivel), F.metaItem('layout-grid', x.categoria)], pe: 'Ver' })}</div>`).join('')}</div>${nada()}`,
+        meta: [F.metaItem('gauge', x.nivel), F.metaItem('layout-grid', x.categoria)], pe: 'Ver', salvar: { tipo: 'ferramenta', ref: x.slug } })}</div>`).join('')}</div>${nada()}`,
     montar: (el) => ligarFiltros(el),
   };
 }

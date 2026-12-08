@@ -1,7 +1,7 @@
 {
  "versao": 3,
  "titulo": "Projetos prontos",
- "linha": "Sistemas abertos para o seu negócio, cada um com o prompt que instala por você.",
+ "linha": "Sistemas abertos para o seu negócio: cole o prompt de instalação no Claude Code, no Codex ou no Cursor e ele instala por você.",
  "como_usar": "Cole o prompt de instalação no seu agente (Claude Code, Codex ou Cursor) e ele faz o resto. Os passos abaixo servem para conferir.",
  "total": 11,
  "estrelas_total": 1649,

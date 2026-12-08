@@ -1,0 +1,665 @@
+// Animação em motion (Ajustes 3, Parte 3C): o "motor" que desenha as cenas escritas pelo Gemini, a página da animação
+// e a gravação do vídeo no navegador da pessoa (sem servidor de vídeo).
+// - motor(): roda só DENTRO do iframe sandbox (allow-scripts, sem allow-same-origin) e no HTML baixado. Ele é o mesmo
+//   para a prévia e para o vídeo: cada quadro depende só do tempo t, então o que se vê é o que se baixa.
+// - O código gerado nunca roda nesta página: ela só monta o HTML (texto) e recebe os quadros prontos (ImageBitmap).
+// - Vídeo: WebCodecs (H.264) + MP4 montado aqui, 30 quadros por segundo, 1080 na largura menor. Sem H.264, sai WebM.
+
+// ======================================================================================================
+// Motor (vai como texto para dentro do iframe: não pode usar nada de fora desta função)
+// ======================================================================================================
+export function motor() {
+  'use strict';
+  const D = window.__M;
+  const C = window.__C || [];
+  const FONTE = '"DriveM", "Arial Black", "Segoe UI", system-ui, sans-serif';
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const E = {
+    linear: (x) => clamp(x, 0, 1),
+    saida: (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3),
+    entrada: (x) => Math.pow(clamp(x, 0, 1), 3),
+    suave: (x) => { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; },
+    mola: (x) => { x = clamp(x, 0, 1); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); },
+    elastico: (x) => { x = clamp(x, 0, 1); if (x === 0 || x === 1) return x; return Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * (2 * Math.PI / 3)) + 1; },
+    expo: (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(x, 0, 1))),
+  };
+  const faixa = (p, a, b) => clamp((p - a) / ((b - a) || 1e-6), 0, 1);
+  const mix = (a, b, k) => a + (b - a) * k;
+  const rand = (n) => { const x = Math.sin((n + 1) * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+  const rgb = (c) => {
+    const h = String(c || '#000').replace('#', '');
+    const f = h.length === 3 ? h.split('').map((x) => x + x).join('') : h.slice(0, 6);
+    return [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16) || 0);
+  };
+  const alfa = (c, a) => (typeof c === 'string' && c[0] === '#' ? `rgba(${rgb(c).join(',')},${clamp(a, 0, 1)})` : c);
+  // Área segura de cada formato (esquerda, topo, direita, base): fora dela a interface da rede cobre o vídeo
+  const SEG = { '9:16': [0.08, 0.11, 0.08, 0.2], '1:1': [0.07, 0.07, 0.07, 0.07], '16:9': [0.06, 0.08, 0.06, 0.1] };
+
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  // Números do texto sobem de 0 até o valor (counter / number roll), no formato brasileiro (1.200 · 4,9 · R$ 79)
+  const contados = new Set();
+  function contar(T, q) {
+    const s = String(T).replace(/\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g, (m) => {
+      const dec = (m.split(',')[1] || '').length;
+      const milhar = /\.\d{3}/.test(m);
+      const v = parseFloat(m.replace(/\./g, '').replace(',', '.')) * clamp(q, 0, 1);
+      let x = v.toFixed(dec).replace('.', ',');
+      if (milhar) { const [i, d] = x.split(','); x = i.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (d ? `,${d}` : ''); }
+      return x;
+    });
+    contados.add(s);
+    return s;
+  }
+  // Só o que veio do briefing vai para a tela: o texto (ou um pedaço dele) ou um número contado a partir dele
+  const permitido = (M, s) => contados.has(s) || M.f.some((f) => f.includes(s));
+
+  // ---------- Texto: quebra de linha, tamanho que cabe na área segura e os efeitos com o nome do vocabulário ----------
+  const layouts = new Map();
+  const PALAVRA_FRACA = new Set(['a', 'o', 'as', 'os', 'e', 'é', 'de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'em', 'um', 'uma', 'com', 'por', 'para', 'pra', 'que', 'ao', 'à', 'se', 'ou']);
+  function medir(ctx, M, T, o) {
+    const chave = [M.W, M.H, T, o.tam, o.larg, o.alt, o.peso].join('|');
+    if (layouts.has(chave)) return layouts.get(chave);
+    const A = M.area;
+    const larg = A.w * clamp(o.larg ?? 1, 0.25, 1);
+    const altMax = A.h * clamp(o.alt ?? 0.6, 0.12, 1);
+    const piso = M.min * 0.045, pisoAbs = M.min * 0.032; // legível no celular
+    let tam = Math.max(piso, M.min * clamp(o.tam ?? 0.09, 0.03, 0.25));
+    const palavras = T.split(/\s+/).filter(Boolean);
+    const peso = o.peso || 800;
+    let L;
+    for (let k = 0; k < 80; k++) {
+      ctx.font = `${peso} ${tam}px ${FONTE}`;
+      const esp = ctx.measureText(' ').width;
+      const linhas = []; let atual = [], w = 0, maior = 0;
+      for (const p of palavras) {
+        const pw = ctx.measureText(p).width; maior = Math.max(maior, pw);
+        if (atual.length && w + esp + pw > larg) {
+          // "R$" nunca fica sozinho no fim da linha: desce junto com o valor (Ajustes 3 · Parte 4)
+          const leva = atual.length > 1 && atual[atual.length - 1].t === 'R$' ? [atual.pop()] : [];
+          if (leva.length) w -= esp + leva[0].w;
+          linhas.push({ p: atual, w }); atual = [...leva, { t: p, w: pw }]; w = leva.length ? leva[0].w + esp + pw : pw;
+        }
+        else { w = atual.length ? w + esp + pw : pw; atual.push({ t: p, w: pw }); }
+      }
+      if (atual.length) linhas.push({ p: atual, w });
+      const lh = tam * 1.12;
+      L = { tam, esp, lh, linhas, larg, maior, peso, n: palavras.length, w: Math.max(...linhas.map((l) => l.w)), h: linhas.length * lh };
+      if ((maior <= larg && L.h <= altMax) || tam <= pisoAbs) break;
+      tam = Math.max(pisoAbs, tam * 0.94);
+    }
+    // Uma palavra enorme que nem no piso cabe: o bloco inteiro encolhe para caber (nada sai cortado)
+    L.fator = Math.min(1, larg / Math.max(L.w, 1), altMax / Math.max(L.h, 1));
+    layouts.set(chave, L);
+    return L;
+  }
+
+  const EF = {
+    'fade in': ['b', (q) => ({ a: E.saida(q) })],
+    'fade out': ['b', (q) => ({ a: 1 - E.entrada(q) })],
+    'slide up': ['b', (q, L) => ({ a: E.saida(q), dy: (1 - E.saida(q)) * L.tam * 0.9 })],
+    'scale in': ['b', (q) => ({ a: E.saida(q), s: 0.86 + 0.14 * E.saida(q) })],
+    'blur in': ['b', (q, L) => ({ a: E.saida(q), blur: (1 - E.saida(q)) * L.tam * 0.3 })],
+    'mask reveal': ['l', (q, L) => ({ dy: (1 - E.suave(q)) * L.lh })],
+    typewriter: ['c', () => ({})],
+    stagger: ['p', (q, L) => ({ a: E.saida(q), dy: (1 - E.saida(q)) * L.tam * 0.6 })],
+    'split text': ['p', (q, L) => ({ a: E.saida(q), dy: (1 - E.saida(q)) * L.tam * 0.9, rot: (1 - E.saida(q)) * 0.12 })],
+    'kinetic typography': ['p', (q) => ({ a: clamp(q * 3, 0, 1), s: 0.35 + 0.65 * E.mola(q) })],
+    counter: ['b', (q) => ({ a: clamp(q * 4, 0, 1) })],
+    'path draw': ['b', (q) => ({ a: E.saida(q) })],
+    morph: ['b', (q) => ({ a: E.saida(q), s: 0.6 + 0.4 * E.mola(q), rot: (1 - E.saida(q)) * -0.18 })],
+    parallax: ['p', (q, L, i) => ({ a: E.saida(q), dy: (1 - E.saida(q)) * L.tam * (0.8 + (i % 3) * 0.7) })],
+    'scroll-driven': ['b', (q, L) => ({ a: E.linear(q * 1.5), dy: (1 - E.linear(q)) * L.tam * 1.4 })],
+    'ken burns': ['b', (q) => ({ a: faixa(q, 0, 0.2), s: 1 + 0.07 * q })],
+    'zoom punch': ['b', (q) => ({ a: clamp(q * 5, 0, 1), s: 1 + 0.55 * (1 - E.expo(q)) })],
+    'whip pan': ['b', (q, L, i, M) => ({ a: clamp(q * 3, 0, 1), dx: (1 - E.expo(q)) * M.W * 0.7, blur: (1 - E.expo(q)) * 26 })],
+    glitch: ['b', (q) => ({ a: clamp(q * 3, 0, 1) })],
+    shake: ['b', (q, L, i, M) => ({ a: clamp(q * 4, 0, 1), dx: Math.sin(M.t * 70) * (1 - q) * L.tam * 0.18 })],
+    spring: ['p', (q) => ({ a: clamp(q * 4, 0, 1), s: Math.max(0, E.mola(q)) })],
+    flip: ['p', (q) => ({ a: clamp(q * 2, 0, 1), sy: Math.abs(Math.cos((1 - E.saida(q)) * Math.PI / 2)) })],
+    'light sweep': ['b', (q) => ({ a: E.saida(q) })],
+    marquee: ['b', (q, L) => ({ a: E.saida(q), dx: (1 - E.saida(q)) * L.tam * 3 })],
+    'loop idle': ['b', (q, L, i, M) => ({ a: E.saida(clamp(q * 3, 0, 1)), s: 1 + 0.025 * Math.sin(M.t * Math.PI * 0.9) })],
+  };
+  EF['number roll'] = EF.counter; EF.bounce = EF.spring; EF.shine = EF['light sweep']; EF['line draw'] = EF['path draw'];
+
+  function texto(M, ctx, T, o) {
+    o = o || {};
+    if (T === undefined || T === null) return null;
+    T = String(T).replace(/\s+/g, ' ').trim();
+    if (!T) return null;
+    if (!permitido(M, T)) { if (M.fora.length < 40 && !M.fora.includes(T)) M.fora.push(T); return null; }
+    const nome = String(o.efeito || 'fade in').toLowerCase();
+    const [modo, fn] = EF[nome] || EF['fade in'];
+    const q = clamp(o.p ?? 1, 0, 1);
+    const L = medir(ctx, M, T, o);
+    const A = M.area;
+    const pad = o.fundo ? L.tam * 0.5 : 0;
+    const bw = L.w * L.fator, bh = L.h * L.fator;
+    const alinhar = o.alinhar || 'center';
+    let left = alinhar === 'left' ? A.x + A.w * (o.x ?? 0) + pad : alinhar === 'right' ? A.x + A.w * (o.x ?? 1) - bw - pad : A.x + A.w * (o.x ?? 0.5) - bw / 2;
+    let top = A.y + A.h * (o.y ?? 0.5) - bh / 2;
+    left = clamp(left, A.x + pad, A.x + A.w - bw - pad);
+    top = clamp(top, A.y + pad, A.y + A.h - bh - pad);
+    const cx = left + bw / 2, cy = top + bh / 2;
+    const cor = o.cor || M.cor.texto, corM = o.destaque || M.cor.destaque;
+    // Destaque só em palavra que conta: artigo, preposição e conectivo não ganham a cor (Ajustes 3 · Parte 4: "Turmas de **no** máximo")
+    const pals = L.linhas.flatMap((l) => l.p.map((x) => x.t.toLowerCase()));
+    const marcar = new Set((Array.isArray(o.marcar) ? o.marcar : []).map((i) => (i < 0 ? L.n + i : i)).filter((i) => !PALAVRA_FRACA.has(pals[i])));
+    const caixa = { x: left - pad, y: top - pad, w: bw + pad * 2, h: bh + pad * 2, tam: L.tam * L.fator, T };
+    M.caixas.push(caixa);
+
+    ctx.save();
+    const tb = modo === 'b' ? fn(q, L, 0, M) : { a: 1 };
+    ctx.translate(cx + (tb.dx || 0), cy + (tb.dy || 0));
+    if (tb.rot) ctx.rotate(tb.rot);
+    const s = (tb.s ?? 1) * L.fator;
+    ctx.scale(s * (tb.sx ?? 1), s * (tb.sy ?? 1));
+    ctx.globalAlpha *= clamp(tb.a ?? 1, 0, 1);
+    if (tb.blur > 0.5) ctx.filter = `blur(${tb.blur}px)`;
+    const ox = -L.w / 2, oy = -L.h / 2; // canto do bloco, no espaço sem o fator
+    if (o.fundo) {
+      ctx.save();
+      if (modo !== 'b') ctx.globalAlpha *= E.saida(faixa(q, 0, 0.3));
+      if (o.brilho) { ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = L.tam * 0.6; ctx.shadowOffsetY = L.tam * 0.15; } // o botão se solta do fundo
+      ctx.fillStyle = o.fundo; rr(ctx, ox - pad / L.fator, oy - pad / L.fator, L.w + 2 * pad / L.fator, L.h + 2 * pad / L.fator, (o.raio ?? 0.5) * L.tam * 1.6);
+      ctx.fill(); ctx.restore();
+    }
+    if (o.sombra) { ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = L.tam * 0.25; ctx.shadowOffsetY = L.tam * 0.06; }
+    ctx.font = `${L.peso} ${L.tam}px ${FONTE}`;
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    const total = T.replace(/\s+/g, '').length;
+    const visiveis = modo === 'c' ? Math.floor(q * total + 0.0001) : Infinity;
+    let gi = 0, ci = 0, cursor = null;
+    L.linhas.forEach((ln, li) => {
+      const lx = alinhar === 'left' ? ox : alinhar === 'right' ? ox + L.w - ln.w : ox + (L.w - ln.w) / 2;
+      const ly = oy + li * L.lh + L.lh / 2;
+      if (modo === 'l') { ctx.save(); ctx.beginPath(); ctx.rect(ox - L.tam, ly - L.lh / 2, L.w + L.tam * 2, L.lh); ctx.clip(); }
+      let x = lx;
+      for (const pw of ln.p) {
+        const i = gi++;
+        let txt = pw.t;
+        if (nome === 'counter' || nome === 'number roll') txt = contar(txt, E.saida(q));
+        if (modo === 'c') {
+          const resto = visiveis - ci; ci += txt.length;
+          if (resto <= 0) { x += pw.w + L.esp; continue; }
+          if (resto <= txt.length) { txt = txt.slice(0, resto); cursor = { x: x + ctx.measureText(txt).width, y: ly }; }
+        }
+        let tr = {};
+        if (modo === 'p') { const ini = L.n > 1 ? (i / (L.n - 1)) * 0.55 : 0; tr = fn(faixa(q, ini, ini + 0.45), L, i, M); }
+        else if (modo === 'l') tr = fn(faixa(q, li * 0.12, li * 0.12 + 0.7), L, i, M);
+        let c = marcar.has(i) ? corM : cor;
+        if (nome === 'kinetic typography' && q < 1) { const ini = L.n > 1 ? (i / (L.n - 1)) * 0.55 : 0; if (q >= ini && q < ini + 0.45) c = corM; }
+        ctx.save();
+        const mx = x + pw.w / 2;
+        ctx.translate(mx + (tr.dx || 0), ly + (tr.dy || 0));
+        if (tr.rot) ctx.rotate(tr.rot);
+        const ws = tr.s ?? 1;
+        if (ws <= 0.001 || (tr.sy ?? 1) <= 0.001) { ctx.restore(); x += pw.w + L.esp; continue; }
+        ctx.scale(ws * (tr.sx ?? 1), ws * (tr.sy ?? 1));
+        ctx.globalAlpha *= clamp(tr.a ?? 1, 0, 1);
+        if (nome === 'glitch' && q < 1) {
+          const f = Math.floor(M.t * 15), k = (1 - q) * L.tam * 0.08;
+          if (rand(f + i) > 0.35) { ctx.fillStyle = alfa(corM, 0.85); ctx.fillText(txt, -pw.w / 2 + k * (rand(f) * 2 - 1) * 3, -k); ctx.fillStyle = alfa(M.cor.fundo2, 0.85); ctx.fillText(txt, -pw.w / 2 - k * 2, k); }
+        }
+        ctx.fillStyle = c;
+        ctx.fillText(txt, -pw.w / 2, 0);
+        ctx.restore();
+        x += pw.w + L.esp;
+      }
+      if (modo === 'l') ctx.restore();
+      if (nome === 'path draw' || nome === 'line draw') {
+        const k = E.suave(faixa(q, 0.2 + li * 0.1, 0.9));
+        ctx.save(); ctx.shadowColor = 'transparent'; ctx.strokeStyle = corM; ctx.lineWidth = L.tam * 0.09; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(lx, ly + L.tam * 0.62); ctx.lineTo(lx + ln.w * k, ly + L.tam * 0.62); if (k > 0.01) ctx.stroke(); ctx.restore();
+      }
+    });
+    if (nome === 'typewriter' && q < 1) { // cursor piscando logo depois da última letra que apareceu
+      const cx0 = cursor ? cursor.x : (alinhar === 'left' ? ox : alinhar === 'right' ? ox + L.w - L.linhas[0].w : ox + (L.w - L.linhas[0].w) / 2);
+      const cy0 = cursor ? cursor.y : oy + L.lh / 2;
+      ctx.save(); ctx.globalAlpha *= Math.floor(M.t * 2.5) % 2 ? 0.25 : 1; ctx.fillStyle = corM;
+      ctx.fillRect(cx0 + L.tam * 0.06, cy0 - L.lh * 0.36, L.tam * 0.08, L.lh * 0.72); ctx.restore();
+    }
+    if (nome === 'light sweep' || nome === 'shine' || o.brilho) { // faixa de luz que atravessa o bloco a cada 2,2 s
+      const k = (M.t % 2.2) / 2.2;
+      const bx = ox - pad / L.fator, by = oy - pad / L.fator, bW = L.w + 2 * pad / L.fator, bH = L.h + 2 * pad / L.fator;
+      ctx.save(); ctx.shadowColor = 'transparent';
+      rr(ctx, bx, by, bW, bH, (o.raio ?? 0.5) * L.tam * 1.6); ctx.clip();
+      const px = mix(bx - bW * 0.6, bx + bW * 1.6, k);
+      const g = ctx.createLinearGradient(px - L.tam, 0, px + L.tam, 0);
+      g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(bx, by, bW, bH); ctx.restore();
+    }
+    ctx.restore();
+    return caixa;
+  }
+
+  // ---------- Formas e fundo ----------
+  function fundo(ctx, c1, c2, ang) {
+    const M = this; const a = ((ang ?? 135) * Math.PI) / 180, r = Math.hypot(M.W, M.H) / 2;
+    const g = ctx.createLinearGradient(M.W / 2 - Math.cos(a) * r, M.H / 2 - Math.sin(a) * r, M.W / 2 + Math.cos(a) * r, M.H / 2 + Math.sin(a) * r);
+    g.addColorStop(0, c1 || M.cor.fundo); g.addColorStop(1, c2 || M.cor.fundo2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, M.W, M.H);
+  }
+  function luz(ctx, x, y, r, cor, a) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, Math.max(1, r));
+    g.addColorStop(0, alfa(cor || this.cor.destaque, a ?? 0.45)); g.addColorStop(1, alfa(cor || this.cor.destaque, 0));
+    ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  function ret(ctx, x, y, w, h, r, cor) { if (w <= 0 || h <= 0) return; rr(ctx, x, y, w, h, r || 0); ctx.fillStyle = cor || this.cor.destaque; ctx.fill(); }
+  function circ(ctx, x, y, r, cor) { if (r <= 0) return; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = cor || this.cor.destaque; ctx.fill(); }
+  function anel(ctx, x, y, r, esp, cor, prog) {
+    const k = clamp(prog ?? 1, 0, 1); if (r <= 0 || k <= 0) return;
+    // Ajustes 3 · Parte 4: o anel é desenhado no fim da cena, já sabendo onde está o texto, para nunca cruzar uma frase
+    if (this.aneis) { this.aneis.push({ x, y, r, esp: esp || 8, cor: cor || this.cor.destaque, k, m: ctx.getTransform(), a: ctx.globalAlpha, f: ctx.filter }); return; }
+    ctx.beginPath(); ctx.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k);
+    ctx.strokeStyle = cor || this.cor.destaque; ctx.lineWidth = esp || 8; ctx.lineCap = 'round'; ctx.stroke();
+  }
+  // O traço do anel (de r - esp/2 a r + esp/2) passa por dentro da caixa do texto?
+  function cruza(n, y, b) {
+    const dx = Math.max(b.x - n.x, 0, n.x - (b.x + b.w)), dy = Math.max(b.y - y, 0, y - (b.y + b.h));
+    const perto = Math.hypot(dx, dy);
+    const longe = Math.max(...[[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]].map(([px, py]) => Math.hypot(px - n.x, py - y)));
+    return perto <= n.r + n.esp / 2 && longe >= n.r - n.esp / 2;
+  }
+  function aneisNoFim(ctx, M, caixas) {
+    for (const n of M.aneis) {
+      let y = n.y;
+      const ruins = caixas.filter((b) => cruza(n, y, b));
+      if (ruins.length) {
+        const folga = n.r * 0.15 + n.esp;
+        const topo = Math.min(...ruins.map((b) => b.y)), base = Math.max(...ruins.map((b) => b.y + b.h));
+        const opcoes = [topo - n.r - folga, base + n.r + folga].filter((v) => v - n.r - n.esp >= 0 && v + n.r + n.esp <= M.H && !caixas.some((b) => cruza(n, v, b)));
+        if (!opcoes.length) continue; // não cabe sem cruzar o texto: o enfeite sai
+        y = opcoes.sort((u, v) => Math.abs(u - n.y) - Math.abs(v - n.y))[0];
+      }
+      ctx.save(); ctx.setTransform(n.m); ctx.globalAlpha = n.a; ctx.filter = n.f;
+      ctx.beginPath(); ctx.arc(n.x, y, n.r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * n.k);
+      ctx.strokeStyle = n.cor; ctx.lineWidth = n.esp; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore();
+    }
+    M.aneis = null;
+  }
+  function traco(ctx, pts, prog, cor, esp) {
+    if (!Array.isArray(pts) || pts.length < 2) return;
+    const seg = []; let tot = 0;
+    for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); tot += d; }
+    let falta = tot * clamp(prog ?? 1, 0, 1);
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length && falta > 0; i++) {
+      const k = Math.min(1, falta / (seg[i - 1] || 1));
+      ctx.lineTo(mix(pts[i - 1][0], pts[i][0], k), mix(pts[i - 1][1], pts[i][1], k)); falta -= seg[i - 1];
+    }
+    ctx.strokeStyle = cor || this.cor.destaque; ctx.lineWidth = esp || 8; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+  }
+
+  const cacheM = {};
+  function fazM(W, H) {
+    const k = `${W}x${H}`;
+    if (cacheM[k]) return cacheM[k];
+    const [e, t, d, b] = SEG[D.formato] || SEG['9:16'];
+    const M = {
+      W, H, min: Math.min(W, H), area: { x: W * e, y: H * t, w: W * (1 - e - d), h: H * (1 - t - b) },
+      cor: D.paleta, f: D.textos.slice(), e: E, fps: D.fps, dur: D.duracao, t: 0, d: 1, caixas: [], fora: [],
+      faixa, mix, clamp, rand, alfa, contar,
+      tremor: (s, forca) => ({ x: Math.sin(s * 53) * (forca ?? 10), y: Math.cos(s * 47) * (forca ?? 10) }),
+    };
+    M.fundo = fundo.bind(M); M.luz = luz.bind(M); M.ret = ret.bind(M); M.circ = circ.bind(M); M.anel = anel.bind(M); M.traco = traco.bind(M);
+    M.texto = (ctx, T, o) => texto(M, ctx, T, o);
+    M.pilula = (ctx, T, o) => texto(M, ctx, T, Object.assign({ fundo: M.cor.destaque, cor: M.cor.fundo, tam: 0.085, brilho: true, raio: 1, larg: 0.9, alt: 0.3 }, o || {}));
+    cacheM[k] = M;
+    return M;
+  }
+
+  // Cena padrão: entra quando a cena escrita pela IA falha. Fundo da paleta e o texto com o efeito escolhido.
+  function padrao(ctx, p, M, T, c, i) {
+    M.fundo(ctx, M.cor.fundo, M.cor.fundo2, 120 + i * 35);
+    M.luz(ctx, M.W * (0.2 + 0.6 * rand(i)), M.H * (0.25 + 0.5 * rand(i + 7)), M.min * 0.75, M.cor.destaque, 0.22);
+    if (i === D.cenas.length - 1) M.pilula(ctx, T, { p: faixa(p, 0, 0.3), efeito: 'spring' });
+    else M.texto(ctx, T, { efeito: c.efeito, p: faixa(p, 0, 0.4), tam: 0.1 });
+  }
+  function limpar(ctx) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    ctx.filter = 'none'; ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+  }
+  const falhas = new Set();
+  function camada(ctx, i, t, M) {
+    const c = D.cenas[i];
+    const d = Math.max(0.1, c.fim - c.inicio), s = t - c.inicio, p = clamp(s / d, 0, 1);
+    M.d = d;
+    const T = M.f[c.frase] ?? '';
+    ctx.save();
+    const desde = M.caixas.length; M.aneis = [];
+    try {
+      if (C[i]) C[i](ctx, p, M.W, M.H, M, T, s); else padrao(ctx, p, M, T, c, i);
+      aneisNoFim(ctx, M, M.caixas.slice(desde));
+    } catch (e) {
+      M.aneis = null;
+      falhas.add(i);
+      ctx.restore(); limpar(ctx); ctx.save();
+      ctx.fillStyle = D.paleta.fundo; ctx.fillRect(0, 0, M.W, M.H);
+      padrao(ctx, p, M, T, c, i);
+    }
+    ctx.restore();
+  }
+  function indice(t) {
+    let i = 0;
+    while (i < D.cenas.length - 1 && t >= D.cenas[i + 1].inicio) i++;
+    return i;
+  }
+  // Transições (meio segundo no começo da cena nova, desenhando a anterior por baixo)
+  function desenhar(ctx, t, W, H) {
+    const M = fazM(W, H);
+    M.t = t; M.caixas.length = 0;
+    if (ctx.reset) ctx.reset(); else { limpar(ctx); ctx.clearRect(0, 0, W, H); }
+    ctx.fillStyle = D.paleta.fundo; ctx.fillRect(0, 0, W, H);
+    const i = indice(t), c = D.cenas[i];
+    const TR = Math.min(0.5, (c.fim - c.inicio) * 0.3);
+    const k = i > 0 ? clamp((t - c.inicio) / TR, 0, 1) : 1;
+    const tipo = c.transicao || 'corte';
+    if (k >= 1 || tipo === 'corte') { camada(ctx, i, t, M); return M; }
+    const e = E.suave(k);
+    ctx.save();
+    if (tipo === 'deslizar') ctx.translate(-W * 0.35 * e, 0);
+    if (tipo === 'chicote') { ctx.translate(-W * e, 0); if (e > 0.05) ctx.filter = `blur(${Math.round(30 * Math.sin(e * Math.PI))}px)`; }
+    if (tipo === 'zoom') { ctx.translate(W / 2, H / 2); ctx.scale(1 + 0.25 * e, 1 + 0.25 * e); ctx.translate(-W / 2, -H / 2); }
+    camada(ctx, i - 1, t, M);
+    ctx.restore(); limpar(ctx);
+    ctx.save();
+    if (tipo === 'fade') ctx.globalAlpha = e;
+    if (tipo === 'deslizar') ctx.translate(W * (1 - e), 0);
+    if (tipo === 'chicote') { ctx.translate(W * (1 - e), 0); if (e < 0.95) ctx.filter = `blur(${Math.round(30 * Math.sin(e * Math.PI))}px)`; }
+    if (tipo === 'zoom') { ctx.globalAlpha = e; ctx.translate(W / 2, H / 2); ctx.scale(0.8 + 0.2 * e, 0.8 + 0.2 * e); ctx.translate(-W / 2, -H / 2); }
+    if (tipo === 'cortina') { ctx.beginPath(); ctx.rect(0, 0, W * e, H); ctx.clip(); }
+    if (tipo === 'circulo') { ctx.beginPath(); ctx.arc(W / 2, H / 2, Math.hypot(W, H) / 2 * e, 0, Math.PI * 2); ctx.clip(); }
+    camada(ctx, i, t, M);
+    ctx.restore(); limpar(ctx);
+    return M;
+  }
+
+  // Teste prévio: a cena que quebra em qualquer ponto vira a cena padrão desde o início (prévia e vídeo iguais)
+  const quebradas = [];
+  (function testar() {
+    const cv = document.createElement('canvas'); cv.width = 108; cv.height = Math.round(108 * D.h / D.w);
+    const ctx = cv.getContext('2d');
+    D.cenas.forEach((c, i) => {
+      if (!C[i]) { if (c.codigo !== false) quebradas.push(i); return; }
+      for (const p of [0, 0.1, 0.25, 0.5, 0.75, 0.95, 1]) {
+        falhas.clear();
+        try { desenhar(ctx, c.inicio + p * (c.fim - c.inicio - 0.001), cv.width, cv.height); } catch (e) { falhas.add(i); }
+        if (falhas.has(i)) { C[i] = null; quebradas.push(i); break; }
+      }
+    });
+  })();
+
+  // ---------- Prévia: toca em loop; clique pausa. Com prefers-reduced-motion, começa parada ----------
+  const tela = document.getElementById('v');
+  const ctxTela = tela.getContext('2d', { alpha: false });
+  const parada = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tocando = !parada, base = performance.now(), tPausa = parada ? Math.min(D.duracao, D.cenas[0].fim * 0.9) : 0, gravando = false;
+  const botao = document.getElementById('play');
+  function ajustar() {
+    const r = tela.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(1, Math.min(D.w, Math.round(r.width * dpr)));
+    tela.width = w; tela.height = Math.round(w * D.h / D.w);
+  }
+  ajustar(); addEventListener('resize', () => { ajustar(); if (!tocando) desenhar(ctxTela, tPausa, tela.width, tela.height); });
+  function laco(agora) {
+    if (tocando && !gravando && !document.hidden) desenhar(ctxTela, ((agora - base) / 1000) % D.duracao, tela.width, tela.height);
+    requestAnimationFrame(laco);
+  }
+  function alternar() {
+    if (tocando) { tPausa = ((performance.now() - base) / 1000) % D.duracao; tocando = false; }
+    else { base = performance.now() - tPausa * 1000; tocando = true; }
+    botao.hidden = tocando;
+  }
+  tela.addEventListener('click', alternar); botao.addEventListener('click', alternar);
+  addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); alternar(); } });
+
+  // ---------- Conversa com a página do site (só quando está num iframe): quadros para o vídeo e a conferência ----------
+  let off = null, offCtx = null;
+  function quadroCheio(i) {
+    if (!off) {
+      off = typeof OffscreenCanvas !== 'undefined' ? new OffscreenCanvas(D.w, D.h) : Object.assign(document.createElement('canvas'), { width: D.w, height: D.h });
+      offCtx = off.getContext('2d', { alpha: false });
+    }
+    desenhar(offCtx, i / D.fps, D.w, D.h);
+    return off.transferToImageBitmap ? Promise.resolve(off.transferToImageBitmap()) : createImageBitmap(off);
+  }
+  let pronto = false;
+  const avisar = (msg, transf) => { if (window.parent !== window) window.parent.postMessage(Object.assign({ drive: 'motion' }, msg), '*', transf || []); };
+  addEventListener('message', async (e) => {
+    const d = e.data;
+    if (e.source !== window.parent || !d || d.drive !== 'motion') return;
+    if (d.cmd === 'ping' && pronto) avisar({ cmd: 'pronto', quebradas });
+    if (d.cmd === 'quadro') {
+      gravando = true;
+      try { const bmp = await quadroCheio(d.i); avisar({ cmd: 'quadro', i: d.i, bmp }, [bmp]); }
+      catch (erro) { avisar({ cmd: 'erro', i: d.i, erro: String(erro && erro.message || erro) }); }
+    }
+    if (d.cmd === 'fim') { gravando = false; base = performance.now(); }
+    if (d.cmd === 'conferir') { // texto e área segura no meio e no fim de cada cena, no tamanho do vídeo
+      const cv = document.createElement('canvas'); cv.width = D.w; cv.height = D.h; const cx = cv.getContext('2d');
+      const res = [];
+      D.cenas.forEach((c, i) => {
+        for (const p of [0.6, 0.97]) {
+          const M = desenhar(cx, c.inicio + p * (c.fim - c.inicio), D.w, D.h);
+          const A = M.area;
+          res.push({ cena: i, p, caixas: M.caixas.map((b) => ({ T: b.T, tam: Math.round(b.tam), dentro: b.x >= A.x - 1 && b.y >= A.y - 1 && b.x + b.w <= A.x + A.w + 1 && b.y + b.h <= A.y + A.h + 1, noQuadro: b.x >= 0 && b.y >= 0 && b.x + b.w <= D.w && b.y + b.h <= D.h })) });
+        }
+      });
+      const M = fazM(D.w, D.h);
+      avisar({ cmd: 'conferir', res, fora: M.fora.slice(), quebradas, area: M.area });
+    }
+  });
+  const fonte = document.fonts && document.fonts.load ? document.fonts.load(`800 60px ${FONTE}`).catch(() => null) : Promise.resolve();
+  Promise.race([fonte, new Promise((r) => setTimeout(r, 2500))]).then(() => {
+    layouts.clear();
+    pronto = true;
+    botao.hidden = tocando;
+    if (!tocando) desenhar(ctxTela, tPausa, tela.width, tela.height);
+    requestAnimationFrame(laco);
+    avisar({ cmd: 'pronto', quebradas });
+  });
+}
+
+// ======================================================================================================
+// Página da animação (prévia no iframe e "Baixar HTML"): HTML único, sem rede (CSP), com o motor e as cenas
+// ======================================================================================================
+let fonte64 = null;
+export async function carregarFonte() {
+  if (fonte64 !== null) return fonte64;
+  try {
+    const r = await fetch(new URL('../fontes/bricolage-800-latin.woff2', import.meta.url));
+    const b = new Uint8Array(await r.arrayBuffer());
+    let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+    fonte64 = btoa(s);
+  } catch { fonte64 = ''; }
+  return fonte64;
+}
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// Última barreira antes de pôr o código da cena no HTML (o servidor já conferiu): nada que feche o <script>
+const cenaSegura = (c) => typeof c === 'string' && c.trim() && !/<\/|<!--|<script/i.test(c);
+
+export function montarHTML(r, fonte = '') {
+  const dados = {
+    formato: r.formato, w: r.w, h: r.h, fps: r.fps || 30, duracao: r.duracao, paleta: r.paleta, textos: r.textos,
+    cenas: r.cenas.map((c) => ({ inicio: c.inicio, fim: c.fim, frase: c.frase, efeito: c.efeito, transicao: c.transicao, codigo: cenaSegura(c.codigo) ? true : false })),
+  };
+  const json = JSON.stringify(dados).replace(/</g, '\\u003c');
+  const cenas = r.cenas.map((c, i) => (cenaSegura(c.codigo) ? `<script>__C[${i}]=function(ctx,p,W,H,M,T,s){\n${c.codigo}\n};</script>` : '')).join('\n');
+  return `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escH(r.titulo || 'Animação')}</title>
+<style>
+${fonte ? `@font-face{font-family:"DriveM";src:url(data:font/woff2;base64,${fonte}) format("woff2");font-weight:200 800;font-display:block}` : ''}
+html,body{margin:0;height:100%;background:#0b0b10}
+body{display:grid;place-items:center;overflow:hidden;font-family:system-ui,sans-serif}
+#v{display:block;width:min(100vw,calc(100vh * ${r.w} / ${r.h}));aspect-ratio:${r.w} / ${r.h};cursor:pointer;background:${escH(r.paleta?.fundo || '#000')}}
+#play{position:fixed;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:34px;cursor:pointer}
+#play[hidden]{display:none}
+</style></head>
+<body><canvas id="v" width="${r.w}" height="${r.h}" aria-label="${escH(r.titulo || 'Animação')}"></canvas><button id="play" type="button" aria-label="Tocar" hidden>&#9654;</button>
+<script>window.__M=${json};window.__C=[];</script>
+${cenas}
+<script>(${motor.toString()})();</script>
+</body></html>`;
+}
+
+// ======================================================================================================
+// Vídeo: pede cada quadro ao iframe e grava (MP4 com WebCodecs; sem H.264, WebM com MediaRecorder)
+// ======================================================================================================
+function conversa(ifr) {
+  const esperando = new Map();
+  let aoPronto = null;
+  const ouvir = (e) => {
+    if (e.source !== ifr.contentWindow || !e.data || e.data.drive !== 'motion') return;
+    const d = e.data;
+    if (d.cmd === 'pronto' && aoPronto) { aoPronto(d); aoPronto = null; }
+    if ((d.cmd === 'quadro' || d.cmd === 'erro') && esperando.has(d.i)) { const [ok, falha] = esperando.get(d.i); esperando.delete(d.i); d.cmd === 'quadro' ? ok(d.bmp) : falha(new Error(d.erro)); }
+    if (d.cmd === 'conferir' && esperando.has('conferir')) { esperando.get('conferir')[0](d); esperando.delete('conferir'); }
+  };
+  addEventListener('message', ouvir);
+  const enviar = (msg) => ifr.contentWindow.postMessage(Object.assign({ drive: 'motion' }, msg), '*');
+  return {
+    pronto: () => new Promise((ok, falha) => {
+      aoPronto = ok;
+      let n = 0;
+      const t = setInterval(() => { if (!aoPronto) return clearInterval(t); if (++n > 50) { clearInterval(t); falha(new Error('A prévia não respondeu. Recarregue a tela.')); } enviar({ cmd: 'ping' }); }, 200);
+      enviar({ cmd: 'ping' });
+    }),
+    quadro: (i) => new Promise((ok, falha) => { esperando.set(i, [ok, falha]); enviar({ cmd: 'quadro', i }); }),
+    conferir: () => new Promise((ok) => { esperando.set('conferir', [ok]); enviar({ cmd: 'conferir' }); }),
+    fim: () => { enviar({ cmd: 'fim' }); removeEventListener('message', ouvir); },
+  };
+}
+
+async function codecH264(w, h) {
+  if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') return null;
+  const base = { width: w, height: h, bitrate: w * h > 1.5e6 ? 8_000_000 : 6_000_000, framerate: 30, avc: { format: 'avc' } };
+  for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.42e028', 'avc1.640032', 'avc1.4d0032', 'avc1.42e032']) {
+    try { const s = await VideoEncoder.isConfigSupported({ ...base, codec }); if (s.supported) return { ...base, codec }; } catch { /* próximo */ }
+  }
+  return null;
+}
+
+export async function conferir(ifr) {
+  const c = conversa(ifr);
+  try { await c.pronto(); return await c.conferir(); } finally { c.fim(); }
+}
+
+// aoProgresso(feitos, total). Devolve { blob, ext, ms }
+export async function gravar(ifr, r, aoProgresso = () => {}) {
+  const t0 = performance.now();
+  const c = conversa(ifr);
+  const N = Math.round(r.duracao * (r.fps || 30)), fps = r.fps || 30;
+  try {
+    await c.pronto();
+    const cfg = await codecH264(r.w, r.h);
+    if (cfg) {
+      const amostras = []; let desc = null, erro = null;
+      const enc = new VideoEncoder({
+        output: (ch, meta) => {
+          const dd = meta?.decoderConfig?.description;
+          if (dd && !desc) desc = dd instanceof ArrayBuffer ? new Uint8Array(dd.slice(0)) : new Uint8Array(dd.buffer.slice(dd.byteOffset, dd.byteOffset + dd.byteLength));
+          const b = new Uint8Array(ch.byteLength); ch.copyTo(b);
+          amostras.push({ dados: b, chave: ch.type === 'key', ts: ch.timestamp });
+        },
+        error: (e) => { erro = e; },
+      });
+      enc.configure(cfg);
+      let prox = c.quadro(0);
+      for (let i = 0; i < N; i++) {
+        if (erro) throw erro;
+        const bmp = await prox;
+        if (i + 1 < N) prox = c.quadro(i + 1); // o próximo quadro é desenhado enquanto este é codificado
+        const vf = new VideoFrame(bmp, { timestamp: Math.round((i * 1e6) / fps), duration: Math.round(1e6 / fps) });
+        enc.encode(vf, { keyFrame: i % (fps * 2) === 0 });
+        vf.close(); bmp.close();
+        while (enc.encodeQueueSize > 6) await new Promise((ok) => setTimeout(ok, 4));
+        aoProgresso(i + 1, N);
+      }
+      await enc.flush(); enc.close();
+      if (erro) throw erro;
+      if (desc && amostras.length === N) return { blob: mp4({ w: r.w, h: r.h, fps, avcC: desc, amostras }), ext: 'mp4', ms: performance.now() - t0 };
+    }
+    return { ...(await gravarComRecorder(c, r, N, fps, aoProgresso)), ms: performance.now() - t0 };
+  } finally { c.fim(); }
+}
+
+// Sem H.264 no WebCodecs: o quadro pronto vai para um canvas e o MediaRecorder grava (WebM na maioria).
+// O gravador fica pausado enquanto o próximo quadro é desenhado e grava 1/30 s de cada um: a duração sai certa mesmo
+// num aparelho lento.
+async function gravarComRecorder(c, r, N, fps, aoProgresso) {
+  if (typeof MediaRecorder === 'undefined') throw new Error('Este navegador não grava vídeo. Use o Chrome, o Edge ou o Safari atualizados.');
+  const cv = document.createElement('canvas'); cv.width = r.w; cv.height = r.h;
+  const cx = cv.getContext('2d');
+  const tipos = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4'];
+  const mime = tipos.find((t) => MediaRecorder.isTypeSupported(t)) || '';
+  const fluxo = cv.captureStream(0);
+  const trilha = fluxo.getVideoTracks()[0];
+  const rec = new MediaRecorder(fluxo, { mimeType: mime, videoBitsPerSecond: 8_000_000 });
+  const partes = []; rec.ondataavailable = (e) => e.data.size && partes.push(e.data);
+  const parou = new Promise((ok) => { rec.onstop = ok; });
+  const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  for (let i = 0; i < N; i++) {
+    const bmp = await c.quadro(i);
+    cx.drawImage(bmp, 0, 0); bmp.close();
+    if (i === 0) rec.start(); else rec.resume();
+    if (trilha.requestFrame) trilha.requestFrame();
+    const t = performance.now(); await dormir(1000 / fps - 2); while (performance.now() - t < 1000 / fps) await dormir(1);
+    if (i < N - 1) rec.pause();
+    aoProgresso(i + 1, N);
+  }
+  rec.stop(); await parou;
+  const tipo = (mime.split(';')[0] || 'video/webm');
+  return { blob: new Blob(partes, { type: tipo }), ext: tipo.includes('mp4') ? 'mp4' : 'webm' };
+}
+
+// ---------- MP4 (ISO BMFF) com 1 trilha H.264: ftyp + moov + mdat ----------
+function mp4({ w, h, fps, avcC, amostras }) {
+  const enc = new TextEncoder();
+  const u32 = (n) => { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, n >>> 0); return b; };
+  const u16 = (n) => { const b = new Uint8Array(2); new DataView(b.buffer).setUint16(0, n & 0xffff); return b; };
+  const i32 = (n) => { const b = new Uint8Array(4); new DataView(b.buffer).setInt32(0, n | 0); return b; };
+  const zeros = (n) => new Uint8Array(n);
+  const juntar = (partes) => { const t = partes.reduce((s, p) => s + p.length, 0); const o = new Uint8Array(t); let k = 0; for (const p of partes) { o.set(p, k); k += p.length; } return o; };
+  const caixa = (tipo, ...partes) => { const corpo = juntar(partes); return juntar([u32(corpo.length + 8), enc.encode(tipo), corpo]); };
+  const cheia = (tipo, v, flags, ...partes) => caixa(tipo, new Uint8Array([v, (flags >> 16) & 255, (flags >> 8) & 255, flags & 255]), ...partes);
+  const matriz = juntar([0x00010000, 0, 0, 0, 0x00010000, 0, 0, 0, 0x40000000].map(u32));
+  const n = amostras.length, ESC = fps * 1000, DELTA = 1000;
+  const durMov = Math.round((n * 1000) / fps);
+  // composição: se o codificador reordenar quadros, o ctts guarda a diferença entre exibição e decodificação
+  const offs = amostras.map((a, i) => Math.round(((a.ts * ESC) / 1e6)) - i * DELTA);
+  const comCtts = offs.some((o) => o !== 0);
+  const ftyp = caixa('ftyp', enc.encode('isom'), u32(512), enc.encode('isom'), enc.encode('iso2'), enc.encode('avc1'), enc.encode('mp41'));
+  const moov = (offset) => caixa('moov',
+    cheia('mvhd', 0, 0, u32(0), u32(0), u32(1000), u32(durMov), u32(0x00010000), u16(0x0100), u16(0), zeros(8), matriz, zeros(24), u32(2)),
+    caixa('trak',
+      cheia('tkhd', 0, 3, u32(0), u32(0), u32(1), u32(0), u32(durMov), zeros(8), u16(0), u16(0), u16(0), u16(0), matriz, u32(w * 65536), u32(h * 65536)),
+      caixa('mdia',
+        cheia('mdhd', 0, 0, u32(0), u32(0), u32(ESC), u32(n * DELTA), u16(0x55c4), u16(0)),
+        cheia('hdlr', 0, 0, u32(0), enc.encode('vide'), zeros(12), enc.encode('VideoHandler\0')),
+        caixa('minf',
+          cheia('vmhd', 0, 1, u16(0), zeros(6)),
+          caixa('dinf', cheia('dref', 0, 0, u32(1), cheia('url ', 0, 1))),
+          caixa('stbl',
+            cheia('stsd', 0, 0, u32(1), caixa('avc1', zeros(6), u16(1), zeros(16), u16(w), u16(h), u32(0x00480000), u32(0x00480000), u32(0), u16(1), zeros(32), u16(0x0018), u16(0xffff), caixa('avcC', avcC))),
+            cheia('stts', 0, 0, u32(1), u32(n), u32(DELTA)),
+            ...(comCtts ? [cheia('ctts', 1, 0, u32(n), ...offs.flatMap((o) => [u32(1), i32(o)]))] : []),
+            cheia('stss', 0, 0, u32(amostras.filter((a) => a.chave).length), ...amostras.flatMap((a, i) => (a.chave ? [u32(i + 1)] : []))),
+            cheia('stsz', 0, 0, u32(0), u32(n), ...amostras.map((a) => u32(a.dados.length))),
+            cheia('stsc', 0, 0, u32(1), u32(1), u32(n), u32(1)),
+            cheia('stco', 0, 0, u32(1), u32(offset)))))));
+  const tamMoov = moov(0).length;
+  const tamDados = amostras.reduce((s, a) => s + a.dados.length, 0);
+  const mdatCab = juntar([u32(tamDados + 8), enc.encode('mdat')]);
+  return new Blob([ftyp, moov(ftyp.length + tamMoov + 8), mdatCab, ...amostras.map((a) => a.dados)], { type: 'video/mp4' });
+}

@@ -17,9 +17,8 @@
  },
  "versao": 3,
  "titulo": "Biblioteca",
- "linha": "As ferramentas que a comunidade usa para criar projetos e apps.",
- "linha_2": "{n} ferramentas abertas, cada uma com o prompt do primeiro passo.",
- "itens": [
+ "linha": "{n} ferramentas abertas que a comunidade usa para criar projetos e apps, cada uma com o prompt do primeiro passo.",
+  "itens": [
   {
    "tipo": "repositorio",
    "nome": "NousResearch/hermes-agent",

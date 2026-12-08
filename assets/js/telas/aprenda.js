@@ -1,16 +1,19 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card: Ruim × Bom, "por que funciona" e, de lado, os bastidores da IA.
 // Desktop: 2 cards por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612071335';
-import * as D from '../dados.js?v=202612071335';
+import { esc, ic, img, $$ } from '../ui.js?v=202612072334';
+import * as D from '../dados.js?v=202612072334';
+import { estrelas, botaoSalvar } from './forbia.js?v=202612072334';
 
 // Cada insight é um card no visual de post (roxo-noite, Bricolage, "Bom" em amarelo-sol), montado em HTML.
 // "A base": só o termo explicado (o que é e uma comparação fácil).
 // Os outros têm 2 telas lado a lado no próprio card: o insight (Ruim, Bom e Por que funciona) e os Bastidores da IA.
 // A troca é horizontal: arrastando (dedo ou mouse), pelas abas embaixo, ou sozinha depois de alguns segundos na tela.
 const cab = (rotulo, n, total) => `<div class="post-cab"><span>${rotulo}</span><span>${String(n).padStart(2, '0')} / ${total}</span></div>`;
+// Ajustes 3 (1.3 e 1.4): as 5 estrelas e o botão de salvar no canto de cima do card
+const canto = (c) => `<div class="post-canto">${estrelas()}${botaoSalvar({ tipo: 'insight', ref: c.id, titulo: c.titulo || c.termo, href: `#/1-minuto?i=${c.id}` })}</div>`;
 export function cardInsight(c, n = 1, total = 1) {
   if (c.base) {
-    return `<article class="card insight-post" id="i-${esc(c.id)}"><div class="post">
+    return `<article class="card insight-post" id="i-${esc(c.id)}">${canto(c)}<div class="post">
       ${cab('Aprenda em 1 minuto · A base', n, total)}
       <h3 class="post-termo">${esc(c.termo)}</h3><p class="post-frase">${esc(c.frase)}</p>
       <div class="post-ruim"><span class="post-rot">O que é</span><p>${esc(c.o_que_e)}</p></div>
@@ -25,8 +28,8 @@ export function cardInsight(c, n = 1, total = 1) {
       <div class="post-bom"><span class="post-rot">${ic('check', 'p')}Bom</span><p>${esc(c.bom.texto)}</p></div>
       <div class="post-pq"><span class="post-rot">Por que funciona</span><p>${esc(c.por_que)}</p></div>
     </div>`;
-  if (!bast) return `<article class="card insight-post" id="i-${esc(c.id)}">${insight}</article>`;
-  return `<article class="card insight-post" id="i-${esc(c.id)}">
+  if (!bast) return `<article class="card insight-post" id="i-${esc(c.id)}">${canto(c)}${insight}</article>`;
+  return `<article class="card insight-post" id="i-${esc(c.id)}">${canto(c)}
     <div class="post-trilho" tabindex="0" aria-label="${esc(c.titulo)}: arraste para o lado para ver os bastidores da IA">
       ${insight}
       <div class="post post-bast">${cab('Bastidores da IA', n, total)}
@@ -98,7 +101,7 @@ export async function aprenda(foco) {
     titulo: a.titulo,
     html: `<header class="cab largo card" style="margin-bottom:24px">
         <div class="midia">${img(a.midia_topo.src, a.midia_topo.src_640, a.midia_topo.legenda, { eager: true })}</div>
-        <div class="largo-corpo"><h1>${esc(a.titulo)}</h1><p style="font-size:1.125rem">${esc(a.frase)}${a.linha ? ` <span class="mudo">${esc(a.linha)}</span>` : ''}</p></div></header>
+        <div class="largo-corpo"><h1>${esc(a.titulo)}</h1><p class="subtitulo">${esc(a.frase)}${a.linha ? ` ${esc(a.linha)}` : ''}</p></div></header>
       <div class="filtros" role="group" aria-label="Filtrar por nível">${a.filtros.map((f, k) =>
         `<button type="button" class="filtro" data-filtro="${esc(f)}" aria-pressed="${k === 0}" ${contagem(f) ? '' : 'disabled'}>${esc(f)} <span class="fraco">${contagem(f)}</span></button>`).join('')}</div>
       <div class="insights">${a.cards.map((c, i) => `<div data-nivel="${esc(c.nivel)}"${c.base ? ' data-base' : ''}>${cardInsight(c, i + 1, a.cards.length)}</div>`).join('')}</div>`,

@@ -1,19 +1,21 @@
-// Mapa de Engenharia de IA (ARQUITETURA 3.9): 7 fases, 16 etapas. A fase abre só pelo nível.
-// Fase trancada aparece com cadeado, o nome e o que ela ensina, e a linha "Abre quando você for X. Faltam N etapas".
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612071335';
-import * as C from '../conta.js?v=202612071335';
-import * as D from '../dados.js?v=202612071335';
-import * as F from './forbia.js?v=202612071335';
-import { cardRenda } from './mapas.js?v=202612071335';
+// Mapa de Engenharia de IA (ARQUITETURA 3.9): 7 fases, 16 etapas. Free: a fase abre pelo nível; Pro: todas na hora (Ajustes 3, 1.1).
+// Fase trancada aparece com cadeado, o selo Premium, o nome, o que ela ensina e a linha "Abre agora no Pro, ou quando você for X".
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612072334';
+import * as C from '../conta.js?v=202612072334';
+import * as D from '../dados.js?v=202612072334';
+import * as F from './forbia.js?v=202612072334';
+import { cardRenda } from './mapas.js?v=202612072334';
 
-const aberta = (fase) => (C.admin() && !C.E.verComo) || fase.abre_no_nivel <= C.nivel();
+const aberta = (fase) => C.faseAberta(fase);
+// Selo Premium junto do cadeado (pedido do Pedro: "coloque 'premium' junto dos cadeados")
+export const premium = (classe = '') => `<span class="selo-premium ${classe}">Premium</span>`;
 
 async function trava(eng, fase) {
   const niv = await D.niveis();
   const alvo = niv.niveis[fase.abre_no_nivel - 1];
   const faltam = Math.max(0, alvo.etapas_acumuladas - C.etapasFeitas());
   const txt = eng.trava.texto.replace('{nivel}', alvo.nome).replace('{faltam}', String(faltam)).replace('Faltam 1 etapas', 'Falta 1 etapa');
-  return faltam ? txt : `Abre quando você for ${alvo.nome}.`;
+  return faltam ? txt : `Abre agora no Pro, ou quando você for ${alvo.nome}.`;
 }
 
 // Linha do certificado do curso no bloco de progresso: quanto falta das fases 1 a 6
@@ -48,16 +50,17 @@ export async function mapa() {
         <div style="display:grid;gap:8px;align-content:center"><span class="rotulo">Fase ${f.n}${f.opcional ? ' · opcional' : ''} · ${f.sessoes} sessões · abre no nível ${f.abre_no_nivel} (${esc(f.nome_do_nivel)})</span>
         <h2 id="fase-${f.n}">${esc(f.nome)}</h2><p class="mudo">${esc(f.por_que)}</p>${f.n === 1 ? `<p class="fraco">${ic('info', 'p')} ${esc(eng.aviso_fase_1)}</p>` : ''}</div></div>
         <ol class="etapas">${lista.map((e) => { const fe = C.feito('eng_etapa', e.id); const pr = prox && prox.id === e.id;
-          return `<li class="etapa ${fe ? 'feita' : ''} ${pr ? 'proxima' : ''}"><a href="#/engenharia/${e.id}"><span class="n">${fe ? ic('check') : e.numero}</span>
-          <span><b>${esc(e.titulo)}</b><small>${e.sessoes} sessões · ${e.modulos.length} módulos${pr ? ' · próxima' : ''}</small><span class="saber">${esc(e.resumo)}</span></span>${ic('chevron-right')}</a></li>`; }).join('')}</ol></section>`);
+          return `<li class="etapa salvavel-linha ${fe ? 'feita' : ''} ${pr ? 'proxima' : ''}"><a href="#/engenharia/${e.id}"><span class="n">${fe ? ic('check') : e.numero}</span>
+          <span><b>${esc(e.titulo)}</b><small>${e.sessoes} sessões · ${e.modulos.length} módulos${pr ? ' · próxima' : ''}</small><span class="saber">${esc(e.resumo)}</span>${F.estrelas()}</span>${ic('chevron-right')}</a>
+          ${F.botaoSalvar({ tipo: 'eng_etapa', ref: e.id, titulo: e.titulo, href: `#/engenharia/${e.id}` })}</li>`; }).join('')}</ol></section>`);
     } else {
       fases.push(`<section class="card fase-trancada" aria-labelledby="fase-${f.n}">
-        <div class="midia" style="position:relative">${img(f.capa, v640(f.capa), '')}<span class="cadeado">${ic('lock')}</span></div>
+        <div class="midia" style="position:relative">${img(f.capa, v640(f.capa), '')}<span class="cadeado">${ic('lock')}${premium()}</span></div>
         <div style="display:grid;gap:6px"><span class="rotulo">${ic('lock', 'p')} Fase ${f.n}${f.opcional ? ' · opcional' : ''} · trancada</span>
           <h2 id="fase-${f.n}" style="font-size:1.25rem">${esc(f.nome)}</h2>
           <p class="mudo">${esc(f.por_que)}</p>
           <p class="fraco"><b>O que ela ensina:</b> ${lista.map((e) => esc(e.titulo)).join(' · ')}</p>
-          <p>${esc(await trava(eng, f))} <a href="${eng.trava.link}" style="white-space:nowrap">${esc(eng.trava.link_texto)}</a></p></div></section>`);
+          <p>${esc(await trava(eng, f))} <a href="#/planos" style="white-space:nowrap">Ver o Pro</a> · <a href="${eng.trava.link}" style="white-space:nowrap">${esc(eng.trava.link_texto)}</a></p></div></section>`);
     }
   }
   const renda = await cardRenda(meta.renda, 'Se quiser vender isso como serviço');
@@ -88,9 +91,9 @@ export async function etapa(id) {
   const fase = eng.fases[e.fase - 1];
   if (!aberta(fase)) {
     return { titulo: e.titulo, html: `${F.voltar('#/engenharia', 'Mapa de Engenharia de IA')}
-      <div class="card porta">${ic('lock', 'g')}<span class="rotulo">Fase ${fase.n} · ${esc(fase.nome)}</span><h1 style="font-size:1.75rem">${esc(e.titulo)}</h1>
+      <div class="card porta">${ic('lock', 'g')}<span class="rotulo">Fase ${fase.n} · ${esc(fase.nome)} ${premium('pequeno')}</span><h1 style="font-size:1.75rem">${esc(e.titulo)}</h1>
       <p class="mudo">${esc(e.resumo)}</p><p>${esc(await trava(eng, fase))}</p>
-      <div class="acoes"><a class="btn acao" href="#/nivel">Ver seu nível</a><a class="btn fantasma" href="#/engenharia">Voltar ao mapa</a></div></div>` };
+      <div class="acoes"><a class="btn acao" href="#/planos">Abrir agora no Pro</a><a class="btn" href="#/nivel">Ver seu nível</a><a class="btn fantasma" href="#/engenharia">Voltar ao mapa</a></div></div>` };
   }
   C.lembrar('ultimo', { href: `#/engenharia/${e.id}`, titulo: e.titulo, mapa: eng.titulo });
   const idx = eng.etapas.indexOf(e);
@@ -121,7 +124,8 @@ export async function etapa(id) {
       ${F.bloco('prompt_pronto', F.prompt({ grande: true, texto: promptTutor(eng, e, mod1.tipo === 'modulo' ? mod1 : e.modulos[0]), resultado: e.prompt_pronto.resultado_esperado, rotulo: 'Prompt do tutor, já preenchido com o módulo 1' }))}
       ${F.resumo({ faz: e.faz_por_voce, naoFaz: e.nao_faz, precisa: F.precisaDL(e.precisa), testes: e.primeiros_testes })}
       ${F.recolhe('Quanto pesa', `<dl class="precisa">${peso('entrevista')}${peso('trabalho')}<div><dt>Antes</dt><dd>${esc(e.pre)}</dd></div></dl>`)}
-      ${F.bloco('passo_a_passo', `<ol class="passos">${modulos}</ol>${F.deuCerto({ tipo: 'eng_etapa', ref: e.id, titulo: e.titulo, proxima: seg ? { href: `#/engenharia/${seg.id}`, rotulo: `Próxima etapa: ${seg.numero}` } : null })}`, 'Os módulos')}
+      ${F.bloco('passo_a_passo', `<ol class="passos">${modulos}</ol>${F.deuCerto({ tipo: 'eng_etapa', ref: e.id, titulo: e.titulo, proxima: seg ? { href: `#/engenharia/${seg.id}`, rotulo: `Próxima etapa: ${seg.numero}`, titulo: `etapa ${seg.numero}, ${seg.titulo}` }
+        : { href: '#/engenharia', rotulo: 'Voltar ao Mapa de Engenharia', titulo: 'ver as fases e o certificado no Mapa de Engenharia' } })}`, 'Os módulos')}
       ${F.praticas(e.boas_praticas)}
       <nav class="acoes" style="justify-content:space-between;margin-top:32px" aria-label="Etapas">
         ${ant ? `<a class="btn fantasma" href="#/engenharia/${ant.id}">${ic('arrow-left')}Etapa ${ant.numero}</a>` : '<span></span>'}

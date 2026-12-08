@@ -5,6 +5,508 @@
  "etapa_comum": "comece-aqui",
  "mapas": [
   {
+   "id": "do-zero",
+   "ordem": -1,
+   "titulo": "Do zero",
+   "resultado": "O Claude instalado, configurado e com a pasta do seu projeto pronta",
+   "linha": "Para quem nunca usou IA: conta, instalação, terminal, pastas e configuração, em 5 etapas de até 15 minutos.",
+   "quiz": null,
+   "renda": null,
+   "guias": [
+    "kit-inicial-claude-code"
+   ],
+   "projetos": [],
+   "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
+   "tempo_total": "1 h 05 min de mão na massa",
+   "renda_rotulo": "Se quiser vender isso como serviço",
+   "n_etapas": 5,
+   "o_que_voce_tem_no_fim": [
+    "A sua conta no Claude, com o plano escolhido",
+    "O Claude no seu computador",
+    "Os 3 comandos do terminal que mais usa",
+    "A pasta do seu projeto com o primeiro arquivo",
+    "O Claude respondendo em português, com as suas regras"
+   ],
+   "etapas": [
+    {
+     "id": "do-zero-1",
+     "mapa": "do-zero",
+     "numero": 1,
+     "titulo": "Sua conta no Claude, com o plano certo",
+     "tempo": "10 min",
+     "objetivo": "Criar a sua conta no Claude, entender o que o plano grátis faz e trocar a primeira mensagem.",
+     "passos": [
+      {
+       "texto": "Abra **claude.ai** no navegador e entre com o seu e-mail ou com a sua conta Google.",
+       "como_saber": "Você entrou e a tela de conversa abriu."
+      },
+      {
+       "texto": "Confirme o seu nome e aceite os termos. Se pedir o número do celular, é para proteger a conta.",
+       "como_saber": "A tela pede a primeira mensagem."
+      },
+      {
+       "texto": "Escolha o plano. O **Free** serve para conversar e testar. O **Pro** custa US$ 20 por mês (ou US$ 17 por mês no anual) e libera o **Claude Code**, que as etapas 2 a 5 e os outros mapas usam. Confira o preço em claude.com/pricing antes de assinar.",
+       "como_saber": "Você sabe em qual plano está: aparece no menu da sua conta."
+      },
+      {
+       "texto": "Mande a primeira mensagem com o pedido abaixo, trocando o que está entre colchetes.",
+       "como_saber": "Voltou uma explicação curta e 1 tarefa para testar hoje.",
+       "prompt": "Oi, Claude. Estou começando agora com IA. Sou [sua profissão] e quero usar IA para [o que você quer resolver]. Me explique em 5 linhas, sem termos técnicos, o que você consegue fazer por mim nesta semana. No fim, me dê 1 tarefa pequena para eu testar hoje, com o pedido pronto para colar."
+      }
+     ],
+     "como_saber": "Você entra no claude.ai com a sua conta, sabe qual é o seu plano e já trocou a primeira mensagem.",
+     "entenda_md": "**O que é.** O Claude é a IA da Anthropic. Você conversa com ele pelo site (claude.ai), pelo app no celular ou no computador e, no plano pago, pelo **Claude Code**, que trabalha direto nas pastas do seu computador.\n\n**Free ou Pro.** O Free basta para conversar, escrever e resumir. O Pro dá mais uso por dia e inclui o Claude Code. Comece no Free e assine quando sentir falta: a conta é a mesma.",
+     "para_ir_alem": "Guarde a conversa da primeira tarefa: na etapa 5 você vai usar o que aprendeu nela para escrever as suas instruções.",
+     "links": {
+      "biblioteca": [],
+      "projetos": [],
+      "guias": []
+     },
+     "origem_v2": [],
+     "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
+     "acao": {
+      "rotulo": "Abrir o Claude",
+      "url": "https://claude.ai"
+     },
+     "demo": [
+      "Você entra com o e-mail ou o Google.",
+      "Escolhe entre o Free e o Pro, sabendo o que cada um faz.",
+      "Manda a primeira mensagem e recebe 1 tarefa para hoje."
+     ],
+     "prompt_pronto": {
+      "passo": 4,
+      "resultado_esperado": "Uma explicação de 5 linhas do que o Claude faz por você e 1 tarefa pequena com o pedido pronto."
+     },
+     "faz_por_voce": [
+      "Deixa a sua conta pronta para todos os mapas.",
+      "Mostra a diferença entre o Free e o Pro antes de você pagar."
+     ],
+     "nao_faz": [
+      "Não assina nada por você: o plano pago é escolha sua."
+     ],
+     "precisa": {
+      "contas": "Um e-mail ou uma conta Google",
+      "custo": "R$ 0 no Free; o Pro é cobrado em dólar",
+      "tempo": "10 min"
+     },
+     "primeiros_testes": [
+      "Peça a mesma tarefa de 2 jeitos, um curto e um com detalhes, e compare.",
+      "Abra o claude.ai no celular e veja a mesma conversa lá."
+     ],
+     "boas_praticas": [
+      "Use uma senha só sua e ligue a verificação em 2 etapas se aparecer a opção.",
+      "Não cole senha, CPF ou dado de cliente na conversa."
+     ],
+     "secoes": [
+      "capa",
+      "acao",
+      "indice",
+      "demo",
+      "prompt_pronto",
+      "faz_por_voce",
+      "precisa",
+      "passo_a_passo",
+      "primeiros_testes",
+      "boas_praticas"
+     ]
+    },
+    {
+     "id": "do-zero-2",
+     "mapa": "do-zero",
+     "numero": 2,
+     "titulo": "O Claude no seu computador",
+     "tempo": "15 min",
+     "objetivo": "Instalar o Claude no computador: o app, se você está no Free, ou o Claude Code, se você está no Pro.",
+     "passos": [
+      {
+       "texto": "**No Free:** baixe o app do Claude em claude.ai/download (Windows ou Mac), instale e entre com a mesma conta. Depois pule para o passo 4.",
+       "como_saber": "O app abriu com as suas conversas."
+      },
+      {
+       "texto": "**No Pro:** abra o terminal (no Windows, o PowerShell; no Mac, o Terminal) e cole o comando de instalação do seu sistema. Ele não mostra progresso: espere voltar a linha de comando.",
+       "como_saber": "O terminal voltou a mostrar a linha para digitar, sem mensagem de erro.",
+       "comando": "Windows (PowerShell):  irm https://claude.ai/install.ps1 | iex\nMac:  curl -fsSL https://claude.ai/install.sh | bash"
+      },
+      {
+       "texto": "Feche o terminal, abra outro e confira a instalação com o comando abaixo.",
+       "como_saber": "Apareceu um número de versão seguido de (Claude Code).",
+       "comando": "claude --version"
+      },
+      {
+       "texto": "Se apareceu \"não reconhecido\" ou \"command not found\", feche e abra o terminal de novo e repita o passo 3. Se continuar, use o app do passo 1 por enquanto e mande o print para o suporte.",
+       "como_saber": "Você tem o Claude Code respondendo, ou o app instalado enquanto resolve."
+      }
+     ],
+     "como_saber": "O Claude abre no seu computador: pelo app ou pelo comando claude --version mostrando a versão.",
+     "entenda_md": "**App ou Claude Code.** O app é a mesma conversa do site, num programa do computador. O Claude Code é diferente: ele lê e cria arquivos nas suas pastas, roda comandos e monta projetos inteiros. Por isso ele pede o plano Pro.\n\n**Não precisa ser administrador.** O comando oficial instala só para o seu usuário e se atualiza sozinho.",
+     "para_ir_alem": "Se você usa o VS Code, o Claude Code também tem extensão para ele. Comece pelo terminal: as próximas etapas usam ele.",
+     "links": {
+      "biblioteca": [],
+      "projetos": [],
+      "guias": [
+       "kit-inicial-claude-code"
+      ]
+     },
+     "origem_v2": [],
+     "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
+     "acao": {
+      "rotulo": "Baixar o app do Claude",
+      "url": "https://claude.ai/download"
+     },
+     "demo": [
+      "No Free, você instala o app do Claude.",
+      "No Pro, cola 1 comando e instala o Claude Code.",
+      "Confere com claude --version que deu certo."
+     ],
+     "faz_por_voce": [
+      "Coloca o Claude a um clique, sem abrir o navegador.",
+      "Instala o Claude Code pelo caminho oficial, que se atualiza sozinho."
+     ],
+     "nao_faz": [
+      "Não instala nada pago sem você assinar: o Claude Code só entra com a sua conta Pro."
+     ],
+     "precisa": {
+      "contas": "A conta da etapa 1 (Pro para o Claude Code)",
+      "custo": "R$ 0 no app; o Claude Code vem com o Pro",
+      "tempo": "15 min"
+     },
+     "primeiros_testes": [
+      "Abra o app e mande a mesma mensagem da etapa 1.",
+      "No Pro, rode `claude --version` amanhã e veja se a versão mudou sozinha."
+     ],
+     "boas_praticas": [
+      "Copie o comando só daqui ou do site oficial da Anthropic.",
+      "Não rode o terminal como administrador para instalar: não precisa."
+     ],
+     "secoes": [
+      "capa",
+      "acao",
+      "indice",
+      "demo",
+      "faz_por_voce",
+      "precisa",
+      "passo_a_passo",
+      "primeiros_testes",
+      "boas_praticas"
+     ]
+    },
+    {
+     "id": "do-zero-3",
+     "mapa": "do-zero",
+     "numero": 3,
+     "titulo": "O terminal sem medo: seu primeiro comando",
+     "tempo": "10 min",
+     "objetivo": "Abrir o terminal, andar entre as pastas e abrir o Claude Code pela primeira vez.",
+     "passos": [
+      {
+       "texto": "Abra o terminal e digite o comando abaixo. Ele mostra em que pasta você está.",
+       "como_saber": "Apareceu o caminho da sua pasta de usuário.",
+       "comando": "pwd"
+      },
+      {
+       "texto": "Liste o que tem nessa pasta.",
+       "como_saber": "Apareceu a lista de pastas, como Documents e Downloads.",
+       "comando": "ls"
+      },
+      {
+       "texto": "Entre na pasta de documentos. Dica: digite `cd Doc` e aperte a tecla Tab para completar o nome.",
+       "como_saber": "Rodando pwd de novo, o caminho termina em Documents.",
+       "comando": "cd Documents"
+      },
+      {
+       "texto": "**No Pro:** abra o Claude Code. No primeiro uso, ele abre o navegador para você entrar com a sua conta. Depois digite `/help` para ver os comandos.",
+       "como_saber": "A tela do Claude Code abriu mostrando a versão e a pasta em que você está.",
+       "comando": "claude"
+      },
+      {
+       "texto": "Para sair, digite `/exit`. **No Free:** faça a mesma pergunta no app: \"Explique em 3 linhas o que é o terminal.\"",
+       "como_saber": "Você voltou para a linha do terminal, ou o app respondeu."
+      }
+     ],
+     "como_saber": "Você sabe abrir o terminal, entrar numa pasta com cd e abrir e fechar o Claude Code.",
+     "entenda_md": "**O que é o terminal.** É uma janela onde você dá ordens ao computador escrevendo, em vez de clicar. Três comandos resolvem quase tudo no começo: `pwd` (onde estou), `ls` (o que tem aqui) e `cd` (entrar numa pasta). `cd ..` volta uma pasta.\n\n**Por que importa.** O Claude Code trabalha na pasta em que você abre ele. Saber chegar na pasta certa é metade do caminho.",
+     "para_ir_alem": "Teste `cd ..` para voltar uma pasta e `cd Documents` para entrar de novo, até ficar natural.",
+     "links": {
+      "biblioteca": [],
+      "projetos": [],
+      "guias": [
+       "kit-inicial-claude-code"
+      ]
+     },
+     "origem_v2": [],
+     "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
+     "acao": {
+      "rotulo": "Guia oficial do terminal",
+      "url": "https://code.claude.com/docs/en/terminal-guide"
+     },
+     "demo": [
+      "Você abre o terminal e vê onde está.",
+      "Entra na pasta de documentos com cd.",
+      "Abre o Claude Code e sai com /exit."
+     ],
+     "faz_por_voce": [
+      "Tira o medo do terminal com 3 comandos.",
+      "Faz o primeiro login no Claude Code."
+     ],
+     "nao_faz": [
+      "Não apaga nem muda nenhum arquivo: os comandos desta etapa só olham."
+     ],
+     "precisa": {
+      "contas": "O Claude Code da etapa 2 (ou o app, no Free)",
+      "custo": "R$ 0",
+      "tempo": "10 min"
+     },
+     "primeiros_testes": [
+      "Abra o terminal amanhã e chegue em Documents sem olhar esta página.",
+      "Dentro do Claude Code, pergunte: \"o que você consegue fazer nesta pasta?\""
+     ],
+     "boas_praticas": [
+      "Leia o comando antes de apertar Enter.",
+      "Se travar, `Ctrl + C` interrompe o que estiver rodando."
+     ],
+     "secoes": [
+      "capa",
+      "acao",
+      "indice",
+      "demo",
+      "faz_por_voce",
+      "precisa",
+      "passo_a_passo",
+      "primeiros_testes",
+      "boas_praticas"
+     ]
+    },
+    {
+     "id": "do-zero-4",
+     "mapa": "do-zero",
+     "numero": 4,
+     "titulo": "Pastas e arquivos: a casa do seu projeto",
+     "tempo": "15 min",
+     "objetivo": "Criar a pasta do seu primeiro projeto e fazer o Claude Code escrever o primeiro arquivo dentro dela.",
+     "passos": [
+      {
+       "texto": "No terminal, dentro de Documents, crie a pasta do projeto e entre nela.",
+       "como_saber": "Rodando pwd, o caminho termina em meu-projeto.",
+       "comando": "mkdir meu-projeto\ncd meu-projeto"
+      },
+      {
+       "texto": "Abra o Claude Code dentro da pasta. Ele trabalha só na pasta em que foi aberto.",
+       "como_saber": "A tela do Claude Code mostra a pasta meu-projeto.",
+       "comando": "claude"
+      },
+      {
+       "texto": "Peça o primeiro arquivo com o pedido abaixo. Quando ele pedir permissão para criar o arquivo, leia e aprove.",
+       "como_saber": "O Claude mostrou o texto, pediu permissão e disse que criou o LEIA-ME.md.",
+       "prompt": "Crie nesta pasta um arquivo LEIA-ME.md com: o nome do projeto ([nome do projeto]), para quem ele é ([seu público]) e 3 coisas que eu quero fazer com IA nas próximas semanas: [coisa 1], [coisa 2] e [coisa 3]. Antes de criar, me mostre o texto e espere eu aprovar."
+      },
+      {
+       "texto": "Saia com `/exit` e abra a pasta no explorador de arquivos para ver o arquivo.",
+       "como_saber": "Você vê o LEIA-ME.md dentro da pasta meu-projeto.",
+       "comando": "Windows:  explorer .\nMac:  open ."
+      },
+      {
+       "texto": "**No Free:** crie a pasta meu-projeto pelo explorador de arquivos, peça o mesmo texto no app e salve num arquivo LEIA-ME.md dentro dela.",
+       "como_saber": "A pasta tem o LEIA-ME.md com o seu texto."
+      }
+     ],
+     "como_saber": "A pasta meu-projeto existe, tem o LEIA-ME.md e você sabe abrir o Claude Code dentro dela.",
+     "entenda_md": "**Uma pasta por projeto.** Tudo que o Claude Code faz fica na pasta em que você abriu ele. Uma pasta para cada projeto evita misturar arquivos e deixa fácil apagar um teste.\n\n**Permissão.** Antes de criar ou mudar um arquivo, o Claude Code mostra o que vai fazer e pede o seu sim. Leia antes de aprovar.",
+     "para_ir_alem": "Peça ao Claude Code para organizar a pasta em subpastas (textos, imagens, planilhas) e explique o porquê de cada uma.",
+     "links": {
+      "biblioteca": [],
+      "projetos": [],
+      "guias": [
+       "kit-inicial-claude-code"
+      ]
+     },
+     "origem_v2": [],
+     "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
+     "acao": {
+      "rotulo": "Primeiros passos no Claude Code",
+      "url": "https://code.claude.com/docs/en/quickstart"
+     },
+     "demo": [
+      "Você cria a pasta do projeto com 1 comando.",
+      "Abre o Claude Code dentro dela.",
+      "Pede o LEIA-ME.md e aprova a criação."
+     ],
+     "prompt_pronto": {
+      "passo": 3,
+      "resultado_esperado": "O texto do LEIA-ME.md para você aprovar e, depois do seu sim, o arquivo criado na pasta."
+     },
+     "faz_por_voce": [
+      "Monta a pasta onde os próximos projetos vão morar.",
+      "Mostra como o Claude Code pede permissão antes de mudar algo."
+     ],
+     "nao_faz": [
+      "Não mexe em arquivos fora da pasta do projeto sem você pedir."
+     ],
+     "precisa": {
+      "contas": "O Claude Code (ou o app, no Free)",
+      "custo": "R$ 0",
+      "tempo": "15 min"
+     },
+     "primeiros_testes": [
+      "Peça para ele acrescentar uma 4ª linha no LEIA-ME.md e confira o arquivo.",
+      "Crie uma segunda pasta de teste e apague depois."
+     ],
+     "boas_praticas": [
+      "Use nomes de pasta sem espaço e sem acento, como meu-projeto.",
+      "Leia o que o Claude vai fazer antes de aprovar."
+     ],
+     "secoes": [
+      "capa",
+      "acao",
+      "indice",
+      "demo",
+      "prompt_pronto",
+      "faz_por_voce",
+      "precisa",
+      "passo_a_passo",
+      "primeiros_testes",
+      "boas_praticas"
+     ]
+    },
+    {
+     "id": "do-zero-5",
+     "mapa": "do-zero",
+     "numero": 5,
+     "titulo": "Sua conta configurada: idioma, memória e instruções",
+     "tempo": "15 min",
+     "objetivo": "Deixar o Claude falando do seu jeito: em português, lembrando de você e seguindo as suas regras no projeto.",
+     "passos": [
+      {
+       "texto": "No claude.ai, clique no seu nome e abra as **Configurações**. Escolha o idioma Português.",
+       "como_saber": "Os menus aparecem em português."
+      },
+      {
+       "texto": "Ainda nas Configurações, preencha as preferências pessoais: quem você é e como quer as respostas (curtas, com exemplos, sem jargão).",
+       "como_saber": "O campo de preferências está salvo com o seu texto."
+      },
+      {
+       "texto": "Se a sua conta mostrar a opção de **memória**, ligue: o Claude passa a lembrar do contexto entre conversas.",
+       "como_saber": "A opção de memória aparece ligada (ou não aparece no seu plano, e tudo bem)."
+      },
+      {
+       "texto": "**No Pro:** abra o Claude Code na pasta meu-projeto e rode `/init`. Ele cria o CLAUDE.md, o arquivo de instruções que o Claude lê em toda sessão daquela pasta.",
+       "como_saber": "O CLAUDE.md apareceu na pasta meu-projeto.",
+       "comando": "/init"
+      },
+      {
+       "texto": "Peça para acrescentar as suas regras com o pedido abaixo e aprove a mudança.",
+       "como_saber": "O CLAUDE.md tem as 3 regras no fim.",
+       "prompt": "Acrescente no CLAUDE.md estas regras: 1. Responda sempre em português do Brasil. 2. Explique cada passo em linguagem simples, sem jargão. 3. Antes de apagar ou mudar algo importante, me pergunte. Depois me mostre o arquivo final."
+      }
+     ],
+     "como_saber": "O Claude responde em português, conhece as suas preferências e, no projeto, segue as regras do CLAUDE.md.",
+     "entenda_md": "**Três lugares, três funções.** As preferências pessoais valem para todas as conversas no claude.ai. A memória guarda o que o Claude aprende com você. O CLAUDE.md vale só para a pasta do projeto: é onde ficam as regras daquele trabalho.\n\n**Para mudar depois.** No Claude Code, o comando `/memory` abre o CLAUDE.md para você editar.",
+     "para_ir_alem": "Comece o Comece aqui: a primeira etapa já usa a sua conta configurada.",
+     "links": {
+      "biblioteca": [],
+      "projetos": [],
+      "guias": [
+       "kit-inicial-claude-code"
+      ]
+     },
+     "origem_v2": [],
+     "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
+     "acao": {
+      "rotulo": "Abrir as configurações do Claude",
+      "url": "https://claude.ai/settings"
+     },
+     "demo": [
+      "Você troca o idioma e escreve as suas preferências.",
+      "Liga a memória, se a sua conta tiver.",
+      "Cria o CLAUDE.md com /init e põe as suas regras."
+     ],
+     "prompt_pronto": {
+      "passo": 5,
+      "resultado_esperado": "O CLAUDE.md com as 3 regras no fim, mostrado inteiro para você conferir."
+     },
+     "faz_por_voce": [
+      "Faz o Claude responder em português e do seu jeito.",
+      "Deixa as regras do projeto escritas num arquivo que ele sempre lê."
+     ],
+     "nao_faz": [
+      "Não guarda senha nem dado sensível: não escreva isso nas preferências nem no CLAUDE.md."
+     ],
+     "precisa": {
+      "contas": "A conta da etapa 1 e a pasta da etapa 4",
+      "custo": "R$ 0",
+      "tempo": "15 min"
+     },
+     "primeiros_testes": [
+      "Abra uma conversa nova e pergunte \"o que você sabe sobre mim?\".",
+      "No Claude Code, peça algo e veja se ele segue as 3 regras."
+     ],
+     "boas_praticas": [
+      "Escreva regras curtas, uma por linha.",
+      "Revise o CLAUDE.md quando o projeto mudar."
+     ],
+     "secoes": [
+      "capa",
+      "acao",
+      "indice",
+      "demo",
+      "prompt_pronto",
+      "faz_por_voce",
+      "precisa",
+      "passo_a_passo",
+      "primeiros_testes",
+      "boas_praticas"
+     ]
+    }
+   ],
+   "acao": {
+    "rotulo": "Começar a etapa 1",
+    "etapa": "do-zero-1"
+   },
+   "demo": [
+    "Você cria a conta e entende o Free e o Pro.",
+    "Instala o Claude e abre ele pelo terminal.",
+    "Cria a pasta do projeto e configura as suas regras."
+   ],
+   "prompt_pronto": {
+    "etapa": "do-zero-4",
+    "passo": 3,
+    "resultado_esperado": "O texto do LEIA-ME.md do seu projeto para aprovar e o arquivo criado na pasta."
+   },
+   "faz_por_voce": [
+    "Leva você do nada ao Claude instalado e configurado.",
+    "Ensina o mínimo de terminal e pastas que os outros mapas pedem."
+   ],
+   "nao_faz": [
+    "Não ensina programação: é só o começo, para quem nunca usou IA."
+   ],
+   "precisa": {
+    "contas": "Um e-mail e um computador com Windows 10 ou Mac",
+    "custo": "R$ 0 no Free; o Claude Code vem com o Pro",
+    "tempo": "65 min"
+   },
+   "primeiros_testes": [
+    "Faça a etapa 1 do Comece aqui logo depois.",
+    "Repita a etapa 3 até abrir o terminal sem olhar."
+   ],
+   "boas_praticas": [
+    "Faça as 5 etapas em ordem: cada uma usa a anterior.",
+    "Travou num comando? Use o \"Travei aqui\" no fim da etapa."
+   ],
+   "secoes": [
+    "capa",
+    "acao",
+    "progresso",
+    "indice",
+    "demo",
+    "prompt_pronto",
+    "faz_por_voce",
+    "precisa",
+    "passo_a_passo",
+    "no_fim",
+    "primeiros_testes",
+    "boas_praticas"
+   ]
+  },
+  {
    "id": "comece-aqui",
    "ordem": 0,
    "titulo": "Comece aqui",
@@ -3944,7 +4446,7 @@
    "arquivo": "data/engenharia.json",
    "capa": "assets/midia/capas/mapas/engenharia-de-ia.webp",
    "resultado": "Saber construir sistemas de IA a fundo, do LLM por dentro à produção",
-   "linha": "16 etapas em 7 fases. Cada fase abre no seu nível."
+   "linha": "16 etapas em 7 fases. Cada fase abre no seu nível, ou na hora no Pro."
   }
  ],
  "progresso_v2": {

@@ -1,59 +1,59 @@
 // Início no estilo Zero Code: a pergunta do dia, 4 cartões grandes com o que mais procuram hoje
 // (pedido do Pedro: JARVIS, página de vendas, carrosséis automáticos, posts e anúncios virais),
-// depois "continue de onde parou" com o nível, e o insight do dia numa linha.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612071335';
-import * as C from '../conta.js?v=202612071335';
-import * as D from '../dados.js?v=202612071335';
-import * as F from './forbia.js?v=202612071335';
-import { linhaNivel } from './nivel.js?v=202612071335';
-import { doDia } from './aprenda.js?v=202612071335';
+// depois o nível e o insight do dia.
+// Ajustes 3 (3B), pedido do Pedro: "excluir esse 'comece por aqui' do inicio" (o card inteiro). Saem as 3 versões do card
+// de próximo passo e o "Mapas concluídos"; o próximo passo continua em Mapas e no fim de cada etapa. O lugar ao lado do
+// título fica pronto para o card "Criar animação em motion" (Parte 3C).
+// Ajustes 3 (3.5), pedido do Pedro: "exclua aquele '20min' do card": os cartões não mostram mais o tempo.
+// Ajustes 3 (3C), pedido do Pedro: "troque o card 'comece por aqui' por um card de 'criar animação em motion'": o card fica ao
+// lado do título (1440) ou logo abaixo dele (celular) e abre o gerador #/ia/motion. Os 4 cartões de baixo continuam.
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612072334';
+import * as C from '../conta.js?v=202612072334';
+import * as D from '../dados.js?v=202612072334';
+import * as F from './forbia.js?v=202612072334';
+import { linhaNivel } from './nivel.js?v=202612072334';
+import { doDia } from './aprenda.js?v=202612072334';
 
 export async function inicio() {
-  const [L, a, q, jarvis, pagina, social, conteudo] = await Promise.all([linhaNivel(), D.aprenda(), D.quiz(),
-    D.guia('jarvis-gratis-stack'), D.projeto('chicote'), D.guia('time-social-media-agentes'), D.mapa('conteudo-que-traz-cliente')]);
+  const [L, a, q, social, conteudo] = await Promise.all([linhaNivel(), D.aprenda(), D.quiz(),
+    D.guia('time-social-media-agentes'), D.mapa('conteudo-que-traz-cliente')]);
   const p = C.E.perfil || {};
-  const quiz = p.quiz_v3 || {};
-  const prox = await F.proximaEtapa();
-  // O primeiro passo do quiz vale enquanto não foi feito; depois, a próxima etapa do mapa
-  let passo = null;
-  const pq = quiz.primeiro_passo;
-  if (pq && !C.lembrado('passo-quiz-ok') && C.E.feitos.size === 0) passo = { rotulo: 'Seu primeiro passo', titulo: pq.titulo, href: pq.href, meta: pq.tempo };
-  if (!passo && prox) passo = { rotulo: C.E.feitos.size ? 'Continue de onde parou' : 'Comece por aqui', titulo: prox.etapa.titulo, href: prox.href, meta: `${prox.etapa.tempo} · ${prox.mapa.titulo}, etapa ${prox.etapa.numero} de ${prox.mapa.etapas.length}` };
   const ins = doDia(a.cards);
   const nome = C.visitante() ? '' : primeiroNome(p.nome);
-  const ganchos = conteudo?.etapas?.find((e) => e.numero === 3);
   const cartoes = [
-    { c: 'c1', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio assistente JARVIS com IA estilo HOMEM DE FERRO',
-      tempo: jarvis?.tempo, capa: 'assets/midia/capas/telas/inicio-jarvis.webp', capa640: 'assets/midia/capas/telas/inicio-jarvis-640.webp', href: '#/guias/jarvis-gratis-stack', cta: 'Criar meu JARVIS' },
+    { c: 'c1', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
+      capa: 'assets/midia/capas/telas/inicio-jarvis.webp', capa640: 'assets/midia/capas/telas/inicio-jarvis-640.webp', href: '#/guias/jarvis-gratis-stack', cta: 'Criar meu JARVIS' },
     { c: 'c2', titulo: 'Página de vendas', texto: 'Landing, cardápio digital ou página de serviço, com botão de WhatsApp.',
-      tempo: pagina?.tempo, capa: pagina?.capa, href: '#/projetos/chicote', cta: 'Criar minha página' },
+      capa: 'assets/midia/capas/renda/site-negocio-local.webp', capa640: 'assets/midia/capas/renda/site-negocio-local-640.webp', href: '#/ia/pagina', cta: 'Criar minha página' },
+    // Ajustes 3 (3.3): o card gera a página na IA DRIVE-ON; a capa sai do print do Chicote (tinha "Barba feita…") para a arte da página com WhatsApp
     { c: 'c3', titulo: 'Carrosséis automáticos', texto: 'Agentes deixam seu carrossel pronto toda manhã, no seu visual.',
-      tempo: social?.tempo, capa: social?.capa, capa640: social?.capa_640, href: '#/guias/time-social-media-agentes', cta: 'Montar meus carrosséis' },
-    { c: 'c4', titulo: 'Posts e anúncios virais', texto: '10 ganchos que já funcionam no seu nicho e 5 anúncios para testar.',
-      tempo: ganchos?.tempo, capa: conteudo?.capa, href: '#/mapas/conteudo-que-traz-cliente/3', cta: 'Criar meus posts' },
+      capa: social?.capa, capa640: social?.capa_640, href: '#/guias/time-social-media-agentes', cta: 'Montar meus carrosséis' },
+    { c: 'c4', titulo: 'Posts e anúncios virais', texto: '10 ganchos virais e 5 anúncios para testar, feitos com os dados do seu negócio.',
+      capa: conteudo?.capa, href: '#/ia/posts', cta: 'Criar meus posts' }, // Ajustes 3 (3.4): gera na IA DRIVE-ON
   ];
   return {
     titulo: 'Início',
     html: `${!p.onboarding_ok && !C.admin() ? `<p class="aviso-quiz">${ic('info', 'p')}<span>${esc(q.pulou.aviso)}</span><a class="btn pequeno" href="#/quiz">Responder agora</a></p>` : ''}
+      <div class="hoje-cab">
       <header class="hoje">
         <h1>Em que a IA pode te ajudar&nbsp;<em>hoje</em>?</h1>
         <p>Você segue o passo a passo e sai com o resultado pronto.</p>
       </header>
+      <a class="hoje-motion" href="#/ia/motion">
+        <span class="hm-tela" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+        <span class="hm-txt"><h2>Criar animação em motion</h2><small>Um vídeo animado do seu negócio, pronto para postar</small></span>
+        <span class="seta" aria-hidden="true">${ic('arrow-right', 'p')}</span></a>
+      </div>
       <div class="hoje-grade">${cartoes.map((k) => `<a class="hoje-card ${k.c}" href="${k.href}">
-          <span class="hoje-topo"><h2>${esc(k.titulo)}</h2>${k.tempo ? `<span class="hoje-tempo">~${esc(k.tempo)}</span>` : ''}</span>
+          <span class="hoje-topo"><h2>${esc(k.titulo)}</h2></span>
           <p>${esc(k.texto)}</p>
           ${k.capa ? `<span class="hoje-visual">${img(k.capa, k.capa640 || null, '')}</span>` : ''}
           <span class="hoje-cta"><span class="seta">${ic('arrow-right', 'p')}</span>${esc(k.cta)}</span></a>`).join('')}</div>
       <section class="secao hoje-seguir" aria-label="Seu caminho">
-        ${passo ? `<div class="card seguir-passo"><span class="rotulo">${esc(passo.rotulo)}</span><h2>${esc(passo.titulo)}</h2>
-          <p class="meta"><span>${ic('clock')}${esc(passo.meta || '')}</span></p>
-          <div class="acoes"><a class="btn acao" href="${passo.href}" data-passo>Continuar${ic('arrow-right')}</a><a class="btn fantasma" href="#/mapas">Ver os mapas</a></div></div>`
-    : `<div class="card seguir-passo"><span class="rotulo">Mapas concluídos</span><h2>Você terminou os seus mapas</h2><div class="acoes"><a class="btn acao" href="#/mapas">Escolher outro</a></div></div>`}
         <a class="card seguir-nivel" href="#/nivel">${img(v640(L.atual.capa), null, '')}
           <span><b>${nome ? `${esc(nome)}, você` : 'Você'} é ${esc(L.atual.nome)}</b><small>${esc(L.txt)}</small>${L.prox ? F.barra(L.feitos, L.alvoN) : ''}</span>${ic('chevron-right')}</a>
+        ${ins ? `<a class="card hoje-insight" href="#/1-minuto">${ic('timer', 'g')}<span><small>Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b></span>${ic('chevron-right')}</a>` : ''}
       </section>
-      ${ins ? `<a class="card hoje-insight" href="#/1-minuto">${ic('timer', 'g')}<span><small>Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b></span>${ic('chevron-right')}</a>` : ''}
       ${C.admin() ? '<p class="fraco" style="margin-top:32px">Só o administrador vê: "Casos reais" volta para o Início quando houver caso em <code>data/casos.json</code>.</p>' : ''}`,
-    montar: (el) => el.querySelector('[data-passo]')?.addEventListener('click', () => { if (passo?.rotulo === 'Seu primeiro passo') C.lembrar('passo-quiz-ok', true); }),
   };
 }

@@ -145,10 +145,10 @@
      "id": "generica",
      "texto": "A resposta veio genérica e eu refiz na mão",
      "primeiro_passo": {
-      "tipo": "insight",
-      "id": "prompt-ruim-bom",
-      "texto": "Prompt ruim × prompt bom, e refazer o seu pedido",
-      "tempo": "10 min"
+      "tipo": "etapa",
+      "id": "comece-aqui-2",
+      "texto": "Seu pedido mais usado, reescrito e testado",
+      "tempo": "20 min"
      }
     },
     {
@@ -165,25 +165,11 @@
      "id": "sem_retorno",
      "texto": "Funcionou, mas não virou dinheiro nem tempo livre",
      "primeiro_passo": {
-      "tipo": "renda_do_mapa",
-      "texto": "Ler o modelo de renda do seu mapa e escolher o primeiro cliente",
-      "tempo": "15 min"
+      "tipo": "mapa_do_quiz",
+      "texto": "A primeira etapa do mapa que você escolheu",
+      "tempo": "20 min"
      },
-     "se_p3": {
-      "negocio": {
-       "tipo": "etapa",
-       "id": "vender-mais-1",
-       "texto": "Achar com número onde a sua venda trava",
-       "tempo": "20 min"
-      },
-      "empresa": {
-       "tipo": "guia",
-       "id": "automatizar-qualquer-processo",
-       "texto": "Uma rotina da sua semana rodando sozinha",
-       "tempo": "20 min"
-      }
-     },
-     "regra": "Quem tem negócio próprio ou trabalha em empresa recebe a ação de venda ou de rotina (se_p3). O modelo de renda fica para quem está sem trabalho fixo ou estudando."
+     "regra": "Ajustes 3 (Parte 2): quem já usa IA e não teve retorno começa pela 1ª etapa do mapa da P2 (o objetivo dele). O modelo de renda fica como indicação da P3."
     }
    ]
   },
@@ -220,6 +206,13 @@
    ]
   }
  ],
+ "primeiro_passo_zero": {
+  "tipo": "etapa",
+  "id": "do-zero-1",
+  "texto": "Sua conta no Claude, com o plano certo",
+  "tempo": "10 min",
+  "regra": "Ajustes 3 (1.6): quem marca 'Nenhuma ainda' na P1 começa pelo mapa Do zero."
+ },
  "renda_do_mapa": {
   "vender-mais": "google-maps-e-ias",
   "atendimento-automatico": "atendente-whatsapp",
@@ -258,7 +251,7 @@
   },
   {
    "pergunta": "p4",
-   "altera": "primeiro passo de hoje (dono de negócio sem retorno vai para venda, não para renda)"
+   "altera": "primeiro passo de hoje: sempre uma etapa com \"Deu certo\" (sem retorno → 1ª etapa do mapa da P2), salvo quem travou num erro (insight do loop)"
   },
   {
    "pergunta": "p5",

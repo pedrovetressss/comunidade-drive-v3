@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "nota": "Configuração dos sinais (Parte 2). Os links da Cakto e os preços especiais não ficam aqui: estão no banco e chegam só à conta elegível, pela sinal_v3(). O bloco motor é copiado para o banco pelo 08-revisao-v3/_p3/sinais_cfg.py. AJ2 (C.1): cada cor tem título, 1 linha com o dado real da pessoa e 1 botão; os preços de referência (mensal e anual) vêm de planos.json.",
+ "nota": "Configuração dos sinais (Parte 2). Os links da Cakto e os preços especiais não ficam aqui: estão no banco e chegam só à conta elegível, pela sinal_v3(). O bloco motor é copiado para o banco pelo 08-revisao-v3/_p3/sinais_cfg.py. AJ2 (C.1): cada cor tem título, 1 linha com o dado real da pessoa e 1 botão; os preços de referência (mensal e anual) vêm de planos.json. AJ3 (1.7): o cartão é uma recompensa. Título = o que a pessoa ganhou (recompensa por tipo de oferta e variante), 1 linha com o porquê (dado real), a oferta e a validade. Sem frase de exclusividade e sem frase de convencimento. Sem oferta, o título é o de pausa.",
  "motor": {
   "min_base": 20,
   "janela_dias": 14,
@@ -50,12 +50,12 @@
    "rotulo": "Sinal vermelho",
    "variantes": {
     "a": {
-     "titulo": "Você não entrou aqui para ficar parado",
+     "titulo_pausa": "Sua próxima etapa está pronta",
      "texto": "{x}% {quem} já concluíram mais etapas que você."
     },
     "b": {
-     "titulo": "Seu próximo nível não vem sozinho",
-     "texto": "{x}% {quem} já passaram você em etapas."
+     "titulo_pausa": "Retome de onde parou",
+     "texto": "Você tem {feitas} {etapas_feitas}; {x}% {quem} já têm mais."
     }
    }
   },
@@ -63,16 +63,16 @@
    "rotulo": "Sinal amarelo",
    "variantes": {
     "a": {
-     "titulo": "Faltam {n} {etapas} para você virar {nivel}",
+     "titulo_pausa": "Faltam {n} {etapas} para você virar {nivel}",
      "titulo_sem": "Você chegou ao nível mais alto",
-     "texto": "Você já fez {feitas}. Cada etapa leva até 20 minutos.",
-     "sem_numero": "{feitas} {etapas_feitas} concluídas. Mantenha o ritmo."
+     "texto": "Faltam {n} {etapas} para você virar {nivel}, e você já fez {feitas}.",
+     "sem_numero": "{feitas} {etapas_feitas} concluídas até aqui."
     },
     "b": {
-     "titulo": "{nivel} está a {n} {etapas} de você",
+     "titulo_pausa": "{nivel} está a {n} {etapas} de você",
      "titulo_sem": "Você chegou ao nível mais alto",
-     "texto": "{feitas} {etapas_feitas} feitas. A próxima leva até 20 minutos.",
-     "sem_numero": "{feitas} {etapas_feitas} concluídas. Mantenha o ritmo."
+     "texto": "Você tem {feitas} {etapas_feitas}; {nivel} está a {n} {etapas}.",
+     "sem_numero": "{feitas} {etapas_feitas} concluídas até aqui."
     }
    }
   },
@@ -80,25 +80,38 @@
    "rotulo": "Sinal verde",
    "variantes": {
     "a": {
-     "titulo": "Você fez por merecer este preço",
-     "texto": "Você está entre os {top}% que mais usam a comunidade.",
-     "titulo_pausa": "Você está no ritmo certo"
+     "titulo_pausa": "Você está no ritmo certo",
+     "texto": "Você está entre os {top}% que mais usam a comunidade."
     },
     "b": {
-     "titulo": "Seu ritmo destravou o Pro com desconto",
-     "texto": "Seu uso passou o de {p}% dos membros.",
-     "titulo_pausa": "Você está no ritmo certo"
+     "titulo_pausa": "Você está no ritmo certo",
+     "texto": "Seu uso passou o de {p}% dos membros."
     }
    }
   }
  },
+ "recompensa": {
+  "por_que": "Por quê",
+  "pro24": {
+   "a": "Você ganhou {horas} h de Pro",
+   "b": "Recompensa desbloqueada: {horas} h de Pro"
+  },
+  "conta": {
+   "a": "Você ganhou {horas} h de Pro",
+   "b": "Recompensa desbloqueada: {horas} h de Pro"
+  },
+  "preco": {
+   "a": "Você ganhou o Pro anual por {preco}",
+   "b": "Recompensa desbloqueada: Pro anual por {preco}"
+  }
+ },
  "motivos": {
-  "boas_vindas": "Presente de quem já começou: {feito}.",
-  "intencao": "{feito} em 14 dias, e hoje você chegou perto do Pro.",
+  "boas_vindas": "Você começou bem: {feito}.",
+  "intencao": "{feito} em 14 dias.",
   "verde": "{feito} nos últimos 14 dias.",
-  "sumiu": "{volta} dias sem aparecer. Você parou em {feitas} {etapas_feitas}.",
+  "sumiu": "Você voltou depois de {volta} dias. Já tem {feitas} {etapas_feitas} no seu nível.",
   "caiu": "{d7} {dias7} de uso nesta semana, contra {dant} na anterior.",
-  "vermelho": "{feito} nos últimos 14 dias. Dá para virar hoje."
+  "vermelho": "{feito} nos últimos 14 dias."
  },
  "quem": {
   "coorte": "dos membros que entraram junto com você",

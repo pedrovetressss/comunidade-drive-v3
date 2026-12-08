@@ -4,14 +4,14 @@
  "titulo": "Mapa de Engenharia de IA",
  "selo": "Curso completo",
  "capa": "assets/midia/capas/mapas/engenharia-de-ia.webp",
- "linha": "Um curso longo: 16 etapas em 7 fases, em sessões de cerca de 1 hora. Cada fase abre no seu nível.",
+ "linha": "Um curso longo: 16 etapas em 7 fases, em sessões de cerca de 1 hora. Cada fase abre no seu nível, ou na hora no Pro.",
  "intro": "Do código comum à IA em produção: o LLM por dentro, busca em documentos, agentes, testes, segurança e deploy.",
  "aviso_fase_1": "Pede noções de programação. Se você nunca programou, faça antes a etapa 0.",
  "sessao": "Uma sessão é um bloco de estudo de mais ou menos uma hora e meia.",
  "credito": "Baseado no AI Engineering Roadmap da CampusX",
  "trava": {
-  "regra": "Uma fase abre só pelo nível (item 15b). A ordem das fases é recomendação, sem trava.",
-  "texto": "Abre quando você for {nivel}. Faltam {faltam} etapas.",
+  "regra": "Free: a fase abre pelo nível. Pro (pago ou o de 24 h): todas abrem na hora (Ajustes 3, 1.1). A ordem das fases é recomendação, sem trava.",
+  "texto": "Abre agora no Pro, ou quando você for {nivel}. Faltam {faltam} etapas.",
   "link": "#/nivel",
   "link_texto": "Ver seu nível",
   "admin": "Admin vê todas as fases abertas e pode usar \"Ver como nível\"."

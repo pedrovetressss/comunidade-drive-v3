@@ -1,0 +1,550 @@
+// Comunidade DRIVE v3 · IA DRIVE-ON (Ajustes 3, Partes 3 e 3C).
+// Uma função, 4 ações: 'chat' (persona.md), 'lp' (lp-gerador.md + banco de imagens do Freepik/Magnific), 'posts' (posts-anuncios.md)
+// e 'motion' (motion.md: as cenas de uma animação em canvas que o navegador da pessoa grava em vídeo).
+// Regras do servidor:
+// - exige sessão (visitante também) e confere o limite do dia no banco (ia_consumir_v3) antes de chamar a IA;
+// - 1 chamada ao Gemini por pedido. Só se a chamada cair entra o fallback (Parte 3D): 6 s sem nenhum pedaço da resposta,
+//   ou um erro que volta na hora (429, 503, 500, rede), e o próximo modelo da lista é chamado na hora (a pessoa não reenvia nada);
+//   o modelo que caiu descansa 60 s, para a próxima pessoa não pagar a mesma espera;
+// - as instruções ficam no servidor: o navegador manda só o texto ou o briefing, e o histórico vem do banco;
+// - nenhuma imagem é gerada: as fotos vêm da API de busca do banco de imagens (Freepik/Magnific).
+// Segredos: GEMINI_API_KEY e FREEPIK_API_KEY (secrets do Supabase). Nunca vão para o navegador nem para o log.
+import { createClient } from 'npm:@supabase/supabase-js@2';
+
+const GEMINI = Deno.env.get('GEMINI_API_KEY') ?? '';
+const FREEPIK = Deno.env.get('FREEPIK_API_KEY') ?? '';
+const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+
+// Ordem dos modelos (DECISÃO no LOG-V3, Ajustes 3 · Parte 3D, medida no nível grátis da chave): o 3.5 Flash Lite é o principal
+// (1º pedaço em 0,7 a 1,8 s). O 3.6 Flash é o reserva mais rápido enquanto tem cota (1º pedaço em 1,5 a 2,1 s; o grátis dá 20 pedidos
+// por dia); sem cota, ele volta 429 na hora e descansa, e o 3.1 Flash Lite (1º pedaço em 2,3 a 17 s, cota maior) assume.
+// O 3.8 Flash fica por último: no grátis ele deu 503 ou 429 (20 pedidos por dia) em quase todas as medições.
+const ORDEM = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'];
+const MODELOS: Record<string, string[]> = { chat: ORDEM, lp: ORDEM, posts: ORDEM, motion: ORDEM };
+// US$ por 1 milhão de tokens (entrada, saída com raciocínio, entrada em cache), tabela do Google AI Studio de 07/12/2026
+const PRECO: Record<string, [number, number, number]> = {
+  'gemini-3.1-flash-lite': [0.25, 1.5, 0.025],
+  'gemini-3.5-flash-lite': [0.3, 2.5, 0.03],
+  'gemini-3.6-flash': [0.75, 3.75, 0.075],
+  'gemini-3.8-flash': [0.75, 3.75, 0.075],
+};
+const ESPERA_PRIMEIRO_MS = 6000;  // pedido do Pedro: "deve esperar 6 segundos". Sem nenhum pedaço da resposta até aqui = caiu (chat e geradores)
+const DESCANSO_MS = 60000;        // modelo que deu 429, 503 ou ficou 6 s mudo é pulado por 60 s (Parte 3D)
+const PRAZO_TOTAL_MS = 140000;    // a função tem 150 s de relógio
+const MAX_MSG = 2000;             // caracteres por mensagem do chat
+const TETO_HISTORICO = 12000;     // ~3.000 tokens de conversa anterior (4 caracteres por token)
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+};
+const json = (status: number, obj: unknown) => new Response(JSON.stringify(obj), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
+
+const textos: Record<string, string> = {};
+async function texto(nome: string) {
+  if (!textos[nome]) textos[nome] = await Deno.readTextFile(new URL(`./${nome}`, import.meta.url));
+  return textos[nome];
+}
+
+// ---------- Gemini: 1 chamada em streaming (o 1º pedaço é o "resultado" que a janela espera) ----------
+type Uso = { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number; cachedContentTokenCount?: number };
+type Tentativa = { modelo: string; ok: boolean; ms: number; pb?: number; erro?: string };
+
+async function chamarModelo(modelo: string, corpo: unknown, esperaPrimeiro: number, prazo: number, falhar: boolean, marca: { pb?: number }) {
+  if (falhar) throw new Error('falha forçada (teste do fallback)');
+  const ctrl = new AbortController();
+  let recebeu = false;
+  const t0 = Date.now();
+  const t1 = setTimeout(() => { if (!recebeu) ctrl.abort('sem resposta'); }, esperaPrimeiro);
+  const t2 = setTimeout(() => ctrl.abort('prazo'), Math.max(1000, prazo - Date.now()));
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:streamGenerateContent?alt=sse`, {
+      method: 'POST', signal: ctrl.signal,
+      headers: { 'x-goog-api-key': GEMINI, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo),
+    });
+    if (!r.ok || !r.body) throw new Error(`HTTP ${r.status}`);
+    const leitor = r.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buf = '', saida = '', uso: Uso = {}, fim = '';
+    for (;;) {
+      const { value, done } = await leitor.read();
+      if (done) break;
+      if (!recebeu) { recebeu = true; marca.pb = Date.now() - t0; } // 1º pedaço: daqui em diante a resposta segue em streaming
+      buf += value;
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const linha = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (!linha.startsWith('data:')) continue;
+        const d = JSON.parse(linha.slice(5));
+        if (d.error) throw new Error(`stream: ${d.error.status || d.error.code}`);
+        const c = d.candidates?.[0];
+        for (const p of c?.content?.parts || []) if (p.text && !p.thought) saida += p.text;
+        if (c?.finishReason) fim = c.finishReason;
+        if (d.usageMetadata) uso = d.usageMetadata;
+      }
+    }
+    if (!saida.trim()) throw new Error(`vazio (${fim || 'sem finishReason'})`);
+    if (fim && fim !== 'STOP') throw new Error(`cortado: ${fim}`);
+    return { texto: saida, uso };
+  } catch (e) {
+    throw new Error(ctrl.signal.aborted ? `abortado: ${ctrl.signal.reason}` : String((e as Error)?.message || e));
+  } finally { clearTimeout(t1); clearTimeout(t2); }
+}
+
+// Fallback ("experiência do usuário é lei", Parte 3D). Cada modelo tem 1 tentativa:
+// - 6 s sem nenhum pedaço da resposta = caiu: o próximo é chamado na hora (os 6 s contam até o 1º pedaço, não até o fim);
+// - erro que volta na hora (429, 503, 500, rede, stream cortado): o próximo na hora, sem esperar;
+// - saída fora do esquema (`validar` recusa): o próximo na hora.
+// Descanso: quem deu 429 ou 503, ou ficou 6 s mudo, vai para o fim da fila por 60 s (memória desta instância da função).
+// DECISÃO: ele vai para o fim, não some, para que a pessoa ainda tenha resposta quando só ele estiver de pé.
+// Teste (só administrador): `falharN` força a queda dos N primeiros da lista configurada, sem pôr ninguém em descanso.
+const descanso = new Map<string, number>();
+function fila(tipo: string) {
+  const agora = Date.now();
+  const lista = MODELOS[tipo];
+  const livre = (m: string) => !((descanso.get(m) || 0) > agora);
+  return [...lista.filter(livre), ...lista.filter((m) => !livre(m))];
+}
+async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unknown, falharN = 0) {
+  const inicio = Date.now(), prazo = inicio + PRAZO_TOTAL_MS;
+  const tentativas: Tentativa[] = [];
+  const forcados = new Set(MODELOS[tipo].slice(0, falharN));
+  for (const modelo of fila(tipo)) {
+    if (Date.now() > prazo - 3000) break;
+    const t0 = Date.now();
+    const marca: { pb?: number } = {};
+    try {
+      const r = await chamarModelo(modelo, corpo, ESPERA_PRIMEIRO_MS, prazo, forcados.has(modelo), marca);
+      let valor: unknown;
+      try { valor = validar(r.texto); } catch (e) {
+        tentativas.push({ modelo, ok: false, ms: Date.now() - t0, pb: marca.pb, erro: `saída inválida: ${(e as Error).message}`.slice(0, 160) });
+        descanso.delete(modelo); // está de pé (só errou o esquema): não descansa
+        continue;
+      }
+      tentativas.push({ modelo, ok: true, ms: Date.now() - t0, pb: marca.pb });
+      descanso.delete(modelo); // respondeu: volta para o lugar dele na fila
+      return { valor, modelo, uso: r.uso, tentativas, ms: Date.now() - inicio };
+    } catch (e) {
+      const erro = String((e as Error).message).slice(0, 160);
+      tentativas.push({ modelo, ok: false, ms: Date.now() - t0, pb: marca.pb, erro });
+      if (/HTTP 429|HTTP 503|UNAVAILABLE|RESOURCE_EXHAUSTED|sem resposta/.test(erro)) descanso.set(modelo, Date.now() + DESCANSO_MS);
+    }
+  }
+  return { valor: null, modelo: null, uso: {} as Uso, tentativas, ms: Date.now() - inicio };
+}
+
+function custo(modelo: string | null, u: Uso) {
+  if (!modelo) return 0;
+  const [pi, po, pc] = PRECO[modelo] || [0, 0, 0];
+  const cache = u.cachedContentTokenCount || 0;
+  const entrada = (u.promptTokenCount || 0) - cache;
+  const saida = (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0);
+  return (entrada * pi + cache * pc + saida * po) / 1e6;
+}
+async function registrar(uid: string, tipo: string, g: Awaited<ReturnType<typeof gerar>>, imagens = 0) {
+  await sb.from('ia_chamadas_v3').insert({
+    user_id: uid, tipo, modelo: g.modelo, tentativas: g.tentativas, ok: Boolean(g.valor), ms: g.ms, imagens,
+    tokens_in: g.uso.promptTokenCount ?? null, tokens_out: (g.uso.candidatesTokenCount || 0) + (g.uso.thoughtsTokenCount || 0),
+    tokens_cache: g.uso.cachedContentTokenCount ?? 0, custo_usd: custo(g.modelo, g.uso),
+  });
+}
+
+// ---------- Perfil de quem conversa (nível, quiz e etapas feitas) ----------
+const NIVEIS = ['Aprendiz', 'Praticante', 'Profissional', 'Especialista', 'Referência'];
+const QUIZ: Record<string, [string, Record<string, string>]> = {
+  p1: ['Já fez com IA', { resumir: 'resumir texto ou reunião', mensagem: 'mensagem para cliente', planilha: 'planilha ou relatório', pagina: 'página ou app', automatico: 'tarefa rodando sozinha', nenhuma: 'nada ainda' }],
+  p2: ['Quer em 30 dias', { vendas: 'mais clientes e vendas', automatico: 'atendimento e rotina no automático', conteudo: 'conteúdo que traz cliente', dinheiro: 'o primeiro dinheiro com IA', software: 'um software ou app próprio', fundo: 'construir sistemas de IA a fundo' }],
+  p3: ['Situação', { negocio: 'tem negócio próprio', empresa: 'trabalha em uma empresa', sem_fixo: 'sem trabalho fixo', estudando: 'estudando' }],
+  p4: ['Última vez com IA', { nao_usei: 'não usou, não sabia por onde começar', generica: 'resposta genérica, refez na mão', travou: 'travou num erro e parou', sem_retorno: 'funcionou, mas não virou dinheiro nem tempo' }],
+  p5: ['Tempo por semana', { pouco: 'até 30 min', medio: '1 a 2 horas', muito: '3 horas ou mais' }],
+};
+async function perfilTexto(uid: string, pro: boolean) {
+  const [{ data: p }, { data: feitos }] = await Promise.all([
+    sb.from('profiles').select('nome,nivel,plano,visitante,quiz_v3,is_admin').eq('id', uid).single(),
+    sb.from('progresso_v3').select('tipo,ref,feito_em').eq('user_id', uid).order('feito_em', { ascending: false }).limit(200),
+  ]);
+  const q = (p?.quiz_v3 || {}) as Record<string, unknown>;
+  const linhas = [
+    `- Nome: ${String(p?.nome || '').split(/\s+/)[0] || 'não informado'}${p?.visitante ? ' (visitante, ainda sem conta)' : ''}`,
+    `- Nível ${p?.nivel || 1}: ${NIVEIS[(p?.nivel || 1) - 1]}. Plano: ${pro ? 'Pro' : 'Free'}.`,
+  ];
+  const resp = Object.entries(QUIZ).map(([id, [rot, ops]]) => {
+    const v = q[id]; if (!v) return '';
+    const lista = (Array.isArray(v) ? v : [v]).map((x) => ops[String(x)] || String(x)).join(', ');
+    return `${rot}: ${lista}`;
+  }).filter(Boolean);
+  linhas.push(resp.length ? `- Quiz: ${resp.join(' · ')}` : '- Quiz: não respondeu.');
+  const etapas = (feitos || []).filter((f) => f.tipo === 'etapa' || f.tipo === 'eng_etapa');
+  const outros = (feitos || []).filter((f) => f.tipo !== 'etapa' && f.tipo !== 'eng_etapa');
+  linhas.push(`- Etapas concluídas: ${etapas.length}${etapas.length ? ` (mais recentes: ${etapas.slice(0, 12).map((f) => f.ref).join(', ')})` : ''}.`);
+  if (outros.length) linhas.push(`- Também concluiu: ${outros.slice(0, 10).map((f) => `${f.tipo} ${f.ref}`).join(', ')}.`);
+  linhas.push(`- Hoje: ${new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}.`);
+  return linhas.join('\n');
+}
+
+// ---------- Ações ----------
+async function chat(uid: string, msg: string, uso: Record<string, unknown>, falhar: number) {
+  const [persona, perfil, { data: hist }] = await Promise.all([
+    texto('persona.md'), perfilTexto(uid, Boolean(uso.pro)),
+    sb.from('chat_v3').select('papel,texto').eq('user_id', uid).order('criado_em', { ascending: false }).order('id', { ascending: false }).limit(20),
+  ]);
+  // últimas mensagens, até o teto de ~3.000 tokens, na ordem certa
+  const anteriores: { role: string; parts: { text: string }[] }[] = [];
+  let soma = 0;
+  for (const h of hist || []) {
+    soma += h.texto.length; if (soma > TETO_HISTORICO) break;
+    anteriores.unshift({ role: h.papel, parts: [{ text: h.texto }] });
+  }
+  while (anteriores.length && anteriores[0].role !== 'user') anteriores.shift();
+  const corpo = {
+    systemInstruction: { parts: [{ text: `${persona}\n\n## Perfil de quem está conversando agora\n${perfil}` }] },
+    contents: [...anteriores, { role: 'user', parts: [{ text: msg }] }],
+    generationConfig: { temperature: 0.8, maxOutputTokens: 1500, thinkingConfig: { thinkingLevel: 'low' } },
+  };
+  const g = await gerar('chat', corpo, (t) => t.trim(), falhar);
+  if (!g.valor) { await registrar(uid, 'chat', g); return null; }
+  // Parte 3D: o registro e as 2 mensagens vão juntos (1 ida ao banco a menos antes da resposta); a ordem sai do id
+  const [, { data: salvos }] = await Promise.all([
+    registrar(uid, 'chat', g),
+    sb.from('chat_v3').insert([{ user_id: uid, papel: 'user', texto: msg }, { user_id: uid, papel: 'model', texto: String(g.valor).slice(0, 20000), modelo: g.modelo }]).select('id'),
+  ]);
+  return { resposta: g.valor, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, id: salvos?.[1]?.id };
+}
+
+// Briefing: só texto, cada campo com teto. Nada do navegador vira instrução (vai entre <briefing> como dado).
+function limpo(v: unknown, max: number) { return String(v ?? '').replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, max); }
+function lerBriefing(b: Record<string, unknown>, campos: [string, number, boolean][]) {
+  const out: Record<string, string> = {};
+  for (const [k, max, obrig] of campos) {
+    out[k] = limpo(b?.[k], max);
+    if (obrig && out[k].length < 2) throw new Error(`Preencha o campo "${k}".`);
+  }
+  return out;
+}
+const briefingTexto = (b: Record<string, string>, rotulos: Record<string, string>) =>
+  `<briefing>\n${Object.entries(rotulos).map(([k, r]) => `${r}: ${b[k] || '(não informado)'}`).join('\n')}\n</briefing>`;
+
+// ---- Página de vendas ----
+function whatsappLink(numero: string, oferta: string) {
+  let d = numero.replace(/\D/g, '');
+  if (d.length === 10 || d.length === 11) d = '55' + d;
+  if (d.length < 12 || d.length > 13) throw new Error('Confira o WhatsApp: use DDD e número, como (62) 99999-1234.');
+  const msg = `Olá! Vi a página e quero saber mais sobre ${oferta.split(/[.,;]/)[0].slice(0, 80)}.`;
+  return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`;
+}
+async function buscarFoto(termo: string, deitada: boolean, usados: Set<number>) {
+  const q = new URLSearchParams({ term: termo, limit: '12', order: 'relevance', 'filters[content_type][photo]': '1', 'filters[license][freemium]': '1' });
+  if (deitada) q.set('filters[orientation][landscape]', '1');
+  const r = await fetch(`https://api.freepik.com/v1/resources?${q}`, { headers: { 'x-freepik-api-key': FREEPIK, 'Accept-Language': 'pt-BR' } });
+  if (!r.ok) return null;
+  const d = await r.json();
+  for (const it of d.data || []) {
+    const u = it?.image?.source?.url as string | undefined;
+    if (!u || usados.has(it.id)) continue;
+    usados.add(it.id);
+    return { id: it.id as number, caminho: new URL(u).pathname, titulo: String(it.title || '') };
+  }
+  return null;
+}
+async function linkSemMarca(id: number) {
+  const r = await fetch(`https://api.freepik.com/v1/resources/${id}/download?image_size=medium`, { headers: { 'x-freepik-api-key': FREEPIK } }).catch(() => null);
+  if (!r?.ok) return null;
+  const d = await r.json().catch(() => null);
+  return (d?.data?.url as string | undefined) || null;
+}
+function b64(bytes: Uint8Array) {
+  let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+function sanear(html: string) {
+  return html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');
+}
+async function lp(uid: string, briefing: Record<string, unknown>, falhar: number) {
+  const b = lerBriefing(briefing, [['negocio', 160, true], ['oferta', 240, true], ['publico', 240, true], ['diferencial', 240, true], ['prova', 300, false], ['whatsapp', 30, true], ['tom', 80, true]]);
+  const link = whatsappLink(b.whatsapp, b.oferta);
+  const sistema = await texto('lp-gerador.md');
+  const corpo = {
+    systemInstruction: { parts: [{ text: sistema }] },
+    contents: [{ role: 'user', parts: [{ text: `${briefingTexto(b, { negocio: 'Negócio e cidade', oferta: 'Oferta e preço', publico: 'Para quem', diferencial: 'Diferencial', prova: 'Prova', tom: 'Tom' })}\nGere a página.` }] }],
+    generationConfig: {
+      temperature: 0.7, maxOutputTokens: 20000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
+      responseJsonSchema: {
+        type: 'object', required: ['titulo', 'imagens', 'html'], properties: {
+          titulo: { type: 'string' },
+          imagens: { type: 'array', minItems: 3, maxItems: 5, items: { type: 'object', required: ['id', 'busca', 'alt'], properties: { id: { type: 'integer' }, busca: { type: 'string' }, alt: { type: 'string' } } } },
+          html: { type: 'string' },
+        },
+      },
+    },
+  };
+  const g = await gerar('lp', corpo, (t) => {
+    const d = JSON.parse(t);
+    if (!/<html[\s>]/i.test(d.html || '') || !/<\/html>/i.test(d.html)) throw new Error('html incompleto');
+    if (!d.html.includes('{{WHATSAPP}}')) throw new Error('sem botão de WhatsApp');
+    if (!Array.isArray(d.imagens) || !d.imagens.length) throw new Error('sem imagens');
+    return d;
+  }, falhar);
+  if (!g.valor) { await registrar(uid, 'lp', g); return null; }
+  const d = g.valor as { titulo: string; imagens: { id: number; busca: string; alt: string }[]; html: string };
+  // Fotos do banco (busca pela API; nada gerado). A 1 é a do topo, deitada e maior.
+  const usados = new Set<number>();
+  const fotos = await Promise.all(d.imagens.slice(0, 5).map(async (im, i) => {
+    const achou = (await buscarFoto(im.busca, i === 0, usados).catch(() => null)) || (await buscarFoto(b.negocio.split(/[,.-]/)[0], true, usados).catch(() => null));
+    if (!achou) return null;
+    // Ajustes 3 · Parte 4: a foto vem do download da API (sem marca d'água), em tamanho médio (~1.200 px), e não da prévia do banco
+    const url = await linkSemMarca(achou.id);
+    if (!url) return null;
+    try {
+      const r = await fetch(url); if (!r.ok) return null;
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      return { id: im.id, url, arquivo: `imagens/foto-${im.id}.jpg`, b64: b64(bytes), kb: Math.round(bytes.length / 1024) };
+    } catch { return null; }
+  }));
+  let html = sanear(d.html).replaceAll('{{WHATSAPP}}', link);
+  for (const im of d.imagens) {
+    const f = fotos.find((x) => x?.id === im.id);
+    const marca = `{{IMG_${im.id}}}`;
+    html = f ? html.replaceAll(marca, f.url) : html.replace(new RegExp(`<img[^>]*\\{\\{IMG_${im.id}\\}\\}[^>]*>`, 'g'), '');
+  }
+  html = html.replace(/<img[^>]*\{\{IMG_\d+\}\}[^>]*>/g, ''); // id que o modelo usou sem listar
+  // Parte 3D: com o fallback, um reserva pode inventar número ("Mais de 200 pessoas"). O mesmo guarda dos posts vale no texto
+  // da página (o CSS fica de fora): número que não veio do briefing vira [preencha: número real].
+  const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((n) => n.replace(/\./g, '').split(',')[0]));
+  html = html.split(/(<style[\s\S]*?<\/style>)/i).map((parte, i) => (i % 2 ? parte : parte.replace(/>([^<]+)</g, (_, t) => `>${semInvencao(t, numeros)}<`))).join('');
+  const ok = fotos.filter(Boolean);
+  await registrar(uid, 'lp', g, ok.length);
+  return { titulo: limpo(d.titulo, 80) || b.negocio, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
+}
+
+// ---- Posts e anúncios ----
+const ANGULOS = ['dor', 'desejo', 'prova', 'objeção', 'oferta'];
+const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+// Número que não veio do briefing (preço, %, quantidade de clientes…) vira [preencha: …]. Lista de "3 erros" e afins fica.
+function semInvencao(s: string, numerosBriefing: Set<string>) {
+  const re = /(R\$\s?\d[\d.]*(?:,\d+)?|\d[\d.]*(?:,\d+)?\s?%|\d[\d.]*(?:,\d+)?\s?(?:mil\s)?(?:clientes|alunos|pessoas|vendas|pedidos|seguidores|anos|avalia[çc][õo]es|estrelas|pacientes|unidades|kg|reais))/gi;
+  return s.replace(re, (m) => {
+    const n = (m.match(/\d[\d.]*(?:,\d+)?/) || [''])[0].replace(/\./g, '').split(',')[0];
+    return numerosBriefing.has(n) ? m : '[preencha: número real]';
+  });
+}
+async function posts(uid: string, briefing: Record<string, unknown>, falhar: number) {
+  const b = lerBriefing(briefing, [['negocio', 160, true], ['oferta', 240, true], ['publico', 300, true], ['diferencial', 240, true], ['rede', 60, true], ['tom', 80, true], ['prova', 300, false]]);
+  const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((n) => n.replace(/\./g, '').split(',')[0]));
+  const sistema = await texto('posts-anuncios.md');
+  const str = { type: 'string' };
+  const corpo = {
+    systemInstruction: { parts: [{ text: sistema }] },
+    contents: [{ role: 'user', parts: [{ text: `${briefingTexto(b, { negocio: 'Negócio e nicho', oferta: 'Oferta e preço', publico: 'Público e dor', diferencial: 'Diferencial', rede: 'Rede', tom: 'Tom', prova: 'Prova' })}\nGere os 10 ganchos e os 5 anúncios.` }] }],
+    generationConfig: {
+      temperature: 0.35, maxOutputTokens: 8000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
+      responseJsonSchema: {
+        type: 'object', required: ['ganchos', 'anuncios'], properties: {
+          ganchos: { type: 'array', minItems: 10, maxItems: 10, items: { type: 'object', required: ['formato', 'gancho', 'primeira_frase'], properties: { formato: str, gancho: str, primeira_frase: str } } },
+          anuncios: { type: 'array', minItems: 5, maxItems: 5, items: { type: 'object', required: ['angulo', 'titulo', 'texto', 'cta'], properties: { angulo: { type: 'string', enum: ANGULOS }, titulo: str, texto: str, cta: str } } },
+        },
+      },
+    },
+  };
+  const g = await gerar('posts', corpo, (t) => {
+    const d = JSON.parse(t);
+    const gs = (d.ganchos || []).filter((x: Record<string, string>) => x?.formato?.trim() && x?.gancho?.trim() && x?.primeira_frase?.trim());
+    if (gs.length < 10) throw new Error(`${gs.length} ganchos`);
+    const an = (d.anuncios || []).map((a: Record<string, string>) => ({ ...a, angulo: norm(a.angulo || '') === 'objecao' ? 'objeção' : norm(a.angulo || '') }));
+    const porAngulo = ANGULOS.map((ang) => an.find((a: Record<string, string>) => a.angulo === ang && a.titulo?.trim() && a.texto?.trim()));
+    if (porAngulo.some((a) => !a)) throw new Error('falta ângulo');
+    const vistos = new Set<string>();
+    for (const x of [...gs.slice(0, 10).map((x: Record<string, string>) => x.gancho), ...gs.slice(0, 10).map((x: Record<string, string>) => x.primeira_frase), ...porAngulo.map((a) => a.texto)]) {
+      const k = norm(x); if (vistos.has(k)) throw new Error('item repetido'); vistos.add(k);
+    }
+    const fix = (s: string) => semInvencao(String(s).trim(), numeros);
+    return {
+      ganchos: gs.slice(0, 10).map((x: Record<string, string>) => ({ formato: fix(x.formato), gancho: fix(x.gancho), primeira_frase: fix(x.primeira_frase) })),
+      anuncios: porAngulo.map((a) => ({ angulo: a.angulo, titulo: fix(a.titulo), texto: fix(a.texto), cta: fix(a.cta || 'Chamar no WhatsApp') })),
+    };
+  }, falhar);
+  await registrar(uid, 'posts', g);
+  if (!g.valor) return null;
+  return { ...(g.valor as object), modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
+}
+
+// ---- Animação em motion (Parte 3C) ----
+// O Gemini escreve só as cenas (o corpo de uma função de canvas); o motor do site desenha, e o navegador grava o vídeo.
+// Nada do texto vem da IA: a cena aponta o número da frase do briefing (T ou M.f[n]). Aqui o código de cada cena é
+// conferido; o que não passa vira '' e o motor usa a cena padrão com o efeito escolhido (a geração não se perde).
+const FORMATOS: Record<string, [number, number, string]> = { '9:16': [1080, 1920, 'Reels/Stories 9:16'], '1:1': [1080, 1080, 'Feed 1:1'], '16:9': [1920, 1080, 'Horizontal 16:9'] };
+const ESTILOS = ['Texto cinético', 'Dados e números', 'Revelação de produto', 'Antes e depois', 'Passo a passo'];
+const EFEITOS = ['fade in', 'fade out', 'slide up', 'scale in', 'stagger', 'blur in', 'mask reveal', 'typewriter', 'split text', 'kinetic typography', 'counter',
+  'path draw', 'morph', 'parallax', 'scroll-driven', 'ken burns', 'zoom punch', 'whip pan', 'glitch', 'shake', 'spring', 'flip', 'light sweep', 'marquee', 'loop idle'];
+const TRANSICOES = ['corte', 'fade', 'deslizar', 'zoom', 'cortina', 'chicote', 'circulo'];
+const PROIBIDO = /\b(fetch|XMLHttpRequest|WebSocket|EventSource|import|require|eval|Function|constructor|prototype|__proto__|document|window|globalThis|self|parent|opener|frames|location|navigator|postMessage|localStorage|sessionStorage|indexedDB|cookie|Worker|setTimeout|setInterval|requestAnimationFrame|Date|performance|random|crypto|alert|confirm|prompt|fillText|strokeText|drawImage|getImageData|putImageData|createElement|innerHTML|Image|Audio|Blob|URL|atob|btoa|String|fromCharCode|toString|while|do|async|await|this|with|debugger|Proxy|Reflect|Symbol|new|Array|canvas|getContext|repeat)\b/;
+const LITERAIS = new RegExp(`^(#[0-9a-f]{3,8}|(rgba?|hsla?)\\([\\d\\s.,%]+\\)|${[...EFEITOS, 'center', 'left', 'right', 'start', 'end', 'middle', 'top', 'bottom', 'alphabetic',
+  'round', 'butt', 'square', 'miter', 'bevel', 'source-over', 'source-atop', 'lighter', 'screen', 'multiply', 'overlay', 'destination-out', 'destination-in', 'xor',
+  'soft-light', 'color-dodge', 'evenodd', 'nonzero', 'fundo', 'fundo2', 'texto', 'destaque', 'saida', 'entrada', 'suave', 'mola', 'elastico', 'expo', 'linear', 'transparent', 'white', 'black'].join('|')})$`, 'i');
+function codigoSeguro(codigo: unknown): [string, string] {
+  let c = String(codigo ?? '').trim();
+  if (!c) return ['', 'vazio'];
+  if (c.length > 2500) return ['', 'longo demais'];
+  if (/[`\\]|<\/|<!--|<script/i.test(c)) return ['', 'crase, barra invertida ou fecha-tag'];
+  const semComent = c.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:])\/\/[^\n]*/g, '$1');
+  const m = semComent.match(PROIBIDO);
+  if (m) return ['', `proibido: ${m[1]}`];
+  for (const [, , dentro] of semComent.matchAll(/(['"])((?:(?!\1)[^\n])*)\1/g)) {
+    if (!LITERAIS.test(dentro.trim())) return ['', `texto entre aspas: "${dentro.slice(0, 40)}"`];
+  }
+  const fors = [...semComent.matchAll(/\bfor\s*\(([^)]*)\)/g)];
+  for (const f of fors) {
+    const ok = f[1].match(/^\s*let\s+(\w+)\s*=\s*-?\d+(?:\.\d+)?\s*;\s*\1\s*<=?\s*(\d+|M\.f\.length)\s*;\s*\1\s*(\+\+|\+=\s*\d+)\s*$/);
+    if (!ok || (/^\d+$/.test(ok[2]) && Number(ok[2]) > 120)) return ['', `for fora do padrão: ${f[1].slice(0, 40)}`];
+  }
+  if ((semComent.match(/\bfor\b/g) || []).length !== fors.length) return ['', 'for fora do padrão'];
+  try { new Function('ctx', 'p', 'W', 'H', 'M', 'T', 's', c); } catch (e) {
+    if (e instanceof SyntaxError) return ['', `sintaxe: ${(e as Error).message.slice(0, 60)}`];
+  }
+  return [semComent.trim(), ''];
+}
+// Contraste (WCAG) para o texto aparecer no celular, mesmo com a paleta que a IA escolheu
+const lum = (h: string) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+const contraste = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+function paletaSegura(p: Record<string, unknown>) {
+  const hex = (v: unknown, padrao: string) => { const s = String(v || '').trim(); return /^#[0-9a-f]{6}$/i.test(s) ? s.toLowerCase() : /^#[0-9a-f]{3}$/i.test(s) ? `#${s.slice(1).split('').map((c) => c + c).join('')}`.toLowerCase() : padrao; };
+  const r = { fundo: hex(p?.fundo, '#1b0039'), fundo2: hex(p?.fundo2, '#4a0f8f'), texto: hex(p?.texto, '#ffffff'), destaque: hex(p?.destaque, '#dfff3f') };
+  const pior = (c: string) => Math.min(contraste(c, r.fundo), contraste(c, r.fundo2));
+  if (pior(r.texto) < 4.5) r.texto = pior('#ffffff') >= pior('#111111') ? '#ffffff' : '#111111';
+  if (pior(r.destaque) < 3) {
+    const escuro = lum(r.fundo) < 0.25;
+    for (let k = 1; k <= 10 && pior(r.destaque) < 3; k++) {
+      const v = [1, 3, 5].map((i) => parseInt(r.destaque.slice(i, i + 2), 16)).map((x) => Math.round(escuro ? x + (255 - x) * 0.15 : x * 0.85));
+      r.destaque = `#${v.map((x) => x.toString(16).padStart(2, '0')).join('')}`;
+    }
+  }
+  return r;
+}
+// Tempo de cada cena: sem buraco, até a duração pedida, e com tempo de leitura (0,9 s + 0,3 s por palavra)
+function ajustarTempos(cenas: { inicio: number; fim: number; frase: number }[], dur: number, textos: string[]) {
+  const n = cenas.length;
+  let d = cenas.map((c) => Math.max(0.3, Number(c.fim) - Number(c.inicio) || 1));
+  const precisa = cenas.map((c, i) => {
+    const w = (textos[c.frase] || '').split(/\s+/).filter(Boolean).length;
+    return i === n - 1 ? Math.max(2, 1 + 0.25 * w) : w ? Math.min(4.5, Math.max(1.5, 0.9 + 0.3 * w)) : 1;
+  });
+  const soma = (a: number[]) => a.reduce((x, y) => x + y, 0);
+  if (soma(precisa) >= dur) d = precisa.map((x) => (x * dur) / soma(precisa));
+  else {
+    const fixo = new Array(n).fill(false);
+    for (let it = 0; it < 8; it++) {
+      const livres = d.map((_, i) => i).filter((i) => !fixo[i]);
+      const resto = dur - soma(d.filter((_, i) => fixo[i]));
+      const sl = soma(livres.map((i) => d[i])) || 1;
+      livres.forEach((i) => { d[i] = (d[i] * resto) / sl; });
+      let mudou = false;
+      for (const i of livres) if (d[i] < precisa[i] - 1e-6) { d[i] = precisa[i]; fixo[i] = true; mudou = true; }
+      if (!mudou) break;
+    }
+  }
+  const k = dur / soma(d); let t = 0;
+  cenas.forEach((c, i) => { c.inicio = Math.round(t * 100) / 100; t += d[i] * k; c.fim = i === n - 1 ? dur : Math.round(t * 100) / 100; });
+}
+async function motion(uid: string, briefing: Record<string, unknown>, falhar: number) {
+  const b = lerBriefing(briefing, [['negocio', 200, true], ['cores', 80, false], ['cta', 60, true]]);
+  const frases = String(briefing?.frases ?? '').split(/\r?\n/).map((f) => limpo(f, 80)).filter((f) => f.length >= 2).slice(0, 5);
+  if (!frases.length) throw new Error('Escreva pelo menos 1 frase para aparecer na tela.');
+  const formato = FORMATOS[String(briefing?.formato)] ? String(briefing?.formato) : '9:16';
+  const [w, h, rotFormato] = FORMATOS[formato];
+  const duracao = Math.min(20, Math.max(6, Math.round(Number(briefing?.duracao) || 12)));
+  const estilo = ESTILOS.includes(String(briefing?.estilo)) ? String(briefing?.estilo) : ESTILOS[0];
+  const textos = [...frases, b.cta];
+  const sistema = await texto('motion.md');
+  const corpo = {
+    systemInstruction: { parts: [{ text: sistema }] },
+    contents: [{ role: 'user', parts: [{ text: `${briefingTexto({ ...b, formato: `${rotFormato} (${w}×${h})`, duracao: `${duracao} segundos`, estilo }, { negocio: 'Negócio e o que o vídeo anuncia', cores: 'Cores da marca', formato: 'Formato', duracao: 'Duração', estilo: 'Estilo' })}\n<textos>\n${textos.map((t, i) => `${i}: ${t}${i === textos.length - 1 ? ' (chamada final)' : ''}`).join('\n')}\n</textos>\nEscreva as cenas.` }] }],
+    generationConfig: {
+      temperature: 0.6, maxOutputTokens: 12000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
+      responseJsonSchema: {
+        type: 'object', required: ['titulo', 'paleta', 'cenas'], properties: {
+          titulo: { type: 'string' },
+          paleta: { type: 'object', required: ['fundo', 'fundo2', 'texto', 'destaque'], properties: { fundo: { type: 'string' }, fundo2: { type: 'string' }, texto: { type: 'string' }, destaque: { type: 'string' } } },
+          cenas: { type: 'array', minItems: 2, maxItems: 8, items: { type: 'object', required: ['inicio', 'fim', 'frase', 'efeito', 'transicao', 'codigo'], properties: {
+            inicio: { type: 'number' }, fim: { type: 'number' }, frase: { type: 'integer' }, efeito: { type: 'string', enum: EFEITOS }, transicao: { type: 'string', enum: TRANSICOES }, codigo: { type: 'string' } } } },
+        },
+      },
+    },
+  };
+  const g = await gerar('motion', corpo, (t) => {
+    const d = JSON.parse(t);
+    if (!Array.isArray(d.cenas) || !d.cenas.length) throw new Error('sem cenas');
+    const motivos: string[] = [];
+    let cenas = d.cenas.slice(0, 8).map((c: Record<string, unknown>, i: number) => {
+      const [codigo, motivo] = codigoSeguro(c?.codigo);
+      if (motivo && motivo !== 'vazio') motivos.push(`cena ${i}: ${motivo}`);
+      const fr = Number.isInteger(c?.frase) && (c.frase as number) >= -1 && (c.frase as number) < textos.length ? c.frase as number : -1;
+      return { inicio: Number(c?.inicio) || 0, fim: Number(c?.fim) || 0, frase: fr, efeito: EFEITOS.includes(String(c?.efeito)) ? String(c.efeito) : 'fade in',
+        transicao: TRANSICOES.includes(String(c?.transicao)) ? String(c.transicao) : 'fade', codigo };
+    }).sort((x: { inicio: number }, y: { inicio: number }) => x.inicio - y.inicio);
+    // Todas as frases aparecem e a última cena é a chamada final; o que faltar entra como cena padrão (sem gastar outra chamada)
+    const usa = (k: number) => cenas.some((c: { frase: number; codigo: string }) => c.frase === k || new RegExp(`M\\.f\\[\\s*${k}\\s*\\]`).test(c.codigo));
+    const ultima = textos.length - 1;
+    if (cenas[cenas.length - 1].frase !== ultima) cenas.push({ inicio: 999, fim: 999, frase: ultima, efeito: 'spring', transicao: 'zoom', codigo: '' });
+    const faltam = frases.map((_, k) => k).filter((k) => !usa(k));
+    if (faltam.length) {
+      motivos.push(`frases que faltavam viraram cena padrão: ${faltam.join(', ')}`);
+      cenas = [...cenas.slice(0, -1), ...faltam.map((k) => ({ inicio: 998, fim: 998, frase: k, efeito: 'slide up', transicao: 'deslizar', codigo: '' })), cenas[cenas.length - 1]];
+    }
+    cenas[0].transicao = 'corte';
+    ajustarTempos(cenas, duracao, textos);
+    return { titulo: limpo(d.titulo, 60) || b.negocio.slice(0, 60), paleta: paletaSegura(d.paleta || {}), cenas, motivos };
+  }, falhar);
+  await registrar(uid, 'motion', g);
+  if (!g.valor) return null;
+  const v = g.valor as { titulo: string; paleta: Record<string, string>; cenas: Record<string, unknown>[]; motivos: string[] };
+  return { titulo: v.titulo, formato, w, h, fps: 30, duracao, estilo, paleta: v.paleta, textos, cenas: v.cenas, trocadas: v.motivos,
+    modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
+}
+
+// ---------- Entrada ----------
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+  if (req.method !== 'POST') return json(405, { erro: 'Use POST.' });
+  const t0 = Date.now(); // ms_funcao: tempo dentro da função, da entrada à resposta (Parte 3D)
+  const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  const { data: u } = jwt ? await sb.auth.getUser(jwt) : { data: { user: null } };
+  const uid = u?.user?.id;
+  if (!uid) return json(401, { erro: 'Sessão expirada. Entre de novo.' });
+  let corpo: Record<string, unknown>;
+  try { corpo = await req.json(); } catch { return json(400, { erro: 'Pedido inválido.' }); }
+  const acao = String(corpo.acao || '');
+  if (!['chat', 'lp', 'posts', 'motion'].includes(acao)) return json(400, { erro: 'Ação inválida.' });
+
+  // Teste do fallback: só a conta de administrador pode forçar a queda do principal (true ou 1) ou dos N primeiros (2, 3)
+  let falhar = 0;
+  if (corpo.forcar_falha) {
+    const { data: p } = await sb.from('profiles').select('is_admin').eq('id', uid).single();
+    if (p?.is_admin) falhar = corpo.forcar_falha === true ? 1 : Math.min(3, Math.max(0, Math.round(Number(corpo.forcar_falha)) || 0));
+  }
+
+  const tipoLimite = acao === 'chat' ? 'mensagem' : 'geracao';
+  let msg = '';
+  if (acao === 'chat') {
+    msg = String(corpo.texto ?? '').replace(/\u0000/g, '').trim();
+    if (!msg) return json(400, { erro: 'Escreva a sua mensagem.' });
+    if (msg.length > MAX_MSG) return json(400, { erro: `A mensagem passou de ${MAX_MSG} caracteres. Corte um pouco e mande de novo.` });
+  }
+  const { data: uso, error } = await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: 1 });
+  if (error) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
+  if (!uso.permitido) return json(200, { ok: false, motivo: 'limite', uso });
+
+  try {
+    const r = acao === 'chat' ? await chat(uid, msg, uso, falhar)
+      : acao === 'lp' ? await lp(uid, corpo.briefing as Record<string, unknown>, falhar)
+        : acao === 'motion' ? await motion(uid, corpo.briefing as Record<string, unknown>, falhar)
+          : await posts(uid, corpo.briefing as Record<string, unknown>, falhar);
+    if (!r) {
+      const volta = await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: -1 });
+      return json(200, { ok: false, motivo: 'fora', uso: volta.data || uso, erro: 'A IA está cheia agora. Não contou no seu limite.', ms_funcao: Date.now() - t0 });
+    }
+    return json(200, { ok: true, uso, ...r, ms_funcao: Date.now() - t0 });
+  } catch (e) {
+    const volta = await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: -1 });
+    return json(200, { ok: false, motivo: 'dados', uso: volta.data || uso, erro: String((e as Error).message || e).slice(0, 200) });
+  }
+});

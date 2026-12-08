@@ -1,17 +1,18 @@
 // Área do membro da v3: shell, rotas e travas (login, primeiro acesso).
-import { MARCA, marcaHTML } from './marca.js?v=202612071335';
-import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome, v640, selo } from './ui.js?v=202612071335';
-import * as C from './conta.js?v=202612071335';
-import * as D from './dados.js?v=202612071335';
-import { evento } from './uso.js?v=202612071335';
+import { MARCA, marcaHTML } from './marca.js?v=202612072334';
+import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome, v640, selo } from './ui.js?v=202612072334';
+import * as C from './conta.js?v=202612072334';
+import * as D from './dados.js?v=202612072334';
+import { evento } from './uso.js?v=202612072334';
 // topo.js usa telas que importam este arquivo: carregar sob demanda evita o ciclo na abertura
-const atualizarTopo = () => import('./topo.js?v=202612071335').then((m) => m.atualizarTopo());
+const atualizarTopo = () => import('./topo.js?v=202612072334').then((m) => m.atualizarTopo());
 
 aplicarTema();
 
-// ---------- Menu (ARQUITETURA 3.2): Início + 3 grupos, 9 itens ----------
+// ---------- Menu (ARQUITETURA 3.2): Início + 3 grupos. Ajustes 3 (1.4): entra "Salvos" e "Como funciona" vai para o fim ----------
 const MENU = [
-  { grupo: null, itens: [{ id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' }] },
+  // Ajustes 3 (3.5): "IA DRIVE-ON" logo abaixo do Início, o lugar de destaque que a Parte 2 deixou medido
+  { grupo: null, itens: [{ id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' }, { id: 'ia', rota: '#/ia', nome: 'IA DRIVE-ON', icone: 'sparkles', classe: 'menu-ia' }] },
   { grupo: 'estudar', itens: [
     { id: 'mapas', rota: '#/mapas', nome: 'Mapas', icone: 'map' },
     { id: '1-minuto', rota: '#/1-minuto', nome: 'Aprenda em 1 min', icone: 'timer' },
@@ -23,48 +24,56 @@ const MENU = [
     { id: 'biblioteca', rota: '#/biblioteca', nome: 'Biblioteca', icone: 'library' },
   ] },
   { grupo: 'você', itens: [
-    { id: 'como-funciona', rota: '#/como-funciona', nome: 'Como funciona', icone: 'circle-help' },
+    { id: 'salvos', rota: '#/salvos', nome: 'Salvos', icone: 'bookmark' },
     { id: 'nivel', rota: '#/nivel', nome: 'Seu nível', icone: 'trending-up' },
     { id: 'conquistas', rota: '#/conquistas', nome: 'Conquistas', icone: 'trophy' },
+    { id: 'como-funciona', rota: '#/como-funciona', nome: 'Como funciona', icone: 'circle-help' },
   ] },
 ];
 const ABAS = [
   { id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' },
+  { id: 'ia', rota: '#/ia', nome: 'IA', icone: 'sparkles' },
   { id: 'mapas', rota: '#/mapas', nome: 'Mapas', icone: 'map', tambem: ['1-minuto', 'engenharia'] },
   { id: 'projetos', rota: '#/projetos', nome: 'Projetos', icone: 'package', tambem: ['guias', 'biblioteca'] },
   { id: 'renda', rota: '#/renda', nome: 'Renda', icone: 'wallet' },
+  { id: 'salvos', rota: '#/salvos', nome: 'Salvos', icone: 'bookmark' },
   { id: 'voce', rota: '#/voce', nome: 'Você', icone: 'user', tambem: ['nivel', 'conquistas', 'planos', 'perfil', 'certificado', 'como-funciona'] },
 ];
 
 // ---------- Rotas ----------
 const ROTAS = [
-  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612071335').then((m) => m.inicio())],
-  [/^#\/mapas$/, () => import('./telas/mapas.js?v=202612071335').then((m) => m.lista())],
+  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612072334').then((m) => m.inicio())],
+  [/^#\/mapas$/, () => import('./telas/mapas.js?v=202612072334').then((m) => m.lista())],
   [/^#\/mapas\/engenharia-de-ia$/, () => { location.replace('#/engenharia'); return null; }],
-  [/^#\/mapas\/([\w-]+)$/, (id) => import('./telas/mapas.js?v=202612071335').then((m) => m.mapa(id))],
-  [/^#\/mapas\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/mapas.js?v=202612071335').then((m) => m.etapa(id, Number(n)))],
-  [/^#\/engenharia$/, () => import('./telas/engenharia.js?v=202612071335').then((m) => m.mapa())],
-  [/^#\/engenharia\/(e\d\d)$/, (id) => import('./telas/engenharia.js?v=202612071335').then((m) => m.etapa(id))],
-  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612071335').then((m) => m.aprenda(i))],
-  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612071335').then((m) => m.projetos())],
-  [/^#\/projetos\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612071335').then((m) => m.projeto(s))],
-  [/^#\/guias$/, () => import('./telas/conteudos.js?v=202612071335').then((m) => m.guias())],
-  [/^#\/guias\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612071335').then((m) => m.guia(s))],
-  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612071335').then((m) => m.biblioteca())],
-  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612071335').then((m) => m.ferramenta(s))],
-  [/^#\/renda$/, () => import('./telas/renda.js?v=202612071335').then((m) => m.lista())],
-  [/^#\/renda\/([\w-]+)$/, (id) => import('./telas/renda.js?v=202612071335').then((m) => m.modelo(id))],
+  [/^#\/mapas\/([\w-]+)$/, (id) => import('./telas/mapas.js?v=202612072334').then((m) => m.mapa(id))],
+  [/^#\/mapas\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/mapas.js?v=202612072334').then((m) => m.etapa(id, Number(n)))],
+  [/^#\/engenharia$/, () => import('./telas/engenharia.js?v=202612072334').then((m) => m.mapa())],
+  [/^#\/engenharia\/(e\d\d)$/, (id) => import('./telas/engenharia.js?v=202612072334').then((m) => m.etapa(id))],
+  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612072334').then((m) => m.aprenda(i))],
+  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612072334').then((m) => m.projetos())],
+  [/^#\/projetos\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612072334').then((m) => m.projeto(s))],
+  [/^#\/guias$/, () => import('./telas/conteudos.js?v=202612072334').then((m) => m.guias())],
+  [/^#\/guias\/([\w-]+)$/, (s) => import('./telas/conteudos.js?v=202612072334').then((m) => m.guia(s))],
+  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612072334').then((m) => m.biblioteca())],
+  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612072334').then((m) => m.ferramenta(s))],
+  [/^#\/renda$/, () => import('./telas/renda.js?v=202612072334').then((m) => m.lista())],
+  [/^#\/renda\/([\w-]+)$/, (id) => import('./telas/renda.js?v=202612072334').then((m) => m.modelo(id))],
   [/^#\/ganhar-dinheiro(\/[\w-]+)?$/, (sub) => { location.replace(`#/renda${sub || ''}`); return null; }],
-  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612071335').then((m) => m.nivel())],
-  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612071335').then((m) => m.certificado())],
-  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612071335').then((m) => m.certificadoEngenharia())],
-  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612071335').then((m) => m.conquistas())],
-  [/^#\/planos$/, () => import('./telas/planos.js?v=202612071335').then((m) => m.planos())],
-  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612071335').then((m) => m.bemVindoPro())],
-  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612071335').then((m) => m.perfil())],
-  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612071335').then((m) => m.voce())],
-  [/^#\/como-funciona$/, () => import('./telas/perfil.js?v=202612071335').then((m) => m.comoFunciona())],
-  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612071335').then((m) => m.creditos())],
+  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612072334').then((m) => m.nivel())],
+  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612072334').then((m) => m.certificado())],
+  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612072334').then((m) => m.certificadoEngenharia())],
+  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612072334').then((m) => m.conquistas())],
+  [/^#\/planos$/, () => import('./telas/planos.js?v=202612072334').then((m) => m.planos())],
+  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612072334').then((m) => m.bemVindoPro())],
+  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612072334').then((m) => m.perfil())],
+  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612072334').then((m) => m.voce())],
+  [/^#\/como-funciona$/, () => import('./telas/perfil.js?v=202612072334').then((m) => m.comoFunciona())],
+  [/^#\/salvos$/, () => import('./telas/salvos.js?v=202612072334').then((m) => m.salvos())],
+  [/^#\/ia$/, () => import('./telas/ia.js?v=202612072334').then((m) => m.chat())],
+  [/^#\/ia\/pagina$/, () => import('./telas/ia.js?v=202612072334').then((m) => m.pagina())],
+  [/^#\/ia\/posts$/, () => import('./telas/ia.js?v=202612072334').then((m) => m.posts())],
+  [/^#\/ia\/motion$/, () => import('./telas/ia.js?v=202612072334').then((m) => m.motion())], // Parte 3C
+  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612072334').then((m) => m.creditos())],
 ];
 const TELAS_SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz)/;
 const TELAS_ABERTAS = /^#\/(entrar|cadastro|esqueci)$/;
@@ -84,8 +93,9 @@ function saldoHTML() {
     return `<a class="saldo" href="#/planos"><b>Pro até ${ate.toDateString() === new Date().toDateString() ? '' : 'amanhã, '}${hora}</b> sem limite</a>`;
   }
   if (C.pro()) return `<span class="saldo">${C.admin() ? 'Admin · sem limite' : 'Pro · sem limite'}</span>`;
-  const s = C.saldo();
-  return `<a class="saldo" href="#/planos" title="${esc('Conteúdos que você ainda pode abrir hoje. Reabrir não conta.')}"><b>${s} de ${C.E.acessos.limite || 3}</b> conteúdos livres hoje</a>`;
+  // Ajustes 3 (1.5), pedido do Pedro: "exclua do menu o texto visivel '2/3 conteudos hoje'". O limite continua no servidor
+  // e o aviso aparece quando a pessoa bate nele (forbia.js, porta)
+  return '';
 }
 function contaHTML() {
   const p = C.E.perfil || {};
@@ -101,7 +111,7 @@ function montarShell() {
       <nav class="lateral" aria-label="Menu principal">
         ${marcaHTML()}
         ${MENU.map((g) => `${g.grupo ? '<hr class="menu-sep">' : ''}${g.itens.map((i) =>
-          `<a class="menu-item" data-sec="${i.id}" href="${i.rota}">${ic(i.icone)}<span>${i.nome}</span></a>`).join('')}`).join('')}
+          `<a class="menu-item${i.classe ? ` ${i.classe}` : ''}" data-sec="${i.id}" href="${i.rota}">${ic(i.icone)}<span>${i.nome}</span></a>`).join('')}`).join('')}
         <div class="lateral-pe">
           <div id="saldo-lat"></div>
           <a class="btn acao" id="btn-planos" href="#/planos">${ic('credit-card')}Planos</a>
@@ -160,7 +170,7 @@ export async function celebrar(r) {
   const todas = conq.grupos.flatMap((g) => g.badges);
   const novas = (r.badges || []).map((id) => todas.find((b) => b.id === id)).filter(Boolean);
   // Momento de intenção (Etapa 2.3): subiu de nível ou fechou uma fase → o cartão de sinal vem depois da festa
-  if (r.fase_concluida || r.subiu) import('./sinal.js?v=202612071335').then((m) => m.mostrarSinal('nivel'));
+  if (r.fase_concluida || r.subiu) import('./sinal.js?v=202612072334').then((m) => m.mostrarSinal('nivel'));
   if (r.fase_concluida) { await festaFase(r, niv, novas); return; }
   if (r.subiu) {
     const n = niv.niveis[r.nivel - 1];
@@ -183,7 +193,7 @@ async function festaFase(r, niv, novas) {
   const f = eng.fases[r.fase_concluida - 1];
   const prox = eng.fases.slice(f.n).find((x) => x.etapas.some((id) => !C.feito('eng_etapa', id)));
   const nivelAgora = niv.niveis[(r.nivel || C.nivelReal()) - 1];
-  const aberta = prox && (prox.abre_no_nivel <= (r.nivel || C.nivelReal()) || C.admin());
+  const aberta = prox && (prox.abre_no_nivel <= (r.nivel || C.nivelReal()) || C.faseAberta(prox));
   const alvo = prox && niv.niveis[prox.abre_no_nivel - 1];
   const faltam = alvo ? Math.max(0, alvo.etapas_acumuladas - C.etapasFeitas()) : 0;
   const cfg = niv.certificado.engenharia;
@@ -191,7 +201,7 @@ async function festaFase(r, niv, novas) {
   const ilha = f.capa.replace(/\.webp$/, '-ilha.webp');
   const linhaProx = !prox ? 'Você concluiu todas as fases do Mapa de Engenharia de IA.'
     : aberta ? `Próxima: <b>fase ${prox.n} · ${esc(prox.nome)}</b>, já aberta para você.`
-      : `Próxima: <b>fase ${prox.n} · ${esc(prox.nome)}</b>. Ela abre quando você for ${esc(alvo.nome)}: faltam ${faltam} ${faltam === 1 ? 'etapa' : 'etapas'}, nos mapas ou no curso.`;
+      : `Próxima: <b>fase ${prox.n} · ${esc(prox.nome)}</b>. Ela abre agora no Pro, ou quando você for ${esc(alvo.nome)}: faltam ${faltam} ${faltam === 1 ? 'etapa' : 'etapas'}, nos mapas ou no curso.`;
   const acao = cursoOk ? `<a class="btn acao" href="#/certificado/engenharia" data-fechar>${ic('award')}Ver o certificado do curso</a>`
     : prox && aberta ? `<a class="btn acao" href="#/engenharia/${prox.etapas[0]}" data-fechar>Começar a fase ${prox.n}${ic('arrow-right')}</a>`
       : '<button class="btn acao" data-fechar>Continuar</button>';
@@ -203,7 +213,7 @@ async function festaFase(r, niv, novas) {
       <p>${linhaProx}</p>
       ${cursoOk ? `<p>${ic('award', 'p')} Você concluiu as fases 1 a 6: o <b>Certificado do Mapa de Engenharia de IA</b> já pode ser emitido.</p>` : ''}
       ${novas.length ? `<p class="fraco">${novas.length === 1 ? 'Medalha nova' : 'Medalhas novas'}: ${novas.map((b) => esc(b.nome)).join(', ')}</p>` : ''}
-      <div class="acoes">${acao}<a class="btn" href="#/nivel" data-fechar>Ver meu mapa</a></div></div>`, { classe: 'festa festa-fase' });
+      <div class="acoes">${acao}<a class="btn" href="#/nivel" data-fechar>Ver seu nível</a></div></div>`, { classe: 'festa festa-fase' });
 }
 
 // ---------- Copiar (qualquer botão com data-copiar) ----------
@@ -279,7 +289,7 @@ function checarEntrada(login = false) {
   ultimaMarca = 0; marcarAtividade();
   if (!login && Date.now() - ult < ENTRADA_MS) return;
   evento('sessao', login ? 'login' : 'volta');
-  if (!C.pro()) setTimeout(() => import('./sinal.js?v=202612071335').then((m) => m.mostrarSinal('entrada')), 1200);
+  if (!C.pro()) setTimeout(() => import('./sinal.js?v=202612072334').then((m) => m.mostrarSinal('entrada')), 1200);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checarEntrada(); else { ultimaMarca = 0; marcarAtividade(); } });
 document.addEventListener('pointerdown', marcarAtividade, { passive: true });

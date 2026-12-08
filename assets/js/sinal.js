@@ -1,10 +1,10 @@
 // Cartões SINAL VERMELHO, AMARELO e VERDE (Workflow final, Etapa 2.3).
 // Quem decide a cor, a variante e a oferta é o servidor (sinal_v3, a partir do uso real da conta); o link e o
 // preço especial chegam só por ele. Aqui o cartão é montado com os textos de ofertas.json e os números reais.
-import { esc, ic, modal, toast, $ } from './ui.js?v=202612071335';
-import * as C from './conta.js?v=202612071335';
-import * as D from './dados.js?v=202612071335';
-import { evento, enviar } from './uso.js?v=202612071335';
+import { esc, ic, modal, toast, $ } from './ui.js?v=202612072334';
+import * as C from './conta.js?v=202612072334';
+import * as D from './dados.js?v=202612072334';
+import { evento, enviar } from './uso.js?v=202612072334';
 
 const SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz|bem-vindo-pro)/;
 let ocupado = false;
@@ -32,7 +32,7 @@ export async function mostrarSinal(momento = 'entrada') {
     await enviar();
     const [s, cfg, planos] = await Promise.all([C.sinal(momento), D.ofertas(), D.planos()]);
     if (!s?.mostrar) return;
-    const [{ linhaNivel }, F] = await Promise.all([import('./telas/nivel.js?v=202612071335'), import('./telas/forbia.js?v=202612071335')]);
+    const [{ linhaNivel }, F] = await Promise.all([import('./telas/nivel.js?v=202612072334'), import('./telas/forbia.js?v=202612072334')]);
     const [L, prox] = await Promise.all([linhaNivel(), F.proximaEtapa()]);
     await semModal();
     if (C.pro() || SEM_SHELL.test(location.hash)) return;
@@ -44,6 +44,8 @@ export async function mostrarSinal(momento = 'entrada') {
 addEventListener('hashchange', () => { if (pendente && !SEM_SHELL.test(location.hash)) { const m = pendente; pendente = null; setTimeout(() => mostrarSinal(m), 900); } });
 
 // AJ2 (C.1): cada cor tem título, 1 linha com o dado real da pessoa e 1 botão. Todo número vem do banco (sinal_v3).
+// AJ3 (1.7), pedido do Pedro: o cartão é "uma recompensa que ele ganhou, sem tentar convencer". Com oferta, o título diz o que
+// a pessoa ganhou (por tipo de oferta e variante) e a linha diz por quê, com o dado real; sem oferta, fica o título de pausa.
 function textoDa(s, cfg, L) {
   const v = cfg.cores[s.cor].variantes[s.variante] || cfg.cores[s.cor].variantes.a;
   const n = cfg.numero;
@@ -64,8 +66,11 @@ function textoDa(s, cfg, L) {
     nivel: L.prox?.nome, atual: L.atual?.nome, feitas: L.total, etapas_feitas: plural(L.total, 'etapa', 'etapas'), volta: s.volta,
     feito, d7: m.dias_7 || 0, dias7: plural(m.dias_7 || 0, 'dia', 'dias'), dant: m.dias_ant || 0 };
   const linha = usa ? v.texto : (s.cor === 'amarelo' ? v.sem_numero : (cfg.motivos[s.motivo] || cfg.motivos[s.cor]));
-  const titulo = !s.oferta && v.titulo_pausa ? v.titulo_pausa : (usa || !v.titulo_sem ? v.titulo : v.titulo_sem);
-  return { usa, titulo: preencher(titulo, vals), linha: preencher(linha, vals) };
+  const o = s.oferta;
+  const premio = o && cfg.recompensa?.[o.tipo];
+  const titulo = premio ? (premio[s.variante] || premio.a) : (!usa && v.titulo_sem ? v.titulo_sem : v.titulo_pausa);
+  const vt = { ...vals, horas: o?.horas ?? 24, preco: o?.preco ?? '' };
+  return { usa, premio: Boolean(premio), titulo: preencher(titulo, vt), linha: preencher(linha, vt) };
 }
 
 // Contagem real até o fim da oferta (valido_ate gravado no banco)
@@ -84,7 +89,7 @@ function abrirCartao(s, cfg, L, prox, barra) {
   const oc = o && cfg.oferta[o.tipo];
   // Valor: o preço do Pro riscado, o da oferta em destaque e a contagem até a validade
   const ofertaHTML = !o ? '' : `<div class="sinal-oferta">
-      <div class="sinal-oferta-cab"><span class="sinal-oferta-nome">${preencher(oc.nome, vals)}</span>${o.valido_ate
+      <div class="sinal-oferta-cab"><span class="sinal-oferta-nome sinal-premio">${ic('gift')}${preencher(oc.nome, vals)}</span>${o.valido_ate
         ? `<span class="sinal-prazo">${ic('timer')}${esc(oc.prazo)} <b data-prazo="${esc(o.valido_ate)}">${contagem(o.valido_ate)}</b></span>` : ''}</div>
       <p class="sinal-valor"><s>${preencher(oc.de, vals)}</s><b>${preencher(oc.por, vals)}</b><small>${preencher(oc.sufixo, vals)}</small></p>
       <ul class="sinal-inclui">${(cfg.oferta.inclui || []).map((x) => `<li>${ic('check')}${esc(x)}</li>`).join('')}</ul></div>`;
@@ -104,7 +109,7 @@ function abrirCartao(s, cfg, L, prox, barra) {
       <span class="sinal-rotulo">${esc(cfg.cores[s.cor].rotulo)}</span>
       <button class="sinal-x" data-fechar aria-label="Fechar">${ic('x')}</button></div>
     <div class="modal-corpo">
-      <h2>${t.titulo}</h2><p class="sinal-linha">${t.linha}</p>
+      <h2>${t.titulo}</h2><p class="sinal-linha">${t.premio ? `<span class="sinal-pq">${esc(cfg.recompensa.por_que)}</span>` : ''}${t.linha}</p>
       ${s.cor === 'amarelo' && L.prox ? barra(L.feitos, L.alvoN) : ''}
       ${ofertaHTML}
       <div class="acoes">${botao}</div></div>`, { classe: `sinal sinal-${s.cor}` });
@@ -137,7 +142,7 @@ function abrirCartao(s, cfg, L, prox, barra) {
         const r = await C.resgatarSinal(o.id, s.variante);
         fechar();
         toast(preencher(cfg.oferta.resgatado, { quando: quando(r.pro_ate) }), 'key-round', 6000);
-        (await import('./app.js?v=202612071335')).render();
+        (await import('./app.js?v=202612072334')).render();
       } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }
     }
   }, { capture: true }); // antes do clique do modal, para a ação ficar marcada antes de o cartão sumir

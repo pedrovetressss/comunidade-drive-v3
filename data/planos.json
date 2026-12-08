@@ -1,7 +1,7 @@
 {
  "versao": 3,
  "titulo": "Planos",
- "linha": "O Pro tira o limite do dia e libera PDF, certificados e os prompts.",
+ "linha": "O Pro tira o limite do dia, abre todas as fases do Mapa de Engenharia e libera PDF, certificados e os prompts.",
  "capa": {
   "src": "assets/midia/capas/telas/planos.webp",
   "src_640": "assets/midia/capas/telas/planos-640.webp",
@@ -15,10 +15,11 @@
   "periodo": "sem cartão",
   "resumo": "Sem prazo para acabar.",
   "itens": [
-   "Os 5 mapas e o Comece aqui: 39 etapas de até 20 minutos",
+   "Os 5 mapas, o Comece aqui e o Do zero: 44 etapas de até 20 minutos",
    "17 guias, 11 projetos prontos e 101 ferramentas na Biblioteca",
    "12 modelos de renda com preço e fonte",
    "3 conteúdos abertos por dia, com o saldo sempre à vista",
+   "IA DRIVE-ON: 5 mensagens e 1 geração (página de vendas, posts ou animação) por dia",
    "Quiz de 5 perguntas que monta o seu plano",
    "Níveis por etapas concluídas, do Aprendiz ao Referência",
    "Mapa de Engenharia de IA até a fase do seu nível"
@@ -34,6 +35,14 @@
     "texto": "Abra quantas etapas, guias e projetos quiser no mesmo dia."
    },
    {
+    "titulo": "IA DRIVE-ON: 100 mensagens e 10 gerações por dia",
+    "texto": "O chat, a página de vendas, os posts e anúncios e a animação em motion sem esperar o dia seguinte."
+   },
+   {
+    "titulo": "Todas as fases do Mapa de Engenharia liberadas na hora",
+    "texto": "As fases com o selo Premium abrem já, sem esperar o seu nível subir."
+   },
+   {
     "titulo": "PDF de guias, etapas e projetos",
     "texto": "O passo a passo para seguir fora da tela ou mandar para quem vai executar."
    },
@@ -42,7 +51,7 @@
     "texto": "O Método DRIVE mostra o seu nível; o de Engenharia de IA sai quando você conclui o curso. Não é de presença: é prova do que você fez."
    },
    {
-    "titulo": "Pacote com os 81 prompts",
+    "titulo": "Pacote com os 87 prompts",
     "texto": "Todos os prompts dos mapas, guias e modelos de renda num arquivo só."
    },
    {
@@ -88,6 +97,11 @@
    "Sem limite"
   ],
   [
+   "IA DRIVE-ON (mensagens e gerações por dia)",
+   "5 e 1",
+   "100 e 10"
+  ],
+  [
    "Reabrir o que já abriu hoje",
    "Não conta",
    "Não conta"
@@ -105,7 +119,7 @@
   [
    "Mapa de Engenharia de IA",
    "Até a fase do seu nível",
-   "Até a fase do seu nível"
+   "Todas as fases do Mapa de Engenharia liberadas na hora"
   ],
   [
    "PDF de guias, etapas e projetos",
@@ -118,7 +132,7 @@
    "Sim"
   ],
   [
-   "Pacote com os 81 prompts",
+   "Pacote com os 87 prompts",
    "Não",
    "Sim"
   ],

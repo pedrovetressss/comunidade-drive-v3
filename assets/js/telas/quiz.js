@@ -1,9 +1,9 @@
 // As 5 perguntas do primeiro acesso (ARQUITETURA 3.4). Uma por tela, com voltar, "Pular por agora"
 // e a linha "Isso muda". O resultado sai dos dados (níveis, mapas, projetos, guias, renda, insights).
-import { MARCA, marcaHTML } from '../marca.js?v=202612071335';
-import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612071335';
-import * as C from '../conta.js?v=202612071335';
-import * as D from '../dados.js?v=202612071335';
+import { MARCA, marcaHTML } from '../marca.js?v=202612072334';
+import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612072334';
+import * as C from '../conta.js?v=202612072334';
+import * as D from '../dados.js?v=202612072334';
 
 // Monta o plano a partir das respostas (a mesma conta do servidor para o nível)
 export async function plano(r) {
@@ -20,21 +20,33 @@ export async function plano(r) {
     if (!x) return null;
     if (x.tipo === 'renda_do_mapa') { const m = await D.modeloRenda(rendaId); return m && { ...x, href: `#/renda/${m.id}`, titulo: m.nome, capa: m.capa }; }
     if (x.tipo === 'etapa') { const e = await D.etapa(x.id); return e && { ...x, href: `#/mapas/${e.mapa.id}/${e.etapa.numero}`, titulo: e.etapa.titulo, capa: e.etapa.capa || e.mapa.capa }; }
+    // Ajustes 3 (Parte 2): a 1ª etapa do mapa escolhido na P2 (no curso, a 1ª etapa da fase 1)
+    if (x.tipo === 'mapa_do_quiz') {
+      if (mapaId === 'engenharia-de-ia') {
+        const eng = await D.engenharia(); const e0 = eng.etapas.find((y) => y.id === eng.acao?.etapa) || eng.etapas[0];
+        return e0 && { ...x, href: `#/engenharia/${e0.id}`, titulo: e0.titulo, tempo: null, capa: null };
+      }
+      const m = mp.mapas.find((y) => y.id === mapaId); const e1 = m?.etapas?.[0];
+      return e1 && { ...x, href: `#/mapas/${m.id}/${e1.numero}`, titulo: e1.titulo, tempo: e1.tempo || x.tempo, capa: e1.capa || m.capa };
+    }
     if (x.tipo === 'guia') { const g = await D.guia(x.id); return g && { ...x, href: `#/guias/${g.slug}`, titulo: g.titulo, capa: g.capa }; }
     if (x.tipo === 'projeto') { const p = await D.projeto(x.id); return p && { ...x, href: `#/projetos/${p.slug}`, titulo: p.titulo, capa: p.capa }; }
     if (x.tipo === 'insight') { const i = await D.insight(x.id); return i && { ...x, href: `#/1-minuto?i=${i.id}`, titulo: i.titulo, capa: null }; }
     if (x.tipo === 'pagina') return { ...x, href: `#/${x.id}`, titulo: x.texto, capa: null };
     return null;
   };
-  // quem marcou que nunca fez nada com IA começa pelo Comece aqui, mesmo que a P4 diga outra coisa
-  const zero = qtd === 0 ? op('p4', 'nao_usei')?.primeiro_passo : null;
+  // quem marcou que nunca fez nada com IA começa pelo mapa Do zero (Ajustes 3, 1.6), mesmo que a P4 diga outra coisa
+  const zero = qtd === 0 ? (q.primeiro_passo_zero || op('p4', 'nao_usei')?.primeiro_passo) : null;
   const passoBase = zero || (o4 ? (o4.se_p3?.[r.p3] || o4.primeiro_passo) : null);
+  const passo = await resolver(passoBase);
+  const indicacao = await resolver(o3?.indicacao);
   return {
     n, nivel: niv.niveis[n - 1],
     mapa: mapaId === 'engenharia-de-ia' ? { id: mapaId, titulo: 'Mapa de Engenharia de IA', href: '#/engenharia', capa: (await D.engenharia()).fases[0].capa }
       : (() => { const m = mp.mapas.find((x) => x.id === mapaId); return m && { id: m.id, titulo: m.titulo, href: `#/mapas/${m.id}`, capa: m.capa, resultado: m.resultado || m.o_que_voce_tem_no_fim }; })(),
-    passo: await resolver(passoBase),
-    indicacao: await resolver(o3?.indicacao),
+    passo,
+    // a indicação igual ao primeiro passo não aparece duas vezes no resultado
+    indicacao: indicacao && passo && indicacao.href === passo.href ? null : indicacao,
     ritmo: o5?.ritmo || null,
   };
 }

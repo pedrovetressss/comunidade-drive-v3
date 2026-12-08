@@ -1,11 +1,11 @@
 // Planos (ARQUITETURA 3.12): Free e Pro, as 3 opções da Cakto, comparativo, garantia e perguntas.
 // O checkout é a Cakto; o WhatsApp é só suporte. #/bem-vindo-pro é o redirecionamento da Cakto.
-import { MARCA } from '../marca.js?v=202612071335';
-import { esc, ic, img, toast } from '../ui.js?v=202612071335';
-import * as C from '../conta.js?v=202612071335';
-import * as D from '../dados.js?v=202612071335';
-import { render } from '../app.js?v=202612071335';
-import { evento, enviar } from '../uso.js?v=202612071335';
+import { MARCA } from '../marca.js?v=202612072334';
+import { esc, ic, img, toast } from '../ui.js?v=202612072334';
+import * as C from '../conta.js?v=202612072334';
+import * as D from '../dados.js?v=202612072334';
+import { render } from '../app.js?v=202612072334';
+import { evento, enviar } from '../uso.js?v=202612072334';
 
 // Pacote com todos os prompts (Pro): montado no navegador, a partir dos mesmos dados das telas
 export async function baixarPacote() {
@@ -41,10 +41,9 @@ export async function planos() {
   return {
     titulo: p.titulo,
     html: `<header class="card largo" style="margin-bottom:24px"><div class="midia">${img(p.capa.src, p.capa.src_640, p.capa.legenda, { eager: true })}</div>
-        <div class="largo-corpo"><h1>${esc(p.titulo)}</h1><p class="mudo" style="font-size:1.0625rem">${esc(p.linha)}</p>
+        <div class="largo-corpo"><h1>${esc(p.titulo)}</h1><p class="subtitulo">${esc(p.linha)}${pro || C.proTemporario() ? '' : ` Hoje, no Free, você ainda abre ${C.saldo()} de ${p.limite_free} conteúdos.`}</p>
         ${pro ? `<p class="ok-msg">${ic('circle-check')} ${C.admin() ? 'Conta de administrador: tudo liberado.' : 'Seu Pro está ligado.'}</p>` : C.proTemporario()
-          ? `<p class="ok-msg">${ic('key-round')} Seu Pro por 24 horas vai até ${C.proAte().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}. Para continuar depois, escolha um plano abaixo.</p>`
-          : `<p class="fraco">Você está no Free: ${C.saldo()} de ${p.limite_free} conteúdos para abrir hoje.</p>`}</div></header>
+          ? `<p class="ok-msg">${ic('key-round')} Seu Pro por 24 horas vai até ${C.proAte().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}. Para continuar depois, escolha um plano abaixo.</p>` : ''}</div></header>
       <div class="planos">
         <section class="card plano"><h2>${esc(p.free.nome)}</h2><p class="preco">${esc(p.free.preco)}<small>${esc(p.free.periodo)}</small></p>
           <p class="mudo">${esc(p.free.resumo)}</p><ul>${p.free.itens.map((x) => `<li>${ic('check', 'p')}<span>${esc(x)}</span></li>`).join('')}</ul>

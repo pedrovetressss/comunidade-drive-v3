@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612071335';
-import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612071335';
-import * as C from '../conta.js?v=202612071335';
-import * as D from '../dados.js?v=202612071335';
-import { render } from '../app.js?v=202612071335';
-import { linhaNivel } from './nivel.js?v=202612071335';
+import { MARCA } from '../marca.js?v=202612072334';
+import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612072334';
+import * as C from '../conta.js?v=202612072334';
+import * as D from '../dados.js?v=202612072334';
+import { render } from '../app.js?v=202612072334';
+import { linhaNivel } from './nivel.js?v=202612072334';
 import './planos.js'; // botão do pacote de prompts
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -109,12 +109,12 @@ export async function comoFunciona() {
       <section class="secao"><h2>Como ela ajuda</h2>
         <p class="mudo">Cada etapa termina com algo pronto para usar: uma página de vendas no ar, um assistente respondendo no WhatsApp, um mês de posts planejado.</p></section>
       <section class="secao"><h2>Como usar, em 3 passos</h2><ol style="display:grid;gap:10px;list-style:none;padding:0;margin-top:12px">
-        ${passo(1, 'Escolha um tema', 'No Início ou em Mapas: o que você quer ter pronto.')}
-        ${passo(2, 'Siga a etapa de 20 minutos', 'Copie o prompt pronto, cole na IA e confira o resultado.')}
+        ${passo(1, 'Abra o seu próximo passo', 'Mapas mostra a sua próxima etapa. Nunca usou IA? Comece pelo Do zero.')}
+        ${passo(2, 'Siga o passo a passo', 'Copie o prompt pronto, cole na IA e confira o resultado.')}
         ${passo(3, 'Clique em "Deu certo"', 'A etapa fica marcada e conta para o seu nível.')}</ol></section>
       <section class="secao"><h2>Os níveis</h2>
-        <p class="mudo">Você sobe concluindo etapas; cada nível abre fases novas do Mapa de Engenharia.</p></section>
-      <div class="acoes" style="margin-top:24px"><a class="btn acao" href="#/inicio">Escolher um tema${ic('arrow-right')}</a><a class="btn fantasma" href="#/nivel">Ver seu nível</a></div>`,
+        <p class="mudo">Você sobe concluindo etapas; cada nível abre fases novas do Mapa de Engenharia. No Pro, todas as fases abrem na hora.</p></section>
+      <div class="acoes" style="margin-top:24px"><a class="btn acao" href="#/inicio">Ver o meu próximo passo${ic('arrow-right')}</a><a class="btn fantasma" href="#/nivel">Ver seu nível</a></div>`,
   };
 }
 
