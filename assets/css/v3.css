@@ -633,8 +633,6 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .cartao-login .rodape-login { font-size: .875rem; color: #c8b6ee; }
 .cartao-login .termos { font-size: .75rem; color: #b9a3e8; text-align: center; }
 .cartao-login .termos a { color: #c8b6ee; }
-.explorar { position: fixed; bottom: 16px; left: 0; right: 0; text-align: center; font-size: .8125rem; }
-.explorar button { background: none; border: 0; color: #d4bfff; font: 700 .8125rem var(--drive-font-body); cursor: pointer; padding: 10px; }
 
 .quiz { width: min(720px, 100%); margin: 0 auto; padding: 48px 20px 80px; display: grid; gap: 24px; }
 .quiz-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

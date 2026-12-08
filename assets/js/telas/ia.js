@@ -3,13 +3,14 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos da pessoa ficam no navegador.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só lê o próprio histórico (chat_v3) e o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612081722';
-import { sb } from '../supabase.js?v=202612081722';
-import { md } from '../markdown.js?v=202612081722';
-import * as C from '../conta.js?v=202612081722';
-import { esfera } from '../esfera.js?v=202612081722';
-import { voltarSimples } from './forbia.js?v=202612081722';
-import * as MO from '../motion.js?v=202612081722';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612081926';
+import { sb } from '../supabase.js?v=202612081926';
+import { md } from '../markdown.js?v=202612081926';
+import * as C from '../conta.js?v=202612081926';
+import { esfera } from '../esfera.js?v=202612081926';
+import { voltarSimples } from './forbia.js?v=202612081926';
+import * as MO from '../motion.js?v=202612081926';
+import { ICONES } from '../icones.js?v=202612081926';
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -35,7 +36,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612081722').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612081926').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -533,12 +534,50 @@ function pilula(ctx, txt, x, y, S, fam, alinhar = 'left') {
   ctx.fillStyle = luz(S.destaque) > 0.5 ? '#141414' : '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x0 + w / 2, y + h / 2 + 2);
 }
 const slidesDe = (r) => [{ tipo: 'capa', ...r.capa }, ...r.slides.map((s) => ({ tipo: 'miolo', ...s })), { tipo: 'final', ...r.final }];
+// Ícone Lucide como imagem, na cor pedida (o mesmo conjunto do site)
+const iconeImg = (nome, cor, traco = 1.8) => carregarImg((nome = ICONES[nome] ? nome : 'sparkles') && ICONES[nome] ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="${cor}" stroke-width="${traco}" stroke-linecap="round" stroke-linejoin="round">${ICONES[nome]}</svg>`)}` : null);
+const alfa = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0');
+const tinta = (h) => (luz(h) > 0.5 ? '#141414' : '#ffffff');
+// Fundo com profundidade: anéis, grade de pontos e um brilho; muda de lado a cada slide para o carrossel não ficar igual
+function decorar(ctx, S, i, W, H) {
+  const lado = i % 2 ? W - 120 : 120;
+  const g = ctx.createRadialGradient(lado, 180, 0, lado, 180, 760); g.addColorStop(0, alfa(S.fundo2, 0.95)); g.addColorStop(1, alfa(S.fundo2, 0));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = alfa(S.destaque, 0.14); ctx.lineWidth = 3;
+  for (let k = 1; k <= 3; k++) { ctx.beginPath(); ctx.arc(i % 2 ? 60 : W - 60, H - 120, 150 * k, 0, Math.PI * 2); ctx.stroke(); }
+  ctx.fillStyle = alfa(S.suave, 0.28);
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 6; x++) { ctx.beginPath(); ctx.arc((i % 2 ? 90 : W - 330) + x * 44, 96 + y * 44, 4.5, 0, Math.PI * 2); ctx.fill(); }
+}
+function cartao(ctx, x, y, w, h, S, cor = S.fundo2, borda = S.destaque) {
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.28)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, 40); ctx.fillStyle = cor; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, 40); ctx.strokeStyle = alfa(borda, 0.35); ctx.lineWidth = 3; ctx.stroke();
+}
+async function selo(ctx, nome, x, y, tam, fundo, cor) {
+  ctx.beginPath(); ctx.roundRect(x, y, tam, tam, tam * 0.28); ctx.fillStyle = fundo; ctx.fill();
+  const im = await iconeImg(nome, cor); if (im) ctx.drawImage(im, x + tam * 0.2, y + tam * 0.2, tam * 0.6, tam * 0.6);
+}
+// Título com as palavras de destaque pintadas na cor de destaque
+function escreverRico(ctx, L, x, y, cor, corD, dest, peso, fam) {
+  const alvo = new Set(String(dest || '').toLowerCase().split(/\s+/).filter(Boolean).map((w) => w.replace(/[^\p{L}\p{N}]/gu, '')));
+  ctx.font = `${peso} ${L.t}px ${fam}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  const esp = ctx.measureText(' ').width;
+  L.linhas.forEach((l, k) => {
+    let cx = x;
+    for (const w of l.split(' ')) { ctx.fillStyle = alvo.has(w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '')) ? corD : cor; ctx.fillText(w, cx, y + k * L.lh); cx += ctx.measureText(w).width + esp; }
+  });
+}
+function progresso(ctx, i, total, S, W, H, M) {
+  const w = 44, gap = 14, x0 = W / 2 - (total * w + (total - 1) * gap) / 2;
+  for (let k = 0; k < total; k++) { ctx.beginPath(); ctx.roundRect(x0 + k * (w + gap), H - M + 2, w, 10, 5); ctx.fillStyle = k === i ? S.destaque : alfa(S.suave, 0.3); ctx.fill(); }
+}
 async function desenharSlide(cv, r, i, S, m) {
   const W = 1080, H = 1350, M = 88; cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d'), disp = fonteDe('--drive-font-display'), corpo = fonteDe('--drive-font-body');
   const lista = slidesDe(r), s = lista[i], total = lista.length;
   const logo = await carregarImg(m.logo);
-  const fotoCapa = await carregarImg(m.imagens?.[0] || (r.imagem?.b64 ? `data:${r.imagem.tipo || 'image/jpeg'};base64,${r.imagem.b64}` : null));
+  const dataImg = (im) => (im?.b64 ? `data:${im.tipo || 'image/jpeg'};base64,${im.b64}` : null);
+  const fotoCapa = await carregarImg(m.imagens?.[0] || dataImg(r.imagem));
   // A ilustração em SVG que a IA desenhou: as 4 cores-código viram as cores do visual escolhido
   const svg = !fotoCapa && r.svg ? await carregarImg(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(r.svg.replace(/#a00001/gi, S.destaque).replace(/#a00002/gi, S.texto).replace(/#a00003/gi, S.fundo2).replace(/#a00004/gi, S.suave))}`) : null;
   ctx.fillStyle = S.fundo; ctx.fillRect(0, 0, W, H);
@@ -556,28 +595,82 @@ async function desenharSlide(cv, r, i, S, m) {
       ctx.fillStyle = S.fundo; ctx.fillRect(0, yTit + 30, W, H);
     } else {
       const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, S.fundo); g.addColorStop(1, S.fundo2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      if (svg) ctx.drawImage(svg, 0, 0, W, H); else { ctx.fillStyle = S.destaque; ctx.fillRect(M, M + 70, 140, 14); }
+      if (svg) ctx.drawImage(svg, 0, 0, W, H); else decorar(ctx, S, i, W, H);
     }
+    ctx.fillStyle = S.destaque; ctx.fillRect(M, yTit - 44, 120, 12);
     escrever(ctx, tit, M, yTit, S.texto, 800, disp);
     escrever(ctx, sub, M, base - sub.alt, S.suave, 500, corpo);
     pilula(ctx, 'Arraste  →', W - M - 260, H - M - 84, S, corpo);
   } else if (s.tipo === 'miolo') {
-    ctx.fillStyle = S.fundo2; ctx.fillRect(0, 0, W, 16);
-    ctx.font = `800 150px ${disp}`; ctx.fillStyle = S.destaque; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    ctx.fillText(String(i).padStart(2, '0'), M - 6, M + 10);
-    const tit = caber(ctx, s.titulo, 800, disp, 78, W - 2 * M, 330, 1.08);
-    const txt = caber(ctx, s.texto, 400, corpo, 48, W - 2 * M, 520, 1.38);
-    const y0 = M + 240;
-    escrever(ctx, tit, M, y0, S.texto, 800, disp);
-    escrever(ctx, txt, M, y0 + tit.alt + 44, S.suave, 400, corpo);
+    decorar(ctx, S, i, W, H);
+    // Foto do slide: a da pessoa (da 2ª em diante) ou a que a IA gerou para este slide
+    const fotosDela = (m.imagens || []).slice(1);
+    const comparar = !!s.antes;
+    const foto = await carregarImg(fotosDela[i - 1] || dataImg(s.imagem));
+    const passo = r.formato === 'Passo a passo';
+    // Cabeçalho: número grande, o selo do ícone e a etiqueta do formato
+    ctx.font = `800 120px ${disp}`; ctx.fillStyle = alfa(S.destaque, 0.9); ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    ctx.fillText(String(i).padStart(2, '0'), M - 4, M - 6);
+    const rot = passo ? `Passo ${i}` : r.formato === 'Erro x certo' ? 'Erro x certo' : r.formato === 'Mito x verdade' ? 'Mito x verdade' : '';
+    if (rot) { ctx.font = `700 30px ${corpo}`; const w = ctx.measureText(rot).width + 48; ctx.beginPath(); ctx.roundRect(M + 190, M + 34, w, 60, 30); ctx.strokeStyle = alfa(S.destaque, 0.6); ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = S.texto; ctx.textBaseline = 'middle'; ctx.fillText(rot, M + 214, M + 66); }
+    // Mede tudo antes de desenhar: o bloco (foto, título e cards) fica no centro, sem metade vazia no slide
+    const topo = M + 170, fim = H - M - 60, larg = W - 2 * M;
+    const fh = foto ? (comparar ? 300 : 380) : 0;
+    const tit = caber(ctx, s.titulo, 800, disp, foto ? 72 : 96, larg, foto ? 180 : 300, 1.06);
+    const livre = fim - topo - (foto ? fh + 44 : 0) - tit.alt - 40;
+    let a, b, ha, hb, txt, corpoH;
+    if (comparar) {
+      a = caber(ctx, s.antes, 500, corpo, foto ? 42 : 50, larg - 180, livre * 0.4 - 64, 1.28);
+      b = caber(ctx, s.texto, 600, corpo, foto ? 44 : 54, larg - 180, livre * 0.6 - 88, 1.3);
+      ha = Math.max(132, a.alt + 64); hb = Math.max(132, b.alt + 64); corpoH = ha + 24 + hb;
+    } else {
+      txt = caber(ctx, s.texto, 400, corpo, foto ? 46 : 56, larg - 96, livre - 96, 1.36); corpoH = txt.alt + 96;
+    }
+    let y = topo + Math.max(0, (fim - topo - ((foto ? fh + 44 : 0) + tit.alt + 40 + corpoH)) / 2);
+    if (foto) {
+      ctx.save(); ctx.beginPath(); ctx.roundRect(M, y, larg, fh, 40); ctx.clip(); cobrirImg(ctx, foto, M, y, larg, fh); ctx.restore();
+      await selo(ctx, s.icone || 'sparkles', W - M - 140, y + fh - 140, 116, S.destaque, tinta(S.destaque));
+      y += fh + 44;
+    } else {
+      // Sem foto: o ícone do slide em grande, apagado no fundo, e o selo no topo
+      const marca = await iconeImg(s.icone || 'sparkles', alfa(S.destaque, 0.1), 1.2);
+      if (marca) ctx.drawImage(marca, i % 2 ? -60 : W - 520, H - 640, 580, 580);
+      await selo(ctx, s.icone || 'sparkles', W - M - 180, M - 10, 180, S.destaque, tinta(S.destaque));
+    }
+    escreverRico(ctx, tit, M, y, S.texto, S.destaque, s.destaque, 800, disp);
+    y += tit.alt + 40;
+    if (comparar) {
+      // Dois cards: o erro (ou o mito) riscado e o jeito certo (ou a verdade) com check
+      cartao(ctx, M, y, larg, ha, S, alfa(S.fundo, 0.75), S.suave);
+      await selo(ctx, 'x', M + 30, y + (ha - 88) / 2, 88, alfa(S.suave, 0.25), S.suave);
+      escrever(ctx, a, M + 150, y + (ha - a.alt) / 2, S.suave, 500, corpo);
+      ctx.strokeStyle = alfa(S.suave, 0.6); ctx.lineWidth = 3; ctx.font = `500 ${a.t}px ${corpo}`;
+      a.linhas.forEach((l, k) => { const yy = y + (ha - a.alt) / 2 + k * a.lh + a.t * 0.55; ctx.beginPath(); ctx.moveTo(M + 150, yy); ctx.lineTo(M + 150 + ctx.measureText(l).width, yy); ctx.stroke(); });
+      const y2 = y + ha + 24;
+      cartao(ctx, M, y2, larg, hb, S);
+      await selo(ctx, 'check', M + 30, y2 + (hb - 88) / 2, 88, S.destaque, tinta(S.destaque));
+      escrever(ctx, b, M + 150, y2 + (hb - b.alt) / 2, S.texto, 600, corpo);
+    } else {
+      cartao(ctx, M, y, larg, corpoH, S);
+      ctx.fillStyle = S.destaque; ctx.beginPath(); ctx.roundRect(M, y + 36, 10, corpoH - 72, 5); ctx.fill();
+      escrever(ctx, txt, M + 56, y + 48, S.texto, 400, corpo);
+    }
+    progresso(ctx, i, total, S, W, H, M);
   } else {
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, S.fundo2); g.addColorStop(1, S.fundo); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    const tit = caber(ctx, s.titulo, 800, disp, 100, W - 2 * M, 420, 1.05);
-    const txt = caber(ctx, s.texto, 400, corpo, 46, W - 2 * M, 300, 1.35);
-    const alto = tit.alt + 40 + txt.alt + 60 + 84, y0 = (H - alto) / 2;
-    escrever(ctx, tit, W / 2, y0, S.texto, 800, disp, 'center');
-    escrever(ctx, txt, W / 2, y0 + tit.alt + 40, S.suave, 400, corpo, 'center');
-    pilula(ctx, s.cta, W / 2, y0 + tit.alt + 40 + txt.alt + 60, S, corpo, 'center');
+    decorar(ctx, S, i, W, H);
+    const tit = caber(ctx, s.titulo, 800, disp, 100, W - 2 * M - 80, 420, 1.05);
+    const txt = caber(ctx, s.texto, 400, corpo, 46, W - 2 * M - 120, 300, 1.35);
+    const alto = 200 + 50 + tit.alt + 40 + txt.alt + 70 + 84, y0 = (H - alto) / 2;
+    const fotoFim = await carregarImg(m.imagens?.[1] || m.imagens?.[0]);
+    if (fotoFim) {
+      ctx.save(); ctx.beginPath(); ctx.arc(W / 2, y0 + 100, 100, 0, Math.PI * 2); ctx.clip(); cobrirImg(ctx, fotoFim, W / 2 - 100, y0, 200, 200); ctx.restore();
+      ctx.beginPath(); ctx.arc(W / 2, y0 + 100, 104, 0, Math.PI * 2); ctx.strokeStyle = S.destaque; ctx.lineWidth = 8; ctx.stroke();
+    } else await selo(ctx, /whats|chame|mensagem|contato/i.test(s.cta) ? 'message-circle' : /salv/i.test(s.cta) ? 'bookmark' : 'sparkles', W / 2 - 100, y0, 200, S.destaque, tinta(S.destaque));
+    cartao(ctx, M, y0 + 250 - 40, W - 2 * M, tit.alt + 40 + txt.alt + 80, S, alfa(S.fundo, 0.55));
+    escrever(ctx, tit, W / 2, y0 + 250, S.texto, 800, disp, 'center');
+    escrever(ctx, txt, W / 2, y0 + 250 + tit.alt + 40, S.suave, 400, corpo, 'center');
+    pilula(ctx, s.cta, W / 2, y0 + 250 + tit.alt + 40 + txt.alt + 70, S, corpo, 'center');
   }
   // Rodapé: o logo à esquerda e a página à direita (na capa, o logo vai no topo)
   if (logo) {
@@ -604,6 +697,7 @@ function resultadoCarrossel(r, rascunho) {
         ${slidesDe(r).map((s, i) => `<div class="campo"><label>${i === 0 ? 'Capa' : i === n - 1 ? 'Final' : `Slide ${i + 1}`}</label>
           <input type="text" data-ed="${i}" data-k="titulo" value="${esc(s.titulo)}" maxlength="90">
           <textarea rows="2" data-ed="${i}" data-k="${s.tipo === 'capa' ? 'subtitulo' : 'texto'}" maxlength="260">${esc(s.tipo === 'capa' ? s.subtitulo : s.texto)}</textarea>
+          ${s.antes ? `<textarea rows="2" data-ed="${i}" data-k="antes" maxlength="160">${esc(s.antes)}</textarea>` : ''}
           ${s.tipo === 'final' ? `<input type="text" data-ed="${i}" data-k="cta" value="${esc(s.cta)}" maxlength="40">` : ''}</div>`).join('')}</details>
       <div class="car-legenda"><h3 class="ia-sec">Legenda</h3><p>${marcarPreencha(r.legenda)}</p><p class="fraco">${esc((r.hashtags || []).join(' '))}</p></div>
       <p class="fraco">Para postar: no Instagram, toque em + › Post e escolha os PNG na ordem. Para agendar a semana, a <a href="#/jornada/carrosseis/1">jornada de carrosséis</a> mostra como.</p>
@@ -716,6 +810,8 @@ function baixar(blob, nome) {
 // Parte 3.5: as fotos da pessoa entram no lugar das do banco, na ordem, e o logo dela vai no topo da página
 function comLogo(html, logo) {
   if (!logo) return html;
+  // Página do molde: o logo entra no lugar do nome, no topo
+  if (/<span class="marca">[^<]*<\/span>/.test(html)) return html.replace(/<span class="marca">([^<]*)<\/span>/, (_, nome) => `<img class="marca-logo" src="${logo}" alt="${nome}">`);
   const tag = `<img src="${logo}" alt="Logo" style="height:48px;width:auto;max-width:180px;object-fit:contain;display:block;margin:12px auto">`;
   return /<header[^>]*>/i.test(html) ? html.replace(/<header[^>]*>/i, (m) => m + tag) : html.replace(/<body[^>]*>/i, (m) => m + tag);
 }

@@ -16,7 +16,7 @@ Entrar: https://pedrovetressss.github.io/comunidade-drive-v3/app/#/cadastro
 - [Monte um grupo de ofertas que roda sozinho](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/grupo-de-ofertas/): Um robô no seu computador acha ofertas, troca o link pelo seu de afiliado e posta no seu grupo de WhatsApp; depois, anúncios na Meta enchem o grupo. 7 missões.
 - [Crie seu app de celular](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-app/): Crie um app de celular com IA, sem programar, e publique no Google Play e na App Store 8 missões.
 - [Crie seu jogo](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-jogo/): Crie um jogo de navegador com IA, teste com um robô e mande o link para qualquer pessoa jogar no celular ou no computador. 4 missões.
-- [Claude do 0 ao Avançado](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/): Use o Claude numa tarefa real do seu trabalho e chegue a um Claude Code com regras, travas, plugins e um time que testa e revisa. 13 missões.
+- [Aprenda a usar o Claude, do zero ao avançado](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/): Comece usando o Claude numa tarefa do seu trabalho e termine com ele criando, testando e revisando projetos para você. 13 missões.
 - [Vire engenheiro de IA](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/engenharia-de-ia/): Aprenda a criar assistentes e agentes de IA que funcionam de verdade 23 missões.
 
 ## Missões grátis
@@ -60,12 +60,12 @@ Entrar: https://pedrovetressss.github.io/comunidade-drive-v3/app/#/cadastro
 - [Deixe um robô testar o jogo](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-jogo/2/): teste em que um robô joga e acha o que quebra (Crie seu jogo)
 - [Peça uma mudança e jogue de novo](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-jogo/3/): fase, personagem ou regra nova feita pelo Claude (Crie seu jogo)
 - [Publique e mande o link](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-jogo/4/): jogo publicado no phaser.io (Crie seu jogo)
-- [Tenha a primeira resposta útil sobre o seu trabalho](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/1/): 1 tarefa sua resolvida no Claude (Claude do 0 ao Avançado)
-- [Peça ao Claude Code um arquivo na sua pasta](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/2/): arquivo criado pelo Claude Code no seu computador (Claude do 0 ao Avançado)
-- [Crie o CLAUDE.md do seu projeto](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/3/): arquivo com as regras do projeto que o Claude lê sempre (Claude do 0 ao Avançado)
-- [Reescreva um pedido seu com contexto e exemplo](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/4/): o mesmo pedido com resposta melhor, lado a lado (Claude do 0 ao Avançado)
-- [Faça o Claude dizer 'não sei'](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/5/): resposta que admite o que não sabe em vez de inventar (Claude do 0 ao Avançado)
-- [Escreva o SPEC.md antes de construir](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/6/): SPEC.md da sua ideia, feito em conversa com o Claude (Claude do 0 ao Avançado)
+- [Tenha a primeira resposta útil sobre o seu trabalho](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/1/): 1 tarefa sua resolvida no Claude (Aprenda a usar o Claude, do zero ao avançado)
+- [Peça ao Claude Code um arquivo na sua pasta](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/2/): arquivo criado pelo Claude Code no seu computador (Aprenda a usar o Claude, do zero ao avançado)
+- [Crie o CLAUDE.md do seu projeto](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/3/): arquivo com as regras do projeto que o Claude lê sempre (Aprenda a usar o Claude, do zero ao avançado)
+- [Reescreva um pedido seu com contexto e exemplo](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/4/): o mesmo pedido com resposta melhor, lado a lado (Aprenda a usar o Claude, do zero ao avançado)
+- [Faça o Claude dizer 'não sei'](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/5/): resposta que admite o que não sabe em vez de inventar (Aprenda a usar o Claude, do zero ao avançado)
+- [Escreva o SPEC.md antes de construir](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/6/): SPEC.md da sua ideia, feito em conversa com o Claude (Aprenda a usar o Claude, do zero ao avançado)
 - [Entregue um serviço REST sem IA](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/engenharia-de-ia/1/): API rodando com README que outra pessoa roda (Vire engenheiro de IA)
 - [Compare respostas com temperatura 0 e 1](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/engenharia-de-ia/2/): 5 respostas comparadas e a diferença explicada (Vire engenheiro de IA)
 - [Monte um assistente com streaming e ferramentas](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/engenharia-de-ia/3/): assistente que responde aos poucos e usa ferramentas (Vire engenheiro de IA)

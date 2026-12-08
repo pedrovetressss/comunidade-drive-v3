@@ -8,6 +8,8 @@
 // ======================================================================================================
 // Motor (vai como texto para dentro do iframe: não pode usar nada de fora desta função)
 // ======================================================================================================
+import { ICONES } from './icones.js?v=202612081926';
+
 export function motor() {
   'use strict';
   const D = window.__M;
@@ -331,6 +333,29 @@ export function motor() {
   const p3 = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3), p4 = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 4);
   const IMG = {};
   ['logo', 'foto'].forEach((k) => { if (D[k]) { const im = new Image(); im.src = D[k]; IMG[k] = im; } });
+  (D.icones || []).forEach((u, i) => { if (u) { const im = new Image(); im.src = u; IMG[`ic${i}`] = im; } });
+  (D.fotos || []).forEach((u, i) => { if (u) { const im = new Image(); im.src = u; IMG[`f${i}`] = im; } });
+  // Selo do ícone: quadrado arredondado na cor de destaque que entra com mola (back.out 1.7)
+  function selo(ctx, M, i, cx, cy, tam, q) {
+    if (!pronta(`ic${i}`) || q <= 0) return;
+    const k = Math.max(0, voltar(q, 1.7));
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); ctx.rotate((1 - Math.min(1, k)) * 0.3);
+    ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = tam * 0.25; ctx.shadowOffsetY = tam * 0.08;
+    ret.call(M, ctx, -tam / 2, -tam / 2, tam, tam, tam * 0.28, M.cor.destaque);
+    ctx.shadowColor = 'transparent';
+    ctx.drawImage(IMG[`ic${i}`], -tam * 0.3, -tam * 0.3, tam * 0.6, tam * 0.6);
+    ctx.restore();
+  }
+  // A foto da cena em tela cheia, com zoom lento (Ken Burns) e a cor do fundo por cima para o texto ler
+  function fotoFundo(ctx, M, i, p) {
+    const k = pronta(`f${i}`) ? `f${i}` : null;
+    if (!k) return false;
+    const z = 1.04 + 0.08 * p;
+    ctx.save(); ctx.translate(M.W / 2, M.H / 2); ctx.scale(z, z); ctx.translate(-M.W / 2, -M.H / 2); cobrir(ctx, IMG[k], 0, 0, M.W, M.H); ctx.restore();
+    const g = ctx.createLinearGradient(0, 0, 0, M.H); g.addColorStop(0, alfa(M.cor.fundo, 0.35)); g.addColorStop(0.55, alfa(M.cor.fundo, 0.7)); g.addColorStop(1, alfa(M.cor.fundo, 0.95));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, M.W, M.H);
+    return true;
+  }
   const pronta = (k) => IMG[k] && IMG[k].complete && IMG[k].naturalWidth > 0;
   function cobrir(ctx, im, x, y, w, h) {
     const k = Math.max(w / im.naturalWidth, h / im.naturalHeight), iw = im.naturalWidth * k, ih = im.naturalHeight * k;
@@ -369,23 +394,28 @@ export function motor() {
       if (T) M.texto(ctx, T, { efeito: 'fade in', p: faixa(s0, 1.1, 1.5), y: 0.82, tam: 0.06 });
     },
     manchete(ctx, p, M, T, c, i) {
-      M.fundo(ctx, M.cor.fundo, M.cor.fundo2, 120 + i * 30 + M.t * 4);
-      M.luz(ctx, M.W * (0.25 + 0.5 * rand(i)), M.H * 0.3, M.min * 0.8, M.cor.destaque, 0.2);
-      M.texto(ctx, T, { efeito: c.efeito || 'slide up', p: faixa(p * M.d, 0, 0.8) , tam: 0.12, marcar: [-1] });
+      if (!fotoFundo(ctx, M, i, p)) {
+        M.fundo(ctx, M.cor.fundo, M.cor.fundo2, 120 + i * 30 + M.t * 4);
+        M.luz(ctx, M.W * (0.25 + 0.5 * rand(i)), M.H * 0.3, M.min * 0.8, M.cor.destaque, 0.2);
+      }
+      selo(ctx, M, i, M.W / 2, M.area.y + M.area.h * 0.2, M.min * 0.17, faixa(p * M.d, 0, 0.45));
+      M.texto(ctx, T, { efeito: c.efeito || 'slide up', p: faixa(p * M.d, 0.1, 0.9) , tam: 0.12, y: 0.56, marcar: [-1] });
     },
     numero(ctx, p, M, T, c, i) {
       M.fundo(ctx, M.cor.fundo, M.cor.fundo2, 160);
       M.anel(ctx, M.W / 2, M.area.y + M.area.h * 0.28, M.min * 0.16, M.min * 0.022, M.cor.destaque, E.suave(faixa(p, 0, 0.7)));
+      selo(ctx, M, i, M.W / 2, M.area.y + M.area.h * 0.28, M.min * 0.15, faixa(p * M.d, 0.15, 0.6));
       M.texto(ctx, T, { efeito: /\d/.test(T) ? 'counter' : 'slide up', p: faixa(p, 0, 0.6), y: 0.72, tam: 0.1, marcar: [-1] });
     },
     cartao(ctx, p, M, T, c, i) {
-      M.fundo(ctx, M.cor.fundo2, M.cor.fundo, 200);
+      if (!fotoFundo(ctx, M, i, p)) M.fundo(ctx, M.cor.fundo2, M.cor.fundo, 200);
       const s0 = p * M.d, k = voltar(faixa(s0, 0.1, 0.7), 1.5);
       const w = M.area.w * 0.94, h = M.area.h * 0.46, x = M.W / 2, y = M.area.y + M.area.h / 2;
       ctx.save(); ctx.translate(x, y); ctx.rotate((1 - k) * -0.08); ctx.scale(Math.max(0, k), Math.max(0, k));
       ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = M.min * 0.05; ctx.shadowOffsetY = M.min * 0.02;
       M.ret(ctx, -w / 2, -h / 2, w, h, M.min * 0.05, M.cor.texto);
       ctx.restore(); limpar(ctx);
+      selo(ctx, M, i, x, y - h / 2, M.min * 0.15, faixa(s0, 0.45, 0.85));
       if (k > 0.6) M.texto(ctx, T, { efeito: 'fade in', p: faixa(s0, 0.45, 0.9), tam: 0.09, larg: 0.84, alt: 0.4, cor: M.cor.fundo });
     },
     produto(ctx, p, M, T, c, i) {
@@ -394,16 +424,20 @@ export function motor() {
       const w = M.area.w, h = Math.min(M.area.h * 0.5, w * 0.8), x = M.area.x, y = M.area.y + M.area.h * 0.06;
       ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(Math.max(0, k), Math.max(0, k)); ctx.translate(-(x + w / 2), -(y + h / 2));
       rr(ctx, x, y, w, h, M.min * 0.04); ctx.save(); ctx.clip();
-      if (pronta('foto')) { const z = 1 + 0.06 * p; ctx.translate(x + w / 2, y + h / 2); ctx.scale(z, z); ctx.translate(-(x + w / 2), -(y + h / 2)); cobrir(ctx, IMG.foto, x, y, w, h); }
+      const fk = pronta('foto') ? 'foto' : pronta(`f${i}`) ? `f${i}` : null;
+      if (fk) { const z = 1 + 0.06 * p; ctx.translate(x + w / 2, y + h / 2); ctx.scale(z, z); ctx.translate(-(x + w / 2), -(y + h / 2)); cobrir(ctx, IMG[fk], x, y, w, h); }
       else { fundo.call(M, ctx, M.cor.fundo2, M.cor.destaque, 45); luz.call(M, ctx, x + w * 0.7, y + h * 0.3, h, M.cor.texto, 0.25); }
       ctx.restore(); ctx.restore(); limpar(ctx);
+      selo(ctx, M, i, x + w - M.min * 0.1, y + h - M.min * 0.02, M.min * 0.14, faixa(s0, 0.5, 0.95));
       M.texto(ctx, T, { efeito: 'slide up', p: faixa(s0, 0.6, 1.2), y: 0.8, tam: 0.09, alt: 0.3, marcar: [-1] });
     },
     passo(ctx, p, M, T, c, i) {
       M.fundo(ctx, M.cor.fundo, M.cor.fundo2, 100);
       const n = D.cenas.slice(0, i + 1).filter((x) => x.cena === 'passo').length;
       const k = voltar(faixa(p * M.d, 0, 0.5), 1.7), r = M.min * 0.11, cx = M.W / 2, cy = M.area.y + M.area.h * 0.24;
+      fotoFundo(ctx, M, i, p);
       M.circ(ctx, cx, cy, r * Math.max(0, k), M.cor.destaque);
+      selo(ctx, M, i, cx + r * 0.95, cy + r * 0.75, r * 0.8, faixa(p * M.d, 0.25, 0.7));
       if (k > 0.2) { ctx.save(); ctx.globalAlpha = clamp(k, 0, 1); ctx.font = `800 ${r * 1.1}px ${FONTE}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = M.cor.fundo; ctx.fillText(String(n), cx, cy + r * 0.06); ctx.restore(); }
       M.texto(ctx, T, { efeito: 'slide up', p: faixa(p * M.d, 0.3, 1), y: 0.66, tam: 0.1 });
     },
@@ -588,6 +622,9 @@ export function montarHTML(r, fonte = '', midia = {}) {
     formato: r.formato, w: r.w, h: r.h, fps: r.fps || 30, duracao: r.duracao, paleta: r.paleta, textos: r.textos,
     cenas: r.cenas.map((c) => ({ inicio: c.inicio, fim: c.fim, frase: c.frase, efeito: c.efeito, transicao: c.transicao, cena: c.cena || null, codigo: cenaSegura(c.codigo) ? true : false })),
     logo: imagemSegura(midia.logo), foto: imagemSegura(midia.imagens?.[0]),
+    // Parte 4: o ícone de cada cena (Lucide, na cor de destaque) e a foto que o servidor gerou para a cena
+    icones: r.cenas.map((c) => (c.icone && ICONES[c.icone] ? `data:image/svg+xml;base64,${btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="${/^#[0-9a-f]{6}$/i.test(r.paleta?.fundo || '') ? r.paleta.fundo : '#000000'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONES[c.icone]}</svg>`)}` : null)),
+    fotos: r.cenas.map((c) => imagemSegura(c.imagem?.b64 ? `data:${c.imagem.tipo || 'image/jpeg'};base64,${c.imagem.b64}` : null)),
   };
   const json = JSON.stringify(dados).replace(/</g, '\\u003c');
   const cenas = r.cenas.map((c, i) => (cenaSegura(c.codigo) ? `<script>__C[${i}]=function(ctx,p,W,H,M,T,s){\n${c.codigo}\n};</script>` : '')).join('\n');

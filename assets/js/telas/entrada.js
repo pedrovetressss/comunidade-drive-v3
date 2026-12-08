@@ -1,8 +1,8 @@
 // Login, cadastro, esqueci a senha e criar nova senha. Padrão Discord (item 1 do pedido):
 // a arte de fundo em tela cheia, escura e calma, e um card neutro por cima. Sem enfeite além disso.
-import { MARCA, raiz, logoImg } from '../marca.js?v=202612081722';
-import { esc, ic, $ } from '../ui.js?v=202612081722';
-import * as C from '../conta.js?v=202612081722';
+import { MARCA, raiz, logoImg } from '../marca.js?v=202612081926';
+import { esc, ic, $ } from '../ui.js?v=202612081926';
+import * as C from '../conta.js?v=202612081926';
 
 const fundo = () => `<style>
   .tela-cheia .fundo-arte{background-image:url('${raiz()}assets/midia/capas/telas/login.webp')}
@@ -58,7 +58,6 @@ export async function tela(hash, { aoTerminar }) {
     <section class="cartao-login" aria-labelledby="t">${logo()}${semSessao
       ? `<h1 id="t">Link vencido</h1><p class="sub">O link de troca de senha vale por pouco tempo. Peça outro.</p><a class="btn acao largo" href="#/esqueci">Pedir outro link</a>`
       : TELAS[qual]().replace('<h1>', '<h1 id="t">')}</section>
-    ${qual === 'entrar' ? '<p class="explorar"><button type="button" id="explorar">Explorar sem cadastro</button></p>' : ''}
   </main>`;
   document.body.addEventListener('click', (e) => {
     const b = e.target.closest('[data-mostrar]');
@@ -68,10 +67,6 @@ export async function tela(hash, { aoTerminar }) {
     inp.type = ver ? 'text' : 'password';
     b.innerHTML = ic(ver ? 'eye-off' : 'eye');
     b.setAttribute('aria-label', ver ? 'Esconder a senha' : 'Mostrar a senha');
-  });
-  $('#explorar')?.addEventListener('click', async (e) => {
-    e.target.disabled = true;
-    try { await C.explorar(); } catch (erro) { e.target.disabled = false; e.target.textContent = erro.message; }
   });
   const f = $('#f');
   if (!f) return;

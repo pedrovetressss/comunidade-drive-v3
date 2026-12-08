@@ -1,7 +1,7 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, $$ } from '../ui.js?v=202612081722';
-import * as D from '../dados.js?v=202612081722';
-import * as F from './forbia.js?v=202612081722';
+import { esc, ic, img, v640, $$ } from '../ui.js?v=202612081926';
+import * as D from '../dados.js?v=202612081926';
+import * as F from './forbia.js?v=202612081926';
 
 export async function lista() {
   const r = await D.negocios();
@@ -29,17 +29,17 @@ export async function modelo(id) {
   if (!m) return null;
   const j = m.jornada && await D.jornada(m.jornada);
   const projetos = m.projetos.map((s) => pro.itens.find((x) => x.slug === s)).filter(Boolean);
-  const fonte = (f) => `<li>${esc(f.texto)}${f.fonte ? ` <span class="fraco">Fonte: ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.fonte)}</a>` : esc(f.fonte)}, ${esc(f.data)}.</span>` : ''}</li>`;
+  const fonte = (f) => `<li>${esc(f.texto)}</li>`;
   return {
     titulo: m.nome,
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/negocios', 'Negócios com IA'), titulo: m.nome, objetivo: m.linha, midia: img(m.capa, v640(m.capa), m.nome, { eager: true }),
         acoes: j ? `<a class="btn acao" href="#/jornada/${j.id}">${ic('map')}Ver a jornada</a>${F.botaoCopiarLink()}` : F.botaoCopiarLink() })}
       <div class="indice-movel"></div>
-      ${F.bloco('quem', `<p>${esc(m.quem_paga)}</p>`, 'Quem paga')}
+      ${F.bloco('quem', `<p>${esc(m.quem_paga)}</p>`, 'Para quem vender')}
       ${F.bloco('preco', `${m.faixa ? `<p class="faixa" style="font-size:1.125rem">${esc(m.faixa)}</p>` : ''}
-        <ul class="fontes">${m.preco.map(fonte).join('')}</ul><p class="fraco">${esc(r.acesso_fontes)}</p>`, 'Quanto se cobra')}
-      ${F.bloco('cresce', `<p>${esc(m.por_que_cresce)}</p>${m.fonte_crescimento?.length ? `<ul class="fontes">${m.fonte_crescimento.map((f) => `<li class="fraco">${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.texto)}</a>` : esc(f.texto)}${f.data ? `, ${esc(f.data)}` : ''}</li>`).join('')}</ul>` : ''}`, 'Por que cresce em 2027')}
+        <ul class="fontes">${m.preco.map(fonte).join('')}</ul>`, 'Quanto se cobra')}
+      ${F.bloco('cresce', `<p>${esc(m.por_que_cresce)}</p>`, 'Por que cresce em 2027')}
       ${F.bloco('precisa', `<ul>${m.o_que_precisa.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         ${projetos.length ? `<div class="grade" style="margin-top:16px">${projetos.map((p) => F.card({ href: `#/projetos/${p.slug}`, capa: p.capa, capa640: p.capa_640, titulo: p.titulo, linha: p.linha, pe: 'Ver', salvar: { tipo: 'projeto', ref: p.slug } })).join('')}</div>` : ''}`, 'O que você precisa')}
       ${F.bloco('primeiro_cliente', `<ol class="passos-num">${m.primeiro_cliente.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>

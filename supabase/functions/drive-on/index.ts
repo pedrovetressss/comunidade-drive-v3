@@ -11,6 +11,7 @@
 // - as instruções ficam no servidor: o navegador manda só o texto ou o briefing, e o histórico vem do banco.
 // Segredos: GEMINI_API_KEY, FREEPIK_API_KEY e CARROSSEL_MANHA_SEGREDO (secrets do Supabase). Nunca vão para o navegador nem para o log.
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import ICONES_LP from './icones.json' with { type: 'json' };
 
 const GEMINI = Deno.env.get('GEMINI_API_KEY') ?? '';
 const FREEPIK = Deno.env.get('FREEPIK_API_KEY') ?? '';
@@ -283,6 +284,29 @@ function sanear(html: string) {
   return html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
     .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');
 }
+// ---- Página de vendas: o documento sai do molde ----
+const attr = (t: string) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
+async function montarLP(d: { titulo: string; descricao: string; cores: Record<string, string>; corpo: string }) {
+  const hex = (v: unknown, padrao: string) => (/^#[0-9a-f]{6}$/i.test(String(v || '').trim()) ? String(v).trim().toLowerCase() : padrao);
+  const escuro = d.cores?.fundo === 'escuro', fundo = escuro ? '#0d0f14' : '#ffffff';
+  // Cor que some no fundo (botão creme no branco) escurece ou clareia até aparecer
+  const visivel = (c: string) => {
+    for (let k = 0; k < 12 && contraste(c, fundo) < 3; k++) c = `#${[1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)).map((x) => Math.round(escuro ? x + (255 - x) * 0.18 : x * 0.82).toString(16).padStart(2, '0')).join('')}`;
+    return c;
+  };
+  const p = visivel(hex(d.cores?.principal, '#0f766e')), dd = visivel(hex(d.cores?.destaque, '#f97316'));
+  const sobre = (c: string) => (contraste(c, '#ffffff') >= contraste(c, '#141414') ? '#ffffff' : '#141414');
+  const corpo = String(d.corpo || '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/\sstyle\s*=\s*("[^"]*"|'[^']*')/gi, '')
+    .replace(/\[\[i:([a-z0-9-]+)\]\]/g, (_, n: string) => (`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${(ICONES_LP as Record<string, string>)[n] || (ICONES_LP as Record<string, string>).sparkles}</svg>`));
+  return `<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${attr(limpo(d.titulo, 70))}</title><meta name="description" content="${attr(limpo(d.descricao, 160))}">
+<style>${await texto('lp-molde.css')}
+:root{--p:${p};--d:${dd};--sobre-p:${sobre(p)};--sobre-d:${sobre(dd)}}</style></head>
+<body${escuro ? ' class="escuro"' : ''}>
+${corpo}
+</body></html>`;
+}
 async function lp(uid: string, briefing: Record<string, unknown>, falhar: number) {
   const b = lerBriefing(briefing, [['negocio', 160, true], ['oferta', 240, true], ['publico', 240, true], ['diferencial', 240, true], ['prova', 300, false], ['whatsapp', 30, true], ['tom', 80, true]]);
   const link = whatsappLink(b.whatsapp, b.oferta);
@@ -293,23 +317,26 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
     generationConfig: {
       temperature: 0.7, maxOutputTokens: 20000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
       responseJsonSchema: {
-        type: 'object', required: ['titulo', 'imagens', 'html'], properties: {
-          titulo: { type: 'string' },
+        type: 'object', required: ['titulo', 'descricao', 'cores', 'imagens', 'corpo'], properties: {
+          titulo: { type: 'string' }, descricao: { type: 'string' },
+          cores: { type: 'object', required: ['principal', 'destaque', 'fundo'], properties: { principal: { type: 'string' }, destaque: { type: 'string' }, fundo: { type: 'string', enum: ['claro', 'escuro'] } } },
           imagens: { type: 'array', minItems: 3, maxItems: 5, items: { type: 'object', required: ['id', 'busca', 'alt'], properties: { id: { type: 'integer' }, busca: { type: 'string' }, alt: { type: 'string' } } } },
-          html: { type: 'string' },
+          corpo: { type: 'string' },
         },
       },
     },
   };
   const g = await gerar('lp', corpo, (t) => {
     const d = JSON.parse(t);
-    if (!/<html[\s>]/i.test(d.html || '') || !/<\/html>/i.test(d.html)) throw new Error('html incompleto');
-    if (!d.html.includes('{{WHATSAPP}}')) throw new Error('sem botão de WhatsApp');
+    if (!/<section[\s>]/i.test(d.corpo || '') || !/<\/footer>/i.test(d.corpo)) throw new Error('corpo incompleto');
+    if (!d.corpo.includes('{{WHATSAPP}}')) throw new Error('sem botão de WhatsApp');
     if (!Array.isArray(d.imagens) || !d.imagens.length) throw new Error('sem imagens');
     return d;
   }, falhar);
   if (!g.valor) { await registrar(uid, 'lp', g); return null; }
-  const d = g.valor as { titulo: string; imagens: { id: number; busca: string; alt: string }[]; html: string };
+  const d = g.valor as { titulo: string; descricao: string; cores: Record<string, string>; imagens: { id: number; busca: string; alt: string }[]; corpo: string; html: string };
+  // O molde do site (lp-molde.css: seções, cards, ícones, botões) com as cores que a IA escolheu; o corpo vem da IA
+  d.html = await montarLP(d);
   // Fotos do banco (busca pela API; nada gerado). A 1 é a do topo, deitada e maior.
   const usados = new Set<number>();
   // Parte 3.5: as primeiras fotos são as da pessoa (o navegador troca o "minha-foto-N" pela foto dela; nada sai do banco)
@@ -399,6 +426,11 @@ async function posts(uid: string, briefing: Record<string, unknown>, falhar: num
 // O site desenha os slides (o set visual, o logo e as fotos da pessoa ficam no navegador) e baixa os PNG.
 const OBJETIVOS = ['Atrair seguidores', 'Ensinar', 'Vender'];
 const FORMATOS_CAR = ['Lista', 'Erro x certo', 'Passo a passo', 'Mito x verdade', 'Antes e depois'];
+// Os ícones que o site desenha nos slides (Lucide, os mesmos de assets/js/icones.js)
+const ICONES_CAR = ['check', 'x', 'target', 'trending-up', 'clock', 'timer', 'wallet', 'badge-dollar-sign', 'credit-card', 'users', 'user', 'message-circle',
+  'send', 'mail', 'map-pin', 'house', 'briefcase', 'gift', 'star', 'trophy', 'flame', 'sparkles', 'shield', 'lock', 'eye', 'search', 'list-checks',
+  'triangle-alert', 'circle-help', 'book-open', 'graduation-cap', 'palette', 'image', 'play', 'package', 'layers', 'cog', 'cpu', 'compass', 'flag',
+  'magnet', 'gauge', 'footprints', 'mountain', 'bell', 'calendar', 'heart', 'smartphone', 'camera', 'shopping-cart', 'coffee', 'dumbbell', 'scissors', 'utensils', 'stethoscope', 'car', 'lightbulb', 'rocket', 'zap'];
 async function arteIA(prompt: string) {
   const r = await fetch('https://api.freepik.com/v1/ai/text-to-image', {
     method: 'POST', headers: { 'x-freepik-api-key': FREEPIK, 'Content-Type': 'application/json' },
@@ -454,7 +486,7 @@ async function carrossel(uid: string, briefing: Record<string, unknown>, falhar:
         type: 'object', required: ['pauta', 'titulo', 'capa', 'slides', 'final', 'legenda', 'hashtags', 'arte'], properties: {
           pauta: str, titulo: str,
           capa: { type: 'object', required: ['titulo', 'subtitulo'], properties: { titulo: str, subtitulo: str } },
-          slides: { type: 'array', minItems: n, maxItems: n, items: { type: 'object', required: ['titulo', 'texto'], properties: { titulo: str, texto: str } } },
+          slides: { type: 'array', minItems: n, maxItems: n, items: { type: 'object', required: ['titulo', 'texto', 'icone', 'destaque'], properties: { titulo: str, texto: str, icone: { type: 'string', enum: ICONES_CAR }, destaque: str, antes: str, foto: str, busca: str } } },
           final: { type: 'object', required: ['titulo', 'texto', 'cta'], properties: { titulo: str, texto: str, cta: str } },
           legenda: str, hashtags: { type: 'array', minItems: 3, maxItems: 8, items: str },
           arte: { type: 'object', required: ['prompt', 'busca', 'svg'], properties: { prompt: str, busca: str, svg: str } },
@@ -473,7 +505,11 @@ async function carrossel(uid: string, briefing: Record<string, unknown>, falhar:
     return {
       pauta: limpo(d.pauta, 200), titulo: limpo(d.titulo, 60) || limpo(d.capa.titulo, 60),
       capa: { titulo: fix(d.capa.titulo, 90), subtitulo: fix(d.capa.subtitulo, 120) },
-      slides: slides.map((s: Record<string, string>) => ({ titulo: fix(s.titulo, 80), texto: fix(s.texto, 260) })),
+      slides: slides.map((s: Record<string, string>) => {
+        const titulo = fix(String(s.titulo || '').replace(/^\s*\d+\s*[.)\-–:]\s*/, ''), 80), dest = limpo(s.destaque, 40);
+        return { titulo, texto: fix(s.texto, 260), icone: ICONES_CAR.includes(s.icone) ? s.icone : 'sparkles',
+          destaque: dest && norm(titulo).includes(norm(dest)) ? dest : '', antes: fix(s.antes, 140), foto: limpo(s.foto, 300), busca: limpo(s.busca, 60) };
+      }),
       final: { titulo: fix(d.final.titulo, 80), texto: fix(d.final.texto, 200), cta: fix(d.final.cta, 40) },
       legenda: semInvencao(String(d.legenda || '').replace(/[<>{}]/g, '').trim().slice(0, 900), numeros),
       hashtags: (d.hashtags || []).map((h: string) => `#${norm(String(h)).replace(/\s+/g, '')}`).filter((h: string) => h.length > 2).slice(0, 8),
@@ -485,8 +521,22 @@ async function carrossel(uid: string, briefing: Record<string, unknown>, falhar:
   const v = g.valor as Record<string, unknown> & { arte: { prompt: string; busca: string }; svg: string };
   // Com foto da pessoa ('minha'), a capa usa a foto dela. Sem ela: a arte de IA do Freepik; senão a ilustração em SVG que o
   // Gemini desenhou (grátis, já veio na resposta); o banco de imagens só se nem o SVG vier
-  const arte = briefing?.arte === 'minha' ? null : (v.arte.prompt && (await arteIA(v.arte.prompt))) || (v.svg ? null : await arteBanco(v.arte.busca));
-  await registrar(uid, 'carrossel', g, arte ? 1 : 0);
+  // Até 3 slides do miolo (4 com 6 ou mais) ganham foto própria (a IA escolhe quais), gerada junto com a capa
+  const alvoFotos = n >= 6 ? 4 : 3, todos = v.slides as Record<string, unknown>[];
+  const slidesFoto = todos.filter((s) => s.foto || s.busca).slice(0, alvoFotos);
+  // A IA marcou menos slides do que devia: os que faltam ganham foto do assunto do próprio slide, alternados
+  for (const s of todos.filter((_, k) => k % 2 === 0).concat(todos)) {
+    if (slidesFoto.length >= alvoFotos) break;
+    if (slidesFoto.includes(s)) continue;
+    s.foto = `editorial photo, ${s.titulo}, ${b.negocio}, natural light, no text, no letters, no logo`; slidesFoto.push(s);
+  }
+  const [arte, ...fotos] = await Promise.all([
+    briefing?.arte === 'minha' ? null : (async () => (v.arte.prompt && (await arteIA(v.arte.prompt))) || (v.svg ? null : await arteBanco(v.arte.busca)))(),
+    ...slidesFoto.map(async (s) => (s.foto && (await arteIA(String(s.foto)))) || (s.busca ? await arteBanco(String(s.busca)) : null)),
+  ]);
+  slidesFoto.forEach((s, k) => { if (fotos[k]) s.imagem = fotos[k]; });
+  for (const s of v.slides as Record<string, unknown>[]) { delete s.foto; delete s.busca; }
+  await registrar(uid, 'carrossel', g, (arte ? 1 : 0) + fotos.filter(Boolean).length);
   return { ...v, objetivo, formato, imagem: arte, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
 }
 
@@ -523,6 +573,11 @@ const contraste = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].so
 function paletaSegura(p: Record<string, unknown>) {
   const hex = (v: unknown, padrao: string) => { const s = String(v || '').trim(); return /^#[0-9a-f]{6}$/i.test(s) ? s.toLowerCase() : /^#[0-9a-f]{3}$/i.test(s) ? `#${s.slice(1).split('').map((c) => c + c).join('')}`.toLowerCase() : padrao; };
   const r = { fundo: hex(p?.fundo, '#1b0039'), fundo2: hex(p?.fundo2, '#4a0f8f'), texto: hex(p?.texto, '#ffffff'), destaque: hex(p?.destaque, '#dfff3f') };
+  // Os 2 fundos da mesma família (um escuro e outro claro não deixam o texto aparecer nos dois): o 2º vira o 1º um pouco mais claro ou escuro
+  if (contraste(r.fundo, r.fundo2) > 1.8) {
+    const escuro0 = lum(r.fundo) < 0.2;
+    r.fundo2 = `#${[1, 3, 5].map((i) => parseInt(r.fundo.slice(i, i + 2), 16)).map((x) => Math.round(escuro0 ? x + (255 - x) * 0.16 : x * 0.9).toString(16).padStart(2, '0')).join('')}`;
+  }
   const pior = (c: string) => Math.min(contraste(c, r.fundo), contraste(c, r.fundo2));
   if (pior(r.texto) < 4.5) r.texto = pior('#ffffff') >= pior('#111111') ? '#ffffff' : '#111111';
   if (pior(r.destaque) < 3) {
@@ -578,8 +633,9 @@ async function motion(uid: string, briefing: Record<string, unknown>, falhar: nu
         type: 'object', required: ['titulo', 'paleta', 'cenas'], properties: {
           titulo: { type: 'string' },
           paleta: { type: 'object', required: ['fundo', 'fundo2', 'texto', 'destaque'], properties: { fundo: { type: 'string' }, fundo2: { type: 'string' }, texto: { type: 'string' }, destaque: { type: 'string' } } },
-          cenas: { type: 'array', minItems: 1, maxItems: 5, items: { type: 'object', required: ['frase', 'cena', 'efeito', 'transicao'], properties: {
-            frase: { type: 'integer' }, cena: { type: 'string', enum: CENAS }, efeito: { type: 'string', enum: EFEITOS_MANCHETE }, transicao: { type: 'string', enum: TRANSICOES } } } },
+          cenas: { type: 'array', minItems: 1, maxItems: 5, items: { type: 'object', required: ['frase', 'cena', 'efeito', 'transicao', 'icone'], properties: {
+            frase: { type: 'integer' }, cena: { type: 'string', enum: CENAS }, efeito: { type: 'string', enum: EFEITOS_MANCHETE }, transicao: { type: 'string', enum: TRANSICOES },
+            icone: { type: 'string', enum: ICONES_CAR }, foto: { type: 'string' } } } },
         },
       },
     },
@@ -596,7 +652,8 @@ async function motion(uid: string, briefing: Record<string, unknown>, falhar: nu
       ...frases.map((_, k) => {
         const c = porFrase.get(k) || {};
         return { inicio: 0, fim: 0, frase: k, cena: CENAS.includes(String(c.cena)) ? String(c.cena) : 'manchete',
-          efeito: EFEITOS_MANCHETE.includes(String(c.efeito)) ? String(c.efeito) : 'slide up', transicao: TRANSICOES.includes(String(c.transicao)) ? String(c.transicao) : 'cortina' };
+          efeito: EFEITOS_MANCHETE.includes(String(c.efeito)) ? String(c.efeito) : 'slide up', transicao: TRANSICOES.includes(String(c.transicao)) ? String(c.transicao) : 'cortina',
+          icone: ICONES_CAR.includes(String(c.icone)) ? String(c.icone) : 'sparkles', foto: limpo(c.foto, 300) };
       }),
       { inicio: 0, fim: 0, frase: textos.length - 1, cena: 'encerramento', efeito: 'spring', transicao: 'deslizar' },
     ];
@@ -610,9 +667,21 @@ async function motion(uid: string, briefing: Record<string, unknown>, falhar: nu
     const ult = cenas[cenas.length - 1]; ult.inicio = miolo[miolo.length - 1].fim; ult.fim = duracao;
     return { titulo: limpo(d.titulo, 60) || b.negocio.slice(0, 60), paleta: paletaSegura(d.paleta || {}), cenas, motivos };
   }, falhar);
-  await registrar(uid, 'motion', g);
-  if (!g.valor) return null;
+  if (!g.valor) { await registrar(uid, 'motion', g); return null; }
   const v = g.valor as { titulo: string; paleta: Record<string, string>; cenas: Record<string, unknown>[]; motivos: string[] };
+  // Até 2 cenas ganham foto gerada (a IA escolhe quais); a cena "produto" usa a foto da pessoa quando ela enviou
+  const podeFoto = (c: Record<string, unknown>) => ['manchete', 'cartao', 'produto'].includes(String(c.cena)) && !(c.cena === 'produto' && briefing?.tem_foto);
+  const comFoto = v.cenas.filter((c) => c.foto && podeFoto(c)).slice(0, 2);
+  // A IA não marcou as 2: as primeiras cenas que podem ter foto ganham uma do assunto da própria frase
+  for (const c of v.cenas) {
+    if (comFoto.length >= 2) break;
+    if (comFoto.includes(c) || !podeFoto(c)) continue;
+    c.foto = `editorial photo, ${textos[Number(c.frase)] || ''}, ${b.negocio}, natural light, vertical, no text, no letters, no logo`; comFoto.push(c);
+  }
+  const fotos = await Promise.all(comFoto.map((c) => arteIA(String(c.foto))));
+  comFoto.forEach((c, k) => { if (fotos[k]) c.imagem = fotos[k]; });
+  for (const c of v.cenas) delete c.foto;
+  await registrar(uid, 'motion', g, fotos.filter(Boolean).length);
   return { titulo: v.titulo, formato, w, h, fps: 30, duracao, estilo, paleta: v.paleta, textos, cenas: v.cenas, trocadas: v.motivos, biblioteca: true,
     modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
 }

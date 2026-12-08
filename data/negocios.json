@@ -25,7 +25,6 @@
    "nome": "Produto ou comissão"
   }
  ],
- "acesso_fontes": "Fontes acessadas em 06/12/2026.",
  "modelos": [
   {
    "id": "site-negocio-local",
@@ -77,7 +76,7 @@
     "chicote",
     "cara-propria"
    ],
-   "jornada": "pagina-de-vendas",
+   "jornada": "venda-sites-locais",
    "fonte_crescimento": [
     {
      "texto": "Sebrae, Transformação Digital nos Pequenos Negócios 2025",
@@ -245,10 +244,8 @@
     "Confira nos termos de cada programa se a divulgação em grupo é permitida.",
     "Grupo que recebe spam esvazia: poucas ofertas boas por dia."
    ],
-   "projetos": [
-    "pega-oferta"
-   ],
-   "jornada": "venda-sites-locais"
+   "projetos": [],
+   "jornada": "grupo-de-ofertas"
   },
   {
    "id": "agente-de-voz",
@@ -597,7 +594,7 @@
    ],
    "por_que_cresce": "A busca por especialistas em Claude Code cresceu 938% no Fiverr no primeiro semestre de 2026.",
    "o_que_precisa": [
-    "Claude Code instalado (jornada Claude do 0 ao Avançado)",
+    "Claude Code instalado (jornada Aprenda a usar o Claude, do zero ao avançado)",
     "2 ou 3 projetos prontos rodando, para mostrar ao cliente",
     "Um perfil no 99Freelas, na Workana ou no Fiverr"
    ],

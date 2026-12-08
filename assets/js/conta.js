@@ -1,7 +1,7 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612081722';
-import { evento } from './uso.js?v=202612081722';
+import { sb } from './supabase.js?v=202612081926';
+import { evento } from './uso.js?v=202612081926';
 
 export const E = {
   usuario: null,
@@ -169,7 +169,7 @@ export async function resgatarSinal(oferta, variante) {
   return r;
 }
 
-// Sequência ainda viva (estudou hoje ou ontem, ou os escudos cobrem os dias perdidos)
+// Sequência ainda viva (estudou hoje ou ontem, ou as folgas cobrem os dias perdidos)
 export function sequencia(p = E.perfil) {
   if (!p?.ultimo_dia_streak || !p.streak) return 0;
   const hoje = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));

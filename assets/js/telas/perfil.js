@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612081722';
-import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612081722';
-import * as C from '../conta.js?v=202612081722';
-import * as D from '../dados.js?v=202612081722';
-import { render } from '../app.js?v=202612081722';
-import { linhaNivel } from './nivel.js?v=202612081722';
+import { MARCA } from '../marca.js?v=202612081926';
+import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612081926';
+import * as C from '../conta.js?v=202612081926';
+import * as D from '../dados.js?v=202612081926';
+import { render } from '../app.js?v=202612081926';
+import { linhaNivel } from './nivel.js?v=202612081926';
 import './planos.js'; // botão do pacote de prompts
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -111,7 +111,7 @@ export async function comoFunciona() {
       <section class="secao"><h2>Como ela ajuda</h2>
         <p class="mudo">Cada missão termina com algo pronto para usar: uma página de vendas no ar, um assistente respondendo no WhatsApp, um mês de posts planejado.</p></section>
       <section class="secao"><h2>Como usar, em 3 passos</h2><ol style="display:grid;gap:10px;list-style:none;padding:0;margin-top:12px">
-        ${passo(1, 'Escolha uma jornada', 'Jornada mostra a sua próxima missão. Nunca usou IA? Comece pelo Claude do 0 ao Avançado.')}
+        ${passo(1, 'Escolha uma jornada', 'Jornada mostra a sua próxima missão. Nunca usou IA? Comece por "Aprenda a usar o Claude".')}
         ${passo(2, 'Siga o passo a passo', 'Copie o prompt pronto, cole na IA e confira o resultado.')}
         ${passo(3, 'Clique em "Deu certo"', 'A missão fica marcada e conta para o seu nível.')}</ol></section>
       <section class="secao"><h2>Ilhas, baús e sequência</h2>

@@ -1,7 +1,7 @@
-// Conquistas (parte 3.3): sequência com escudos e os prêmios dela, e medalhas de ilhas, missões, dias seguidos e temporada (sem ranking, pedido do Pedro). Nenhuma ação limão.
-import { esc, ic, data } from '../ui.js?v=202612081722';
-import * as C from '../conta.js?v=202612081722';
-import * as D from '../dados.js?v=202612081722';
+// Conquistas (parte 3.3): sequência com folgas e os prêmios dela, e medalhas de ilhas, missões, dias seguidos e temporada (sem ranking, pedido do Pedro). Nenhuma ação limão.
+import { esc, ic, data } from '../ui.js?v=202612081926';
+import * as C from '../conta.js?v=202612081926';
+import * as D from '../dados.js?v=202612081926';
 
 // Quanto falta para cada medalha (o servidor é quem concede; aqui é só para mostrar o caminho)
 export async function progressoBadge(b) {
@@ -27,15 +27,15 @@ export async function progressoBadge(b) {
   return { ok, atual: Math.min(atual, meta), meta, falta, unidade, quando: C.E.badges.get(b.id) };
 }
 const UM = { 'missões': 'missão', ilhas: 'ilha', 'dias seguidos': 'dia seguido' };
-const faltaTexto = (p) => `Falta ${p.falta} ${p.falta === 1 ? UM[p.unidade] || p.unidade : p.unidade}`;
+const faltaTexto = (p) => `${p.falta === 1 ? 'Falta' : 'Faltam'} ${p.falta} ${p.falta === 1 ? UM[p.unidade] || p.unidade : p.unidade}`;
 
 export function sequenciaHTML(conq, { curto = false, push = null } = {}) {
   const s = C.sequencia();
   const esc_ = C.E.perfil?.escudos || 0;
   return `<div class="card seq">${ic('flame', 'g')}<div><span class="seq-n">${s}</span> <b>${s === 1 ? 'dia seguido' : 'dias seguidos'}</b>
     <p class="fraco">${esc(conq.sequencia.conta_o_dia)}</p></div>
-    <div style="margin-left:auto;display:flex;gap:8px;align-items:center">${[0, 1].map((k) => `<span title="Escudo" style="opacity:${k < esc_ ? 1 : .3}">${ic('shield')}</span>`).join('')}
-      <span class="fraco">${esc_} ${esc_ === 1 ? 'escudo' : 'escudos'}</span></div>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center">${[0, 1].map((k) => `<span title="Folga" style="opacity:${k < esc_ ? 1 : .3}">${ic('shield')}</span>`).join('')}
+      <span class="fraco">${esc_} ${esc_ === 1 ? 'folga' : 'folgas'}</span></div>
     ${curto ? '' : `<p class="fraco" style="flex-basis:100%">${esc(conq.sequencia.escudo.regra)} ${esc(conq.sequencia.nao_muda_nivel)}</p>`}
     ${push === null ? '' : `<label class="seq-push" style="flex-basis:100%;display:flex;gap:12px;align-items:center"><input type="checkbox" class="chave" data-push ${push ? 'checked' : ''}>
       <span><b>Me avise às 21h</b> <span class="fraco">se a sequência estiver para acabar</span><small class="erro" data-push-erro hidden style="display:block"></small></span></label>`}</div>`;
@@ -43,7 +43,7 @@ export function sequenciaHTML(conq, { curto = false, push = null } = {}) {
 
 export async function conquistas() {
   const conq = await D.conquistas();
-  const P = await import('../push.js?v=202612081722');
+  const P = await import('../push.js?v=202612081926');
   const push = P.suportado() && !C.visitante() ? await P.ligado() : null;
   const grupos = [];
   for (const g of conq.grupos) {
@@ -59,7 +59,7 @@ export async function conquistas() {
   return {
     titulo: conq.titulo,
     html: `<header class="cab"><h1>${esc(conq.titulo)}</h1><p>${esc(conq.intro)}</p></header>
-      <section class="secao">${sequenciaHTML(conq, { push })}${(await import('./temporada.js?v=202612081722')).premiosSequencia(conq)}</section>
+      <section class="secao">${sequenciaHTML(conq, { push })}${(await import('./temporada.js?v=202612081926')).premiosSequencia(conq)}</section>
       <section class="secao"><h2>Medalhas</h2>${grupos.join('')}</section>`,
   };
 }

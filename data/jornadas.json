@@ -295,7 +295,7 @@
      "tipo": "ilha",
      "ref": "claude-do-zero-3",
      "titulo": "Claude Code configurado",
-     "de": "Claude do 0 ao Avançado"
+     "de": "Aprenda a usar o Claude, do zero ao avançado"
     }
    ]
   },
@@ -726,17 +726,18 @@
        "titulo": "Gere as artes do carrossel",
        "resultado": "as lâminas prontas em imagem",
        "problema": "horas no Canva por carrossel",
-       "fonte": "charlie947/social-media-skills, skill gemini-carousel (#247 VIDEO & DESIGN)",
+       "fonte": "gerador de carrossel da IA DRIVE-ON (#/ia/carrossel)",
        "conteudo": {
         "passos": [
          {
-          "texto": "A skill gemini-carousel (já instalada na missão anterior) transforma o texto em um briefing e um prompt de imagem por lâmina, e para para você aprovar antes de gerar. No Claude Code:",
-          "prompt": "Use a skill gemini-carousel com o carrossel-1.md e o voice.md.\nFormato 4:5 (1080x1350), as cores da minha marca: [cores] e a minha logo pequena no canto. Me mostre o briefing e espere o meu ok. Depois escreva um prompt do Gemini por lâmina, com o texto exato de cada uma, em carrossel-1-prompts.md.",
-          "rotulo": "Prompt para colar no Claude Code"
+          "texto": "Abra o [gerador de carrossel](#/ia/carrossel) da IA DRIVE-ON. Preencha o seu negócio e o público, e no campo **Tema** cole o assunto do carrossel-1.md. Escolha o objetivo, o formato e quantos slides quer."
          },
          {
-          "texto": "Abra o **gemini.google.com**, escolha gerar imagem e cole o prompt de cada lâmina, na ordem. Baixe cada uma como 1.png, 2.png e assim por diante.",
-          "como_saber": "As lâminas saem com o mesmo estilo do começo ao fim e o texto sem erro de digitação."
+          "texto": "Antes de gerar, suba a sua logo e, se tiver, uma foto sua ou do produto: ela vira a capa. Clique em gerar e escolha o visual com as cores da sua marca."
+         },
+         {
+          "texto": "Abra **Editar os textos** e troque o que quiser pelo texto do carrossel-1.md, com a sua voz. Os slides mudam na hora. Clique em **Baixar PNGs** e em **Copiar legenda**.",
+          "como_saber": "Você tem os PNG na ordem (capa, miolo e final), com a sua logo, as cores da marca e o texto sem erro de digitação."
          }
         ]
        },
@@ -3361,7 +3362,7 @@
      "tipo": "ilha",
      "ref": "claude-do-zero-3",
      "titulo": "Claude Code configurado",
-     "de": "Claude do 0 ao Avançado"
+     "de": "Aprenda a usar o Claude, do zero ao avançado"
     }
    ]
   },
@@ -3534,21 +3535,21 @@
      "tipo": "ilha",
      "ref": "claude-do-zero-3",
      "titulo": "Claude Code configurado",
-     "de": "Claude do 0 ao Avançado"
+     "de": "Aprenda a usar o Claude, do zero ao avançado"
     },
     {
      "tipo": "ilha",
      "ref": "claude-do-zero-4",
      "titulo": "Avançado",
-     "de": "Claude do 0 ao Avançado"
+     "de": "Aprenda a usar o Claude, do zero ao avançado"
     }
    ]
   },
   {
    "id": "claude-do-zero",
    "ordem": 12,
-   "titulo": "Claude do 0 ao Avançado",
-   "subtitulo": "Use o Claude numa tarefa real do seu trabalho e chegue a um Claude Code com regras, travas, plugins e um time que testa e revisa.",
+   "titulo": "Aprenda a usar o Claude, do zero ao avançado",
+   "subtitulo": "Comece usando o Claude numa tarefa do seu trabalho e termine com ele criando, testando e revisando projetos para você.",
    "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
    "guias": [],
    "bau_opcoes": [
@@ -4052,13 +4053,13 @@
      "tipo": "ilha",
      "ref": "claude-do-zero-3",
      "titulo": "Claude Code configurado",
-     "de": "Claude do 0 ao Avançado"
+     "de": "Aprenda a usar o Claude, do zero ao avançado"
     },
     {
      "tipo": "ilha",
      "ref": "claude-do-zero-4",
      "titulo": "Avançado",
-     "de": "Claude do 0 ao Avançado"
+     "de": "Aprenda a usar o Claude, do zero ao avançado"
     },
     {
      "tipo": "ilha",
@@ -4706,7 +4707,7 @@
      "tipo": "ilha",
      "ref": "claude-do-zero-4",
      "titulo": "Avançado",
-     "de": "Claude do 0 ao Avançado"
+     "de": "Aprenda a usar o Claude, do zero ao avançado"
     }
    ],
    "demo": [

@@ -3,10 +3,14 @@ Em 1 resposta, monte uma animação curta para o negócio do briefing. O motor j
 ## Saída (só o JSON)
 ```
 { "titulo": "…", "paleta": { "fundo": "#rrggbb", "fundo2": "#rrggbb", "texto": "#rrggbb", "destaque": "#rrggbb" },
-  "cenas": [ { "frase": 0, "cena": "manchete", "efeito": "split text", "transicao": "cortina" } ] }
+  "cenas": [ { "frase": 0, "cena": "manchete", "efeito": "split text", "transicao": "cortina", "icone": "clock", "foto": "" } ] }
 ```
 - 1 item por frase de `<textos>`, na ordem (frase 0, 1, 2…). A abertura com a marca e o encerramento com a chamada final já existem: não entram na lista.
 - `titulo`: até 40 caracteres. `paleta`: as cores do briefing; sem cores, 4 que combinem com o negócio, com texto de contraste forte sobre os 2 fundos.
+
+## Ícone e foto de cada cena
+- `icone`: o ícone da lista do esquema que mostra a ideia da frase de primeira (prazo → clock, preço → wallet, entrega → package, cliente → users). Ícones diferentes em cenas seguidas.
+- `foto`: em até 2 cenas (manchete, cartao ou produto), a imagem que deixa a frase mais forte: em inglês, o assunto concreto do negócio naquela frase, luz e enquadramento, "no text, no logo", vertical. Nas outras, vazio.
 
 ## As cenas (a estrutura de um vídeo de lançamento: marca → mensagem → marca e chamada)
 - **manchete:** a frase grande no meio, com fundo em movimento. Gancho, promessa, frase de impacto.

@@ -1,9 +1,9 @@
 // Jornada: a lista, a página da jornada (com as ilhas) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612081722';
-import * as C from '../conta.js?v=202612081722';
-import * as D from '../dados.js?v=202612081722';
-import * as F from './forbia.js?v=202612081722';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612081926';
+import * as C from '../conta.js?v=202612081926';
+import * as D from '../dados.js?v=202612081926';
+import * as F from './forbia.js?v=202612081926';
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
 const proximaDe = (j) => D.missoesDe(j).find((m) => !C.feito('missao', m.id)) || null;
@@ -15,7 +15,7 @@ export async function cardNegocio(id, rotulo) {
   if (!m) return '';
   return F.salvavel(`<a class="card largo" href="#/negocios/${m.id}"><div class="midia">${img(m.capa, v640(m.capa), m.nome)}</div>
     <div class="largo-corpo"><span class="rotulo">${esc(rotulo || 'Se quiser vender isso como serviço')}</span><h3>${esc(m.nome)}</h3>
-    <p class="mudo">${esc(m.linha || '')}</p><p><b>Quem paga:</b> ${esc(m.quem_paga)}</p>${m.faixa ? `<p class="faixa">${esc(m.faixa)}</p>` : ''}
+    <p class="mudo">${esc(m.linha || '')}</p><p><b>Para quem vender:</b> ${esc(m.quem_paga)}</p>${m.faixa ? `<p class="faixa">${esc(m.faixa)}</p>` : ''}
     <span class="item-pe">Ver ${ic('arrow-right', 'p')}${F.estrelas()}</span></div></a>`, { tipo: 'negocio', ref: m.id, titulo: m.nome, href: `#/negocios/${m.id}` });
 }
 
@@ -42,7 +42,7 @@ async function linhaCertificado(j) {
   const cfg = (await D.niveis()).certificado.engenharia;
   const ms = j.ilhas.filter((i) => cfg.ilhas.includes(i.id)).flatMap((i) => i.missoes);
   const k = ms.filter((m) => C.feito('missao', m.id)).length;
-  return `<p class="linha-cert">${selo('Certificado · Curso completo', 'selo-linha')}<span><b>Certificado:</b> ${k === ms.length ? 'pronto para emitir.' : `sai quando você concluir as ilhas 1 a 6 (${k} de ${ms.length} missões).`} <a href="#/certificado/engenharia">Ver o certificado</a></span></p>`;
+  return `<p class="linha-cert">${selo('Com certificado', 'selo-linha')}<span><b>Certificado:</b> ${k === ms.length ? 'pronto para emitir.' : `sai quando você concluir as ilhas 1 a 6 (${k} de ${ms.length} missões).`} <a href="#/certificado/engenharia">Ver o certificado</a></span></p>`;
 }
 
 // ---------- Lista ----------
@@ -70,7 +70,7 @@ export async function lista() {
   const faixaZero = zero && destaque !== zero && feitasDe(zero) < totalDe(zero) ? `<a class="card faixa-zero" href="#/jornada/claude-do-zero">${ic('footprints', 'g')}
       <span><b>Nunca usou IA? Comece pelo ${esc(zero.titulo)}</b><small>${totalDe(zero)} missões.</small></span>${ic('chevron-right')}</a>` : '';
   const fe = eng && feitasDe(eng);
-  const temporada = await (await import('./temporada.js?v=202612081722')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612081926')).blocoTemporada();
   return {
     titulo: 'Jornada',
     html: `<header class="cab"><h1>Jornada</h1><p>Cada missão termina com o resultado pronto.</p></header>
@@ -87,7 +87,7 @@ export async function lista() {
       <div class="grade">${(destaque.id === 'jarvis' ? outras : [comece, ...outras]).map(cardJornada).join('')}</div></section>
     ${eng ? `<section class="secao">${F.salvavel(`<a class="card largo" href="#/jornada/${eng.id}">
       <div class="midia">${img(eng.capa, v640(eng.capa), eng.titulo)}</div>
-      <div class="largo-corpo com-carimbo">${selo('Certificado · Curso completo', 'carimbo')}<span class="etiqueta">${esc(eng.selo)} · com certificado</span><h2>${esc(eng.titulo)}</h2><p class="mudo">${esc(eng.subtitulo)}</p>
+      <div class="largo-corpo com-carimbo">${selo('Com certificado', 'carimbo')}<h2>${esc(eng.titulo)}</h2><p class="mudo">${esc(eng.subtitulo)}</p>
       <p class="fraco">${esc(eng.linha)} ${fe ? `· ${fe} de ${totalDe(eng)} feitas` : ''}</p><span class="item-pe">Ver a jornada ${ic('arrow-right', 'p')}${F.estrelas()}</span></div></a>`, { tipo: 'jornada', ref: eng.id, titulo: eng.titulo, href: `#/jornada/${eng.id}` })}</section>` : ''}`,
   };
 }
@@ -110,7 +110,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612081722').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612081926').then((m) => m.mostrarBau(b.dataset.bau));
 });
 export function desenhoIlhas(j) {
   const N = j.ilhas.length;
@@ -170,7 +170,7 @@ export async function pagina(id) {
     titulo: j.titulo,
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/jornada', 'Jornada'), titulo: j.titulo, objetivo: j.subtitulo,
-        meta: [j.curso ? `<span class="etiqueta">${esc(j.selo)} · com certificado</span>` : '', F.metaItem('list-checks', `${ms.length} missões`), feitas ? F.metaItem('circle-check', `${feitas} de ${ms.length} feitas`) : ''],
+        meta: [j.curso ? `<span class="etiqueta">Com certificado</span>` : '', F.metaItem('list-checks', `${ms.length} missões`), feitas ? F.metaItem('circle-check', `${feitas} de ${ms.length} feitas`) : ''],
         acoes: acoesCapa })}
       ${desenhoIlhas(j)}${bauPendente(j)}
       ${j.curso ? await linhaCertificado(j) : ''}

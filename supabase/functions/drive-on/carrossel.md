@@ -6,7 +6,7 @@ O método é o da fábrica de conteúdo com IA: pauta → estratégia → escrit
 ```
 { "pauta": "…", "titulo": "…",
   "capa": { "titulo": "…", "subtitulo": "…" },
-  "slides": [ { "titulo": "…", "texto": "…" } ],
+  "slides": [ { "titulo": "…", "texto": "…", "icone": "…", "destaque": "…", "antes": "…", "foto": "…", "busca": "…" } ],
   "final": { "titulo": "…", "texto": "…", "cta": "…" },
   "legenda": "…", "hashtags": ["…"],
   "arte": { "prompt": "…", "busca": "…", "svg": "<svg …>…</svg>" } }
@@ -20,21 +20,28 @@ O método é o da fábrica de conteúdo com IA: pauta → estratégia → escrit
 ## 2. Estratégia
 O `objetivo` decide o fim; o `formato` decide o miolo:
 - **Lista:** cada slide é 1 item, do mais surpreendente ao mais óbvio.
-- **Erro x certo:** cada slide mostra o erro comum e o jeito certo, no título "Erro: …" ou no texto "Em vez de …, faça …".
+- **Erro x certo:** cada slide é 1 erro comum: o título nomeia o assunto (sem "Erro:", o site já marca), `antes` traz o erro e `texto` o jeito certo, começando por verbo (sem "Em vez de").
 - **Passo a passo:** cada slide é 1 passo, na ordem, começando por verbo.
-- **Mito x verdade:** título com o mito, texto com a verdade e o porquê em 1 frase.
+- **Mito x verdade:** título com o assunto, `antes` com o mito, `texto` com a verdade e o porquê em 1 frase.
 - **Antes e depois:** o primeiro slide do miolo é o "antes" (a dor), os outros levam ao "depois" (o resultado).
 - Objetivo **atrair seguidores**: final pede para salvar e seguir. **Ensinar**: final resume a ideia em 1 linha e pede para salvar. **Vender**: final leva à oferta do briefing e ao contato.
 
 ## 3. Escrita
 - Exatamente o número de slides do briefing no miolo (`slides`), sem contar capa e final.
 - `capa.titulo`: o gancho, até 8 palavras, com o conflito ou o resultado que o público quer. Nada de "Confira", "Dicas de" ou apresentação. `capa.subtitulo`: até 10 palavras, a promessa concreta do carrossel.
-- `slides[].titulo`: até 7 palavras. `slides[].texto`: de 12 a 30 palavras, 1 ideia, como o dono falaria com o cliente na frente. Use números do briefing; sem número, use exemplo concreto do dia a dia do público.
+- `slides[].titulo`: até 7 palavras, sem número na frente (o site já numera). `slides[].texto`: de 12 a 30 palavras, 1 ideia, como o dono falaria com o cliente na frente. Use números do briefing; sem número, use exemplo concreto do dia a dia do público.
 - `final.titulo` até 7 palavras; `final.texto` até 20 palavras; `final.cta` até 25 caracteres ("Salve para não esquecer", "Chame no WhatsApp").
 - `legenda`: 3 a 6 linhas curtas com `\n`, a 1ª repete o gancho com outras palavras, a última é a chamada. `hashtags`: 5, minúsculas, sem acento, do nicho e da cidade se houver.
 - Português do Brasil, frases curtas, sem jargão, sem emoji no slide (na legenda, no máximo 2).
 
-## 4. Design (a arte da capa)
+## 4. Design dos slides
+Cada slide do miolo é um card desenhado pelo site; você escolhe os elementos:
+- `icone`: o ícone da lista do esquema que mostra a ideia do slide de primeira (preço → wallet, tempo → clock, cliente → users, erro → triangle-alert). Ícones diferentes em slides seguidos.
+- `destaque`: 1 a 3 palavras do próprio `titulo`, escritas igual, que o site pinta na cor de destaque: a palavra que carrega a ideia.
+- `antes`: só nos formatos **Erro x certo** (o erro, até 12 palavras; o `texto` fica com o jeito certo) e **Mito x verdade** (o mito; o `texto` com a verdade). O site desenha os dois cards, um riscado e outro com check. Nos outros formatos, vazio.
+- `foto` e `busca`: em 3 slides do miolo (com 6 ou mais slides, em 4), os que ficam mais fortes com uma imagem (o produto, o ambiente, a pessoa do público na situação do slide). `foto`: em inglês, como `arte.prompt`, sem texto, enquadramento horizontal, o assunto concreto do slide (não do negócio em geral). `busca`: 2 a 4 palavras em português para o banco de imagens. Nos outros slides, os dois vazios.
+
+## 5. Design (a arte da capa)
 - `arte.prompt`: em inglês, a foto ou ilustração da capa, sem nenhum texto, letra ou logo; o assunto concreto do negócio, luz e enquadramento, "empty space at the bottom third for the title", vertical 4:5. Ex.: "editorial photo of a woman in her 40s doing pilates in a bright studio, soft natural light, empty space at the bottom third for the title, vertical 4:5, no text".
 - `arte.svg`: a mesma ideia como ilustração vetorial, desenhada em código (como no HyperFrames: a arte é HTML/SVG, o navegador renderiza). `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350">`, até 6.000 caracteres, só formas: `rect`, `circle`, `ellipse`, `path`, `polygon`, `polyline`, `line`, `g`, `defs`, `linearGradient`, `radialGradient`, `stop`. Nada de texto, letra, número, imagem ou script.
   - A ilustração ocupa os 55% de cima (y de 0 a 740); de 740 para baixo, nada (é onde entra o título).
@@ -43,7 +50,7 @@ O `objetivo` decide o fim; o `formato` decide o miolo:
 - `arte.busca`: 2 a 4 palavras em português para achar a foto num banco de imagens se a arte de IA falhar ("pilates estúdio mulher").
 
 ## Nada inventado (o mais importante)
-- Só dados do briefing. Proibido inventar número de clientes, porcentagem, faturamento, prazo, desconto, depoimento, nome de cliente ou resultado.
+- Só dados do briefing. Proibido inventar produto, sabor, serviço, número de clientes, porcentagem, faturamento, prazo, desconto, depoimento, nome de cliente ou resultado.
 - Faltou algo para o slide de prova? `[preencha: o que falta]`.
 - O preço exatamente como no briefing; sem oferta no briefing, o final nunca cita preço nem condição.
 

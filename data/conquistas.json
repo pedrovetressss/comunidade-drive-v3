@@ -88,7 +88,7 @@
     {
      "id": "dias-3",
      "nome": "Três dias",
-     "descricao": "3 dias seguidos com pelo menos 1 missão.",
+     "descricao": "3 dias seguidos concluindo uma missão, um guia ou um projeto.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
@@ -98,7 +98,7 @@
     {
      "id": "dias-7",
      "nome": "Uma semana",
-     "descricao": "7 dias seguidos com pelo menos 1 missão.",
+     "descricao": "7 dias seguidos concluindo uma missão, um guia ou um projeto.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
@@ -108,7 +108,7 @@
     {
      "id": "dias-30",
      "nome": "Um mês",
-     "descricao": "30 dias seguidos com pelo menos 1 missão.",
+     "descricao": "30 dias seguidos concluindo uma missão, um guia ou um projeto.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
@@ -142,10 +142,10 @@
   "rotulo": "{n} dias seguidos",
   "conta_o_dia": "O dia conta quando você conclui uma missão, um guia ou um projeto.",
   "escudo": {
-   "nome": "Escudo",
-   "regra": "7 dias seguidos valem 1 escudo (até 2). Se faltar um dia, ele cobre.",
-   "rotulo": "{n} escudos guardados",
-   "usado": "Seu escudo cobriu ontem. A sequência continua em {n} dias.",
+   "nome": "Folga",
+   "regra": "7 dias seguidos valem 1 folga (até 2). Se faltar um dia, a folga cobre.",
+   "rotulo": "{n} folgas guardadas",
+   "usado": "Sua folga cobriu ontem. A sequência continua em {n} dias.",
    "icone": "shield"
   },
   "nao_muda_nivel": "Não muda o seu nível.",
@@ -173,7 +173,7 @@
  },
  "onde_aparece": {
   "menu": "Grupo Você › Conquistas (#/conquistas).",
-  "inicio": "Sequência pequena com o escudo, e a próxima medalha mais perto (ex.: 'Falta 1 missão para Dez missões').",
+  "inicio": "Sequência pequena com a folga, e a próxima medalha mais perto (ex.: 'Falta 1 missão para Dez missões').",
   "seu_nivel": "Atalho 'Ver conquistas' com as medalhas que você já tem.",
   "ao_ganhar": "Aviso curto no canto, com o ícone da badge e a frase da descrição."
  },

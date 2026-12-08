@@ -95,7 +95,7 @@
    ],
    "como_a_comunidade_usa": "Ter um agente pessoal que evolui com o seu trabalho, sem ficar preso a um fornecedor.",
    "slug": "nousresearch-hermes-agent",
-   "nome_curto": "NousResearch/hermes-agent",
+   "nome_curto": "Use o Hermes, agente que aprende com você",
    "midia": "assets/midia/biblioteca/nousresearch-hermes-agent.webp",
    "midia_640": "assets/midia/biblioteca/nousresearch-hermes-agent-640.webp",
    "acao": {
@@ -163,7 +163,7 @@
    ],
    "como_a_comunidade_usa": "Instalar em um comando configurações testadas do Claude Code.",
    "slug": "davila7-claude-code-templates",
-   "nome_curto": "davila7/claude-code-templates",
+   "nome_curto": "Instale agentes e comandos prontos no Claude Code",
    "midia": "assets/midia/biblioteca/davila7-claude-code-templates.webp",
    "midia_640": "assets/midia/biblioteca/davila7-claude-code-templates-640.webp",
    "acao": {
@@ -228,7 +228,7 @@
    ],
    "como_a_comunidade_usa": "Colocar um assistente próprio no site ou produto sem depender de bot fechado.",
    "slug": "copilotkit-openbot",
-   "nome_curto": "CopilotKit/OpenBot",
+   "nome_curto": "Monte seu próprio bot de IA ligado a qualquer modelo",
    "midia": "assets/midia/biblioteca/copilotkit-openbot.webp",
    "midia_640": "assets/midia/biblioteca/copilotkit-openbot-640.webp",
    "acao": {
@@ -294,7 +294,7 @@
    ],
    "como_a_comunidade_usa": "Organizar vários agentes trabalhando em paralelo num mesmo projeto.",
    "slug": "nightly-labs-openbot",
-   "nome_curto": "nightly-labs/openbot",
+   "nome_curto": "Ponha Claude, Codex e Grok trabalhando juntos",
    "midia": "assets/midia/biblioteca/nightly-labs-openbot.webp",
    "midia_640": "assets/midia/biblioteca/nightly-labs-openbot-640.webp",
    "acao": {
@@ -358,7 +358,7 @@
    ],
    "como_a_comunidade_usa": "Criar MCPs que mostram formulários e gráficos dentro do Claude.",
    "slug": "modelcontextprotocol-ext-apps",
-   "nome_curto": "modelcontextprotocol/ext-apps",
+   "nome_curto": "Mostre telas clicáveis dentro do chat da IA",
    "midia": "assets/midia/biblioteca/modelcontextprotocol-ext-apps.webp",
    "midia_640": "assets/midia/biblioteca/modelcontextprotocol-ext-apps-640.webp",
    "acao": {
@@ -415,7 +415,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Exemplo de skill oficial de uma API.",
    "slug": "typesafe-ai-skills",
-   "nome_curto": "typesafe-ai/skills",
+   "nome_curto": "Ensine seu agente a usar a API da TypeSafe",
    "midia": "assets/midia/biblioteca/typesafe-ai-skills.webp",
    "midia_640": "assets/midia/biblioteca/typesafe-ai-skills-640.webp",
    "acao": {
@@ -478,7 +478,7 @@
    ],
    "como_a_comunidade_usa": "Visualizar e coordenar uma equipe de agentes.",
    "slug": "ajsahni-agents-office",
-   "nome_curto": "ajsahni/agents-office",
+   "nome_curto": "Veja seus agentes do Claude trabalhando num escritório",
    "midia": "assets/midia/biblioteca/ajsahni-agents-office.webp",
    "midia_640": "assets/midia/biblioteca/ajsahni-agents-office-640.webp",
    "acao": {
@@ -543,7 +543,7 @@
    ],
    "como_a_comunidade_usa": "Dar uma visão de equipe para seus agentes rodando no servidor.",
    "slug": "eliautobot-my-virtual-office",
-   "nome_curto": "eliautobot/my-virtual-office",
+   "nome_curto": "Gerencie seus agentes num escritório virtual 2D",
    "midia": "assets/midia/biblioteca/eliautobot-my-virtual-office.webp",
    "midia_640": "assets/midia/biblioteca/eliautobot-my-virtual-office-640.webp",
    "acao": {
@@ -611,7 +611,7 @@
    ],
    "como_a_comunidade_usa": "Levar o agente para a call de alinhamento com cliente.",
    "slug": "pattern-ai-labs-agentcall",
-   "nome_curto": "pattern-ai-labs/agentcall",
+   "nome_curto": "Mande um agente de IA para a reunião no Meet ou Zoom",
    "midia": "assets/midia/biblioteca/pattern-ai-labs-agentcall.webp",
    "midia_640": "assets/midia/biblioteca/pattern-ai-labs-agentcall-640.webp",
    "acao": {
@@ -668,7 +668,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Visualizar o que cada agente está fazendo.",
    "slug": "wickedapp-openclaw-office",
-   "nome_curto": "wickedapp/openclaw-office",
+   "nome_curto": "Acompanhe ao vivo os agentes do OpenClaw trabalhando",
    "midia": "assets/midia/biblioteca/wickedapp-openclaw-office.webp",
    "midia_640": "assets/midia/biblioteca/wickedapp-openclaw-office-640.webp",
    "acao": {
@@ -728,7 +728,7 @@
    ],
    "como_a_comunidade_usa": "Interface amigável para acompanhar bots.",
    "slug": "remorses-grokhouse",
-   "nome_curto": "remorses/grokhouse",
+   "nome_curto": "Converse com seus Grok Bots num escritório 3D",
    "midia": "assets/midia/biblioteca/remorses-grokhouse.webp",
    "midia_640": "assets/midia/biblioteca/remorses-grokhouse-640.webp",
    "acao": {
@@ -793,7 +793,7 @@
    ],
    "como_a_comunidade_usa": "Acompanhar agentes de forma visual e divertida.",
    "slug": "huaspirit123-grokbot-visual-office",
-   "nome_curto": "huaspirit123/grokbot-visual-office",
+   "nome_curto": "Veja o progresso dos agentes num escritório pixel art",
    "midia": "assets/midia/biblioteca/huaspirit123-grokbot-visual-office.webp",
    "midia_640": "assets/midia/biblioteca/huaspirit123-grokbot-visual-office-640.webp",
    "acao": {
@@ -855,7 +855,7 @@
    ],
    "como_a_comunidade_usa": "Alternativa grátis ao Claude Code para tarefas simples.",
    "slug": "google-gemini-gemini-cli",
-   "nome_curto": "google-gemini/gemini-cli",
+   "nome_curto": "Use o Gemini como agente no terminal, de graça",
    "midia": "assets/midia/biblioteca/google-gemini-gemini-cli.webp",
    "midia_640": "assets/midia/biblioteca/google-gemini-gemini-cli-640.webp",
    "acao": {
@@ -922,7 +922,7 @@
    ],
    "como_a_comunidade_usa": "Experimentar programação com vários agentes ao mesmo tempo.",
    "slug": "rlaope-oh-my-hermes",
-   "nome_curto": "rlaope/oh-my-hermes",
+   "nome_curto": "Programe com o Hermes e colegas de IA que revisam",
    "midia": "assets/midia/biblioteca/rlaope-oh-my-hermes.webp",
    "midia_640": "assets/midia/biblioteca/rlaope-oh-my-hermes-640.webp",
    "acao": {
@@ -990,7 +990,7 @@
    ],
    "como_a_comunidade_usa": "Ver em tempo real o que um agente de código está alterando no projeto.",
    "slug": "joeynyc-grok-ui",
-   "nome_curto": "joeynyc/Grok-UI",
+   "nome_curto": "Acompanhe o que o Grok Build fez num painel",
    "midia": "assets/midia/biblioteca/joeynyc-grok-ui.webp",
    "midia_640": "assets/midia/biblioteca/joeynyc-grok-ui-640.webp",
    "acao": {
@@ -1054,7 +1054,7 @@
    ],
    "como_a_comunidade_usa": "Organizar projetos para a IA entender melhor.",
    "slug": "mcmespinaa-folder-structure-protocol",
-   "nome_curto": "mcmespinaa/folder-structure-protocol",
+   "nome_curto": "Organize as pastas do projeto para o Claude entender",
    "midia": "assets/midia/biblioteca/mcmespinaa-folder-structure-protocol.webp",
    "midia_640": "assets/midia/biblioteca/mcmespinaa-folder-structure-protocol-640.webp",
    "acao": {
@@ -1122,7 +1122,7 @@
    ],
    "como_a_comunidade_usa": "Primeiro agente pessoal para quem está começando no guia do assistente com custo zero.",
    "slug": "hkuds-nanobot",
-   "nome_curto": "HKUDS/nanobot",
+   "nome_curto": "Crie seu assistente pessoal leve com o Nanobot",
    "midia": "assets/midia/biblioteca/hkuds-nanobot.webp",
    "midia_640": "assets/midia/biblioteca/hkuds-nanobot-640.webp",
    "acao": {
@@ -1179,7 +1179,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Opção grátis e local para montar o assistente do guia com custo zero.",
    "slug": "open-jarvis-openjarvis",
-   "nome_curto": "open-jarvis/OpenJarvis",
+   "nome_curto": "Tenha um JARVIS no seu PC com resumo matinal",
    "midia": "assets/midia/biblioteca/open-jarvis-openjarvis.webp",
    "midia_640": "assets/midia/biblioteca/open-jarvis-openjarvis-640.webp",
    "acao": {
@@ -1236,7 +1236,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Dar voz grátis ao seu Jarvis.",
    "slug": "kittenml-kittentts",
-   "nome_curto": "KittenML/KittenTTS",
+   "nome_curto": "Dê voz ao seu assistente rodando no seu PC",
    "midia": "assets/midia/biblioteca/kittenml-kittentts.webp",
    "midia_640": "assets/midia/biblioteca/kittenml-kittentts-640.webp",
    "acao": {
@@ -1301,7 +1301,7 @@
    ],
    "como_a_comunidade_usa": "Ter um assistente pessoal sem pagar API, rodando na própria máquina.",
    "slug": "simplexai-labs-linger",
-   "nome_curto": "simplexai-labs/linger",
+   "nome_curto": "Rode um assistente pessoal 100% no seu computador",
    "midia": "assets/midia/biblioteca/simplexai-labs-linger.webp",
    "midia_640": "assets/midia/biblioteca/simplexai-labs-linger-640.webp",
    "acao": {
@@ -1361,7 +1361,7 @@
    ],
    "como_a_comunidade_usa": "Base de um Jarvis com voz usando o plano grátis do Gemini.",
    "slug": "google-gemini-live-api-web-console",
-   "nome_curto": "google-gemini/live-api-web-console",
+   "nome_curto": "Converse por voz e vídeo com o Gemini ao vivo",
    "midia": "assets/midia/biblioteca/google-gemini-live-api-web-console.webp",
    "midia_640": "assets/midia/biblioteca/google-gemini-live-api-web-console-640.webp",
    "acao": {
@@ -1429,7 +1429,7 @@
    ],
    "como_a_comunidade_usa": "Colocar um assistente no WhatsApp do negócio.",
    "slug": "tercumantanumut-selene",
-   "nome_curto": "tercumantanumut/selene",
+   "nome_curto": "Ligue seus agentes ao WhatsApp e ao Telegram",
    "midia": "assets/midia/biblioteca/tercumantanumut-selene.webp",
    "midia_640": "assets/midia/biblioteca/tercumantanumut-selene-640.webp",
    "acao": {
@@ -1486,7 +1486,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Base do guia do assistente com custo zero: estudar o fluxo voz → Claude Code → ação e adaptar para Windows com ferramentas grátis.",
    "slug": "matheustillimt-tech-jarvis",
-   "nome_curto": "matheustillimt-tech/jarvis",
+   "nome_curto": "Crie seu JARVIS de voz sobre o Claude Code",
    "midia": "assets/midia/biblioteca/matheustillimt-tech-jarvis.webp",
    "midia_640": "assets/midia/biblioteca/matheustillimt-tech-jarvis-640.webp",
    "acao": {
@@ -1540,7 +1540,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Assistente que participa das suas ligações e anota.",
    "slug": "wanderingstan-vibeconf-app",
-   "nome_curto": "wanderingstan/vibeconf-app",
+   "nome_curto": "Ponha um agente com voz e avatar nas suas chamadas",
    "midia": "assets/midia/biblioteca/wanderingstan-vibeconf-app.webp",
    "midia_640": "assets/midia/biblioteca/wanderingstan-vibeconf-app-640.webp",
    "acao": {
@@ -1597,7 +1597,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Referência de arquitetura completa de um Jarvis local.",
    "slug": "zeroitp-thoth",
-   "nome_curto": "zeroitp/Thoth",
+   "nome_curto": "Monte um assistente que lembra, vê, fala e agenda",
    "midia": "assets/midia/biblioteca/zeroitp-thoth.webp",
    "midia_640": "assets/midia/biblioteca/zeroitp-thoth-640.webp",
    "acao": {
@@ -1664,7 +1664,7 @@
    ],
    "como_a_comunidade_usa": "Base da jornada Monte sua página de vendas (design system): escrever o seu próprio DESIGN.md.",
    "slug": "voltagent-awesome-design-md",
-   "nome_curto": "VoltAgent/awesome-design-md",
+   "nome_curto": "Crie telas no estilo de marcas famosas com a IA",
    "midia": "assets/midia/biblioteca/voltagent-awesome-design-md.webp",
    "midia_640": "assets/midia/biblioteca/voltagent-awesome-design-md-640.webp",
    "acao": {
@@ -1732,7 +1732,7 @@
    ],
    "como_a_comunidade_usa": "Criar editores de workflow estilo n8n.",
    "slug": "xyflow-xyflow",
-   "nome_curto": "xyflow/xyflow",
+   "nome_curto": "Monte telas de blocos e conexões como no n8n",
    "midia": "assets/midia/biblioteca/xyflow-xyflow.webp",
    "midia_640": "assets/midia/biblioteca/xyflow-xyflow-640.webp",
    "acao": {
@@ -1797,7 +1797,7 @@
    ],
    "como_a_comunidade_usa": "Efeitos de LP premium sem escrever do zero.",
    "slug": "magicuidesign-magicui",
-   "nome_curto": "magicuidesign/magicui",
+   "nome_curto": "Copie efeitos animados prontos para o seu site",
    "midia": "assets/midia/biblioteca/magicuidesign-magicui.webp",
    "midia_640": "assets/midia/biblioteca/magicuidesign-magicui-640.webp",
    "acao": {
@@ -1854,7 +1854,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Interfaces geradas pela IA com segurança de tipos.",
    "slug": "vercel-labs-json-render",
-   "nome_curto": "vercel-labs/json-render",
+   "nome_curto": "Faça a IA montar telas reais a partir de dados",
    "midia": "assets/midia/biblioteca/vercel-labs-json-render.webp",
    "midia_640": "assets/midia/biblioteca/vercel-labs-json-render-640.webp",
    "acao": {
@@ -1922,7 +1922,7 @@
    ],
    "como_a_comunidade_usa": "Criar telas que o agente monta na hora, em vez de só responder texto.",
    "slug": "a2ui-project-a2ui",
-   "nome_curto": "a2ui-project/a2ui",
+   "nome_curto": "Deixe o agente desenhar a tela do seu app",
    "midia": "assets/midia/biblioteca/a2ui-project-a2ui.webp",
    "midia_640": "assets/midia/biblioteca/a2ui-project-a2ui-640.webp",
    "acao": {
@@ -1990,7 +1990,7 @@
    ],
    "como_a_comunidade_usa": "Interfaces com visual de Jarvis.",
    "slug": "arwes-arwes",
-   "nome_curto": "arwes/arwes",
+   "nome_curto": "Dê ao seu site um visual de filme de ficção",
    "midia": "assets/midia/biblioteca/arwes-arwes.webp",
    "midia_640": "assets/midia/biblioteca/arwes-arwes-640.webp",
    "acao": {
@@ -2054,7 +2054,7 @@
    ],
    "como_a_comunidade_usa": "Acelerar LPs com microinterações prontas.",
    "slug": "ibelick-motion-primitives",
-   "nome_curto": "ibelick/motion-primitives",
+   "nome_curto": "Use componentes animados para criar telas bonitas",
    "midia": "assets/midia/biblioteca/ibelick-motion-primitives.webp",
    "midia_640": "assets/midia/biblioteca/ibelick-motion-primitives-640.webp",
    "acao": {
@@ -2122,7 +2122,7 @@
    ],
    "como_a_comunidade_usa": "Criar painéis que se adaptam ao que o usuário pede.",
    "slug": "copilotkit-openintelligentui",
-   "nome_curto": "CopilotKit/OpenIntelligentUI",
+   "nome_curto": "Crie telas que se montam conforme a conversa",
    "midia": "assets/midia/biblioteca/copilotkit-openintelligentui.webp",
    "midia_640": "assets/midia/biblioteca/copilotkit-openintelligentui-640.webp",
    "acao": {
@@ -2190,7 +2190,7 @@
    ],
    "como_a_comunidade_usa": "Pedir ao Claude ícones novos que combinam com o resto do projeto.",
    "slug": "kubai087-kubai-icons",
-   "nome_curto": "kubai087/kubai-icons",
+   "nome_curto": "Peça ícones animados no mesmo estilo ao agente",
    "midia": "assets/midia/biblioteca/kubai087-kubai-icons.webp",
    "midia_640": "assets/midia/biblioteca/kubai087-kubai-icons-640.webp",
    "acao": {
@@ -2258,7 +2258,7 @@
    ],
    "como_a_comunidade_usa": "Ícones com movimento em LPs e apps sem desenhar nada.",
    "slug": "avijit07x-animateicons",
-   "nome_curto": "Avijit07x/animateicons",
+   "nome_curto": "Pegue 1.500 ícones animados grátis para seu site",
    "midia": "assets/midia/biblioteca/avijit07x-animateicons.webp",
    "midia_640": "assets/midia/biblioteca/avijit07x-animateicons-640.webp",
    "acao": {
@@ -2326,7 +2326,7 @@
    ],
    "como_a_comunidade_usa": "Ícones com versão no Figma e no código.",
    "slug": "saoudi-h-solar-icons",
-   "nome_curto": "saoudi-h/solar-icons",
+   "nome_curto": "Use os 1.576 ícones Solar no site e no Figma",
    "midia": "assets/midia/biblioteca/saoudi-h-solar-icons.webp",
    "midia_640": "assets/midia/biblioteca/saoudi-h-solar-icons-640.webp",
    "acao": {
@@ -2388,7 +2388,7 @@
    ],
    "como_a_comunidade_usa": "Ícones consistentes em apps React.",
    "slug": "rendinjast-iconsax-react",
-   "nome_curto": "rendinjast/iconsax-react",
+   "nome_curto": "Use os ícones Iconsax no seu app",
    "midia": "assets/midia/biblioteca/rendinjast-iconsax-react.webp",
    "midia_640": "assets/midia/biblioteca/rendinjast-iconsax-react-640.webp",
    "acao": {
@@ -2453,7 +2453,7 @@
    ],
    "como_a_comunidade_usa": "Elevar a qualidade visual do que a IA gera.",
    "slug": "saifyxpro-ui-ux-design-pro-skill",
-   "nome_curto": "saifyxpro/ui-ux-design-pro-skill",
+   "nome_curto": "Faça o Claude criar telas com design de primeira",
    "midia": "assets/midia/biblioteca/saifyxpro-ui-ux-design-pro-skill.webp",
    "midia_640": "assets/midia/biblioteca/saifyxpro-ui-ux-design-pro-skill-640.webp",
    "acao": {
@@ -2518,7 +2518,7 @@
    ],
    "como_a_comunidade_usa": "Referência de dashboard premium para produtos.",
    "slug": "abderrahimghazali-shadcn-fintech",
-   "nome_curto": "abderrahimghazali/shadcn-fintech",
+   "nome_curto": "Parta de um painel financeiro pronto",
    "midia": "assets/midia/biblioteca/abderrahimghazali-shadcn-fintech.webp",
    "midia_640": "assets/midia/biblioteca/abderrahimghazali-shadcn-fintech-640.webp",
    "acao": {
@@ -2586,7 +2586,7 @@
    ],
    "como_a_comunidade_usa": "Tabelas que viram cards no celular.",
    "slug": "orwa-mahmoud-adapttable",
-   "nome_curto": "orwa-mahmoud/adapttable",
+   "nome_curto": "Monte tabelas de dados completas no seu app",
    "midia": "assets/midia/biblioteca/orwa-mahmoud-adapttable.webp",
    "midia_640": "assets/midia/biblioteca/orwa-mahmoud-adapttable-640.webp",
    "acao": {
@@ -2654,7 +2654,7 @@
    ],
    "como_a_comunidade_usa": "Tabelas de CRM e painéis de vendas.",
    "slug": "semkoo-niko-table-registry",
-   "nome_curto": "Semkoo/niko-table-registry",
+   "nome_curto": "Crie tabelas com filtros que aguentam 500 mil linhas",
    "midia": "assets/midia/biblioteca/semkoo-niko-table-registry.webp",
    "midia_640": "assets/midia/biblioteca/semkoo-niko-table-registry-640.webp",
    "acao": {
@@ -2711,7 +2711,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Dar rosto ao seu assistente.",
    "slug": "jamesalmeida-agent-avatars",
-   "nome_curto": "jamesalmeida/agent-avatars",
+   "nome_curto": "Dê um avatar animado ao seu agente de IA",
    "midia": "assets/midia/biblioteca/jamesalmeida-agent-avatars.webp",
    "midia_640": "assets/midia/biblioteca/jamesalmeida-agent-avatars-640.webp",
    "acao": {
@@ -2765,7 +2765,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Ponto de partida para o front de um bot próprio.",
    "slug": "georgios-tsoumas-open-bot-framework-ui",
-   "nome_curto": "georgios-tsoumas/open-bot-framework-ui",
+   "nome_curto": "Monte a tela de chat do seu bot",
    "midia": "assets/midia/biblioteca/georgios-tsoumas-open-bot-framework-ui.webp",
    "midia_640": "assets/midia/biblioteca/georgios-tsoumas-open-bot-framework-ui-640.webp",
    "acao": {
@@ -2824,7 +2824,7 @@
    ],
    "como_a_comunidade_usa": "Vídeos explicativos com animação feita por código.",
    "slug": "3b1b-manim",
-   "nome_curto": "3b1b/manim",
+   "nome_curto": "Crie animações explicativas como o 3Blue1Brown",
    "midia": "assets/midia/biblioteca/3b1b-manim.webp",
    "midia_640": "assets/midia/biblioteca/3b1b-manim-640.webp",
    "acao": {
@@ -2884,7 +2884,7 @@
    ],
    "como_a_comunidade_usa": "Versão mais estável e documentada do Manim.",
    "slug": "manimcommunity-manim",
-   "nome_curto": "ManimCommunity/manim",
+   "nome_curto": "Anime explicações de matemática com o Manim",
    "midia": "assets/midia/biblioteca/manimcommunity-manim.webp",
    "midia_640": "assets/midia/biblioteca/manimcommunity-manim-640.webp",
    "acao": {
@@ -2948,7 +2948,7 @@
    ],
    "como_a_comunidade_usa": "Animações de entrada, hover e scroll em LPs e apps.",
    "slug": "motiondivision-motion",
-   "nome_curto": "motiondivision/motion",
+   "nome_curto": "Anime as telas do seu site com o Motion",
    "midia": "assets/midia/biblioteca/motiondivision-motion.webp",
    "midia_640": "assets/midia/biblioteca/motiondivision-motion-640.webp",
    "acao": {
@@ -3005,7 +3005,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Pedir ao Claude animações de scroll e timeline sem erros comuns.",
    "slug": "greensock-gsap-skills",
-   "nome_curto": "greensock/gsap-skills",
+   "nome_curto": "Ensine o agente a animar seu site com GSAP",
    "midia": "assets/midia/biblioteca/greensock-gsap-skills.webp",
    "midia_640": "assets/midia/biblioteca/greensock-gsap-skills-640.webp",
    "acao": {
@@ -3059,7 +3059,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Logos e ilustrações que se desenham na tela.",
    "slug": "maxwellito-vivus",
-   "nome_curto": "maxwellito/vivus",
+   "nome_curto": "Faça desenhos do site aparecerem sendo traçados",
    "midia": "assets/midia/biblioteca/maxwellito-vivus.webp",
    "midia_640": "assets/midia/biblioteca/maxwellito-vivus-640.webp",
    "acao": {
@@ -3113,7 +3113,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Transformar desenhos em personagens animados para conteúdo.",
    "slug": "facebookresearch-animateddrawings",
-   "nome_curto": "facebookresearch/AnimatedDrawings",
+   "nome_curto": "Dê vida a desenhos de bonecos feitos à mão",
    "midia": "assets/midia/biblioteca/facebookresearch-animateddrawings.webp",
    "midia_640": "assets/midia/biblioteca/facebookresearch-animateddrawings-640.webp",
    "acao": {
@@ -3178,7 +3178,7 @@
    ],
    "como_a_comunidade_usa": "Gerar objetos e cenas 3D para criativos e jogos pedindo ao Claude.",
    "slug": "el4cteo-blender-skills",
-   "nome_curto": "EL4CTEO/blender-skills",
+   "nome_curto": "Faça o agente modelar e animar 3D no Blender",
    "midia": "assets/midia/biblioteca/el4cteo-blender-skills.webp",
    "midia_640": "assets/midia/biblioteca/el4cteo-blender-skills-640.webp",
    "acao": {
@@ -3238,7 +3238,7 @@
    ],
    "como_a_comunidade_usa": "Fazer a IA animar interfaces com qualidade de motion designer.",
    "slug": "lottiefiles-motion-design-skill",
-   "nome_curto": "LottieFiles/motion-design-skill",
+   "nome_curto": "Ensine o agente a animar com ritmo profissional",
    "midia": "assets/midia/biblioteca/lottiefiles-motion-design-skill.webp",
    "midia_640": "assets/midia/biblioteca/lottiefiles-motion-design-skill-640.webp",
    "acao": {
@@ -3295,7 +3295,7 @@
    ],
    "como_a_comunidade_usa": "Mascotes e botões animados que reagem ao usuário.",
    "slug": "rive-app-rive-react",
-   "nome_curto": "rive-app/rive-react",
+   "nome_curto": "Ponha animações interativas do Rive no seu app",
    "midia": "assets/midia/biblioteca/rive-app-rive-react.webp",
    "midia_640": "assets/midia/biblioteca/rive-app-rive-react-640.webp",
    "acao": {
@@ -3352,7 +3352,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Dar aulas e lives em que os slides aparecem enquanto você fala.",
    "slug": "kunchenguid-autopreso",
-   "nome_curto": "kunchenguid/autopreso",
+   "nome_curto": "Transforme sua fala num quadro que se desenha sozinho",
    "midia": "assets/midia/biblioteca/kunchenguid-autopreso.webp",
    "midia_640": "assets/midia/biblioteca/kunchenguid-autopreso-640.webp",
    "acao": {
@@ -3417,7 +3417,7 @@
    ],
    "como_a_comunidade_usa": "Pedir animações à IA usando o vocabulário certo.",
    "slug": "apenasdouglas-ai-motion-library",
-   "nome_curto": "apenasdouglas/ai-motion-library",
+   "nome_curto": "Aprenda o nome certo de cada efeito para pedir à IA",
    "midia": "assets/midia/biblioteca/apenasdouglas-ai-motion-library.webp",
    "midia_640": "assets/midia/biblioteca/apenasdouglas-ai-motion-library-640.webp",
    "acao": {
@@ -3474,7 +3474,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Palestras e aulas sem preparar slides antes.",
    "slug": "ramsrigouthamg-zeroprep",
-   "nome_curto": "ramsrigouthamg/zeroprep",
+   "nome_curto": "Gere a apresentação enquanto você fala",
    "midia": "assets/midia/biblioteca/ramsrigouthamg-zeroprep.webp",
    "midia_640": "assets/midia/biblioteca/ramsrigouthamg-zeroprep-640.webp",
    "acao": {
@@ -3536,7 +3536,7 @@
    ],
    "como_a_comunidade_usa": "Copiar a técnica de animações de ícones e ilustrações.",
    "slug": "nirnejak-svg-animations",
-   "nome_curto": "nirnejak/svg-animations",
+   "nome_curto": "Pegue animações de ícones prontas para seu site",
    "midia": "assets/midia/biblioteca/nirnejak-svg-animations.webp",
    "midia_640": "assets/midia/biblioteca/nirnejak-svg-animations-640.webp",
    "acao": {
@@ -3604,7 +3604,7 @@
    ],
    "como_a_comunidade_usa": "Criar animações para vídeos sem software pago.",
    "slug": "dmotionx-drawmotion",
-   "nome_curto": "DMotionX/DrawMotion",
+   "nome_curto": "Anime e exporte vídeos num programa grátis",
    "midia": "assets/midia/biblioteca/dmotionx-drawmotion.webp",
    "midia_640": "assets/midia/biblioteca/dmotionx-drawmotion-640.webp",
    "acao": {
@@ -3661,7 +3661,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Automatizar vetorização e renders de criativos.",
    "slug": "snazzygaz-bot-creative-toolkit",
-   "nome_curto": "SnazzyGaz/bot-creative-toolkit",
+   "nome_curto": "Faça o agente editar imagens no GIMP e no Blender",
    "midia": "assets/midia/biblioteca/snazzygaz-bot-creative-toolkit.webp",
    "midia_640": "assets/midia/biblioteca/snazzygaz-bot-creative-toolkit-640.webp",
    "acao": {
@@ -3726,7 +3726,7 @@
    ],
    "como_a_comunidade_usa": "Montar uma empresa de agentes com papéis e processos definidos.",
    "slug": "paperclipai-paperclip",
-   "nome_curto": "paperclipai/paperclip",
+   "nome_curto": "Gerencie tarefas, metas e gastos dos seus agentes",
    "midia": "assets/midia/biblioteca/paperclipai-paperclip.webp",
    "midia_640": "assets/midia/biblioteca/paperclipai-paperclip-640.webp",
    "acao": {
@@ -3794,7 +3794,7 @@
    ],
    "como_a_comunidade_usa": "Montar workflows de agentes com vários passos, aprovação humana e checkpoints.",
    "slug": "langchain-ai-langgraph",
-   "nome_curto": "langchain-ai/langgraph",
+   "nome_curto": "Monte agentes que retomam o trabalho após falhas",
    "midia": "assets/midia/biblioteca/langchain-ai-langgraph.webp",
    "midia_640": "assets/midia/biblioteca/langchain-ai-langgraph-640.webp",
    "acao": {
@@ -3862,7 +3862,7 @@
    ],
    "como_a_comunidade_usa": "Gerar documentos, planilhas e apresentações pedindo ao agente, sem pagar assinatura.",
    "slug": "genspark-ai-genoffice",
-   "nome_curto": "genspark-ai/genoffice",
+   "nome_curto": "Crie docs, planilhas e slides com um agente embutido",
    "midia": "assets/midia/biblioteca/genspark-ai-genoffice.webp",
    "midia_640": "assets/midia/biblioteca/genspark-ai-genoffice-640.webp",
    "acao": {
@@ -3930,7 +3930,7 @@
    ],
    "como_a_comunidade_usa": "Disparar e receber SMS em automações comerciais sem pagar provedor.",
    "slug": "textbee-textbee",
-   "nome_curto": "textbee/textbee",
+   "nome_curto": "Envie e receba SMS automáticos pelo seu Android",
    "midia": "assets/midia/biblioteca/textbee-textbee.webp",
    "midia_640": "assets/midia/biblioteca/textbee-textbee-640.webp",
    "acao": {
@@ -3992,7 +3992,7 @@
    ],
    "como_a_comunidade_usa": "Pedir ao Claude diagramas de processo prontos.",
    "slug": "whq25-agent-canvas",
-   "nome_curto": "WHQ25/agent-canvas",
+   "nome_curto": "Faça o agente desenhar diagramas no Excalidraw",
    "midia": "assets/midia/biblioteca/whq25-agent-canvas.webp",
    "midia_640": "assets/midia/biblioteca/whq25-agent-canvas-640.webp",
    "acao": {
@@ -4057,7 +4057,7 @@
    ],
    "como_a_comunidade_usa": "Usar modelos grátis ou baratos com troca automática e cortar custo de tokens.",
    "slug": "cheaper-inference-omniroute",
-   "nome_curto": "cheaper-inference/OmniRoute",
+   "nome_curto": "Use 375 provedores de IA por um único endereço",
    "midia": "assets/midia/biblioteca/cheaper-inference-omniroute.webp",
    "midia_640": "assets/midia/biblioteca/cheaper-inference-omniroute-640.webp",
    "acao": {
@@ -4125,7 +4125,7 @@
    ],
    "como_a_comunidade_usa": "Treinar um modelo próprio barato para uma tarefa específica.",
    "slug": "unslothai-unsloth",
-   "nome_curto": "unslothai/unsloth",
+   "nome_curto": "Treine um modelo de IA no seu computador",
    "midia": "assets/midia/biblioteca/unslothai-unsloth.webp",
    "midia_640": "assets/midia/biblioteca/unslothai-unsloth-640.webp",
    "acao": {
@@ -4193,7 +4193,7 @@
    ],
    "como_a_comunidade_usa": "Trocar chamadas caras de LLM por um classificador barato e economizar tokens.",
    "slug": "nandhakishorm-laya",
-   "nome_curto": "NandhaKishorM/laya",
+   "nome_curto": "Classifique textos em mais de 100 idiomas",
    "midia": "assets/midia/biblioteca/nandhakishorm-laya.webp",
    "midia_640": "assets/midia/biblioteca/nandhakishorm-laya-640.webp",
    "acao": {
@@ -4250,7 +4250,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Modelo pronto de memória e regras para copiar a lógica.",
    "slug": "garrytan-gbrain",
-   "nome_curto": "garrytan/gbrain",
+   "nome_curto": "Dê ao seu agente o cérebro do Garry Tan",
    "midia": "assets/midia/biblioteca/garrytan-gbrain.webp",
    "midia_640": "assets/midia/biblioteca/garrytan-gbrain-640.webp",
    "acao": {
@@ -4308,7 +4308,7 @@
    ],
    "como_a_comunidade_usa": "Classificar leads e mensagens sem pagar por token.",
    "slug": "jaredpalmer-kev",
-   "nome_curto": "jaredpalmer/kev",
+   "nome_curto": "Treine um modelo que decide por você no seu PC",
    "midia": "assets/midia/biblioteca/jaredpalmer-kev.webp",
    "midia_640": "assets/midia/biblioteca/jaredpalmer-kev-640.webp",
    "acao": {
@@ -4362,7 +4362,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Fazer o agente lembrar do contexto do projeto entre sessões.",
    "slug": "itechmeat-open-second-brain",
-   "nome_curto": "itechmeat/open-second-brain",
+   "nome_curto": "Guarde a memória do Hermes no seu Obsidian",
    "midia": "assets/midia/biblioteca/itechmeat-open-second-brain.webp",
    "midia_640": "assets/midia/biblioteca/itechmeat-open-second-brain-640.webp",
    "acao": {
@@ -4425,7 +4425,7 @@
    ],
    "como_a_comunidade_usa": "Classificação de texto local, sem custo por chamada.",
    "slug": "logan-markewich-jeff",
-   "nome_curto": "logan-markewich/jeff",
+   "nome_curto": "Rode no seu servidor um classificador de textos",
    "midia": "assets/midia/biblioteca/logan-markewich-jeff.webp",
    "midia_640": "assets/midia/biblioteca/logan-markewich-jeff-640.webp",
    "acao": {
@@ -4479,7 +4479,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Memória de longo prazo própria para seus agentes.",
    "slug": "tmolavi-tm-second-brain",
-   "nome_curto": "tmolavi/tm-second-brain",
+   "nome_curto": "Dê ao seu agente uma memória que fica no seu PC",
    "midia": "assets/midia/biblioteca/tmolavi-tm-second-brain.webp",
    "midia_640": "assets/midia/biblioteca/tmolavi-tm-second-brain-640.webp",
    "acao": {
@@ -4544,7 +4544,7 @@
    ],
    "como_a_comunidade_usa": "Automatizar pesquisas e tarefas em sites que não têm API.",
    "slug": "browser-use-browser-use",
-   "nome_curto": "browser-use/browser-use",
+   "nome_curto": "Faça a IA navegar e agir em sites por você",
    "midia": "assets/midia/biblioteca/browser-use-browser-use.webp",
    "midia_640": "assets/midia/biblioteca/browser-use-browser-use-640.webp",
    "acao": {
@@ -4601,7 +4601,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Transformar ferramentas sem API em algo que o Claude Code controla.",
    "slug": "hkuds-cli-anything",
-   "nome_curto": "HKUDS/CLI-Anything",
+   "nome_curto": "Deixe o agente operar qualquer programa",
    "midia": "assets/midia/biblioteca/hkuds-cli-anything.webp",
    "midia_640": "assets/midia/biblioteca/hkuds-cli-anything-640.webp",
    "acao": {
@@ -4658,7 +4658,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Raspagem e automação web com baixo custo.",
    "slug": "browser-use-jev-ultrafast",
-   "nome_curto": "browser-use/jev-ultrafast",
+   "nome_curto": "Faça tarefas em sites com o agente mais rápido e barato",
    "midia": "assets/midia/biblioteca/browser-use-jev-ultrafast.webp",
    "midia_640": "assets/midia/biblioteca/browser-use-jev-ultrafast-640.webp",
    "acao": {
@@ -4715,7 +4715,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Integrar o Gemini em scripts e automações.",
    "slug": "googleapis-python-genai",
-   "nome_curto": "googleapis/python-genai",
+   "nome_curto": "Use o Gemini nos seus programas em Python",
    "midia": "assets/midia/biblioteca/googleapis-python-genai.webp",
    "midia_640": "assets/midia/biblioteca/googleapis-python-genai-640.webp",
    "acao": {
@@ -4783,7 +4783,7 @@
    ],
    "como_a_comunidade_usa": "Base técnica para a jornada Crie seu jogo.",
    "slug": "iamlukethedev-claw3d",
-   "nome_curto": "iamlukethedev/Claw3D",
+   "nome_curto": "Crie jogos e simulações 3D com o Claw3D",
    "midia": "assets/midia/biblioteca/iamlukethedev-claw3d.webp",
    "midia_640": "assets/midia/biblioteca/iamlukethedev-claw3d-640.webp",
    "acao": {
@@ -4840,7 +4840,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Gravar vídeos virais de 'IA criando site'.",
    "slug": "dhvanilpatel-swarm-cursors",
-   "nome_curto": "DhvanilPatel/swarm-cursors",
+   "nome_curto": "Veja cursores reconstruindo a página no Chrome",
    "midia": "assets/midia/biblioteca/dhvanilpatel-swarm-cursors.webp",
    "midia_640": "assets/midia/biblioteca/dhvanilpatel-swarm-cursors-640.webp",
    "acao": {
@@ -4904,7 +4904,7 @@
    ],
    "como_a_comunidade_usa": "Gravar reels com o efeito 'a IA construindo o site na sua frente'.",
    "slug": "s488u-cursor-craft",
-   "nome_curto": "S488U/cursor-craft",
+   "nome_curto": "Veja cursores reconstruindo a página no Firefox",
    "midia": "assets/midia/biblioteca/s488u-cursor-craft.webp",
    "midia_640": "assets/midia/biblioteca/s488u-cursor-craft-640.webp",
    "acao": {
@@ -4969,7 +4969,7 @@
    ],
    "como_a_comunidade_usa": "Mapear funis e processos em aula.",
    "slug": "excalidraw-excalidraw",
-   "nome_curto": "excalidraw/excalidraw",
+   "nome_curto": "Desenhe diagramas com cara de feito à mão",
    "midia": "assets/midia/biblioteca/excalidraw-excalidraw.webp",
    "midia_640": "assets/midia/biblioteca/excalidraw-excalidraw-640.webp",
    "acao": {
@@ -5035,7 +5035,7 @@
    ],
    "como_a_comunidade_usa": "Documentar processos e funis em texto que a IA consegue escrever.",
    "slug": "mermaid-js-mermaid",
-   "nome_curto": "mermaid-js/mermaid",
+   "nome_curto": "Gere fluxogramas a partir de texto",
    "midia": "assets/midia/biblioteca/mermaid-js-mermaid.webp",
    "midia_640": "assets/midia/biblioteca/mermaid-js-mermaid-640.webp",
    "acao": {
@@ -5097,7 +5097,7 @@
    ],
    "como_a_comunidade_usa": "Navegação entre telas em sites estáticos sem framework.",
    "slug": "capitec-omni-router",
-   "nome_curto": "capitec/omni-router",
+   "nome_curto": "Ligue as páginas do seu site de página única",
    "midia": "assets/midia/biblioteca/capitec-omni-router.webp",
    "midia_640": "assets/midia/biblioteca/capitec-omni-router-640.webp",
    "acao": {
@@ -5154,7 +5154,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Referência para mostrar quem está online e onde, em apps colaborativos.",
    "slug": "convex-multiplayer-cursors",
-   "nome_curto": "convex/multiplayer-cursors",
+   "nome_curto": "Mostre o cursor de cada pessoa ao vivo no seu app",
    "midia": "assets/midia/biblioteca/convex-multiplayer-cursors.webp",
    "midia_640": "assets/midia/biblioteca/convex-multiplayer-cursors-640.webp",
    "acao": {
@@ -5208,7 +5208,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Montar um líder técnico de IA que coordena vários modelos no seu projeto.",
    "slug": "soaresfellipe-myagents",
-   "nome_curto": "soaresfellipe/myagents",
+   "nome_curto": "Ponha um time de agentes para criar seu app",
    "midia": "assets/midia/biblioteca/soaresfellipe-myagents.webp",
    "midia_640": "assets/midia/biblioteca/soaresfellipe-myagents-640.webp",
    "acao": {
@@ -5264,7 +5264,7 @@
    ],
    "como_a_comunidade_usa": "Mostrar ao Claude um site que você gosta e criar as suas páginas com o mesmo estilo.",
    "slug": "ibelick-skills",
-   "nome_curto": "ibelick/skills",
+   "nome_curto": "Copie o estilo visual de qualquer site para o agente",
    "midia": "assets/midia/biblioteca/ibelick-skills.webp",
    "midia_640": "assets/midia/biblioteca/ibelick-skills-640.webp",
    "acao": {
@@ -5332,7 +5332,7 @@
    ],
    "como_a_comunidade_usa": "Entender um projeto que você não escreveu antes de mexer nele.",
    "slug": "egonex-ai-understand-anything",
-   "nome_curto": "Egonex-AI/Understand-Anything",
+   "nome_curto": "Entenda qualquer projeto de código num mapa clicável",
    "midia": "assets/midia/biblioteca/egonex-ai-understand-anything.webp",
    "midia_640": "assets/midia/biblioteca/egonex-ai-understand-anything-640.webp",
    "acao": {
@@ -5400,7 +5400,7 @@
    ],
    "como_a_comunidade_usa": "Pedir um site ao Claude e receber uma página com visual de empresa grande.",
    "slug": "leonxlnx-taste-skill",
-   "nome_curto": "Leonxlnx/taste-skill",
+   "nome_curto": "Crie sites sem cara de feito por IA",
    "midia": "assets/midia/biblioteca/leonxlnx-taste-skill.webp",
    "midia_640": "assets/midia/biblioteca/leonxlnx-taste-skill-640.webp",
    "acao": {
@@ -5464,7 +5464,7 @@
    ],
    "como_a_comunidade_usa": "Deixar botões, menus e animações do seu site mais caprichados.",
    "slug": "emilkowalski-skills",
-   "nome_curto": "emilkowalski/skills",
+   "nome_curto": "Faça o agente caprichar nas animações da interface",
    "midia": "assets/midia/biblioteca/emilkowalski-skills.webp",
    "midia_640": "assets/midia/biblioteca/emilkowalski-skills-640.webp",
    "acao": {
@@ -5521,7 +5521,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Programar com o Claude Code sem pagar assinatura, usando modelos grátis.",
    "slug": "alishahryar1-free-claude-code",
-   "nome_curto": "Alishahryar1/free-claude-code",
+   "nome_curto": "Use o Claude Code com modelos de IA grátis",
    "midia": "assets/midia/biblioteca/alishahryar1-free-claude-code.webp",
    "midia_640": "assets/midia/biblioteca/alishahryar1-free-claude-code-640.webp",
    "acao": {
@@ -5586,7 +5586,7 @@
    ],
    "como_a_comunidade_usa": "Achar uma skill pronta para o seu agente OpenClaw em vez de criar do zero.",
    "slug": "voltagent-awesome-openclaw-skills",
-   "nome_curto": "VoltAgent/awesome-openclaw-skills",
+   "nome_curto": "Ache entre 5.400 habilidades prontas para o OpenClaw",
    "midia": "assets/midia/biblioteca/voltagent-awesome-openclaw-skills.webp",
    "midia_640": "assets/midia/biblioteca/voltagent-awesome-openclaw-skills-640.webp",
    "acao": {
@@ -5643,7 +5643,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Instalar com claude plugin marketplace add phaserjs/skills e claude plugin install phaser@phaserjs, criar o projeto com npm create @phaserjs/game@latest e pedir o jogo ao Claude.",
    "slug": "phaserjs-skills",
-   "nome_curto": "phaserjs/skills",
+   "nome_curto": "Crie jogos 2D de navegador e celular com o Claude",
    "midia": "assets/midia/biblioteca/phaserjs-skills.webp",
    "midia_640": "assets/midia/biblioteca/phaserjs-skills-640.webp",
    "acao": {
@@ -5708,7 +5708,7 @@
    ],
    "como_a_comunidade_usa": "Gravar narração para vídeos e anúncios sem pagar o ElevenLabs.",
    "slug": "debpalash-voicestudio",
-   "nome_curto": "debpalash/VoiceStudio",
+   "nome_curto": "Clone vozes, narre e duble vídeos no seu PC",
    "midia": "assets/midia/biblioteca/debpalash-voicestudio.webp",
    "midia_640": "assets/midia/biblioteca/debpalash-voicestudio-640.webp",
    "acao": {
@@ -5776,7 +5776,7 @@
    ],
    "como_a_comunidade_usa": "Puxar preços, textos e listas de sites para uma planilha ou para o seu agente.",
    "slug": "firecrawl-firecrawl",
-   "nome_curto": "firecrawl/firecrawl",
+   "nome_curto": "Puxe o conteúdo de qualquer site para a IA",
    "midia": "assets/midia/biblioteca/firecrawl-firecrawl.webp",
    "midia_640": "assets/midia/biblioteca/firecrawl-firecrawl-640.webp",
    "acao": {
@@ -5844,7 +5844,7 @@
    ],
    "como_a_comunidade_usa": "Montar uma base de conhecimento com o conteúdo de sites, sem pagar por página.",
    "slug": "unclecode-crawl4ai",
-   "nome_curto": "unclecode/crawl4ai",
+   "nome_curto": "Transforme sites em texto para a IA, de graça",
    "midia": "assets/midia/biblioteca/unclecode-crawl4ai.webp",
    "midia_640": "assets/midia/biblioteca/unclecode-crawl4ai-640.webp",
    "acao": {
@@ -5912,7 +5912,7 @@
    ],
    "como_a_comunidade_usa": "Coletar dados de sites que mudam muito sem o robô quebrar toda semana.",
    "slug": "d4vinci-scrapling",
-   "nome_curto": "D4Vinci/Scrapling",
+   "nome_curto": "Raspe dados de sites mesmo quando o layout muda",
    "midia": "assets/midia/biblioteca/d4vinci-scrapling.webp",
    "midia_640": "assets/midia/biblioteca/d4vinci-scrapling-640.webp",
    "acao": {
@@ -5977,7 +5977,7 @@
    ],
    "como_a_comunidade_usa": "Transformar seus documentos em texto para o Claude ler e responder sobre eles.",
    "slug": "microsoft-markitdown",
-   "nome_curto": "microsoft/markitdown",
+   "nome_curto": "Converta PDF, Word e Excel em texto para a IA",
    "midia": "assets/midia/biblioteca/microsoft-markitdown.webp",
    "midia_640": "assets/midia/biblioteca/microsoft-markitdown-640.webp",
    "acao": {
@@ -6031,7 +6031,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Fazer o Claude Code trabalhar como um programador organizado no seu projeto.",
    "slug": "mattpocock-skills",
-   "nome_curto": "mattpocock/skills",
+   "nome_curto": "Faça o agente programar com método e testes",
    "midia": "assets/midia/biblioteca/mattpocock-skills.webp",
    "midia_640": "assets/midia/biblioteca/mattpocock-skills-640.webp",
    "acao": {
@@ -6097,7 +6097,7 @@
    ],
    "como_a_comunidade_usa": "Instalar uma vez e o Claude Code passa a planejar, executar e testar cada mudança.",
    "slug": "obra-superpowers",
-   "nome_curto": "obra/superpowers",
+   "nome_curto": "Faça o agente planejar antes de programar",
    "midia": "assets/midia/biblioteca/obra-superpowers.webp",
    "midia_640": "assets/midia/biblioteca/obra-superpowers-640.webp",
    "acao": {
@@ -6162,7 +6162,7 @@
    ],
    "como_a_comunidade_usa": "Ter código menor e mais fácil de manter nos apps que você cria com IA.",
    "slug": "dietrichgebert-ponytail",
-   "nome_curto": "DietrichGebert/ponytail",
+   "nome_curto": "Faça o agente escrever só o código necessário",
    "midia": "assets/midia/biblioteca/dietrichgebert-ponytail.webp",
    "midia_640": "assets/midia/biblioteca/dietrichgebert-ponytail-640.webp",
    "acao": {
@@ -6225,7 +6225,7 @@
    ],
    "como_a_comunidade_usa": "Usar /office-hours para testar a ideia e /review e /qa antes de publicar.",
    "slug": "garrytan-gstack",
-   "nome_curto": "garrytan/gstack",
+   "nome_curto": "Tenha um time de engenharia dentro do Claude Code",
    "midia": "assets/midia/biblioteca/garrytan-gstack.webp",
    "midia_640": "assets/midia/biblioteca/garrytan-gstack-640.webp",
    "acao": {
@@ -6285,7 +6285,7 @@
    ],
    "como_a_comunidade_usa": "Planejar um app grande com IA, da ideia até a lista de tarefas.",
    "slug": "bmad-code-org-bmad-method",
-   "nome_curto": "bmad-code-org/BMAD-METHOD",
+   "nome_curto": "Transforme sua ideia em plano antes de programar",
    "midia": "assets/midia/biblioteca/bmad-code-org-bmad-method.webp",
    "midia_640": "assets/midia/biblioteca/bmad-code-org-bmad-method-640.webp",
    "acao": {
@@ -6344,7 +6344,7 @@
    ],
    "como_a_comunidade_usa": "Começar um projeto com /gsd-new-project e deixar o agente seguir as fases.",
    "slug": "open-gsd-gsd-core",
-   "nome_curto": "open-gsd/gsd-core",
+   "nome_curto": "Construa seu projeto em fases com o agente",
    "midia": "assets/midia/biblioteca/open-gsd-gsd-core.webp",
    "midia_640": "assets/midia/biblioteca/open-gsd-gsd-core-640.webp",
    "acao": {
@@ -6412,7 +6412,7 @@
    ],
    "como_a_comunidade_usa": "Pedir a tela de uma loja ou de um SaaS e receber com o visual certo para aquele tipo de produto.",
    "slug": "nextlevelbuilder-ui-ux-pro-max-skill",
-   "nome_curto": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "nome_curto": "Gere o visual completo do seu produto com a IA",
    "midia": "assets/midia/biblioteca/nextlevelbuilder-ui-ux-pro-max-skill.webp",
    "midia_640": "assets/midia/biblioteca/nextlevelbuilder-ui-ux-pro-max-skill-640.webp",
    "acao": {
@@ -6475,7 +6475,7 @@
    ],
    "como_a_comunidade_usa": "Rodar /impeccable critique no seu site e aplicar as correções.",
    "slug": "pbakaus-impeccable",
-   "nome_curto": "pbakaus/impeccable",
+   "nome_curto": "Peça ao agente para criticar e melhorar suas telas",
    "midia": "assets/midia/biblioteca/pbakaus-impeccable.webp",
    "midia_640": "assets/midia/biblioteca/pbakaus-impeccable-640.webp",
    "acao": {
@@ -6543,7 +6543,7 @@
    ],
    "como_a_comunidade_usa": "Explicar como o seu app ou o seu processo funciona com um diagrama.",
    "slug": "tt-a1i-archify",
-   "nome_curto": "tt-a1i/archify",
+   "nome_curto": "Transforme uma ideia num diagrama interativo",
    "midia": "assets/midia/biblioteca/tt-a1i-archify.webp",
    "midia_640": "assets/midia/biblioteca/tt-a1i-archify-640.webp",
    "acao": {
@@ -6609,7 +6609,7 @@
    ],
    "como_a_comunidade_usa": "Pedir \"faça um diagrama do meu processo de vendas\" e receber pronto, com a cara da sua marca.",
    "slug": "cathrynlavery-diagram-design",
-   "nome_curto": "cathrynlavery/diagram-design",
+   "nome_curto": "Desenhe diagramas com as cores da sua marca",
    "midia": "assets/midia/biblioteca/cathrynlavery-diagram-design.webp",
    "midia_640": "assets/midia/biblioteca/cathrynlavery-diagram-design-640.webp",
    "acao": {
@@ -6677,7 +6677,7 @@
    ],
    "como_a_comunidade_usa": "Entender como um app que você admira faz algo e criar o seu igual.",
    "slug": "morluto-rea",
-   "nome_curto": "morluto/rea",
+   "nome_curto": "Descubra como outro app funciona e copie a função",
    "midia": "assets/midia/biblioteca/morluto-rea.webp",
    "midia_640": "assets/midia/biblioteca/morluto-rea-640.webp",
    "acao": {
@@ -6745,7 +6745,7 @@
    ],
    "como_a_comunidade_usa": "Gastar menos tokens e achar respostas rápido em projetos e pastas grandes.",
    "slug": "graphify-labs-graphify",
-   "nome_curto": "Graphify-Labs/graphify",
+   "nome_curto": "Transforme seus arquivos num mapa que o agente consulta",
    "midia": "assets/midia/biblioteca/graphify-labs-graphify.webp",
    "midia_640": "assets/midia/biblioteca/graphify-labs-graphify-640.webp",
    "acao": {
@@ -6813,7 +6813,7 @@
    ],
    "como_a_comunidade_usa": "Pedir ao Claude um resumo do que estão falando de um tema no X e no YouTube.",
    "slug": "panniantong-agent-reach",
-   "nome_curto": "Panniantong/Agent-Reach",
+   "nome_curto": "Faça o agente ler X, Reddit e YouTube sem pagar",
    "midia": "assets/midia/biblioteca/panniantong-agent-reach.webp",
    "midia_640": "assets/midia/biblioteca/panniantong-agent-reach-640.webp",
    "acao": {
@@ -6878,7 +6878,7 @@
    ],
    "como_a_comunidade_usa": "Colar uma vaga e receber se ela combina com você e o currículo ajustado.",
    "slug": "career-ops-hq-career-ops",
-   "nome_curto": "career-ops-hq/career-ops",
+   "nome_curto": "Ache vagas e adapte seu currículo para cada uma",
    "midia": "assets/midia/biblioteca/career-ops-hq-career-ops.webp",
    "midia_640": "assets/midia/biblioteca/career-ops-hq-career-ops-640.webp",
    "acao": {
@@ -6946,7 +6946,7 @@
    ],
    "como_a_comunidade_usa": "Fazer o limite do seu plano de IA render mais.",
    "slug": "headroomlabs-ai-headroom",
-   "nome_curto": "headroomlabs-ai/headroom",
+   "nome_curto": "Faça o agente de IA gastar até 57% menos",
    "midia": "assets/midia/biblioteca/headroomlabs-ai-headroom.webp",
    "midia_640": "assets/midia/biblioteca/headroomlabs-ai-headroom-640.webp",
    "acao": {
@@ -7014,7 +7014,7 @@
    ],
    "como_a_comunidade_usa": "Descobrir o que está bombando no seu nicho antes de criar conteúdo.",
    "slug": "mvanhorn-last30days-skill",
-   "nome_curto": "mvanhorn/last30days-skill",
+   "nome_curto": "Descubra o que bombou num tema nos últimos 30 dias",
    "midia": "assets/midia/biblioteca/mvanhorn-last30days-skill.webp",
    "midia_640": "assets/midia/biblioteca/mvanhorn-last30days-skill-640.webp",
    "acao": {
@@ -7070,7 +7070,7 @@
    ],
    "como_a_comunidade_usa": "Instalar as skills de documentos e pedir ao Claude a planilha ou o slide pronto.",
    "slug": "anthropics-skills",
-   "nome_curto": "anthropics/skills",
+   "nome_curto": "Faça o Claude criar Word, Excel, PowerPoint e PDF",
    "midia": "assets/midia/biblioteca/anthropics-skills.webp",
    "midia_640": "assets/midia/biblioteca/anthropics-skills-640.webp",
    "acao": {
@@ -7135,7 +7135,7 @@
    ],
    "como_a_comunidade_usa": "Descrever o vídeo para o Claude e receber o MP4 renderizado.",
    "slug": "heygen-com-hyperframes",
-   "nome_curto": "heygen-com/hyperframes",
+   "nome_curto": "Faça o agente transformar animações em vídeo MP4",
    "midia": "assets/midia/biblioteca/heygen-com-hyperframes.webp",
    "midia_640": "assets/midia/biblioteca/heygen-com-hyperframes-640.webp",
    "acao": {
@@ -7203,7 +7203,7 @@
    ],
    "como_a_comunidade_usa": "Pedir \"faça um vídeo explicativo de 60 segundos sobre...\" e receber o vídeo pronto.",
    "slug": "openmontageinc-openmontage",
-   "nome_curto": "OpenMontageInc/OpenMontage",
+   "nome_curto": "Produza um vídeo completo a partir de um pedido",
    "midia": "assets/midia/biblioteca/openmontageinc-openmontage.webp",
    "midia_640": "assets/midia/biblioteca/openmontageinc-openmontage-640.webp",
    "acao": {
@@ -7271,7 +7271,7 @@
    ],
    "como_a_comunidade_usa": "Transformar um relatório ou uma proposta em slides prontos.",
    "slug": "hugohe3-ppt-master",
-   "nome_curto": "hugohe3/ppt-master",
+   "nome_curto": "Gere apresentações de PowerPoint editáveis",
    "midia": "assets/midia/biblioteca/hugohe3-ppt-master.webp",
    "midia_640": "assets/midia/biblioteca/hugohe3-ppt-master-640.webp",
    "acao": {
@@ -7339,7 +7339,7 @@
    ],
    "como_a_comunidade_usa": "Revisar posts e e-mails escritos com IA antes de publicar.",
    "slug": "blader-humanizer",
-   "nome_curto": "blader/humanizer",
+   "nome_curto": "Tire a cara de IA dos seus textos",
    "midia": "assets/midia/biblioteca/blader-humanizer.webp",
    "midia_640": "assets/midia/biblioteca/blader-humanizer-640.webp",
    "acao": {
@@ -7407,7 +7407,7 @@
    ],
    "como_a_comunidade_usa": "Pedir ao Claude a copy da sua página ou a análise do que trava a venda.",
    "slug": "coreyhaines31-marketingskills",
-   "nome_curto": "coreyhaines31/marketingskills",
+   "nome_curto": "Faça o Claude escrever copy, anúncios e e-mails",
    "midia": "assets/midia/biblioteca/coreyhaines31-marketingskills.webp",
    "midia_640": "assets/midia/biblioteca/coreyhaines31-marketingskills-640.webp",
    "acao": {
@@ -7473,7 +7473,7 @@
    ],
    "como_a_comunidade_usa": "Instalar pelo setup guiado e ter o Claude Code configurado de ponta a ponta.",
    "slug": "affaan-m-ecc",
-   "nome_curto": "affaan-m/ECC",
+   "nome_curto": "Faça o Claude Code melhorar a cada sessão",
    "midia": "assets/midia/biblioteca/affaan-m-ecc.webp",
    "midia_640": "assets/midia/biblioteca/affaan-m-ecc-640.webp",
    "acao": {
@@ -7530,7 +7530,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Copiar para o seu projeto e reduzir os erros do Claude Code.",
    "slug": "multica-ai-andrej-karpathy-skills",
-   "nome_curto": "multica-ai/andrej-karpathy-skills",
+   "nome_curto": "Dê ao Claude as regras de código do Karpathy",
    "midia": "assets/midia/biblioteca/multica-ai-andrej-karpathy-skills.webp",
    "midia_640": "assets/midia/biblioteca/multica-ai-andrej-karpathy-skills-640.webp",
    "acao": {
@@ -7595,7 +7595,7 @@
    ],
    "como_a_comunidade_usa": "Fazer o limite do Claude Code durar mais.",
    "slug": "juliusbrussee-caveman",
-   "nome_curto": "JuliusBrussee/caveman",
+   "nome_curto": "Faça o agente responder curto e gastar menos",
    "midia": "assets/midia/biblioteca/juliusbrussee-caveman.webp",
    "midia_640": "assets/midia/biblioteca/juliusbrussee-caveman-640.webp",
    "acao": {
@@ -7663,7 +7663,7 @@
    ],
    "como_a_comunidade_usa": "Parar de explicar o projeto de novo toda vez que abre o Claude Code.",
    "slug": "thedotmack-claude-mem",
-   "nome_curto": "thedotmack/claude-mem",
+   "nome_curto": "Faça o Claude lembrar o que fez na sessão anterior",
    "midia": "assets/midia/biblioteca/thedotmack-claude-mem.webp",
    "midia_640": "assets/midia/biblioteca/thedotmack-claude-mem-640.webp",
    "acao": {
@@ -7727,7 +7727,7 @@
    ],
    "como_a_comunidade_usa": "Receber respostas diretas que dá para seguir na hora.",
    "slug": "ayghri-i-have-adhd",
-   "nome_curto": "ayghri/i-have-adhd",
+   "nome_curto": "Faça a IA responder direto, em passos numerados",
    "midia": "assets/midia/biblioteca/ayghri-i-have-adhd.webp",
    "midia_640": "assets/midia/biblioteca/ayghri-i-have-adhd-640.webp",
    "acao": {
@@ -7788,7 +7788,7 @@
    ],
    "como_a_comunidade_usa": "Instalar só a que você precisa, como a de revisão de código, e usar no seu projeto.",
    "slug": "addyosmani-agent-skills",
-   "nome_curto": "addyosmani/agent-skills",
+   "nome_curto": "Leve o agente do plano à publicação com método",
    "midia": "assets/midia/biblioteca/addyosmani-agent-skills.webp",
    "midia_640": "assets/midia/biblioteca/addyosmani-agent-skills-640.webp",
    "acao": {
@@ -7845,7 +7845,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Montar um segundo cérebro: um cofre com as pastas Inbox, Projetos, Áreas, Recursos e Arquivo, um CLAUDE.md dizendo quem você é e o Claude Code rodando dentro da pasta para resumir, ligar e arquivar as notas.",
    "slug": "obsidian",
-   "nome_curto": "Obsidian",
+   "nome_curto": "Organize suas notas no Obsidian com o Claude",
    "midia": "assets/midia/biblioteca/obsidian.webp",
    "midia_640": "assets/midia/biblioteca/obsidian-640.webp",
    "acao": {
@@ -7892,7 +7892,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Ligar ao Claude como conector e pedir os 3 formatos que você deve gravar esta semana, com posts reais de exemplo.",
    "slug": "volume",
-   "nome_curto": "Volume",
+   "nome_curto": "Descubra quais formatos estão viralizando no seu nicho",
    "midia": "assets/midia/biblioteca/volume.webp",
    "midia_640": "assets/midia/biblioteca/volume-640.webp",
    "acao": {
@@ -7939,7 +7939,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Fazer vídeos de UGC para o seu produto só com planos grátis.",
    "slug": "kit-gratis-de-ugc-com-ia",
-   "nome_curto": "Kit grátis de UGC com IA",
+   "nome_curto": "Crie vídeos de UGC com IA de graça",
    "midia": "assets/midia/biblioteca/kit-gratis-de-ugc-com-ia.webp",
    "midia_640": "assets/midia/biblioteca/kit-gratis-de-ugc-com-ia-640.webp",
    "acao": {
@@ -7986,7 +7986,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Gerar locução para vídeos e a voz de um agente que atende telefone.",
    "slug": "fish-audio",
-   "nome_curto": "Fish Audio",
+   "nome_curto": "Transforme texto em fala com vozes prontas",
    "midia": "assets/midia/biblioteca/fish-audio.webp",
    "midia_640": "assets/midia/biblioteca/fish-audio-640.webp",
    "acao": {
@@ -8033,7 +8033,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Deixar agentes, bots e automações rodando 24 horas sem pagar servidor. O cadastro pede um cartão de crédito físico.",
    "slug": "vps-gratis-na-oracle",
-   "nome_curto": "VPS grátis na Oracle",
+   "nome_curto": "Tenha um servidor grátis ligado 24 horas na Oracle",
    "midia": "assets/midia/biblioteca/vps-gratis-na-oracle.webp",
    "midia_640": "assets/midia/biblioteca/vps-gratis-na-oracle-640.webp",
    "acao": {
@@ -8080,7 +8080,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Montar agentes com muitas integrações sem estourar o contexto nem a conta.",
    "slug": "code-mode-para-mcp",
-   "nome_curto": "Code mode para MCP",
+   "nome_curto": "Gaste menos com as ferramentas do agente",
    "midia": "assets/midia/biblioteca/code-mode-para-mcp.webp",
    "midia_640": "assets/midia/biblioteca/code-mode-para-mcp-640.webp",
    "acao": {
@@ -8127,7 +8127,7 @@
    "topics": [],
    "como_a_comunidade_usa": "Transformar as regras do seu CLAUDE.md em checagens que o agente não pula: bloquear comando perigoso, formatar o código e só dar a tarefa por pronta com os testes passando.",
    "slug": "hooks-do-claude-code",
-   "nome_curto": "Hooks do Claude Code",
+   "nome_curto": "Rode comandos automáticos no Claude Code",
    "midia": "assets/midia/biblioteca/hooks-do-claude-code.webp",
    "midia_640": "assets/midia/biblioteca/hooks-do-claude-code-640.webp",
    "acao": {

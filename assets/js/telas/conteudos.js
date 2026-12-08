@@ -1,8 +1,8 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612081722';
-import * as C from '../conta.js?v=202612081722';
-import * as D from '../dados.js?v=202612081722';
-import * as F from './forbia.js?v=202612081722';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612081926';
+import * as C from '../conta.js?v=202612081926';
+import * as D from '../dados.js?v=202612081926';
+import * as F from './forbia.js?v=202612081926';
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
 
@@ -46,15 +46,12 @@ const nada = () => `<div class="card vazio" id="nada" hidden>${ic('search', 'g')
 // ---------- Projetos prontos ----------
 export async function projetos() {
   const p = await D.projetos();
-  const niveisP = ['Aprendiz', 'Praticante', 'Profissional'].filter((nv) => p.itens.some((x) => x.nivel === nv));
   return {
     titulo: p.titulo,
     html: `<header class="cab"><h1>${esc(p.titulo)}</h1><p>${esc(p.linha)}</p></header>
-      ${filtrosHTML('Filtrar por nível', niveisP, (f) => (f === 'Todos' ? p.itens.length : p.itens.filter((x) => x.nivel === f).length))}
-      <div class="grade">${p.itens.map((x) => `<div data-grupo="${esc(x.nivel)}">${F.card({
+      <div class="grade">${p.itens.map((x) => `<div>${F.card({
         href: `#/projetos/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.linha,
-        meta: [F.metaItem('gauge', x.nivel)], pe: 'Ver', feito: C.feito('projeto', x.slug), salvar: { tipo: 'projeto', ref: x.slug } })}</div>`).join('')}</div>${nada()}`,
-    montar: (el) => ligarFiltros(el),
+        pe: 'Ver', feito: C.feito('projeto', x.slug), salvar: { tipo: 'projeto', ref: x.slug } })}</div>`).join('')}</div>`,
   };
 }
 
@@ -76,7 +73,7 @@ export async function projeto(slug) {
     titulo: p.titulo,
     html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite('projeto', p.slug, fechado)}
       ${F.capa({ voltarHTML: F.voltar('#/projetos', 'Projetos prontos'), titulo: p.titulo, objetivo: p.o_que_faz, midia,
-        meta: [F.metaItem('gauge', p.nivel), C.feito('projeto', p.slug) ? F.metaItem('circle-check', 'Você já usou') : ''],
+        meta: [C.feito('projeto', p.slug) ? F.metaItem('circle-check', 'Você já usou') : ''],
         acoes: `${acaoLimao}${p.acao.filter((a) => a.tipo === 'link' && !F.ehGithub(a)).map((a) => F.botaoAcao(a)).join('')}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       ${m0?.legenda ? `<p class="legenda">${esc(m0.legenda)}</p>` : ''}
       <div class="indice-movel"></div>
@@ -102,15 +99,12 @@ export async function projeto(slug) {
 // ---------- Guias ----------
 export async function guias() {
   const g = await D.guias();
-  const niveis = ['Aprendiz', 'Praticante', 'Profissional'].filter((x) => g.guias.some((y) => y.nivel === x));
   return {
     titulo: g.titulo,
     html: `<header class="cab"><h1>${esc(g.titulo)}</h1><p>${esc(g.linha)}</p></header>
-      ${filtrosHTML('Filtrar por nível', niveis, (f) => (f === 'Todos' ? g.guias.length : g.guias.filter((x) => x.nivel === f).length))}
-      <div class="grade">${g.guias.map((x) => `<div data-grupo="${esc(x.nivel)}">${F.card({
+      <div class="grade">${g.guias.map((x) => `<div>${F.card({
         href: `#/guias/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.ganho,
-        meta: [F.metaItem('gauge', x.nivel)], pe: 'Abrir', feito: C.feito('guia', x.slug), salvar: { tipo: 'guia', ref: x.slug } })}</div>`).join('')}</div>${nada()}`,
-    montar: (el) => ligarFiltros(el),
+        pe: 'Abrir', feito: C.feito('guia', x.slug), salvar: { tipo: 'guia', ref: x.slug } })}</div>`).join('')}</div>`,
   };
 }
 
@@ -136,7 +130,7 @@ export async function guia(slug) {
     titulo: g.titulo,
     html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite('guia', g.slug, fechado)}
       ${F.capa({ voltarHTML: pai ? F.voltar(`#/jornada/${pai.id}`, 'Jornada') : F.voltar('#/biblioteca', 'Biblioteca'), titulo: g.titulo, objetivo: g.objetivo, midia: img(g.capa, g.capa_640, g.titulo, { eager: true }),
-        meta: [F.metaItem('gauge', g.nivel), C.feito('guia', g.slug) ? F.metaItem('circle-check', 'Concluído') : ''],
+        meta: [C.feito('guia', g.slug) ? F.metaItem('circle-check', 'Concluído') : ''],
         acoes: `${pp && !fechado ? `<button class="btn" data-copiar="${esc(pp)}">${ic('copy')}${esc(g.acao?.rotulo || 'Copiar')}</button>` : ''}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       ${g.primeiro_resultado ? `<p class="card pad" style="margin-top:16px">${ic('flag', 'p')} <b>Primeiro resultado:</b> ${esc(g.primeiro_resultado)}</p>` : ''}
       <div class="indice-movel"></div>
@@ -165,7 +159,7 @@ export async function biblioteca() {
       ${filtrosHTML('Categoria', cats, (f) => (f === 'Todos' ? b.itens.length : b.categorias[f] || 0))}
       <div class="grade">${b.itens.map((x) => `<div data-grupo="${esc(x.categoria)}">${F.card({
         href: x.href || `#/biblioteca/${x.slug}`, capa: x.midia, capa640: x.midia_640, titulo: x.nome_curto || x.nome, linha: x.o_que_e,
-        meta: [F.metaItem('gauge', x.nivel), F.metaItem('layout-grid', x.categoria)], pe: 'Ver', salvar: { tipo: 'ferramenta', ref: x.slug } })}</div>`).join('')}</div>${nada()}`,
+        meta: [F.metaItem('layout-grid', x.categoria)], pe: 'Ver', salvar: { tipo: 'ferramenta', ref: x.slug } })}</div>`).join('')}</div>${nada()}`,
     montar: (el) => ligarFiltros(el),
   };
 }
@@ -190,7 +184,7 @@ export async function ferramenta(slug) {
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/biblioteca', 'Biblioteca'), titulo: f.nome_curto || f.nome, objetivo: f.o_que_e,
         midia: img(f.midia, f.midia_640, `Print de ${f.nome}`, { eager: true }),
-        meta: [F.metaItem('gauge', f.nivel), F.metaItem('layout-grid', f.categoria)],
+        meta: [F.metaItem('layout-grid', f.categoria)],
         acoes: `<button class="btn acao" data-copiar="#${idp}">${ic('copy')}Copiar</button>${botoes.filter((a) => !F.ehGithub(a)).map((a) => F.botaoAcao(a)).join('')}` })}
       <div class="indice-movel"></div>
       ${F.bloco('faz_por_voce', `<p><b>Como a comunidade usa:</b> ${esc(f.como_a_comunidade_usa)}</p>`, 'O que faz')}
