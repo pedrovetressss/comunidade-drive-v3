@@ -3186,6 +3186,10 @@
      "titulo": "App nas lojas",
      "pro": true,
      "pro_motivo": "Pro: app na loja é o resultado mais valioso da jornada",
+     "antes": {
+      "href": "#/guias/seguranca-do-app",
+      "titulo": "Deixe seu app seguro antes de publicar"
+     },
      "missoes": [
       {
        "id": "crie-seu-app-2-1",

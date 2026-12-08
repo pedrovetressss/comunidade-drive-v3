@@ -174,7 +174,7 @@ export async function pagina(id) {
         acoes: acoesCapa })}
       ${desenhoIlhas(j)}${bauPendente(j)}
       ${j.curso ? await linhaCertificado(j) : ''}
-      ${F.bloco('passo_a_passo', `<ol class="missoes">${j.ilhas.map((i) => `<li class="ilha-cab"><b>${esc(i.titulo)}</b>${C.ilhaAberta(i) ? '' : ' <span class="selo-premium pequeno">Pro</span>'}${i.linha ? `<small>${esc(i.linha)}</small>` : ''}</li>
+      ${F.bloco('passo_a_passo', `<ol class="missoes">${j.ilhas.map((i) => `${i.antes ? `<li class="missao"><a href="${i.antes.href}"><span class="n">${ic('shield')}</span><span><b>${esc(i.antes.titulo)}</b></span>${ic('chevron-right')}</a></li>` : ''}<li class="ilha-cab"><b>${esc(i.titulo)}</b>${C.ilhaAberta(i) ? '' : ' <span class="selo-premium pequeno">Pro</span>'}${i.linha ? `<small>${esc(i.linha)}</small>` : ''}</li>
         ${i.missoes.map((m) => {
           const f = C.feito('missao', m.id); const pr = prox && m.id === prox.id;
           return `<li class="missao salvavel-linha ${f ? 'feita' : ''} ${pr ? 'proxima' : ''}"><a href="${hrefMissao(j, m)}">

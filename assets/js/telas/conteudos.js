@@ -128,12 +128,14 @@ export async function guia(slug) {
       ${F.comoSaber(p.como_saber)}</div></li>`).join('')}</ol>
     ${F.deuCerto({ tipo: 'guia', ref: g.slug, titulo: g.titulo })}`;
   const rel = await F.relacionados({ biblioteca: g.biblioteca, projetos: g.projetos });
+  // Sem seção "Guias" (planta 1.4): o guia volta para a jornada que o mostra ou para a Biblioteca
+  const pai = (await D.jornadas()).jornadas.find((j) => (j.guias || []).includes(g.slug) || j.ilhas.some((i) => i.antes?.href === `#/guias/${g.slug}`));
   const antes = (g.antes_de_comecar || []).map((a) => `${a.titulo ? `<h3>${esc(a.titulo)}</h3>` : ''}${F.mdTexto(a.md)}`).join('');
   const depois = (g.depois || []).map((a) => `${a.titulo ? `<h3>${esc(a.titulo)}</h3>` : ''}${F.mdTexto(a.md)}`).join('');
   return {
     titulo: g.titulo,
     html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite('guia', g.slug, fechado)}
-      ${F.capa({ voltarHTML: F.voltar('#/guias', 'Guias'), titulo: g.titulo, objetivo: g.objetivo, midia: img(g.capa, g.capa_640, g.titulo, { eager: true }),
+      ${F.capa({ voltarHTML: pai ? F.voltar(`#/jornada/${pai.id}`, 'Jornada') : F.voltar('#/biblioteca', 'Biblioteca'), titulo: g.titulo, objetivo: g.objetivo, midia: img(g.capa, g.capa_640, g.titulo, { eager: true }),
         meta: [F.metaItem('gauge', g.nivel), C.feito('guia', g.slug) ? F.metaItem('circle-check', 'Concluído') : ''],
         acoes: `${pp && !fechado ? `<button class="btn" data-copiar="${esc(pp)}">${ic('copy')}${esc(g.acao?.rotulo || 'Copiar')}</button>` : ''}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       ${g.primeiro_resultado ? `<p class="card pad" style="margin-top:16px">${ic('flag', 'p')} <b>Primeiro resultado:</b> ${esc(g.primeiro_resultado)}</p>` : ''}
