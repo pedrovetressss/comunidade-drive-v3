@@ -1,24 +1,71 @@
 {
- "total": 101,
+ "total": 134,
  "categorias": {
-  "Claude, agentes e MCP": 12,
-  "Programação com IA e Claude Code": 4,
-  "Jarvis e assistentes": 10,
-  "Design system e UI": 21,
-  "Criativos, carrosséis, imagem, vídeo e motion": 16,
-  "LP, funil e marketing": 3,
-  "Automação e workflows": 5,
-  "Memória de longo prazo, RAG e economia de tokens": 9,
-  "APIs, scraping e clonagem de ferramentas": 9,
-  "Jogos": 1,
-  "Conteúdo viral e social": 3,
-  "Utilidades e infra": 5,
-  "Outros": 3
+  "Claude, agentes e MCP": 15,
+  "Programação com IA e Claude Code": 17,
+  "Jarvis e assistentes": 11,
+  "Design system e UI": 24,
+  "Criativos, carrosséis, imagem, vídeo e motion": 21,
+  "LP, funil e marketing": 1,
+  "Automação e workflows": 7,
+  "Memória de longo prazo, RAG e economia de tokens": 15,
+  "APIs, scraping e clonagem de ferramentas": 10,
+  "Jogos": 2,
+  "Conteúdo viral e social": 5,
+  "Utilidades e infra": 6
  },
  "versao": 3,
  "titulo": "Biblioteca",
  "linha": "{n} ferramentas grátis que o Claude instala e usa por você.",
  "itens": [
+  {
+   "tipo": "guia",
+   "slug": "guia-grok-bot",
+   "nome": "Ponha o Grok Bot como secretária do seu WhatsApp",
+   "nome_curto": "Ponha o Grok Bot como secretária do seu WhatsApp",
+   "href": "#/guias/grok-bot",
+   "o_que_e": "Ele lê suas conversas, diz quem espera resposta e só envia o que você aprovar.",
+   "categoria": "Jarvis e assistentes",
+   "nivel": "Praticante",
+   "midia": "assets/midia/capas/guias/grok-bot-arte.webp",
+   "midia_640": "assets/midia/capas/guias/grok-bot-arte-640.webp"
+  },
+  {
+   "tipo": "guia",
+   "slug": "guia-muse",
+   "nome": "Use o Muse grátis para fazer tarefas reais",
+   "nome_curto": "Use o Muse grátis para fazer tarefas reais",
+   "href": "#/guias/muse",
+   "o_que_e": "A IA da Meta pesquisa preço, monta cardápio, cria app, planilha e vídeo, e roda sozinha todo dia.",
+   "categoria": "Jarvis e assistentes",
+   "nivel": "Praticante",
+   "midia": "assets/midia/capas/guias/muse-arte.webp",
+   "midia_640": "assets/midia/capas/guias/muse-arte-640.webp"
+  },
+  {
+   "tipo": "guia",
+   "slug": "guia-nota-fiscal-automatica",
+   "nome": "Emita nota fiscal sozinho a cada venda",
+   "nome_curto": "Emita nota fiscal sozinho a cada venda",
+   "href": "#/guias/nota-fiscal-automatica",
+   "o_que_e": "Cada venda aprovada na Hotmart, Kiwify, Stripe ou no Pix vira NFS-e sem você abrir o portal.",
+   "categoria": "Automação e workflows",
+   "nivel": "Praticante",
+   "midia": "assets/midia/capas/guias/nota-fiscal-automatica-arte.webp",
+   "midia_640": "assets/midia/capas/guias/nota-fiscal-automatica-arte-640.webp"
+  },
+  {
+   "tipo": "guia",
+   "slug": "guia-raspagem-web-para-ia",
+   "nome": "Pegue os preços dos concorrentes numa planilha",
+   "nome_curto": "Pegue os preços dos concorrentes numa planilha",
+   "href": "#/guias/raspagem-web-para-ia",
+   "o_que_e": "O Firecrawl lê o site do concorrente e o seu agente monta a planilha com os preços.",
+   "categoria": "APIs, scraping e clonagem de ferramentas",
+   "nivel": "Praticante",
+   "midia": "assets/midia/capas/guias/raspagem-web-para-ia-arte.webp",
+   "midia_640": "assets/midia/capas/guias/raspagem-web-para-ia-arte-640.webp"
+  },
   {
    "tipo": "repositorio",
    "nome": "NousResearch/hermes-agent",
@@ -1590,53 +1637,6 @@
    ]
   },
   {
-   "tipo": "site github.io",
-   "nome": "open-jarvis.github.io/OpenJarvis",
-   "url": "https://open-jarvis.github.io/OpenJarvis/",
-   "o_que_e": "Site e documentação do OpenJarvis, IA pessoal local.",
-   "categoria": "Jarvis e assistentes",
-   "categoria_id": 3,
-   "nivel": "Praticante",
-   "linguagem": "—",
-   "licenca": "—",
-   "uso_comercial": "—",
-   "estrelas": null,
-   "ultima_atualizacao": null,
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Guia de instalação do OpenJarvis.",
-   "slug": "open-jarvis-github-io-openjarvis",
-   "nome_curto": "OpenJarvis",
-   "midia": "assets/midia/biblioteca/open-jarvis-github-io-openjarvis.webp",
-   "midia_640": "assets/midia/biblioteca/open-jarvis-github-io-openjarvis-640.webp",
-   "acao": {
-    "rotulo": "Abrir o site",
-    "url": "https://open-jarvis.github.io/OpenJarvis/"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Abra https://open-jarvis.github.io/OpenJarvis/ e me ajude a usar para: guia de instalação do OpenJarvis.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra o site",
-     "acao": {
-      "tipo": "link",
-      "url": "https://open-jarvis.github.io/OpenJarvis/"
-     },
-     "como_saber": "O site abre no navegador, sem login."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
-    }
-   ]
-  },
-  {
    "tipo": "repositorio",
    "nome": "VoltAgent/awesome-design-md",
    "url": "https://github.com/VoltAgent/awesome-design-md",
@@ -2802,147 +2802,6 @@
    ]
   },
   {
-   "tipo": "perfil/org",
-   "nome": "github.com/a2ui-project",
-   "url": "https://github.com/a2ui-project",
-   "o_que_e": "Organização do A2UI, framework open source de UI generativa para agentes.",
-   "categoria": "Design system e UI",
-   "categoria_id": 4,
-   "nivel": "Profissional",
-   "linguagem": "—",
-   "licenca": "—",
-   "uso_comercial": "—",
-   "estrelas": null,
-   "ultima_atualizacao": null,
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Ver todos os pacotes do A2UI (SDKs por plataforma).",
-   "slug": "github-com-a2ui-project",
-   "nome_curto": "github.com/a2ui-project",
-   "midia": "assets/midia/biblioteca/github-com-a2ui-project.webp",
-   "midia_640": "assets/midia/biblioteca/github-com-a2ui-project-640.webp",
-   "acao": {
-    "rotulo": "Abrir no GitHub",
-    "url": "https://github.com/a2ui-project"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Abra https://github.com/a2ui-project e me ajude a usar para: ver todos os pacotes do A2UI (SDKs por plataforma).\n1. Liste o que tem ali de mais útil para mim, com um link para cada item.\n2. Escolha o melhor para começar e me guie no primeiro uso, um passo por vez.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra a página",
-     "acao": {
-      "tipo": "link",
-      "url": "https://github.com/a2ui-project"
-     },
-     "como_saber": "A página do GitHub abre com a lista de repositórios ou o código."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Você recebe o item certo para começar e o primeiro passo."
-    }
-   ]
-  },
-  {
-   "tipo": "perfil/org",
-   "nome": "github.com/arwes",
-   "url": "https://github.com/arwes",
-   "o_que_e": "Organização do Arwes, framework de UI futurista estilo sci-fi.",
-   "categoria": "Design system e UI",
-   "categoria_id": 4,
-   "nivel": "Praticante",
-   "linguagem": "—",
-   "licenca": "—",
-   "uso_comercial": "—",
-   "estrelas": null,
-   "ultima_atualizacao": null,
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Ver os pacotes e exemplos do Arwes.",
-   "slug": "github-com-arwes",
-   "nome_curto": "github.com/arwes",
-   "midia": "assets/midia/biblioteca/github-com-arwes.webp",
-   "midia_640": "assets/midia/biblioteca/github-com-arwes-640.webp",
-   "acao": {
-    "rotulo": "Abrir no GitHub",
-    "url": "https://github.com/arwes"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Abra https://github.com/arwes e me ajude a usar para: ver os pacotes e exemplos do Arwes.\n1. Liste o que tem ali de mais útil para mim, com um link para cada item.\n2. Escolha o melhor para começar e me guie no primeiro uso, um passo por vez.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra a página",
-     "acao": {
-      "tipo": "link",
-      "url": "https://github.com/arwes"
-     },
-     "como_saber": "A página do GitHub abre com a lista de repositórios ou o código."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Você recebe o item certo para começar e o primeiro passo."
-    }
-   ]
-  },
-  {
-   "tipo": "site github.io",
-   "nome": "a2ui-project.github.io/a2ui",
-   "url": "https://a2ui-project.github.io/a2ui",
-   "o_que_e": "Documentação oficial do A2UI (UI generativa para agentes).",
-   "categoria": "Design system e UI",
-   "categoria_id": 4,
-   "nivel": "Profissional",
-   "linguagem": "—",
-   "licenca": "—",
-   "uso_comercial": "—",
-   "estrelas": null,
-   "ultima_atualizacao": null,
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Aprender o protocolo A2UI com exemplos.",
-   "slug": "a2ui-project-github-io-a2ui",
-   "nome_curto": "a2ui",
-   "midia": "assets/midia/biblioteca/a2ui-project-github-io-a2ui.webp",
-   "midia_640": "assets/midia/biblioteca/a2ui-project-github-io-a2ui-640.webp",
-   "acao": {
-    "rotulo": "Abrir o site",
-    "url": "https://a2ui-project.github.io/a2ui"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Abra https://a2ui-project.github.io/a2ui e me ajude a usar para: aprender o protocolo A2UI com exemplos.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra o site",
-     "acao": {
-      "tipo": "link",
-      "url": "https://a2ui-project.github.io/a2ui"
-     },
-     "como_saber": "O site abre no navegador, sem login."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
-    }
-   ]
-  },
-  {
    "tipo": "repositorio",
    "nome": "3b1b/manim",
    "url": "https://github.com/3b1b/manim",
@@ -3839,201 +3698,6 @@
    ]
   },
   {
-   "tipo": "site github.io",
-   "nome": "maxwellito.github.io/vivus",
-   "url": "https://maxwellito.github.io/vivus",
-   "o_que_e": "Página de demonstração do Vivus com exemplos de SVG sendo desenhado.",
-   "categoria": "Criativos, carrosséis, imagem, vídeo e motion",
-   "categoria_id": 5,
-   "nivel": "Aprendiz",
-   "linguagem": "—",
-   "licenca": "—",
-   "uso_comercial": "—",
-   "estrelas": null,
-   "ultima_atualizacao": null,
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Ver os efeitos antes de usar.",
-   "slug": "maxwellito-github-io-vivus",
-   "nome_curto": "vivus",
-   "midia": "assets/midia/biblioteca/maxwellito-github-io-vivus.webp",
-   "midia_640": "assets/midia/biblioteca/maxwellito-github-io-vivus-640.webp",
-   "acao": {
-    "rotulo": "Abrir o site",
-    "url": "https://maxwellito.github.io/vivus"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Abra https://maxwellito.github.io/vivus e me ajude a usar para: ver os efeitos antes de usar.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra o site",
-     "acao": {
-      "tipo": "link",
-      "url": "https://maxwellito.github.io/vivus"
-     },
-     "como_saber": "O site abre no navegador, sem login."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
-    }
-   ]
-  },
-  {
-   "tipo": "repositorio",
-   "nome": "pedrovetressss/metododrivev3",
-   "url": "https://github.com/pedrovetressss/metododrivev3",
-   "o_que_e": "Código-fonte da LP do Método DRIVE, a referência oficial da identidade visual desta comunidade.",
-   "categoria": "LP, funil e marketing",
-   "categoria_id": 6,
-   "nivel": "Aprendiz",
-   "linguagem": "HTML",
-   "licenca": "Própria",
-   "uso_comercial": "sim",
-   "estrelas": 0,
-   "ultima_atualizacao": "2026-12-06",
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Estudar a estrutura de uma LP que converte e reaproveitar o design system DRIVE.",
-   "slug": "pedrovetressss-metododrivev3",
-   "nome_curto": "pedrovetressss/metododrivev3",
-   "midia": "assets/midia/biblioteca/pedrovetressss-metododrivev3.webp",
-   "midia_640": "assets/midia/biblioteca/pedrovetressss-metododrivev3-640.webp",
-   "acao": {
-    "rotulo": "Abrir no GitHub",
-    "url": "https://github.com/pedrovetressss/metododrivev3"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Quero usar o pedrovetressss/metododrivev3 (https://github.com/pedrovetressss/metododrivev3). O que ele é: código-fonte da LP do Método DRIVE, a referência oficial da identidade visual desta comunidade. Como a comunidade usa: estudar a estrutura de uma LP que converte e reaproveitar o design system DRIVE.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use numa página minha e me diga o que mudar primeiro para vender mais.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra o repositório",
-     "acao": {
-      "tipo": "link",
-      "url": "https://github.com/pedrovetressss/metododrivev3"
-     },
-     "como_saber": "A página do GitHub abre e o README fala de: código-fonte da LP do Método DRIVE, a referência oficial da identidade visual desta comunidade."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude Code",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
-    },
-    {
-     "n": 3,
-     "titulo": "Faça o primeiro uso de verdade",
-     "acao": null,
-     "texto": "Use numa página minha e me diga o que mudar primeiro para vender mais.",
-     "como_saber": "Você recebe a página ou a análise com a primeira mudança a fazer."
-    }
-   ]
-  },
-  {
-   "tipo": "site github.io",
-   "nome": "pedrovetressss.github.io/metododrivev3",
-   "url": "https://pedrovetressss.github.io/metododrivev3",
-   "o_que_e": "LP publicada do Método DRIVE, a vitrine da identidade visual da comunidade.",
-   "categoria": "LP, funil e marketing",
-   "categoria_id": 6,
-   "nivel": "Aprendiz",
-   "linguagem": "—",
-   "licenca": "—",
-   "uso_comercial": "—",
-   "estrelas": null,
-   "ultima_atualizacao": null,
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Referência de LP que converte.",
-   "slug": "pedrovetressss-github-io-metododrivev3",
-   "nome_curto": "metododrivev3",
-   "midia": "assets/midia/biblioteca/pedrovetressss-github-io-metododrivev3.webp",
-   "midia_640": "assets/midia/biblioteca/pedrovetressss-github-io-metododrivev3-640.webp",
-   "acao": {
-    "rotulo": "Abrir o site",
-    "url": "https://pedrovetressss.github.io/metododrivev3"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Abra https://pedrovetressss.github.io/metododrivev3 e me ajude a usar para: referência de LP que converte.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra o site",
-     "acao": {
-      "tipo": "link",
-      "url": "https://pedrovetressss.github.io/metododrivev3"
-     },
-     "como_saber": "O site abre no navegador, sem login."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
-    }
-   ]
-  },
-  {
-   "tipo": "site github.io",
-   "nome": "pedrovetressss.github.io/2p-assessoria",
-   "url": "https://pedrovetressss.github.io/2p-assessoria",
-   "o_que_e": "Site da assessoria de marketing e vendas para fundadores, a mesma do Diagnóstico gratuito.",
-   "categoria": "LP, funil e marketing",
-   "categoria_id": 6,
-   "nivel": "Aprendiz",
-   "linguagem": "—",
-   "licenca": "—",
-   "uso_comercial": "—",
-   "estrelas": null,
-   "ultima_atualizacao": null,
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Exemplo de site institucional de assessoria.",
-   "slug": "pedrovetressss-github-io-2p-assessoria",
-   "nome_curto": "2p-assessoria",
-   "midia": "assets/midia/biblioteca/pedrovetressss-github-io-2p-assessoria.webp",
-   "midia_640": "assets/midia/biblioteca/pedrovetressss-github-io-2p-assessoria-640.webp",
-   "acao": {
-    "rotulo": "Abrir o site",
-    "url": "https://pedrovetressss.github.io/2p-assessoria"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Abra https://pedrovetressss.github.io/2p-assessoria e me ajude a usar para: exemplo de site institucional de assessoria.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra o site",
-     "acao": {
-      "tipo": "link",
-      "url": "https://pedrovetressss.github.io/2p-assessoria"
-     },
-     "como_saber": "O site abre no navegador, sem login."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
-    }
-   ]
-  },
-  {
    "tipo": "repositorio",
    "nome": "paperclipai/paperclip",
    "url": "https://github.com/paperclipai/paperclip",
@@ -4682,60 +4346,6 @@
   },
   {
    "tipo": "repositorio",
-   "nome": "ChrisCompton/omniroute",
-   "url": "https://github.com/ChrisCompton/omniroute",
-   "o_que_e": "Gateway de IA multi-provedor com endpoint compatível com OpenAI, balanceamento, retentativas e limites de uso.",
-   "categoria": "Memória de longo prazo, RAG e economia de tokens",
-   "categoria_id": 8,
-   "nivel": "Praticante",
-   "linguagem": "TypeScript",
-   "licenca": "MIT",
-   "uso_comercial": "sim",
-   "estrelas": 1408,
-   "ultima_atualizacao": "2026-04-11",
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Controlar custo e quedas de provedores de IA num só lugar.",
-   "slug": "chriscompton-omniroute",
-   "nome_curto": "ChrisCompton/omniroute",
-   "midia": "assets/midia/biblioteca/chriscompton-omniroute.webp",
-   "midia_640": "assets/midia/biblioteca/chriscompton-omniroute-640.webp",
-   "acao": {
-    "rotulo": "Abrir no GitHub",
-    "url": "https://github.com/ChrisCompton/omniroute"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Quero usar o ChrisCompton/omniroute (https://github.com/ChrisCompton/omniroute). O que ele é: gateway de IA multi-provedor com endpoint compatível com OpenAI, balanceamento, retentativas e limites de uso. Como a comunidade usa: controlar custo e quedas de provedores de IA num só lugar.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra o repositório",
-     "acao": {
-      "tipo": "link",
-      "url": "https://github.com/ChrisCompton/omniroute"
-     },
-     "como_saber": "A página do GitHub abre e o README fala de: gateway de IA multi-provedor com endpoint compatível com OpenAI, balanceamento, retentativas e limites de uso."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude Code",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
-    },
-    {
-     "n": 3,
-     "titulo": "Faça o primeiro uso de verdade",
-     "acao": null,
-     "texto": "Carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.",
-     "como_saber": "A resposta cita o documento certo."
-    }
-   ]
-  },
-  {
-   "tipo": "repositorio",
    "nome": "itechmeat/open-second-brain",
    "url": "https://github.com/itechmeat/open-second-brain",
    "o_que_e": "Memória local para o Hermes Agent guardada no Obsidian, que transforma correções repetidas em preferências confirmadas.",
@@ -5146,274 +4756,6 @@
   },
   {
    "tipo": "repositorio",
-   "nome": "machina-sports/sports-skills",
-   "url": "https://github.com/machina-sports/sports-skills",
-   "o_que_e": "Skills open source com dados esportivos ao vivo (futebol, F1) e mercados de previsão, sem chave de API.",
-   "categoria": "APIs, scraping e clonagem de ferramentas",
-   "categoria_id": 9,
-   "nivel": "Praticante",
-   "linguagem": "Python",
-   "licenca": "MIT",
-   "uso_comercial": "sim",
-   "estrelas": 276,
-   "ultima_atualizacao": "2026-12-04",
-   "arquivado": false,
-   "homepage": "https://sports-skills.sh",
-   "topics": [
-    "gemini-cli-extension"
-   ],
-   "como_a_comunidade_usa": "Criar conteúdo esportivo e bots de dados sem pagar API.",
-   "slug": "machina-sports-sports-skills",
-   "nome_curto": "machina-sports/sports-skills",
-   "midia": "assets/midia/biblioteca/machina-sports-sports-skills.webp",
-   "midia_640": "assets/midia/biblioteca/machina-sports-sports-skills-640.webp",
-   "acao": {
-    "rotulo": "Abrir no GitHub",
-    "url": "https://github.com/machina-sports/sports-skills"
-   },
-   "acao_2": {
-    "rotulo": "Abrir o site",
-    "url": "https://sports-skills.sh"
-   },
-   "prompt_primeiro_uso": "Quero usar o machina-sports/sports-skills (https://github.com/machina-sports/sports-skills). O que ele é: skills open source com dados esportivos ao vivo (futebol, F1) e mercados de previsão, sem chave de API. Como a comunidade usa: criar conteúdo esportivo e bots de dados sem pagar API.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra o repositório",
-     "acao": {
-      "tipo": "link",
-      "url": "https://github.com/machina-sports/sports-skills"
-     },
-     "como_saber": "A página do GitHub abre e o README fala de: skills open source com dados esportivos ao vivo (futebol, F1) e mercados de previsão, sem chave de API."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude Code",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
-    },
-    {
-     "n": 3,
-     "titulo": "Faça o primeiro uso de verdade",
-     "acao": null,
-     "texto": "Colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.",
-     "como_saber": "O CSV abre com as colunas certas e sem linhas quebradas."
-    }
-   ]
-  },
-  {
-   "tipo": "repositorio",
-   "nome": "JoseArroyave/football-logos",
-   "url": "https://github.com/JoseArroyave/football-logos",
-   "o_que_e": "Mais de 4.700 escudos de times de futebol em SVG, organizados por país.",
-   "categoria": "APIs, scraping e clonagem de ferramentas",
-   "categoria_id": 9,
-   "nivel": "Aprendiz",
-   "linguagem": "—",
-   "licenca": "MIT",
-   "uso_comercial": "sim",
-   "estrelas": 12,
-   "ultima_atualizacao": "2026-10-22",
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Criativos e apps de futebol (atenção: escudos são marcas dos clubes).",
-   "slug": "josearroyave-football-logos",
-   "nome_curto": "JoseArroyave/football-logos",
-   "midia": "assets/midia/biblioteca/josearroyave-football-logos.webp",
-   "midia_640": "assets/midia/biblioteca/josearroyave-football-logos-640.webp",
-   "acao": {
-    "rotulo": "Abrir no GitHub",
-    "url": "https://github.com/JoseArroyave/football-logos"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Quero usar o JoseArroyave/football-logos (https://github.com/JoseArroyave/football-logos). O que ele é: mais de 4.700 escudos de times de futebol em SVG, organizados por país. Como a comunidade usa: criativos e apps de futebol (atenção: escudos são marcas dos clubes).\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra o repositório",
-     "acao": {
-      "tipo": "link",
-      "url": "https://github.com/JoseArroyave/football-logos"
-     },
-     "como_saber": "A página do GitHub abre e o README fala de: mais de 4.700 escudos de times de futebol em SVG, organizados por país."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude Code",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
-    },
-    {
-     "n": 3,
-     "titulo": "Faça o primeiro uso de verdade",
-     "acao": null,
-     "texto": "Colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.",
-     "como_saber": "O CSV abre com as colunas certas e sem linhas quebradas."
-    }
-   ]
-  },
-  {
-   "tipo": "repositorio",
-   "nome": "cyberkillua/mcp-sofascore",
-   "url": "https://github.com/cyberkillua/mcp-sofascore",
-   "o_que_e": "Servidor MCP com dados ao vivo de partidas de futebol do Sofascore para Claude e Cursor.",
-   "categoria": "APIs, scraping e clonagem de ferramentas",
-   "categoria_id": 9,
-   "nivel": "Praticante",
-   "linguagem": "TypeScript",
-   "licenca": "Sem licença",
-   "uso_comercial": "não",
-   "estrelas": 1,
-   "ultima_atualizacao": "2026-02-21",
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Exemplo prático de MCP que puxa dados externos.",
-   "slug": "cyberkillua-mcp-sofascore",
-   "nome_curto": "cyberkillua/mcp-sofascore",
-   "midia": "assets/midia/biblioteca/cyberkillua-mcp-sofascore.webp",
-   "midia_640": "assets/midia/biblioteca/cyberkillua-mcp-sofascore-640.webp",
-   "acao": {
-    "rotulo": "Abrir no GitHub",
-    "url": "https://github.com/cyberkillua/mcp-sofascore"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Quero usar o cyberkillua/mcp-sofascore (https://github.com/cyberkillua/mcp-sofascore). O que ele é: servidor MCP com dados ao vivo de partidas de futebol do Sofascore para Claude e Cursor. Como a comunidade usa: exemplo prático de MCP que puxa dados externos.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra o repositório",
-     "acao": {
-      "tipo": "link",
-      "url": "https://github.com/cyberkillua/mcp-sofascore"
-     },
-     "como_saber": "A página do GitHub abre e o README fala de: servidor MCP com dados ao vivo de partidas de futebol do Sofascore para Claude e Cursor."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude Code",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
-    },
-    {
-     "n": 3,
-     "titulo": "Faça o primeiro uso de verdade",
-     "acao": null,
-     "texto": "Colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.",
-     "como_saber": "O CSV abre com as colunas certas e sem linhas quebradas."
-    }
-   ]
-  },
-  {
-   "tipo": "repositorio",
-   "nome": "TejasQ/sofascore-mcp",
-   "url": "https://github.com/TejasQ/sofascore-mcp",
-   "o_que_e": "App para ChatGPT (MCP-UI) que responde perguntas de futebol com widgets interativos sobre a Copa 2026.",
-   "categoria": "APIs, scraping e clonagem de ferramentas",
-   "categoria_id": 9,
-   "nivel": "Praticante",
-   "linguagem": "TypeScript",
-   "licenca": "Sem licença",
-   "uso_comercial": "não",
-   "estrelas": 1,
-   "ultima_atualizacao": "2026-07-04",
-   "arquivado": false,
-   "homepage": "https://sofascore-mcp.vercel.app",
-   "topics": [],
-   "como_a_comunidade_usa": "Exemplo de MCP com interface visual.",
-   "slug": "tejasq-sofascore-mcp",
-   "nome_curto": "TejasQ/sofascore-mcp",
-   "midia": "assets/midia/biblioteca/tejasq-sofascore-mcp.webp",
-   "midia_640": "assets/midia/biblioteca/tejasq-sofascore-mcp-640.webp",
-   "acao": {
-    "rotulo": "Abrir no GitHub",
-    "url": "https://github.com/TejasQ/sofascore-mcp"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Quero usar o TejasQ/sofascore-mcp (https://github.com/TejasQ/sofascore-mcp). O que ele é: app para ChatGPT (MCP-UI) que responde perguntas de futebol com widgets interativos sobre a Copa 2026. Como a comunidade usa: exemplo de MCP com interface visual.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra o repositório",
-     "acao": {
-      "tipo": "link",
-      "url": "https://github.com/TejasQ/sofascore-mcp"
-     },
-     "como_saber": "A página do GitHub abre e o README fala de: app para ChatGPT (MCP-UI) que responde perguntas de futebol com widgets interativos sobre a Copa 2026."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude Code",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
-    },
-    {
-     "n": 3,
-     "titulo": "Faça o primeiro uso de verdade",
-     "acao": null,
-     "texto": "Colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.",
-     "como_saber": "O CSV abre com as colunas certas e sem linhas quebradas."
-    }
-   ]
-  },
-  {
-   "tipo": "perfil/org",
-   "nome": "github.com/google-gemini",
-   "url": "https://github.com/google-gemini",
-   "o_que_e": "Organização oficial do Google Gemini: CLI, SDKs, exemplos e cookbooks.",
-   "categoria": "APIs, scraping e clonagem de ferramentas",
-   "categoria_id": 9,
-   "nivel": "Praticante",
-   "linguagem": "—",
-   "licenca": "—",
-   "uso_comercial": "—",
-   "estrelas": null,
-   "ultima_atualizacao": null,
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Achar exemplos oficiais para usar o Gemini grátis.",
-   "slug": "github-com-google-gemini",
-   "nome_curto": "github.com/google-gemini",
-   "midia": "assets/midia/biblioteca/github-com-google-gemini.webp",
-   "midia_640": "assets/midia/biblioteca/github-com-google-gemini-640.webp",
-   "acao": {
-    "rotulo": "Abrir no GitHub",
-    "url": "https://github.com/google-gemini"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Abra https://github.com/google-gemini e me ajude a usar para: achar exemplos oficiais para usar o Gemini grátis.\n1. Liste o que tem ali de mais útil para mim, com um link para cada item.\n2. Escolha o melhor para começar e me guie no primeiro uso, um passo por vez.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra a página",
-     "acao": {
-      "tipo": "link",
-      "url": "https://github.com/google-gemini"
-     },
-     "como_saber": "A página do GitHub abre com a lista de repositórios ou o código."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Você recebe o item certo para começar e o primeiro passo."
-    }
-   ]
-  },
-  {
-   "tipo": "repositorio",
    "nome": "iamlukethedev/Claw3D",
    "url": "https://github.com/iamlukethedev/Claw3D",
    "o_que_e": "Motor 3D open source sobre OpenClaw para criar jogos, simulações e apps 3D.",
@@ -5598,53 +4940,6 @@
      "acao": null,
      "texto": "Gere 3 ideias de post para o meu nicho, com o gancho de cada uma.",
      "como_saber": "Você recebe 3 ideias com gancho, prontas para escolher."
-    }
-   ]
-  },
-  {
-   "tipo": "site github.io",
-   "nome": "califa.github.io/swarm-site",
-   "url": "https://califa.github.io/swarm-site",
-   "o_que_e": "Site do Swarm: demonstração de milhares de agentes/cursores orquestrados ao vivo.",
-   "categoria": "Conteúdo viral e social",
-   "categoria_id": 11,
-   "nivel": "Aprendiz",
-   "linguagem": "—",
-   "licenca": "—",
-   "uso_comercial": "—",
-   "estrelas": null,
-   "ultima_atualizacao": null,
-   "arquivado": false,
-   "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Inspiração para vídeos de 'enxame de IA'.",
-   "slug": "califa-github-io-swarm-site",
-   "nome_curto": "swarm-site",
-   "midia": "assets/midia/biblioteca/califa-github-io-swarm-site.webp",
-   "midia_640": "assets/midia/biblioteca/califa-github-io-swarm-site-640.webp",
-   "acao": {
-    "rotulo": "Abrir o site",
-    "url": "https://califa.github.io/swarm-site"
-   },
-   "acao_2": null,
-   "prompt_primeiro_uso": "Abra https://califa.github.io/swarm-site e me ajude a usar para: inspiração para vídeos de 'enxame de IA'.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
-   "passos": [
-    {
-     "n": 1,
-     "titulo": "Abra o site",
-     "acao": {
-      "tipo": "link",
-      "url": "https://califa.github.io/swarm-site"
-     },
-     "como_saber": "O site abre no navegador, sem login."
-    },
-    {
-     "n": 2,
-     "titulo": "Cole o prompt no Claude",
-     "acao": {
-      "tipo": "copiar_prompt"
-     },
-     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
     }
    ]
   },
@@ -5896,102 +5191,1782 @@
    ]
   },
   {
-   "tipo": "gist",
-   "nome": "gist.github.com/yarickprih/3ff259cd38eea2a4b0e462b76a74213d",
-   "url": "https://gist.github.com/yarickprih/3ff259cd38eea2a4b0e462b76a74213d",
-   "o_que_e": "Trecho em Python (Flask) de uma rota de upload de arquivo com validação de formulário e pasta separada por usuário.",
-   "categoria": "Utilidades e infra",
-   "categoria_id": 12,
-   "nivel": "Aprendiz",
+   "tipo": "repositorio",
+   "nome": "soaresfellipe/myagents",
+   "url": "https://github.com/soaresfellipe/myagents",
+   "o_que_e": "Agente líder que divide a programação de cada parte do app entre outros agentes de IA (especificação, código, teste, revisão e segurança) e para antes de publicar para você aprovar.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Profissional",
    "linguagem": "—",
-   "licenca": "—",
-   "uso_comercial": "verificar",
-   "estrelas": null,
-   "ultima_atualizacao": null,
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 4,
+   "ultima_atualizacao": "2026-11-26",
    "arquivado": false,
    "homepage": "",
    "topics": [],
-   "como_a_comunidade_usa": "Modelo de upload seguro para apps simples.",
-   "slug": "gist-github-com-yarickprih-3ff259cd38eea2a4b0e462b76a74213d",
-   "nome_curto": "gist.github.com/yarickprih/3ff259cd38eea2a4b0e462b76a74213d",
-   "midia": "assets/midia/biblioteca/gist-github-com-yarickprih-3ff259cd38eea2a4b0e462b76a74213d.webp",
-   "midia_640": "assets/midia/biblioteca/gist-github-com-yarickprih-3ff259cd38eea2a4b0e462b76a74213d-640.webp",
+   "como_a_comunidade_usa": "Montar um líder técnico de IA que coordena vários modelos no seu projeto.",
+   "slug": "soaresfellipe-myagents",
+   "nome_curto": "soaresfellipe/myagents",
+   "midia": "assets/midia/biblioteca/soaresfellipe-myagents.webp",
+   "midia_640": "assets/midia/biblioteca/soaresfellipe-myagents-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
-    "url": "https://gist.github.com/yarickprih/3ff259cd38eea2a4b0e462b76a74213d"
+    "url": "https://github.com/soaresfellipe/myagents"
    },
    "acao_2": null,
-   "prompt_primeiro_uso": "Abra https://gist.github.com/yarickprih/3ff259cd38eea2a4b0e462b76a74213d e me ajude a usar para: modelo de upload seguro para apps simples.\n1. Liste o que tem ali de mais útil para mim, com um link para cada item.\n2. Escolha o melhor para começar e me guie no primeiro uso, um passo por vez.",
+   "prompt_primeiro_uso": "Quero usar o soaresfellipe/myagents (https://github.com/soaresfellipe/myagents). O que ele é: agente líder que divide a programação de cada parte do app entre outros agentes de IA (especificação, código, teste, revisão e segurança) e para antes de publicar para você aprovar. Como a comunidade usa: montar um líder técnico de IA que coordena vários modelos no seu projeto.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
    "passos": [
     {
      "n": 1,
-     "titulo": "Abra a página",
+     "titulo": "Abra o repositório",
      "acao": {
       "tipo": "link",
-      "url": "https://gist.github.com/yarickprih/3ff259cd38eea2a4b0e462b76a74213d"
+      "url": "https://github.com/soaresfellipe/myagents"
      },
-     "como_saber": "A página do GitHub abre com a lista de repositórios ou o código."
+     "como_saber": "A página do GitHub abre e o README fala de: agente líder que divide a programação de cada parte do app entre outros agentes de IA (especificação, código, teste, revisão e segurança) e para antes de publicar para você aprovar."
     },
     {
      "n": 2,
-     "titulo": "Cole o prompt no Claude",
+     "titulo": "Cole o prompt no Claude Code",
      "acao": {
       "tipo": "copiar_prompt"
      },
-     "como_saber": "Você recebe o item certo para começar e o primeiro passo."
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.",
+     "como_saber": "O Claude Code usa a ferramenta e o projeto roda no navegador."
     }
    ]
   },
   {
    "tipo": "repositorio",
-   "nome": "hummingbot/hummingbot",
-   "url": "https://github.com/hummingbot/hummingbot",
-   "o_que_e": "Software open source para criar bots de trading de alta frequência em cripto.",
-   "categoria": "Outros",
-   "categoria_id": 13,
+   "nome": "ibelick/skills",
+   "url": "https://github.com/ibelick/skills",
+   "o_que_e": "Skills para o agente de IA; a extract-taste copia o estilo visual de um site, imagem ou vídeo (cores, fontes, botões, movimento) num arquivo que o agente reusa.",
+   "categoria": "Design system e UI",
+   "categoria_id": 4,
+   "nivel": "Aprendiz",
+   "linguagem": "Markdown",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 2748,
+   "ultima_atualizacao": "2026-12-04",
+   "arquivado": false,
+   "homepage": "https://ibelick.com/skills",
+   "topics": [
+    "skills"
+   ],
+   "como_a_comunidade_usa": "Mostrar ao Claude um site que você gosta e criar as suas páginas com o mesmo estilo.",
+   "slug": "ibelick-skills",
+   "nome_curto": "ibelick/skills",
+   "midia": "assets/midia/biblioteca/ibelick-skills.webp",
+   "midia_640": "assets/midia/biblioteca/ibelick-skills-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/ibelick/skills"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://ibelick.com/skills"
+   },
+   "prompt_primeiro_uso": "Quero usar o ibelick/skills (https://github.com/ibelick/skills). O que ele é: skills para o agente de IA; a extract-taste copia o estilo visual de um site, imagem ou vídeo (cores, fontes, botões, movimento) num arquivo que o agente reusa. Como a comunidade usa: mostrar ao Claude um site que você gosta e criar as suas páginas com o mesmo estilo.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, aplique numa seção de uma página minha, como a de preços, e abra no navegador.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/ibelick/skills"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: skills para o agente de IA; a extract-taste copia o estilo visual de um site, imagem ou vídeo (cores, fontes, botões, movimento) num arquivo que o agente reusa."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Aplique numa seção de uma página minha, como a de preços, e abra no navegador.",
+     "como_saber": "A página abre no navegador com o visual novo."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "Egonex-AI/Understand-Anything",
+   "url": "https://github.com/Egonex-AI/Understand-Anything",
+   "o_que_e": "Plugin do Claude Code que desenha um mapa clicável de qualquer projeto de código, com explicação simples de cada parte e um chat para perguntar.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Praticante",
+   "linguagem": "TypeScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 95899,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://understand-anything.com/",
+   "topics": [
+    "antigravity-skills",
+    "business-knowledge",
+    "claude-code",
+    "claude-skills",
+    "codebase-analysis",
+    "codex",
+    "codex-skills",
+    "developer-tools-ai-agent",
+    "gemini-cli-skills",
+    "karpathy-llm-wiki"
+   ],
+   "como_a_comunidade_usa": "Entender um projeto que você não escreveu antes de mexer nele.",
+   "slug": "egonex-ai-understand-anything",
+   "nome_curto": "Egonex-AI/Understand-Anything",
+   "midia": "assets/midia/biblioteca/egonex-ai-understand-anything.webp",
+   "midia_640": "assets/midia/biblioteca/egonex-ai-understand-anything-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/Egonex-AI/Understand-Anything"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://understand-anything.com/"
+   },
+   "prompt_primeiro_uso": "Quero usar o Egonex-AI/Understand-Anything (https://github.com/Egonex-AI/Understand-Anything). O que ele é: plugin do Claude Code que desenha um mapa clicável de qualquer projeto de código, com explicação simples de cada parte e um chat para perguntar. Como a comunidade usa: entender um projeto que você não escreveu antes de mexer nele.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/Egonex-AI/Understand-Anything"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: plugin do Claude Code que desenha um mapa clicável de qualquer projeto de código, com explicação simples de cada parte e um chat para perguntar."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.",
+     "como_saber": "O Claude Code usa a ferramenta e o projeto roda no navegador."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "Leonxlnx/taste-skill",
+   "url": "https://github.com/Leonxlnx/taste-skill",
+   "o_que_e": "Skill que faz o agente de IA criar sites com direção de arte e imagens de referência, em vez da página genérica com cara de IA.",
+   "categoria": "Design system e UI",
+   "categoria_id": 4,
+   "nivel": "Aprendiz",
+   "linguagem": "JavaScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 127097,
+   "ultima_atualizacao": "2026-12-04",
+   "arquivado": false,
+   "homepage": "https://tasteskill.dev",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "anti-slop",
+    "claude-code",
+    "codex",
+    "cursor",
+    "design-system",
+    "frontend",
+    "landing-page",
+    "ui-design"
+   ],
+   "como_a_comunidade_usa": "Pedir um site ao Claude e receber uma página com visual de empresa grande.",
+   "slug": "leonxlnx-taste-skill",
+   "nome_curto": "Leonxlnx/taste-skill",
+   "midia": "assets/midia/biblioteca/leonxlnx-taste-skill.webp",
+   "midia_640": "assets/midia/biblioteca/leonxlnx-taste-skill-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/Leonxlnx/taste-skill"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://tasteskill.dev"
+   },
+   "prompt_primeiro_uso": "Quero usar o Leonxlnx/taste-skill (https://github.com/Leonxlnx/taste-skill). O que ele é: skill que faz o agente de IA criar sites com direção de arte e imagens de referência, em vez da página genérica com cara de IA. Como a comunidade usa: pedir um site ao Claude e receber uma página com visual de empresa grande.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, aplique numa seção de uma página minha, como a de preços, e abra no navegador.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/Leonxlnx/taste-skill"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: skill que faz o agente de IA criar sites com direção de arte e imagens de referência, em vez da página genérica com cara de IA."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Aplique numa seção de uma página minha, como a de preços, e abra no navegador.",
+     "como_saber": "A página abre no navegador com o visual novo."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "emilkowalski/skills",
+   "url": "https://github.com/emilkowalski/skills",
+   "o_que_e": "Skills de design do Emil Kowalski que ensinam o agente a fazer animações e detalhes de interface com cara de produto profissional.",
+   "categoria": "Design system e UI",
+   "categoria_id": 4,
+   "nivel": "Praticante",
+   "linguagem": "Markdown",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 63747,
+   "ultima_atualizacao": "2026-12-02",
+   "arquivado": false,
+   "homepage": "https://aiforui.dev/skills",
+   "topics": [
+    "agent-skills",
+    "animation",
+    "claude-code",
+    "codex",
+    "cursor",
+    "design-engineering"
+   ],
+   "como_a_comunidade_usa": "Deixar botões, menus e animações do seu site mais caprichados.",
+   "slug": "emilkowalski-skills",
+   "nome_curto": "emilkowalski/skills",
+   "midia": "assets/midia/biblioteca/emilkowalski-skills.webp",
+   "midia_640": "assets/midia/biblioteca/emilkowalski-skills-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/emilkowalski/skills"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://aiforui.dev/skills"
+   },
+   "prompt_primeiro_uso": "Quero usar o emilkowalski/skills (https://github.com/emilkowalski/skills). O que ele é: skills de design do Emil Kowalski que ensinam o agente a fazer animações e detalhes de interface com cara de produto profissional. Como a comunidade usa: deixar botões, menus e animações do seu site mais caprichados.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, aplique numa seção de uma página minha, como a de preços, e abra no navegador.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/emilkowalski/skills"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: skills de design do Emil Kowalski que ensinam o agente a fazer animações e detalhes de interface com cara de produto profissional."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Aplique numa seção de uma página minha, como a de preços, e abra no navegador.",
+     "como_saber": "A página abre no navegador com o visual novo."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "Alishahryar1/free-claude-code",
+   "url": "https://github.com/Alishahryar1/free-claude-code",
+   "o_que_e": "Programa que liga o Claude Code e outros agentes de código a modelos de IA gratuitos, como DeepSeek, Kimi e os grátis do OpenRouter.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Praticante",
+   "linguagem": "Python",
+   "licenca": "Não identificada",
+   "uso_comercial": "verificar",
+   "estrelas": 78191,
+   "ultima_atualizacao": "2026-12-07",
+   "arquivado": false,
+   "homepage": "",
+   "topics": [],
+   "como_a_comunidade_usa": "Programar com o Claude Code sem pagar assinatura, usando modelos grátis.",
+   "slug": "alishahryar1-free-claude-code",
+   "nome_curto": "Alishahryar1/free-claude-code",
+   "midia": "assets/midia/biblioteca/alishahryar1-free-claude-code.webp",
+   "midia_640": "assets/midia/biblioteca/alishahryar1-free-claude-code-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/Alishahryar1/free-claude-code"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Quero usar o Alishahryar1/free-claude-code (https://github.com/Alishahryar1/free-claude-code). O que ele é: programa que liga o Claude Code e outros agentes de código a modelos de IA gratuitos, como DeepSeek, Kimi e os grátis do OpenRouter. Como a comunidade usa: programar com o Claude Code sem pagar assinatura, usando modelos grátis.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/Alishahryar1/free-claude-code"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: programa que liga o Claude Code e outros agentes de código a modelos de IA gratuitos, como DeepSeek, Kimi e os grátis do OpenRouter."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.",
+     "como_saber": "O Claude Code usa a ferramenta e o projeto roda no navegador."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "VoltAgent/awesome-openclaw-skills",
+   "url": "https://github.com/VoltAgent/awesome-openclaw-skills",
+   "o_que_e": "Lista com mais de 5.400 skills do OpenClaw separadas por categoria, tiradas do registro oficial.",
+   "categoria": "Claude, agentes e MCP",
+   "categoria_id": 1,
+   "nivel": "Aprendiz",
+   "linguagem": "—",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 54166,
+   "ultima_atualizacao": "2026-11-29",
+   "arquivado": false,
+   "homepage": "https://clawskills.sh/",
+   "topics": [
+    "agent-skills",
+    "awesome",
+    "awesome-list",
+    "awesome-lists",
+    "clawd",
+    "clawdbot",
+    "clawdbot-skill",
+    "clawdhub",
+    "moltbot",
+    "moltbot-skills"
+   ],
+   "como_a_comunidade_usa": "Achar uma skill pronta para o seu agente OpenClaw em vez de criar do zero.",
+   "slug": "voltagent-awesome-openclaw-skills",
+   "nome_curto": "VoltAgent/awesome-openclaw-skills",
+   "midia": "assets/midia/biblioteca/voltagent-awesome-openclaw-skills.webp",
+   "midia_640": "assets/midia/biblioteca/voltagent-awesome-openclaw-skills-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/VoltAgent/awesome-openclaw-skills"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://clawskills.sh/"
+   },
+   "prompt_primeiro_uso": "Quero usar o VoltAgent/awesome-openclaw-skills (https://github.com/VoltAgent/awesome-openclaw-skills). O que ele é: lista com mais de 5.400 skills do OpenClaw separadas por categoria, tiradas do registro oficial. Como a comunidade usa: achar uma skill pronta para o seu agente OpenClaw em vez de criar do zero.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/VoltAgent/awesome-openclaw-skills"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: lista com mais de 5.400 skills do OpenClaw separadas por categoria, tiradas do registro oficial."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "phaserjs/skills",
+   "url": "https://github.com/phaserjs/skills",
+   "o_que_e": "Skills oficiais do Phaser que ensinam o Claude Code a usar o Phaser 4, motor grátis de jogos 2D para navegador e celular.",
+   "categoria": "Jogos",
+   "categoria_id": 10,
+   "nivel": "Aprendiz",
+   "linguagem": "JavaScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 0,
+   "ultima_atualizacao": "2026-12-07",
+   "arquivado": false,
+   "homepage": "",
+   "topics": [],
+   "como_a_comunidade_usa": "Instalar com claude plugin marketplace add phaserjs/skills e claude plugin install phaser@phaserjs, criar o projeto com npm create @phaserjs/game@latest e pedir o jogo ao Claude.",
+   "slug": "phaserjs-skills",
+   "nome_curto": "phaserjs/skills",
+   "midia": "assets/midia/biblioteca/phaserjs-skills.webp",
+   "midia_640": "assets/midia/biblioteca/phaserjs-skills-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/phaserjs/skills"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Quero usar o phaserjs/skills (https://github.com/phaserjs/skills). O que ele é: skills oficiais do Phaser que ensinam o Claude Code a usar o Phaser 4, motor grátis de jogos 2D para navegador e celular. Como a comunidade usa: instalar com claude plugin marketplace add phaserjs/skills e claude plugin install phaser@phaserjs, criar o projeto com npm create @phaserjs/game@latest e pedir o jogo ao Claude.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, crie um jogo simples de uma fase e abra no navegador.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/phaserjs/skills"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: skills oficiais do Phaser que ensinam o Claude Code a usar o Phaser 4, motor grátis de jogos 2D para navegador e celular."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Crie um jogo simples de uma fase e abra no navegador.",
+     "como_saber": "O jogo abre no navegador e dá para jogar."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "debpalash/VoiceStudio",
+   "url": "https://github.com/debpalash/VoiceStudio",
+   "o_que_e": "Estúdio de voz com IA que roda no seu computador, sem conta: clona voz, narra texto, dubla vídeo e transcreve, em 646 idiomas.",
+   "categoria": "Criativos, carrosséis, imagem, vídeo e motion",
+   "categoria_id": 5,
+   "nivel": "Aprendiz",
+   "linguagem": "Python",
+   "licenca": "AGPL-3.0",
+   "uso_comercial": "verificar",
+   "estrelas": 124595,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://voicestudio.sh",
+   "topics": [
+    "ai",
+    "audiobook",
+    "cuda",
+    "dubbing",
+    "elevenlabs-alternative",
+    "huggingface",
+    "local-first",
+    "mlx",
+    "omnivoice-studio",
+    "speech-to-text"
+   ],
+   "como_a_comunidade_usa": "Gravar narração para vídeos e anúncios sem pagar o ElevenLabs.",
+   "slug": "debpalash-voicestudio",
+   "nome_curto": "debpalash/VoiceStudio",
+   "midia": "assets/midia/biblioteca/debpalash-voicestudio.webp",
+   "midia_640": "assets/midia/biblioteca/debpalash-voicestudio-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/debpalash/VoiceStudio"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://voicestudio.sh"
+   },
+   "prompt_primeiro_uso": "Quero usar o debpalash/VoiceStudio (https://github.com/debpalash/VoiceStudio). O que ele é: estúdio de voz com IA que roda no seu computador, sem conta: clona voz, narra texto, dubla vídeo e transcreve, em 646 idiomas. Como a comunidade usa: gravar narração para vídeos e anúncios sem pagar o ElevenLabs.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, gere uma peça para o meu negócio, como a capa de um carrossel ou um vídeo de 10 segundos.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/debpalash/VoiceStudio"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: estúdio de voz com IA que roda no seu computador, sem conta: clona voz, narra texto, dubla vídeo e transcreve, em 646 idiomas."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Gere uma peça para o meu negócio, como a capa de um carrossel ou um vídeo de 10 segundos.",
+     "como_saber": "O arquivo de imagem ou vídeo aparece na pasta e abre normal."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "firecrawl/firecrawl",
+   "url": "https://github.com/firecrawl/firecrawl",
+   "o_que_e": "Lê qualquer site, inclusive os que carregam com JavaScript, e devolve o conteúdo limpo para a IA usar.",
+   "categoria": "APIs, scraping e clonagem de ferramentas",
+   "categoria_id": 9,
+   "nivel": "Praticante",
+   "linguagem": "TypeScript",
+   "licenca": "AGPL-3.0",
+   "uso_comercial": "verificar",
+   "estrelas": 218297,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://firecrawl.dev",
+   "topics": [
+    "ai",
+    "ai-agents",
+    "ai-crawler",
+    "ai-scraping",
+    "ai-search",
+    "crawler",
+    "data-extraction",
+    "html-to-markdown",
+    "llm",
+    "markdown"
+   ],
+   "como_a_comunidade_usa": "Puxar preços, textos e listas de sites para uma planilha ou para o seu agente.",
+   "slug": "firecrawl-firecrawl",
+   "nome_curto": "firecrawl/firecrawl",
+   "midia": "assets/midia/biblioteca/firecrawl-firecrawl.webp",
+   "midia_640": "assets/midia/biblioteca/firecrawl-firecrawl-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/firecrawl/firecrawl"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://firecrawl.dev"
+   },
+   "prompt_primeiro_uso": "Quero usar o firecrawl/firecrawl (https://github.com/firecrawl/firecrawl). O que ele é: lê qualquer site, inclusive os que carregam com JavaScript, e devolve o conteúdo limpo para a IA usar. Como a comunidade usa: puxar preços, textos e listas de sites para uma planilha ou para o seu agente.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/firecrawl/firecrawl"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: lê qualquer site, inclusive os que carregam com JavaScript, e devolve o conteúdo limpo para a IA usar."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.",
+     "como_saber": "O CSV abre com as colunas certas e sem linhas quebradas."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "unclecode/crawl4ai",
+   "url": "https://github.com/unclecode/crawl4ai",
+   "o_que_e": "Transforma páginas de sites em texto limpo (markdown) para a IA, rodando no seu computador sem chave de API.",
+   "categoria": "APIs, scraping e clonagem de ferramentas",
+   "categoria_id": 9,
+   "nivel": "Praticante",
+   "linguagem": "Python",
+   "licenca": "Apache-2.0",
+   "uso_comercial": "sim",
+   "estrelas": 88648,
+   "ultima_atualizacao": "2026-11-30",
+   "arquivado": false,
+   "homepage": "https://crawl4ai.com/signin/?ref=github-about",
+   "topics": [
+    "ai",
+    "ai-agents",
+    "crawl4ai-cloud",
+    "crawler",
+    "data-extraction",
+    "llm",
+    "markdown",
+    "mcp",
+    "open-source",
+    "playwright"
+   ],
+   "como_a_comunidade_usa": "Montar uma base de conhecimento com o conteúdo de sites, sem pagar por página.",
+   "slug": "unclecode-crawl4ai",
+   "nome_curto": "unclecode/crawl4ai",
+   "midia": "assets/midia/biblioteca/unclecode-crawl4ai.webp",
+   "midia_640": "assets/midia/biblioteca/unclecode-crawl4ai-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/unclecode/crawl4ai"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://crawl4ai.com/signin/?ref=github-about"
+   },
+   "prompt_primeiro_uso": "Quero usar o unclecode/crawl4ai (https://github.com/unclecode/crawl4ai). O que ele é: transforma páginas de sites em texto limpo (markdown) para a IA, rodando no seu computador sem chave de API. Como a comunidade usa: montar uma base de conhecimento com o conteúdo de sites, sem pagar por página.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/unclecode/crawl4ai"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: transforma páginas de sites em texto limpo (markdown) para a IA, rodando no seu computador sem chave de API."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.",
+     "como_saber": "O CSV abre com as colunas certas e sem linhas quebradas."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "D4Vinci/Scrapling",
+   "url": "https://github.com/D4Vinci/Scrapling",
+   "o_que_e": "Biblioteca Python de raspagem que se ajusta sozinha quando o site muda de layout e passa pelos bloqueios mais comuns.",
+   "categoria": "APIs, scraping e clonagem de ferramentas",
+   "categoria_id": 9,
+   "nivel": "Praticante",
+   "linguagem": "Python",
+   "licenca": "BSD-3-Clause",
+   "uso_comercial": "sim",
+   "estrelas": 108532,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://scrapling.readthedocs.io/en/latest/",
+   "topics": [
+    "ai",
+    "ai-scraping",
+    "automation",
+    "crawler",
+    "crawling",
+    "crawling-python",
+    "data",
+    "data-extraction",
+    "mcp",
+    "mcp-server"
+   ],
+   "como_a_comunidade_usa": "Coletar dados de sites que mudam muito sem o robô quebrar toda semana.",
+   "slug": "d4vinci-scrapling",
+   "nome_curto": "D4Vinci/Scrapling",
+   "midia": "assets/midia/biblioteca/d4vinci-scrapling.webp",
+   "midia_640": "assets/midia/biblioteca/d4vinci-scrapling-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/D4Vinci/Scrapling"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://scrapling.readthedocs.io/en/latest/"
+   },
+   "prompt_primeiro_uso": "Quero usar o D4Vinci/Scrapling (https://github.com/D4Vinci/Scrapling). O que ele é: biblioteca Python de raspagem que se ajusta sozinha quando o site muda de layout e passa pelos bloqueios mais comuns. Como a comunidade usa: coletar dados de sites que mudam muito sem o robô quebrar toda semana.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/D4Vinci/Scrapling"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: biblioteca Python de raspagem que se ajusta sozinha quando o site muda de layout e passa pelos bloqueios mais comuns."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.",
+     "como_saber": "O CSV abre com as colunas certas e sem linhas quebradas."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "microsoft/markitdown",
+   "url": "https://github.com/microsoft/markitdown",
+   "o_que_e": "Converte PDF, Word, Excel, PowerPoint e imagens em texto (markdown) que a IA lê fácil.",
+   "categoria": "Memória de longo prazo, RAG e economia de tokens",
+   "categoria_id": 8,
+   "nivel": "Aprendiz",
+   "linguagem": "Python",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 200400,
+   "ultima_atualizacao": "2026-12-03",
+   "arquivado": false,
+   "homepage": "",
+   "topics": [
+    "autogen",
+    "autogen-extension",
+    "langchain",
+    "markdown",
+    "microsoft-office",
+    "openai",
+    "pdf"
+   ],
+   "como_a_comunidade_usa": "Transformar seus documentos em texto para o Claude ler e responder sobre eles.",
+   "slug": "microsoft-markitdown",
+   "nome_curto": "microsoft/markitdown",
+   "midia": "assets/midia/biblioteca/microsoft-markitdown.webp",
+   "midia_640": "assets/midia/biblioteca/microsoft-markitdown-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/microsoft/markitdown"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Quero usar o microsoft/markitdown (https://github.com/microsoft/markitdown). O que ele é: converte PDF, Word, Excel, PowerPoint e imagens em texto (markdown) que a IA lê fácil. Como a comunidade usa: transformar seus documentos em texto para o Claude ler e responder sobre eles.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/microsoft/markitdown"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: converte PDF, Word, Excel, PowerPoint e imagens em texto (markdown) que a IA lê fácil."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.",
+     "como_saber": "A resposta cita o documento certo."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "mattpocock/skills",
+   "url": "https://github.com/mattpocock/skills",
+   "o_que_e": "Skills do Matt Pocock para o agente programar com método: triagem de tarefas, testes e documentação, pequenas e combináveis.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Praticante",
+   "linguagem": "Shell",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 342757,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://aihero.dev/skills",
+   "topics": [],
+   "como_a_comunidade_usa": "Fazer o Claude Code trabalhar como um programador organizado no seu projeto.",
+   "slug": "mattpocock-skills",
+   "nome_curto": "mattpocock/skills",
+   "midia": "assets/midia/biblioteca/mattpocock-skills.webp",
+   "midia_640": "assets/midia/biblioteca/mattpocock-skills-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/mattpocock/skills"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://aihero.dev/skills"
+   },
+   "prompt_primeiro_uso": "Quero usar o mattpocock/skills (https://github.com/mattpocock/skills). O que ele é: skills do Matt Pocock para o agente programar com método: triagem de tarefas, testes e documentação, pequenas e combináveis. Como a comunidade usa: fazer o Claude Code trabalhar como um programador organizado no seu projeto.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/mattpocock/skills"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: skills do Matt Pocock para o agente programar com método: triagem de tarefas, testes e documentação, pequenas e combináveis."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.",
+     "como_saber": "O Claude Code usa a ferramenta e o projeto roda no navegador."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "obra/superpowers",
+   "url": "https://github.com/obra/superpowers",
+   "o_que_e": "Plugin que faz o agente de código planejar antes de programar e seguir um método de trabalho com testes.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Aprendiz",
+   "linguagem": "Shell",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 334920,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "",
+   "topics": [
+    "ai",
+    "brainstorming",
+    "coding",
+    "obra",
+    "sdlc",
+    "skills",
+    "subagent-driven-development",
+    "superpowers"
+   ],
+   "como_a_comunidade_usa": "Instalar uma vez e o Claude Code passa a planejar, executar e testar cada mudança.",
+   "slug": "obra-superpowers",
+   "nome_curto": "obra/superpowers",
+   "midia": "assets/midia/biblioteca/obra-superpowers.webp",
+   "midia_640": "assets/midia/biblioteca/obra-superpowers-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/obra/superpowers"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Quero usar o obra/superpowers (https://github.com/obra/superpowers). O que ele é: plugin que faz o agente de código planejar antes de programar e seguir um método de trabalho com testes. Como a comunidade usa: instalar uma vez e o Claude Code passa a planejar, executar e testar cada mudança.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/obra/superpowers"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: plugin que faz o agente de código planejar antes de programar e seguir um método de trabalho com testes."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.",
+     "como_saber": "O Claude Code usa a ferramenta e o projeto roda no navegador."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "DietrichGebert/ponytail",
+   "url": "https://github.com/DietrichGebert/ponytail",
+   "o_que_e": "Plugin que faz o agente escrever só o código que a tarefa precisa e reaproveitar o que já existe no projeto.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Aprendiz",
+   "linguagem": "JavaScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 207145,
+   "ultima_atualizacao": "2026-11-22",
+   "arquivado": false,
+   "homepage": "https://ponytail.dev",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "claude",
+    "claude-code",
+    "claude-code-plugin",
+    "cursor-rules",
+    "developer-tools",
+    "llm",
+    "prompt-engineering",
+    "yagni"
+   ],
+   "como_a_comunidade_usa": "Ter código menor e mais fácil de manter nos apps que você cria com IA.",
+   "slug": "dietrichgebert-ponytail",
+   "nome_curto": "DietrichGebert/ponytail",
+   "midia": "assets/midia/biblioteca/dietrichgebert-ponytail.webp",
+   "midia_640": "assets/midia/biblioteca/dietrichgebert-ponytail-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/DietrichGebert/ponytail"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://ponytail.dev"
+   },
+   "prompt_primeiro_uso": "Quero usar o DietrichGebert/ponytail (https://github.com/DietrichGebert/ponytail). O que ele é: plugin que faz o agente escrever só o código que a tarefa precisa e reaproveitar o que já existe no projeto. Como a comunidade usa: ter código menor e mais fácil de manter nos apps que você cria com IA.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/DietrichGebert/ponytail"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: plugin que faz o agente escrever só o código que a tarefa precisa e reaproveitar o que já existe no projeto."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.",
+     "como_saber": "O Claude Code usa a ferramenta e o projeto roda no navegador."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "garrytan/gstack",
+   "url": "https://github.com/garrytan/gstack",
+   "o_que_e": "Time de engenharia dentro do Claude Code, do Garry Tan: questiona a ideia, revisa o código, testa e bloqueia comando perigoso.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Praticante",
+   "linguagem": "TypeScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 142909,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "code-review",
+    "codex"
+   ],
+   "como_a_comunidade_usa": "Usar /office-hours para testar a ideia e /review e /qa antes de publicar.",
+   "slug": "garrytan-gstack",
+   "nome_curto": "garrytan/gstack",
+   "midia": "assets/midia/biblioteca/garrytan-gstack.webp",
+   "midia_640": "assets/midia/biblioteca/garrytan-gstack-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/garrytan/gstack"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Quero usar o garrytan/gstack (https://github.com/garrytan/gstack). O que ele é: time de engenharia dentro do Claude Code, do Garry Tan: questiona a ideia, revisa o código, testa e bloqueia comando perigoso. Como a comunidade usa: usar /office-hours para testar a ideia e /review e /qa antes de publicar.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/garrytan/gstack"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: time de engenharia dentro do Claude Code, do Garry Tan: questiona a ideia, revisa o código, testa e bloqueia comando perigoso."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.",
+     "como_saber": "O Claude Code usa a ferramenta e o projeto roda no navegador."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "bmad-code-org/BMAD-METHOD",
+   "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+   "o_que_e": "Método com agentes que transformam uma ideia em especificação, arquitetura e lista de tarefas antes de programar.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Profissional",
+   "linguagem": "Python",
+   "licenca": "Não identificada",
+   "uso_comercial": "verificar",
+   "estrelas": 56369,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "",
+   "topics": [
+    "agile",
+    "ai",
+    "context-engineering",
+    "sdlc",
+    "spec-driven-development"
+   ],
+   "como_a_comunidade_usa": "Planejar um app grande com IA, da ideia até a lista de tarefas.",
+   "slug": "bmad-code-org-bmad-method",
+   "nome_curto": "bmad-code-org/BMAD-METHOD",
+   "midia": "assets/midia/biblioteca/bmad-code-org-bmad-method.webp",
+   "midia_640": "assets/midia/biblioteca/bmad-code-org-bmad-method-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/bmad-code-org/BMAD-METHOD"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Quero usar o bmad-code-org/BMAD-METHOD (https://github.com/bmad-code-org/BMAD-METHOD). O que ele é: método com agentes que transformam uma ideia em especificação, arquitetura e lista de tarefas antes de programar. Como a comunidade usa: planejar um app grande com IA, da ideia até a lista de tarefas.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/bmad-code-org/BMAD-METHOD"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: método com agentes que transformam uma ideia em especificação, arquitetura e lista de tarefas antes de programar."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.",
+     "como_saber": "O Claude Code usa a ferramenta e o projeto roda no navegador."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "open-gsd/gsd-core",
+   "url": "https://github.com/open-gsd/gsd-core",
+   "o_que_e": "Divide o projeto em fases (discutir, planejar, executar, verificar e publicar), cada uma num subagente com a memória limpa.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Praticante",
+   "linguagem": "JavaScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 12128,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://opengsd.net",
+   "topics": [
+    "claude-code",
+    "context-engineering",
+    "meta-prompting",
+    "spec-driven-development"
+   ],
+   "como_a_comunidade_usa": "Começar um projeto com /gsd-new-project e deixar o agente seguir as fases.",
+   "slug": "open-gsd-gsd-core",
+   "nome_curto": "open-gsd/gsd-core",
+   "midia": "assets/midia/biblioteca/open-gsd-gsd-core.webp",
+   "midia_640": "assets/midia/biblioteca/open-gsd-gsd-core-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/open-gsd/gsd-core"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://opengsd.net"
+   },
+   "prompt_primeiro_uso": "Quero usar o open-gsd/gsd-core (https://github.com/open-gsd/gsd-core). O que ele é: divide o projeto em fases (discutir, planejar, executar, verificar e publicar), cada uma num subagente com a memória limpa. Como a comunidade usa: começar um projeto com /gsd-new-project e deixar o agente seguir as fases.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/open-gsd/gsd-core"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: divide o projeto em fases (discutir, planejar, executar, verificar e publicar), cada uma num subagente com a memória limpa."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.",
+     "como_saber": "O Claude Code usa a ferramenta e o projeto roda no navegador."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "o_que_e": "Skill que escolhe estilo, cores, fontes e padrões de tela pelo tipo de produto e monta um design system completo.",
+   "categoria": "Design system e UI",
+   "categoria_id": 4,
+   "nivel": "Aprendiz",
+   "linguagem": "Python",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 161089,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://www.uupm.cc/",
+   "topics": [
+    "ai-skills",
+    "antigravity",
+    "claude",
+    "claude-code",
+    "codex",
+    "command-line",
+    "copilot",
+    "cursor-ai",
+    "html5",
+    "kiro"
+   ],
+   "como_a_comunidade_usa": "Pedir a tela de uma loja ou de um SaaS e receber com o visual certo para aquele tipo de produto.",
+   "slug": "nextlevelbuilder-ui-ux-pro-max-skill",
+   "nome_curto": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "midia": "assets/midia/biblioteca/nextlevelbuilder-ui-ux-pro-max-skill.webp",
+   "midia_640": "assets/midia/biblioteca/nextlevelbuilder-ui-ux-pro-max-skill-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://www.uupm.cc/"
+   },
+   "prompt_primeiro_uso": "Quero usar o nextlevelbuilder/ui-ux-pro-max-skill (https://github.com/nextlevelbuilder/ui-ux-pro-max-skill). O que ele é: skill que escolhe estilo, cores, fontes e padrões de tela pelo tipo de produto e monta um design system completo. Como a comunidade usa: pedir a tela de uma loja ou de um SaaS e receber com o visual certo para aquele tipo de produto.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, aplique numa seção de uma página minha, como a de preços, e abra no navegador.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: skill que escolhe estilo, cores, fontes e padrões de tela pelo tipo de produto e monta um design system completo."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Aplique numa seção de uma página minha, como a de preços, e abra no navegador.",
+     "como_saber": "A página abre no navegador com o visual novo."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "pbakaus/impeccable",
+   "url": "https://github.com/pbakaus/impeccable",
+   "o_que_e": "Skill com comandos de design para o agente: melhora, deixa mais ousado, critica e audita a interface.",
+   "categoria": "Design system e UI",
+   "categoria_id": 4,
+   "nivel": "Aprendiz",
+   "linguagem": "Rust",
+   "licenca": "Apache-2.0",
+   "uso_comercial": "sim",
+   "estrelas": 124009,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://impeccable.style",
+   "topics": [
+    "agent-skills",
+    "ai",
+    "anti-slop",
+    "design",
+    "slop"
+   ],
+   "como_a_comunidade_usa": "Rodar /impeccable critique no seu site e aplicar as correções.",
+   "slug": "pbakaus-impeccable",
+   "nome_curto": "pbakaus/impeccable",
+   "midia": "assets/midia/biblioteca/pbakaus-impeccable.webp",
+   "midia_640": "assets/midia/biblioteca/pbakaus-impeccable-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/pbakaus/impeccable"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://impeccable.style"
+   },
+   "prompt_primeiro_uso": "Quero usar o pbakaus/impeccable (https://github.com/pbakaus/impeccable). O que ele é: skill com comandos de design para o agente: melhora, deixa mais ousado, critica e audita a interface. Como a comunidade usa: rodar /impeccable critique no seu site e aplicar as correções.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, aplique numa seção de uma página minha, como a de preços, e abra no navegador.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/pbakaus/impeccable"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: skill com comandos de design para o agente: melhora, deixa mais ousado, critica e audita a interface."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Aplique numa seção de uma página minha, como a de preços, e abra no navegador.",
+     "como_saber": "A página abre no navegador com o visual novo."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "tt-a1i/archify",
+   "url": "https://github.com/tt-a1i/archify",
+   "o_que_e": "Transforma uma ideia, um plano ou um código num diagrama interativo, num único arquivo HTML.",
+   "categoria": "Utilidades e infra",
+   "categoria_id": 12,
+   "nivel": "Aprendiz",
+   "linguagem": "JavaScript",
+   "licenca": "Apache-2.0",
+   "uso_comercial": "sim",
+   "estrelas": 106238,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://archify.si",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "architecture-diagram",
+    "claude-code",
+    "claude-skills",
+    "code-analysis",
+    "codex",
+    "coding-agents",
+    "deepseek-harness",
+    "developer-tools"
+   ],
+   "como_a_comunidade_usa": "Explicar como o seu app ou o seu processo funciona com um diagrama.",
+   "slug": "tt-a1i-archify",
+   "nome_curto": "tt-a1i/archify",
+   "midia": "assets/midia/biblioteca/tt-a1i-archify.webp",
+   "midia_640": "assets/midia/biblioteca/tt-a1i-archify-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/tt-a1i/archify"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://archify.si"
+   },
+   "prompt_primeiro_uso": "Quero usar o tt-a1i/archify (https://github.com/tt-a1i/archify). O que ele é: transforma uma ideia, um plano ou um código num diagrama interativo, num único arquivo HTML. Como a comunidade usa: explicar como o seu app ou o seu processo funciona com um diagrama.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, rode o exemplo mais simples do README e me explique a saída.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/tt-a1i/archify"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: transforma uma ideia, um plano ou um código num diagrama interativo, num único arquivo HTML."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Rode o exemplo mais simples do README e me explique a saída.",
+     "como_saber": "O exemplo roda até o fim sem erro."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "cathrynlavery/diagram-design",
+   "url": "https://github.com/cathrynlavery/diagram-design",
+   "o_que_e": "Skill que desenha diagramas em HTML com as cores e as fontes da sua marca, em 54 tipos.",
+   "categoria": "Design system e UI",
+   "categoria_id": 4,
+   "nivel": "Aprendiz",
+   "linguagem": "HTML",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 80742,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://diagramdesign.dev",
+   "topics": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "data-visualization",
+    "diagrams",
+    "drawio",
+    "mermaid",
+    "svg"
+   ],
+   "como_a_comunidade_usa": "Pedir \"faça um diagrama do meu processo de vendas\" e receber pronto, com a cara da sua marca.",
+   "slug": "cathrynlavery-diagram-design",
+   "nome_curto": "cathrynlavery/diagram-design",
+   "midia": "assets/midia/biblioteca/cathrynlavery-diagram-design.webp",
+   "midia_640": "assets/midia/biblioteca/cathrynlavery-diagram-design-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/cathrynlavery/diagram-design"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://diagramdesign.dev"
+   },
+   "prompt_primeiro_uso": "Quero usar o cathrynlavery/diagram-design (https://github.com/cathrynlavery/diagram-design). O que ele é: skill que desenha diagramas em HTML com as cores e as fontes da sua marca, em 54 tipos. Como a comunidade usa: pedir \"faça um diagrama do meu processo de vendas\" e receber pronto, com a cara da sua marca.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, aplique numa seção de uma página minha, como a de preços, e abra no navegador.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/cathrynlavery/diagram-design"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: skill que desenha diagramas em HTML com as cores e as fontes da sua marca, em 54 tipos."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Aplique numa seção de uma página minha, como a de preços, e abra no navegador.",
+     "como_saber": "A página abre no navegador com o visual novo."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "morluto/rea",
+   "url": "https://github.com/morluto/rea",
+   "o_que_e": "Faz o agente investigar como uma função de outro app, jogo ou site funciona, sem o código-fonte, e montar uma versão para o seu projeto.",
+   "categoria": "APIs, scraping e clonagem de ferramentas",
+   "categoria_id": 9,
+   "nivel": "Profissional",
+   "linguagem": "TypeScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 493499,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://rea.tools",
+   "topics": [
+    "agent-skills",
+    "ai",
+    "android",
+    "claude-code",
+    "cli",
+    "cpp",
+    "dsh-plugin",
+    "html",
+    "java",
+    "javascript"
+   ],
+   "como_a_comunidade_usa": "Entender como um app que você admira faz algo e criar o seu igual.",
+   "slug": "morluto-rea",
+   "nome_curto": "morluto/rea",
+   "midia": "assets/midia/biblioteca/morluto-rea.webp",
+   "midia_640": "assets/midia/biblioteca/morluto-rea-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/morluto/rea"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://rea.tools"
+   },
+   "prompt_primeiro_uso": "Quero usar o morluto/rea (https://github.com/morluto/rea). O que ele é: faz o agente investigar como uma função de outro app, jogo ou site funciona, sem o código-fonte, e montar uma versão para o seu projeto. Como a comunidade usa: entender como um app que você admira faz algo e criar o seu igual.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/morluto/rea"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: faz o agente investigar como uma função de outro app, jogo ou site funciona, sem o código-fonte, e montar uma versão para o seu projeto."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.",
+     "como_saber": "O CSV abre com as colunas certas e sem linhas quebradas."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "Graphify-Labs/graphify",
+   "url": "https://github.com/Graphify-Labs/graphify",
+   "o_que_e": "Transforma código, documentos, PDFs e vídeos num mapa que o agente consulta em vez de abrir arquivo por arquivo.",
+   "categoria": "Memória de longo prazo, RAG e economia de tokens",
+   "categoria_id": 8,
+   "nivel": "Praticante",
+   "linguagem": "Python",
+   "licenca": "Apache-2.0",
+   "uso_comercial": "sim",
+   "estrelas": 158523,
+   "ultima_atualizacao": "2026-12-07",
+   "arquivado": false,
+   "homepage": "graphify.com",
+   "topics": [
+    "ai-agents",
+    "antigravity",
+    "ast",
+    "claude-code",
+    "code-analysis",
+    "code-search",
+    "codex",
+    "cursor",
+    "developer-tools",
+    "gemini"
+   ],
+   "como_a_comunidade_usa": "Gastar menos tokens e achar respostas rápido em projetos e pastas grandes.",
+   "slug": "graphify-labs-graphify",
+   "nome_curto": "Graphify-Labs/graphify",
+   "midia": "assets/midia/biblioteca/graphify-labs-graphify.webp",
+   "midia_640": "assets/midia/biblioteca/graphify-labs-graphify-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/Graphify-Labs/graphify"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "graphify.com"
+   },
+   "prompt_primeiro_uso": "Quero usar o Graphify-Labs/graphify (https://github.com/Graphify-Labs/graphify). O que ele é: transforma código, documentos, PDFs e vídeos num mapa que o agente consulta em vez de abrir arquivo por arquivo. Como a comunidade usa: gastar menos tokens e achar respostas rápido em projetos e pastas grandes.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/Graphify-Labs/graphify"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: transforma código, documentos, PDFs e vídeos num mapa que o agente consulta em vez de abrir arquivo por arquivo."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.",
+     "como_saber": "A resposta cita o documento certo."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "Panniantong/Agent-Reach",
+   "url": "https://github.com/Panniantong/Agent-Reach",
+   "o_que_e": "Dá ao agente acesso para ler e buscar no X, Reddit, YouTube e GitHub sem pagar API.",
+   "categoria": "APIs, scraping e clonagem de ferramentas",
+   "categoria_id": 9,
+   "nivel": "Praticante",
+   "linguagem": "Python",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 118686,
+   "ultima_atualizacao": "2026-12-04",
+   "arquivado": false,
+   "homepage": "",
+   "topics": [
+    "agent-infrastructure",
+    "ai-agent",
+    "ai-search",
+    "automation",
+    "bilibili",
+    "claude-code",
+    "cli",
+    "cursor",
+    "free-api",
+    "llm-tools"
+   ],
+   "como_a_comunidade_usa": "Pedir ao Claude um resumo do que estão falando de um tema no X e no YouTube.",
+   "slug": "panniantong-agent-reach",
+   "nome_curto": "Panniantong/Agent-Reach",
+   "midia": "assets/midia/biblioteca/panniantong-agent-reach.webp",
+   "midia_640": "assets/midia/biblioteca/panniantong-agent-reach-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/Panniantong/Agent-Reach"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Quero usar o Panniantong/Agent-Reach (https://github.com/Panniantong/Agent-Reach). O que ele é: dá ao agente acesso para ler e buscar no X, Reddit, YouTube e GitHub sem pagar API. Como a comunidade usa: pedir ao Claude um resumo do que estão falando de um tema no X e no YouTube.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/Panniantong/Agent-Reach"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: dá ao agente acesso para ler e buscar no X, Reddit, YouTube e GitHub sem pagar API."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Colete uma página pública e permitida, como a lista de preços de um concorrente, e salve em CSV.",
+     "como_saber": "O CSV abre com as colunas certas e sem linhas quebradas."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "career-ops-hq/career-ops",
+   "url": "https://github.com/career-ops-hq/career-ops",
+   "o_que_e": "Agente de busca de emprego: varre vagas, dá nota de 1 a 5 para cada uma contra o seu currículo e adapta o currículo para ela.",
+   "categoria": "Automação e workflows",
+   "categoria_id": 7,
+   "nivel": "Aprendiz",
+   "linguagem": "JavaScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 87370,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://career-ops.org",
+   "topics": [
+    "agent-skills",
+    "ai-agent",
+    "ai-job-search",
+    "ats",
+    "career",
+    "career-ops",
+    "claude-code",
+    "claude-code-plugin",
+    "claude-plugin",
+    "cover-letter"
+   ],
+   "como_a_comunidade_usa": "Colar uma vaga e receber se ela combina com você e o currículo ajustado.",
+   "slug": "career-ops-hq-career-ops",
+   "nome_curto": "career-ops-hq/career-ops",
+   "midia": "assets/midia/biblioteca/career-ops-hq-career-ops.webp",
+   "midia_640": "assets/midia/biblioteca/career-ops-hq-career-ops-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/career-ops-hq/career-ops"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://career-ops.org"
+   },
+   "prompt_primeiro_uso": "Quero usar o career-ops-hq/career-ops (https://github.com/career-ops-hq/career-ops). O que ele é: agente de busca de emprego: varre vagas, dá nota de 1 a 5 para cada uma contra o seu currículo e adapta o currículo para ela. Como a comunidade usa: colar uma vaga e receber se ela combina com você e o currículo ajustado.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, automatize uma tarefa que eu repito, como avisar no WhatsApp quando entra um pedido na planilha, e rode um teste.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/career-ops-hq/career-ops"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: agente de busca de emprego: varre vagas, dá nota de 1 a 5 para cada uma contra o seu currículo e adapta o currículo para ela."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Automatize uma tarefa que eu repito, como avisar no WhatsApp quando entra um pedido na planilha, e rode um teste.",
+     "como_saber": "A automação roda sozinha uma vez de teste e você vê o resultado."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "headroomlabs-ai/headroom",
+   "url": "https://github.com/headroomlabs-ai/headroom",
+   "o_que_e": "Comprime o que o agente lê (logs, arquivos, histórico) antes de chegar ao modelo e corta de 21% a 57% dos tokens de entrada.",
+   "categoria": "Memória de longo prazo, RAG e economia de tokens",
+   "categoria_id": 8,
    "nivel": "Profissional",
    "linguagem": "Python",
    "licenca": "Apache-2.0",
    "uso_comercial": "sim",
-   "estrelas": 21523,
-   "ultima_atualizacao": "2026-12-04",
+   "estrelas": 81734,
+   "ultima_atualizacao": "2026-12-08",
    "arquivado": false,
-   "homepage": "https://hummingbot.org",
+   "homepage": "https://docs.headroomlabs.ai/docs",
    "topics": [
-    "arbitrage",
-    "crypto",
-    "trading",
-    "python",
-    "algotrading",
-    "hft",
-    "backtesting",
-    "orderbook",
-    "market-making",
-    "ai-agents"
+    "agent",
+    "ai",
+    "anthropic",
+    "claude-code",
+    "compression",
+    "context-engineering",
+    "context-window",
+    "cursor",
+    "fastapi",
+    "langchain"
    ],
-   "como_a_comunidade_usa": "Estudo de arquitetura de bots; operar mercado envolve risco financeiro real.",
-   "slug": "hummingbot-hummingbot",
-   "nome_curto": "hummingbot/hummingbot",
-   "midia": "assets/midia/biblioteca/hummingbot-hummingbot.webp",
-   "midia_640": "assets/midia/biblioteca/hummingbot-hummingbot-640.webp",
+   "como_a_comunidade_usa": "Fazer o limite do seu plano de IA render mais.",
+   "slug": "headroomlabs-ai-headroom",
+   "nome_curto": "headroomlabs-ai/headroom",
+   "midia": "assets/midia/biblioteca/headroomlabs-ai-headroom.webp",
+   "midia_640": "assets/midia/biblioteca/headroomlabs-ai-headroom-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
-    "url": "https://github.com/hummingbot/hummingbot"
+    "url": "https://github.com/headroomlabs-ai/headroom"
    },
    "acao_2": {
     "rotulo": "Abrir o site",
-    "url": "https://hummingbot.org"
+    "url": "https://docs.headroomlabs.ai/docs"
    },
-   "prompt_primeiro_uso": "Quero usar o hummingbot/hummingbot (https://github.com/hummingbot/hummingbot). O que ele é: software open source para criar bots de trading de alta frequência em cripto. Como a comunidade usa: estudo de arquitetura de bots; operar mercado envolve risco financeiro real.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, rode o exemplo mais simples do README e me explique a saída.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "prompt_primeiro_uso": "Quero usar o headroomlabs-ai/headroom (https://github.com/headroomlabs-ai/headroom). O que ele é: comprime o que o agente lê (logs, arquivos, histórico) antes de chegar ao modelo e corta de 21% a 57% dos tokens de entrada. Como a comunidade usa: fazer o limite do seu plano de IA render mais.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
    "passos": [
     {
      "n": 1,
      "titulo": "Abra o repositório",
      "acao": {
       "tipo": "link",
-      "url": "https://github.com/hummingbot/hummingbot"
+      "url": "https://github.com/headroomlabs-ai/headroom"
      },
-     "como_saber": "A página do GitHub abre e o README fala de: software open source para criar bots de trading de alta frequência em cripto."
+     "como_saber": "A página do GitHub abre e o README fala de: comprime o que o agente lê (logs, arquivos, histórico) antes de chegar ao modelo e corta de 21% a 57% dos tokens de entrada."
     },
     {
      "n": 2,
@@ -6005,47 +6980,58 @@
      "n": 3,
      "titulo": "Faça o primeiro uso de verdade",
      "acao": null,
-     "texto": "Rode o exemplo mais simples do README e me explique a saída.",
-     "como_saber": "O exemplo roda até o fim sem erro."
+     "texto": "Carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.",
+     "como_saber": "A resposta cita o documento certo."
     }
    ]
   },
   {
    "tipo": "repositorio",
-   "nome": "ONLYOFFICE/.github",
-   "url": "https://github.com/ONLYOFFICE/.github",
-   "o_que_e": "Repositório de perfil da organização ONLYOFFICE (suíte de escritório open source); contém só a página de apresentação.",
-   "categoria": "Outros",
-   "categoria_id": 13,
+   "nome": "mvanhorn/last30days-skill",
+   "url": "https://github.com/mvanhorn/last30days-skill",
+   "o_que_e": "Skill /last30days que pesquisa um tema dos últimos 30 dias no Reddit, X, YouTube, TikTok e outros, em ordem de engajamento.",
+   "categoria": "Conteúdo viral e social",
+   "categoria_id": 11,
    "nivel": "Aprendiz",
-   "linguagem": "—",
-   "licenca": "Sem licença",
-   "uso_comercial": "não",
-   "estrelas": 1,
-   "ultima_atualizacao": "2026-11-12",
+   "linguagem": "Python",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 82306,
+   "ultima_atualizacao": "2026-12-08",
    "arquivado": false,
    "homepage": "",
-   "topics": [],
-   "como_a_comunidade_usa": "Porta de entrada para os repositórios da ONLYOFFICE.",
-   "slug": "onlyoffice-github",
-   "nome_curto": "ONLYOFFICE/.github",
-   "midia": "assets/midia/biblioteca/onlyoffice-github.webp",
-   "midia_640": "assets/midia/biblioteca/onlyoffice-github-640.webp",
+   "topics": [
+    "agent-skills",
+    "artificial-intelligence",
+    "automation",
+    "bot",
+    "command-line",
+    "data-science",
+    "dsh",
+    "dsh-plugin",
+    "golang",
+    "instagram"
+   ],
+   "como_a_comunidade_usa": "Descobrir o que está bombando no seu nicho antes de criar conteúdo.",
+   "slug": "mvanhorn-last30days-skill",
+   "nome_curto": "mvanhorn/last30days-skill",
+   "midia": "assets/midia/biblioteca/mvanhorn-last30days-skill.webp",
+   "midia_640": "assets/midia/biblioteca/mvanhorn-last30days-skill-640.webp",
    "acao": {
     "rotulo": "Abrir no GitHub",
-    "url": "https://github.com/ONLYOFFICE/.github"
+    "url": "https://github.com/mvanhorn/last30days-skill"
    },
    "acao_2": null,
-   "prompt_primeiro_uso": "Quero usar o ONLYOFFICE/.github (https://github.com/ONLYOFFICE/.github). O que ele é: repositório de perfil da organização ONLYOFFICE (suíte de escritório open source); contém só a página de apresentação. Como a comunidade usa: porta de entrada para os repositórios da ONLYOFFICE.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, rode o exemplo mais simples do README e me explique a saída.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "prompt_primeiro_uso": "Quero usar o mvanhorn/last30days-skill (https://github.com/mvanhorn/last30days-skill). O que ele é: skill /last30days que pesquisa um tema dos últimos 30 dias no Reddit, X, YouTube, TikTok e outros, em ordem de engajamento. Como a comunidade usa: descobrir o que está bombando no seu nicho antes de criar conteúdo.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, gere 3 ideias de post para o meu nicho, com o gancho de cada uma.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
    "passos": [
     {
      "n": 1,
      "titulo": "Abra o repositório",
      "acao": {
       "tipo": "link",
-      "url": "https://github.com/ONLYOFFICE/.github"
+      "url": "https://github.com/mvanhorn/last30days-skill"
      },
-     "como_saber": "A página do GitHub abre e o README fala de: repositório de perfil da organização ONLYOFFICE (suíte de escritório open source); contém só a página de apresentação."
+     "como_saber": "A página do GitHub abre e o README fala de: skill /last30days que pesquisa um tema dos últimos 30 dias no Reddit, X, YouTube, TikTok e outros, em ordem de engajamento."
     },
     {
      "n": 2,
@@ -6059,18 +7045,795 @@
      "n": 3,
      "titulo": "Faça o primeiro uso de verdade",
      "acao": null,
-     "texto": "Rode o exemplo mais simples do README e me explique a saída.",
-     "como_saber": "O exemplo roda até o fim sem erro."
+     "texto": "Gere 3 ideias de post para o meu nicho, com o gancho de cada uma.",
+     "como_saber": "Você recebe 3 ideias com gancho, prontas para escolher."
     }
    ]
   },
   {
-   "tipo": "perfil/org",
-   "nome": "github.com/pedrovetressss",
-   "url": "https://github.com/pedrovetressss",
-   "o_que_e": "Perfil do Pedro no GitHub, com a LP do Método DRIVE e os sites da assessoria.",
-   "categoria": "Outros",
-   "categoria_id": 13,
+   "tipo": "repositorio",
+   "nome": "anthropics/skills",
+   "url": "https://github.com/anthropics/skills",
+   "o_que_e": "Skills oficiais da Anthropic que ensinam o Claude a criar Word, Excel, PowerPoint e PDF, mais exemplos para você criar as suas.",
+   "categoria": "Claude, agentes e MCP",
+   "categoria_id": 1,
+   "nivel": "Aprendiz",
+   "linguagem": "Python",
+   "licenca": "Não identificada",
+   "uso_comercial": "verificar",
+   "estrelas": 205834,
+   "ultima_atualizacao": "2026-12-04",
+   "arquivado": false,
+   "homepage": "",
+   "topics": [
+    "agent-skills"
+   ],
+   "como_a_comunidade_usa": "Instalar as skills de documentos e pedir ao Claude a planilha ou o slide pronto.",
+   "slug": "anthropics-skills",
+   "nome_curto": "anthropics/skills",
+   "midia": "assets/midia/biblioteca/anthropics-skills.webp",
+   "midia_640": "assets/midia/biblioteca/anthropics-skills-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/anthropics/skills"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Quero usar o anthropics/skills (https://github.com/anthropics/skills). O que ele é: skills oficiais da Anthropic que ensinam o Claude a criar Word, Excel, PowerPoint e PDF, mais exemplos para você criar as suas. Como a comunidade usa: instalar as skills de documentos e pedir ao Claude a planilha ou o slide pronto.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/anthropics/skills"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: skills oficiais da Anthropic que ensinam o Claude a criar Word, Excel, PowerPoint e PDF, mais exemplos para você criar as suas."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "heygen-com/hyperframes",
+   "url": "https://github.com/heygen-com/hyperframes",
+   "o_que_e": "Editor de vídeo com IA da HeyGen que transforma HTML e animações em vídeo MP4 feito pelo agente.",
+   "categoria": "Criativos, carrosséis, imagem, vídeo e motion",
+   "categoria_id": 5,
+   "nivel": "Praticante",
+   "linguagem": "TypeScript",
+   "licenca": "Apache-2.0",
+   "uso_comercial": "sim",
+   "estrelas": 97475,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://hyperframes.studio",
+   "topics": [
+    "agent-skills",
+    "ai",
+    "ai-agents",
+    "ai-video",
+    "ai-video-editor",
+    "animation",
+    "claude-code",
+    "ffmpeg",
+    "gsap",
+    "html"
+   ],
+   "como_a_comunidade_usa": "Descrever o vídeo para o Claude e receber o MP4 renderizado.",
+   "slug": "heygen-com-hyperframes",
+   "nome_curto": "heygen-com/hyperframes",
+   "midia": "assets/midia/biblioteca/heygen-com-hyperframes.webp",
+   "midia_640": "assets/midia/biblioteca/heygen-com-hyperframes-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/heygen-com/hyperframes"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://hyperframes.studio"
+   },
+   "prompt_primeiro_uso": "Quero usar o heygen-com/hyperframes (https://github.com/heygen-com/hyperframes). O que ele é: editor de vídeo com IA da HeyGen que transforma HTML e animações em vídeo MP4 feito pelo agente. Como a comunidade usa: descrever o vídeo para o Claude e receber o MP4 renderizado.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, gere uma peça para o meu negócio, como a capa de um carrossel ou um vídeo de 10 segundos.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/heygen-com/hyperframes"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: editor de vídeo com IA da HeyGen que transforma HTML e animações em vídeo MP4 feito pelo agente."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Gere uma peça para o meu negócio, como a capa de um carrossel ou um vídeo de 10 segundos.",
+     "como_saber": "O arquivo de imagem ou vídeo aparece na pasta e abre normal."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "OpenMontageInc/OpenMontage",
+   "url": "https://github.com/OpenMontageInc/OpenMontage",
+   "o_que_e": "Produção de vídeo com agentes: pesquisa, roteiro, narração, edição e montagem a partir de um pedido em texto.",
+   "categoria": "Criativos, carrosséis, imagem, vídeo e motion",
+   "categoria_id": 5,
+   "nivel": "Profissional",
+   "linguagem": "Python",
+   "licenca": "AGPL-3.0",
+   "uso_comercial": "verificar",
+   "estrelas": 86372,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://www.openmontage.video/",
+   "topics": [
+    "agent",
+    "agentic-ai",
+    "ai",
+    "claude",
+    "copilot",
+    "cursor",
+    "elevenlabs",
+    "ffmpeg",
+    "flux",
+    "image-generation"
+   ],
+   "como_a_comunidade_usa": "Pedir \"faça um vídeo explicativo de 60 segundos sobre...\" e receber o vídeo pronto.",
+   "slug": "openmontageinc-openmontage",
+   "nome_curto": "OpenMontageInc/OpenMontage",
+   "midia": "assets/midia/biblioteca/openmontageinc-openmontage.webp",
+   "midia_640": "assets/midia/biblioteca/openmontageinc-openmontage-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/OpenMontageInc/OpenMontage"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://www.openmontage.video/"
+   },
+   "prompt_primeiro_uso": "Quero usar o OpenMontageInc/OpenMontage (https://github.com/OpenMontageInc/OpenMontage). O que ele é: produção de vídeo com agentes: pesquisa, roteiro, narração, edição e montagem a partir de um pedido em texto. Como a comunidade usa: pedir \"faça um vídeo explicativo de 60 segundos sobre...\" e receber o vídeo pronto.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, gere uma peça para o meu negócio, como a capa de um carrossel ou um vídeo de 10 segundos.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/OpenMontageInc/OpenMontage"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: produção de vídeo com agentes: pesquisa, roteiro, narração, edição e montagem a partir de um pedido em texto."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Gere uma peça para o meu negócio, como a capa de um carrossel ou um vídeo de 10 segundos.",
+     "como_saber": "O arquivo de imagem ou vídeo aparece na pasta e abre normal."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "hugohe3/ppt-master",
+   "url": "https://github.com/hugohe3/ppt-master",
+   "o_que_e": "Gera apresentação de PowerPoint editável, com formas, transições e animações, a partir de um documento ou de um tema.",
+   "categoria": "Criativos, carrosséis, imagem, vídeo e motion",
+   "categoria_id": 5,
+   "nivel": "Aprendiz",
+   "linguagem": "Python",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 83288,
+   "ultima_atualizacao": "2026-12-07",
+   "arquivado": false,
+   "homepage": "https://hugohe3.github.io/ppt-master-examples/",
+   "topics": [
+    "ai-agent",
+    "aippt",
+    "office",
+    "powerpoint",
+    "powerpoint-generation",
+    "ppt",
+    "pptx",
+    "presentation",
+    "slide",
+    "slides"
+   ],
+   "como_a_comunidade_usa": "Transformar um relatório ou uma proposta em slides prontos.",
+   "slug": "hugohe3-ppt-master",
+   "nome_curto": "hugohe3/ppt-master",
+   "midia": "assets/midia/biblioteca/hugohe3-ppt-master.webp",
+   "midia_640": "assets/midia/biblioteca/hugohe3-ppt-master-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/hugohe3/ppt-master"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://hugohe3.github.io/ppt-master-examples/"
+   },
+   "prompt_primeiro_uso": "Quero usar o hugohe3/ppt-master (https://github.com/hugohe3/ppt-master). O que ele é: gera apresentação de PowerPoint editável, com formas, transições e animações, a partir de um documento ou de um tema. Como a comunidade usa: transformar um relatório ou uma proposta em slides prontos.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, gere uma peça para o meu negócio, como a capa de um carrossel ou um vídeo de 10 segundos.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/hugohe3/ppt-master"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: gera apresentação de PowerPoint editável, com formas, transições e animações, a partir de um documento ou de um tema."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Gere uma peça para o meu negócio, como a capa de um carrossel ou um vídeo de 10 segundos.",
+     "como_saber": "O arquivo de imagem ou vídeo aparece na pasta e abre normal."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "blader/humanizer",
+   "url": "https://github.com/blader/humanizer",
+   "o_que_e": "Skill que tira do texto os sinais de escrita de IA sem mudar o que ele diz.",
+   "categoria": "Conteúdo viral e social",
+   "categoria_id": 11,
+   "nivel": "Aprendiz",
+   "linguagem": "Python",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 78346,
+   "ultima_atualizacao": "2026-11-19",
+   "arquivado": false,
+   "homepage": "https://skills.sh/blader/humanizer",
+   "topics": [
+    "agent-skills",
+    "ai-humanizer",
+    "ai-writing",
+    "chatgpt",
+    "claude",
+    "claude-code",
+    "codex",
+    "cursor",
+    "humanize-ai-text",
+    "humanizer"
+   ],
+   "como_a_comunidade_usa": "Revisar posts e e-mails escritos com IA antes de publicar.",
+   "slug": "blader-humanizer",
+   "nome_curto": "blader/humanizer",
+   "midia": "assets/midia/biblioteca/blader-humanizer.webp",
+   "midia_640": "assets/midia/biblioteca/blader-humanizer-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/blader/humanizer"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://skills.sh/blader/humanizer"
+   },
+   "prompt_primeiro_uso": "Quero usar o blader/humanizer (https://github.com/blader/humanizer). O que ele é: skill que tira do texto os sinais de escrita de IA sem mudar o que ele diz. Como a comunidade usa: revisar posts e e-mails escritos com IA antes de publicar.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, gere 3 ideias de post para o meu nicho, com o gancho de cada uma.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/blader/humanizer"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: skill que tira do texto os sinais de escrita de IA sem mudar o que ele diz."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Gere 3 ideias de post para o meu nicho, com o gancho de cada uma.",
+     "como_saber": "Você recebe 3 ideias com gancho, prontas para escolher."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "coreyhaines31/marketingskills",
+   "url": "https://github.com/coreyhaines31/marketingskills",
+   "o_que_e": "Skills de marketing para o Claude: copy, SEO, conversão de página, anúncios, preço e e-mail.",
+   "categoria": "LP, funil e marketing",
+   "categoria_id": 6,
+   "nivel": "Aprendiz",
+   "linguagem": "JavaScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 65191,
+   "ultima_atualizacao": "2026-12-06",
+   "arquivado": false,
+   "homepage": "https://marketing-skills.com",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "ai-seo",
+    "claude",
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skills",
+    "codex",
+    "content-marketing",
+    "conversion-rate-optimization"
+   ],
+   "como_a_comunidade_usa": "Pedir ao Claude a copy da sua página ou a análise do que trava a venda.",
+   "slug": "coreyhaines31-marketingskills",
+   "nome_curto": "coreyhaines31/marketingskills",
+   "midia": "assets/midia/biblioteca/coreyhaines31-marketingskills.webp",
+   "midia_640": "assets/midia/biblioteca/coreyhaines31-marketingskills-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/coreyhaines31/marketingskills"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://marketing-skills.com"
+   },
+   "prompt_primeiro_uso": "Quero usar o coreyhaines31/marketingskills (https://github.com/coreyhaines31/marketingskills). O que ele é: skills de marketing para o Claude: copy, SEO, conversão de página, anúncios, preço e e-mail. Como a comunidade usa: pedir ao Claude a copy da sua página ou a análise do que trava a venda.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use numa página minha e me diga o que mudar primeiro para vender mais.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/coreyhaines31/marketingskills"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: skills de marketing para o Claude: copy, SEO, conversão de página, anúncios, preço e e-mail."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use numa página minha e me diga o que mudar primeiro para vender mais.",
+     "como_saber": "Você recebe a página ou a análise com a primeira mudança a fazer."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "affaan-m/ECC",
+   "url": "https://github.com/affaan-m/ECC",
+   "o_que_e": "Everything Claude Code: plugin que faz o agente planejar, testar, revisar, lembrar e melhorar a cada sessão.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Profissional",
+   "linguagem": "JavaScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 319337,
+   "ultima_atualizacao": "2026-12-07",
+   "arquivado": false,
+   "homepage": "https://ecc.tools",
+   "topics": [
+    "ai-agents",
+    "anthropic",
+    "claude",
+    "claude-code",
+    "developer-tools",
+    "llm",
+    "mcp",
+    "productivity"
+   ],
+   "como_a_comunidade_usa": "Instalar pelo setup guiado e ter o Claude Code configurado de ponta a ponta.",
+   "slug": "affaan-m-ecc",
+   "nome_curto": "affaan-m/ECC",
+   "midia": "assets/midia/biblioteca/affaan-m-ecc.webp",
+   "midia_640": "assets/midia/biblioteca/affaan-m-ecc-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/affaan-m/ECC"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://ecc.tools"
+   },
+   "prompt_primeiro_uso": "Quero usar o affaan-m/ECC (https://github.com/affaan-m/ECC). O que ele é: everything Claude Code: plugin que faz o agente planejar, testar, revisar, lembrar e melhorar a cada sessão. Como a comunidade usa: instalar pelo setup guiado e ter o Claude Code configurado de ponta a ponta.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/affaan-m/ECC"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: everything Claude Code: plugin que faz o agente planejar, testar, revisar, lembrar e melhorar a cada sessão."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.",
+     "como_saber": "O Claude Code usa a ferramenta e o projeto roda no navegador."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "multica-ai/andrej-karpathy-skills",
+   "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+   "o_que_e": "Um arquivo CLAUDE.md com regras de programação tiradas dos erros de IA que o Andrej Karpathy apontou.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Aprendiz",
+   "linguagem": "—",
+   "licenca": "Não identificada",
+   "uso_comercial": "verificar",
+   "estrelas": 239443,
+   "ultima_atualizacao": "2026-04-20",
+   "arquivado": false,
+   "homepage": "",
+   "topics": [],
+   "como_a_comunidade_usa": "Copiar para o seu projeto e reduzir os erros do Claude Code.",
+   "slug": "multica-ai-andrej-karpathy-skills",
+   "nome_curto": "multica-ai/andrej-karpathy-skills",
+   "midia": "assets/midia/biblioteca/multica-ai-andrej-karpathy-skills.webp",
+   "midia_640": "assets/midia/biblioteca/multica-ai-andrej-karpathy-skills-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/multica-ai/andrej-karpathy-skills"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Quero usar o multica-ai/andrej-karpathy-skills (https://github.com/multica-ai/andrej-karpathy-skills). O que ele é: um arquivo CLAUDE.md com regras de programação tiradas dos erros de IA que o Andrej Karpathy apontou. Como a comunidade usa: copiar para o seu projeto e reduzir os erros do Claude Code.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: um arquivo CLAUDE.md com regras de programação tiradas dos erros de IA que o Andrej Karpathy apontou."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.",
+     "como_saber": "O Claude Code usa a ferramenta e o projeto roda no navegador."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "JuliusBrussee/caveman",
+   "url": "https://github.com/JuliusBrussee/caveman",
+   "o_que_e": "Faz o agente falar e ler menos, com respostas curtas e saída menor, sem mexer no código; gasta menos tokens.",
+   "categoria": "Memória de longo prazo, RAG e economia de tokens",
+   "categoria_id": 8,
+   "nivel": "Aprendiz",
+   "linguagem": "Go",
+   "licenca": "Apache-2.0",
+   "uso_comercial": "sim",
+   "estrelas": 125604,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://docs.caveman.so/caveman",
+   "topics": [
+    "ai",
+    "anthropic",
+    "caveman",
+    "claude",
+    "claude-code",
+    "llm",
+    "meme",
+    "prompt-engineering",
+    "skill",
+    "tokens"
+   ],
+   "como_a_comunidade_usa": "Fazer o limite do Claude Code durar mais.",
+   "slug": "juliusbrussee-caveman",
+   "nome_curto": "JuliusBrussee/caveman",
+   "midia": "assets/midia/biblioteca/juliusbrussee-caveman.webp",
+   "midia_640": "assets/midia/biblioteca/juliusbrussee-caveman-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/JuliusBrussee/caveman"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://docs.caveman.so/caveman"
+   },
+   "prompt_primeiro_uso": "Quero usar o JuliusBrussee/caveman (https://github.com/JuliusBrussee/caveman). O que ele é: faz o agente falar e ler menos, com respostas curtas e saída menor, sem mexer no código; gasta menos tokens. Como a comunidade usa: fazer o limite do Claude Code durar mais.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/JuliusBrussee/caveman"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: faz o agente falar e ler menos, com respostas curtas e saída menor, sem mexer no código; gasta menos tokens."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.",
+     "como_saber": "A resposta cita o documento certo."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "thedotmack/claude-mem",
+   "url": "https://github.com/thedotmack/claude-mem",
+   "o_que_e": "Memória entre sessões: guarda o que o agente fez e abre a próxima sessão do projeto já com esse contexto.",
+   "categoria": "Memória de longo prazo, RAG e economia de tokens",
+   "categoria_id": 8,
+   "nivel": "Aprendiz",
+   "linguagem": "TypeScript",
+   "licenca": "Apache-2.0",
+   "uso_comercial": "sim",
+   "estrelas": 122236,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "https://claude-mem.ai",
+   "topics": [
+    "ai",
+    "ai-agents",
+    "ai-memory",
+    "anthropic",
+    "artificial-intelligence",
+    "chromadb",
+    "claude",
+    "claude-agent-sdk",
+    "claude-agents",
+    "claude-code"
+   ],
+   "como_a_comunidade_usa": "Parar de explicar o projeto de novo toda vez que abre o Claude Code.",
+   "slug": "thedotmack-claude-mem",
+   "nome_curto": "thedotmack/claude-mem",
+   "midia": "assets/midia/biblioteca/thedotmack-claude-mem.webp",
+   "midia_640": "assets/midia/biblioteca/thedotmack-claude-mem-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/thedotmack/claude-mem"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://claude-mem.ai"
+   },
+   "prompt_primeiro_uso": "Quero usar o thedotmack/claude-mem (https://github.com/thedotmack/claude-mem). O que ele é: memória entre sessões: guarda o que o agente fez e abre a próxima sessão do projeto já com esse contexto. Como a comunidade usa: parar de explicar o projeto de novo toda vez que abre o Claude Code.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/thedotmack/claude-mem"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: memória entre sessões: guarda o que o agente fez e abre a próxima sessão do projeto já com esse contexto."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.",
+     "como_saber": "A resposta cita o documento certo."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "ayghri/i-have-adhd",
+   "url": "https://github.com/ayghri/i-have-adhd",
+   "o_que_e": "Skill que muda o jeito de o agente responder: ação primeiro, passos numerados, sem enrolação.",
+   "categoria": "Claude, agentes e MCP",
+   "categoria_id": 1,
+   "nivel": "Aprendiz",
+   "linguagem": "Python",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 65498,
+   "ultima_atualizacao": "2026-12-08",
+   "arquivado": false,
+   "homepage": "",
+   "topics": [
+    "adhd",
+    "claude-",
+    "claude-code-plugin",
+    "claude-skills",
+    "developer-tools",
+    "productivity"
+   ],
+   "como_a_comunidade_usa": "Receber respostas diretas que dá para seguir na hora.",
+   "slug": "ayghri-i-have-adhd",
+   "nome_curto": "ayghri/i-have-adhd",
+   "midia": "assets/midia/biblioteca/ayghri-i-have-adhd.webp",
+   "midia_640": "assets/midia/biblioteca/ayghri-i-have-adhd-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/ayghri/i-have-adhd"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Quero usar o ayghri/i-have-adhd (https://github.com/ayghri/i-have-adhd). O que ele é: skill que muda o jeito de o agente responder: ação primeiro, passos numerados, sem enrolação. Como a comunidade usa: receber respostas diretas que dá para seguir na hora.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/ayghri/i-have-adhd"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: skill que muda o jeito de o agente responder: ação primeiro, passos numerados, sem enrolação."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "addyosmani/agent-skills",
+   "url": "https://github.com/addyosmani/agent-skills",
+   "o_que_e": "26 skills de engenharia do Addy Osmani que levam o agente por definir, planejar, construir, testar, revisar e publicar.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Praticante",
+   "linguagem": "JavaScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 123521,
+   "ultima_atualizacao": "2026-12-03",
+   "arquivado": false,
+   "homepage": "https://skills.addy.ie",
+   "topics": [
+    "agent-skills",
+    "antigravity",
+    "claude-code",
+    "codex",
+    "cursor",
+    "skills"
+   ],
+   "como_a_comunidade_usa": "Instalar só a que você precisa, como a de revisão de código, e usar no seu projeto.",
+   "slug": "addyosmani-agent-skills",
+   "nome_curto": "addyosmani/agent-skills",
+   "midia": "assets/midia/biblioteca/addyosmani-agent-skills.webp",
+   "midia_640": "assets/midia/biblioteca/addyosmani-agent-skills-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/addyosmani/agent-skills"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://skills.addy.ie"
+   },
+   "prompt_primeiro_uso": "Quero usar o addyosmani/agent-skills (https://github.com/addyosmani/agent-skills). O que ele é: 26 skills de engenharia do Addy Osmani que levam o agente por definir, planejar, construir, testar, revisar e publicar. Como a comunidade usa: instalar só a que você precisa, como a de revisão de código, e usar no seu projeto.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/addyosmani/agent-skills"
+     },
+     "como_saber": "A página do GitHub abre e o README fala de: 26 skills de engenharia do Addy Osmani que levam o agente por definir, planejar, construir, testar, revisar e publicar."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "Use num projeto pequeno meu, como uma página de cardápio, e me mostre a diferença.",
+     "como_saber": "O Claude Code usa a ferramenta e o projeto roda no navegador."
+    }
+   ]
+  },
+  {
+   "tipo": "site",
+   "nome": "Obsidian",
+   "url": "https://obsidian.md",
+   "o_que_e": "App grátis de notas que guarda tudo como arquivos de texto no seu computador, que o Claude Code consegue ler e organizar.",
+   "categoria": "Memória de longo prazo, RAG e economia de tokens",
+   "categoria_id": 8,
    "nivel": "Aprendiz",
    "linguagem": "—",
    "licenca": "—",
@@ -6080,26 +7843,26 @@
    "arquivado": false,
    "homepage": "",
    "topics": [],
-   "como_a_comunidade_usa": "Acompanhar os projetos públicos do Pedro.",
-   "slug": "github-com-pedrovetressss",
-   "nome_curto": "github.com/pedrovetressss",
-   "midia": "assets/midia/biblioteca/github-com-pedrovetressss.webp",
-   "midia_640": "assets/midia/biblioteca/github-com-pedrovetressss-640.webp",
+   "como_a_comunidade_usa": "Montar um segundo cérebro: um cofre com as pastas Inbox, Projetos, Áreas, Recursos e Arquivo, um CLAUDE.md dizendo quem você é e o Claude Code rodando dentro da pasta para resumir, ligar e arquivar as notas.",
+   "slug": "obsidian",
+   "nome_curto": "Obsidian",
+   "midia": "assets/midia/biblioteca/obsidian.webp",
+   "midia_640": "assets/midia/biblioteca/obsidian-640.webp",
    "acao": {
-    "rotulo": "Abrir no GitHub",
-    "url": "https://github.com/pedrovetressss"
+    "rotulo": "Abrir o site",
+    "url": "https://obsidian.md"
    },
    "acao_2": null,
-   "prompt_primeiro_uso": "Abra https://github.com/pedrovetressss e me ajude a usar para: acompanhar os projetos públicos do Pedro.\n1. Liste o que tem ali de mais útil para mim, com um link para cada item.\n2. Escolha o melhor para começar e me guie no primeiro uso, um passo por vez.",
+   "prompt_primeiro_uso": "Abra https://obsidian.md e me ajude a usar para: montar um segundo cérebro: um cofre com as pastas Inbox, Projetos, Áreas, Recursos e Arquivo, um CLAUDE.md dizendo quem você é e o Claude Code rodando dentro da pasta para resumir, ligar e arquivar as notas.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
    "passos": [
     {
      "n": 1,
-     "titulo": "Abra a página",
+     "titulo": "Abra o site",
      "acao": {
       "tipo": "link",
-      "url": "https://github.com/pedrovetressss"
+      "url": "https://obsidian.md"
      },
-     "como_saber": "A página do GitHub abre com a lista de repositórios ou o código."
+     "como_saber": "O site abre no navegador."
     },
     {
      "n": 2,
@@ -6107,7 +7870,289 @@
      "acao": {
       "tipo": "copiar_prompt"
      },
-     "como_saber": "Você recebe o item certo para começar e o primeiro passo."
+     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
+    }
+   ]
+  },
+  {
+   "tipo": "site",
+   "nome": "Volume",
+   "url": "https://tryvolume.app",
+   "o_que_e": "Serviço que acompanha mais de 23 mil contas de TikTok e Instagram e anúncios ativos e conta ao seu agente quais formatos e ganchos estão viralizando no seu nicho. Pago, com teste de 3 dias.",
+   "categoria": "Conteúdo viral e social",
+   "categoria_id": 11,
+   "nivel": "Aprendiz",
+   "linguagem": "—",
+   "licenca": "—",
+   "uso_comercial": "—",
+   "estrelas": null,
+   "ultima_atualizacao": null,
+   "arquivado": false,
+   "homepage": "",
+   "topics": [],
+   "como_a_comunidade_usa": "Ligar ao Claude como conector e pedir os 3 formatos que você deve gravar esta semana, com posts reais de exemplo.",
+   "slug": "volume",
+   "nome_curto": "Volume",
+   "midia": "assets/midia/biblioteca/volume.webp",
+   "midia_640": "assets/midia/biblioteca/volume-640.webp",
+   "acao": {
+    "rotulo": "Abrir o site",
+    "url": "https://tryvolume.app"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Abra https://tryvolume.app e me ajude a usar para: ligar ao Claude como conector e pedir os 3 formatos que você deve gravar esta semana, com posts reais de exemplo.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o site",
+     "acao": {
+      "tipo": "link",
+      "url": "https://tryvolume.app"
+     },
+     "como_saber": "O site abre no navegador."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
+    }
+   ]
+  },
+  {
+   "tipo": "site",
+   "nome": "Kit grátis de UGC com IA",
+   "url": "https://heatugckit2-0.pages.dev",
+   "o_que_e": "Passo a passo grátis para criar vídeos de pessoa falando do produto com IA: criador de IA, roteiro no Claude, voz, vídeo com boca sincronizada e edição no CapCut.",
+   "categoria": "Criativos, carrosséis, imagem, vídeo e motion",
+   "categoria_id": 5,
+   "nivel": "Aprendiz",
+   "linguagem": "—",
+   "licenca": "—",
+   "uso_comercial": "—",
+   "estrelas": null,
+   "ultima_atualizacao": null,
+   "arquivado": false,
+   "homepage": "",
+   "topics": [],
+   "como_a_comunidade_usa": "Fazer vídeos de UGC para o seu produto só com planos grátis.",
+   "slug": "kit-gratis-de-ugc-com-ia",
+   "nome_curto": "Kit grátis de UGC com IA",
+   "midia": "assets/midia/biblioteca/kit-gratis-de-ugc-com-ia.webp",
+   "midia_640": "assets/midia/biblioteca/kit-gratis-de-ugc-com-ia-640.webp",
+   "acao": {
+    "rotulo": "Abrir o site",
+    "url": "https://heatugckit2-0.pages.dev"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Abra https://heatugckit2-0.pages.dev e me ajude a usar para: fazer vídeos de UGC para o seu produto só com planos grátis.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o site",
+     "acao": {
+      "tipo": "link",
+      "url": "https://heatugckit2-0.pages.dev"
+     },
+     "como_saber": "O site abre no navegador."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
+    }
+   ]
+  },
+  {
+   "tipo": "site",
+   "nome": "Fish Audio",
+   "url": "https://fish.audio/pt/",
+   "o_que_e": "Site de voz com IA: transforma texto em fala com várias vozes prontas e tem API para pôr voz em app ou agente.",
+   "categoria": "Criativos, carrosséis, imagem, vídeo e motion",
+   "categoria_id": 5,
+   "nivel": "Aprendiz",
+   "linguagem": "—",
+   "licenca": "—",
+   "uso_comercial": "—",
+   "estrelas": null,
+   "ultima_atualizacao": null,
+   "arquivado": false,
+   "homepage": "",
+   "topics": [],
+   "como_a_comunidade_usa": "Gerar locução para vídeos e a voz de um agente que atende telefone.",
+   "slug": "fish-audio",
+   "nome_curto": "Fish Audio",
+   "midia": "assets/midia/biblioteca/fish-audio.webp",
+   "midia_640": "assets/midia/biblioteca/fish-audio-640.webp",
+   "acao": {
+    "rotulo": "Abrir o site",
+    "url": "https://fish.audio/pt/"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Abra https://fish.audio/pt/ e me ajude a usar para: gerar locução para vídeos e a voz de um agente que atende telefone.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o site",
+     "acao": {
+      "tipo": "link",
+      "url": "https://fish.audio/pt/"
+     },
+     "como_saber": "O site abre no navegador."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
+    }
+   ]
+  },
+  {
+   "tipo": "site",
+   "nome": "VPS grátis na Oracle",
+   "url": "https://www.oracle.com/br/cloud/free/",
+   "o_que_e": "Faixa gratuita da Oracle Cloud: dá para montar um servidor com 2 processadores ARM, 12 GB de RAM e até 200 GB, ligado 24 horas.",
+   "categoria": "Utilidades e infra",
+   "categoria_id": 12,
+   "nivel": "Praticante",
+   "linguagem": "—",
+   "licenca": "—",
+   "uso_comercial": "—",
+   "estrelas": null,
+   "ultima_atualizacao": null,
+   "arquivado": false,
+   "homepage": "",
+   "topics": [],
+   "como_a_comunidade_usa": "Deixar agentes, bots e automações rodando 24 horas sem pagar servidor. O cadastro pede um cartão de crédito físico.",
+   "slug": "vps-gratis-na-oracle",
+   "nome_curto": "VPS grátis na Oracle",
+   "midia": "assets/midia/biblioteca/vps-gratis-na-oracle.webp",
+   "midia_640": "assets/midia/biblioteca/vps-gratis-na-oracle-640.webp",
+   "acao": {
+    "rotulo": "Abrir o site",
+    "url": "https://www.oracle.com/br/cloud/free/"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Abra https://www.oracle.com/br/cloud/free/ e me ajude a usar para: deixar agentes, bots e automações rodando 24 horas sem pagar servidor. O cadastro pede um cartão de crédito físico.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o site",
+     "acao": {
+      "tipo": "link",
+      "url": "https://www.oracle.com/br/cloud/free/"
+     },
+     "como_saber": "O site abre no navegador."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
+    }
+   ]
+  },
+  {
+   "tipo": "site",
+   "nome": "Code mode para MCP",
+   "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+   "o_que_e": "Artigo da Anthropic que mostra o agente caindo de 150 mil para 2 mil tokens ao transformar as ferramentas MCP em arquivos de código que ele abre só quando precisa.",
+   "categoria": "Memória de longo prazo, RAG e economia de tokens",
+   "categoria_id": 8,
+   "nivel": "Profissional",
+   "linguagem": "—",
+   "licenca": "—",
+   "uso_comercial": "—",
+   "estrelas": null,
+   "ultima_atualizacao": null,
+   "arquivado": false,
+   "homepage": "",
+   "topics": [],
+   "como_a_comunidade_usa": "Montar agentes com muitas integrações sem estourar o contexto nem a conta.",
+   "slug": "code-mode-para-mcp",
+   "nome_curto": "Code mode para MCP",
+   "midia": "assets/midia/biblioteca/code-mode-para-mcp.webp",
+   "midia_640": "assets/midia/biblioteca/code-mode-para-mcp-640.webp",
+   "acao": {
+    "rotulo": "Abrir o site",
+    "url": "https://www.anthropic.com/engineering/code-execution-with-mcp"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Abra https://www.anthropic.com/engineering/code-execution-with-mcp e me ajude a usar para: montar agentes com muitas integrações sem estourar o contexto nem a conta.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o site",
+     "acao": {
+      "tipo": "link",
+      "url": "https://www.anthropic.com/engineering/code-execution-with-mcp"
+     },
+     "como_saber": "O site abre no navegador."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
+    }
+   ]
+  },
+  {
+   "tipo": "site",
+   "nome": "Hooks do Claude Code",
+   "url": "https://code.claude.com/docs/en/hooks-guide",
+   "o_que_e": "Guia oficial dos hooks: comandos que rodam sozinhos em momentos do Claude Code, como antes de um comando ou ao terminar a tarefa.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Praticante",
+   "linguagem": "—",
+   "licenca": "—",
+   "uso_comercial": "—",
+   "estrelas": null,
+   "ultima_atualizacao": null,
+   "arquivado": false,
+   "homepage": "",
+   "topics": [],
+   "como_a_comunidade_usa": "Transformar as regras do seu CLAUDE.md em checagens que o agente não pula: bloquear comando perigoso, formatar o código e só dar a tarefa por pronta com os testes passando.",
+   "slug": "hooks-do-claude-code",
+   "nome_curto": "Hooks do Claude Code",
+   "midia": "assets/midia/biblioteca/hooks-do-claude-code.webp",
+   "midia_640": "assets/midia/biblioteca/hooks-do-claude-code-640.webp",
+   "acao": {
+    "rotulo": "Abrir o site",
+    "url": "https://code.claude.com/docs/en/hooks-guide"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Abra https://code.claude.com/docs/en/hooks-guide e me ajude a usar para: transformar as regras do seu CLAUDE.md em checagens que o agente não pula: bloquear comando perigoso, formatar o código e só dar a tarefa por pronta com os testes passando.\n1. Me diga em 3 linhas o que tem ali e o que eu aproveito para o meu negócio.\n2. Me guie no primeiro uso, um passo por vez.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o site",
+     "acao": {
+      "tipo": "link",
+      "url": "https://code.claude.com/docs/en/hooks-guide"
+     },
+     "como_saber": "O site abre no navegador."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Você recebe o que aproveitar e o primeiro passo."
     }
    ]
   }

@@ -1,8 +1,8 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card: Ruim × Bom, "por que funciona" e, de lado, os bastidores da IA.
 // Desktop: 2 cards por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612081429';
-import * as D from '../dados.js?v=202612081429';
-import { estrelas, botaoSalvar } from './forbia.js?v=202612081429';
+import { esc, ic, img, $$ } from '../ui.js?v=202612081547';
+import * as D from '../dados.js?v=202612081547';
+import { estrelas, botaoSalvar } from './forbia.js?v=202612081547';
 
 // Cada insight é um card no visual de post (roxo-noite, Bricolage, "Bom" em amarelo-sol), montado em HTML.
 // "A base": só o termo explicado (o que é e uma comparação fácil).
@@ -14,7 +14,7 @@ const canto = (c) => `<div class="post-canto">${estrelas()}${botaoSalvar({ tipo:
 export function cardInsight(c, n = 1, total = 1) {
   if (c.base) {
     return `<article class="card insight-post" id="i-${esc(c.id)}">${canto(c)}<div class="post">
-      ${cab('Aprenda em 1 minuto · A base', n, total)}
+      ${cab('Aprenda em 1 minuto · Termos de IA e dev', n, total)}
       <h3 class="post-termo">${esc(c.termo)}</h3><p class="post-frase">${esc(c.frase)}</p>
       <div class="post-ruim"><span class="post-rot">O que é</span><p>${esc(c.o_que_e)}</p></div>
       <div class="post-bom"><span class="post-rot">Pensa assim</span><p>${esc(c.pensa_assim)}</p></div>
@@ -96,23 +96,27 @@ export function doDia(cards) {
 
 export async function aprenda(foco) {
   const a = await D.aprenda();
-  const contagem = (f) => (f === 'Todos' ? a.cards.length : a.cards.filter((c) => (f === 'A base' ? c.base : c.nivel === f)).length);
+  // Os termos de IA e dev (cards "base") ficam num botão à parte; os filtros de nível mostram só as dicas
+  const dicas = a.cards.filter((c) => !c.base); const termos = a.cards.length - dicas.length;
+  const contagem = (f) => (f === 'Todos' ? dicas.length : dicas.filter((c) => c.nivel === f).length);
   return {
     titulo: a.titulo,
     html: `<header class="cab largo card" style="margin-bottom:24px">
         <div class="midia">${img(a.midia_topo.src, a.midia_topo.src_640, a.midia_topo.legenda, { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(a.titulo)}</h1><p class="subtitulo">${esc(a.frase)}${a.linha ? ` ${esc(a.linha)}` : ''}</p></div></header>
-      <div class="filtros" role="group" aria-label="Filtrar por nível">${a.filtros.map((f, k) =>
+      <div class="filtros-linha"><div class="filtros" role="group" aria-label="Filtrar por nível">${a.filtros.map((f, k) =>
         `<button type="button" class="filtro" data-filtro="${esc(f)}" aria-pressed="${k === 0}" ${contagem(f) ? '' : 'disabled'}>${esc(f)} <span class="fraco">${contagem(f)}</span></button>`).join('')}</div>
-      <div class="insights">${a.cards.map((c, i) => `<div data-nivel="${esc(c.nivel)}"${c.base ? ' data-base' : ''}>${cardInsight(c, i + 1, a.cards.length)}</div>`).join('')}</div>`,
+        ${termos ? `<button type="button" class="filtro filtro-termos" data-filtro="termos" aria-pressed="false">${ic('cpu', 'p')}Termos de IA e dev <span class="fraco">${termos}</span></button>` : ''}</div>
+      <div class="insights">${a.cards.map((c, i) => `<div data-nivel="${esc(c.nivel)}"${c.base ? ' data-base hidden' : ''}>${cardInsight(c, i + 1, a.cards.length)}</div>`).join('')}</div>`,
     montar: (el) => {
       el.addEventListener('click', (e) => {
         const f = e.target.closest('[data-filtro]');
         if (!f) return;
         $$('[data-filtro]', el).forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
-        $$('[data-nivel]', el).forEach((x) => { const v = f.dataset.filtro; x.hidden = v !== 'Todos' && (v === 'A base' ? !('base' in x.dataset) : x.dataset.nivel !== v); });
+        $$('[data-nivel]', el).forEach((x) => { const v = f.dataset.filtro; x.hidden = v === 'termos' ? !('base' in x.dataset) : 'base' in x.dataset || (v !== 'Todos' && x.dataset.nivel !== v); });
       });
       montarTrilhos(el);
+      if (foco && document.getElementById(`i-${foco}`)?.closest('[data-base]')) el.querySelector('[data-filtro="termos"]')?.click();
       if (foco) document.getElementById(`i-${foco}`)?.scrollIntoView({ block: 'start' });
     },
   };

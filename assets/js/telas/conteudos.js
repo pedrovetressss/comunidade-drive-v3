@@ -1,8 +1,8 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612081429';
-import * as C from '../conta.js?v=202612081429';
-import * as D from '../dados.js?v=202612081429';
-import * as F from './forbia.js?v=202612081429';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612081547';
+import * as C from '../conta.js?v=202612081547';
+import * as D from '../dados.js?v=202612081547';
+import * as F from './forbia.js?v=202612081547';
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
 
@@ -162,7 +162,7 @@ export async function biblioteca() {
       <label class="busca">${ic('search')}<span class="sr">Buscar</span><input type="search" id="busca" placeholder="Buscar pelo nome ou pelo que faz"></label>
       ${filtrosHTML('Categoria', cats, (f) => (f === 'Todos' ? b.itens.length : b.categorias[f] || 0))}
       <div class="grade">${b.itens.map((x) => `<div data-grupo="${esc(x.categoria)}">${F.card({
-        href: `#/biblioteca/${x.slug}`, capa: x.midia, capa640: x.midia_640, titulo: x.nome_curto || x.nome, linha: x.o_que_e,
+        href: x.href || `#/biblioteca/${x.slug}`, capa: x.midia, capa640: x.midia_640, titulo: x.nome_curto || x.nome, linha: x.o_que_e,
         meta: [F.metaItem('gauge', x.nivel), F.metaItem('layout-grid', x.categoria)], pe: 'Ver', salvar: { tipo: 'ferramenta', ref: x.slug } })}</div>`).join('')}</div>${nada()}`,
     montar: (el) => ligarFiltros(el),
   };
@@ -172,6 +172,7 @@ export async function ferramenta(slug) {
   const b = await D.biblioteca();
   const f = b.itens.find((x) => x.slug === slug);
   if (!f) return null;
+  if (f.href) { location.replace(f.href); return null; } // guia na Biblioteca: abre a página do guia
   const idp = `pu-${f.slug}`;
   // botões da ferramenta sem repetir o mesmo link; o GitHub vai discreto para o fim da página
   const botoes = [f.acao, f.acao_2].filter((a, k, l) => a?.url && l.findIndex((b) => b?.url === a.url) === k);

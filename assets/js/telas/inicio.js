@@ -1,11 +1,11 @@
 // Início: a pergunta do dia, os 4 cards da planta 1.4 (JARVIS, página de vendas,
 // carrosséis automáticos e vídeo), a missão do dia (com a sequência) e o insight do dia.
 // Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612081429';
-import * as C from '../conta.js?v=202612081429';
-import * as D from '../dados.js?v=202612081429';
-import * as F from './forbia.js?v=202612081429';
-import { doDia } from './aprenda.js?v=202612081429';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612081547';
+import * as C from '../conta.js?v=202612081547';
+import * as D from '../dados.js?v=202612081547';
+import * as F from './forbia.js?v=202612081547';
+import { doDia } from './aprenda.js?v=202612081547';
 
 // Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência
 function missaoDoDia(d, nome) {
@@ -30,26 +30,34 @@ export async function inicio() {
   const T = 'assets/midia/capas/telas/';
   const cartoes = [
     { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
-      capa: `${T}inicio-jarvis.webp`, capa640: `${T}inicio-jarvis-640.webp`, href: '#/jornada/jarvis/1', cta: 'Criar meu JARVIS', abre: `Missão 1: ${m1(jarvis).titulo}` },
+      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis/1', cta: 'Criar meu JARVIS', abre: `Missão 1: ${m1(jarvis).titulo}` },
     { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Responda 5 perguntas e a IA monta a página do seu negócio, pronta para pôr no ar.',
       capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', href: '#/ia/pagina', cta: 'Criar minha página', abre: 'O gerador de página, com as 5 perguntas' },
     { id: 'carrossel', titulo: carrossel.titulo, texto: 'Imagina um time de IA que monta toda manhã seus carrosseis virais de forma automática, você só configura e aprova.',
       capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', href: '#/ia/carrossel', cta: 'Montar meus carrosséis', abre: 'O gerador de carrossel, com o rascunho de toda manhã' },
     { id: 'video', titulo: video.titulo, texto: video.subtitulo, capa: video.capa, href: '#/jornada/video-e-motion/1', cta: 'Criar meu vídeo', abre: `Missão 1: ${m1(video).titulo}` },
   ];
-  // Cards em bento com a capa de cada jornada; a cor vem do tema com um brilho do tom do card, sem fundo chapado
-  const grade = `<div class="ini-b">${cartoes.map((k) => `<a class="ini-b-card k-${k.id}" href="${k.href}">
-        <span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
+  // Hierarquia: o JARVIS é o destaque (largo, arte horizontal) e os outros 3 ficam iguais embaixo, com a arte de ponta a
+  // ponta que se funde no card; a cor do brilho de cada card vem da arte dele
+  const card = (k, i) => `<a class="ini-b-card k-${k.id}${i ? '' : ' destaque'}" href="${k.href}">
         ${k.capa ? `<span class="ini-b-capa">${img(k.capa, k.capa640 || null, '')}</span>` : ''}
-        <span class="ini-b-pe"><small>Abre: ${esc(k.abre)}</small><span class="btn acao pequeno">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></a>`).join('')}</div>`
+        <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
+        <span class="ini-b-pe"><span class="btn acao${i ? ' pequeno' : ''}">${esc(k.cta)} ${ic('arrow-right', 'p')}</span><small>Abre: ${esc(k.abre)}</small></span></span></a>`;
+  const grade = `<div class="ini-b">${cartoes.map(card).join('')}</div>`
 ;
   return {
     titulo: 'Início',
     html: `${!p.onboarding_ok && !C.admin() ? `<p class="aviso-quiz">${ic('info', 'p')}<span>${esc(q.pulou.aviso)}</span><a class="btn pequeno" href="#/quiz">Responder agora</a></p>` : ''}
+      <div class="hoje-cab">
       <header class="hoje">
         <h1>Em que a IA pode te ajudar&nbsp;<em>hoje</em>?</h1>
         <p>Você segue o passo a passo e sai com o resultado pronto.</p>
       </header>
+      <a class="hoje-motion" href="#/ia/motion">
+        <span class="hm-tela" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
+        <span class="hm-txt"><h2>Criar animação em motion</h2><small>Um vídeo animado do seu negócio, pronto para postar</small></span>
+        <span class="seta" aria-hidden="true">${ic('arrow-right', 'p')}</span></a>
+      </div>
       ${grade}
       <section class="secao hoje-seguir" aria-label="Seu caminho">
         ${dia ? missaoDoDia(dia, nome) : ''}

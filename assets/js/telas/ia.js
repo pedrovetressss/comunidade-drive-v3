@@ -3,13 +3,13 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos da pessoa ficam no navegador.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só lê o próprio histórico (chat_v3) e o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612081429';
-import { sb } from '../supabase.js?v=202612081429';
-import { md } from '../markdown.js?v=202612081429';
-import * as C from '../conta.js?v=202612081429';
-import { esfera } from '../esfera.js?v=202612081429';
-import { voltarSimples } from './forbia.js?v=202612081429';
-import * as MO from '../motion.js?v=202612081429';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612081547';
+import { sb } from '../supabase.js?v=202612081547';
+import { md } from '../markdown.js?v=202612081547';
+import * as C from '../conta.js?v=202612081547';
+import { esfera } from '../esfera.js?v=202612081547';
+import { voltarSimples } from './forbia.js?v=202612081547';
+import * as MO from '../motion.js?v=202612081547';
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -35,7 +35,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612081429').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612081547').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -65,7 +65,6 @@ export async function chat() {
     html: `<section class="ia-chat${msgs.length ? '' : ' vazio'}" data-ia>
         <div class="ia-topo"><h1 class="sr">IA DRIVE-ON</h1><canvas class="ia-esfera" aria-hidden="true"></canvas></div>
         <div class="ia-msgs" aria-live="polite">${msgs.map(bolha).join('')}</div>
-        <nav class="ia-criar" aria-label="Criar com a IA">${CRIAR.map(([h, i, t]) => `<a href="${h}">${ic(i)}<span>${t}</span></a>`).join('')}</nav>
         <div class="ia-sugestoes" aria-label="Sugestões para começar">${SUGESTOES.map(([r, t]) => `<button type="button" data-sugestao="${esc(t)}">${esc(r)}</button>`).join('')}</div>
         <div class="ia-entrada">${uso && resta <= 0 ? limiteHTML(uso, 'mensagem') : formHTML(uso)}</div>
       </section>`,
@@ -78,6 +77,7 @@ function formHTML(uso) {
       <label class="sr" for="ia-texto">Sua mensagem para a IA DRIVE-ON</label>
       <textarea id="ia-texto" rows="1" maxlength="2000" placeholder="Pergunte ou peça algo…" required></textarea>
       <button class="btn acao" type="submit" aria-label="Enviar">${ic('send')}</button>
+      <nav class="ia-criar" aria-label="Criar com a IA">${CRIAR.map(([h, i, t]) => `<a href="${h}">${ic(i)}<span>${t}</span></a>`).join('')}</nav>
     </form>
     ${uso && !uso.pro && resta <= 2 ? `<p class="fraco ia-aviso">${resta === 1 ? 'Resta 1 mensagem grátis hoje.' : `Restam ${resta} mensagens grátis hoje.`} <a href="#/planos">No Pro, são 100 por dia.</a></p>` : ''}`;
 }

@@ -1,11 +1,11 @@
 // Topo do app, à direita: a barra de nível (abre a escada dos 5 níveis) e o sino de notificações.
 // As notificações saem do estado do membro (nível, badges, sequência, conteúdos do dia, próximo passo)
 // e de data/novidades.json. O que já foi lido e o que está ligado ficam guardados neste aparelho, por conta.
-import { esc, ic, $$ } from './ui.js?v=202612081429';
-import * as C from './conta.js?v=202612081429';
-import * as D from './dados.js?v=202612081429';
-import { linhaNivel } from './telas/nivel.js?v=202612081429';
-import { proximaMissao } from './telas/forbia.js?v=202612081429';
+import { esc, ic, $$ } from './ui.js?v=202612081547';
+import * as C from './conta.js?v=202612081547';
+import * as D from './dados.js?v=202612081547';
+import { linhaNivel } from './telas/nivel.js?v=202612081547';
+import { proximaMissao } from './telas/forbia.js?v=202612081547';
 
 // ---------- Tipos e preferências ----------
 export const TIPOS = [
@@ -94,6 +94,19 @@ const sinoHTML = (novas) => `<button type="button" class="sino" data-topo="sino"
 
 // ---------- Montar e atualizar ----------
 let geracao = 0;
+// Card do jogo no topo: a sequência de dias e as missões rumo à próxima medalha (10, 25, 50), leva às Conquistas
+const MEDALHAS = [10, 25, 50];
+function jogoHTML() {
+  const dias = C.sequencia();
+  const feitas = [...C.E.feitos].filter((f) => f.startsWith('missao:')).length;
+  const alvo = MEDALHAS.find((n) => n > feitas);
+  const pct = alvo ? Math.round((feitas / alvo) * 100) : 100;
+  return `<a class="jogo-chip" href="#/conquistas" title="Suas conquistas" aria-label="${dias} dias seguidos, ${feitas} missões feitas. Ver conquistas">
+    <span class="jogo-fogo${dias ? ' acesa' : ''}">${ic('flame')}<b>${dias}</b></span>
+    <span class="jogo-txt"><b>${dias === 1 ? '1 dia seguido' : `${dias} dias seguidos`}</b>
+      <span class="jogo-barra" aria-hidden="true"><i style="width:${pct}%"></i></span>
+      <small>${alvo ? `${feitas} de ${alvo} missões para a medalha` : `${feitas} missões feitas`}</small></span></a>`;
+}
 export async function atualizarTopo() {
   const caixas = $$('[data-topo-acoes]');
   if (!caixas.length || !C.E.perfil) { caixas.forEach((c) => { c.innerHTML = ''; }); return; }
@@ -104,7 +117,7 @@ export async function atualizarTopo() {
   const novas = itens.filter((x) => !x.lida).length;
   caixas.forEach((c) => {
     const aberto = c.querySelector('.topo-painel:not([hidden])')?.dataset.vista;
-    c.innerHTML = `${sinoHTML(novas)}<div class="topo-painel" hidden></div>`;
+    c.innerHTML = `${jogoHTML()}${sinoHTML(novas)}<div class="topo-painel" hidden></div>`;
     if (aberto) abrir(c, aberto);
   });
 }
@@ -121,7 +134,7 @@ async function abrir(c, vista) {
   p.className = 'topo-painel painel-notif';
   p.innerHTML = vista === 'config' ? configHTML() : listaHTML(ultima);
   p.hidden = false;
-  if (vista === 'config') import('./push.js?v=202612081429').then(async (P) => { const x = p.querySelector('[data-push]'); if (x) x.checked = await P.ligado(); });
+  if (vista === 'config') import('./push.js?v=202612081547').then(async (P) => { const x = p.querySelector('[data-push]'); if (x) x.checked = await P.ligado(); });
   c.querySelectorAll('[data-topo]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
 }
 
@@ -158,7 +171,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); 
 
 // Aviso das 21h: liga ou desliga neste aparelho (o mesmo botão do sino e do cartão da sequência)
 export async function alternarPush(caixa) {
-  const P = await import('./push.js?v=202612081429');
+  const P = await import('./push.js?v=202612081547');
   const erro = caixa.closest('li, .seq')?.querySelector('[data-push-erro]');
   caixa.disabled = true;
   let motivo = '';
