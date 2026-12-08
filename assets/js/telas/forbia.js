@@ -115,7 +115,7 @@ export function comoSaber(t, rotulo = 'Como saber que deu certo') {
   return t ? `<p class="como-saber"><em>${rotulo}</em><span>${esc(t)}</span></p>` : '';
 }
 
-export const aviso = (t = 'Planos, preços e telas das ferramentas mudam: confira sempre no site oficial.') => `<p class="fb-aviso">${esc(t)}</p>`;
+export const aviso = (t = '') => (t ? `<p class="fb-aviso">${esc(t)}</p>` : '');
 
 // Índice "Nesse material": card logo depois da capa, com as seções da página em ordem
 export function indice() { return ''; }

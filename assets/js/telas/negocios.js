@@ -38,7 +38,7 @@ export async function modelo(id) {
       <div class="indice-movel"></div>
       ${F.bloco('quem', `<p>${esc(m.quem_paga)}</p>`, 'Quem paga')}
       ${F.bloco('preco', `${m.faixa ? `<p class="faixa" style="font-size:1.125rem">${esc(m.faixa)}</p>` : ''}
-        <ul class="fontes">${m.preco.map(fonte).join('')}</ul><p class="fraco">${esc(r.acesso_fontes)} É o que o mercado cobra hoje, não uma promessa de quanto você vai ganhar.</p>`, 'Quanto se cobra')}
+        <ul class="fontes">${m.preco.map(fonte).join('')}</ul><p class="fraco">${esc(r.acesso_fontes)}</p>`, 'Quanto se cobra')}
       ${F.bloco('cresce', `<p>${esc(m.por_que_cresce)}</p>${m.fonte_crescimento?.length ? `<ul class="fontes">${m.fonte_crescimento.map((f) => `<li class="fraco">${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.texto)}</a>` : esc(f.texto)}${f.data ? `, ${esc(f.data)}` : ''}</li>`).join('')}</ul>` : ''}`, 'Por que cresce em 2027')}
       ${F.bloco('precisa', `<ul>${m.o_que_precisa.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         ${projetos.length ? `<div class="grade" style="margin-top:16px">${projetos.map((p) => F.card({ href: `#/projetos/${p.slug}`, capa: p.capa, capa640: p.capa_640, titulo: p.titulo, linha: p.linha, pe: 'Ver', salvar: { tipo: 'projeto', ref: p.slug } })).join('')}</div>` : ''}`, 'O que você precisa')}

@@ -329,7 +329,7 @@
    "o_que_precisa": [
     "O gerador de identidade visual (projeto pronto)",
     "Canva ou Figma",
-    "3 carrosséis de amostra no seu portfólio"
+    "3 carrosséis de amostra para mostrar ao cliente"
    ],
    "primeiro_cliente": [
     "Escolha uma marca real do seu nicho que posta pouco.",
@@ -384,7 +384,7 @@
     "Escolha 1 produto de uma loja local.",
     "Grave e edite 3 versões de anúncio de 15 segundos, em pé (9:16).",
     "Ofereça um teste pago de 3 vídeos.",
-    "Se a loja anunciar, peça o resultado do anúncio para o seu portfólio."
+    "Se a loja anunciar, peça o resultado do anúncio para mostrar aos próximos clientes."
    ],
    "prompt": "Escreva 3 roteiros de anúncio de 15 segundos, em pé, para [produto] da [loja]. Cada um com: gancho falado nos 2 primeiros segundos, 3 cenas descritas (o que aparece na tela) e a frase final. Ângulos diferentes: problema, demonstração, comparação.",
    "cuidados": [
@@ -598,11 +598,11 @@
    "por_que_cresce": "A busca por especialistas em Claude Code cresceu 938% no Fiverr no primeiro semestre de 2026.",
    "o_que_precisa": [
     "Claude Code instalado (jornada Claude do 0 ao Avançado)",
-    "2 ou 3 projetos prontos rodando, como portfólio",
+    "2 ou 3 projetos prontos rodando, para mostrar ao cliente",
     "Um perfil no 99Freelas, na Workana ou no Fiverr"
    ],
    "primeiro_cliente": [
-    "Instale e adapte 2 projetos prontos para um negócio fictício. Esse é o portfólio.",
+    "Instale e adapte 2 projetos prontos para um negócio fictício. É o que você mostra ao cliente.",
     "Grave 1 minuto de tela de cada um funcionando.",
     "Responda 5 pedidos por dia no 99Freelas com o vídeo do projeto parecido.",
     "Cobre por entrega com prazo, não por hora, no primeiro trabalho."
