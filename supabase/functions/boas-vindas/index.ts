@@ -45,13 +45,13 @@ function html(nome: string, p: { mapa: string; etapa: string }): string {
 <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;color:#26004F;">${ola}</h1>
 <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#5b4a75;">O que você tem a partir de hoje:</p>
 <table role="presentation" cellpadding="0" cellspacing="0">
-${item('6 mapas e o Comece aqui, em etapas de até 20 minutos')}
+${item('6 mapas e o Comece aqui, com etapas passo a passo')}
 ${item('16 guias, 11 projetos prontos e 12 modelos de renda com preço e fonte')}
 ${item('Níveis que sobem com o que você entrega, não com o tempo de tela')}
 </table>
 <p style="margin:20px 0 6px;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#500397;">Seu primeiro passo de hoje</p>
 <p style="margin:0 0 4px;font-size:17px;line-height:1.4;font-weight:700;color:#26004F;">${esc(p.etapa)}</p>
-<p style="margin:0 0 24px;font-size:14px;line-height:1.5;color:#5b4a75;">Primeira etapa do mapa ${esc(p.mapa)}. Leva até 20 minutos.</p>
+<p style="margin:0 0 24px;font-size:14px;line-height:1.5;color:#5b4a75;">Primeira etapa do mapa ${esc(p.mapa)}.</p>
 <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#500397;border-radius:999px;">
 <a href="${APP}" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;">Abrir o primeiro passo</a>
 </td></tr></table>
@@ -67,11 +67,11 @@ function texto(nome: string, p: { mapa: string; etapa: string }): string {
     nome ? `Oi, ${nome}. Sua conta está pronta.` : 'Sua conta está pronta.',
     '',
     'O que você tem a partir de hoje:',
-    '- 6 mapas e o Comece aqui, em etapas de até 20 minutos',
+    '- 6 mapas e o Comece aqui, com etapas passo a passo',
     '- 16 guias, 11 projetos prontos e 12 modelos de renda com preço e fonte',
     '- Níveis que sobem com o que você entrega, não com o tempo de tela',
     '',
-    `Seu primeiro passo de hoje: ${p.etapa} (primeira etapa do mapa ${p.mapa}, até 20 minutos).`,
+    `Seu primeiro passo de hoje: ${p.etapa} (primeira etapa do mapa ${p.mapa}).`,
     '',
     `Abrir: ${APP}`,
   ].join('\n');

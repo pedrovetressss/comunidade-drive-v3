@@ -1,9 +1,9 @@
 // As 5 perguntas do primeiro acesso (ARQUITETURA 3.4). Uma por tela, com voltar, "Pular por agora"
 // e a linha "Isso muda". O resultado sai dos dados (níveis, mapas, projetos, guias, renda, insights).
-import { MARCA, marcaHTML } from '../marca.js?v=202612072334';
-import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612072334';
-import * as C from '../conta.js?v=202612072334';
-import * as D from '../dados.js?v=202612072334';
+import { MARCA, marcaHTML } from '../marca.js?v=202612080159';
+import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612080159';
+import * as C from '../conta.js?v=202612080159';
+import * as D from '../dados.js?v=202612080159';
 
 // Monta o plano a partir das respostas (a mesma conta do servidor para o nível)
 export async function plano(r) {
@@ -24,10 +24,10 @@ export async function plano(r) {
     if (x.tipo === 'mapa_do_quiz') {
       if (mapaId === 'engenharia-de-ia') {
         const eng = await D.engenharia(); const e0 = eng.etapas.find((y) => y.id === eng.acao?.etapa) || eng.etapas[0];
-        return e0 && { ...x, href: `#/engenharia/${e0.id}`, titulo: e0.titulo, tempo: null, capa: null };
+        return e0 && { ...x, href: `#/engenharia/${e0.id}`, titulo: e0.titulo, capa: null };
       }
       const m = mp.mapas.find((y) => y.id === mapaId); const e1 = m?.etapas?.[0];
-      return e1 && { ...x, href: `#/mapas/${m.id}/${e1.numero}`, titulo: e1.titulo, tempo: e1.tempo || x.tempo, capa: e1.capa || m.capa };
+      return e1 && { ...x, href: `#/mapas/${m.id}/${e1.numero}`, titulo: e1.titulo, capa: e1.capa || m.capa };
     }
     if (x.tipo === 'guia') { const g = await D.guia(x.id); return g && { ...x, href: `#/guias/${g.slug}`, titulo: g.titulo, capa: g.capa }; }
     if (x.tipo === 'projeto') { const p = await D.projeto(x.id); return p && { ...x, href: `#/projetos/${p.slug}`, titulo: p.titulo, capa: p.capa }; }
@@ -108,7 +108,7 @@ export async function tela(hash, { aoTerminar }) {
     raizEl.innerHTML = `${topo()}<div class="carregando"><span class="giro"></span>Montando o seu plano</div>`;
     const pl = await plano(r);
     try {
-      await C.salvarQuiz({ ...r, mapa: pl.mapa?.id, primeiro_passo: pl.passo && { href: pl.passo.href, titulo: pl.passo.titulo, tempo: pl.passo.tempo, tipo: pl.passo.tipo },
+      await C.salvarQuiz({ ...r, mapa: pl.mapa?.id, primeiro_passo: pl.passo && { href: pl.passo.href, titulo: pl.passo.titulo, tipo: pl.passo.tipo },
         indicacao: pl.indicacao && { href: pl.indicacao.href, titulo: pl.indicacao.titulo, texto: pl.indicacao.texto }, ritmo: pl.ritmo });
       C.lembrar('quiz-depois', null);
     } catch (erro) {
@@ -126,7 +126,7 @@ export async function tela(hash, { aoTerminar }) {
         <span class="rotulo">${esc(R.titulo)}</span>
         <h1>${esc(nivelTexto)}</h1><p class="mudo" style="font-size:1.0625rem;margin-top:-8px">${esc(pl.nivel.frase)}</p>
         ${pl.passo ? `<section class="card pad" style="display:grid;gap:10px"><span class="rotulo">${esc(R.primeiro_passo)}</span>
-          <h2>${esc(pl.passo.titulo)}</h2>${pl.passo.tempo ? `<p class="meta"><span>${ic('clock')}${esc(pl.passo.tempo)}</span></p>` : ''}
+          <h2>${esc(pl.passo.titulo)}</h2>
           <div class="acoes"><a class="btn acao" href="${pl.passo.href}" data-sair>${esc(R.acao)}${ic('arrow-right')}</a></div></section>` : ''}
         <div class="grade dois">
           ${pl.mapa ? `<a class="card item" href="${pl.mapa.href}" data-sair><div class="item-corpo"><span class="rotulo">${esc(R.mapa)}</span><h3>${esc(pl.mapa.titulo)}</h3>${pl.mapa.resultado ? `<p>${esc(pl.mapa.resultado)}</p>` : ''}<div class="item-pe"><span>Ver o mapa</span>${ic('arrow-right', 'p')}</div></div></a>` : ''}

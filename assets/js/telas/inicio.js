@@ -7,12 +7,12 @@
 // Ajustes 3 (3.5), pedido do Pedro: "exclua aquele '20min' do card": os cartões não mostram mais o tempo.
 // Ajustes 3 (3C), pedido do Pedro: "troque o card 'comece por aqui' por um card de 'criar animação em motion'": o card fica ao
 // lado do título (1440) ou logo abaixo dele (celular) e abre o gerador #/ia/motion. Os 4 cartões de baixo continuam.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612072334';
-import * as C from '../conta.js?v=202612072334';
-import * as D from '../dados.js?v=202612072334';
-import * as F from './forbia.js?v=202612072334';
-import { linhaNivel } from './nivel.js?v=202612072334';
-import { doDia } from './aprenda.js?v=202612072334';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612080159';
+import * as C from '../conta.js?v=202612080159';
+import * as D from '../dados.js?v=202612080159';
+import * as F from './forbia.js?v=202612080159';
+import { linhaNivel } from './nivel.js?v=202612080159';
+import { doDia } from './aprenda.js?v=202612080159';
 
 export async function inicio() {
   const [L, a, q, social, conteudo] = await Promise.all([linhaNivel(), D.aprenda(), D.quiz(),

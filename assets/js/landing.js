@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612072334';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612072334';
-import * as D from './dados.js?v=202612072334';
+import { MARCA, logoImg } from './marca.js?v=202612080159';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612080159';
+import * as D from './dados.js?v=202612080159';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }) => `<a class="card item" href="app/#/cadastro">
@@ -25,7 +25,7 @@ async function montar() {
     ['app/#/cadastro', capaProj?.capa, 'Páginas de vendas', 'LP de conversão, cardápio digital e página de serviço.'],
     ['app/#/cadastro', capaSocial?.capa, 'Carrosséis automáticos', 'Agentes deixam seu carrossel pronto toda manhã.'],
     ['app/#/cadastro', capaConteudo?.capa, 'Posts e anúncios virais', 'Ganchos que já funcionam e anúncios para testar.'],
-    ['#mapas', capaDe(mapas, 'atendimento-automatico'), 'Mapas', `${mapas.length} mapas e ${nEtapas} etapas de até 20 minutos, cada uma com um resultado pronto no fim.`],
+    ['#mapas', capaDe(mapas, 'atendimento-automatico'), 'Mapas', `${mapas.length} mapas e ${nEtapas} etapas, cada uma com um resultado pronto no fim.`],
     ['#projetos', 'assets/midia/capas/telas/lp-projetos.webp', 'Projetos prontos', `${pro.itens.length} sistemas abertos com o prompt de instalação e o que conferir em cada passo.`],
     ['app/#/cadastro', capaDe(gui.guias, 'automatizar-qualquer-processo'), 'Guias', `${gui.guias.length} tarefas avulsas, com o prompt dentro do passo.`],
     ['#aprenda', apr.midia_topo?.src, 'Aprenda em 1 min', `${apr.cards.length} insights: o pedido ruim, o bom e por que funciona.`],
@@ -36,7 +36,7 @@ async function montar() {
   ].map(([h, c, t, l, k]) => `<a class="card item lp-bloco${k ? ` ${k}` : ''}" href="${h}">${c ? `<div class="midia">${img(c, /\/biblioteca\//.test(c) ? c : v640(c), '')}</div>` : ''}<div class="item-corpo"><h3>${t}</h3><p>${esc(l)}</p></div></a>`).join('');
 
   $('#lp-mapas').innerHTML = mapas.map((x) => card({ capa: x.capa, titulo: x.titulo, linha: x.resultado,
-    meta: `<div class="meta"><span>${ic('list-checks')}${x.etapas.length} etapas</span>${x.tempo_total ? `<span>${ic('clock')}${esc(x.tempo_total)}</span>` : ''}</div>`, rodape: 'Começar' })).join('');
+    meta: `<div class="meta"><span>${ic('list-checks')}${x.etapas.length} etapas</span></div>`, rodape: 'Começar' })).join('');
 
   // Projetos com vídeo primeiro: o vídeo é do próprio repositório e mostra o projeto rodando
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,14 +46,13 @@ async function montar() {
     const v = x.midia.find((mm) => mm.tipo === 'video');
     const midia = v ? `<div class="midia"><video src="${src(v.src)}" poster="${src(v.poster)}" muted loop playsinline ${calmo ? 'controls' : 'autoplay'} preload="metadata" aria-label="${esc(v.legenda || x.titulo)}"></video></div>`
       : `<div class="midia">${img(x.capa, x.capa_640, '')}</div>`;
-    return `<a class="card item" href="app/#/cadastro">${midia}<div class="item-corpo"><h3>${esc(x.titulo)}</h3><p>${esc(x.o_que_faz)}</p>
-      <p class="fraco" style="-webkit-line-clamp:1">Quem usa: ${esc(x.quem_usa.slice(0, 3).join(', '))}</p>${pe('Ver no app')}</div></a>`;
+    return `<a class="card item" href="app/#/cadastro">${midia}<div class="item-corpo"><h3>${esc(x.titulo)}</h3><p>${esc(x.o_que_faz)}</p>${pe('Ver no app')}</div></a>`;
   }).join('');
 
   $('#lp-aprenda-frase').textContent = apr.frase;
 
   $('#lp-renda').innerHTML = [...ren.modelos].sort((a, b) => a.ordem - b.ordem).slice(0, 4).map((x) => card({ capa: x.capa, titulo: x.nome, linha: x.quem_paga,
-    meta: x.faixa ? `<span class="faixa">${esc(x.faixa)}</span>` : '', rodape: 'Ver' })).join('');
+    rodape: 'Ver' })).join('');
 
   $('#lp-curso-arte').innerHTML = img(eng.capa, v640(eng.capa), eng.titulo);
   $('#lp-curso-linha').textContent = eng.linha;
@@ -84,7 +83,6 @@ async function montar() {
 
   const extras = [
     { p: 'Preciso saber programar?', r: 'Não. Os mapas de negócio usam o Claude, o ChatGPT ou o Gemini no plano grátis. Só o Mapa de Engenharia de IA pede noções de programação, e a etapa 0 dele ensina o básico.' },
-    { p: 'Quanto tempo leva?', r: 'Cada etapa leva até 20 minutos e termina com um resultado pronto. Um mapa inteiro leva de 1 a 3 horas de mão na massa, no seu ritmo.' },
     { p: 'Vocês prometem renda?', r: 'Não. Renda com IA mostra o que o mercado cobra hoje por cada serviço, com fonte e data. Quanto você ganha depende do que você faz.' },
   ];
   $('#lp-perguntas').innerHTML = [...extras, ...pla.perguntas].map((x) => `<details><summary>${esc(x.p)}${ic('chevron-down')}</summary><p>${esc(x.r)}</p></details>`).join('');

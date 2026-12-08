@@ -137,8 +137,7 @@
      "primeiro_passo": {
       "tipo": "etapa",
       "id": "comece-aqui-1",
-      "texto": "Seu primeiro resultado com IA",
-      "tempo": "15 min"
+      "texto": "Seu primeiro resultado com IA"
      }
     },
     {
@@ -147,8 +146,7 @@
      "primeiro_passo": {
       "tipo": "etapa",
       "id": "comece-aqui-2",
-      "texto": "Seu pedido mais usado, reescrito e testado",
-      "tempo": "20 min"
+      "texto": "Seu pedido mais usado, reescrito e testado"
      }
     },
     {
@@ -157,8 +155,7 @@
      "primeiro_passo": {
       "tipo": "insight",
       "id": "pular-etapa-loop",
-      "texto": "Por que pular etapa vira loop, e como sair dele",
-      "tempo": "10 min"
+      "texto": "Por que pular etapa vira loop, e como sair dele"
      }
     },
     {
@@ -166,8 +163,7 @@
      "texto": "Funcionou, mas não virou dinheiro nem tempo livre",
      "primeiro_passo": {
       "tipo": "mapa_do_quiz",
-      "texto": "A primeira etapa do mapa que você escolheu",
-      "tempo": "20 min"
+      "texto": "A primeira etapa do mapa que você escolheu"
      },
      "regra": "Ajustes 3 (Parte 2): quem já usa IA e não teve retorno começa pela 1ª etapa do mapa da P2 (o objetivo dele). O modelo de renda fica como indicação da P3."
     }
@@ -184,7 +180,7 @@
      "texto": "Até 30 minutos",
      "ritmo": {
       "etapas_por_semana": 1,
-      "texto": "1 etapa de até 20 minutos por semana. Um mapa leva cerca de 2 meses."
+      "texto": "1 etapa por semana. Um mapa leva cerca de 2 meses."
      }
     },
     {
@@ -192,7 +188,7 @@
      "texto": "De 1 a 2 horas",
      "ritmo": {
       "etapas_por_semana": 4,
-      "texto": "4 etapas por semana, cerca de 1 hora e 20 minutos. Um mapa leva cerca de 2 semanas."
+      "texto": "4 etapas por semana. Um mapa leva cerca de 2 semanas."
      }
     },
     {
@@ -200,7 +196,7 @@
      "texto": "3 horas ou mais",
      "ritmo": {
       "etapas_por_semana": 8,
-      "texto": "8 etapas por semana, cerca de 2 horas e meia. Um mapa leva cerca de 1 semana."
+      "texto": "8 etapas por semana. Um mapa leva cerca de 1 semana."
      }
     }
    ]
@@ -210,7 +206,6 @@
   "tipo": "etapa",
   "id": "do-zero-1",
   "texto": "Sua conta no Claude, com o plano certo",
-  "tempo": "10 min",
   "regra": "Ajustes 3 (1.6): quem marca 'Nenhuma ainda' na P1 começa pelo mapa Do zero."
  },
  "renda_do_mapa": {

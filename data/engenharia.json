@@ -4,7 +4,7 @@
  "titulo": "Mapa de Engenharia de IA",
  "selo": "Curso completo",
  "capa": "assets/midia/capas/mapas/engenharia-de-ia.webp",
- "linha": "Um curso longo: 16 etapas em 7 fases, em sessões de cerca de 1 hora. Cada fase abre no seu nível, ou na hora no Pro.",
+ "linha": "Um curso longo: 16 etapas em 7 fases. Cada fase abre no seu nível, ou na hora no Pro.",
  "intro": "Do código comum à IA em produção: o LLM por dentro, busca em documentos, agentes, testes, segurança e deploy.",
  "aviso_fase_1": "Pede noções de programação. Se você nunca programou, faça antes a etapa 0.",
  "sessao": "Uma sessão é um bloco de estudo de mais ou menos uma hora e meia.",
@@ -614,8 +614,7 @@
    ],
    "precisa": {
     "antes": "Nada. Esta é a largada.",
-    "custo": "R$ 0 (Python, FastAPI, PostgreSQL, Git e Docker são grátis)",
-    "tempo": "22 sessões de cerca de 1 h 30"
+    "custo": "R$ 0 (Python, FastAPI, PostgreSQL, Git e Docker são grátis)"
    },
    "primeiros_testes": [
     "Peça a alguém para clonar o seu repositório e rodar só com o README.",
@@ -1138,8 +1137,7 @@
    ],
    "precisa": {
     "antes": "Nada.",
-    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso",
-    "tempo": "15 sessões de cerca de 1 h 30"
+    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso"
    },
    "primeiros_testes": [
     "Conte os tokens do mesmo texto em português e em inglês e explique a diferença.",
@@ -1645,8 +1643,7 @@
    ],
    "precisa": {
     "antes": "Etapa 1 · Como um LLM funciona",
-    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso",
-    "tempo": "19 sessões de cerca de 1 h 30"
+    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso"
    },
    "primeiros_testes": [
     "Derrube a internet no meio de um pedido e veja o app tentar de novo.",
@@ -1979,8 +1976,7 @@
    ],
    "precisa": {
     "antes": "Etapa 2 · Programando com APIs de LLM",
-    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso",
-    "tempo": "11 sessões de cerca de 1 h 30"
+    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso"
    },
    "primeiros_testes": [
     "Rode 2 versões do seu prompt em 20 exemplos e compare as notas.",
@@ -2547,8 +2543,7 @@
    ],
    "precisa": {
     "antes": "Etapa 3 · Engenharia de prompt",
-    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso (bancos vetoriais com plano grátis)",
-    "tempo": "27 sessões de cerca de 1 h 30"
+    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso (bancos vetoriais com plano grátis)"
    },
    "primeiros_testes": [
     "Faça 10 perguntas cuja resposta você sabe e conte quantas vieram com a fonte certa.",
@@ -3141,8 +3136,7 @@
    ],
    "precisa": {
     "antes": "Etapa 4 · Busca em documentos (RAG)",
-    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso",
-    "tempo": "22 sessões de cerca de 1 h 30"
+    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso"
    },
    "primeiros_testes": [
     "Dê ao agente uma tarefa que precisa de 3 ferramentas e leia o rastro.",
@@ -3540,8 +3534,7 @@
    ],
    "precisa": {
     "antes": "Etapa 5 · Agentes de IA",
-    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso",
-    "tempo": "13 sessões de cerca de 1 h 30"
+    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso"
    },
    "primeiros_testes": [
     "Meça os tokens de uma tarefa longa antes e depois da compactação.",
@@ -4069,8 +4062,7 @@
    ],
    "precisa": {
     "antes": "Etapa 4 · Busca em documentos (RAG) e Etapa 5 · Agentes de IA",
-    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso (ferramentas de avaliação abertas)",
-    "tempo": "17 sessões de cerca de 1 h 30"
+    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso (ferramentas de avaliação abertas)"
    },
    "primeiros_testes": [
     "Mude o prompt do seu RAG e veja a nota no conjunto de testes.",
@@ -4431,8 +4423,7 @@
    ],
    "precisa": {
     "antes": "Etapa 7 · Avaliação de LLMs",
-    "custo": "R$ 0 (ferramentas de red team abertas)",
-    "tempo": "15 sessões de cerca de 1 h 30"
+    "custo": "R$ 0 (ferramentas de red team abertas)"
    },
    "primeiros_testes": [
     "Esconda uma instrução num documento do seu RAG e veja se o app obedece.",
@@ -4844,8 +4835,7 @@
    ],
    "precisa": {
     "antes": "Etapa 8 · Segurança de IA",
-    "custo": "R$ 0",
-    "tempo": "16 sessões de cerca de 1 h 30"
+    "custo": "R$ 0"
    },
    "primeiros_testes": [
     "Escreva o documento de desenho de um app seu e peça a alguém para achar o ponto fraco.",
@@ -5441,8 +5431,7 @@
    ],
    "precisa": {
     "antes": "Etapas 0, 4, 5, 7 e 8",
-    "custo": "Créditos grátis da AWS para conta nova; depois, pelo uso (crie um alerta de gasto antes)",
-    "tempo": "23 sessões de cerca de 1 h 30"
+    "custo": "Créditos grátis da AWS para conta nova; depois, pelo uso (crie um alerta de gasto antes)"
    },
    "primeiros_testes": [
     "Faça uma mudança que piora a avaliação e veja o deploy ser barrado.",
@@ -6012,8 +6001,7 @@
    ],
    "precisa": {
     "antes": "Etapa 9 · Desenho de sistemas de IA e Etapa 10 · LLMOps",
-    "custo": "Créditos grátis das nuvens para começar; depois, pelo uso",
-    "tempo": "18 sessões de cerca de 1 h 30"
+    "custo": "Créditos grátis das nuvens para começar; depois, pelo uso"
    },
    "primeiros_testes": [
     "Rode o mesmo pedido em 2 plataformas e compare custo e demora.",
@@ -6762,8 +6750,7 @@
    ],
    "precisa": {
     "antes": "Etapas 1, 2 e 4",
-    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso (imagem e áudio custam mais que texto)",
-    "tempo": "20 sessões de cerca de 1 h 30"
+    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso (imagem e áudio custam mais que texto)"
    },
    "primeiros_testes": [
     "Mande 10 notas fiscais para o modelo de visão e conte os campos certos.",
@@ -7323,8 +7310,7 @@
    ],
    "precisa": {
     "antes": "Etapas 1, 7 e 11",
-    "custo": "R$ 0 com GPU grátis do Google Colab para modelos pequenos; GPU paga para maiores",
-    "tempo": "16 sessões de cerca de 1 h 30"
+    "custo": "R$ 0 com GPU grátis do Google Colab para modelos pequenos; GPU paga para maiores"
    },
    "primeiros_testes": [
     "Compare o modelo ajustado com o melhor prompt no mesmo conjunto de testes.",
@@ -7583,8 +7569,7 @@
    ],
    "precisa": {
     "antes": "Etapas 4, 5, 10 e 12",
-    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso; hospedagem grátis",
-    "tempo": "16 sessões de cerca de 1 h 30"
+    "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso; hospedagem grátis"
    },
    "primeiros_testes": [
     "Peça a alguém para rodar cada projeto só com o README.",
@@ -8036,8 +8021,7 @@
    ],
    "precisa": {
     "antes": "Etapa 14 · Projetos de portfólio",
-    "custo": "R$ 0",
-    "tempo": "16 sessões de cerca de 1 h 30"
+    "custo": "R$ 0"
    },
    "primeiros_testes": [
     "Faça uma simulação completa e anote as 3 perguntas mais fracas.",
@@ -8090,13 +8074,12 @@
   "Diz quanto cada etapa pesa na entrevista e no dia a dia."
  ],
  "nao_faz": [
-  "Não é atalho: são 286 sessões de cerca de 1 h 30 cada.",
+  "Não é atalho: é um curso longo, de 286 sessões.",
   "Não é para quem só quer usar IA no negócio: para isso, os outros mapas."
  ],
  "precisa": {
   "contas": "Python, Git, uma chave de API (a do Gemini é grátis) e noções de programação a partir da fase 1",
-  "custo": "R$ 0 nas fases 1 a 4 com o Gemini grátis (OpenAI e Anthropic cobram pelo uso); nuvem e GPU pelo uso nas fases 5 e 6",
-  "tempo": "286 sessões de cerca de 1 h 30"
+  "custo": "R$ 0 nas fases 1 a 4 com o Gemini grátis (OpenAI e Anthropic cobram pelo uso); nuvem e GPU pelo uso nas fases 5 e 6"
  },
  "primeiros_testes": [
   "Termine a etapa 0 e publique o primeiro repositório.",

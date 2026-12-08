@@ -63,7 +63,11 @@ async function chamarModelo(modelo: string, corpo: unknown, esperaPrimeiro: numb
       method: 'POST', signal: ctrl.signal,
       headers: { 'x-goog-api-key': GEMINI, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo),
     });
-    if (!r.ok || !r.body) throw new Error(`HTTP ${r.status}`);
+    if (!r.ok || !r.body) {
+      // 429 da cota do DIA (nível grátis: "PerDay") não volta em segundos; o de minuto e o 503 voltam (Ajuste de 08/12)
+      const corpoErro = r.status === 429 ? await r.text().catch(() => '') : '';
+      throw new Error(/PerDay/i.test(corpoErro) ? 'HTTP 429 cota do dia' : `HTTP ${r.status}`);
+    }
     const leitor = r.body.pipeThrough(new TextDecoderStream()).getReader();
     let buf = '', saida = '', uso: Uso = {}, fim = '';
     for (;;) {
@@ -105,29 +109,47 @@ function fila(tipo: string) {
   const livre = (m: string) => !((descanso.get(m) || 0) > agora);
   return [...lista.filter(livre), ...lista.filter((m) => !livre(m))];
 }
+// Rodadas (ajuste de 08/12, causa do "A IA está cheia agora"): no grátis, o 3.6 e o 3.8 ficam sem a cota do dia e o 3.1 dá 503
+// "high demand"; um soluço de 1 s do principal fazia a função desistir em 3 s. Agora, se a rodada inteira cair por erro passageiro
+// (503, 429 de minuto, 6 s mudo, stream cortado, saída inválida), espera 1,5 s, 3 s, 5 s… e tenta de novo, até o teto de insistência.
+// O 429 da cota do dia sai da rodada e descansa 30 min. A tela nunca vê as rodadas: só a resposta, ou o aviso no fim do teto.
+const INSISTIR_MS: Record<string, number> = { chat: 25000, lp: 60000, posts: 60000, motion: 60000 };
+const PAUSAS_MS = [1500, 3000, 5000, 5000, 5000, 5000];
+const DESCANSO_DIA_MS = 30 * 60000;
 async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unknown, falharN = 0) {
-  const inicio = Date.now(), prazo = inicio + PRAZO_TOTAL_MS;
+  const inicio = Date.now(), prazo = inicio + PRAZO_TOTAL_MS, teto = inicio + (INSISTIR_MS[tipo] || 25000);
   const tentativas: Tentativa[] = [];
   const forcados = new Set(MODELOS[tipo].slice(0, falharN));
-  for (const modelo of fila(tipo)) {
-    if (Date.now() > prazo - 3000) break;
-    const t0 = Date.now();
-    const marca: { pb?: number } = {};
-    try {
-      const r = await chamarModelo(modelo, corpo, ESPERA_PRIMEIRO_MS, prazo, forcados.has(modelo), marca);
-      let valor: unknown;
-      try { valor = validar(r.texto); } catch (e) {
-        tentativas.push({ modelo, ok: false, ms: Date.now() - t0, pb: marca.pb, erro: `saída inválida: ${(e as Error).message}`.slice(0, 160) });
-        descanso.delete(modelo); // está de pé (só errou o esquema): não descansa
-        continue;
+  const semCota = new Set<string>();
+  for (let rodada = 0; rodada <= PAUSAS_MS.length; rodada++) {
+    if (rodada > 0) {
+      const pausa = PAUSAS_MS[rodada - 1];
+      // só abre outra rodada se ainda há modelo que pode voltar e tempo para a pausa + o 1º pedaço
+      if (!MODELOS[tipo].some((m) => !semCota.has(m) && !forcados.has(m)) || Date.now() + pausa + ESPERA_PRIMEIRO_MS > teto) break;
+      await new Promise((ok) => setTimeout(ok, pausa));
+    }
+    for (const modelo of fila(tipo)) {
+      if (semCota.has(modelo) || (rodada > 0 && forcados.has(modelo))) continue;
+      if (Date.now() > prazo - 3000) break;
+      const t0 = Date.now();
+      const marca: { pb?: number } = {};
+      try {
+        const r = await chamarModelo(modelo, corpo, ESPERA_PRIMEIRO_MS, prazo, forcados.has(modelo), marca);
+        let valor: unknown;
+        try { valor = validar(r.texto); } catch (e) {
+          tentativas.push({ modelo, ok: false, ms: Date.now() - t0, pb: marca.pb, erro: `saída inválida: ${(e as Error).message}`.slice(0, 160) });
+          descanso.delete(modelo); // está de pé (só errou o esquema): não descansa
+          continue;
+        }
+        tentativas.push({ modelo, ok: true, ms: Date.now() - t0, pb: marca.pb });
+        descanso.delete(modelo); // respondeu: volta para o lugar dele na fila
+        return { valor, modelo, uso: r.uso, tentativas, ms: Date.now() - inicio };
+      } catch (e) {
+        const erro = String((e as Error).message).slice(0, 160);
+        tentativas.push({ modelo, ok: false, ms: Date.now() - t0, pb: marca.pb, erro: rodada ? `r${rodada + 1}: ${erro}` : erro });
+        if (/cota do dia/.test(erro)) { semCota.add(modelo); descanso.set(modelo, Date.now() + DESCANSO_DIA_MS); }
+        else if (/HTTP 429|HTTP 503|UNAVAILABLE|RESOURCE_EXHAUSTED|sem resposta/.test(erro)) descanso.set(modelo, Date.now() + DESCANSO_MS);
       }
-      tentativas.push({ modelo, ok: true, ms: Date.now() - t0, pb: marca.pb });
-      descanso.delete(modelo); // respondeu: volta para o lugar dele na fila
-      return { valor, modelo, uso: r.uso, tentativas, ms: Date.now() - inicio };
-    } catch (e) {
-      const erro = String((e as Error).message).slice(0, 160);
-      tentativas.push({ modelo, ok: false, ms: Date.now() - t0, pb: marca.pb, erro });
-      if (/HTTP 429|HTTP 503|UNAVAILABLE|RESOURCE_EXHAUSTED|sem resposta/.test(erro)) descanso.set(modelo, Date.now() + DESCANSO_MS);
     }
   }
   return { valor: null, modelo: null, uso: {} as Uso, tentativas, ms: Date.now() - inicio };

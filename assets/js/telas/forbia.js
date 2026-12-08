@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por etapa, guia, projeto, ferramenta,
 // mapa e etapa da Engenharia. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612072334';
-import { md } from '../markdown.js?v=202612072334';
-import * as C from '../conta.js?v=202612072334';
-import * as D from '../dados.js?v=202612072334';
-import { celebrar, atualizarSaldo, render } from '../app.js?v=202612072334';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612080159';
+import { md } from '../markdown.js?v=202612080159';
+import * as C from '../conta.js?v=202612080159';
+import * as D from '../dados.js?v=202612080159';
+import { celebrar, atualizarSaldo, render } from '../app.js?v=202612080159';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -104,7 +104,7 @@ export function resumo({ faz, naoFaz, precisa, testes }) {
 export const trio = (o) => resumo(o);
 export function precisaDL(p) {
   if (!p) return '';
-  const linhas = [['Contas', p.contas], ['Antes', p.antes], ['Custo', p.custo], ['Tempo', p.tempo]].filter(([, v]) => v);
+  const linhas = [['Contas', p.contas], ['Antes', p.antes], ['Custo', p.custo]].filter(([, v]) => v);
   return `${p.contas_md ? `<div class="texto-md">${md(p.contas_md)}</div>` : ''}<ul class="fb-lista">${linhas.map(([k, v]) => `<li><b>${k}:</b> ${esc(v)}</li>`).join('')}</ul>`;
 }
 
@@ -168,11 +168,11 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612072334').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612080159').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
   const hoje = new Date().toDateString();
   if (C.lembrado('sinal-limite') === hoje) return;
   C.lembrar('sinal-limite', hoje);
-  setTimeout(() => import('../sinal.js?v=202612072334').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612080159').then((m) => m.mostrarSinal('limite')), 600);
 }
 export function porta(tipo, ref) {
   const s = C.saldo();

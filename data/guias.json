@@ -182,7 +182,7 @@
    "mapas": [
     "conteudo-que-traz-cliente"
    ],
-   "primeiro_resultado": "Em 30 min: as ferramentas conectadas, as travas criadas e o Gerente respondendo.",
+   "primeiro_resultado": "As ferramentas conectadas, as travas criadas e o Gerente respondendo.",
    "objetivo": "Trocar a rotina de \"fazer 5 trabalhos ao mesmo tempo\" (acompanhar o nicho, achar o que dizer, escrever na sua voz, criar o visual, publicar na hora certa e medir) por uma **equipe de 6 agentes**, cada um com uma função. Seu papel vira uma decisão só: **sim ou não**.",
    "antes_de_comecar": [
     {
@@ -351,7 +351,7 @@
     "conteudo-que-traz-cliente",
     "primeiro-dinheiro"
    ],
-   "primeiro_resultado": "Em 30 min: a primeira LP do grupo pronta para receber o clique.",
+   "primeiro_resultado": "A primeira LP do grupo pronta para receber o clique.",
    "objetivo": "Encher um grupo de ofertas de afiliado (WhatsApp ou Telegram) com tráfego pago da Meta de forma previsível, medindo qual página converte e escalando só o que dá resultado. É um dos caminhos mais rápidos de **levantar caixa** com IA: o motor de ofertas roda sozinho e o anúncio traz gente.",
    "antes_de_comecar": [],
    "passos": [
@@ -502,7 +502,7 @@
     "vender-mais",
     "primeiro-dinheiro"
    ],
-   "primeiro_resultado": "Em 30 min: a estrutura de seções da referência rodando na sua máquina.",
+   "primeiro_resultado": "A estrutura de seções da referência rodando na sua máquina.",
    "objetivo": "Pegar uma ferramenta ou site de referência (muitas vezes de um tutorial em inglês) e, com um agente que navega, reproduzir **a estrutura e o funcionamento** como ponto de partida, para depois converter em **produto seu**, com sua marca, seu texto e seu design.",
    "antes_de_comecar": [
     {
@@ -658,7 +658,7 @@
     "comece-aqui",
     "atendimento-automatico"
    ],
-   "primeiro_resultado": "Em 30 min: o objetivo e o plano do primeiro processo, escritos e revisados pelo agente.",
+   "primeiro_resultado": "O objetivo e o plano do primeiro processo, escritos e revisados pelo agente.",
    "objetivo": "Aprender o raciocínio que serve para automatizar **qualquer** rotina de um negócio (agendamento, atendimento, cobrança, relatórios, contratação) com um agente de IA, mesmo sem saber programar.",
    "antes_de_comecar": [
     {
@@ -825,7 +825,7 @@
     "vender-mais",
     "conteudo-que-traz-cliente"
    ],
-   "primeiro_resultado": "Em 30 min: o primeiro relatório de saúde do site com as 5 correções da semana.",
+   "primeiro_resultado": "O primeiro relatório de saúde do site com as 5 correções da semana.",
    "objetivo": "Montar um sistema semanal de tráfego orgânico em que **5 agentes de IA, cada um com uma função**, pesquisam palavras-chave, roteirizam vídeos, escrevem artigos, auditam o site e buscam links, e **nada vai ao ar sem o seu \"sim\"**.",
    "antes_de_comecar": [
     {
@@ -998,7 +998,7 @@
     "vender-mais",
     "primeiro-dinheiro"
    ],
-   "primeiro_resultado": "Em 30 min, com as anotações em mãos: o diagnóstico preenchido e o gargalo principal escolhido.",
+   "primeiro_resultado": "Com as anotações em mãos: o diagnóstico preenchido e o gargalo principal escolhido.",
    "objetivo": "Fazer o diagnóstico de uma empresa (a sua ou de alguém próximo) e achar a única etapa que mais trava o crescimento agora. Sem diagnóstico, todo mundo trata o sintoma: \"preciso de mais seguidores\", \"preciso de site novo\". O diagnóstico mostra onde a venda realmente trava.",
    "antes_de_comecar": [
     {
@@ -1134,7 +1134,7 @@
    "mapas": [
     "atendimento-automatico"
    ],
-   "primeiro_resultado": "Em 30 min: o primeiro resumo da manhã, com links para cada e-mail e evento.",
+   "primeiro_resultado": "O primeiro resumo da manhã, com links para cada e-mail e evento.",
    "objetivo": "Ter um assistente que **prepara** você para cada reunião, **persegue** cada pendência e entrega toda manhã uma lista curta de decisões. Ele faz a preparação e o acompanhamento; **você mantém as decisões e o botão Enviar**.",
    "antes_de_comecar": [
     {
@@ -1302,7 +1302,7 @@
    "mapas": [
     "primeiro-dinheiro"
    ],
-   "primeiro_resultado": "Em 30 min: a primeira página coletada em CSV e conferida.",
+   "primeiro_resultado": "A primeira página coletada em CSV e conferida.",
    "objetivo": "Converter páginas da web (concorrentes, catálogos, notícias do nicho, documentação) em **dados limpos que a IA consegue ler**, escolhendo a ferramenta gratuita certa para cada caso, e respeitando a lei e as regras dos sites.",
    "antes_de_comecar": [
     {
@@ -1466,7 +1466,7 @@
    "mapas": [
     "vender-mais"
    ],
-   "primeiro_resultado": "Em 30 min: o passo do funil onde mais gente sai, com o número que prova.",
+   "primeiro_resultado": "O passo do funil onde mais gente sai, com o número que prova.",
    "objetivo": "Colocar um agente de IA para fazer **toda a parte trabalhosa do design** (achar o problema, escrever, desenhar opções, conferir o resultado) e ficar com você só a parte que exige gosto e responsabilidade: **decidir**.",
    "antes_de_comecar": [
     {
@@ -1621,7 +1621,7 @@
     "atendimento-automatico",
     "seu-software"
    ],
-   "primeiro_resultado": "Em 20 min: o cofre criado, o CLAUDE.md escrito e as primeiras páginas ligadas.",
+   "primeiro_resultado": "O cofre criado, o CLAUDE.md escrito e as primeiras páginas ligadas.",
    "objetivo": "Montar uma pasta onde tudo que você salva (artigos, transcrições de call, posts, documentos) é **lido, resumido, ligado ao resto e guardado** pela IA. Depois você pergunta e ela responde a partir do **seu** acervo, não da internet. É a base de memória de longo prazo da comunidade.",
    "antes_de_comecar": [
     {
@@ -1720,7 +1720,7 @@
      "como_saber": "De manhã, o que entrou ontem em fontes/ já está processado."
     }
    ],
-   "resultado_esperado": "Em 20 minutos, um cérebro funcionando com as primeiras páginas ligadas. Em 30 dias, um acervo que responde \"o que eu já sei sobre X?\" com fonte, e que gera posts, propostas e aulas a partir do seu próprio conhecimento.",
+   "resultado_esperado": "Um cérebro funcionando com as primeiras páginas ligadas. Em 30 dias, um acervo que responde \"o que eu já sei sobre X?\" com fonte, e que gera posts, propostas e aulas a partir do seu próprio conhecimento.",
    "depois": [
     {
      "titulo": "Vá além",
@@ -1794,7 +1794,7 @@
     "comece-aqui",
     "seu-software"
    ],
-   "primeiro_resultado": "Em 30 min: os 3 plugins essenciais instalados e testados numa tarefa real.",
+   "primeiro_resultado": "Os 3 plugins essenciais instalados e testados numa tarefa real.",
    "objetivo": "Sair do Claude Code \"de fábrica\" e instalar, em ordem de impacto, os complementos gratuitos que resolvem as 4 reclamações mais comuns: **visual genérico, código chutado, IA que esquece tudo e documentação desatualizada**.",
    "antes_de_comecar": [
     {
@@ -1930,7 +1930,7 @@
    "mapas": [
     "conteudo-que-traz-cliente"
    ],
-   "primeiro_resultado": "Em 30 min: a primeira animação renderizada a partir de um pedido cena por cena.",
+   "primeiro_resultado": "A primeira animação renderizada a partir de um pedido cena por cena.",
    "objetivo": "Parar de pedir \"faz uma animação bonita\" (que gera resultado aleatório) e passar a pedir **como um editor de vídeo pede**: com o nome do efeito, a duração e a curva de movimento. Depois, escolher a ferramenta grátis certa para a IA gerar o vídeo ou a animação.",
    "antes_de_comecar": [
     {
@@ -2070,7 +2070,7 @@
    "mapas": [
     "seu-software"
    ],
-   "primeiro_resultado": "Em 30 min: o primeiro subagente criado e rodando numa tarefa pequena.",
+   "primeiro_resultado": "O primeiro subagente criado e rodando numa tarefa pequena.",
    "objetivo": "Parar de usar **um** agente que faz tudo (e erra no meio) e montar uma **equipe de subagentes especializados**, coordenada por um orquestrador, onde cada etapa do desenvolvimento tem dono e critério de saída.",
    "antes_de_comecar": [
     {
@@ -2254,7 +2254,7 @@
    "mapas": [
     "seu-software"
    ],
-   "primeiro_resultado": "Em 30 min: a fotografia da estrutura e o primeiro diagrama das camadas.",
+   "primeiro_resultado": "A fotografia da estrutura e o primeiro diagrama das camadas.",
    "objetivo": "Entender em uma hora um sistema grande que você herdou (de um dev que saiu, de um cliente ou de um projeto open source como os dos Projetos prontos) **sem ler arquivo por arquivo**: a IA monta um mapa de arquivos, camadas, dependências e regras de negócio, e você navega por perguntas.",
    "antes_de_comecar": [
     {
@@ -2408,7 +2408,7 @@
    "mapas": [
     "seu-software"
    ],
-   "primeiro_resultado": "Em 30 min: a medição do contexto de hoje e os primeiros MCPs desligados.",
+   "primeiro_resultado": "A medição do contexto de hoje e os primeiros MCPs desligados.",
    "objetivo": "Pagar menos e bater menos no limite de uso **sem trocar de modelo**. O segredo não é um modelo mais inteligente; é parar de despejar ferramentas e dados brutos no contexto e deixar o agente **escrever código** que chama as ferramentas e filtra o resultado.",
    "antes_de_comecar": [
     {
@@ -2571,7 +2571,7 @@
    "mapas": [
     "seu-software"
    ],
-   "primeiro_resultado": "Em 30 min: o primeiro hook bloqueando comandos de apagar.",
+   "primeiro_resultado": "O primeiro hook bloqueando comandos de apagar.",
    "objetivo": "Parar de \"pedir por favor\" para a IA. Você vai mover as regras que **não podem ser quebradas** (apagar arquivos, mexer em produção, dizer que terminou sem testar) do `CLAUDE.md` para **hooks**: comandos que o próprio Claude Code executa em momentos fixos e que conseguem **bloquear** uma ação.",
    "antes_de_comecar": [
     {

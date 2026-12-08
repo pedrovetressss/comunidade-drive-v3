@@ -36,7 +36,7 @@ Diagnóstico e Delegação (achar o gargalo, decidir o que a IA faz) · Referên
 ## Catálogo
 Mapas #/mapas/ID, etapa #/mapas/ID/N:
 - do-zero: 1 Conta no Claude; 2 Claude no seu computador; 3 Terminal sem medo; 4 Pastas e arquivos; 5 Conta configurada
-- comece-aqui: 1 Primeiro resultado com IA em 15 minutos; 2 Pedido mais usado; 3 Tarefa da semana com o passo a passo desenhado
+- comece-aqui: 1 Primeiro resultado com IA; 2 Pedido mais usado; 3 Tarefa da semana com o passo a passo desenhado
 - vender-mais: Vender mais: página e funil. 1 Funil do seu negócio; 2 Copy da sua página em 8 seções; 3 Cores e fontes da sua marca num arquivo; 4 Página no ar; 5 Medição ligada; 6 Oferta reescrita e o convite para conversar; 7 Teste na página; 8 Relatório do funil chegando sozinho toda segunda
 - atendimento-automatico: Atendimento e rotina no automático. 1 Claude que já conhece o seu negócio; 2 Processo seu no papel; 3 Roteiro de atendimento com as respostas difíceis; 4 WhatsApp respondendo fora do horário; 5 Skill para a tarefa; 6 Agenda do dia chegando sozinha às 7h; 7 Agente com limite
 - conteudo-que-traz-cliente: Conteúdo que traz cliente. 1 O que já funcionou nos seus posts; 2 Calendário de 14 dias em 3 pilares; 3 10 ganchos a partir do que já funcionou no seu nicho; 4 Primeiro carrossel publicado; 5 Vídeo curto de 30 segundos publicado; 6 5 criativos de anúncio; 7 Conteúdo vira 8 peças

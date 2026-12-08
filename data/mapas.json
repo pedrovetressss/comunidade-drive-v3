@@ -1,7 +1,7 @@
 {
  "versao": "v3",
  "titulo": "Mapas",
- "linha": "Cada etapa leva até 20 minutos e termina com o resultado pronto.",
+ "linha": "Cada etapa termina com o resultado pronto.",
  "etapa_comum": "comece-aqui",
  "mapas": [
   {
@@ -9,7 +9,7 @@
    "ordem": -1,
    "titulo": "Do zero",
    "resultado": "O Claude instalado, configurado e com a pasta do seu projeto pronta",
-   "linha": "Para quem nunca usou IA: conta, instalação, terminal, pastas e configuração, em 5 etapas de até 15 minutos.",
+   "linha": "Para quem nunca usou IA: conta, instalação, terminal, pastas e configuração, em 5 etapas.",
    "quiz": null,
    "renda": null,
    "guias": [
@@ -17,7 +17,6 @@
    ],
    "projetos": [],
    "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
-   "tempo_total": "1 h 05 min de mão na massa",
    "renda_rotulo": "Se quiser vender isso como serviço",
    "n_etapas": 5,
    "o_que_voce_tem_no_fim": [
@@ -33,7 +32,6 @@
      "mapa": "do-zero",
      "numero": 1,
      "titulo": "Sua conta no Claude, com o plano certo",
-     "tempo": "10 min",
      "objetivo": "Criar a sua conta no Claude, entender o que o plano grátis faz e trocar a primeira mensagem.",
      "passos": [
       {
@@ -86,8 +84,7 @@
      ],
      "precisa": {
       "contas": "Um e-mail ou uma conta Google",
-      "custo": "R$ 0 no Free; o Pro é cobrado em dólar",
-      "tempo": "10 min"
+      "custo": "R$ 0 no Free; o Pro é cobrado em dólar"
      },
      "primeiros_testes": [
       "Peça a mesma tarefa de 2 jeitos, um curto e um com detalhes, e compare.",
@@ -115,7 +112,6 @@
      "mapa": "do-zero",
      "numero": 2,
      "titulo": "O Claude no seu computador",
-     "tempo": "15 min",
      "objetivo": "Instalar o Claude no computador: o app, se você está no Free, ou o Claude Code, se você está no Pro.",
      "passos": [
       {
@@ -167,8 +163,7 @@
      ],
      "precisa": {
       "contas": "A conta da etapa 1 (Pro para o Claude Code)",
-      "custo": "R$ 0 no app; o Claude Code vem com o Pro",
-      "tempo": "15 min"
+      "custo": "R$ 0 no app; o Claude Code vem com o Pro"
      },
      "primeiros_testes": [
       "Abra o app e mande a mesma mensagem da etapa 1.",
@@ -195,7 +190,6 @@
      "mapa": "do-zero",
      "numero": 3,
      "titulo": "O terminal sem medo: seu primeiro comando",
-     "tempo": "10 min",
      "objetivo": "Abrir o terminal, andar entre as pastas e abrir o Claude Code pela primeira vez.",
      "passos": [
       {
@@ -253,8 +247,7 @@
      ],
      "precisa": {
       "contas": "O Claude Code da etapa 2 (ou o app, no Free)",
-      "custo": "R$ 0",
-      "tempo": "10 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Abra o terminal amanhã e chegue em Documents sem olhar esta página.",
@@ -281,7 +274,6 @@
      "mapa": "do-zero",
      "numero": 4,
      "titulo": "Pastas e arquivos: a casa do seu projeto",
-     "tempo": "15 min",
      "objetivo": "Criar a pasta do seu primeiro projeto e fazer o Claude Code escrever o primeiro arquivo dentro dela.",
      "passos": [
       {
@@ -343,8 +335,7 @@
      ],
      "precisa": {
       "contas": "O Claude Code (ou o app, no Free)",
-      "custo": "R$ 0",
-      "tempo": "15 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Peça para ele acrescentar uma 4ª linha no LEIA-ME.md e confira o arquivo.",
@@ -372,7 +363,6 @@
      "mapa": "do-zero",
      "numero": 5,
      "titulo": "Sua conta configurada: idioma, memória e instruções",
-     "tempo": "15 min",
      "objetivo": "Deixar o Claude falando do seu jeito: em português, lembrando de você e seguindo as suas regras no projeto.",
      "passos": [
       {
@@ -432,8 +422,7 @@
      ],
      "precisa": {
       "contas": "A conta da etapa 1 e a pasta da etapa 4",
-      "custo": "R$ 0",
-      "tempo": "15 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Abra uma conversa nova e pergunte \"o que você sabe sobre mim?\".",
@@ -480,8 +469,7 @@
    ],
    "precisa": {
     "contas": "Um e-mail e um computador com Windows 10 ou Mac",
-    "custo": "R$ 0 no Free; o Claude Code vem com o Pro",
-    "tempo": "65 min"
+    "custo": "R$ 0 no Free; o Claude Code vem com o Pro"
    },
    "primeiros_testes": [
     "Faça a etapa 1 do Comece aqui logo depois.",
@@ -532,8 +520,7 @@
      "id": "comece-aqui-1",
      "mapa": "comece-aqui",
      "numero": 1,
-     "titulo": "Seu primeiro resultado com IA em 15 minutos",
-     "tempo": "15 min",
+     "titulo": "Seu primeiro resultado com IA",
      "objetivo": "Tirar uma tarefa da sua semana das suas mãos e ver quanto tempo sobra.",
      "passos": [
       {
@@ -599,8 +586,7 @@
      ],
      "precisa": {
       "contas": "Uma conta grátis do Claude, do ChatGPT ou do Gemini",
-      "custo": "R$ 0",
-      "tempo": "15 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Rode o mesmo pedido na semana que vem, com dados novos, e compare o tempo.",
@@ -628,7 +614,6 @@
      "mapa": "comece-aqui",
      "numero": 2,
      "titulo": "Seu pedido mais usado, reescrito e testado",
-     "tempo": "20 min",
      "objetivo": "Trocar o pedido que você repete toda semana por uma versão que acerta de primeira.",
      "passos": [
       {
@@ -689,8 +674,7 @@
      ],
      "precisa": {
       "contas": "Uma conta grátis do Claude, do ChatGPT ou do Gemini",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Use o pedido novo na próxima tarefa real, sem mexer nele.",
@@ -718,7 +702,6 @@
      "mapa": "comece-aqui",
      "numero": 3,
      "titulo": "Uma tarefa da semana com o passo a passo desenhado",
-     "tempo": "20 min",
      "objetivo": "Desenhar como uma tarefa repetida passa a ser feita com IA, antes de automatizar qualquer coisa.",
      "passos": [
       {
@@ -780,8 +763,7 @@
      ],
      "precisa": {
       "contas": "Uma conta grátis do Claude, do ChatGPT ou do Gemini",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Faça a tarefa inteira seguindo o desenho e veja onde travou.",
@@ -889,7 +871,6 @@
      "mapa": "vender-mais",
      "numero": 1,
      "titulo": "O funil do seu negócio com o gargalo marcado",
-     "tempo": "20 min",
      "objetivo": "Saber em que ponto você mais perde cliente, com número.",
      "passos": [
       {
@@ -947,8 +928,7 @@
      ],
      "precisa": {
       "contas": "Uma conta grátis do Claude, do ChatGPT ou do Gemini",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Rode o teste por 2 semanas e cole os números novos no mesmo pedido.",
@@ -976,7 +956,6 @@
      "mapa": "vender-mais",
      "numero": 2,
      "titulo": "A copy da sua página em 8 seções",
-     "tempo": "20 min",
      "objetivo": "Ter o texto inteiro da página de venda, com espaço marcado para as suas provas reais.",
      "passos": [
       {
@@ -1038,8 +1017,7 @@
      ],
      "precisa": {
       "contas": "Uma conta grátis do Claude, do ChatGPT ou do Gemini",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Leia a copy em voz alta para alguém do público e anote onde a pessoa se perdeu.",
@@ -1067,7 +1045,6 @@
      "mapa": "vender-mais",
      "numero": 3,
      "titulo": "As cores e fontes da sua marca num arquivo",
-     "tempo": "20 min",
      "objetivo": "Fazer a IA usar sempre a sua identidade, em vez de inventar cores a cada pedido.",
      "passos": [
       {
@@ -1127,8 +1104,7 @@
      ],
      "precisa": {
       "contas": "Uma conta do Claude ou do ChatGPT que aceite imagem (a grátis aceita)",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Peça um post anexando o tokens.css e veja se as cores batem.",
@@ -1156,7 +1132,6 @@
      "mapa": "vender-mais",
      "numero": 4,
      "titulo": "Sua página no ar, rápida no celular",
-     "tempo": "20 min",
      "objetivo": "Publicar a página com a sua copy e a sua identidade, num link que você manda para qualquer pessoa.",
      "passos": [
       {
@@ -1219,8 +1194,7 @@
      ],
      "precisa": {
       "contas": "Conta grátis no Netlify e uma conta de IA",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Mande o link para 3 pessoas e peça que cliquem no botão.",
@@ -1248,7 +1222,6 @@
      "mapa": "vender-mais",
      "numero": 5,
      "titulo": "Medição ligada: você sabe de onde veio cada clique",
-     "tempo": "15 min",
      "objetivo": "Saber quantas pessoas clicaram no botão e de qual canal elas vieram.",
      "passos": [
       {
@@ -1306,8 +1279,7 @@
      ],
      "precisa": {
       "contas": "Conta grátis no Google Analytics 4 (e no Pixel da Meta, se anunciar)",
-      "custo": "R$ 0",
-      "tempo": "15 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Use o link do Instagram na bio por 1 semana e veja quantos cliques chegam.",
@@ -1335,7 +1307,6 @@
      "mapa": "vender-mais",
      "numero": 6,
      "titulo": "Uma oferta reescrita e o convite para conversar",
-     "tempo": "20 min",
      "objetivo": "Deixar claro para quem é, que resultado entrega e qual o risco do cliente, e convidar para uma conversa curta.",
      "passos": [
       {
@@ -1391,8 +1362,7 @@
      ],
      "precisa": {
       "contas": "Uma conta grátis do Claude, do ChatGPT ou do Gemini",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Anote quantas das 3 pessoas responderam em 48 horas.",
@@ -1420,7 +1390,6 @@
      "mapa": "vender-mais",
      "numero": 7,
      "titulo": "Um teste na página: hipótese, versão B e decisão",
-     "tempo": "20 min + 1 a 2 semanas de dados",
      "objetivo": "Mudar uma coisa só na página e saber, com número, se ficou melhor.",
      "passos": [
       {
@@ -1482,8 +1451,7 @@
      ],
      "precisa": {
       "contas": "Conta de IA e a página publicada na [etapa 4 deste mapa: Sua página no ar, rápida no celular](#/mapas/vender-mais/4)",
-      "custo": "R$ 0",
-      "tempo": "20 min + 1 a 2 semanas de dados"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Quando chegar ao número de visitas, compare a taxa das duas versões.",
@@ -1511,7 +1479,6 @@
      "mapa": "vender-mais",
      "numero": 8,
      "titulo": "O relatório do funil chegando sozinho toda segunda",
-     "tempo": "20 min",
      "objetivo": "Receber os números da semana sem abrir planilha nenhuma.",
      "passos": [
       {
@@ -1569,8 +1536,7 @@
      ],
      "precisa": {
       "contas": "Conta Google e uma conta de IA",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Lance os números da semana e espere o e-mail de segunda.",
@@ -1678,7 +1644,6 @@
      "mapa": "atendimento-automatico",
      "numero": 1,
      "titulo": "O Claude que já conhece o seu negócio",
-     "tempo": "20 min",
      "objetivo": "Parar de explicar o seu negócio em toda conversa.",
      "passos": [
       {
@@ -1737,8 +1702,7 @@
      ],
      "precisa": {
       "contas": "Conta do Claude (Projetos funcionam no plano grátis, com limite)",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Peça uma resposta para um cliente real dentro do Projeto.",
@@ -1766,7 +1730,6 @@
      "mapa": "atendimento-automatico",
      "numero": 2,
      "titulo": "Um processo seu no papel, com o que dá para delegar",
-     "tempo": "20 min",
      "objetivo": "Ver, em etapas, um processo que hoje só existe na sua cabeça.",
      "passos": [
       {
@@ -1829,8 +1792,7 @@
      ],
      "precisa": {
       "contas": "Celular para gravar e conta de IA",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Peça para alguém seguir o processo escrito e veja onde a pessoa pergunta algo.",
@@ -1858,7 +1820,6 @@
      "mapa": "atendimento-automatico",
      "numero": 3,
      "titulo": "O roteiro de atendimento com as respostas difíceis",
-     "tempo": "20 min",
      "objetivo": "Ter por escrito como responder, qualificar e contornar as 5 objeções mais comuns.",
      "passos": [
       {
@@ -1916,8 +1877,7 @@
      ],
      "precisa": {
       "contas": "Uma conta grátis do Claude, do ChatGPT ou do Gemini",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Use o roteiro nos próximos 5 atendimentos e anote onde ele falhou.",
@@ -1945,7 +1905,6 @@
      "mapa": "atendimento-automatico",
      "numero": 4,
      "titulo": "Seu WhatsApp respondendo fora do horário",
-     "tempo": "15 min",
      "objetivo": "Nenhum cliente sem resposta à noite, a partir de hoje.",
      "passos": [
       {
@@ -2005,8 +1964,7 @@
      ],
      "precisa": {
       "contas": "App WhatsApp Business (grátis) no celular do negócio",
-      "custo": "R$ 0",
-      "tempo": "15 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Numa conversa real, digite / e o atalho de uma resposta rápida.",
@@ -2034,7 +1992,6 @@
      "mapa": "atendimento-automatico",
      "numero": 5,
      "titulo": "Uma skill para a tarefa que você mais repete",
-     "tempo": "20 min",
      "objetivo": "Passar um pedido que você faz toda semana para uma habilidade que o Claude usa sozinho.",
      "passos": [
       {
@@ -2096,8 +2053,7 @@
      ],
      "precisa": {
       "contas": "Conta do Claude com Skills ligadas (ou Claude Code)",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Peça a tarefa com outras palavras e veja se a skill ainda é acionada.",
@@ -2125,7 +2081,6 @@
      "mapa": "atendimento-automatico",
      "numero": 6,
      "titulo": "Sua agenda do dia chegando sozinha às 7h",
-     "tempo": "20 min",
      "objetivo": "Começar o dia com o resumo pronto, sem abrir nada.",
      "passos": [
       {
@@ -2183,8 +2138,7 @@
      ],
      "precisa": {
       "contas": "Conta Google e uma conta de IA",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Veja se o e-mail chegou às 7h no dia seguinte.",
@@ -2212,7 +2166,6 @@
      "mapa": "atendimento-automatico",
      "numero": 7,
      "titulo": "Um agente com limite: ele prepara, você aprova",
-     "tempo": "20 min",
      "objetivo": "Dar uma tarefa inteira a um agente sem perder o controle do que sai.",
      "passos": [
       {
@@ -2273,8 +2226,7 @@
      ],
      "precisa": {
       "contas": "Claude com conectores (ou outro agente com ferramentas)",
-      "custo": "R$ 0 ou US$ 20/mês (Claude Pro, que tem conectores)",
-      "tempo": "20 min"
+      "custo": "R$ 0 ou US$ 20/mês (Claude Pro, que tem conectores)"
      },
      "primeiros_testes": [
       "Rode a mesma ação por 1 semana e conte quantas vezes você mudou algo.",
@@ -2380,7 +2332,6 @@
      "mapa": "conteudo-que-traz-cliente",
      "numero": 1,
      "titulo": "O que já funcionou nos seus posts, em 3 conclusões",
-     "tempo": "20 min",
      "objetivo": "Parar de adivinhar: saber que tema, gancho e formato circulam no seu perfil.",
      "passos": [
       {
@@ -2436,8 +2387,7 @@
      ],
      "precisa": {
       "contas": "Conta profissional no Instagram e conta de IA",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Faça o próximo post seguindo a conclusão 1.",
@@ -2465,7 +2415,6 @@
      "mapa": "conteudo-que-traz-cliente",
      "numero": 2,
      "titulo": "Um calendário de 14 dias em 3 pilares",
-     "tempo": "20 min",
      "objetivo": "Saber o que postar em cada dia das próximas 2 semanas.",
      "passos": [
       {
@@ -2521,8 +2470,7 @@
      ],
      "precisa": {
       "contas": "Uma conta grátis do Claude, do ChatGPT ou do Gemini",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Poste os 3 primeiros dias e marque \"postado\".",
@@ -2550,7 +2498,6 @@
      "mapa": "conteudo-que-traz-cliente",
      "numero": 3,
      "titulo": "10 ganchos a partir do que já funcionou no seu nicho",
-     "tempo": "20 min",
      "objetivo": "Ter ganchos testados para os próximos posts, em vez de começar do zero.",
      "passos": [
       {
@@ -2611,8 +2558,7 @@
      ],
      "precisa": {
       "contas": "Uma conta grátis do Claude, do ChatGPT ou do Gemini",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Use 1 gancho novo no próximo post e compare a retenção.",
@@ -2640,7 +2586,6 @@
      "mapa": "conteudo-que-traz-cliente",
      "numero": 4,
      "titulo": "Seu primeiro carrossel publicado",
-     "tempo": "20 min",
      "objetivo": "Publicar um carrossel que as pessoas salvam.",
      "passos": [
       {
@@ -2703,8 +2648,7 @@
      ],
      "precisa": {
       "contas": "Conta grátis no Canva e conta de IA",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Mande o carrossel para 1 cliente que fez essa pergunta.",
@@ -2732,7 +2676,6 @@
      "mapa": "conteudo-que-traz-cliente",
      "numero": 5,
      "titulo": "Um vídeo curto de 30 segundos publicado",
-     "tempo": "20 min",
      "objetivo": "Gravar, editar e publicar um vídeo curto sem travar na edição.",
      "passos": [
       {
@@ -2796,8 +2739,7 @@
      ],
      "precisa": {
       "contas": "Celular e CapCut grátis",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Grave o mesmo roteiro com outro gancho e compare a retenção.",
@@ -2825,7 +2767,6 @@
      "mapa": "conteudo-que-traz-cliente",
      "numero": 6,
      "titulo": "5 criativos de anúncio com ângulos diferentes",
-     "tempo": "20 min",
      "objetivo": "Ter 5 versões de anúncio para testar, em vez de apostar tudo numa só.",
      "passos": [
       {
@@ -2883,8 +2824,7 @@
      ],
      "precisa": {
       "contas": "Conta de IA e Canva para montar as peças",
-      "custo": "R$ 0 (o anúncio em si é pago à parte)",
-      "tempo": "20 min"
+      "custo": "R$ 0 (o anúncio em si é pago à parte)"
      },
      "primeiros_testes": [
       "Suba os 5 com o mesmo orçamento e veja o custo por clique em 3 dias.",
@@ -2912,7 +2852,6 @@
      "mapa": "conteudo-que-traz-cliente",
      "numero": 7,
      "titulo": "Um conteúdo vira 8 peças",
-     "tempo": "20 min",
      "objetivo": "Fazer um conteúdo longo render uma semana inteira de posts.",
      "passos": [
       {
@@ -2972,8 +2911,7 @@
      ],
      "precisa": {
       "contas": "Conta de IA e o celular para transcrever",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Veja qual peça da semana trouxe mais conversa.",
@@ -3082,7 +3020,6 @@
      "mapa": "primeiro-dinheiro",
      "numero": 1,
      "titulo": "O jeito de ganhar o primeiro dinheiro que cabe no seu prazo",
-     "tempo": "20 min",
      "objetivo": "Escolher 1 caminho, com sinceridade sobre tempo, investimento e risco.",
      "passos": [
       {
@@ -3143,8 +3080,7 @@
      ],
      "precisa": {
       "contas": "Uma conta grátis do Claude, do ChatGPT ou do Gemini",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Leia a oferta para 2 pessoas e pergunte se entenderam o que você vende.",
@@ -3172,7 +3108,6 @@
      "mapa": "primeiro-dinheiro",
      "numero": 2,
      "titulo": "Um projeto pronto rodando com o seu nome",
-     "tempo": "20 min",
      "objetivo": "Ter algo funcionando para mostrar antes de pedir o primeiro real.",
      "passos": [
       {
@@ -3234,8 +3169,7 @@
      ],
      "precisa": {
       "contas": "Um agente de programação (Claude Code ou Gemini CLI) e o tokens.css",
-      "custo": "R$ 0 com o Gemini CLI, ou US$ 20/mês com o Claude Pro (o Claude Code vem incluído)",
-      "tempo": "20 min"
+      "custo": "R$ 0 com o Gemini CLI, ou US$ 20/mês com o Claude Pro (o Claude Code vem incluído)"
      },
      "primeiros_testes": [
       "Mostre o vídeo para alguém do nicho e anote a primeira pergunta.",
@@ -3263,7 +3197,6 @@
      "mapa": "primeiro-dinheiro",
      "numero": 3,
      "titulo": "20 negócios com um problema que você resolve",
-     "tempo": "20 min",
      "objetivo": "Saber exatamente para quem você vai mandar a primeira proposta.",
      "passos": [
       {
@@ -3316,8 +3249,7 @@
      ],
      "precisa": {
       "contas": "Google Maps e uma planilha (o projeto pronto Garimpo acelera)",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Marque os 3 problemas que você resolve mais rápido e escreva o preço de cada um.",
@@ -3344,7 +3276,6 @@
      "mapa": "primeiro-dinheiro",
      "numero": 4,
      "titulo": "A prévia pronta do primeiro cliente",
-     "tempo": "20 min",
      "objetivo": "Mostrar o resultado antes de pedir dinheiro: é o que faz o dono responder.",
      "passos": [
       {
@@ -3361,7 +3292,7 @@
       }
      ],
      "como_saber": "A prévia tem o nome, o endereço e o WhatsApp do negócio certo e abre bem no celular.",
-     "entenda_md": "**A prévia é o que faz o dono responder.** Mensagem que só oferece serviço parece todas as outras. Mensagem que mostra o resultado pronto, feito para aquele negócio, é difícil de ignorar.\n\n**O que conta como prévia:** um rascunho da página com o nome, as fotos públicas e o WhatsApp do negócio; ou as 5 respostas do atendente para as perguntas que os clientes dele fazem; ou 1 página dizendo onde a venda dele trava, com 3 ajustes.\n\n**Feita em 20 minutos, não em 2 dias:** use o projeto pronto do seu serviço. A prévia não precisa estar perfeita; precisa mostrar que você olhou o negócio dele.\n\n**Antes de mandar:** abra no celular, como o dono vai abrir. Se demorar a carregar ou tiver erro no nome do negócio, corrija primeiro.",
+     "entenda_md": "**A prévia é o que faz o dono responder.** Mensagem que só oferece serviço parece todas as outras. Mensagem que mostra o resultado pronto, feito para aquele negócio, é difícil de ignorar.\n\n**O que conta como prévia:** um rascunho da página com o nome, as fotos públicas e o WhatsApp do negócio; ou as 5 respostas do atendente para as perguntas que os clientes dele fazem; ou 1 página dizendo onde a venda dele trava, com 3 ajustes.\n\n**Feita rápido, não em 2 dias:** use o projeto pronto do seu serviço. A prévia não precisa estar perfeita; precisa mostrar que você olhou o negócio dele.\n\n**Antes de mandar:** abra no celular, como o dono vai abrir. Se demorar a carregar ou tiver erro no nome do negócio, corrija primeiro.",
      "para_ir_alem": "Faça a prévia dos negócios 2 e 3 da sua lista e compare o tempo que cada uma levou.",
      "links": {
       "biblioteca": [
@@ -3396,8 +3327,7 @@
      ],
      "precisa": {
       "contas": "O projeto pronto da [etapa 2: Um projeto pronto rodando com o seu nome](#/mapas/primeiro-dinheiro/2) e conta grátis no Netlify",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Mostre a prévia para alguém de fora e pergunte o que ela entende.",
@@ -3424,7 +3354,6 @@
      "mapa": "primeiro-dinheiro",
      "numero": 5,
      "titulo": "A primeira proposta enviada",
-     "tempo": "15 min",
      "objetivo": "Mandar a primeira proposta do jeito que dá resposta: curta, pessoal e com a prévia.",
      "passos": [
       {
@@ -3482,8 +3411,7 @@
      ],
      "precisa": {
       "contas": "WhatsApp e conta de IA",
-      "custo": "R$ 0",
-      "tempo": "15 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Mande para mais 4 negócios da lista, um por dia.",
@@ -3511,7 +3439,6 @@
      "mapa": "primeiro-dinheiro",
      "numero": 6,
      "titulo": "Um tutorial gringo virando o seu passo a passo",
-     "tempo": "20 min",
      "objetivo": "Aprender um serviço novo com o melhor material do mundo, em português e adaptado ao Brasil.",
      "passos": [
       {
@@ -3570,8 +3497,7 @@
      ],
      "precisa": {
       "contas": "Uma conta grátis do Claude, do ChatGPT ou do Gemini",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Faça o guia até o fim e anote o tempo.",
@@ -3599,7 +3525,6 @@
      "mapa": "primeiro-dinheiro",
      "numero": 7,
      "titulo": "Um grupo de ofertas que roda sozinho",
-     "tempo": "20 min",
      "objetivo": "Ter uma renda pequena que não depende de você estar online.",
      "passos": [
       {
@@ -3656,8 +3581,7 @@
      ],
      "precisa": {
       "contas": "Conta no Amazon Associados e no Mercado Livre Afiliados, e o projeto pronto do robô de ofertas",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Clique no link da oferta e confira a tag de afiliado na URL.",
@@ -3765,7 +3689,6 @@
      "mapa": "seu-software",
      "numero": 1,
      "titulo": "Sua primeira chamada de API, com a chave protegida",
-     "tempo": "20 min",
      "objetivo": "Entender como um programa conversa com a IA e nunca mais vazar uma chave.",
      "passos": [
       {
@@ -3826,8 +3749,7 @@
      ],
      "precisa": {
       "contas": "Python instalado e conta grátis no Google AI Studio",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Troque o texto e peça um resumo em 3 tópicos.",
@@ -3855,7 +3777,6 @@
      "mapa": "seu-software",
      "numero": 2,
      "titulo": "Seu primeiro site feito por um agente, publicado",
-     "tempo": "20 min",
      "objetivo": "Instalar um agente de programação, criar um site e pôr no ar, entendendo cada passo.",
      "passos": [
       {
@@ -3917,8 +3838,7 @@
      ],
      "precisa": {
       "contas": "Node.js, Git, conta grátis no GitHub e Claude Code (plano Pro) ou Gemini CLI (grátis)",
-      "custo": "R$ 0 com o Gemini CLI, ou US$ 20/mês com o Claude Pro (o Claude Code vem incluído)",
-      "tempo": "20 min"
+      "custo": "R$ 0 com o Gemini CLI, ou US$ 20/mês com o Claude Pro (o Claude Code vem incluído)"
      },
      "primeiros_testes": [
       "Peça uma seção nova e publique de novo.",
@@ -3946,7 +3866,6 @@
      "mapa": "seu-software",
      "numero": 3,
      "titulo": "O projeto organizado para a IA trabalhar bem nele",
-     "tempo": "20 min",
      "objetivo": "Fazer o agente achar as coisas de primeira, em vez de abrir arquivo por arquivo.",
      "passos": [
       {
@@ -4004,8 +3923,7 @@
      ],
      "precisa": {
       "contas": "Um projeto seu aberto no Claude Code ou Gemini CLI",
-      "custo": "R$ 0 com o Gemini CLI, ou US$ 20/mês com o Claude Pro (o Claude Code vem incluído)",
-      "tempo": "20 min"
+      "custo": "R$ 0 com o Gemini CLI, ou US$ 20/mês com o Claude Pro (o Claude Code vem incluído)"
      },
      "primeiros_testes": [
       "Faça um pedido novo sem dizer o arquivo e veja se ele acha.",
@@ -4033,7 +3951,6 @@
      "mapa": "seu-software",
      "numero": 4,
      "titulo": "Login e banco de dados, cada pessoa vendo só o que é dela",
-     "tempo": "20 min",
      "objetivo": "Pôr login no seu app e provar que um usuário não lê os dados do outro.",
      "passos": [
       {
@@ -4095,8 +4012,7 @@
      ],
      "precisa": {
       "contas": "Conta grátis no Supabase e o site da etapa 2 deste mapa",
-      "custo": "R$ 0 (o plano grátis do Supabase pausa o projeto depois de 1 semana sem uso)",
-      "tempo": "20 min"
+      "custo": "R$ 0 (o plano grátis do Supabase pausa o projeto depois de 1 semana sem uso)"
      },
      "primeiros_testes": [
       "Tente apagar um dado do outro usuário e veja falhar.",
@@ -4124,7 +4040,6 @@
      "mapa": "seu-software",
      "numero": 5,
      "titulo": "Um jogo simples publicado: o ciclo completo em pequeno",
-     "tempo": "20 min",
      "objetivo": "Treinar o ciclo inteiro (ideia, construção em fatias, publicação) num projeto que cabe numa tarde.",
      "passos": [
       {
@@ -4184,8 +4099,7 @@
      ],
      "precisa": {
       "contas": "Navegador, conta de IA e conta grátis no itch.io ou GitHub",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Peça a fatia 3 (pontuação e recorde) e publique de novo.",
@@ -4213,7 +4127,6 @@
      "mapa": "seu-software",
      "numero": 6,
      "titulo": "Testes e revisão automática a cada mudança",
-     "tempo": "20 min",
      "objetivo": "Saber na hora quando uma mudança quebrou alguma coisa.",
      "passos": [
       {
@@ -4275,8 +4188,7 @@
      ],
      "precisa": {
       "contas": "Repositório no GitHub (Actions grátis em repositório público)",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Peça um teste novo para um bug que já aconteceu.",
@@ -4304,7 +4216,6 @@
      "mapa": "seu-software",
      "numero": 7,
      "titulo": "Memória e custo do seu agente sob controle",
-     "tempo": "20 min",
      "objetivo": "Fazer o agente lembrar do que importa e gastar menos tokens, sem perder qualidade.",
      "passos": [
       {
@@ -4361,8 +4272,7 @@
      ],
      "precisa": {
       "contas": "Um agente seu e o painel de uso do provedor",
-      "custo": "R$ 0",
-      "tempo": "20 min"
+      "custo": "R$ 0"
      },
      "primeiros_testes": [
       "Aplique a segunda economia da lista e meça de novo.",

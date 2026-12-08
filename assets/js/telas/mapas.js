@@ -1,8 +1,8 @@
 // Mapas: a lista, a página do mapa e a página da etapa (ARQUITETURA 3.7 e 3.14; layout da C-COPY).
-import { esc, ic, img, v640, src, selo } from '../ui.js?v=202612072334';
-import * as C from '../conta.js?v=202612072334';
-import * as D from '../dados.js?v=202612072334';
-import * as F from './forbia.js?v=202612072334';
+import { esc, ic, img, v640, src, selo } from '../ui.js?v=202612080159';
+import * as C from '../conta.js?v=202612080159';
+import * as D from '../dados.js?v=202612080159';
+import * as F from './forbia.js?v=202612080159';
 
 const feitasDo = (mp) => (mp.etapas || []).filter((e) => C.feito('etapa', e.id)).length;
 const proximaDo = (mp) => (mp.etapas || []).find((e) => !C.feito('etapa', e.id)) || null;
@@ -64,11 +64,11 @@ export async function lista() {
   const total = ehEng ? pe.total : destaque.etapas.length;
   const outros = m.mapas.filter((x) => x !== destaque && !x.curso && x.id !== 'comece-aqui' && x.id !== 'do-zero');
   const cardMapa = (x) => F.card({ href: `#/mapas/${x.id}`, capa: x.capa, capa640: v640(x.capa), titulo: x.titulo, linha: x.resultado,
-    meta: [F.metaItem('list-checks', `${x.etapas.length} etapas`), F.metaItem('clock', x.tempo_total)],
+    meta: [F.metaItem('list-checks', `${x.etapas.length} etapas`)],
     pe: feitasDo(x) ? `${feitasDo(x)} de ${x.etapas.length} feitas` : 'Ver o mapa', feito: feitasDo(x) === x.etapas.length, salvar: { tipo: 'mapa', ref: x.id } });
   // O Do zero aparece como atalho para quem nunca usou IA (sem empurrar quem já usa)
   const faixaZero = zero && destaque !== zero && feitasDo(zero) < zero.etapas.length ? `<a class="card faixa-zero" href="#/mapas/do-zero">${ic('footprints', 'g')}
-      <span><b>Nunca usou IA? Comece pelo Do zero</b><small>${zero.etapas.length} etapas de até 15 minutos: conta, instalação, terminal, pastas e configuração.</small></span>${ic('chevron-right')}</a>` : '';
+      <span><b>Nunca usou IA? Comece pelo Do zero</b><small>${zero.etapas.length} etapas: conta, instalação, terminal, pastas e configuração.</small></span>${ic('chevron-right')}</a>` : '';
   return {
     titulo: 'Mapas',
     html: `<header class="cab"><h1>${esc(m.titulo)}</h1><p>${esc(m.linha)}</p></header>
@@ -120,13 +120,13 @@ export async function mapa(id) {
     titulo: mp.titulo,
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/mapas', 'Mapas'), titulo: mp.titulo, objetivo: `No fim: ${mp.resultado.charAt(0).toLowerCase()}${mp.resultado.slice(1).replace(/\.$/, '')}.`,
-        meta: [F.metaItem('list-checks', `${total} etapas`), F.metaItem('clock', `${tempoTotal(mp)} no total`), feitas ? F.metaItem('circle-check', `${feitas} de ${total} feitas`) : ''],
+        meta: [F.metaItem('list-checks', `${total} etapas`), feitas ? F.metaItem('circle-check', `${feitas} de ${total} feitas`) : ''],
         acoes: acoesCapa })}
       ${F.bloco('passo_a_passo', `<ol class="etapas">${mp.etapas.map((e) => {
         const f = C.feito('etapa', e.id); const pr = prox && e.id === prox.id;
         return `<li class="etapa salvavel-linha ${f ? 'feita' : ''} ${pr ? 'proxima' : ''}"><a href="#/mapas/${mp.id}/${e.numero}">
           <span class="n">${f ? ic('check') : e.numero}</span>
-          <span><b>${esc(e.titulo)}</b><small>${esc(e.tempo)}${pr ? ' · próxima' : ''}</small><span class="saber">${ic('circle-check', 'p')} ${esc(e.como_saber)}</span>${F.estrelas()}</span>
+          <span><b>${esc(e.titulo)}</b>${pr ? '<small>próxima</small>' : ''}<span class="saber">${ic('circle-check', 'p')} ${esc(e.como_saber)}</span>${F.estrelas()}</span>
           ${ic('chevron-right')}</a>${F.botaoSalvar({ tipo: 'etapa', ref: e.id, titulo: e.titulo, href: `#/mapas/${mp.id}/${e.numero}` })}</li>`;
       }).join('')}</ol>`, 'As etapas')}
       ${extras ? F.recolhe('Mais sobre este mapa', extras) : ''}
@@ -135,12 +135,6 @@ export async function mapa(id) {
   };
 }
 
-// Tempo total do mapa: soma dos minutos das etapas ("20 min" → 20)
-function tempoTotal(mp) {
-  const min = mp.etapas.reduce((a, e) => a + (parseInt(e.tempo, 10) || 0), 0);
-  const h = Math.floor(min / 60); const r = min % 60;
-  return h ? `cerca de ${h} h${r ? ` ${r} min` : ''}` : `${min} min`;
-}
 
 // ---------- Página da etapa ----------
 export async function etapa(mapaId, n) {
@@ -169,7 +163,7 @@ export async function etapa(mapaId, n) {
     titulo: `${e.titulo} · ${mp.titulo}`,
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar(`#/mapas/${mp.id}`, `${mp.titulo} · etapa ${e.numero} de ${mp.etapas.length}`), titulo: e.titulo, objetivo: e.objetivo, midia,
-        meta: [F.metaItem('clock', e.tempo), C.feito('etapa', e.id) ? F.metaItem('circle-check', 'Concluída') : ''],
+        meta: [C.feito('etapa', e.id) ? F.metaItem('circle-check', 'Concluída') : ''],
         acoes: `${F.botaoAcao(e.acao, 'btn')}${pp && !fechado ? `<button class="btn" data-copiar="${esc(pp)}">${ic('copy')}Copiar</button>` : ''}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       <div class="indice-movel"></div>
       ${s.has('demo') ? F.bloco('demo', F.demo(e.demo)) : ''}

@@ -1,10 +1,10 @@
 // Mapa de Engenharia de IA (ARQUITETURA 3.9): 7 fases, 16 etapas. Free: a fase abre pelo nível; Pro: todas na hora (Ajustes 3, 1.1).
 // Fase trancada aparece com cadeado, o selo Premium, o nome, o que ela ensina e a linha "Abre agora no Pro, ou quando você for X".
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612072334';
-import * as C from '../conta.js?v=202612072334';
-import * as D from '../dados.js?v=202612072334';
-import * as F from './forbia.js?v=202612072334';
-import { cardRenda } from './mapas.js?v=202612072334';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612080159';
+import * as C from '../conta.js?v=202612080159';
+import * as D from '../dados.js?v=202612080159';
+import * as F from './forbia.js?v=202612080159';
+import { cardRenda } from './mapas.js?v=202612080159';
 
 const aberta = (fase) => C.faseAberta(fase);
 // Selo Premium junto do cadeado (pedido do Pedro: "coloque 'premium' junto dos cadeados")
@@ -69,7 +69,7 @@ export async function mapa() {
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/mapas', 'Mapas'), titulo: eng.titulo, objetivo: eng.intro,
         midia: img(eng.capa, v640(eng.capa), eng.titulo, { eager: true }),
-        meta: [`<span class="etiqueta">${esc(eng.selo)} · com certificado</span>`, F.metaItem('layers', `${eng.totais.etapas} etapas em 7 fases`), F.metaItem('clock', `${eng.totais.sessoes} sessões de estudo de cerca de 1 hora`)],
+        meta: [`<span class="etiqueta">${esc(eng.selo)} · com certificado</span>`, F.metaItem('layers', `${eng.totais.etapas} etapas em 7 fases`)],
         acoes: `<a class="btn acao" href="#/engenharia/${(prox || e0).id}">${feitas ? `Continuar na etapa ${(prox || e0).numero}` : esc(eng.acao.rotulo)}${ic('arrow-right')}</a>${F.botaoCopiarLink()}` })}
       ${F.bloco('progresso', `<p><b>${feitas} de ${eng.etapas.length} etapas</b> · seu nível: ${C.nivel()}</p>${F.barra(feitas, eng.etapas.length)}<p class="fraco">${esc(eng.ordem_recomendada)}</p>${await linhaCertificado(eng)}`)}
       ${F.bloco('passo_a_passo', `<div style="display:grid;gap:16px">${fases.join('')}</div>`, 'As 7 fases')}
@@ -117,7 +117,7 @@ export async function etapa(id) {
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/engenharia', `Engenharia de IA · fase ${fase.n} de 7: ${fase.nome}`), titulo: `Etapa ${e.numero} · ${e.titulo}`, objetivo: e.resumo,
         midia: img(e.capa, v640(e.capa), e.titulo, { eager: true }),
-        meta: [F.metaItem('clock', `${e.sessoes} sessões de cerca de 1 hora`), F.metaItem('layers', `${e.modulos.length} módulos`), C.feito('eng_etapa', e.id) ? F.metaItem('circle-check', 'Concluída') : ''],
+        meta: [F.metaItem('layers', `${e.modulos.length} módulos`), C.feito('eng_etapa', e.id) ? F.metaItem('circle-check', 'Concluída') : ''],
         acoes: `<a class="btn" href="#m-${esc(mod1.id)}" data-ir="m-${esc(mod1.id)}">${ic('chevron-down')}${esc(e.acao?.rotulo || 'Começar o módulo 1')}</a>${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       <div class="indice-movel"></div>
       ${F.bloco('demo', F.demo(e.demo))}
