@@ -4,8 +4,8 @@
  "titulo": "Mapa de Engenharia de IA",
  "selo": "Curso completo",
  "capa": "assets/midia/capas/mapas/engenharia-de-ia.webp",
- "linha": "Um curso longo: 16 etapas em 7 fases. Cada fase abre no seu nível, ou na hora no Pro.",
- "intro": "Do código comum à IA em produção: o LLM por dentro, busca em documentos, agentes, testes, segurança e deploy.",
+ "linha": "Aprenda a criar assistentes e agentes de IA que funcionam de verdade.",
+ "intro": "Cada fase abre quando o seu nível sobe. No Pro, abre tudo na hora.",
  "aviso_fase_1": "Pede noções de programação. Se você nunca programou, faça antes a etapa 0.",
  "sessao": "Uma sessão é um bloco de estudo de mais ou menos uma hora e meia.",
  "credito": "Baseado no AI Engineering Roadmap da CampusX",
@@ -42,7 +42,7 @@
   },
   {
    "n": 2,
-   "nome": "Busca em documentos (RAG)",
+   "nome": "Busca em documentos",
    "abre_no_nivel": 2,
    "nome_do_nivel": "Praticante",
    "ordem_recomendada": 2,
@@ -2002,7 +2002,7 @@
   {
    "id": "e04",
    "numero": 4,
-   "titulo": "Busca em documentos (RAG)",
+   "titulo": "Busca em documentos",
    "fase": 2,
    "modulos": [
     {
@@ -3101,7 +3101,7 @@
     }
    ],
    "sessoes": 22,
-   "pre": "Etapa 4 · Busca em documentos (RAG)",
+   "pre": "Etapa 4 · Busca em documentos",
    "resumo": "Construir sistemas em que o modelo decide o próximo passo, usa ferramentas, guarda estado, se recupera de falhas e trabalha com outros agentes. Planejamento, ferramentas, MCP, memória, vários agentes e LangGraph.",
    "peso": {
     "entrevista": {
@@ -3135,7 +3135,7 @@
     "Não protege o agente: segurança é a etapa 8."
    ],
    "precisa": {
-    "antes": "Etapa 4 · Busca em documentos (RAG)",
+    "antes": "Etapa 4 · Busca em documentos",
     "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso"
    },
    "primeiros_testes": [
@@ -4027,7 +4027,7 @@
     }
    ],
    "sessoes": 17,
-   "pre": "Etapa 4 · Busca em documentos (RAG) e Etapa 5 · Agentes de IA",
+   "pre": "Etapa 4 · Busca em documentos e Etapa 5 · Agentes de IA",
    "resumo": "Desenhar, rodar e automatizar avaliações de LLMs e de apps de IA para garantir qualidade, segurança e confiabilidade em produção.",
    "peso": {
     "entrevista": {
@@ -4061,7 +4061,7 @@
     "Não melhora o app sozinho: mostra onde ele piorou."
    ],
    "precisa": {
-    "antes": "Etapa 4 · Busca em documentos (RAG) e Etapa 5 · Agentes de IA",
+    "antes": "Etapa 4 · Busca em documentos e Etapa 5 · Agentes de IA",
     "custo": "R$ 0 com o Gemini no plano grátis; OpenAI e Anthropic cobram pelo uso (ferramentas de avaliação abertas)"
    },
    "primeiros_testes": [

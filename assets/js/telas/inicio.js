@@ -7,12 +7,12 @@
 // Ajustes 3 (3.5), pedido do Pedro: "exclua aquele '20min' do card": os cartões não mostram mais o tempo.
 // Ajustes 3 (3C), pedido do Pedro: "troque o card 'comece por aqui' por um card de 'criar animação em motion'": o card fica ao
 // lado do título (1440) ou logo abaixo dele (celular) e abre o gerador #/ia/motion. Os 4 cartões de baixo continuam.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612080159';
-import * as C from '../conta.js?v=202612080159';
-import * as D from '../dados.js?v=202612080159';
-import * as F from './forbia.js?v=202612080159';
-import { linhaNivel } from './nivel.js?v=202612080159';
-import { doDia } from './aprenda.js?v=202612080159';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612080327';
+import * as C from '../conta.js?v=202612080327';
+import * as D from '../dados.js?v=202612080327';
+import * as F from './forbia.js?v=202612080327';
+import { linhaNivel } from './nivel.js?v=202612080327';
+import { doDia } from './aprenda.js?v=202612080327';
 
 export async function inicio() {
   const [L, a, q, social, conteudo] = await Promise.all([linhaNivel(), D.aprenda(), D.quiz(),
@@ -23,12 +23,12 @@ export async function inicio() {
   const cartoes = [
     { c: 'c1', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
       capa: 'assets/midia/capas/telas/inicio-jarvis.webp', capa640: 'assets/midia/capas/telas/inicio-jarvis-640.webp', href: '#/guias/jarvis-gratis-stack', cta: 'Criar meu JARVIS' },
-    { c: 'c2', titulo: 'Página de vendas', texto: 'Landing, cardápio digital ou página de serviço, com botão de WhatsApp.',
+    { c: 'c2', titulo: 'Crie sua página de vendas', texto: 'Responda 7 perguntas e a IA monta a página do seu negócio, pronta para pôr no ar.',
       capa: 'assets/midia/capas/renda/site-negocio-local.webp', capa640: 'assets/midia/capas/renda/site-negocio-local-640.webp', href: '#/ia/pagina', cta: 'Criar minha página' },
     // Ajustes 3 (3.3): o card gera a página na IA DRIVE-ON; a capa sai do print do Chicote (tinha "Barba feita…") para a arte da página com WhatsApp
-    { c: 'c3', titulo: 'Carrosséis automáticos', texto: 'Agentes deixam seu carrossel pronto toda manhã, no seu visual.',
+    { c: 'c3', titulo: 'Carrosséis automáticos', texto: 'Um time de IA monta toda manhã as ideias, os textos e o visual. Você só aprova.',
       capa: social?.capa, capa640: social?.capa_640, href: '#/guias/time-social-media-agentes', cta: 'Montar meus carrosséis' },
-    { c: 'c4', titulo: 'Posts e anúncios virais', texto: '10 ganchos virais e 5 anúncios para testar, feitos com os dados do seu negócio.',
+    { c: 'c4', titulo: 'Posts e anúncios virais', texto: 'Fale do seu negócio e receba 10 ideias de post com a primeira frase pronta e 5 anúncios.',
       capa: conteudo?.capa, href: '#/ia/posts', cta: 'Criar meus posts' }, // Ajustes 3 (3.4): gera na IA DRIVE-ON
   ];
   return {

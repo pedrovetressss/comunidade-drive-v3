@@ -1,10 +1,10 @@
 // Mapa de Engenharia de IA (ARQUITETURA 3.9): 7 fases, 16 etapas. Free: a fase abre pelo nível; Pro: todas na hora (Ajustes 3, 1.1).
 // Fase trancada aparece com cadeado, o selo Premium, o nome, o que ela ensina e a linha "Abre agora no Pro, ou quando você for X".
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612080159';
-import * as C from '../conta.js?v=202612080159';
-import * as D from '../dados.js?v=202612080159';
-import * as F from './forbia.js?v=202612080159';
-import { cardRenda } from './mapas.js?v=202612080159';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612080327';
+import * as C from '../conta.js?v=202612080327';
+import * as D from '../dados.js?v=202612080327';
+import * as F from './forbia.js?v=202612080327';
+import { cardRenda } from './mapas.js?v=202612080327';
 
 const aberta = (fase) => C.faseAberta(fase);
 // Selo Premium junto do cadeado (pedido do Pedro: "coloque 'premium' junto dos cadeados")

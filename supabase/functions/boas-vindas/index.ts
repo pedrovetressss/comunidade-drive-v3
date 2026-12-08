@@ -45,9 +45,9 @@ function html(nome: string, p: { mapa: string; etapa: string }): string {
 <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;color:#26004F;">${ola}</h1>
 <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#5b4a75;">O que você tem a partir de hoje:</p>
 <table role="presentation" cellpadding="0" cellspacing="0">
-${item('6 mapas e o Comece aqui, com etapas passo a passo')}
-${item('16 guias, 11 projetos prontos e 12 modelos de renda com preço e fonte')}
-${item('Níveis que sobem com o que você entrega, não com o tempo de tela')}
+${item('Mapas com o passo a passo e o prompt de cada etapa')}
+${item('17 guias, 11 projetos prontos e 12 maneiras de ganhar dinheiro com IA')}
+${item('Níveis que sobem a cada etapa concluída')}
 </table>
 <p style="margin:20px 0 6px;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#500397;">Seu primeiro passo de hoje</p>
 <p style="margin:0 0 4px;font-size:17px;line-height:1.4;font-weight:700;color:#26004F;">${esc(p.etapa)}</p>
@@ -67,9 +67,9 @@ function texto(nome: string, p: { mapa: string; etapa: string }): string {
     nome ? `Oi, ${nome}. Sua conta está pronta.` : 'Sua conta está pronta.',
     '',
     'O que você tem a partir de hoje:',
-    '- 6 mapas e o Comece aqui, com etapas passo a passo',
-    '- 16 guias, 11 projetos prontos e 12 modelos de renda com preço e fonte',
-    '- Níveis que sobem com o que você entrega, não com o tempo de tela',
+    '- Mapas com o passo a passo e o prompt de cada etapa',
+    '- 17 guias, 11 projetos prontos e 12 maneiras de ganhar dinheiro com IA',
+    '- Níveis que sobem a cada etapa concluída',
     '',
     `Seu primeiro passo de hoje: ${p.etapa} (primeira etapa do mapa ${p.mapa}).`,
     '',

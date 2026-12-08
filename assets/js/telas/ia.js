@@ -2,13 +2,13 @@
 // animação em motion: o Gemini escreve as cenas, a prévia roda num iframe sandbox e o vídeo é gravado aqui, no navegador).
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só lê o próprio histórico (chat_v3) e o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612080159';
-import { sb } from '../supabase.js?v=202612080159';
-import { md } from '../markdown.js?v=202612080159';
-import * as C from '../conta.js?v=202612080159';
-import { esfera } from '../esfera.js?v=202612080159';
-import { voltarSimples } from './forbia.js?v=202612080159';
-import * as MO from '../motion.js?v=202612080159';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612080327';
+import { sb } from '../supabase.js?v=202612080327';
+import { md } from '../markdown.js?v=202612080327';
+import * as C from '../conta.js?v=202612080327';
+import { esfera } from '../esfera.js?v=202612080327';
+import { voltarSimples } from './forbia.js?v=202612080327';
+import * as MO from '../motion.js?v=202612080327';
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -34,7 +34,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612080159').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612080327').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -61,7 +61,7 @@ export async function chat() {
     html: `<section class="ia-chat${msgs.length ? '' : ' vazio'}" data-ia>
         <div class="ia-topo">
           <canvas class="ia-esfera" aria-hidden="true"></canvas>
-          <header class="cab ia-cab"><h1>IA DRIVE-ON</h1><p>Ousada, direta e treinada no Método DRIVE: tira dúvida, ensina e faz com você.</p></header>
+          <header class="cab ia-cab"><h1>IA DRIVE-ON</h1><p>Ousada e direta: tira dúvida, ensina e faz com você.</p></header>
         </div>
         <div class="ia-msgs" aria-live="polite">${msgs.map(bolha).join('')}</div>
         <div class="ia-sugestoes" aria-label="Sugestões para começar">${SUGESTOES.map((s) => `<button type="button" class="btn pequeno" data-sugestao="${esc(s)}">${esc(s)}</button>`).join('')}</div>

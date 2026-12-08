@@ -1,20 +1,20 @@
 {
  "versao": 3,
  "titulo": "Projetos prontos",
- "linha": "Sistemas abertos para o seu negócio: cole o prompt de instalação no Claude Code, no Codex ou no Cursor e ele instala por você.",
+ "linha": "O Claude instala o sistema para você. Use no seu negócio ou venda como serviço.",
  "como_usar": "Cole o prompt de instalação no seu agente (Claude Code, Codex ou Cursor) e ele faz o resto. Os passos abaixo servem para conferir.",
  "total": 11,
  "estrelas_total": 1649,
  "itens": [
   {
    "slug": "painel",
-   "titulo": "TV da recepção com avisos e chamada por voz",
+   "titulo": "TV da recepção que chama clientes",
    "o_que_faz": "Sua recepção chama o cliente na TV, com a voz, sem papel. Você sobe fotos, vídeos e avisos pelo computador e eles aparecem na TV, mesmo se a internet cair.",
    "ganho": "Tira da recepção o trabalho de gritar nome e trocar cartaz. Vende como serviço de instalação para clínicas e lojas.",
    "cenario": "Antes: a recepcionista grita o nome do paciente e troca cartaz de papel na parede. Depois: a TV chama o nome com voz e passa os avisos que você sobe pelo computador.",
    "renda": {
     "id": "sistema-clinica",
-    "nome": "Sistema para clínica, com a TV da recepção",
+    "nome": "Sistema para clínica",
     "link": "#/renda/sistema-clinica"
    },
    "quem_usa": [
@@ -110,17 +110,18 @@
     "atualizado": "2026-12-05",
     "demo": null
    },
-   "pdf": true
+   "pdf": true,
+   "linha": "Fotos, avisos e chamada por voz na TV. Use na sua recepção ou venda para clínicas."
   },
   {
    "slug": "pulse",
-   "titulo": "Sistema completo de clínica: agenda com Pix, prontuário e WhatsApp",
+   "titulo": "Sistema completo para clínica",
    "o_que_faz": "O paciente marca pelo site e paga o sinal no Pix; a recepção vê o caixa do dia, o médico abre o prontuário e o WhatsApp responde com IA. Roda no seu computador ou servidor, sem mensalidade.",
    "ganho": "Menos falta (sinal no Pix e lembrete) e recuperação de retornos pelo CRM. Vende como sistema para clínicas.",
    "cenario": "Antes: agenda no caderno, paciente que marca e não aparece e retorno esquecido. Depois: o paciente marca pelo site, paga o sinal no Pix e recebe lembrete; o retorno vira tarefa no CRM.",
    "renda": {
     "id": "sistema-clinica",
-    "nome": "Sistema para clínica, com a TV da recepção",
+    "nome": "Sistema para clínica",
     "link": "#/renda/sistema-clinica"
    },
    "quem_usa": [
@@ -237,17 +238,18 @@
     "atualizado": "2026-12-05",
     "demo": null
    },
-   "pdf": true
+   "pdf": true,
+   "linha": "Agenda com Pix, prontuário e WhatsApp com IA. Venda para consultórios."
   },
   {
    "slug": "scroll-video",
-   "titulo": "Página em que o vídeo anda conforme a pessoa rola",
+   "titulo": "Vídeo que anda com a rolagem",
    "o_que_faz": "Converte o vídeo do imóvel, do carro ou do produto numa página em que o vídeo avança com a rolagem, no estilo das páginas da Apple. Você pede ao Claude Code e ele converte o vídeo, monta a página e testa.",
    "ganho": "Uma página que prende o olho para quem vende imóvel, carro ou produto bonito. Vende como landing premium.",
    "cenario": "Antes: o vídeo do imóvel fica parado num player que ninguém aperta. Depois: o vídeo avança conforme a pessoa rola a página, e ela vê o imóvel inteiro sem clicar em nada.",
    "renda": {
     "id": "site-negocio-local",
-    "nome": "Site e página de venda para negócio local",
+    "nome": "Site para negócio local",
     "link": "#/renda/site-negocio-local"
    },
    "quem_usa": [
@@ -349,11 +351,12 @@
     "atualizado": "2026-12-05",
     "demo": null
    },
-   "pdf": true
+   "pdf": true,
+   "linha": "O vídeo do imóvel anda conforme a pessoa rola. Venda para imobiliárias."
   },
   {
    "slug": "garimpo",
-   "titulo": "Ache negócios sem site no Maps e mande uma prévia pronta para cada um",
+   "titulo": "Ache negócios sem site no Google",
    "o_que_faz": "Busca negócios no Google Maps (por exemplo, os que não têm site), gera uma prévia de site para cada um, conversa no WhatsApp, mostra quem abriu a prévia e cobra por link ou Pix.",
    "ganho": "A prospecção do primeiro contato ao pagamento num lugar só, para quem vende site ou serviço para negócio local.",
    "cenario": "Antes: você procura negócio no Maps, copia telefone para planilha e manda a mesma mensagem para todos. Depois: a lista sai pronta, cada negócio recebe uma prévia de site e você vê quem abriu.",
@@ -453,11 +456,12 @@
     "atualizado": "2026-12-05",
     "demo": "https://mamaevireidev.com.br/p/garimpo"
    },
-   "pdf": true
+   "pdf": true,
+   "linha": "Acha negócios sem site, manda uma prévia pronta pelo WhatsApp e cobra no Pix."
   },
   {
    "slug": "zapflow",
-   "titulo": "Seu WhatsApp vira CRM: resposta com IA, funil, Pix e agenda",
+   "titulo": "WhatsApp com IA e funil",
    "o_que_faz": "O cliente manda mensagem e recebe resposta automática ou da IA, a conversa vira um card no funil e você cobra no Pix e marca na agenda, tudo num painel, sem mensalidade.",
    "ganho": "Nenhum cliente esquecido no WhatsApp e cobrança no mesmo lugar da conversa. Vende como atendente de WhatsApp para negócios.",
    "cenario": "Antes: cliente esquecido no meio das conversas e cobrança feita em outro app. Depois: cada conversa vira um card no funil, a IA responde o básico e o Pix sai da própria conversa.",
@@ -550,17 +554,18 @@
     "atualizado": "2026-12-05",
     "demo": null
    },
-   "pdf": true
+   "pdf": true,
+   "linha": "A IA responde, nenhum cliente fica esquecido e você cobra no Pix na conversa."
   },
   {
    "slug": "pega-oferta",
-   "titulo": "Grupo de ofertas no piloto automático, com o seu link de afiliado",
+   "titulo": "Grupo de ofertas no automático",
    "o_que_faz": "Garimpa promoções, troca o link pela sua tag de afiliado e posta no WhatsApp, no Telegram e nas redes, respeitando limite e horário. Mostra de qual grupo veio cada comissão.",
    "ganho": "O trabalho diário de um grupo de ofertas sai das suas mãos. Liga direto ao modelo Grupo de ofertas.",
    "cenario": "Antes: horas por dia caçando promoção, trocando link à mão e postando grupo por grupo. Depois: as ofertas chegam, o link já sai com a sua tag e os posts saem no horário que você marcou.",
    "renda": {
     "id": "grupo-de-ofertas",
-    "nome": "Grupo de ofertas com link de afiliado",
+    "nome": "Grupo de ofertas com afiliado",
     "link": "#/renda/grupo-de-ofertas"
    },
    "quem_usa": [
@@ -657,17 +662,18 @@
     "atualizado": "2026-12-05",
     "demo": null
    },
-   "pdf": true
+   "pdf": true,
+   "linha": "Garimpa ofertas, põe seu link e posta nos grupos. Você ganha comissão."
   },
   {
    "slug": "central",
-   "titulo": "Uma equipe de 7 agentes cuidando da empresa, e você só aprova",
+   "titulo": "Equipe de IA cuidando da empresa",
    "o_que_faz": "Sete agentes acham a sua empresa no Google Maps e comparam com os vizinhos, planejam as redes, escrevem mensagens de venda e propostas, avaliam preço e leem os números do mês. Tudo cai numa tela de Decisões: nada sai sem você aprovar.",
    "ganho": "O trabalho de marketing, venda e números da semana pronto para você só decidir. Vende como automação para empresas.",
    "cenario": "Antes: marketing, proposta e números do mês dependem de você sentar e fazer. Depois: os agentes deixam tudo pronto numa tela de decisões e você só aprova ou pede ajuste.",
    "renda": {
     "id": "automacao-empresas",
-    "nome": "Automação e agentes para empresas, começando pela tarefa que mais toma tempo",
+    "nome": "Automação para empresas",
     "link": "#/renda/automacao-empresas"
    },
    "quem_usa": [
@@ -774,11 +780,12 @@
     "atualizado": "2026-12-05",
     "demo": null
    },
-   "pdf": true
+   "pdf": true,
+   "linha": "Sete IAs planejam redes, escrevem propostas e leem os números. Nada sai sem o seu sim."
   },
   {
    "slug": "skill-prospeccao",
-   "titulo": "Seu agente de IA prospectando e negociando sem virar spam",
+   "titulo": "IA que prospecta clientes por você",
    "o_que_faz": "Ensina o seu agente a prospectar por WhatsApp, LinkedIn, e-mail e Direct: pesquisa o cliente, escreve a primeira mensagem sem empurrar venda, responde objeção e faz follow-up, parando no primeiro \"não\".",
    "ganho": "Prospecção diária que você só aprova. Liga ao modelo Prospecção como serviço.",
    "cenario": "Antes: prospecção parada porque não dá tempo, ou mensagem genérica que vira spam. Depois: o agente pesquisa cada cliente, escreve a primeira mensagem e o follow-up, e você só aprova.",
@@ -861,17 +868,18 @@
     "atualizado": "2026-12-05",
     "demo": null
    },
-   "pdf": true
+   "pdf": true,
+   "linha": "Pesquisa o cliente, escreve a primeira mensagem e responde dúvidas, sem virar spam."
   },
   {
    "slug": "pagecraft",
-   "titulo": "Edite a sua landing page com o mouse, sem gastar IA",
+   "titulo": "Edite sua página com o mouse",
    "o_que_faz": "Abre a sua página no navegador para editar como no Canva: texto, cor, fonte, seções prontas, efeitos e ícones. Editar não gasta nada de IA; ela só entra quando você pede para refazer um elemento.",
    "ganho": "Ajuste fino de página em minutos, sem pagar token por cada vírgula. Vende junto com o site para negócio local.",
    "cenario": "Antes: cada vírgula da página vira um pedido para a IA, que às vezes muda o que não devia. Depois: você clica no texto, na cor ou na seção e ajusta com o mouse, sem gastar IA.",
    "renda": {
     "id": "site-negocio-local",
-    "nome": "Site e página de venda para negócio local",
+    "nome": "Site para negócio local",
     "link": "#/renda/site-negocio-local"
    },
    "quem_usa": [
@@ -944,17 +952,18 @@
     "atualizado": "2026-12-05",
     "demo": null
    },
-   "pdf": true
+   "pdf": true,
+   "linha": "Mude texto, cor e seções como no Canva, sem gastar IA."
   },
   {
    "slug": "chicote",
-   "titulo": "Landing que vende no celular, testada em velocidade, leitura e botão",
+   "titulo": "Página que vende no celular",
    "o_que_faz": "O Claude Code faz a página com botão de WhatsApp sempre à vista no celular, letra legível para quem tem mais idade e carregamento rápido. Depois testa num navegador de verdade, num celular de 360 px com internet ruim, e refaz até a nota chegar a 100 de 100.",
    "ganho": "Página de negócio local que converte no celular, sem você revisar item por item. Liga ao modelo Site para negócio local.",
    "cenario": "Antes: a página fica bonita no computador e quebrada no celular do cliente, com o botão escondido. Depois: a página abre rápido no 4G, a letra se lê sem zoom e o botão do WhatsApp está sempre à vista.",
    "renda": {
     "id": "site-negocio-local",
-    "nome": "Site e página de venda para negócio local",
+    "nome": "Site para negócio local",
     "link": "#/renda/site-negocio-local"
    },
    "quem_usa": [
@@ -1064,17 +1073,18 @@
     "atualizado": "2026-12-05",
     "demo": null
    },
-   "pdf": true
+   "pdf": true,
+   "linha": "Página rápida com botão de WhatsApp à vista. Venda para pequenos negócios."
   },
   {
    "slug": "cara-propria",
-   "titulo": "Sites e telas com identidade própria, sem cara de feito por IA",
+   "titulo": "Site sem cara de IA",
    "o_que_faz": "Faz o agente criar ou refazer sites, painéis e telas com identidade visual própria, sem o roxo e os três cards iguais de todo site de IA. Deixa um DESIGN.md no projeto para tudo seguir igual daqui para frente.",
    "ganho": "Entrega que não parece template, para cobrar mais pelo mesmo trabalho. Liga ao modelo Freelancer com Claude Code.",
    "cenario": "Antes: o site sai com gradiente roxo e três cards iguais, e o cliente percebe que foi feito por IA. Depois: a página tem identidade própria e um DESIGN.md que mantém tudo igual nas próximas telas.",
    "renda": {
     "id": "freelancer-claude-code",
-    "nome": "Freelancer de Claude Code e automação",
+    "nome": "Freelancer de Claude Code",
     "link": "#/renda/freelancer-claude-code"
    },
    "quem_usa": [
@@ -1162,7 +1172,8 @@
     "atualizado": "2026-12-05",
     "demo": null
    },
-   "pdf": true
+   "pdf": true,
+   "linha": "A IA cria sites e telas com visual próprio, que não parecem feitos por IA."
   }
  ]
 }

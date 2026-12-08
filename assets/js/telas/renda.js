@@ -1,8 +1,8 @@
 // Renda com IA (ARQUITETURA 3.6 e 3.14): lista com filtro por tipo e a página de cada modelo.
 // Sem promessa de renda: a faixa é o que o mercado cobra, com fonte e data na página do modelo.
-import { esc, ic, img, v640, $$ } from '../ui.js?v=202612080159';
-import * as D from '../dados.js?v=202612080159';
-import * as F from './forbia.js?v=202612080159';
+import { esc, ic, img, v640, $$ } from '../ui.js?v=202612080327';
+import * as D from '../dados.js?v=202612080327';
+import * as F from './forbia.js?v=202612080327';
 
 export async function lista() {
   const r = await D.renda();
@@ -43,7 +43,7 @@ export async function modelo(id) {
         <ul class="fontes">${m.preco.map(fonte).join('')}</ul><p class="fraco">${esc(r.acesso_fontes)} É o que o mercado cobra hoje, não uma promessa de quanto você vai ganhar.</p>`, 'Quanto se cobra')}
       ${F.bloco('cresce', `<p>${esc(m.por_que_cresce)}</p>${m.fonte_crescimento?.length ? `<ul class="fontes">${m.fonte_crescimento.map((f) => `<li class="fraco">${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.texto)}</a>` : esc(f.texto)}${f.data ? `, ${esc(f.data)}` : ''}</li>`).join('')}</ul>` : ''}`, 'Por que cresce em 2027')}
       ${F.bloco('precisa', `<ul>${m.o_que_precisa.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-        ${projetos.length ? `<div class="grade" style="margin-top:16px">${projetos.map((p) => F.card({ href: `#/projetos/${p.slug}`, capa: p.capa, capa640: p.capa_640, titulo: p.titulo, linha: p.o_que_faz, pe: 'Ver', salvar: { tipo: 'projeto', ref: p.slug } })).join('')}</div>` : ''}`, 'O que você precisa')}
+        ${projetos.length ? `<div class="grade" style="margin-top:16px">${projetos.map((p) => F.card({ href: `#/projetos/${p.slug}`, capa: p.capa, capa640: p.capa_640, titulo: p.titulo, linha: p.linha, pe: 'Ver', salvar: { tipo: 'projeto', ref: p.slug } })).join('')}</div>` : ''}`, 'O que você precisa')}
       ${F.bloco('primeiro_cliente', `<ol class="passos-num">${m.primeiro_cliente.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
         ${m.prompt ? F.prompt({ texto: m.prompt, resultado: 'A mensagem curta para mandar, pronta para ajustar os colchetes.', rotulo: 'Mensagem do primeiro contato, para a IA escrever' }) : ''}`, 'O primeiro cliente, em passos')}
       ${m.cuidados?.length ? F.bloco('boas_praticas', `<ul>${m.cuidados.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`) : ''}

@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612080159';
-import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612080159';
-import * as C from '../conta.js?v=202612080159';
-import * as D from '../dados.js?v=202612080159';
-import { render } from '../app.js?v=202612080159';
-import { linhaNivel } from './nivel.js?v=202612080159';
+import { MARCA } from '../marca.js?v=202612080327';
+import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612080327';
+import * as C from '../conta.js?v=202612080327';
+import * as D from '../dados.js?v=202612080327';
+import { render } from '../app.js?v=202612080327';
+import { linhaNivel } from './nivel.js?v=202612080327';
 import './planos.js'; // botão do pacote de prompts
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -38,7 +38,7 @@ export async function perfil() {
       <section class="secao card pad"><h2>Tema</h2><p class="mudo">Fica salvo neste navegador.</p><div style="margin-top:12px">${temasHTML()}</div></section>
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Plano</h2>
         ${C.pro() ? `<p>${C.admin() ? 'Administrador: tudo liberado.' : `<span class="selo-pro">PRO</span> Seu Pro está ligado.`}</p>
-          <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado Método DRIVE</a></div>`
+          <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de nível</a></div>`
         : `<p>Free · ${C.saldo()} de ${C.E.acessos.limite || 3} conteúdos para abrir hoje.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Seu plano de estudo</h2>
         <p class="mudo">${p.onboarding_ok ? 'Você já respondeu as 5 perguntas. Refaça se o seu objetivo mudou.' : 'Responda as 5 perguntas para ter o seu plano.'}</p>
@@ -109,7 +109,7 @@ export async function comoFunciona() {
       <section class="secao"><h2>Como ela ajuda</h2>
         <p class="mudo">Cada etapa termina com algo pronto para usar: uma página de vendas no ar, um assistente respondendo no WhatsApp, um mês de posts planejado.</p></section>
       <section class="secao"><h2>Como usar, em 3 passos</h2><ol style="display:grid;gap:10px;list-style:none;padding:0;margin-top:12px">
-        ${passo(1, 'Abra o seu próximo passo', 'Mapas mostra a sua próxima etapa. Nunca usou IA? Comece pelo Do zero.')}
+        ${passo(1, 'Abra o seu próximo passo', 'Mapas mostra a sua próxima etapa. Nunca usou IA? Comece pelo Claude do 0 ao Avançado.')}
         ${passo(2, 'Siga o passo a passo', 'Copie o prompt pronto, cole na IA e confira o resultado.')}
         ${passo(3, 'Clique em "Deu certo"', 'A etapa fica marcada e conta para o seu nível.')}</ol></section>
       <section class="secao"><h2>Os níveis</h2>

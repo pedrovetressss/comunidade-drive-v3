@@ -1,12 +1,12 @@
 {
  "versao": "v3",
  "titulo": "Renda com IA",
- "linha": "Sem promessa de renda: quanto já se cobra hoje, quem paga e a fonte.",
+ "linha": "12 maneiras de ganhar dinheiro usando IA",
  "capa": {
   "src": "assets/midia/capas/telas/renda.webp",
   "src_640": "assets/midia/capas/telas/renda-640.webp"
  },
- "intro": "12 serviços que negócios já pagam no Brasil, com preço, fonte e o primeiro cliente em passos. Sem promessa de renda.",
+ "intro": "O serviço para vender, quanto cobrar e o projeto pronto que faz o trabalho.",
  "filtros": [
   {
    "id": "todos",
@@ -30,8 +30,8 @@
   {
    "id": "site-negocio-local",
    "ordem": 1,
-   "nome": "Site e página de venda para negócio local",
-   "linha": "Você entrega uma página feita com IA, rápida no celular e com o botão do WhatsApp, e mostra a prévia antes de cobrar.",
+   "nome": "Site para negócio local",
+   "linha": "Faça o site do negócio com IA e botão de WhatsApp. Cobre R$ 500 a R$ 3.000.",
    "capa": "assets/midia/capas/renda/site-negocio-local.webp",
    "tipos": [
     "servico",
@@ -95,7 +95,7 @@
    "id": "atendente-whatsapp",
    "ordem": 2,
    "nome": "Atendente de WhatsApp com IA",
-   "linha": "Você liga uma IA no WhatsApp do negócio que responde, tira dúvida e marca horário a qualquer hora.",
+   "linha": "Ligue uma IA que atende e marca horário no WhatsApp. R$ 89 a R$ 199 por mês.",
    "capa": "assets/midia/capas/renda/atendente-whatsapp.webp",
    "tipos": [
     "mensalidade",
@@ -149,8 +149,8 @@
   {
    "id": "sistema-clinica",
    "ordem": 3,
-   "nome": "Sistema para clínica, com a TV da recepção",
-   "linha": "Você instala agenda com sinal no Pix, lembrete no WhatsApp e a TV da recepção que chama o paciente pelo nome.",
+   "nome": "Sistema para clínica",
+   "linha": "Instale agenda com Pix, lembrete no WhatsApp e TV que chama o paciente.",
    "capa": "assets/midia/capas/renda/sistema-clinica.webp",
    "tipos": [
     "mensalidade",
@@ -205,8 +205,8 @@
   {
    "id": "grupo-de-ofertas",
    "ordem": 4,
-   "nome": "Grupo de ofertas com link de afiliado",
-   "linha": "Um robô garimpa promoção, troca o link pelo seu e posta no grupo.",
+   "nome": "Grupo de ofertas com afiliado",
+   "linha": "Um robô garimpa ofertas, põe seu link e posta no grupo. Você ganha por venda.",
    "capa": "assets/midia/capas/renda/grupo-de-ofertas.webp",
    "tipos": [
     "produto"
@@ -253,8 +253,8 @@
   {
    "id": "agente-de-voz",
    "ordem": 5,
-   "nome": "Agente de voz para atender o telefone",
-   "linha": "Você põe um agente de voz que atende a ligação e marca o horário direto na agenda.",
+   "nome": "Atendente de voz no telefone",
+   "linha": "Ponha uma IA que atende a ligação e marca o horário direto na agenda.",
    "capa": "assets/midia/capas/renda/agente-de-voz.webp",
    "tipos": [
     "mensalidade",
@@ -303,7 +303,7 @@
    "id": "criativos-carrosseis",
    "ordem": 6,
    "nome": "Criativos e carrosséis para marcas",
-   "linha": "Você entrega posts e carrosséis feitos com IA na identidade da marca, sem cara de IA.",
+   "linha": "Entregue posts e carrosséis feitos com IA na cara da marca. Carrossel de R$ 80 a R$ 250.",
    "capa": "assets/midia/capas/renda/criativos-carrosseis.webp",
    "tipos": [
     "servico",
@@ -351,8 +351,8 @@
   {
    "id": "video-curto-ugc",
    "ordem": 7,
-   "nome": "Vídeo curto e anúncio UGC com IA",
-   "linha": "Você entrega vídeos curtos e anúncios feitos com IA, sem estúdio nem gravação de produto.",
+   "nome": "Vídeo curto e anúncio com IA",
+   "linha": "Entregue vídeos curtos e anúncios feitos com IA, sem estúdio e sem gravar produto.",
    "capa": "assets/midia/capas/renda/video-curto-ugc.webp",
    "tipos": [
     "servico",
@@ -412,7 +412,7 @@
    "id": "prospeccao-servico",
    "ordem": 8,
    "nome": "Prospecção como serviço",
-   "linha": "Você entrega reuniões marcadas para empresas que vendem caro.",
+   "linha": "Marque reuniões para empresas que vendem caro e cobre de R$ 300 a R$ 1.200 por reunião.",
    "capa": "assets/midia/capas/renda/prospeccao-servico.webp",
    "tipos": [
     "mensalidade",
@@ -455,8 +455,8 @@
   {
    "id": "automacao-empresas",
    "ordem": 9,
-   "nome": "Automação e agentes para empresas, começando pela tarefa que mais toma tempo",
-   "linha": "Você mostra ao dono quantas horas por semana uma tarefa come, e automatiza essa tarefa.",
+   "nome": "Automação para empresas",
+   "linha": "Ache a tarefa que mais toma tempo da empresa e faça a IA cuidar dela.",
    "capa": "assets/midia/capas/renda/automacao-empresas.webp",
    "tipos": [
     "servico",
@@ -517,8 +517,8 @@
   {
    "id": "google-maps-e-ias",
    "ordem": 10,
-   "nome": "Aparecer no Google Maps e nas respostas das IAs",
-   "linha": "Você arruma o perfil no Google e o site para o negócio aparecer no Maps e nas respostas das IAs.",
+   "nome": "Aparecer no Google e nas IAs",
+   "linha": "Arrume o perfil no Google e o site para o negócio aparecer no Maps e nas IAs.",
    "capa": "assets/midia/capas/renda/google-maps-e-ias.webp",
    "tipos": [
     "mensalidade",
@@ -573,8 +573,8 @@
   {
    "id": "freelancer-claude-code",
    "ordem": 11,
-   "nome": "Freelancer de Claude Code e automação",
-   "linha": "Você entrega um sistema ou um fluxo pronto, feito com um agente de programação.",
+   "nome": "Freelancer de Claude Code",
+   "linha": "Entregue sistemas e automações prontos, feitos com o Claude Code. Hora de R$ 100 a R$ 200.",
    "capa": "assets/midia/capas/renda/freelancer-claude-code.webp",
    "tipos": [
     "servico"
@@ -630,8 +630,8 @@
   {
    "id": "produto-digital",
    "ordem": 12,
-   "nome": "Produto digital: skill, template ou código",
-   "linha": "Você empacota algo que já usa e vende para quem quer o atalho.",
+   "nome": "Produto digital com IA",
+   "linha": "Empacote algo que você já usa, como um template ou um prompt, e venda pronto.",
    "capa": "assets/midia/capas/renda/produto-digital.webp",
    "tipos": [
     "produto"

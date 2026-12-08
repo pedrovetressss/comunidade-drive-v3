@@ -17,8 +17,8 @@
  },
  "versao": 3,
  "titulo": "Biblioteca",
- "linha": "{n} ferramentas abertas que a comunidade usa para criar projetos e apps, cada uma com o prompt do primeiro passo.",
-  "itens": [
+ "linha": "{n} ferramentas grátis que o Claude instala e usa por você.",
+ "itens": [
   {
    "tipo": "repositorio",
    "nome": "NousResearch/hermes-agent",

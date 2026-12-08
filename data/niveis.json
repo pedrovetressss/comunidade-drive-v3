@@ -20,7 +20,7 @@
    "frase": "A IA já faz parte do seu trabalho toda semana.",
    "escopo": "Sua rotina",
    "abre": [
-    "Fase 2 do Mapa de Engenharia de IA: Busca em documentos (RAG)",
+    "Fase 2 do Mapa de Engenharia de IA: Busca em documentos",
     "Fase 3: Agentes"
    ],
    "capa": "assets/midia/capas/niveis/nivel-2.webp",
@@ -76,7 +76,7 @@
   "detalhes": "conquistas.json › sequencia"
  },
  "certificado": {
-  "titulo": "Certificado Método DRIVE",
+  "titulo": "Certificado de nível",
   "texto": "Certifica o seu nível na Comunidade DRIVE, com as etapas que você concluiu nos mapas e no curso. Disponível no Pro.",
   "pro": true,
   "a_partir_do_nivel": 2,

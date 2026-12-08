@@ -1,10 +1,9 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA, logoImg } from '../marca.js?v=202612080159';
-import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612080159';
-import * as C from '../conta.js?v=202612080159';
-import * as D from '../dados.js?v=202612080159';
-import { provaDe } from '../dados.js?v=202612080159';
-import * as F from './forbia.js?v=202612080159';
+import { MARCA, logoImg } from '../marca.js?v=202612080327';
+import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612080327';
+import * as C from '../conta.js?v=202612080327';
+import * as D from '../dados.js?v=202612080327';
+import * as F from './forbia.js?v=202612080327';
 
 export async function linhaNivel() {
   const niv = await D.niveis();
@@ -88,7 +87,6 @@ function escada(L, eng) {
       const abre = eng.fases.filter((f) => f.abre_no_nivel === x.n).map((f) => f.n);
       return `<div class="card degrau ${x.n === atual.n ? 'atual' : ''} ${x.n > atual.n + 1 ? 'longe' : ''}">
         <div class="midia">${img(x.capa, v640(x.capa), '')}</div>${x.n === atual.n ? '<span class="etiqueta-voce">Você está aqui</span>' : ''}<b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small>
-        <small><b>Para chegar:</b> ${esc(provaDe(niv, x))}</small>
         <small class="fraco">${abre.length ? `Abre ${abre.length === 1 ? 'a fase' : 'as fases'} ${abre.join(' e ')}` : 'Já com todas as fases abertas'}</small></div>`;
     }).join('')}</div></section>`;
 }
@@ -105,7 +103,7 @@ export async function nivel() {
           <p class="mudo" style="font-size:1.0625rem">${esc(atual.frase)}</p>
           <p><b>${L.total} ${L.total === 1 ? 'etapa concluída' : 'etapas concluídas'}</b> · ${esc(L.txt)}</p>${prox ? F.barra(L.feitos, L.alvoN) : ''}
           ${niv.intro ? `<p class="fraco">${esc(niv.intro)}</p>` : ''}
-          <p class="nivel-certs">${C.pro() ? `<a href="#/certificado">${ic('award', 'p')} Certificado Método DRIVE</a><a href="#/certificado/engenharia">${ic('award', 'p')} Certificado de Engenharia de IA</a>` : `<a href="#/planos">${ic('lock', 'p')} Certificados no Pro</a>`}</p></div></section>
+          <p class="nivel-certs">${C.pro() ? `<a href="#/certificado">${ic('award', 'p')} Certificado de nível</a><a href="#/certificado/engenharia">${ic('award', 'p')} Certificado de Engenharia de IA</a>` : `<a href="#/planos">${ic('lock', 'p')} Certificados no Pro</a>`}</p></div></section>
       <section class="nivel-x-fase" aria-label="O que é nível e o que é fase">
         <h2>Nível e fase, sem complicação</h2>
         <div>${ic('trending-up', 'g')}<p><b>Nível é você.</b> Mostra o quanto você já faz com IA, como a faixa numa luta. Começa em Aprendiz e sobe a cada etapa que você conclui.</p></div>
@@ -118,7 +116,7 @@ export async function nivel() {
 }
 
 // ---------- Certificados (Pro) ----------
-// Dois certificados com a mesma folha: Método DRIVE (o nível na comunidade) e Mapa de Engenharia de IA (curso completo).
+// Dois certificados com a mesma folha: o de nível (o nível na comunidade) e Mapa de Engenharia de IA (curso completo).
 // Arte do Magnific (fundo com moldura guilhochê e o selo dourado, sem texto); todo o texto é HTML, para sair nítido no PDF.
 const dataLonga = (d = new Date()) => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 const FUNDO = 'assets/midia/certificado/fundo.webp';
@@ -156,7 +154,7 @@ function anexo(titulo, grupos) {
 }
 function abasCert(atual) {
   const a = (h, t, k) => `<a class="btn ${k === atual ? 'acao' : 'fantasma'}" href="${h}"${k === atual ? ' aria-current="page"' : ''}>${t}</a>`;
-  return `<div class="acoes nao-imprime cert-acoes">${F.voltarSimples('#/nivel')}${a('#/certificado', 'Método DRIVE', 'drive')}${a('#/certificado/engenharia', 'Engenharia de IA', 'eng')}
+  return `<div class="acoes nao-imprime cert-acoes">${F.voltarSimples('#/nivel')}${a('#/certificado', 'Nível', 'drive')}${a('#/certificado/engenharia', 'Engenharia de IA', 'eng')}
     <button class="btn" onclick="window.print()">${ic('download')}Baixar em PDF</button></div>`;
 }
 const nomeDoMembro = () => (C.E.perfil?.nome || '').trim();
@@ -176,7 +174,7 @@ export async function certificado() {
   const libera = niv.niveis[cfg.a_partir_do_nivel - 1];
   const previa = n < cfg.a_partir_do_nivel && !C.admin()
     ? `Prévia · sai quando você chegar a ${libera.nome} (faltam ${Math.max(0, libera.etapas_acumuladas - etapas)} etapas)` : '';
-  const texto = `chegou ao <b>nível ${at.n} · ${esc(at.nome)}</b> no Método DRIVE: ${esc(at.frase.charAt(0).toLowerCase() + at.frase.slice(1))} Foram ${etapas} ${etapas === 1 ? 'etapa prática concluída' : 'etapas práticas concluídas'} com IA.`;
+  const texto = `chegou ao <b>nível ${at.n} · ${esc(at.nome)}</b> na Comunidade DRIVE: ${esc(at.frase.charAt(0).toLowerCase() + at.frase.slice(1))} Foram ${etapas} ${etapas === 1 ? 'etapa prática concluída' : 'etapas práticas concluídas'} com IA.`;
   const grupos = [
     { titulo: 'Mapas', itens: m.mapas.filter((x) => x.etapas?.length).map((x) => { const f = x.etapas.filter((e) => C.feito('etapa', e.id)).length; return { ok: f === x.etapas.length, txt: `${x.titulo}: ${f} de ${x.etapas.length} etapas` }; }) },
     { titulo: 'Mapa de Engenharia de IA', itens: eng.fases.map((f) => { const k = f.etapas.filter((id) => C.feito('eng_etapa', id)).length; return { ok: k === f.etapas.length, txt: `Fase ${f.n} · ${f.nome}: ${k} de ${f.etapas.length}` }; }) },
@@ -186,7 +184,7 @@ export async function certificado() {
     classe: 'largo-cert',
     montar: montarCert,
     html: `${abasCert('drive')}${avisoNome()}
-      ${folha({ titulo: 'Método DRIVE', nome: nomeDoMembro() || 'Seu nome', texto, seloTxt: 'Método DRIVE · Certificado de nível · Comunidade DRIVE', info: ['Nível', `${at.n} de 5 · ${at.nome}`], previa, admin: C.admin() })}
+      ${folha({ titulo: 'Nível na comunidade', nome: nomeDoMembro() || 'Seu nome', texto, seloTxt: 'Certificado de nível · Comunidade DRIVE', info: ['Nível', `${at.n} de 5 · ${at.nome}`], previa, admin: C.admin() })}
       ${anexo('O que comprova este certificado', grupos)}`,
   };
 }

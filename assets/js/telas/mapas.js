@@ -1,8 +1,8 @@
 // Mapas: a lista, a página do mapa e a página da etapa (ARQUITETURA 3.7 e 3.14; layout da C-COPY).
-import { esc, ic, img, v640, src, selo } from '../ui.js?v=202612080159';
-import * as C from '../conta.js?v=202612080159';
-import * as D from '../dados.js?v=202612080159';
-import * as F from './forbia.js?v=202612080159';
+import { esc, ic, img, v640, src, selo } from '../ui.js?v=202612080327';
+import * as C from '../conta.js?v=202612080327';
+import * as D from '../dados.js?v=202612080327';
+import * as F from './forbia.js?v=202612080327';
 
 const feitasDo = (mp) => (mp.etapas || []).filter((e) => C.feito('etapa', e.id)).length;
 const proximaDo = (mp) => (mp.etapas || []).find((e) => !C.feito('etapa', e.id)) || null;
@@ -68,7 +68,7 @@ export async function lista() {
     pe: feitasDo(x) ? `${feitasDo(x)} de ${x.etapas.length} feitas` : 'Ver o mapa', feito: feitasDo(x) === x.etapas.length, salvar: { tipo: 'mapa', ref: x.id } });
   // O Do zero aparece como atalho para quem nunca usou IA (sem empurrar quem já usa)
   const faixaZero = zero && destaque !== zero && feitasDo(zero) < zero.etapas.length ? `<a class="card faixa-zero" href="#/mapas/do-zero">${ic('footprints', 'g')}
-      <span><b>Nunca usou IA? Comece pelo Do zero</b><small>${zero.etapas.length} etapas: conta, instalação, terminal, pastas e configuração.</small></span>${ic('chevron-right')}</a>` : '';
+      <span><b>Nunca usou IA? Comece pelo ${esc(zero.titulo)}</b><small>${zero.etapas.length} etapas: conta, instalação, terminal, pastas e configuração.</small></span>${ic('chevron-right')}</a>` : '';
   return {
     titulo: 'Mapas',
     html: `<header class="cab"><h1>${esc(m.titulo)}</h1><p>${esc(m.linha)}</p></header>

@@ -1,7 +1,7 @@
 {
  "versao": 3,
  "titulo": "Planos",
- "linha": "O Pro tira o limite do dia, abre todas as fases do Mapa de Engenharia e libera PDF, certificados e os prompts.",
+ "linha": "Comece grátis. No Pro, abre tudo e sem limite por dia.",
  "capa": {
   "src": "assets/midia/capas/telas/planos.webp",
   "src_640": "assets/midia/capas/telas/planos-640.webp",
@@ -15,48 +15,48 @@
   "periodo": "sem cartão",
   "resumo": "Sem prazo para acabar.",
   "itens": [
-   "Os 5 mapas, o Comece aqui e o Do zero: 44 etapas",
-   "17 guias, 11 projetos prontos e 101 ferramentas na Biblioteca",
-   "12 modelos de renda com preço e fonte",
-   "3 conteúdos abertos por dia, com o saldo sempre à vista",
-   "IA DRIVE-ON: 5 mensagens e 1 geração (página de vendas, posts ou animação) por dia",
-   "Quiz de 5 perguntas que monta o seu plano",
+   "Todos os mapas: 44 etapas com prompt pronto",
+   "17 guias, 11 projetos e 101 ferramentas",
+   "12 maneiras de ganhar dinheiro com IA",
+   "3 conteúdos abertos por dia",
+   "IA DRIVE-ON: 5 mensagens e 1 criação diária",
+   "5 perguntas que montam o seu plano",
    "Níveis por etapas concluídas, do Aprendiz ao Referência",
-   "Mapa de Engenharia de IA até a fase do seu nível"
+   "Engenharia de IA até o seu nível"
   ],
   "botao": "Criar conta grátis"
  },
  "pro": {
   "nome": "Pro",
-  "resumo": "Sem limite no dia, e o que você aprendeu vira arquivo, certificado e prompt pronto.",
+  "resumo": "Tudo liberado, sem limite no dia.",
   "itens": [
    {
-    "titulo": "Sem limite diário",
-    "texto": "Abra quantas etapas, guias e projetos quiser no mesmo dia."
+    "titulo": "Sem limite diário de conteúdos",
+    "texto": ""
    },
    {
-    "titulo": "IA DRIVE-ON: 100 mensagens e 10 gerações por dia",
-    "texto": "O chat, a página de vendas, os posts e anúncios e a animação em motion sem esperar o dia seguinte."
+    "titulo": "IA DRIVE-ON: 100 mensagens e 10 criações diárias",
+    "texto": ""
    },
    {
-    "titulo": "Todas as fases do Mapa de Engenharia liberadas na hora",
-    "texto": "As fases com o selo Premium abrem já, sem esperar o seu nível subir."
+    "titulo": "Todas as fases da Engenharia de IA abertas",
+    "texto": ""
    },
    {
     "titulo": "PDF de guias, etapas e projetos",
-    "texto": "O passo a passo para seguir fora da tela ou mandar para quem vai executar."
+    "texto": ""
    },
    {
-    "titulo": "Certificados: Método DRIVE e Engenharia de IA",
-    "texto": "O Método DRIVE mostra o seu nível; o de Engenharia de IA sai quando você conclui o curso. Não é de presença: é prova do que você fez."
+    "titulo": "Certificados de nível e de Engenharia de IA",
+    "texto": "O de nível mostra o seu nível; o de Engenharia de IA sai quando você conclui o curso. Não é de presença: é prova do que você fez."
    },
    {
-    "titulo": "Pacote com os 87 prompts",
-    "texto": "Todos os prompts dos mapas, guias e modelos de renda num arquivo só."
+    "titulo": "Todos os 87 prompts num arquivo só",
+    "texto": ""
    },
    {
     "titulo": "Selo Pro no perfil",
-    "texto": "Aparece no seu perfil e no seu certificado."
+    "texto": ""
    }
   ],
   "garantia": "7 dias de garantia. Se não for para você, peça o reembolso em até 7 dias depois da compra e o valor volta inteiro.",
@@ -127,7 +127,7 @@
    "Sim"
   ],
   [
-   "Certificados Método DRIVE e Engenharia de IA",
+   "Certificados de nível e de Engenharia de IA",
    "Não",
    "Sim"
   ],
@@ -157,7 +157,7 @@
   },
   {
    "p": "O nível sobe mais rápido no Pro?",
-   "r": "Não. O nível sobe com etapas concluídas, igual para todo mundo. O Pro tira o limite do dia e te dá PDF, certificados e prompts."
+   "r": "Não. O nível sobe com etapas concluídas, igual para todo mundo."
   }
  ],
  "suporte": {
@@ -166,7 +166,7 @@
  },
  "bem_vindo_pro": {
   "titulo": "Seu Pro está ligado",
-  "texto": "O limite do dia saiu. Agora você pode baixar os PDFs, emitir o Certificado Método DRIVE e o do curso de Engenharia de IA e baixar o pacote de prompts.",
+  "texto": "O limite do dia saiu. Agora você pode baixar os PDFs, emitir o Certificado de nível e o do curso de Engenharia de IA e baixar o pacote de prompts.",
   "esperando": "Estamos confirmando o seu pagamento com a Cakto. Isso costuma levar menos de 1 minuto. Esta tela atualiza sozinha.",
   "nao_chegou": "Passou de 10 minutos? Confira se a conta usa o mesmo e-mail da compra ou fale com o suporte.",
   "botao": "Voltar para o meu plano",

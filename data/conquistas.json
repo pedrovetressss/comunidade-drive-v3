@@ -174,7 +174,7 @@
     {
      "id": "engenharia-fase-2",
      "nome": "Busca em documentos",
-     "descricao": "Concluiu a fase 2 do Mapa de Engenharia de IA: Busca em documentos (RAG).",
+     "descricao": "Concluiu a fase 2 do Mapa de Engenharia de IA: Busca em documentos.",
      "icone": "search",
      "conta": {
       "tipo": "fase_engenharia",

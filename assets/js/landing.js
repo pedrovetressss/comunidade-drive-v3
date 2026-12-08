@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612080159';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612080159';
-import * as D from './dados.js?v=202612080159';
+import { MARCA, logoImg } from './marca.js?v=202612080327';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612080327';
+import * as D from './dados.js?v=202612080327';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }) => `<a class="card item" href="app/#/cadastro">
@@ -10,9 +10,8 @@ const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app' }
 
 async function montar() {
   $('#lp-marca').insertAdjacentHTML('afterbegin', logoImg(36));
-  const [m, eng, pro, gui, bib, ren, apr, niv, pla, cas] = await Promise.all([D.mapas(), D.engenharia(), D.projetos(), D.guias(), D.biblioteca(), D.renda(), D.aprenda(), D.niveis(), D.planos(), D.casos()]);
+  const [m, eng, pro, gui, bib, ren, niv, pla, cas] = await Promise.all([D.mapas(), D.engenharia(), D.projetos(), D.guias(), D.biblioteca(), D.renda(), D.niveis(), D.planos(), D.casos()]);
   const mapas = m.mapas.filter((x) => x.etapas);
-  const nEtapas = mapas.reduce((a, x) => a + x.etapas.length, 0);
 
   // Cada bloco mostra a coisa de verdade: a capa do mapa, o print do projeto, o mockup do guia, o card da ferramenta…
   const capaDe = (lista, id) => (lista.find((x) => x.id === id || x.slug === id) || lista[0])?.capa;
@@ -22,16 +21,15 @@ async function montar() {
   const capaConteudo = m.mapas.find((x) => x.id === 'conteudo-que-traz-cliente');
   $('#lp-dentro').innerHTML = [
     ['app/#/cadastro', 'assets/midia/capas/telas/inicio-jarvis.webp', 'Crie seu JARVIS', 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO.', 'jarvis'],
-    ['app/#/cadastro', capaProj?.capa, 'Páginas de vendas', 'LP de conversão, cardápio digital e página de serviço.'],
-    ['app/#/cadastro', capaSocial?.capa, 'Carrosséis automáticos', 'Agentes deixam seu carrossel pronto toda manhã.'],
-    ['app/#/cadastro', capaConteudo?.capa, 'Posts e anúncios virais', 'Ganchos que já funcionam e anúncios para testar.'],
-    ['#mapas', capaDe(mapas, 'atendimento-automatico'), 'Mapas', `${mapas.length} mapas e ${nEtapas} etapas, cada uma com um resultado pronto no fim.`],
-    ['#projetos', 'assets/midia/capas/telas/lp-projetos.webp', 'Projetos prontos', `${pro.itens.length} sistemas abertos com o prompt de instalação e o que conferir em cada passo.`],
-    ['app/#/cadastro', capaDe(gui.guias, 'automatizar-qualquer-processo'), 'Guias', `${gui.guias.length} tarefas avulsas, com o prompt dentro do passo.`],
-    ['#aprenda', apr.midia_topo?.src, 'Aprenda em 1 min', `${apr.cards.length} insights: o pedido ruim, o bom e por que funciona.`],
-    ['#renda', ren.capa?.src, 'Renda com IA', `${ren.modelos.length} serviços que negócios já pagam, com a faixa de preço e a fonte.`],
-    ['#curso', eng.capa, 'Engenharia de IA', `${eng.totais.etapas} etapas em 7 fases. Cada fase abre quando você chega ao nível dela, ou na hora no Pro.`],
-    ['app/#/cadastro', bib.itens[0]?.midia, 'Biblioteca', `${bib.itens.length} ferramentas abertas, cada uma com o prompt de primeiro uso.`],
+    ['app/#/cadastro', capaProj?.capa, 'Crie sua página de vendas', 'Responda 7 perguntas e a IA monta a página do seu negócio, pronta para pôr no ar.'],
+    ['app/#/cadastro', capaSocial?.capa, 'Carrosséis automáticos', 'Um time de IA monta toda manhã as ideias, os textos e o visual. Você só aprova.'],
+    ['app/#/cadastro', capaConteudo?.capa, 'Posts e anúncios virais', 'Fale do seu negócio e receba 10 ideias de post com a primeira frase pronta e 5 anúncios.'],
+    ['#mapas', capaDe(mapas, 'atendimento-automatico'), 'Mapas', 'Vender mais, atender no automático ou criar seu app, com o prompt de cada etapa.'],
+    ['#projetos', 'assets/midia/capas/telas/lp-projetos.webp', 'Projetos prontos', 'Aprenda a criar sistemas com IA e fature vendendo para clínicas e pequenos negócios.'],
+    ['app/#/cadastro', capaDe(gui.guias, 'automatizar-qualquer-processo'), 'Guias', 'Tutoriais de uma coisa só: um assistente que prepara a semana, aparecer no Google e mais.'],
+    ['#renda', ren.capa?.src, 'Renda com IA', `${ren.modelos.length} maneiras de ganhar dinheiro usando IA`],
+    ['#curso', eng.capa, 'Vire engenheiro de IA', 'Aprenda a criar assistentes e agentes de IA que funcionam de verdade.'],
+    ['app/#/cadastro', bib.itens[0]?.midia, 'Biblioteca', `${bib.itens.length} ferramentas grátis que o Claude instala e usa por você.`],
     ['#niveis', niv.niveis[1]?.capa, 'Seu nível', 'Aprendiz, Praticante, Profissional, Especialista e Referência. Sobe a cada etapa concluída.'],
   ].map(([h, c, t, l, k]) => `<a class="card item lp-bloco${k ? ` ${k}` : ''}" href="${h}">${c ? `<div class="midia">${img(c, /\/biblioteca\//.test(c) ? c : v640(c), '')}</div>` : ''}<div class="item-corpo"><h3>${t}</h3><p>${esc(l)}</p></div></a>`).join('');
 
@@ -46,12 +44,10 @@ async function montar() {
     const v = x.midia.find((mm) => mm.tipo === 'video');
     const midia = v ? `<div class="midia"><video src="${src(v.src)}" poster="${src(v.poster)}" muted loop playsinline ${calmo ? 'controls' : 'autoplay'} preload="metadata" aria-label="${esc(v.legenda || x.titulo)}"></video></div>`
       : `<div class="midia">${img(x.capa, x.capa_640, '')}</div>`;
-    return `<a class="card item" href="app/#/cadastro">${midia}<div class="item-corpo"><h3>${esc(x.titulo)}</h3><p>${esc(x.o_que_faz)}</p>${pe('Ver no app')}</div></a>`;
+    return `<a class="card item" href="app/#/cadastro">${midia}<div class="item-corpo"><h3>${esc(x.titulo)}</h3><p>${esc(x.linha)}</p>${pe('Ver no app')}</div></a>`;
   }).join('');
 
-  $('#lp-aprenda-frase').textContent = apr.frase;
-
-  $('#lp-renda').innerHTML = [...ren.modelos].sort((a, b) => a.ordem - b.ordem).slice(0, 4).map((x) => card({ capa: x.capa, titulo: x.nome, linha: x.quem_paga,
+  $('#lp-renda').innerHTML = [...ren.modelos].sort((a, b) => a.ordem - b.ordem).slice(0, 4).map((x) => card({ capa: x.capa, titulo: x.nome, linha: x.linha,
     rodape: 'Ver' })).join('');
 
   $('#lp-curso-arte').innerHTML = img(eng.capa, v640(eng.capa), eng.titulo);
@@ -60,7 +56,7 @@ async function montar() {
   $('#lp-fases').innerHTML = eng.fases.map((f) => `<li><b>${esc(f.nome)}</b><span class="fraco"> · abre no nível ${f.abre_no_nivel} (${esc(f.nome_do_nivel)})</span></li>`).join('');
 
   $('#lp-niveis').innerHTML = niv.niveis.map((x) => `<div class="card degrau"><div class="midia">${img(x.capa, v640(x.capa), `Nível ${x.n}: ${x.nome}`)}</div>
-    <b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small><small><b>Para chegar:</b> ${esc(D.provaDe(niv, x))}</small></div>`).join('');
+    <b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small></div>`).join('');
 
   if (cas.casos.length) {
     $('#casos').hidden = false;
@@ -74,7 +70,7 @@ async function montar() {
       <ul>${pla.free.itens.map((x) => `<li>${ic('check', 'p')}<span>${esc(x)}</span></li>`).join('')}</ul>
       <a class="btn acao largo" href="app/#/cadastro">${esc(pla.free.botao)}</a></div>
     <div class="card plano"><h3>${esc(pla.pro.nome)}</h3><p class="mudo">${esc(pla.pro.resumo)}</p>
-      <ul>${pla.pro.itens.map((x) => `<li>${ic('check', 'p')}<span><b>${esc(x.titulo)}.</b> ${esc(x.texto)}</span></li>`).join('')}</ul>
+      <ul>${pla.pro.itens.map((x) => `<li>${ic('check', 'p')}<span>${x.texto ? `<b>${esc(x.titulo)}.</b> ${esc(x.texto)}` : esc(x.titulo)}</span></li>`).join('')}</ul>
       <div class="opcoes">${o.map((x) => `<div class="opcao ${x.destaque ? 'destaque' : ''}"><b>${esc(x.nome)}</b>${x.selo ? `<span class="selo-economia">${esc(x.selo)}</span>` : ''}
         <p class="preco">${esc(x.preco)}<small>${esc(x.periodo)}</small></p><p class="nota">${esc(x.nota)}</p>
         <a class="btn largo" href="${esc(x.checkout)}" target="_blank" rel="noopener" data-plano="${x.id}">${esc(x.botao)}${ic('external-link')}</a></div>`).join('')}</div>
@@ -82,8 +78,7 @@ async function montar() {
       <p>${ic('shield', 'p')} ${esc(pla.pro.garantia)}</p></div>`;
 
   const extras = [
-    { p: 'Preciso saber programar?', r: 'Não. Os mapas de negócio usam o Claude, o ChatGPT ou o Gemini no plano grátis. Só o Mapa de Engenharia de IA pede noções de programação, e a etapa 0 dele ensina o básico.' },
-    { p: 'Vocês prometem renda?', r: 'Não. Renda com IA mostra o que o mercado cobra hoje por cada serviço, com fonte e data. Quanto você ganha depende do que você faz.' },
+    { p: 'Preciso saber programar?', r: 'Não. Os mapas usam o Claude, o ChatGPT ou o Gemini no plano grátis, e a Engenharia de IA começa do básico.' },
   ];
   $('#lp-perguntas').innerHTML = [...extras, ...pla.perguntas].map((x) => `<details><summary>${esc(x.p)}${ic('chevron-down')}</summary><p>${esc(x.r)}</p></details>`).join('');
   document.title = `${MARCA.nome} · IA no seu trabalho e no seu negócio`;
