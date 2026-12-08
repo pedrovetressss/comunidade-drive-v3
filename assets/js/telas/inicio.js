@@ -1,11 +1,11 @@
 // Início: a pergunta do dia, os 4 cards da planta 1.4 (JARVIS, página de vendas,
 // carrosséis automáticos e vídeo), a missão do dia (com a sequência) e o insight do dia.
 // Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612081956';
-import * as C from '../conta.js?v=202612081956';
-import * as D from '../dados.js?v=202612081956';
-import * as F from './forbia.js?v=202612081956';
-import { doDia } from './aprenda.js?v=202612081956';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612082012';
+import * as C from '../conta.js?v=202612082012';
+import * as D from '../dados.js?v=202612082012';
+import * as F from './forbia.js?v=202612082012';
+import { doDia } from './aprenda.js?v=202612082012';
 
 // Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência
 function missaoDoDia(d, nome) {
@@ -33,7 +33,7 @@ export async function inicio() {
       capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis/1', cta: 'Criar meu JARVIS', abre: `Missão 1: ${m1(jarvis).titulo}` },
     { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Responda 5 perguntas e a IA monta a página do seu negócio, pronta para pôr no ar.',
       capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', href: '#/ia/pagina', cta: 'Criar minha página', abre: 'O gerador de página, com as 5 perguntas' },
-    { id: 'carrossel', titulo: carrossel.titulo, texto: 'Imagina um time de IA que monta toda manhã seus carrosseis virais de forma automática, você só configura e aprova.',
+    { id: 'carrossel', titulo: carrossel.titulo, texto: 'Imagina um time de IA que monta toda manhã seus carrosséis virais de forma automática, você só configura e aprova.',
       capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', href: '#/ia/carrossel', cta: 'Montar meus carrosséis', abre: 'O gerador de carrossel, com o rascunho de toda manhã' },
     { id: 'video', titulo: video.titulo, texto: video.subtitulo, capa: video.capa, href: '#/jornada/video-e-motion/1', cta: 'Criar meu vídeo', abre: `Missão 1: ${m1(video).titulo}` },
   ];
@@ -55,7 +55,7 @@ export async function inicio() {
       </header>
       <a class="hoje-motion" href="#/ia/motion">
         <span class="hm-tela" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
-        <span class="hm-txt"><h2>Criar animação em motion</h2><small>Um vídeo animado do seu negócio, pronto para postar</small></span>
+        <span class="hm-txt"><h2>Anime o seu negócio em vídeo</h2><small>A IA monta o vídeo com o seu logo, pronto para postar</small></span>
         <span class="seta" aria-hidden="true">${ic('arrow-right', 'p')}</span></a>
       </div>
       ${grade}

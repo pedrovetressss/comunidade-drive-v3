@@ -1,9 +1,9 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612081956';
-import { md } from '../markdown.js?v=202612081956';
-import * as C from '../conta.js?v=202612081956';
-import * as D from '../dados.js?v=202612081956';
-import { celebrar, render } from '../app.js?v=202612081956';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612082012';
+import { md } from '../markdown.js?v=202612082012';
+import * as C from '../conta.js?v=202612082012';
+import * as D from '../dados.js?v=202612082012';
+import { celebrar, render } from '../app.js?v=202612082012';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -168,16 +168,16 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612081956').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612082012').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
   const hoje = new Date().toDateString();
   if (C.lembrado('sinal-limite') === hoje) return;
   C.lembrar('sinal-limite', hoje);
-  setTimeout(() => import('../sinal.js?v=202612081956').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612082012').then((m) => m.mostrarSinal('limite')), 600);
 }
 export function porta(estado) {
   return estado === 'pro'
     ? `<div class="card porta">${ic('lock', 'g')}<h3>Este conteúdo abre no Pro</h3>
-      <p class="mudo">No Pro, abre agora, com todas as ilhas, guias e projetos sem limite.</p>
+      <p class="mudo">No Pro, abre agora, com todas as ilhas, projetos e conteúdos sem limite.</p>
       <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>`
     : `<div class="card porta">${ic('lock', 'g')}<h3>Você já abriu este conteúdo hoje</h3>
       <p class="mudo">No grátis, cada guia e projeto abre 1 vez por dia. Abre de novo amanhã, ou agora com o Pro.</p>
@@ -217,7 +217,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612081956').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612082012').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }

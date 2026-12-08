@@ -1,8 +1,8 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612081956';
-import * as C from '../conta.js?v=202612081956';
-import * as D from '../dados.js?v=202612081956';
-import * as F from './forbia.js?v=202612081956';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612082012';
+import * as C from '../conta.js?v=202612082012';
+import * as D from '../dados.js?v=202612082012';
+import * as F from './forbia.js?v=202612082012';
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
 
@@ -65,7 +65,7 @@ export async function projeto(slug) {
   const galeria = p.midia.length > 1 ? `<div class="grade dois">${p.midia.slice(1).map((x) => `<figure style="margin:0"><div class="midia">${x.tipo === 'video' ? video(x) : img(x.src, x.src_640, x.legenda)}</div><figcaption class="legenda">${esc(x.legenda || '')}</figcaption></figure>`).join('')}</div>` : '';
   const dt = p.detalhes_tecnicos || {};
   const passos = `<ol class="passos">${p.passos.map((s) => `<li class="passo"><span class="passo-n">${s.n}</span><div class="passo-txt">
-      <h3>${esc(s.titulo)}</h3>${F.cmd(s.acao)}${F.comoSaber(s.como_saber)}</div></li>`).join('')}</ol>
+      <h3>${esc(s.titulo)}</h3>${s.acao ? F.cmd(s.acao) : `<p>${F.mdl(s.texto)}</p>`}${F.comoSaber(s.como_saber)}</div></li>`).join('')}</ol>
     ${F.deuCerto({ tipo: 'projeto', ref: p.slug, titulo: p.titulo })}`;
   const acaoLimao = fechado ? ''
     : `<button class="btn acao" data-copiar="#pp-${esc(p.slug)}">${ic('copy')}${esc(p.primeiro_passo.rotulo)}</button>`;
@@ -86,7 +86,7 @@ export async function projeto(slug) {
       ${fechado ? '' : F.bloco('passo_a_passo', passos)}
       ${F.praticas(p.cuidados, 'Cuidados')}
       ${F.recolhe('Detalhes técnicos', `<dl class="precisa">
-        ${[['Nome do repositório', dt.codinome], ['Autor', dt.autor], ['Licença', dt.licenca ? `${dt.licenca} (copyright do autor; mantenha o aviso de licença ao usar)` : ''], ['Stack', dt.stack], ['Linguagem', dt.linguagem], ['Atualizado', dt.atualizado]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
+        ${[['Nome do repositório', dt.codinome], ['Autor', dt.autor], ['Stack', dt.stack], ['Linguagem', dt.linguagem], ['Atualizado', dt.atualizado]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
         ${dt.repositorio ? `<div><dt>GitHub</dt><dd><a href="${esc(dt.repositorio)}" target="_blank" rel="noopener">${esc(dt.repositorio)}</a></dd></div>` : ''}</dl>
         ${dt.clone ? F.cmd(dt.clone) : ''}`)}
       ${F.aviso()}
@@ -188,9 +188,9 @@ export async function ferramenta(slug) {
         acoes: `<button class="btn acao" data-copiar="#${idp}">${ic('copy')}Copiar</button>${botoes.filter((a) => !F.ehGithub(a)).map((a) => F.botaoAcao(a)).join('')}` })}
       <div class="indice-movel"></div>
       ${F.bloco('faz_por_voce', `<p><b>Como a comunidade usa:</b> ${esc(f.como_a_comunidade_usa)}</p>`, 'O que faz')}
-      ${F.bloco('prompt_pronto', F.prompt({ grande: true, texto: f.prompt_primeiro_uso, resultado: 'Um resumo do que a ferramenta faz e do que você precisa, e a instalação passo a passo, parando antes de qualquer custo.' }).replace(/<pre id="[^"]+">/, `<pre id="${idp}">`), 'Prompt de primeiro uso')}
+      ${F.bloco('prompt_pronto', F.prompt({ grande: true, texto: f.prompt_primeiro_uso, rotulo: f.tipo === 'repositorio' ? 'Prompt para colar no Claude Code' : 'Prompt para colar no Claude', resultado: 'Um resumo do que a ferramenta faz e do que você precisa, e a instalação passo a passo, parando antes de qualquer custo.' }).replace(/<pre id="[^"]+">/, `<pre id="${idp}">`), f.tipo === 'repositorio' ? 'Prompt para instalar e usar' : 'Prompt para usar')}
       ${F.bloco('passo_a_passo', passos)}
-      ${F.bloco('precisa', `<dl class="precisa">${[['Licença', f.licenca], ['Uso comercial', f.uso_comercial === 'sim' ? 'Permitido pela licença' : f.uso_comercial === 'nao' ? 'Não permitido pela licença' : 'Confira a licença'], ['Linguagem', f.linguagem], ['Atualizado', f.ultima_atualizacao], ['No GitHub', f.estrelas ? `${n(f.estrelas)} estrelas` : '']].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`, 'Detalhes')}
+      ${F.bloco('precisa', `<dl class="precisa">${[['Linguagem', f.linguagem], ['Atualizado', f.ultima_atualizacao], ['No GitHub', f.estrelas ? `${n(f.estrelas)} estrelas` : '']].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`, 'Detalhes')}
       ${F.linksFinais(botoes.filter(F.ehGithub))}
     </div>${F.indice()}</div>`,
     montar: (el) => F.montarIndice(el),

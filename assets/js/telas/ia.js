@@ -3,14 +3,14 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos da pessoa ficam no navegador.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só lê o próprio histórico (chat_v3) e o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612081956';
-import { sb } from '../supabase.js?v=202612081956';
-import { md } from '../markdown.js?v=202612081956';
-import * as C from '../conta.js?v=202612081956';
-import { esfera } from '../esfera.js?v=202612081956';
-import { voltarSimples } from './forbia.js?v=202612081956';
-import * as MO from '../motion.js?v=202612081956';
-import { ICONES } from '../icones.js?v=202612081956';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612082012';
+import { sb } from '../supabase.js?v=202612082012';
+import { md } from '../markdown.js?v=202612082012';
+import * as C from '../conta.js?v=202612082012';
+import { esfera } from '../esfera.js?v=202612082012';
+import { voltarSimples } from './forbia.js?v=202612082012';
+import * as MO from '../motion.js?v=202612082012';
+import { ICONES } from '../icones.js?v=202612082012';
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -36,7 +36,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612081956').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612082012').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -164,23 +164,23 @@ function montarChat(el, usoInicial) {
 // =====================================================================================
 const GER = {
   pagina: {
-    acao: 'lp', chave: 'ia-lp', titulo: 'Página de vendas',
+    acao: 'lp', chave: 'ia-lp', titulo: 'Monte sua página de vendas',
     sub: 'Conte do seu negócio e receba a página pronta, com fotos, botão de WhatsApp e o passo a passo para pôr no ar.', midia: true,
-    botao: 'Criar minha página', esperando: 'Escrevendo a copy, montando o HTML e buscando as fotos no banco de imagens…',
+    botao: 'Criar minha página', esperando: 'Escrevendo os textos, montando a página e buscando as fotos…',
     campos: [
       { id: 'negocio', rotulo: 'Negócio e cidade', ex: 'Doce Encanto, confeitaria de bolos de pote em Goiânia (Setor Bueno)', max: 160 },
       { id: 'oferta', rotulo: 'Oferta e preço', ex: 'Kit com 6 bolos de pote sortidos por R$ 79, entrega no mesmo dia', max: 240 },
       { id: 'publico', rotulo: 'Para quem', ex: 'Mães que trabalham fora e querem um doce caseiro para a família sem cozinhar', max: 240 },
       { id: 'diferencial', rotulo: 'Diferencial', ex: 'Receita da avó, sem conservante, e o bolo chega gelado em casa', max: 240 },
-      { id: 'prova', rotulo: 'Prova', opcional: true, avancado: true, ex: 'Nota 4,9 no Google com 212 avaliações (só o que for verdade; pode deixar em branco)', max: 300 },
+      { id: 'prova', rotulo: 'Prova', opcional: true, avancado: true, ex: 'Nota 4,9 no Google com 212 avaliações (pode deixar em branco)', max: 300 },
       { id: 'whatsapp', rotulo: 'WhatsApp', ex: '(62) 99812-4455', max: 30, tipo: 'tel' },
       { id: 'tom', rotulo: 'Tom', avancado: true, ex: 'Divertido e acolhedor', max: 80, opcoes: ['Divertido e acolhedor', 'Profissional e confiante', 'Direto e provocador', 'Sofisticado e calmo'] },
     ],
   },
   posts: {
-    acao: 'posts', chave: 'ia-posts', titulo: 'Posts e anúncios virais',
-    sub: 'Conte do seu negócio e receba 10 ganchos com a primeira frase falada e 5 anúncios com ângulos diferentes, sem nada inventado.',
-    botao: 'Criar meus posts', esperando: 'Escrevendo os 10 ganchos e os 5 anúncios só com os dados do seu briefing…',
+    acao: 'posts', chave: 'ia-posts', titulo: 'Escreva seus posts e anúncios com IA',
+    sub: 'Conte do seu negócio e receba 10 começos de vídeo que prendem quem está rolando o feed (os ganchos) e 5 anúncios prontos, cada um com um argumento diferente.',
+    botao: 'Criar meus posts', esperando: 'Escrevendo os 10 ganchos e os 5 anúncios com o que você contou…',
     campos: [
       { id: 'negocio', rotulo: 'Negócio e nicho', ex: 'Studio Corpo Livre, pilates em Curitiba', max: 160 },
       { id: 'oferta', rotulo: 'Oferta e preço', ex: 'Plano mensal 2x por semana por R$ 289, com aula experimental grátis', max: 240 },
@@ -188,12 +188,12 @@ const GER = {
       { id: 'diferencial', rotulo: 'Diferencial', ex: 'Turmas de no máximo 3 alunas e fisioterapeuta em toda aula', max: 240 },
       { id: 'rede', rotulo: 'Rede', ex: 'Instagram', max: 60, opcoes: ['Instagram', 'TikTok', 'YouTube Shorts', 'Facebook', 'LinkedIn', 'Kwai'] },
       { id: 'tom', rotulo: 'Tom', avancado: true, ex: 'Acolhedor e direto', max: 80, opcoes: ['Acolhedor e direto', 'Engraçado e provocador', 'Profissional e confiante', 'Inspirador'] },
-      { id: 'prova', rotulo: 'Prova', opcional: true, avancado: true, ex: 'Mais de 1.200 kits entregues em 2026 (só o que for verdade; pode deixar em branco)', max: 300 },
+      { id: 'prova', rotulo: 'Prova', opcional: true, avancado: true, ex: 'Mais de 1.200 kits entregues em 2026 (pode deixar em branco)', max: 300 },
     ],
   },
   // Parte 3C: "sabe esses videos virais editados com claude em 2026? gerado em html e convertido pra video" / "é com o gemini api"
   motion: {
-    acao: 'motion', chave: 'ia-motion', titulo: 'Animação em motion',
+    acao: 'motion', chave: 'ia-motion', titulo: 'Faça um vídeo animado do seu negócio',
     sub: 'Escreva as frases e receba um vídeo animado do seu negócio, com o seu logo, pronto para postar.', midia: true,
     botao: 'Criar minha animação', esperando: 'Escrevendo as cenas da sua animação…', leva: 'Leva de 5 a 30 segundos.',
     campos: [
@@ -222,7 +222,7 @@ const GER = {
       { id: 'slides', rotulo: 'Slides no meio', avancado: true, ex: '5 (de 3 a 8, fora a capa e o final)', exemplo: '5', tipo: 'numero', min: 3, max: 8 },
       { id: 'oferta', rotulo: 'Oferta e preço', opcional: true, avancado: true, ex: 'Plano mensal 2x por semana por R$ 289, com aula experimental grátis', max: 240 },
       { id: 'cta', rotulo: 'Chamada final', opcional: true, avancado: true, ex: 'Chame no WhatsApp (41) 99999-1234', max: 80 },
-      { id: 'prova', rotulo: 'Prova', opcional: true, avancado: true, ex: 'Mais de 300 alunas atendidas (só o que for verdade; pode deixar em branco)', max: 300 },
+      { id: 'prova', rotulo: 'Prova', opcional: true, avancado: true, ex: 'Mais de 300 alunas atendidas (pode deixar em branco)', max: 300 },
       { id: 'tom', rotulo: 'Tom', avancado: true, ex: 'Acolhedor e direto', max: 80, opcoes: ['Acolhedor e direto', 'Engraçado e provocador', 'Profissional e confiante', 'Inspirador'] },
       { id: 'cores', rotulo: 'Cores da marca', opcional: true, avancado: true, ex: 'Verde #2e7d32 e creme #fff8e1 (viram o set "Cores da sua marca")', max: 80 },
     ],
@@ -262,7 +262,7 @@ function midiaHTML() {
       <div class="campo"><span class="ia-midia-rot">Fotos do produto <span class="fraco">(até 3, opcional)</span></span>
         <div class="ia-midia-linha">${(m.imagens || []).map((u, i) => `<span class="ia-midia-foto"><img src="${u}" alt="Foto ${i + 1}"><button class="btn pequeno fantasma" type="button" data-tirar="${i}" aria-label="Tirar a foto ${i + 1}">${ic('x')}</button></span>`).join('')}
           ${(m.imagens || []).length < 3 ? `<label class="btn pequeno">${ic('image')}Enviar foto<input type="file" accept="image/png,image/jpeg,image/webp" data-midia="foto" hidden></label>` : ''}</div>
-        <small>Entram no lugar das fotos de banco e da arte de IA.</small></div>
+        <small>Suas fotos entram no lugar das imagens que a IA escolheria.</small></div>
     </div>`;
 }
 function ligarMidia(form, aoMudar) {
@@ -318,7 +318,7 @@ async function gerador(qual) {
         ${avancados.length ? `<details class="ia-avancado"><summary>${ic('cog')}Opções avançadas</summary><div class="ia-campos">${avancados.map(campo).join('')}</div></details>` : ''}
         <div class="acoes"><button class="btn acao" type="submit">${ic('sparkles')}${esc(G.botao)}</button>
           <button class="btn fantasma" type="button" data-exemplo>Preencher com o exemplo</button></div>
-        <p class="fraco">Usa 1 geração do dia (Free: 1 · Pro: 10). Se a IA falhar, não conta. O que você escreve aqui vale nos outros geradores.</p>
+        <p class="fraco">Usa 1 geração do dia (Free: 1 · Pro: 10). Se a IA falhar, não conta. O que você preenche aqui já aparece nos outros geradores.</p>
       </form>
       <div class="ia-resultado" aria-live="polite">${ultimo ? resultado(qual, ultimo) : ''}</div>
       ${qual === 'carrossel' ? '<div class="ia-manha" data-manha></div>' : ''}`,
@@ -397,11 +397,11 @@ const PASSOS_GITHUB = [
 function resultadoLP(r) {
   return `<section class="card pad ia-lp">
       <div class="ia-lp-cab"><div><span class="rotulo">Página pronta</span><h2>${esc(r.titulo)}</h2>
-        <p class="fraco">${midia().imagens?.length ? 'Suas fotos' : `${r.imagens?.length || 0} fotos do banco de imagens`} · botão de WhatsApp ligado ao seu número</p></div>
+        <p class="fraco">${midia().imagens?.length ? 'Suas fotos' : `${r.imagens?.length || 0} fotos escolhidas pela IA`} · botão de WhatsApp ligado ao seu número</p></div>
         <div class="acoes"><button class="btn acao" data-baixar="zip">${ic('download')}Baixar ZIP</button><button class="btn" data-baixar="html">${ic('file-text')}Baixar HTML</button></div></div>
       <div class="ia-previa-abas" role="group" aria-label="Tamanho da prévia"><button class="btn pequeno" aria-pressed="true" data-previa="celular">Celular</button><button class="btn pequeno" aria-pressed="false" data-previa="computador">Computador</button></div>
       <div class="ia-previa celular"><iframe title="Prévia da página gerada" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
-      ${String(r.html || '').includes('[preencha') ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> não veio no briefing: troque por um dado real antes de publicar.</p>' : ''}
+      ${String(r.html || '').includes('[preencha') ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> você não contou nas respostas: troque por um dado real antes de publicar.</p>' : ''}
       <p class="fraco">O ZIP leva o <code>index.html</code> e a pasta <code>imagens</code>. O HTML sozinho já leva as fotos dentro dele.</p>
       <div class="ia-publicar">
         <div><h3>${ic('upload', 'p')} No ar em 1 minuto: Netlify Drop</h3><ol class="passos-num">${PASSOS_NETLIFY.map((p) => `<li><span>${p}</span></li>`).join('')}</ol></div>
@@ -422,7 +422,7 @@ function resultadoPosts(r) {
   const temPreencha = JSON.stringify(r).includes('[preencha');
   return `<section class="ia-posts">
       <div class="ia-lp-cab"><div><span class="rotulo">Pronto para gravar e anunciar</span><h2>10 ganchos e 5 anúncios</h2>
-        ${temPreencha ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> não veio no briefing: troque por um dado real antes de publicar.</p>' : ''}</div>
+        ${temPreencha ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> você não contou nas respostas: troque por um dado real antes de publicar.</p>' : ''}</div>
         <div class="acoes"><button class="btn acao" data-copiar-tudo>${ic('copy')}Copiar tudo</button><button class="btn" data-baixar="md">${ic('download')}Baixar .md</button></div></div>
       <h3 class="ia-sec">Ganchos virais</h3>
       <ol class="ia-itens">${r.ganchos.map((g, i) => `<li class="card ia-item"><div><span class="rotulo">${esc(g.formato)}</span><b>${marcarPreencha(g.gancho)}</b><p>"${marcarPreencha(g.primeira_frase)}"</p></div>
@@ -692,7 +692,7 @@ function resultadoCarrossel(r, rascunho) {
           : `<button class="btn acao" data-png>${ic('download')}Baixar PNGs</button>`}<button class="btn" data-legenda>${ic('copy')}Copiar legenda</button></div></div>
       <div class="car-sets" role="group" aria-label="Visual dos slides">${Object.entries(sets).map(([k, v]) => `<button class="btn pequeno car-set" type="button" data-set="${k}" aria-pressed="${k === set}"><i style="background:${v.fundo};box-shadow:inset -10px 0 0 ${v.destaque}"></i>${esc(v.nome)}</button>`).join('')}</div>
       <div class="car-slides" tabindex="0" aria-label="Slides do carrossel">${Array.from({ length: n }, (_, i) => `<canvas class="car-slide" width="1080" height="1350" aria-label="Slide ${i + 1} de ${n}"></canvas>`).join('')}</div>
-      ${preencha ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> não veio no briefing: troque em "Editar os textos" antes de postar.</p>' : ''}
+      ${preencha ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> você não contou nas respostas: troque em "Editar os textos" antes de postar.</p>' : ''}
       <details class="car-editar"><summary>${ic('square-pen')}Editar os textos</summary>
         ${slidesDe(r).map((s, i) => `<div class="campo"><label>${i === 0 ? 'Capa' : i === n - 1 ? 'Final' : `Slide ${i + 1}`}</label>
           <input type="text" data-ed="${i}" data-k="titulo" value="${esc(s.titulo)}" maxlength="90">
@@ -750,9 +750,9 @@ async function manha(el, form) {
   caixa.innerHTML = `${hoje ? `<div class="ia-resultado-manha">${resultadoCarrossel(hoje.resultado, hoje.id)}</div>` : ''}
     <section class="card pad ia-manha-card">
       <div><h3>${ic('sun', 'p')} Um carrossel novo toda manhã</h3>
-        <p class="mudo">${cfg?.ativo ? 'Ligado. Às 7h sai um rascunho com este briefing; ele aparece aqui para você aprovar, editar ou descartar.' : 'Às 7h a IA escreve um carrossel novo com o seu briefing. Você só aprova e posta.'}</p></div>
-      <div class="acoes">${pro ? (cfg?.ativo ? `<button class="btn" type="button" data-manha-salvar>Atualizar com o briefing de agora</button><button class="btn fantasma" type="button" data-manha-desligar>Desligar</button>`
-        : `<button class="btn acao" type="button" data-manha-salvar>${ic('sun')}Ligar com este briefing</button>`) : `<a class="btn acao" href="#/planos">Liberar no Pro</a>`}</div>
+        <p class="mudo">${cfg?.ativo ? 'Ligado. Às 7h sai um rascunho com estas respostas; ele aparece aqui para você aprovar, editar ou descartar.' : 'Às 7h a IA escreve um carrossel novo com as respostas acima. Você só aprova e posta.'}</p></div>
+      <div class="acoes">${pro ? (cfg?.ativo ? `<button class="btn" type="button" data-manha-salvar>Atualizar com as respostas de agora</button><button class="btn fantasma" type="button" data-manha-desligar>Desligar</button>`
+        : `<button class="btn acao" type="button" data-manha-salvar>${ic('sun')}Receber um carrossel toda manhã</button>`) : `<a class="btn acao" href="#/planos">Liberar no Pro</a>`}</div>
     </section>`;
   if (hoje) ligarCarrossel(caixa.querySelector('.ia-resultado-manha'), hoje.resultado, async (status) => {
     const { error } = await sb.rpc('carrossel_rascunho_marcar_v3', { p_id: hoje.id, p_status: status });

@@ -206,6 +206,6 @@ delete from public.catalogo_v3 where tipo = 'eng_etapa';
 
 -- As temporadas (temporadas.json): a do mês dá os prêmios conferidos em schema-v3-temporada.sql.
 insert into public.temporadas_v3 (id, titulo, jornada, inicio, fim) values
-('2026-12', 'Vídeo e motion com IA', 'video-e-motion', '2026-12-08', '2027-01-07'),
+('2026-12', 'Crie vídeos animados com IA', 'video-e-motion', '2026-12-08', '2027-01-07'),
 ('2027-01', 'Venda sites para negócios locais', 'venda-sites-locais', '2027-01-08', '2027-02-07')
 on conflict (id) do update set titulo = excluded.titulo, jornada = excluded.jornada, inicio = excluded.inicio, fim = excluded.fim;

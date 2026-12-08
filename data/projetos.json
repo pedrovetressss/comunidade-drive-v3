@@ -77,13 +77,13 @@
     {
      "n": 4,
      "titulo": "Instale o app na TV",
-     "acao": "Na TV Box, instale \"APLICATIVO PRONTO/Painel Digital Player.apk\" e escolha \"localizar o Painel\".",
+     "texto": "Na TV Box, instale \"APLICATIVO PRONTO/Painel Digital Player.apk\" e escolha \"localizar o Painel\".",
      "como_saber": "A TV mostra um código de 6 dígitos (vale 15 min)."
     },
     {
      "n": 5,
      "titulo": "Aceite a TV e publique",
-     "acao": "No painel: aceite o aparelho, crie a tela, envie uma foto, monte a playlist e clique em Publicar.",
+     "texto": "No painel: aceite o aparelho, crie a tela, envie uma foto, monte a playlist e clique em Publicar.",
      "como_saber": "A foto aparece na TV. Salvar rascunho não manda nada: precisa publicar."
     }
    ],
@@ -213,7 +213,7 @@
     {
      "n": 5,
      "titulo": "Crie a sua clínica",
-     "acao": "Abra http://127.0.0.1:4320/admin, crie a conta do dono e siga o assistente: clínica, horário, equipe, serviços e Pix.",
+     "texto": "Abra http://127.0.0.1:4320/admin, crie a conta do dono e siga o assistente: clínica, horário, equipe, serviços e Pix.",
      "como_saber": "O painel abre com a sua clínica. Cada passo do assistente pode ser pulado."
     }
    ],
@@ -524,7 +524,7 @@
     {
      "n": 4,
      "titulo": "Configure a empresa",
-     "acao": "Crie a conta, preencha o perfil (tom de voz, palavras proibidas) e vá em Conexões.",
+     "texto": "Crie a conta, preencha o perfil (tom de voz, palavras proibidas) e vá em Conexões.",
      "como_saber": "O painel abre com o funil vazio."
     },
     {
@@ -628,7 +628,7 @@
     {
      "n": 3,
      "titulo": "Siga o assistente",
-     "acao": "Crie a conta e siga: WhatsApp (QR) → Afiliados (suas tags) → Fontes BR → Pronto.",
+     "texto": "Crie a conta e siga: WhatsApp (QR) → Afiliados (suas tags) → Fontes BR → Pronto.",
      "como_saber": "O painel abre com a Esteira vazia."
     },
     {

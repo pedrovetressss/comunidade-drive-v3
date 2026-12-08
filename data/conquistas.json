@@ -88,7 +88,7 @@
     {
      "id": "dias-3",
      "nome": "Três dias",
-     "descricao": "3 dias seguidos concluindo uma missão, um guia ou um projeto.",
+     "descricao": "3 dias seguidos concluindo uma missão, um projeto ou um conteúdo. Prêmio: +1 criação por dia na IA enquanto durar.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
@@ -98,7 +98,7 @@
     {
      "id": "dias-7",
      "nome": "Uma semana",
-     "descricao": "7 dias seguidos concluindo uma missão, um guia ou um projeto.",
+     "descricao": "7 dias seguidos concluindo uma missão, um projeto ou um conteúdo. Prêmio: 1 baú extra.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
@@ -108,7 +108,7 @@
     {
      "id": "dias-30",
      "nome": "Um mês",
-     "descricao": "30 dias seguidos concluindo uma missão, um guia ou um projeto.",
+     "descricao": "30 dias seguidos concluindo uma missão, um projeto ou um conteúdo. Prêmio: 3 dias de Pro.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
@@ -140,7 +140,7 @@
  },
  "sequencia": {
   "rotulo": "{n} dias seguidos",
-  "conta_o_dia": "O dia conta quando você conclui uma missão, um guia ou um projeto.",
+  "conta_o_dia": "O dia conta quando você conclui uma missão, um projeto ou um conteúdo.",
   "escudo": {
    "nome": "Folga",
    "regra": "7 dias seguidos valem 1 folga (até 2). Se faltar um dia, a folga cobre.",

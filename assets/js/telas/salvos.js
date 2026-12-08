@@ -1,8 +1,8 @@
 // Salvos (Ajustes 3, 1.4): o que a pessoa guardou com o marcador no canto dos cards, o mais novo primeiro.
 // A lista vem do banco (salvos_v3, cada um vê só os seus); tirar daqui também tira do card.
-import { esc, ic, data } from '../ui.js?v=202612081956';
-import * as C from '../conta.js?v=202612081956';
-import { botaoSalvar } from './forbia.js?v=202612081956';
+import { esc, ic, data } from '../ui.js?v=202612082012';
+import * as C from '../conta.js?v=202612082012';
+import { botaoSalvar } from './forbia.js?v=202612082012';
 
 const TIPOS = {
   jornada: ['map', 'Jornada'], missao: ['list-checks', 'Missão'],
@@ -22,6 +22,6 @@ export async function salvos() {
     classe: 'estreito',
     html: `<header class="cab"><h1>Salvos</h1><p>${lista.length ? `${lista.length} ${lista.length === 1 ? 'conteúdo guardado' : 'conteúdos guardados'} para abrir depois.` : 'O que você guardar com o marcador no canto dos cards aparece aqui.'}</p></header>
       ${lista.length ? `<ul class="salvos">${lista.map(linha).join('')}</ul>`
-    : `<div class="card vazio">${ic('bookmark', 'g')}<h2>Nada salvo ainda</h2><p>Toque no marcador no canto de uma jornada, guia, projeto ou insight para guardar aqui.</p><a class="btn acao" href="#/jornada">Ver as jornadas</a></div>`}`,
+    : `<div class="card vazio">${ic('bookmark', 'g')}<h2>Nada salvo ainda</h2><p>Toque no marcador no canto de uma jornada, projeto, conteúdo ou dica para guardar aqui.</p><a class="btn acao" href="#/jornada">Ver as jornadas</a></div>`}`,
   };
 }

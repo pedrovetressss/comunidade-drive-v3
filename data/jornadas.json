@@ -303,7 +303,7 @@
    "id": "pagina-de-vendas",
    "ordem": 2,
    "titulo": "Monte sua página de vendas",
-   "subtitulo": "Crie a página que faz o cliente chamar no WhatsApp ou comprar, testada no celular até a nota 100.",
+   "subtitulo": "Crie a página que faz o cliente chamar no WhatsApp ou comprar, que abre rápido no celular (nota 100 no teste do Google).",
    "capa": "assets/midia/capas/jornadas/vender-mais.webp",
    "fonte_principal": "matheusmongarde/chicote (SKILL.md, referências 01, 02, 04, 15 e 19, scripts); GitHub Pages (doc oficial)",
    "negocio": "google-maps-e-ias",
@@ -2123,7 +2123,7 @@
    "id": "atendimento-whatsapp",
    "ordem": 7,
    "titulo": "Ponha uma IA para atender seu WhatsApp",
-   "subtitulo": "Ponha uma IA respondendo o WhatsApp do seu negócio, com funil, cobrança Pix e agenda, usando o ZapFlow, que é grátis e roda no seu computador.",
+   "subtitulo": "Ponha uma IA respondendo o WhatsApp do seu negócio, cobrando no Pix, marcando horário e organizando cada cliente na etapa certa da venda (o funil), usando o ZapFlow, que é grátis e roda no seu computador.",
    "capa": "assets/midia/capas/jornadas/atendimento-automatico.webp",
    "fonte_principal": "Matheus Mongarde (@mongarde_), #114: ZapFlow OS, github.com/matheusmongarde/zapflow (README e código lidos em 08/12/2026)",
    "negocio": "atendente-whatsapp",
@@ -3624,15 +3624,15 @@
           "rotulo": "Prompt para colar no Claude Code"
          }
         ],
-        "como_saber": "O arquivo respostas-prontas.md está na pasta meu-projeto. Abra com notepad respostas-prontas.md (Windows) ou open respostas-prontas.md (Mac) e as 3 respostas estão lá."
+        "como_saber": "O arquivo com as 3 respostas está na sua pasta e abre normal."
        },
        "numero": 2,
        "ilha": "claude-do-zero-1"
       },
       {
        "id": "claude-do-zero-1-3",
-       "titulo": "Crie o CLAUDE.md do seu projeto",
-       "resultado": "arquivo com as regras do projeto que o Claude lê sempre",
+       "titulo": "Crie o arquivo que explica seu projeto ao Claude",
+       "resultado": "o CLAUDE.md: as regras do projeto que o Claude lê sempre",
        "problema": "explicar tudo de novo a cada conversa",
        "fonte": "best practices (CLAUDE.md, /init)",
        "conteudo": {
@@ -3657,7 +3657,7 @@
           "como_saber": "Ele respondeu com o que está no CLAUDE.md (ou no AGENTS.md), sem você repetir."
          }
         ],
-        "como_saber": "O CLAUDE.md (ou AGENTS.md) está na pasta, tem menos de 40 linhas e, numa conversa nova, o Claude já sabe o que é o projeto e como te responder."
+        "como_saber": "Numa conversa nova, o Claude já sabe o que é o projeto e como te responder, sem você explicar de novo."
        },
        "numero": 3,
        "ilha": "claude-do-zero-1"
@@ -3732,8 +3732,8 @@
       },
       {
        "id": "claude-do-zero-2-3",
-       "titulo": "Escreva o SPEC.md antes de construir",
-       "resultado": "SPEC.md da sua ideia, feito em conversa com o Claude",
+       "titulo": "Escreva o plano do projeto antes de pedir para construir",
+       "resultado": "o SPEC.md: o plano da sua ideia, feito em conversa com o Claude",
        "problema": "pedir tudo de uma vez e entrar em loop",
        "fonte": "best practices (Brainstorm first)",
        "conteudo": {
@@ -3757,7 +3757,7 @@
           "como_saber": "Cada critério de aceite do SPEC.md veio com o teste que mostra que funciona."
          }
         ],
-        "como_saber": "O SPEC.md está na pasta com contexto, escopo, fora do escopo e critérios de aceite, e você começou a construção numa conversa nova a partir dele."
+        "como_saber": "O plano está na pasta e você começou a construir numa conversa nova a partir dele."
        },
        "numero": 6,
        "ilha": "claude-do-zero-2"
@@ -3774,7 +3774,7 @@
       {
        "id": "claude-do-zero-3-1",
        "titulo": "Ensine seu jeito uma vez só",
-       "resultado": "CLAUDE.md global com suas preferências",
+       "resultado": "suas preferências valendo em todo projeto (CLAUDE.md global)",
        "problema": "repetir as mesmas regras em todo projeto",
        "fonte": "best practices (memória)",
        "conteudo": {
@@ -3785,7 +3785,7 @@
           "rotulo": "Prompt para colar no Claude Code"
          },
          {
-          "texto": "Deixe no global só o que vale em todo projeto. Regra de um projeto só vai no `CLAUDE.md` daquela pasta. Se uma regra no arquivo é ignorada mesmo escrita em maiúsculas, o arquivo está longo demais ou a regra não pode ter exceção: aí ela vira hook (missão \"Bloqueie o comando perigoso\")."
+          "texto": "Deixe no global só o que vale em todo projeto. Regra de um projeto só vai no `CLAUDE.md` daquela pasta. Se uma regra no arquivo é ignorada mesmo escrita em maiúsculas, o arquivo está longo demais ou a regra não pode ter exceção: aí ela vira hook (missão \"Impeça o Claude de apagar seus arquivos\")."
          },
          {
           "texto": "Teste numa pasta diferente: abra o Claude Code em outro lugar e digite `/context all` para ver os arquivos que ele carregou.",
@@ -3798,7 +3798,7 @@
           "como_saber": "A resposta veio no idioma, no tom e no tamanho que você definiu, sem você repetir."
          }
         ],
-        "como_saber": "O arquivo $HOME/.claude/CLAUDE.md existe e, numa pasta nova, o Claude já responde do seu jeito."
+        "como_saber": "Numa pasta nova, o Claude já responde do seu jeito, sem você pedir."
        },
        "numero": 7,
        "ilha": "claude-do-zero-3"
@@ -3834,15 +3834,15 @@
           "texto": "Para achar o próximo plugin que resolve algo seu, digite `/plugin` e navegue na aba **Discover**. Outro oficial útil é o **claude-code-setup**: instale do mesmo jeito e peça \"recomende automações para este projeto\". Ele só lê a pasta e sugere hooks, skills e subagentes que fazem sentido ali. Instale um por vez: cada plugin ocupa espaço na conversa."
          }
         ],
-        "como_saber": "O plugin aparece na aba Installed do /plugin e você tem antes.html e depois.html lado a lado, com a diferença visível."
+        "como_saber": "Você vê o antes e o depois lado a lado, com a diferença visível."
        },
        "numero": 8,
        "ilha": "claude-do-zero-3"
       },
       {
        "id": "claude-do-zero-3-3",
-       "titulo": "Bloqueie o comando perigoso",
-       "resultado": "hook que impede o Claude de rodar o que você proibiu",
+       "titulo": "Impeça o Claude de apagar seus arquivos",
+       "resultado": "uma trava (hook) que bloqueia o que você proibiu",
        "problema": "medo de o Claude apagar algo",
        "fonte": "hooks-guide (PreToolUse); insight #259",
        "conteudo": {
@@ -3873,15 +3873,15 @@
           "como_saber": "O /hooks mostra os dois hooks e a edição no arquivo protegido foi bloqueada."
          }
         ],
-        "como_saber": "Com o hook ligado, o Claude Code não consegue apagar arquivos pelo terminal nem editar o arquivo que você protegeu, e diz o que fazer no lugar."
+        "como_saber": "O Claude não consegue apagar arquivos nem mexer no que você protegeu, e diz o que fazer no lugar."
        },
        "numero": 9,
        "ilha": "claude-do-zero-3"
       },
       {
        "id": "claude-do-zero-3-4",
-       "titulo": "Só aceite 'pronto' com teste passando",
-       "resultado": "hook que roda o teste antes de encerrar",
+       "titulo": "Faça o Claude testar antes de dizer que terminou",
+       "resultado": "uma checagem (hook) que roda o teste antes de encerrar",
        "problema": "Claude dizendo que terminou sem ter testado",
        "fonte": "hooks-guide (Stop)",
        "conteudo": {
@@ -3914,7 +3914,7 @@
           "como_saber": "Seu celular apita quando o Claude pede permissão e quando ele termina."
          }
         ],
-        "como_saber": "Com o verificador falhando, o Claude Code não encerra: ele continua até passar e mostra a saída como prova."
+        "como_saber": "Se o teste falha, o Claude não para: continua até passar e mostra a prova."
        },
        "numero": 10,
        "ilha": "claude-do-zero-3"
@@ -3931,7 +3931,7 @@
       {
        "id": "claude-do-zero-4-1",
        "titulo": "Crie um ajudante do Claude para uma tarefa",
-       "resultado": "subagente fazendo uma tarefa sua",
+       "resultado": "um ajudante (subagente) fazendo uma tarefa sua",
        "problema": "uma conversa só fazendo tudo e se perdendo",
        "fonte": "sub-agents",
        "conteudo": {
@@ -3956,7 +3956,7 @@
           "como_saber": "Aparece o subagente trabalhando e volta para você só o resumo dele."
          }
         ],
-        "como_saber": "O arquivo do subagente está em $HOME/.claude/agents e ele fez uma tarefa sua, devolvendo só o resumo para a conversa principal."
+        "como_saber": "Seu ajudante fez uma tarefa e devolveu só o resumo para a conversa."
        },
        "numero": 11,
        "ilha": "claude-do-zero-4"
@@ -3989,15 +3989,15 @@
           "como_saber": "O /usage mostra menos tokens que a primeira vez."
          }
         ],
-        "como_saber": "Você tem os dois números do /usage e a segunda vez gastou menos tokens para entregar o mesmo resultado."
+        "como_saber": "A segunda vez gastou menos do seu plano para o mesmo resultado."
        },
        "numero": 12,
        "ilha": "claude-do-zero-4"
       },
       {
        "id": "claude-do-zero-4-3",
-       "titulo": "Monte o time que especifica, testa e revisa",
-       "resultado": "subagentes que entregam com teste e revisão",
+       "titulo": "Monte um time de IAs que planeja, testa e revisa por você",
+       "resultado": "ajudantes (subagentes) que entregam com teste e revisão",
        "problema": "código que quebra depois",
        "fonte": "sub-agents; guia time-de-agentes",
        "conteudo": {
@@ -4038,7 +4038,7 @@
           "como_saber": "Uma issue com o Claude mencionado vira um pull request com SPEC, testes e revisões, esperando o seu merge."
          }
         ],
-        "como_saber": "Uma tarefa pequena saiu com SPEC aprovada por você, teste passando no QA e as duas revisões registradas."
+        "como_saber": "Uma tarefa pequena saiu com o plano aprovado por você, testada e revisada duas vezes."
        },
        "numero": 13,
        "ilha": "claude-do-zero-4"
@@ -4084,7 +4084,7 @@
    ],
    "curso": true,
    "selo": "Curso completo",
-   "linha": "23 missões em 7 ilhas. A ilha 1 é grátis; as outras abrem no Pro ou no baú.",
+   "linha": "23 missões em 7 ilhas. A ilha 1 é grátis; as outras abrem no Pro ou como prêmio quando você conclui uma ilha (o baú).",
    "ilhas": [
     {
      "id": "engenharia-de-ia-1",

@@ -56,7 +56,7 @@
  },
  "sequencia": {
   "rotulo": "{n} dias seguidos",
-  "ajuda": "Conta os dias em que você conclui uma missão, um guia ou um projeto. A cada 7 dias seguidos você ganha 1 folga (até 2), que cobre um dia perdido. Não muda o seu nível.",
+  "ajuda": "Conta os dias em que você conclui uma missão, um projeto ou um conteúdo. A cada 7 dias seguidos você ganha 1 folga (até 2), que cobre um dia perdido. Não muda o seu nível.",
   "detalhes": "conquistas.json › sequencia"
  },
  "certificado": {

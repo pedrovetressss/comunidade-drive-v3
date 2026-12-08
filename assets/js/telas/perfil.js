@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612081956';
-import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612081956';
-import * as C from '../conta.js?v=202612081956';
-import * as D from '../dados.js?v=202612081956';
-import { render } from '../app.js?v=202612081956';
-import { linhaNivel } from './nivel.js?v=202612081956';
+import { MARCA } from '../marca.js?v=202612082012';
+import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612082012';
+import * as C from '../conta.js?v=202612082012';
+import * as D from '../dados.js?v=202612082012';
+import { render } from '../app.js?v=202612082012';
+import { linhaNivel } from './nivel.js?v=202612082012';
 import './planos.js'; // botão do pacote de prompts
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -41,7 +41,7 @@ export async function perfil() {
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Plano</h2>
         ${C.pro() ? `<p>${C.admin() ? 'Administrador: tudo liberado.' : `<span class="selo-pro">PRO</span> Seu Pro está ligado.`}</p>
           <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de nível</a></div>`
-        : `<p>Free · a ilha 1 de cada jornada sem limite; guias e projetos 1 vez por dia cada.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
+        : `<p>Free · a ilha 1 de cada jornada sem limite; projetos e conteúdos 1 vez por dia cada.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Seu plano de estudo</h2>
         <p class="mudo">${p.onboarding_ok ? 'Você já respondeu as 5 perguntas. Refaça se o seu objetivo mudou.' : 'Responda as 5 perguntas para ter o seu plano.'}</p>
         <div class="acoes"><a class="btn" href="#/quiz${p.onboarding_ok ? '/refazer' : ''}">${ic('repeat')}${p.onboarding_ok ? 'Refazer as 5 perguntas' : 'Responder as 5 perguntas'}</a></div></section>
@@ -131,7 +131,7 @@ export async function creditos() {
       <section class="secao card pad texto-md">
         <h3>Projetos prontos</h3><p>Código aberto de terceiros. Cada um mantém a licença e o aviso de copyright do autor:</p>
         <ul>${p.itens.map((x) => `<li>${esc(x.detalhes_tecnicos?.codinome || x.slug)} · ${esc(x.detalhes_tecnicos?.autor || '')} · licença ${esc(x.detalhes_tecnicos?.licenca || 'ver o repositório')} · <a href="${esc(x.detalhes_tecnicos?.repositorio || '#')}" target="_blank" rel="noopener">GitHub</a></li>`).join('')}</ul>
-        <h3>Biblioteca</h3><p>${b.itens.length} ferramentas abertas, cada uma com o link do repositório e a licença na própria página.</p>
+        <h3>Biblioteca</h3><p>${b.itens.length} ferramentas abertas, cada uma com o link do repositório na própria página.</p>
         <h3>Engenharia de IA</h3><p>Baseado no AI Engineering Roadmap da CampusX, adaptado para o português.</p>
         <h3>Ícones e fontes</h3><p>Ícones Lucide (licença ISC). Fontes Bricolage Grotesque e DM Sans (SIL Open Font License), servidas pelo Google Fonts.</p>
         <h3>Imagens</h3><p>Capas geradas para a ${MARCA.nome}. Prints de projetos e ferramentas vêm dos próprios repositórios.</p>

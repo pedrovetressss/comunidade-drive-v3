@@ -1,11 +1,11 @@
 // Planos (ARQUITETURA 3.12): Free e Pro, as 3 opções da Cakto, comparativo, garantia e perguntas.
 // O checkout é a Cakto; o WhatsApp é só suporte. #/bem-vindo-pro é o redirecionamento da Cakto.
-import { MARCA } from '../marca.js?v=202612081956';
-import { esc, ic, img, toast } from '../ui.js?v=202612081956';
-import * as C from '../conta.js?v=202612081956';
-import * as D from '../dados.js?v=202612081956';
-import { render } from '../app.js?v=202612081956';
-import { evento, enviar } from '../uso.js?v=202612081956';
+import { MARCA } from '../marca.js?v=202612082012';
+import { esc, ic, img, toast } from '../ui.js?v=202612082012';
+import * as C from '../conta.js?v=202612082012';
+import * as D from '../dados.js?v=202612082012';
+import { render } from '../app.js?v=202612082012';
+import { evento, enviar } from '../uso.js?v=202612082012';
 
 // Pacote com todos os prompts (Pro): montado no navegador, a partir dos mesmos dados das telas
 export async function baixarPacote() {
@@ -54,7 +54,7 @@ export async function planos() {
             <b>${esc(o.nome)}</b>${o.selo ? `<span class="selo-economia">${esc(o.selo)}</span>` : ''}
             <p class="preco">${esc(o.preco)}<small>${esc(o.periodo)}</small></p><p class="nota">${esc(o.nota)}</p>
             <a class="btn ${o.destaque ? 'acao' : ''} largo" href="${esc(o.checkout)}" target="_blank" rel="noopener" data-plano="${o.id}">${esc(o.botao)}${ic('external-link')}</a></div>`).join('')}</div>
-          <p class="fraco">${esc(p.pro.iguais)} ${esc(p.pro.taxa_checkout)} Use no checkout o mesmo e-mail da sua conta.</p>
+          <p class="fraco">${esc(p.pro.iguais)} Use no checkout o mesmo e-mail da sua conta: assim o Pro ativa nela.</p>
           <p>${ic('shield', 'p')} ${esc(p.pro.garantia)}</p></section>
       </div>
       <section class="secao"><h2>Free × Pro</h2><div class="card" style="overflow-x:auto"><table class="tabela"><thead><tr><th>O que</th><th>Free</th><th>Pro</th></tr></thead>

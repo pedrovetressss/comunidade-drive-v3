@@ -1,4 +1,4 @@
-// Animação em motion (Ajustes 3, Parte 3C): o "motor" que desenha as cenas escritas pelo Gemini, a página da animação
+// Vídeo animado do negócio (Ajustes 3, Parte 3C): o "motor" que desenha as cenas escritas pelo Gemini, a página da animação
 // e a gravação do vídeo no navegador da pessoa (sem servidor de vídeo).
 // - motor(): roda só DENTRO do iframe sandbox (allow-scripts, sem allow-same-origin) e no HTML baixado. Ele é o mesmo
 //   para a prévia e para o vídeo: cada quadro depende só do tempo t, então o que se vê é o que se baixa.
@@ -8,7 +8,7 @@
 // ======================================================================================================
 // Motor (vai como texto para dentro do iframe: não pode usar nada de fora desta função)
 // ======================================================================================================
-import { ICONES } from './icones.js?v=202612081956';
+import { ICONES } from './icones.js?v=202612082012';
 
 export function motor() {
   'use strict';

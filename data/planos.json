@@ -7,7 +7,7 @@
   "src_640": "assets/midia/capas/telas/planos-640.webp",
   "legenda": "Jornadas, projetos e Negócios com IA: tudo isso abre no Pro."
  },
- "o_que_conta_no_limite": "Missão nunca conta. Guia ou projeto: abriu, saiu, abre de novo amanhã.",
+ "o_que_conta_no_limite": "Missões não gastam o limite do dia. Projeto ou conteúdo: abriu, saiu, abre de novo amanhã.",
  "free": {
   "nome": "Free",
   "preco": "R$ 0",
@@ -15,13 +15,13 @@
   "resumo": "Sem prazo para acabar.",
   "itens": [
    "A ilha 1 de todas as 13 jornadas, sem limite",
-   "Guias e projetos: cada um abre 1 vez por dia",
+   "Projetos e conteúdos: cada um abre 1 vez por dia",
    "Biblioteca com 134 ferramentas",
    "12 maneiras de ganhar dinheiro com IA",
    "IA DRIVE-ON: 5 mensagens e 1 criação diária",
    "5 perguntas que montam o seu plano",
    "Níveis por missões concluídas, do Aprendiz ao Referência",
-   "Engenharia de IA até o seu nível"
+   "Engenharia de IA: a ilha 1 grátis"
   ],
   "botao": "Criar conta grátis"
  },
@@ -30,7 +30,7 @@
   "resumo": "Tudo liberado, sem limite no dia.",
   "itens": [
    {
-    "titulo": "Todas as ilhas, guias e projetos, sem limite",
+    "titulo": "Todas as ilhas, projetos e conteúdos, sem limite",
     "texto": ""
    },
    {
@@ -42,7 +42,7 @@
     "texto": ""
    },
    {
-    "titulo": "PDF de guias, missões e projetos",
+    "titulo": "PDF de missões, projetos e conteúdos",
     "texto": ""
    },
    {
@@ -81,12 +81,11 @@
     "botao": "Assinar o anual"
    }
   ],
-  "iguais": "Os 2 planos liberam o mesmo. Muda só o jeito de pagar.",
-  "taxa_checkout": "O preço já inclui R$ 0,99 de taxa de serviço da Cakto, que processa o pagamento."
+  "iguais": "Os 2 planos liberam o mesmo. Muda só o jeito de pagar."
  },
  "comparativo": [
   [
-   "Jornadas, guias, projetos, Biblioteca e Negócios com IA",
+   "Jornadas, projetos, Biblioteca e Negócios com IA",
    "Tudo aberto para olhar",
    "Tudo aberto para olhar"
   ],
@@ -101,7 +100,7 @@
    "Sim"
   ],
   [
-   "Guias e projetos",
+   "Projetos e conteúdos",
    "1 vez por dia cada",
    "Sem limite"
   ],
@@ -126,7 +125,7 @@
    "Todas as 7 ilhas"
   ],
   [
-   "PDF de guias, missões e projetos",
+   "PDF de missões, projetos e conteúdos",
    "Não",
    "Sim"
   ],

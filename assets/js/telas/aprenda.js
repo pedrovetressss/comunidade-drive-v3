@@ -1,8 +1,8 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card: Ruim × Bom, "por que funciona" e, de lado, os bastidores da IA.
 // Desktop: 2 cards por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612081956';
-import * as D from '../dados.js?v=202612081956';
-import { estrelas, botaoSalvar } from './forbia.js?v=202612081956';
+import { esc, ic, img, $$ } from '../ui.js?v=202612082012';
+import * as D from '../dados.js?v=202612082012';
+import { estrelas, botaoSalvar } from './forbia.js?v=202612082012';
 
 // Cada insight é um card no visual de post (roxo-noite, Bricolage, "Bom" em amarelo-sol), montado em HTML.
 // "A base": só o termo explicado (o que é e uma comparação fácil).
@@ -14,7 +14,7 @@ const canto = (c) => `<div class="post-canto">${estrelas()}${botaoSalvar({ tipo:
 export function cardInsight(c, n = 1, total = 1) {
   if (c.base) {
     return `<article class="card insight-post" id="i-${esc(c.id)}">${canto(c)}<div class="post">
-      ${cab('Aprenda em 1 minuto · Termos de IA e dev', n, total)}
+      ${cab('Aprenda em 1 minuto · Termos de IA e programação', n, total)}
       <h3 class="post-termo">${esc(c.termo)}</h3><p class="post-frase">${esc(c.frase)}</p>
       <div class="post-ruim"><span class="post-rot">O que é</span><p>${esc(c.o_que_e)}</p></div>
       <div class="post-bom"><span class="post-rot">Pensa assim</span><p>${esc(c.pensa_assim)}</p></div>
@@ -106,7 +106,7 @@ export async function aprenda(foco) {
         <div class="largo-corpo"><h1>${esc(a.titulo)}</h1><p class="subtitulo">${esc(a.frase)}${a.linha ? ` ${esc(a.linha)}` : ''}</p></div></header>
       <div class="filtros-linha"><div class="filtros" role="group" aria-label="Filtrar">${['Todos'].map((f, k) =>
         `<button type="button" class="filtro" data-filtro="${esc(f)}" aria-pressed="${k === 0}" ${contagem(f) ? '' : 'disabled'}>Dicas <span class="fraco">${contagem(f)}</span></button>`).join('')}</div>
-        ${termos ? `<button type="button" class="filtro filtro-termos" data-filtro="termos" aria-pressed="false">${ic('cpu', 'p')}Termos de IA e dev <span class="fraco">${termos}</span></button>` : ''}</div>
+        ${termos ? `<button type="button" class="filtro filtro-termos" data-filtro="termos" aria-pressed="false">${ic('cpu', 'p')}Termos de IA e programação <span class="fraco">${termos}</span></button>` : ''}</div>
       <div class="insights">${a.cards.map((c, i) => `<div data-nivel="${esc(c.nivel)}"${c.base ? ' data-base hidden' : ''}>${cardInsight(c, i + 1, a.cards.length)}</div>`).join('')}</div>`,
     montar: (el) => {
       el.addEventListener('click', (e) => {
