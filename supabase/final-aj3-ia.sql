@@ -110,3 +110,8 @@ grant execute on function public.ia_uso_hoje_v3() to authenticated;
 -- select tipo, count(*) chamadas, round(avg(custo_usd), 5) custo_medio_usd, round(avg(ms)) ms_medio,
 --        count(*) filter (where jsonb_array_length(tentativas) > 1) com_fallback
 -- from public.ia_chamadas_v3 where ok group by tipo order by tipo;
+
+-- A conversa só dura enquanto a pessoa está na tela da DRIVE AI (o app apaga ao abrir e ao sair).
+-- Faxina diária para quem fechou a aba e não voltou: apaga o que tem mais de 1 dia.
+select cron.unschedule('chat-faxina') where exists (select 1 from cron.job where jobname = 'chat-faxina');
+select cron.schedule('chat-faxina', '30 6 * * *', $$delete from public.chat_v3 where criado_em < now() - interval '1 day'$$);
