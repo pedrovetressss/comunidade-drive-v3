@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612090228';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612090228';
-import * as D from './dados.js?v=202612090228';
+import { MARCA, logoImg } from './marca.js?v=202612090235';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612090235';
+import * as D from './dados.js?v=202612090235';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -46,6 +46,9 @@ async function montar() {
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const comVideo = pro.itens.filter((x) => x.midia.some((mm) => mm.tipo === 'video'));
   const lista = [...comVideo, ...pro.itens.filter((x) => !comVideo.includes(x) && x.midia.length)].slice(0, 6);
+  // o mesmo selo da Biblioteca: a soma das estrelas no GitHub das ferramentas
+  const est = $('#lp-estrelas');
+  if (est) { est.innerHTML = `${ic('star', 'p')}<span>Juntos, <b>+${Math.floor(bib.itens.reduce((t, x) => t + (x.estrelas || 0), 0) / 1e6)} milhões</b> de estrelas no GitHub</span>`; est.hidden = false; }
   $('#lp-projetos').innerHTML = lista.map((x) => {
     const v = x.midia.find((mm) => mm.tipo === 'video');
     const midia = v ? `<div class="midia"><video src="${src(v.src)}" poster="${src(v.poster)}" muted loop playsinline ${calmo ? 'controls' : 'autoplay'} preload="metadata" aria-label="${esc(v.legenda || x.titulo)}"></video></div>`
