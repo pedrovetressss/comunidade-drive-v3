@@ -1,9 +1,10 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612090241';
-import * as C from '../conta.js?v=202612090241';
-import * as D from '../dados.js?v=202612090241';
-import * as F from './forbia.js?v=202612090241';
-import { cssDaTela } from '../ui.js?v=202612090241';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612090437';
+import * as C from '../conta.js?v=202612090437';
+import * as D from '../dados.js?v=202612090437';
+import * as F from './forbia.js?v=202612090437';
+import { cssDaTela } from '../ui.js?v=202612090437';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas } from './jornada.js?v=202612090437';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
@@ -81,9 +82,9 @@ export async function projeto(slug) {
   const midia = m0?.tipo === 'video' ? video(m0) : img(m0?.src || p.capa, m0?.src_640 || p.capa_640, m0?.legenda || p.titulo, { eager: true });
   const galeria = p.midia.length > 1 ? `<div class="grade dois">${p.midia.slice(1).map((x) => `<figure style="margin:0"><div class="midia">${x.tipo === 'video' ? video(x) : img(x.src, x.src_640, x.legenda)}</div><figcaption class="legenda">${esc(x.legenda || '')}</figcaption></figure>`).join('')}</div>` : '';
   const dt = p.detalhes_tecnicos || {};
-  const passos = `<ol class="passos">${p.passos.map((s) => `<li class="passo"><span class="passo-n">${s.n}</span><div class="passo-txt">
-      <h3>${esc(s.titulo)}</h3>${s.acao ? F.cmd(s.acao) : `<p>${F.mdl(s.texto)}</p>`}${F.comoSaber(s.como_saber)}</div></li>`).join('')}</ol>
-    ${F.deuCerto({ tipo: 'projeto', ref: p.slug, titulo: p.titulo })}`;
+  // O passo a passo virou um mapa de ilhas: cada etapa é uma ilha e abre na própria página
+  const passos = mapaEtapas(`projeto:${p.slug}`, p.passos.map((x) => ({ n: x.n, titulo: x.titulo, href: `#/projetos/${p.slug}/${x.n}`,
+    capa: `assets/midia/capas/ilhas/proj-${p.slug}-${x.n}.webp` })), `As etapas de ${p.titulo}`);
   const acaoLimao = fechado ? ''
     : `<button class="btn acao" data-copiar="#pp-${esc(p.slug)}">${ic('copy')}${esc(p.primeiro_passo.rotulo)}</button>`;
   return {
@@ -100,7 +101,7 @@ export async function projeto(slug) {
       ${F.bloco('prompt_pronto', fechado ? F.porta(fechado) : `<p class="mudo">${esc(todos.como_usar)}</p>
         <div id="pp-wrap">${F.prompt({ grande: true, texto: p.primeiro_passo.prompt, resultado: p.primeiro_passo.resultado, rotulo: 'Prompt de instalação para o Claude Code, o Codex ou o Cursor' }).replace(/<pre id="[^"]+">/, `<pre id="pp-${esc(p.slug)}">`)}</div>`, 'Prompt de instalação')}
       ${F.resumo({ precisa: `<p>${esc(p.precisa)}</p>`, testes: p.primeiros_testes })}
-      ${fechado ? '' : F.bloco('passo_a_passo', passos)}
+      ${fechado ? '' : F.bloco('passo_a_passo', passos, 'As etapas')}
       ${F.praticas(p.cuidados, 'Cuidados')}
       ${F.recolhe('Detalhes técnicos', `<dl class="precisa">
         ${[['Nome do repositório', dt.codinome], ['Autor', dt.autor], ['Stack', dt.stack], ['Linguagem', dt.linguagem], ['Atualizado', dt.atualizado]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
@@ -110,6 +111,31 @@ export async function projeto(slug) {
       ${F.linksFinais(p.acao.filter((a) => a.tipo === 'link' && F.ehGithub(a)))}
     </div>${F.indice()}</div>`,
     montar: (el) => F.montarIndice(el),
+  };
+}
+
+// Uma etapa do projeto, aberta pela ilha: o passo, como saber que deu certo e a seguinte
+export async function projetoEtapa(slug, n) {
+  const p = await D.projeto(slug);
+  const k = p ? p.passos.findIndex((x) => x.n === n) : -1;
+  if (k < 0) return null;
+  const s = p.passos[k], ant = p.passos[k - 1], seg = p.passos[k + 1], ultima = !seg;
+  const mapa = `#/projetos/${p.slug}`, aqui = `${mapa}/${s.n}`;
+  C.lembrar('ultimo', { href: aqui, titulo: `${p.titulo}: ${s.titulo}`, de: 'Projetos prontos' });
+  const fechado = await F.abrirDireto('projeto', p.slug, { pro: p.pro && !C.liberado('projeto', p.slug) });
+  const corpo = `<ol class="passos"><li class="passo"><span class="passo-n">${s.n}</span><div class="passo-txt">
+      ${s.acao ? F.cmd(s.acao) : `<p>${F.mdl(s.texto)}</p>`}${F.comoSaber(s.como_saber)}</div></li></ol>
+    ${ultima ? F.deuCerto({ tipo: 'projeto', ref: p.slug, titulo: p.titulo }) : ''}`;
+  return {
+    titulo: `${s.titulo} · ${p.titulo}`,
+    html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite('projeto', p.slug, fechado)}
+      ${F.capa({ voltarHTML: F.voltar(mapa, `${p.titulo} · etapa ${k + 1} de ${p.passos.length}`), titulo: s.titulo, objetivo: '',
+        meta: [etapaFeita(`projeto:${p.slug}`, s.n) ? F.metaItem('circle-check', 'Etapa feita') : ''], acoes: F.botaoCopiarLink() })}
+      ${F.bloco('passo_a_passo', fechado ? F.porta(fechado) : corpo, 'O que fazer')}
+      ${navEtapas({ grupo: `projeto:${p.slug}`, n: s.n, mapa, fechado,
+        ant: ant && { href: `${mapa}/${ant.n}`, rotulo: `Etapa ${k}` }, seg: seg && { href: `${mapa}/${seg.n}`, rotulo: `Etapa ${k + 2}` } })}
+    </div></div>`,
+    montar: (el) => ligarEtapas(el),
   };
 }
 
