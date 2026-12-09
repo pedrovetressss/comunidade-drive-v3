@@ -1,0 +1,4 @@
+/* Estilo só da tela bau (assets/js/telas/bau.js carrega este arquivo antes de desenhar). O que é comum fica no v3.css. */
+.bau-op input { width: 18px; height: 18px; accent-color: var(--destaque); }
+.bau-op:has(input:checked) { border-color: var(--destaque); }
+.bau-op:has(input:disabled) { opacity: .5; cursor: default; }

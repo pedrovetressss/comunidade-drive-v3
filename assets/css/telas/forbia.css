@@ -1,0 +1,31 @@
+/* Estilo só da tela forbia (assets/js/telas/forbia.js carrega este arquivo antes de desenhar). O que é comum fica no v3.css. */
+.bloco .fb-midia { margin: 0 0 12px; }
+.demo li .fb-n { width: 24px; height: 24px; font-size: .75rem; background: var(--superficie-2); color: var(--texto); }
+.demo li:first-child .fb-n { background: var(--fundo); color: var(--texto); }
+.fb-pill { justify-self: start; padding: 5px 12px; border-radius: 99px; background: rgba(255, 255, 255, .14); color: #fff; font-weight: 700; font-size: .8125rem; }
+.fb-copiar:hover { background: var(--hover-fundo); }
+.fb-copiar.copiado { color: var(--ok); }
+.fb-codigo.claro { border-color: transparent; background: #f6f1ff; margin-top: 8px; }
+.fb-codigo.claro .fb-copiar { background: #fff; color: #1b0039; border-top-color: #e2d7f4; }
+.fb-codigo.claro .fb-copiar:hover { background: #f1eafd; }
+.prompt-rotulo { font-size: .8125rem; font-weight: 700; color: var(--texto-3); }
+.fb-cards > li > div > p:only-child { margin-top: 5px; }
+.passo .fb-codigo { margin-top: 14px; }
+.como-saber em { display: block; font-style: normal; font-weight: 700; font-size: .8125rem; margin-bottom: 2px; }
+.fb-links span { color: var(--texto-3); }
+@media print {
+  .fb-codigo pre { max-height: none; }
+  .fb-prompt { background: #fff; color: #1b0039; border: 1px solid #ddd; }
+  .fb-pill { background: #eee; color: #1b0039; }
+}
+.prompt-ref .btn { margin-left: auto; }
+@media (max-width: 900px) {
+  .fb-topo { margin-bottom: 24px; }
+  .fb-prompt { padding: 18px; border-radius: 18px; }
+  .fb-codigo.claro pre { font-size: 1.0625rem; padding: 18px; }
+}
+.links-finais a:hover { color: var(--texto); }
+/* Caixa "Nunca usou o terminal?" no topo do passo a passo que pede comando */
+.terminal-ajuda { display: flex; gap: 14px; align-items: flex-start; padding: 14px 18px; margin-bottom: 18px; border-radius: 14px; border: 1px dashed var(--borda-forte); background: var(--apagado); color: var(--texto-2); font-size: .9375rem; line-height: 1.5; }
+.terminal-ajuda span { display: block; margin-top: 4px; }
+.item-pe-dir { display: inline-flex; align-items: center; gap: 10px; }

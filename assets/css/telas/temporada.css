@@ -1,0 +1,2 @@
+/* Estilo só da tela temporada (assets/js/telas/temporada.js carrega este arquivo antes de desenhar). O que é comum fica no v3.css. */
+.premios-trilha.pro h3 { color: var(--destaque); }

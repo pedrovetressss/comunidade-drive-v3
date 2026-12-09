@@ -1,6 +1,6 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612090006';
-import { raiz } from './marca.js?v=202612090006';
+import { ICONES } from './icones.js?v=202612090202';
+import { raiz } from './marca.js?v=202612090202';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);
@@ -104,3 +104,15 @@ document.addEventListener('click', (e) => { const b = e.target.closest('[data-te
 export const data = (iso) => (iso ? new Date(iso).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
 // Primeiro nome
 export const primeiroNome = (n) => String(n || '').trim().split(/\s+/)[0] || 'Você';
+
+// CSS só de uma tela (assets/css/telas/<tela>.min.css): a tela espera ele chegar antes de desenhar, então nunca aparece sem estilo.
+// Carrega uma vez só; se falhar, a tela abre mesmo assim (o comum está no v3.css).
+const cssCarregando = new Map();
+export function cssDaTela(urlDoModulo) {
+  const u = new URL(urlDoModulo);
+  const href = new URL(`../../css/telas/${u.pathname.split('/').pop().replace(/\.js$/, '')}.min.css${u.search}`, u).href;
+  if (!cssCarregando.has(href)) cssCarregando.set(href, new Promise((ok) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = l.onerror = () => ok(); document.head.append(l);
+  }));
+  return cssCarregando.get(href);
+}

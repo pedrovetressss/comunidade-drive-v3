@@ -1,0 +1,1 @@
+.cab-linha .filtro-lista{margin: 0;flex: 1 1 280px}.paginas .pag{min-width: 44px;height: 44px;border-radius: 12px;border: 1px solid var(--borda);background: var(--superficie);color: var(--texto);font: inherit;font-weight: 700;cursor: pointer}.paginas .pag[aria-current]{background: #c8f53c;color: #12052a;border-color: transparent}

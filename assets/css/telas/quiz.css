@@ -1,0 +1,5 @@
+/* Estilo só da tela quiz (assets/js/telas/quiz.js carrega este arquivo antes de desenhar). O que é comum fica no v3.css. */
+.quiz-passos i.on { background: var(--destaque); }
+.opcao-quiz:hover { background: var(--superficie-2); }
+.opcao-quiz[aria-pressed="true"] { border-color: var(--destaque); background: var(--superficie-2); font-weight: 700; }
+.opcao-quiz[aria-pressed="true"] .marca { background: var(--destaque); border-color: var(--destaque); color: var(--acao-texto); }

@@ -1,0 +1,4 @@
+/* Estilo só da tela salvos (assets/js/telas/salvos.js carrega este arquivo antes de desenhar). O que é comum fica no v3.css. */
+.salvo-linha > .salvar { top: 50%; transform: translateY(-50%); right: 14px; }
+.salvo-linha > .salvar:hover { transform: translateY(-50%) scale(1.08); }
+.salvo-linha > a > .ic:last-child { display: none; }

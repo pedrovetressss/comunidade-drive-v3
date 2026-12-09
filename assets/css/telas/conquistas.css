@@ -1,0 +1,2 @@
+/* Estilo só da tela conquistas (assets/js/telas/conquistas.js carrega este arquivo antes de desenhar). O que é comum fica no v3.css. */
+.seq-n { font: 800 2rem/1 var(--drive-font-display); }

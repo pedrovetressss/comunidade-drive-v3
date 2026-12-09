@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612090006';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612090006';
-import * as D from './dados.js?v=202612090006';
+import { MARCA, logoImg } from './marca.js?v=202612090202';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612090202';
+import * as D from './dados.js?v=202612090202';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -90,3 +90,10 @@ async function montar() {
   document.title = `${MARCA.nome} · IA no seu trabalho e no seu negócio`;
 }
 montar().catch((e) => { console.error(e); });
+
+// Vídeo da LP: troca a capa pelo player só no clique (o arquivo de 24 MB não pesa no carregamento da página)
+document.querySelector('.lp-video-capa')?.addEventListener('click', (e) => {
+  const v = document.createElement('video');
+  Object.assign(v, { src: 'assets/midia/video/drive-2-0-16x9.mp4', controls: true, autoplay: true, playsInline: true, poster: 'assets/midia/video/drive-2-0-capa.webp' });
+  e.currentTarget.replaceWith(v); v.play().catch(() => {});
+});
