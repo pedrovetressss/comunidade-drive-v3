@@ -662,7 +662,7 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .ini-b-card.destaque { display: flex; min-height: 0; }
 }
 /* Cabeçalho do Início: a pergunta e o card de criar animação ao lado */
-.hoje-cab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 32px; align-items: end; margin: 8px 0 36px; }
+.hoje-cab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: end; margin: 8px 0 36px; }
 .hoje-motion h2 { color: inherit; font-size: clamp(1.25rem, 1.1rem + .4vw, 1.5rem); line-height: 1.08; letter-spacing: -.02em; }
 .hoje-motion small { display: block; margin-top: 4px; font-size: .875rem; line-height: 1.4; opacity: .86; }
 .hoje-motion .seta { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid currentColor; }

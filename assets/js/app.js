@@ -1,11 +1,11 @@
 // Área do membro da v3: shell, rotas e travas (login, primeiro acesso).
-import { MARCA, marcaHTML } from './marca.js?v=202612090437';
-import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome } from './ui.js?v=202612090437';
-import * as C from './conta.js?v=202612090437';
-import * as D from './dados.js?v=202612090437';
-import { evento } from './uso.js?v=202612090437';
+import { MARCA, marcaHTML } from './marca.js?v=202612090546';
+import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome } from './ui.js?v=202612090546';
+import * as C from './conta.js?v=202612090546';
+import * as D from './dados.js?v=202612090546';
+import { evento } from './uso.js?v=202612090546';
 // topo.js usa telas que importam este arquivo: carregar sob demanda evita o ciclo na abertura
-const atualizarTopo = () => import('./topo.js?v=202612090437').then((m) => m.atualizarTopo());
+const atualizarTopo = () => import('./topo.js?v=202612090546').then((m) => m.atualizarTopo());
 
 aplicarTema();
 
@@ -15,10 +15,10 @@ const MENU = [
   { grupo: null, itens: [{ id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' }, { id: 'ia', rota: '#/ia', nome: 'DRIVE AI', icone: 'sparkles', classe: 'menu-ia' }, { id: 'criadores', rota: '#/criadores', nome: 'Criadores', icone: 'lock', classe: 'menu-cri' }] },
   { grupo: 'estudar', itens: [
     { id: 'jornada', rota: '#/jornada', nome: 'Jornada', icone: 'map' },
-    { id: 'projetos', rota: '#/projetos', nome: 'Projetos prontos', icone: 'package' },
+    { id: 'negocios', rota: '#/negocios', nome: 'Negócios com IA', icone: 'wallet' },
   ] },
   { grupo: 'pôr em prática', itens: [
-    { id: 'negocios', rota: '#/negocios', nome: 'Negócios com IA', icone: 'wallet' },
+    { id: 'projetos', rota: '#/projetos', nome: 'Projetos', icone: 'package' },
     { id: '1-minuto', rota: '#/1-minuto', nome: 'Aprenda em 1 min', icone: 'timer' },
     { id: 'biblioteca', rota: '#/biblioteca', nome: 'Biblioteca', icone: 'library' },
   ] },
@@ -33,8 +33,8 @@ const ABAS = [
   { id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' },
   { id: 'ia', rota: '#/ia', nome: 'IA', icone: 'sparkles' },
   { id: 'jornada', rota: '#/jornada', nome: 'Jornada', icone: 'map', tambem: ['1-minuto'] },
-  { id: 'projetos', rota: '#/projetos', nome: 'Projetos', icone: 'package', tambem: ['guias', 'biblioteca'] },
   { id: 'negocios', rota: '#/negocios', nome: 'Negócios', icone: 'wallet' },
+  { id: 'projetos', rota: '#/projetos', nome: 'Projetos', icone: 'package', tambem: ['guias', 'biblioteca'] },
   { id: 'salvos', rota: '#/salvos', nome: 'Salvos', icone: 'bookmark' },
   { id: 'voce', rota: '#/voce', nome: 'Você', icone: 'user', tambem: ['nivel', 'conquistas', 'planos', 'perfil', 'certificado', 'como-funciona', 'criadores'] },
 ];
@@ -50,48 +50,48 @@ const PROJETO_VIROU = { chicote: 'pagina-de-vendas/1', garimpo: 'venda-sites-loc
 const JORNADA_VIROU = { 'comece-aqui': 'jarvis', 'do-zero': 'claude-do-zero', 'vender-mais': 'pagina-de-vendas', 'atendimento-automatico': 'atendimento-whatsapp',
   'conteudo-que-traz-cliente': 'carrosseis', 'primeiro-dinheiro': 'venda-sites-locais', 'seu-software': 'crie-seu-app' };
 const ROTAS = [
-  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612090437').then((m) => m.inicio())],
+  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612090546').then((m) => m.inicio())],
   // Links antigos: #/mapas virou #/jornada (parte 3.3); mapa que virou outra jornada abre a jornada nova
   [/^#\/(?:mapas|jornada)\/(comece-aqui|do-zero|vender-mais|atendimento-automatico|conteudo-que-traz-cliente|primeiro-dinheiro|seu-software)(?:\/\d+)?$/, (id) => { location.replace(`#/jornada/${JORNADA_VIROU[id]}`); return null; }],
   [/^#\/mapas(\/[\w/-]+)?$/, (sub) => { location.replace(`#/jornada${sub || ''}`); return null; }],
-  [/^#\/jornada$/, () => import('./telas/jornada.js?v=202612090437').then((m) => m.lista())],
-  [/^#\/jornada\/([\w-]+)$/, (id) => import('./telas/jornada.js?v=202612090437').then((m) => m.pagina(id))],
-  [/^#\/jornada\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/jornada.js?v=202612090437').then((m) => m.missao(id, Number(n)))],
+  [/^#\/jornada$/, () => import('./telas/jornada.js?v=202612090546').then((m) => m.lista())],
+  [/^#\/jornada\/([\w-]+)$/, (id) => import('./telas/jornada.js?v=202612090546').then((m) => m.pagina(id))],
+  [/^#\/jornada\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/jornada.js?v=202612090546').then((m) => m.missao(id, Number(n)))],
   // O curso de Engenharia virou a jornada engenharia-de-ia (parte 3.3)
   [/^#\/engenharia(?:\/(e\d\d))?$/, async (estudo) => {
     const j = await D.jornada('engenharia-de-ia');
     const m = estudo && D.missoesDe(j).find((x) => x.estudo === estudo);
     location.replace(`#/jornada/engenharia-de-ia${m ? `/${m.numero}` : ''}`); return null;
   }],
-  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612090437').then((m) => m.aprenda(i))],
-  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612090437').then((m) => m.projetos())],
-  [/^#\/projetos\/([\w-]+)\/(\d+)$/, (s, n) => import('./telas/conteudos.js?v=202612090437').then((m) => m.projetoEtapa(s, Number(n)))],
-  [/^#\/projetos\/([\w-]+)$/, (s) => PROJETO_VIROU[s] ? (location.replace(`#/jornada/${PROJETO_VIROU[s]}`), null) : import('./telas/conteudos.js?v=202612090437').then((m) => m.projeto(s))],
+  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612090546').then((m) => m.aprenda(i))],
+  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612090546').then((m) => m.projetos())],
+  [/^#\/projetos\/([\w-]+)\/(\d+)$/, (s, n) => import('./telas/conteudos.js?v=202612090546').then((m) => m.projetoEtapa(s, Number(n)))],
+  [/^#\/projetos\/([\w-]+)$/, (s) => PROJETO_VIROU[s] ? (location.replace(`#/jornada/${PROJETO_VIROU[s]}`), null) : import('./telas/conteudos.js?v=202612090546').then((m) => m.projeto(s))],
   [/^#\/guias$/, () => (location.replace('#/biblioteca'), null)],
-  [/^#\/guias\/([\w-]+)$/, (s) => s === 'chefe-de-gabinete-ia' ? (location.replace('#/guias/grok-bot'), null) : GUIA_VIROU[s] ? (location.replace(`#/jornada/${GUIA_VIROU[s]}`), null) : GUIA_SAIU.includes(s) ? (location.replace('#/biblioteca'), null) : import('./telas/conteudos.js?v=202612090437').then((m) => m.guia(s))],
-  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612090437').then((m) => m.biblioteca())],
-  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612090437').then((m) => m.ferramenta(s))],
-  [/^#\/negocios$/, () => import('./telas/negocios.js?v=202612090437').then((m) => m.lista())],
-  [/^#\/negocios\/([\w-]+)\/([\w-]+)$/, (id, b) => import('./telas/negocios.js?v=202612090437').then((m) => m.etapa(id, b))],
-  [/^#\/negocios\/([\w-]+)$/, (id) => import('./telas/negocios.js?v=202612090437').then((m) => m.modelo(id))],
+  [/^#\/guias\/([\w-]+)$/, (s) => s === 'chefe-de-gabinete-ia' ? (location.replace('#/guias/grok-bot'), null) : GUIA_VIROU[s] ? (location.replace(`#/jornada/${GUIA_VIROU[s]}`), null) : GUIA_SAIU.includes(s) ? (location.replace('#/biblioteca'), null) : import('./telas/conteudos.js?v=202612090546').then((m) => m.guia(s))],
+  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612090546').then((m) => m.biblioteca())],
+  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612090546').then((m) => m.ferramenta(s))],
+  [/^#\/negocios$/, () => import('./telas/negocios.js?v=202612090546').then((m) => m.lista())],
+  [/^#\/negocios\/([\w-]+)\/([\w-]+)$/, (id, b) => import('./telas/negocios.js?v=202612090546').then((m) => m.etapa(id, b))],
+  [/^#\/negocios\/([\w-]+)$/, (id) => import('./telas/negocios.js?v=202612090546').then((m) => m.modelo(id))],
   [/^#\/(?:renda|ganhar-dinheiro)(\/[\w-]+)?$/, (sub) => { location.replace(`#/negocios${sub || ''}`); return null; }], // nomes antigos
-  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612090437').then((m) => m.nivel())],
-  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612090437').then((m) => m.certificado())],
-  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612090437').then((m) => m.certificadoEngenharia())],
-  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612090437').then((m) => m.conquistas())],
-  [/^#\/planos$/, () => import('./telas/planos.js?v=202612090437').then((m) => m.planos())],
-  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612090437').then((m) => m.bemVindoPro())],
-  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612090437').then((m) => m.perfil())],
-  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612090437').then((m) => m.voce())],
-  [/^#\/como-funciona$/, () => import('./telas/perfil.js?v=202612090437').then((m) => m.comoFunciona())],
-  [/^#\/salvos$/, () => import('./telas/salvos.js?v=202612090437').then((m) => m.salvos())],
-  [/^#\/ia$/, () => import('./telas/ia.js?v=202612090437').then((m) => m.chat())],
-  [/^#\/ia\/pagina$/, () => import('./telas/ia.js?v=202612090437').then((m) => m.pagina())],
-  [/^#\/ia\/posts$/, () => import('./telas/ia.js?v=202612090437').then((m) => m.posts())],
-  [/^#\/ia\/motion$/, () => import('./telas/ia.js?v=202612090437').then((m) => m.motion())], // Parte 3C
-  [/^#\/ia\/carrossel$/, () => import('./telas/ia.js?v=202612090437').then((m) => m.carrossel())], // parte 3.5
-  [/^#\/criadores$/, () => import('./telas/criadores.js?v=202612090437').then((m) => m.criadores())],
-  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612090437').then((m) => m.creditos())],
+  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612090546').then((m) => m.nivel())],
+  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612090546').then((m) => m.certificado())],
+  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612090546').then((m) => m.certificadoEngenharia())],
+  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612090546').then((m) => m.conquistas())],
+  [/^#\/planos$/, () => import('./telas/planos.js?v=202612090546').then((m) => m.planos())],
+  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612090546').then((m) => m.bemVindoPro())],
+  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612090546').then((m) => m.perfil())],
+  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612090546').then((m) => m.voce())],
+  [/^#\/como-funciona$/, () => import('./telas/perfil.js?v=202612090546').then((m) => m.comoFunciona())],
+  [/^#\/salvos$/, () => import('./telas/salvos.js?v=202612090546').then((m) => m.salvos())],
+  [/^#\/ia$/, () => import('./telas/ia.js?v=202612090546').then((m) => m.chat())],
+  [/^#\/ia\/pagina$/, () => import('./telas/ia.js?v=202612090546').then((m) => m.pagina())],
+  [/^#\/ia\/posts$/, () => import('./telas/ia.js?v=202612090546').then((m) => m.posts())],
+  [/^#\/ia\/motion$/, () => import('./telas/ia.js?v=202612090546').then((m) => m.motion())], // Parte 3C
+  [/^#\/ia\/carrossel$/, () => import('./telas/ia.js?v=202612090546').then((m) => m.carrossel())], // parte 3.5
+  [/^#\/criadores$/, () => import('./telas/criadores.js?v=202612090546').then((m) => m.criadores())],
+  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612090546').then((m) => m.creditos())],
 ];
 const TELAS_SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz)/;
 const TELAS_ABERTAS = /^#\/(entrar|cadastro|esqueci)$/;
@@ -183,11 +183,11 @@ export async function celebrar(r) {
   const todas = conq.grupos.flatMap((g) => g.badges);
   const novas = (r.badges || []).map((id) => todas.find((b) => b.id === id)).filter(Boolean);
   // Momento de intenção: subiu de nível → o cartão de sinal vem depois da festa
-  if (r.subiu) import('./sinal.js?v=202612090437').then((m) => m.mostrarSinal('nivel'));
+  if (r.subiu) import('./sinal.js?v=202612090546').then((m) => m.mostrarSinal('nivel'));
   // Ilha conquistada (parte 3.3): o baú; o cartão de sinal vem como recompensa depois dele
-  if (r.ilha_concluida && await import('./telas/bau.js?v=202612090437').then((m) => m.mostrarBau(r.ilha_concluida))) {
+  if (r.ilha_concluida && await import('./telas/bau.js?v=202612090546').then((m) => m.mostrarBau(r.ilha_concluida))) {
     for (const b of novas) toast(`Medalha nova: <b>${esc(b.nome)}</b>. ${esc(b.descricao)}`, b.icone);
-    import('./sinal.js?v=202612090437').then((m) => m.mostrarSinal('nivel'));
+    import('./sinal.js?v=202612090546').then((m) => m.mostrarSinal('nivel'));
     return;
   }
   if (r.subiu) {
@@ -227,6 +227,7 @@ function veioDeCard(sim) { try { if (sim) sessionStorage.setItem('drive-veio-car
 
 // ---------- Voltar (parte 3.1): volta para a tela de onde a pessoa veio; sem tela anterior no app, vai para o pai ----------
 let telaAtual = null; let telaAnterior = null;
+const rolagem = new Map(); // onde a pessoa estava em cada tela, para o Voltar devolver ao mesmo ponto
 document.addEventListener('click', (e) => {
   const a = e.target.closest('.fb-voltar');
   if (!a || !telaAnterior || e.ctrlKey || e.metaKey) return;
@@ -251,21 +252,28 @@ export async function render() {
     location.replace('#/quiz'); return;
   }
   if (TELAS_SEM_SHELL.test(hash)) {
-    const m = await (hash.startsWith('#/quiz') ? import('./telas/quiz.js?v=202612090437') : import('./telas/entrada.js?v=202612090437'));
+    const m = await (hash.startsWith('#/quiz') ? import('./telas/quiz.js?v=202612090546') : import('./telas/entrada.js?v=202612090546'));
     if (id !== renderId) return;
     document.body.innerHTML = '';
     await m.tela(hash, { aoTerminar: () => { recuperando = false; history.replaceState(null, '', location.pathname + '#/inicio'); render(); } });
     return;
   }
   atualizarShell(hash);
-  // a visita do dia (forbia.js) acaba quando a pessoa sai da tela do conteúdo
-  try { const v = JSON.parse(sessionStorage.getItem('drive-visita') || 'null'); if (v && v.hash !== hash) sessionStorage.removeItem('drive-visita'); } catch { /* sem armazenamento */ }
+  // a visita do dia (forbia.js) acaba quando a pessoa sai do conteúdo; as ilhas e as etapas dele (#/projetos/x/2) contam como o mesmo
+  const raiz = (h) => h.split('/').slice(0, 3).join('/');
+  try { const v = JSON.parse(sessionStorage.getItem('drive-visita') || 'null'); if (v && raiz(v.hash) !== raiz(hash)) sessionStorage.removeItem('drive-visita'); } catch { /* sem armazenamento */ }
   const main = $('#conteudo');
-  main.innerHTML = '<div class="carregando" role="status"><span class="giro"></span>Carregando</div>';
+  if (telaAtual && telaAtual !== hash) rolagem.set(telaAtual, window.scrollY);
+  const voltando = hash === telaAnterior;
+  main.setAttribute('aria-busy', 'true');
+  // a tela anterior fica até a nova ficar pronta; "Carregando" só aparece se demorar (sem o piscar entre telas)
+  const giro = setTimeout(() => { if (id === renderId) main.innerHTML = '<div class="carregando" role="status"><span class="giro"></span>Carregando</div>'; }, 300);
   const rota = ROTAS.find(([re]) => re.test(hash));
   try {
     const t = rota ? await rota[1](...hash.match(rota[0]).slice(1)) : { html: naoAchou() };
+    clearTimeout(giro);
     if (id !== renderId) return;
+    main.removeAttribute('aria-busy');
     // null = redirecionou (o hash mudou) ou o item não existe (ex.: missão 4 de uma jornada de 3): sem isso ficava "Carregando"
     if (!t) { if (location.hash === hash) { main.className = 'conteudo'; main.innerHTML = naoAchou(); } return; }
     main.className = `conteudo ${t.classe || ''}`;
@@ -275,10 +283,13 @@ export async function render() {
     document.title = `${t.titulo ? `${t.titulo} · ` : ''}${MARCA.nome}`;
     window.scrollTo(0, 0);
     if (t.montar) await t.montar(main);
+    if (voltando && rolagem.get(hash)) window.scrollTo(0, rolagem.get(hash));
     main.focus({ preventScroll: true });
   } catch (erro) {
+    clearTimeout(giro);
     console.error(erro);
     if (id !== renderId) return;
+    main.removeAttribute('aria-busy');
     main.innerHTML = `<div class="card vazio">${ic('triangle-alert', 'g')}<h2>Não carregou</h2><p>${esc(erro.message)}</p>
       <button class="btn" onclick="location.reload()">${ic('refresh-cw')}Tentar de novo</button></div>`;
   }
@@ -301,7 +312,7 @@ function checarEntrada(login = false) {
   ultimaMarca = 0; marcarAtividade();
   if (!login && Date.now() - ult < ENTRADA_MS) return;
   evento('sessao', login ? 'login' : 'volta');
-  if (!C.pro()) setTimeout(() => import('./sinal.js?v=202612090437').then((m) => m.mostrarSinal('entrada')), 1200);
+  if (!C.pro()) setTimeout(() => import('./sinal.js?v=202612090546').then((m) => m.mostrarSinal('entrada')), 1200);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checarEntrada(); else { ultimaMarca = 0; marcarAtividade(); } });
 document.addEventListener('pointerdown', marcarAtividade, { passive: true });

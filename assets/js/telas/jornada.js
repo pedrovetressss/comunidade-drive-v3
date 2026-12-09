@@ -1,10 +1,10 @@
 // Jornada: a lista, a página da jornada (com as ilhas) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612090437';
-import * as C from '../conta.js?v=202612090437';
-import * as D from '../dados.js?v=202612090437';
-import * as F from './forbia.js?v=202612090437';
-import { cssDaTela } from '../ui.js?v=202612090437';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612090546';
+import * as C from '../conta.js?v=202612090546';
+import * as D from '../dados.js?v=202612090546';
+import * as F from './forbia.js?v=202612090546';
+import { cssDaTela } from '../ui.js?v=202612090546';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -61,7 +61,6 @@ export async function lista() {
   // "Sua jornada": a do quiz; enquanto o JARVIS não acabou, ele vem antes; quem nunca usou IA começa pelo Do zero
   const destaque = vemDoZero(js) || (naMinha ? minha : null) || (feitasDe(comece) < totalDe(comece) || !minha ? comece : minha);
   const primeiro = destaque.id === 'jarvis' || destaque.id === 'claude-do-zero';
-  const prox = proximaDe(destaque);
   const feitas = feitasDe(destaque);
   const total = totalDe(destaque);
   const outras = js.filter((x) => x !== destaque && !x.curso && x.id !== 'jarvis' && x.id !== 'claude-do-zero');
@@ -72,7 +71,7 @@ export async function lista() {
   const faixaZero = zero && destaque !== zero && feitasDe(zero) < totalDe(zero) ? `<a class="card faixa-zero" href="#/jornada/claude-do-zero">${ic('footprints', 'g')}
       <span><b>Nunca usou IA? Comece pelo ${esc(zero.titulo)}</b><small>${totalDe(zero)} missões.</small></span>${ic('chevron-right')}</a>` : '';
   const fe = eng && feitasDe(eng);
-  const temporada = await (await import('./temporada.js?v=202612090437')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612090546')).blocoTemporada();
   return {
     titulo: 'Jornada',
     html: `<header class="cab"><h1>Jornada</h1><p>Cada missão termina com o resultado pronto.</p></header>
@@ -82,8 +81,7 @@ export async function lista() {
       <div class="largo-corpo"><span class="rotulo">${primeiro ? 'Primeiro passo' : 'Sua jornada'}</span>
         <h2>${esc(destaque.titulo)}</h2><p class="mudo">${esc(destaque.subtitulo)}</p>
         <p class="fraco">${feitas} de ${total} missões</p>${F.barra(feitas, total)}
-        <div class="acoes"><a class="btn acao" href="${prox ? hrefMissao(destaque, prox) : `#/jornada/${destaque.id}`}">${feitas ? 'Continuar' : 'Começar'}${ic('arrow-right')}</a>
-        <a class="btn fantasma" href="#/jornada/${destaque.id}">Ver a jornada</a>${F.estrelas('estrelas-largo')}</div></div></div>
+        <div class="acoes"><a class="btn acao" href="#/jornada/${destaque.id}">${feitas ? 'Continuar' : 'Começar'}${ic('arrow-right')}</a>${F.estrelas('estrelas-largo')}</div></div></div>
         ${F.botaoSalvar({ tipo: 'jornada', ref: destaque.id, titulo: destaque.titulo, href: `#/jornada/${destaque.id}` })}</div>${faixaZero}</section>
     <section class="secao"><h2>${primeiro ? 'Depois, escolha o seu objetivo' : 'As outras jornadas'}</h2>
       <div class="grade">${(destaque.id === 'jarvis' ? outras : [comece, ...outras]).map(cardJornada).join('')}</div></section>
@@ -112,7 +110,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612090437').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612090546').then((m) => m.mostrarBau(b.dataset.bau));
 });
 export function desenhoIlhas(j) {
   const N = j.ilhas.length;
@@ -183,6 +181,19 @@ export function mapaEtapas(grupo, etapas, rotulo, nomeDaIlha = 'Etapa') {
 }
 
 // ---------- Página da jornada ----------
+// A lista das etapas embaixo das ilhas (o mesmo desenho da lista de missões da Jornada)
+export function listaEtapas(grupo, etapas) {
+  const prox = etapas.find((x) => !etapaFeita(grupo, x.n));
+  return `<ol class="missoes">${etapas.map((x, k) => {
+    const f = etapaFeita(grupo, x.n), pr = prox && x.n === prox.n;
+    return `<li class="missao ${f ? 'feita' : ''} ${pr ? 'proxima' : ''}"><a href="${x.href}">
+      <span class="n">${f ? ic('check') : k + 1}</span>
+      <span><b>${esc(x.titulo)}</b>${pr ? '<small>próxima</small>' : ''}${x.saber ? `<span class="saber">${ic('circle-check', 'p')} ${esc(x.saber)}</span>` : ''}</span>
+      ${ic('chevron-right')}</a></li>`;
+  }).join('')}</ol>`;
+}
+export const proximaEtapa = (grupo, etapas) => etapas.find((x) => !etapaFeita(grupo, x.n)) || null;
+
 // Rodapé da página de uma etapa: anterior, "Concluí esta etapa" (acende a ilha e vai para a próxima) e o mapa
 export function navEtapas({ grupo, n, mapa, fechado, ant, seg }) {
   const feita = etapaFeita(grupo, n);

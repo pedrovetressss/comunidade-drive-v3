@@ -1,12 +1,12 @@
 // Início: a pergunta do dia, os 4 cards da planta 1.4 (JARVIS, página de vendas,
 // carrosséis automáticos e vídeo), a missão do dia (com a sequência) e o insight do dia.
 // Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612090437';
-import * as C from '../conta.js?v=202612090437';
-import * as D from '../dados.js?v=202612090437';
-import * as F from './forbia.js?v=202612090437';
-import { doDia } from './aprenda.js?v=202612090437';
-import { cssDaTela } from '../ui.js?v=202612090437';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612090546';
+import * as C from '../conta.js?v=202612090546';
+import * as D from '../dados.js?v=202612090546';
+import * as F from './forbia.js?v=202612090546';
+import { doDia } from './aprenda.js?v=202612090546';
+import { cssDaTela } from '../ui.js?v=202612090546';
 await cssDaTela(import.meta.url);
 
 // Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência
@@ -27,17 +27,17 @@ export async function inicio() {
   const p = C.E.perfil || {};
   const ins = doDia(a.cards);
   const nome = C.visitante() ? '' : primeiroNome(p.nome);
-  const m1 = (j) => D.missoesDe(j)[0];
-  // Os 4 cards da planta 1.4 (jornadas 1, 2, 3 e 5): cada um leva direto ao conteúdo; "abre" diz qual tela abre
+  // Os 4 cards da planta 1.4: o JARVIS abre as ilhas da jornada; os outros, o gerador do DRIVE AI; "abre" diz qual tela abre
   const T = 'assets/midia/capas/telas/';
   const cartoes = [
     { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
-      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis/1', cta: 'Criar meu JARVIS', abre: `Missão 1: ${m1(jarvis).titulo}` },
+      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis', cta: 'Criar meu JARVIS', abre: `As ilhas do JARVIS, com as ${D.missoesDe(jarvis).length} missões` },
     { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Responda 5 perguntas e a IA monta a página do seu negócio, pronta para pôr no ar.',
       capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', href: '#/ia/pagina', cta: 'Criar minha página', abre: 'O gerador de página, com as 5 perguntas' },
-    { id: 'carrossel', titulo: carrossel.titulo, texto: 'Imagina um time de IA que monta toda manhã seus carrosséis virais de forma automática, você só configura e aprova.',
+    { id: 'carrossel', titulo: carrossel.titulo, texto: 'Um time de IA que monta seus carrosséis virais de forma automática, você só configura e aprova.',
       capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', href: '#/ia/carrossel', cta: 'Montar meus carrosséis', abre: 'O gerador de carrossel, com o rascunho de toda manhã' },
-    { id: 'video', titulo: video.titulo, texto: video.subtitulo, capa: video.capa, href: '#/jornada/video-e-motion/1', cta: 'Criar meu vídeo', abre: `Missão 1: ${m1(video).titulo}` },
+    // O card de vídeo leva ao gerador de animação do DRIVE AI (a jornada de vídeo continua na Jornada)
+    { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'A IA monta o vídeo com o seu logo, pronto para postar.', capa: video.capa, href: '#/ia/motion', cta: 'Criar minha animação', abre: 'O gerador de animação, com o seu logo' },
   ];
   // Hierarquia: o JARVIS é o destaque (largo, arte horizontal) e os outros 3 ficam iguais embaixo, com a arte de ponta a
   // ponta que se funde no card; a cor do brilho de cada card vem da arte dele
@@ -55,10 +55,6 @@ export async function inicio() {
         <h1>Em que a IA pode te ajudar&nbsp;<em>hoje</em>?</h1>
         <p>Você segue o passo a passo e sai com o resultado pronto.</p>
       </header>
-      <a class="hoje-motion" href="#/ia/motion">
-        <span class="hm-tela" aria-hidden="true"><i></i><i></i><i></i><b></b></span>
-        <span class="hm-txt"><h2>Anime o seu negócio em vídeo</h2><small>A IA monta o vídeo com o seu logo, pronto para postar</small></span>
-        <span class="seta" aria-hidden="true">${ic('arrow-right', 'p')}</span></a>
       </div>
       ${grade}
       <section class="secao hoje-seguir" aria-label="Seu caminho">

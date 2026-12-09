@@ -1,10 +1,10 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612090437';
-import * as C from '../conta.js?v=202612090437';
-import * as D from '../dados.js?v=202612090437';
-import * as F from './forbia.js?v=202612090437';
-import { cssDaTela } from '../ui.js?v=202612090437';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas } from './jornada.js?v=202612090437';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612090546';
+import * as C from '../conta.js?v=202612090546';
+import * as D from '../dados.js?v=202612090546';
+import * as F from './forbia.js?v=202612090546';
+import { cssDaTela } from '../ui.js?v=202612090546';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612090546';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
@@ -21,10 +21,15 @@ function filtrosHTML(rotulo, opcoes, contar) {
 }
 function ligarFiltros(el, campo = 'grupo', porPagina = 0) {
   const busca = $('#busca', el);
-  let atual = 'Todos';
-  let pag = 1;
+  // filtro, página e busca ficam guardados nesta aba: ao voltar de um conteúdo, a lista está como a pessoa deixou
+  const chave = `drive-filtro:${location.hash}`;
+  let salvo = {}; try { salvo = JSON.parse(sessionStorage.getItem(chave) || '{}'); } catch { /* sem armazenamento */ }
+  let atual = salvo.atual || 'Todos';
+  let pag = salvo.pag || 1;
+  if (busca && salvo.q) busca.value = salvo.q;
   const aplicar = (manterPag) => {
     if (manterPag !== true) pag = 1;
+    try { sessionStorage.setItem(chave, JSON.stringify({ atual, pag, q: busca?.value || '' })); } catch { /* sem armazenamento */ }
     const q = (busca?.value || '').trim().toLowerCase();
     let vis = 0;
     $$(`[data-${campo}]`, el).forEach((x) => {
@@ -58,6 +63,11 @@ function ligarFiltros(el, campo = 'grupo', porPagina = 0) {
     atual = e.target.value; aplicar();
   });
   busca?.addEventListener('input', aplicar);
+  if (atual !== 'Todos') {
+    $$('[data-filtro]', el).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filtro === atual)));
+    const l = $('[data-filtro-lista]', el); if (l) l.value = atual;
+  }
+  aplicar(true);
 }
 const nada = () => `<div class="card vazio" id="nada" hidden>${ic('search', 'g')}<h2>Nada com esse filtro</h2><p>Tente outra palavra ou volte para Todos.</p></div>`;
 
@@ -73,67 +83,76 @@ export async function projetos() {
   };
 }
 
+// O projeto abre nas ilhas: cada etapa é uma ilha e a lista das etapas fica embaixo; a apresentação
+// (o que faz, o prompt de instalação, o que precisa, cuidados e detalhes técnicos) fica dentro da ilha 1
+const etapasDo = (p) => p.passos.map((x) => ({ n: x.n, titulo: x.titulo, saber: x.como_saber, href: `#/projetos/${p.slug}/${x.n}`,
+  capa: `assets/midia/capas/ilhas/proj-${p.slug}-${x.n}.webp` }));
+
 export async function projeto(slug) {
-  const [p, todos] = await Promise.all([D.projeto(slug), D.projetos()]);
+  const p = await D.projeto(slug);
   if (!p) return null;
   C.lembrar('ultimo', { href: `#/projetos/${p.slug}`, titulo: p.titulo, de: 'Projetos prontos' });
   const fechado = await F.abrirDireto('projeto', p.slug, { pro: p.pro && !C.liberado('projeto', p.slug) });
-  const m0 = p.midia.find((x) => x.tipo === 'video') || p.midia[0];
-  const midia = m0?.tipo === 'video' ? video(m0) : img(m0?.src || p.capa, m0?.src_640 || p.capa_640, m0?.legenda || p.titulo, { eager: true });
-  const galeria = p.midia.length > 1 ? `<div class="grade dois">${p.midia.slice(1).map((x) => `<figure style="margin:0"><div class="midia">${x.tipo === 'video' ? video(x) : img(x.src, x.src_640, x.legenda)}</div><figcaption class="legenda">${esc(x.legenda || '')}</figcaption></figure>`).join('')}</div>` : '';
-  const dt = p.detalhes_tecnicos || {};
-  // O passo a passo virou um mapa de ilhas: cada etapa é uma ilha e abre na própria página
-  const passos = mapaEtapas(`projeto:${p.slug}`, p.passos.map((x) => ({ n: x.n, titulo: x.titulo, href: `#/projetos/${p.slug}/${x.n}`,
-    capa: `assets/midia/capas/ilhas/proj-${p.slug}-${x.n}.webp` })), `As etapas de ${p.titulo}`);
-  const acaoLimao = fechado ? ''
-    : `<button class="btn acao" data-copiar="#pp-${esc(p.slug)}">${ic('copy')}${esc(p.primeiro_passo.rotulo)}</button>`;
+  const grupo = `projeto:${p.slug}`, etapas = etapasDo(p), prox = proximaEtapa(grupo, etapas);
+  const feitas = etapas.filter((x) => etapaFeita(grupo, x.n)).length;
   return {
     titulo: p.titulo,
     html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite('projeto', p.slug, fechado)}
-      ${F.capa({ voltarHTML: F.voltar('#/projetos', 'Projetos prontos'), titulo: p.titulo, objetivo: p.o_que_faz, midia,
-        meta: [C.feito('projeto', p.slug) ? F.metaItem('circle-check', 'Você já usou') : ''],
-        acoes: `${acaoLimao}${p.acao.filter((a) => a.tipo === 'link' && !F.ehGithub(a)).map((a) => F.botaoAcao(a)).join('')}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
-      ${m0?.legenda ? `<p class="legenda">${esc(m0.legenda)}</p>` : ''}
-      <div class="indice-movel"></div>
-      ${F.bloco('faz_por_voce', `<p>${esc(p.cenario)}</p>
-        <p><b>Quem usa:</b> ${p.quem_usa.map(esc).join(', ')}.</p>
-        <p><b>O que você ganha:</b> ${esc(p.ganho)}${p.negocio?.link ? ` <a href="${p.negocio.link}">Ver em Negócios com IA: ${esc(p.negocio.nome)}</a>` : ''}</p>${galeria}`, 'O que faz por você')}
-      ${F.bloco('prompt_pronto', fechado ? F.porta(fechado) : `<p class="mudo">${esc(todos.como_usar)}</p>
-        <div id="pp-wrap">${F.prompt({ grande: true, texto: p.primeiro_passo.prompt, resultado: p.primeiro_passo.resultado, rotulo: 'Prompt de instalação para o Claude Code, o Codex ou o Cursor' }).replace(/<pre id="[^"]+">/, `<pre id="pp-${esc(p.slug)}">`)}</div>`, 'Prompt de instalação')}
-      ${F.resumo({ precisa: `<p>${esc(p.precisa)}</p>`, testes: p.primeiros_testes })}
-      ${fechado ? '' : F.bloco('passo_a_passo', passos, 'As etapas')}
-      ${F.praticas(p.cuidados, 'Cuidados')}
-      ${F.recolhe('Detalhes técnicos', `<dl class="precisa">
-        ${[['Nome do repositório', dt.codinome], ['Autor', dt.autor], ['Stack', dt.stack], ['Linguagem', dt.linguagem], ['Atualizado', dt.atualizado]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}
-        ${dt.repositorio ? `<div><dt>GitHub</dt><dd><a href="${esc(dt.repositorio)}" target="_blank" rel="noopener">${esc(dt.repositorio)}</a></dd></div>` : ''}</dl>
-        ${dt.clone ? F.cmd(dt.clone) : ''}`)}
+      ${F.capa({ voltarHTML: F.voltar('#/projetos', 'Projetos prontos'), titulo: p.titulo, objetivo: p.o_que_faz,
+        meta: [F.metaItem('list-checks', `${etapas.length} etapas`), feitas ? F.metaItem('circle-check', `${feitas} de ${etapas.length} feitas`) : '',
+          C.feito('projeto', p.slug) ? F.metaItem('circle-check', 'Você já usou') : ''],
+        acoes: `<a class="btn acao" href="${(prox || etapas[0]).href}">${feitas ? (prox ? `Continuar na etapa ${etapas.indexOf(prox) + 1}` : 'Rever a etapa 1') : 'Começar'}${ic('arrow-right')}</a>${F.botaoCopiarLink()}` })}
+      ${mapaEtapas(grupo, etapas, `As etapas de ${p.titulo}`)}
+      ${F.bloco('passo_a_passo', listaEtapas(grupo, etapas), 'As etapas')}
       ${F.aviso()}
-      ${F.linksFinais(p.acao.filter((a) => a.tipo === 'link' && F.ehGithub(a)))}
-    </div>${F.indice()}</div>`,
-    montar: (el) => F.montarIndice(el),
+    </div></div>`,
   };
 }
 
-// Uma etapa do projeto, aberta pela ilha: o passo, como saber que deu certo e a seguinte
+// Uma etapa do projeto, aberta pela ilha; a etapa 1 traz também a apresentação do projeto
 export async function projetoEtapa(slug, n) {
-  const p = await D.projeto(slug);
+  const [p, todos] = await Promise.all([D.projeto(slug), D.projetos()]);
   const k = p ? p.passos.findIndex((x) => x.n === n) : -1;
   if (k < 0) return null;
-  const s = p.passos[k], ant = p.passos[k - 1], seg = p.passos[k + 1], ultima = !seg;
+  const s = p.passos[k], ant = p.passos[k - 1], seg = p.passos[k + 1], ultima = !seg, primeira = k === 0;
   const mapa = `#/projetos/${p.slug}`, aqui = `${mapa}/${s.n}`;
   C.lembrar('ultimo', { href: aqui, titulo: `${p.titulo}: ${s.titulo}`, de: 'Projetos prontos' });
   const fechado = await F.abrirDireto('projeto', p.slug, { pro: p.pro && !C.liberado('projeto', p.slug) });
   const corpo = `<ol class="passos"><li class="passo"><span class="passo-n">${s.n}</span><div class="passo-txt">
       ${s.acao ? F.cmd(s.acao) : `<p>${F.mdl(s.texto)}</p>`}${F.comoSaber(s.como_saber)}</div></li></ol>
     ${ultima ? F.deuCerto({ tipo: 'projeto', ref: p.slug, titulo: p.titulo }) : ''}`;
+  let apresentacao = '', fim = '';
+  if (primeira) {
+    const m0 = p.midia.find((x) => x.tipo === 'video') || p.midia[0];
+    const midia = m0?.tipo === 'video' ? video(m0) : img(m0?.src || p.capa, m0?.src_640 || p.capa_640, m0?.legenda || p.titulo, { eager: true });
+    const galeria = p.midia.length > 1 ? `<div class="grade dois">${p.midia.slice(1).map((x) => `<figure style="margin:0"><div class="midia">${x.tipo === 'video' ? video(x) : img(x.src, x.src_640, x.legenda)}</div><figcaption class="legenda">${esc(x.legenda || '')}</figcaption></figure>`).join('')}</div>` : '';
+    const dt = p.detalhes_tecnicos || {};
+    apresentacao = `<div class="midia">${midia}</div>${m0?.legenda ? `<p class="legenda">${esc(m0.legenda)}</p>` : ''}
+      ${F.bloco('faz_por_voce', `<p>${esc(p.cenario)}</p>
+        <p><b>Quem usa:</b> ${p.quem_usa.map(esc).join(', ')}.</p>
+        <p><b>O que você ganha:</b> ${esc(p.ganho)}${p.negocio?.link ? ` <a href="${p.negocio.link}">Ver em Negócios com IA: ${esc(p.negocio.nome)}</a>` : ''}</p>${galeria}`, 'O que faz por você')}
+      ${fechado ? '' : F.bloco('prompt_pronto', `<p class="mudo">${esc(todos.como_usar)}</p>
+        <div id="pp-wrap">${F.prompt({ grande: true, texto: p.primeiro_passo.prompt, resultado: p.primeiro_passo.resultado, rotulo: 'Prompt de instalação para o Claude Code, o Codex ou o Cursor' }).replace(/<pre id="[^"]+">/, `<pre id="pp-${esc(p.slug)}">`)}</div>`, 'Prompt de instalação')}
+      ${F.resumo({ precisa: `<p>${esc(p.precisa)}</p>`, testes: p.primeiros_testes })}`;
+    fim = `${F.praticas(p.cuidados, 'Cuidados')}
+      ${F.recolhe('Detalhes técnicos', `<dl class="precisa">
+        ${[['Nome do repositório', dt.codinome], ['Autor', dt.autor], ['Stack', dt.stack], ['Linguagem', dt.linguagem], ['Atualizado', dt.atualizado]].filter(([, v]) => v).map(([k2, v]) => `<div><dt>${k2}</dt><dd>${esc(v)}</dd></div>`).join('')}
+        ${dt.repositorio ? `<div><dt>GitHub</dt><dd><a href="${esc(dt.repositorio)}" target="_blank" rel="noopener">${esc(dt.repositorio)}</a></dd></div>` : ''}</dl>
+        ${dt.clone ? F.cmd(dt.clone) : ''}`)}
+      ${F.linksFinais(p.acao.filter((a) => a.tipo === 'link' && F.ehGithub(a)))}`;
+  }
+  const acoes = primeira ? `${fechado ? '' : `<button class="btn acao" data-copiar="#pp-${esc(p.slug)}">${ic('copy')}${esc(p.primeiro_passo.rotulo)}</button>`}${p.acao.filter((a) => a.tipo === 'link' && !F.ehGithub(a)).map((a) => F.botaoAcao(a)).join('')}${F.botaoCopiarLink()}` : F.botaoCopiarLink();
   return {
     titulo: `${s.titulo} · ${p.titulo}`,
     html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite('projeto', p.slug, fechado)}
-      ${F.capa({ voltarHTML: F.voltar(mapa, `${p.titulo} · etapa ${k + 1} de ${p.passos.length}`), titulo: s.titulo, objetivo: '',
-        meta: [etapaFeita(`projeto:${p.slug}`, s.n) ? F.metaItem('circle-check', 'Etapa feita') : ''], acoes: F.botaoCopiarLink() })}
-      ${F.bloco('passo_a_passo', fechado ? F.porta(fechado) : corpo, 'O que fazer')}
+      ${F.capa({ voltarHTML: F.voltar(mapa, `${p.titulo} · etapa ${k + 1} de ${p.passos.length}`), titulo: s.titulo, objetivo: primeira ? p.o_que_faz : '',
+        meta: [etapaFeita(`projeto:${p.slug}`, s.n) ? F.metaItem('circle-check', 'Etapa feita') : ''], acoes })}
+      ${apresentacao}
+      ${F.bloco('passo_a_passo', fechado ? F.porta(fechado) : corpo, primeira ? 'Etapa 1: o que fazer' : 'O que fazer')}
+      ${fim}
       ${navEtapas({ grupo: `projeto:${p.slug}`, n: s.n, mapa, fechado,
         ant: ant && { href: `${mapa}/${ant.n}`, rotulo: `Etapa ${k}` }, seg: seg && { href: `${mapa}/${seg.n}`, rotulo: `Etapa ${k + 2}` } })}
+      ${primeira ? '' : F.aviso()}
     </div></div>`,
     montar: (el) => ligarEtapas(el),
   };
@@ -205,7 +224,7 @@ export async function biblioteca() {
         href: x.href || `#/biblioteca/${x.slug}`, capa: x.midia, capa640: x.midia_640, titulo: x.nome_curto || x.nome, linha: x.o_que_e,
         meta: [F.metaItem('layout-grid', x.categoria)], pe: 'Ver', salvar: { tipo: 'ferramenta', ref: x.slug } })}</div>`).join('')}</div>${nada()}
       <nav class="paginas" id="paginas" aria-label="Páginas"></nav>`,
-    montar: (el) => { ligarFiltros(el, 'grupo', 10); $('#busca', el)?.dispatchEvent(new Event('input')); },
+    montar: (el) => ligarFiltros(el, 'grupo', 10),
   };
 }
 
