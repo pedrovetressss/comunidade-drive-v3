@@ -32,7 +32,7 @@ As regras do dono valem acima deste arquivo: `../08-revisao-v3/CORRECOES-DO-PEDR
 - **Publicar a IA:**
   - `ia_deploy.py segredos` grava os secrets; `ia_deploy.py funcao` publica o drive-on e regenera o catálogo da persona.
 - **Publicar o site:**
-  1. Rode `versao.py`, que troca o `?v=`.
+  1. Rode `versao.py`, que troca o `?v=` e gera os `.min.css` (o site carrega o minificado; edite sempre o `.css` normal).
   2. Rode `chaves_busca.py`. Ele tem de dar 0.
   3. `gh auth switch -u pedrovetressss`.
   4. Faça commit e push, e espere o Pages mostrar `built`.
