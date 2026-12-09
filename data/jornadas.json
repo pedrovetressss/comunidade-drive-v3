@@ -601,8 +601,8 @@
      "missoes": [
       {
        "id": "carrosseis-1-1",
-       "titulo": "Descubra o que bombou no seu tema no último mês",
-       "resultado": "a lista do que mais bombou no seu tema, com links e números (Last30Days)",
+       "titulo": "Copie o que já viralizou no seu nicho",
+       "resultado": "A IA acha os posts mais virais no seu nicho e transforma em carrossel.",
        "problema": "postar sem saber o que o público quer",
        "fonte": "last30days-skill (#247 TREND RESEARCH)",
        "conteudo": {

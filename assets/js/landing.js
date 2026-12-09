@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612082146';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612082146';
-import * as D from './dados.js?v=202612082146';
+import { MARCA, logoImg } from './marca.js?v=202612082211';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612082211';
+import * as D from './dados.js?v=202612082211';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -29,7 +29,7 @@ async function montar() {
   $('#lp-dentro').innerHTML = [
     ['app/#/cadastro', 'assets/midia/capas/telas/inicio-jarvis.webp', 'Crie seu JARVIS', 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO.', 'jarvis', '#/jornada/jarvis/1'],
     ['app/#/cadastro', capaProj?.capa, 'Crie sua página de vendas', 'Responda 5 perguntas e a IA monta a página do seu negócio, pronta para pôr no ar.', '', '#/ia/pagina'],
-    ['app/#/cadastro', 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', 'Aprenda a gerar carrosséis automáticos com IA', 'Imagina um time de IA que monta toda manhã seus carrosséis virais de forma automática, você só configura e aprova.', '', '#/jornada/carrosseis/1'],
+    ['app/#/cadastro', 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', 'Aprenda a gerar carrosséis automáticos com IA', 'Imagina um time de IA que monta toda manhã seus carrosséis virais de forma automática, você só configura e aprova.', '', '#/ia/carrossel'],
     ['app/#/cadastro', video?.capa, video?.titulo, video?.subtitulo, '', '#/jornada/video-e-motion/1'],
     ['#jornadas', capaDe(jornadas, 'atendimento-whatsapp'), 'Jornadas', 'Vender mais, atender no automático ou criar seu app, com o prompt de cada missão.'],
     ['#projetos', 'assets/midia/capas/telas/lp-projetos.webp', 'Projetos prontos', 'Aprenda a criar sistemas com IA e fature vendendo para clínicas e pequenos negócios.'],

@@ -1,6 +1,6 @@
 // Criadores: pedido do Pedro (08/12) "crie uma aba 'Criadores' e nela coloque um aviso 'EM BREVE' com atmosfera misteriosa que gere curiosidade".
 // O que vai ser (Pedro, 08/12): "uma area onde experts vao ensinar mais coisas, como vender, fazer call de vendas, gravar conteudo etc, aulas gravadas praticamente". Hoje só o aviso: sem lista, sem formulário. Os cards atrás da névoa são silhuetas vazias, nada é revelado.
-import { ic } from '../ui.js?v=202612082146';
+import { ic } from '../ui.js?v=202612082211';
 
 export async function criadores() {
   const vulto = (n) => `<span class="cri-vulto" style="--i:${n}" aria-hidden="true"></span>`;

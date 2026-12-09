@@ -1,9 +1,9 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612082146';
-import { md } from '../markdown.js?v=202612082146';
-import * as C from '../conta.js?v=202612082146';
-import * as D from '../dados.js?v=202612082146';
-import { celebrar, render } from '../app.js?v=202612082146';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612082211';
+import { md } from '../markdown.js?v=202612082211';
+import * as C from '../conta.js?v=202612082211';
+import * as D from '../dados.js?v=202612082211';
+import { celebrar, render } from '../app.js?v=202612082211';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -168,11 +168,11 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612082146').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612082211').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
   const hoje = new Date().toDateString();
   if (C.lembrado('sinal-limite') === hoje) return;
   C.lembrar('sinal-limite', hoje);
-  setTimeout(() => import('../sinal.js?v=202612082146').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612082211').then((m) => m.mostrarSinal('limite')), 600);
 }
 export function porta(estado) {
   return estado === 'pro'
@@ -217,7 +217,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612082146').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612082211').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }
