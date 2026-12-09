@@ -363,7 +363,7 @@
    "cenario": "Antes: você procura negócio no Maps, copia telefone para planilha e manda a mesma mensagem para todos. Depois: a lista sai pronta, cada negócio recebe uma prévia de site e você vê quem abriu.",
    "negocio": {
     "id": "prospeccao-servico",
-    "nome": "Prospecção como serviço",
+    "nome": "Marque reuniões de venda para outras empresas",
     "link": "#/negocios/prospeccao-servico"
    },
    "quem_usa": [
@@ -569,7 +569,7 @@
    "cenario": "Antes: horas por dia caçando promoção, trocando link à mão e postando grupo por grupo. Depois: as ofertas chegam, o link já sai com a sua tag e os posts saem no horário que você marcou.",
    "negocio": {
     "id": "grupo-de-ofertas",
-    "nome": "Grupo de ofertas com afiliado",
+    "nome": "Ganhe comissão com um grupo de ofertas",
     "link": "#/negocios/grupo-de-ofertas"
    },
    "quem_usa": [
@@ -678,7 +678,7 @@
    "cenario": "Antes: marketing, proposta e números do mês dependem de você sentar e fazer. Depois: os agentes deixam tudo pronto numa tela de decisões e você só aprova ou pede ajuste.",
    "negocio": {
     "id": "automacao-empresas",
-    "nome": "Automação para empresas",
+    "nome": "Automatize a tarefa que mais toma tempo das empresas",
     "link": "#/negocios/automacao-empresas"
    },
    "quem_usa": [
@@ -792,11 +792,11 @@
    "slug": "skill-prospeccao",
    "titulo": "IA que prospecta clientes por você",
    "o_que_faz": "Ensina o seu agente a prospectar por WhatsApp, LinkedIn, e-mail e Direct: pesquisa o cliente, escreve a primeira mensagem sem empurrar venda, responde objeção e faz follow-up, parando no primeiro \"não\".",
-   "ganho": "Prospecção diária que você só aprova. Liga ao modelo Prospecção como serviço.",
+   "ganho": "Prospecção diária que você só aprova. Liga ao negócio \"Marque reuniões de venda para outras empresas\".",
    "cenario": "Antes: prospecção parada porque não dá tempo, ou mensagem genérica que vira spam. Depois: o agente pesquisa cada cliente, escreve a primeira mensagem e o follow-up, e você só aprova.",
    "negocio": {
     "id": "prospeccao-servico",
-    "nome": "Prospecção como serviço",
+    "nome": "Marque reuniões de venda para outras empresas",
     "link": "#/negocios/prospeccao-servico"
    },
    "quem_usa": [
@@ -1089,7 +1089,7 @@
    "cenario": "Antes: o site sai com gradiente roxo e três cards iguais, e o cliente percebe que foi feito por IA. Depois: a página tem identidade própria e um DESIGN.md que mantém tudo igual nas próximas telas.",
    "negocio": {
     "id": "freelancer-claude-code",
-    "nome": "Freelancer de Claude Code",
+    "nome": "Crie sistemas e automações sob encomenda com o Claude Code",
     "link": "#/negocios/freelancer-claude-code"
    },
    "quem_usa": [

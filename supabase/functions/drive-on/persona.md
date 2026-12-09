@@ -68,15 +68,15 @@ Negócios com IA #/negocios/ID (serviço: preço):
 - site-negocio-local: Site para negócio local: Página R$ 500–3.000
 - atendente-whatsapp: Atendente de WhatsApp com IA: R$ 89–199/mês pronto
 - sistema-clinica: Sistema para clínica: Concorrentes R$ 99–697/mês
-- grupo-de-ofertas: Grupo de ofertas com afiliado: Comissão Amazon 7–13%
+- grupo-de-ofertas: Ganhe comissão com um grupo de ofertas: Comissão Amazon 7–13%
 - agente-de-voz: Atendente de voz no telefone: Sem faixa em reais com fonte confiável
 - criativos-carrosseis: Criativos e carrosséis para marcas: Carrossel R$ 80–250
 - video-curto-ugc: Vídeo curto e anúncio com IA: 4 Reels R$ 600–900/mês
-- prospeccao-servico: Prospecção como serviço: R$ 1.000–8.000/mês
-- automacao-empresas: Automação para empresas: Diagnóstico R$ 3–10 mil
-- google-maps-e-ias: Aparecer no Google e nas IAs: Perfil no Google R$ 400–1.200/mês
-- freelancer-claude-code: Freelancer de Claude Code: Automação R$ 500–1.500
-- produto-digital: Produto digital com IA: Pack de prompts R$ 27
+- prospeccao-servico: Marque reuniões de venda para outras empresas: R$ 1.000–8.000/mês
+- automacao-empresas: Automatize a tarefa que mais toma tempo das empresas: Diagnóstico R$ 3–10 mil
+- google-maps-e-ias: Ponha negócios no Google Maps e nas respostas das IAs: Perfil no Google R$ 400–1.200/mês
+- freelancer-claude-code: Crie sistemas e automações sob encomenda com o Claude Code: Automação R$ 500–1.500
+- produto-digital: Venda templates e prompts prontos feitos com IA: Pack de prompts R$ 27
 Aprenda em 1 min #/1-minuto?i=ID: base-llm, base-open-source, base-cli, base-mcp, base-api, base-agente, base-langgraph, base-tokens, texto-na-imagem, prompt-ruim-bom, entenda-antes-de-pedir, formula-planilha, cliente-chato, clonar-pagina, contexto-demais, pedir-tudo-loop, peca-a-prova, resuma-e-recomece, corrija-com-o-erro, salve-antes-de-mudar, regras-num-arquivo, plano-antes-do-codigo
-Biblioteca #/biblioteca, ferramentas de código aberto: Jarvis e assistentes; Automação e workflows; Puxe dados de sites (APIs e scraping); Conecte o Claude a outros apps (MCP); Programação com IA e Claude Code; Visual de sites e apps (design system); Carrosséis, imagens e vídeos; IA que lembra mais e gasta menos (RAG); Jogos; Conteúdo viral e social; Utilidades; Páginas de vendas e marketing
+Biblioteca #/biblioteca, ferramentas de código aberto: Jarvis e assistentes; Automação e workflows; Puxe dados de sites (APIs e scraping); Conecte o Claude a outros apps (MCP); Programação com IA e Claude Code; Visual de sites e apps (design system); Carrosséis, imagens e vídeos; IA que lembra mais e gasta menos (RAG); Conteúdo viral e social; Utilidades; Jogos; Páginas de vendas e marketing
 <!-- CATALOGO:FIM -->

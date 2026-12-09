@@ -1240,7 +1240,8 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .ia-chat:not(.vazio) .ia-topo { position: sticky; top: 0; z-index: 4; background: linear-gradient(var(--fundo) 78%, transparent); }
 .ia-chat.vazio .ia-esfera { width: min(100%, 620px); height: clamp(260px, 44vh, 460px); }
 .ia-chat.vazio .ia-topo { background: radial-gradient(closest-side, color-mix(in srgb, var(--drive-roxo) 55%, transparent), transparent); }
-.ia-chat:not(.vazio) .ia-sugestoes { display: none; }
+.ia-chat:not(.vazio) .ia-sugestoes, .ia-chat:not(.vazio) .ia-sub { display: none; }
+.ia-sub { margin: 0; max-width: 46ch; text-align: center; color: var(--texto-2); }
 /* Sugestões: uma linha só, rola de lado no celular */
 .ia-sugestoes { display: flex; gap: 8px; justify-content: safe center; overflow-x: auto; scrollbar-width: none; width: 100%; max-width: 680px; justify-self: center; }
 .ia-sugestoes::-webkit-scrollbar { display: none; }

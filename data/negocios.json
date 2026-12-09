@@ -203,7 +203,7 @@
   {
    "id": "grupo-de-ofertas",
    "ordem": 4,
-   "nome": "Grupo de ofertas com afiliado",
+   "nome": "Ganhe comissão com um grupo de ofertas",
    "linha": "Um robô garimpa ofertas, põe seu link e posta no grupo. Você ganha por venda.",
    "capa": "assets/midia/capas/negocios/grupo-de-ofertas.webp",
    "tipos": [
@@ -407,7 +407,7 @@
   {
    "id": "prospeccao-servico",
    "ordem": 8,
-   "nome": "Prospecção como serviço",
+   "nome": "Marque reuniões de venda para outras empresas",
    "linha": "Marque reuniões para empresas que vendem caro e cobre de R$ 300 a R$ 1.200 por reunião.",
    "capa": "assets/midia/capas/negocios/prospeccao-servico.webp",
    "tipos": [
@@ -451,7 +451,7 @@
   {
    "id": "automacao-empresas",
    "ordem": 9,
-   "nome": "Automação para empresas",
+   "nome": "Automatize a tarefa que mais toma tempo das empresas",
    "linha": "Ache a tarefa que mais toma tempo da empresa e faça a IA cuidar dela.",
    "capa": "assets/midia/capas/negocios/automacao-empresas.webp",
    "tipos": [
@@ -513,7 +513,7 @@
   {
    "id": "google-maps-e-ias",
    "ordem": 10,
-   "nome": "Aparecer no Google e nas IAs",
+   "nome": "Ponha negócios no Google Maps e nas respostas das IAs",
    "linha": "Arrume o perfil no Google e o site para o negócio aparecer no Maps e nas IAs.",
    "capa": "assets/midia/capas/negocios/google-maps-e-ias.webp",
    "tipos": [
@@ -569,7 +569,7 @@
   {
    "id": "freelancer-claude-code",
    "ordem": 11,
-   "nome": "Freelancer de Claude Code",
+   "nome": "Crie sistemas e automações sob encomenda com o Claude Code",
    "linha": "Entregue sistemas e automações prontos, feitos com o Claude Code. Hora de R$ 100 a R$ 200.",
    "capa": "assets/midia/capas/negocios/freelancer-claude-code.webp",
    "tipos": [
@@ -626,7 +626,7 @@
   {
    "id": "produto-digital",
    "ordem": 12,
-   "nome": "Produto digital com IA",
+   "nome": "Venda templates e prompts prontos feitos com IA",
    "linha": "Empacote algo que você já usa, como um template ou um prompt, e venda pronto.",
    "capa": "assets/midia/capas/negocios/produto-digital.webp",
    "tipos": [
