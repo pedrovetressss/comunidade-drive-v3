@@ -1,8 +1,8 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612082351';
-import * as C from '../conta.js?v=202612082351';
-import * as D from '../dados.js?v=202612082351';
-import * as F from './forbia.js?v=202612082351';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612090006';
+import * as C from '../conta.js?v=202612090006';
+import * as D from '../dados.js?v=202612090006';
+import * as F from './forbia.js?v=202612090006';
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
 
