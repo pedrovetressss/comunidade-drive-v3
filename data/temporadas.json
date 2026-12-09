@@ -27,9 +27,9 @@
     "texto": "todas as missões abertas"
    },
    {
-    "id": "pacote",
-    "titulo": "O pacote da temporada",
-    "texto": "todos os prompts e comandos da jornada num arquivo"
+    "id": "metodo",
+    "titulo": "O método da temporada",
+    "texto": "como vender o tema do mês como serviço: o que oferecer, para quem, quanto cobrar e o primeiro cliente"
    }
   ]
  },
@@ -40,7 +40,66 @@
    "jornada": "video-e-motion",
    "inicio": "2026-12-08",
    "fim": "2027-01-07",
-   "fonte": "17 salvos do X desde meados de novembro (escolha do Pedro em 08/12)"
+   "fonte": "17 salvos do X desde meados de novembro (escolha do Pedro em 08/12)",
+   "metodo": {
+    "titulo": "Venda vídeos animados com IA para empresas",
+    "linha": "O que oferecer, para quem, quanto cobrar e como fechar o primeiro cliente com as animações que você aprende nesta temporada.",
+    "negocio": "video-curto-ugc",
+    "oferta": "Um pacote mensal de 4 vídeos curtos animados, em pé (9:16), com a logo e o produto do cliente, para Reels e anúncios.",
+    "quem_paga": "E-commerce, infoprodutores, lojas locais e marcas que anunciam no Instagram e no TikTok e não têm quem faça vídeo.",
+    "precos": [
+     {
+      "texto": "Edição de Reels em pacote: 4 vídeos R$ 600–900; 8 vídeos R$ 1.200–2.000.",
+      "fonte": "Clapbase",
+      "data": "27/09/2026",
+      "url": "https://clapbase.com.br/blog/quanto-cobrar-por-edicao-de-video/"
+     },
+     {
+      "texto": "Edição com motion graphics e efeitos: R$ 600–2.000 por vídeo.",
+      "fonte": "Freela Sem Crise",
+      "data": "2026",
+      "url": "https://www.freelasemcrise.com.br/quanto-cobrar/edicao-video"
+     },
+     {
+      "texto": "Vinheta de abertura e encerramento: R$ 300–3.000 por projeto.",
+      "fonte": "Freela Sem Crise",
+      "data": "2026",
+      "url": "https://www.freelasemcrise.com.br/quanto-cobrar/motion-abertura-video"
+     }
+    ],
+    "passos": [
+     {
+      "titulo": "Faça 3 amostras com a marca de um cliente real",
+      "texto": "Escolha uma loja ou marca do seu nicho que posta pouco vídeo. Faça 3 animações curtas com a logo e o produto dela usando as missões da temporada: o loop animado, o mascote 3D e o vídeo explicativo.",
+      "link": {
+       "href": "#/jornada/video-e-motion",
+       "rotulo": "Abrir as missões da temporada"
+      }
+     },
+     {
+      "titulo": "Monte o pacote e o preço",
+      "texto": "Comece pelo pacote de 4 vídeos por mês, na faixa de R$ 600–900 (o que se cobra por 4 Reels editados). Vinheta com a logo pode entrar como extra. Se o cliente quiser usar o vídeo em anúncio pago, combine por escrito: isso muda o preço."
+     },
+     {
+      "titulo": "Mande a primeira mensagem",
+      "texto": "Cole o prompt no Claude, troque os colchetes e mande a mensagem com o link das 3 amostras.",
+      "prompt": "Escreva uma mensagem curta de Instagram ou WhatsApp para o dono da [marca], que vende [produto]. Diga que eu fiz 3 vídeos animados com a marca dele (link: [link das amostras]) e ofereça um teste pago de 3 vídeos por R$ [valor]. Termine com uma pergunta simples. Até 4 linhas, sem emoji e sem exagero."
+     },
+     {
+      "titulo": "Feche com um teste pago",
+      "texto": "Ofereça o teste de 3 vídeos. Se aprovar, feche o primeiro mês com o número de vídeos, o dia de entrega e quantas rodadas de ajuste estão no preço, tudo por escrito."
+     },
+     {
+      "titulo": "Use o resultado para o próximo cliente",
+      "texto": "Se a marca anunciar com o seu vídeo, peça o resultado do anúncio. Ele vira a sua prova para os próximos clientes."
+     }
+    ],
+    "cuidados": [
+     "Avatar ou \"cliente\" feito por IA não pode se passar por depoimento real.",
+     "Combine se o cliente pode usar o vídeo em anúncio pago: isso muda o preço.",
+     "Combine quantas rodadas de ajuste estão no preço."
+    ]
+   }
   },
   {
    "id": "2027-01",
@@ -48,7 +107,10 @@
    "jornada": "venda-sites-locais",
    "inicio": "2027-01-08",
    "fim": "2027-02-07",
-   "fonte": "10 salvos do X desde 2026-11-08 (aprovada pelo Pedro)"
+   "fonte": "10 salvos do X desde 2026-11-08 (aprovada pelo Pedro)",
+   "metodo": {
+    "negocio": "site-negocio-local"
+   }
   }
  ]
 }

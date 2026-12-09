@@ -1,10 +1,10 @@
 // Jornada: a lista, a página da jornada (com as ilhas) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612090546';
-import * as C from '../conta.js?v=202612090546';
-import * as D from '../dados.js?v=202612090546';
-import * as F from './forbia.js?v=202612090546';
-import { cssDaTela } from '../ui.js?v=202612090546';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612090619';
+import * as C from '../conta.js?v=202612090619';
+import * as D from '../dados.js?v=202612090619';
+import * as F from './forbia.js?v=202612090619';
+import { cssDaTela } from '../ui.js?v=202612090619';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -51,18 +51,17 @@ async function linhaCertificado(j) {
 export async function lista() {
   const { jornadas: js } = await D.jornadas();
   const meu = C.E.perfil?.trilha_recomendada && C.E.perfil.trilha_recomendada !== 'jarvis' ? C.E.perfil.trilha_recomendada : null;
-  const comece = js.find((x) => x.id === 'jarvis');
   const zero = js.find((x) => x.id === 'claude-do-zero');
   const eng = js.find((x) => x.curso);
   // Ajustes 3 (Parte 2): se a pessoa já está na jornada do quiz (começou ou o quiz a mandou para a 1ª missão dela), ela é o destaque
   const minha = meu && js.find((x) => x.id === meu);
   const naMinha = minha && feitasDe(minha) < totalDe(minha)
     && (feitasDe(minha) > 0 || String(C.E.perfil?.quiz_v3?.primeiro_passo?.href || '').startsWith(`#/jornada/${meu}/`));
-  // "Sua jornada": a do quiz; enquanto o JARVIS não acabou, ele vem antes; quem nunca usou IA começa pelo Do zero
-  const destaque = vemDoZero(js) || (naMinha ? minha : null) || (feitasDe(comece) < totalDe(comece) || !minha ? comece : minha);
-  const primeiro = destaque.id === 'jarvis' || destaque.id === 'claude-do-zero';
-  const feitas = feitasDe(destaque);
-  const total = totalDe(destaque);
+  // "Sua jornada": a do quiz, enquanto está em andamento; quem nunca usou IA começa pelo Do zero. O JARVIS não entra
+  // aqui: ele já é o primeiro card do Início
+  const destaque = vemDoZero(js) || (naMinha ? minha : null);
+  const feitas = destaque ? feitasDe(destaque) : 0;
+  const total = destaque ? totalDe(destaque) : 0;
   const outras = js.filter((x) => x !== destaque && !x.curso && x.id !== 'jarvis' && x.id !== 'claude-do-zero');
   const cardJornada = (x) => F.card({ href: `#/jornada/${x.id}`, capa: x.capa, capa640: v640(x.capa), titulo: x.titulo, linha: x.subtitulo,
     meta: [F.metaItem('list-checks', `${totalDe(x)} missões`)],
@@ -71,20 +70,20 @@ export async function lista() {
   const faixaZero = zero && destaque !== zero && feitasDe(zero) < totalDe(zero) ? `<a class="card faixa-zero" href="#/jornada/claude-do-zero">${ic('footprints', 'g')}
       <span><b>Nunca usou IA? Comece pelo ${esc(zero.titulo)}</b><small>${totalDe(zero)} missões.</small></span>${ic('chevron-right')}</a>` : '';
   const fe = eng && feitasDe(eng);
-  const temporada = await (await import('./temporada.js?v=202612090546')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612090619')).blocoTemporada();
   return {
     titulo: 'Jornada',
     html: `<header class="cab"><h1>Jornada</h1><p>Cada missão termina com o resultado pronto.</p></header>
     ${temporada}
-    <section class="secao"><div class="salvavel"><div class="card largo">
+    ${destaque ? `<section class="secao"><div class="salvavel"><div class="card largo">
       <div class="midia">${img(destaque.capa, v640(destaque.capa), destaque.titulo, { eager: true })}</div>
-      <div class="largo-corpo"><span class="rotulo">${primeiro ? 'Primeiro passo' : 'Sua jornada'}</span>
+      <div class="largo-corpo"><span class="rotulo">${destaque.id === 'claude-do-zero' ? 'Primeiro passo' : 'Sua jornada'}</span>
         <h2>${esc(destaque.titulo)}</h2><p class="mudo">${esc(destaque.subtitulo)}</p>
         <p class="fraco">${feitas} de ${total} missões</p>${F.barra(feitas, total)}
         <div class="acoes"><a class="btn acao" href="#/jornada/${destaque.id}">${feitas ? 'Continuar' : 'Começar'}${ic('arrow-right')}</a>${F.estrelas('estrelas-largo')}</div></div></div>
-        ${F.botaoSalvar({ tipo: 'jornada', ref: destaque.id, titulo: destaque.titulo, href: `#/jornada/${destaque.id}` })}</div>${faixaZero}</section>
-    <section class="secao"><h2>${primeiro ? 'Depois, escolha o seu objetivo' : 'As outras jornadas'}</h2>
-      <div class="grade">${(destaque.id === 'jarvis' ? outras : [comece, ...outras]).map(cardJornada).join('')}</div></section>
+        ${F.botaoSalvar({ tipo: 'jornada', ref: destaque.id, titulo: destaque.titulo, href: `#/jornada/${destaque.id}` })}</div>${faixaZero}</section>` : faixaZero ? `<section class="secao">${faixaZero}</section>` : ''}
+    <section class="secao"><h2>${destaque ? 'As outras jornadas' : 'Escolha o seu objetivo'}</h2>
+      <div class="grade">${outras.map(cardJornada).join('')}</div></section>
     ${eng ? `<section class="secao">${F.salvavel(`<a class="card largo" href="#/jornada/${eng.id}">
       <div class="midia">${img(eng.capa, v640(eng.capa), eng.titulo)}</div>
       <div class="largo-corpo com-carimbo">${selo('Com certificado', 'carimbo')}<h2>${esc(eng.titulo)}</h2><p class="mudo">${esc(eng.subtitulo)}</p>
@@ -110,7 +109,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612090546').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612090619').then((m) => m.mostrarBau(b.dataset.bau));
 });
 export function desenhoIlhas(j) {
   const N = j.ilhas.length;

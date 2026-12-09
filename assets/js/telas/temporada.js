@@ -1,13 +1,12 @@
 // Temporada (parte 3.3, lote 6; planta 1.3): a jornada do mês, com o assunto de IA do momento, e a barra de prêmios grátis e Pro.
 // Também os prêmios da sequência (3, 7 e 30 dias). O servidor confere e entrega cada prêmio (schema-v3-temporada.sql);
 // a tela só mostra quanto falta e o botão de resgatar.
-import { MARCA } from '../marca.js?v=202612090546';
-import { esc, ic, img, toast } from '../ui.js?v=202612090546';
-import * as C from '../conta.js?v=202612090546';
-import * as D from '../dados.js?v=202612090546';
-import * as F from './forbia.js?v=202612090546';
-import { render } from '../app.js?v=202612090546';
-import { cssDaTela } from '../ui.js?v=202612090546';
+import { esc, ic, img, toast } from '../ui.js?v=202612090619';
+import * as C from '../conta.js?v=202612090619';
+import * as D from '../dados.js?v=202612090619';
+import * as F from './forbia.js?v=202612090619';
+import { render } from '../app.js?v=202612090619';
+import { cssDaTela } from '../ui.js?v=202612090619';
 await cssDaTela(import.meta.url);
 
 const hojeBR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
@@ -47,10 +46,11 @@ function botao(premio, rotulo, extra = '') {
 
 // O passe da temporada: a capa com o número e a contagem, a barra de missões em segmentos e as duas trilhas de
 // prêmios (grátis e Pro) em blocos, cada um ganho, o próximo ou trancado. Os prêmios e o resgate são os mesmos de sempre.
-const premioBloco = ({ estado, icone, titulo, texto, meta, acao }) => `<li class="passe-premio ${estado}">
+const premioBloco = ({ estado, icone, titulo, texto, meta, acao, prog }) => `<li class="passe-premio ${estado}">
     <span class="pp-meta">${meta}</span>
     <span class="pp-ic">${ic(estado === 'ganho' ? 'check' : estado === 'trancado' ? 'lock' : icone)}</span>
-    <b>${esc(titulo)}</b><small>${texto}</small>${acao || ''}</li>`;
+    <b>${esc(titulo)}</b><small>${texto}</small>${acao || ''}
+    ${prog ? `<span class="pp-prog"><span class="pp-barra"><i style="width:${Math.min(100, Math.round((prog[0] / prog[1]) * 100))}%"></i></span><small>${Math.min(prog[0], prog[1])}/${prog[1]}</small></span>` : ''}</li>`;
 
 export async function blocoTemporada() {
   const t = await temporadaAtual();
@@ -63,23 +63,29 @@ export async function blocoTemporada() {
   const mes = new Date(`${t.inicio}T12:00:00`).toLocaleDateString('pt-BR', { month: 'long' });
   // o próximo prêmio grátis ainda não ganho fica aceso ("o próximo")
   const fases = [
-    { ok: p.feitas >= g.ia.meta, icone: 'sparkles', titulo: g.ia.titulo, meta: `${g.ia.meta} missões`,
+    { ok: p.feitas >= g.ia.meta, icone: 'sparkles', titulo: g.ia.titulo, meta: `${g.ia.meta} missões`, prog: [p.feitas, g.ia.meta],
       texto: p.feitas >= g.ia.meta ? `${esc(g.ia.texto)} · já vale hoje` : `${esc(g.ia.texto)} · ${falta(g.ia.meta - p.feitas, 'missão', 'missões')}` },
-    { ok: p.ilhaOk, icone: 'zap', titulo: g.pro.titulo, meta: 'ilha grátis',
+    { ok: p.ilhaOk, icone: 'zap', titulo: g.pro.titulo, meta: 'ilha grátis', prog: [p.feitasGratis, p.nGratis],
       texto: `ao conquistar a ilha ${esc(p.ilhasGratis)}${p.ilhaOk ? '' : ` · ${falta(p.nGratis - p.feitasGratis, 'missão', 'missões')}`}`,
       acao: p.ilhaOk ? botao(`pro:temporada:${t.id}`, 'Resgatar') : '' },
-    { ok: p.feitas >= g.bau.meta, icone: 'gift', titulo: g.bau.titulo, meta: `${g.bau.meta} missões`,
+    { ok: p.feitas >= g.bau.meta, icone: 'gift', titulo: g.bau.titulo, meta: `${g.bau.meta} missões`, prog: [p.feitas, g.bau.meta],
       texto: p.feitas >= g.bau.meta ? esc(g.bau.texto) : `${esc(g.bau.texto)} · ${falta(g.bau.meta - p.feitas, 'missão', 'missões')}`,
       acao: p.feitas >= g.bau.meta ? botao(`bau:temporada:${t.id}`, 'Abrir o baú', ` data-jornada="${esc(j.id)}"`) : '' },
   ];
   const prox = fases.findIndex((f) => !f.ok);
-  const gratis = C.pro() ? '' : `<div class="passe-linha gratis"><span class="passe-rot">Grátis</span>
+  const M = 'assets/midia/temporada/';
+  const gratis = C.pro() ? '' : `<div class="passe-linha gratis"><div class="passe-rot com-arte">${img(`${M}bau-gratis.webp`, `${M}bau-gratis-640.webp`, '')}<span><b>Prêmios das missões</b><small>Grátis: faça as missões e ganhe</small></span></div>
       <ol>${fases.map((f, k) => premioBloco({ ...f, estado: f.ok ? 'ganho' : k === prox ? 'proximo' : 'aberto' })).join('')}</ol></div>`;
-  const pro = `<div class="passe-linha pro"><span class="passe-rot">${ic('zap', 'p')}Passe Pro</span>
+  // O Passe Pro: a arte do passe, o que ele libera e o método do mês (destaque, com a própria arte)
+  const pro = `<div class="passe-linha pro"><div class="passe-rot com-arte">${img(`${M}passe-pro.webp`, `${M}passe-pro-640.webp`, '')}
+      <span><b>Passe Pro</b><small>${C.pro() ? 'Ativo: tudo da temporada aberto' : 'Vem em qualquer plano Pro'}</small></span>
+      ${C.pro() ? '' : `<a class="btn acao passe-cta" href="#/planos">${ic('lock-open')}Liberar o Passe Pro</a>`}</div>
       <ol>${premioBloco({ estado: C.pro() ? 'ganho' : 'trancado', icone: 'map', titulo: pr.ilhas.titulo, texto: esc(pr.ilhas.texto), meta: 'Pro' })}
-      ${premioBloco({ estado: C.pro() ? 'ganho' : 'trancado', icone: 'package', titulo: pr.pacote.titulo, texto: esc(pr.pacote.texto), meta: 'Pro',
-        acao: C.pro() ? `<button class="btn pequeno" data-pacote-temporada="${esc(j.id)}">${ic('download')}Baixar</button>` : '' })}</ol>
-      ${C.pro() ? '' : `<a class="btn acao passe-cta" href="#/planos">${ic('lock-open')}Liberar o Passe Pro</a>`}</div>`;
+      <li class="passe-premio destaque ${C.pro() ? 'ganho' : 'trancado'}">
+        <span class="pp-arte">${img(`${M}metodo.webp`, `${M}metodo-640.webp`, '')}</span>
+        <span class="pp-meta">Pro · muda todo mês</span>
+        <b>${esc(t.metodo?.titulo || pr.metodo.titulo)}</b><small>${esc(pr.metodo.texto)}</small>
+        ${C.pro() ? `<a class="btn pequeno" href="#/temporada/metodo">${ic('arrow-right')}Abrir o método</a>` : `<span class="pp-tranca">${ic('lock', 'p')}Abre no Pro</span>`}</li></ol></div>`;
   const segs = p.ms.map((m) => `<i${C.feito('missao', m.id) ? ' class="ok"' : ''}></i>`).join('');
   return `<section class="secao temporada passe">
     <div class="passe-hero">
@@ -107,37 +113,12 @@ export function premiosSequencia(conq) {
   }).join('')}</ol></div>`;
 }
 
-// Pacote da temporada (Pro): os prompts e comandos da jornada num arquivo, montado no navegador com os mesmos dados da tela
-async function baixarPacote(jornadaId) {
-  const j = await D.jornada(jornadaId);
-  const L = [`# ${j.titulo} · pacote da temporada · ${MARCA.nome}`, '', 'Troque o que está entre colchetes pelos seus dados antes de colar.', ''];
-  for (const i of j.ilhas) {
-    L.push(`## ${i.titulo}`, '');
-    for (const m of i.missoes) {
-      L.push(`### Missão ${m.numero}: ${m.titulo}`, '', `Resultado: ${m.resultado}.`, '');
-      (m.conteudo?.passos || []).forEach((p, k) => {
-        L.push(`${k + 1}. ${p.texto}`, '');
-        if (p.comando) L.push('```bash', p.comando, '```', '');
-        if (p.prompt) L.push('```', p.prompt, '```', '');
-      });
-    }
-  }
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([L.join('\n')], { type: 'text/markdown;charset=utf-8' }));
-  a.download = `temporada-${j.id}.md`;
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  toast('Pacote da temporada baixado.', 'download');
-}
-
 document.addEventListener('click', async (e) => {
-  const pk = e.target.closest('[data-pacote-temporada]');
-  if (pk) { if (C.pro()) baixarPacote(pk.dataset.pacoteTemporada); else location.hash = '#/planos'; return; }
   const b = e.target.closest('[data-premio]');
   if (!b) return;
   const premio = b.dataset.premio;
   if (premio.startsWith('bau:')) {
-    const B = await import('./bau.js?v=202612090546');
+    const B = await import('./bau.js?v=202612090619');
     const jornada = b.dataset.jornada || (await F.proximaMissao())?.jornada?.id;
     B.mostrarBauPremio(premio, premio.includes('temporada') ? 'Prêmio da temporada' : 'Prêmio da sequência · 7 dias', jornada);
     return;
@@ -149,3 +130,36 @@ document.addEventListener('click', async (e) => {
     render();
   } catch (erro) { toast(esc(erro.message), 'triangle-alert'); b.disabled = false; }
 });
+
+// O método da temporada (Pro): como vender o tema do mês como serviço. Troca uma vez por mês, junto com a temporada.
+// Sem passos escritos para o mês, o método vem do negócio ligado em Negócios com IA (para quem, preço com fonte, primeiro cliente).
+export async function metodo() {
+  const t = await temporadaAtual();
+  if (!t) return null;
+  const mt = t.metodo || {};
+  const n = mt.negocio ? await D.modeloNegocio(mt.negocio) : null;
+  const titulo = mt.titulo || (n ? `Venda ${n.nome.toLowerCase()}` : t.titulo);
+  const M = 'assets/midia/temporada/';
+  if (!C.pro()) {
+    return { titulo, html: `<div class="pagina"><div class="pagina-corpo">
+      ${F.capa({ voltarHTML: F.voltar('#/jornada', 'Temporada'), titulo, objetivo: mt.linha || (n && n.linha) || '', midia: img(`${M}metodo.webp`, `${M}metodo-640.webp`, titulo, { eager: true }) })}
+      ${F.porta('pro')}</div></div>` };
+  }
+  const precos = mt.precos || n?.preco || [];
+  const passos = mt.passos || (n ? n.primeiro_cliente.map((x, k) => ({ titulo: `Passo ${k + 1}`, texto: x })).concat(n.prompt ? [{ titulo: 'A primeira mensagem', texto: 'Cole no Claude e troque os colchetes.', prompt: n.prompt }] : []) : []);
+  const cuidados = mt.cuidados || n?.cuidados || [];
+  return {
+    titulo,
+    html: `<div class="pagina"><div class="pagina-corpo">
+      ${F.capa({ voltarHTML: F.voltar('#/jornada', `Temporada ${t.n} · método do mês`), titulo, objetivo: mt.linha || n?.linha || '',
+        midia: img(`${M}metodo.webp`, `${M}metodo-640.webp`, titulo, { eager: true }), acoes: F.botaoCopiarLink() })}
+      ${mt.oferta ? F.bloco('oferta', `<p>${esc(mt.oferta)}</p>`, 'O que oferecer') : ''}
+      ${F.bloco('quem', `<p>${esc(mt.quem_paga || n?.quem_paga || '')}</p>`, 'Para quem vender')}
+      ${precos.length ? F.bloco('preco', `<ul class="fontes">${precos.map((f) => `<li>${esc(f.texto)} <span class="fraco">${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.fonte)}</a>` : esc(f.fonte || '')}${f.data ? `, ${esc(f.data)}` : ''}</span></li>`).join('')}</ul>`, 'Quanto cobrar') : ''}
+      ${F.bloco('passo_a_passo', `<ol class="passos">${passos.map((x, k) => `<li class="passo"><span class="passo-n">${k + 1}</span><div class="passo-txt">
+        <h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p>${x.prompt ? F.prompt({ texto: x.prompt, rotulo: 'Prompt para o Claude' }) : ''}
+        ${x.link ? `<p><a class="btn pequeno" href="${esc(x.link.href)}">${esc(x.link.rotulo)}${ic('arrow-right')}</a></p>` : ''}</div></li>`).join('')}</ol>`, 'Do zero ao primeiro cliente')}
+      ${cuidados.length ? F.praticas(cuidados, 'Cuidados') : ''}
+    </div></div>`,
+  };
+}

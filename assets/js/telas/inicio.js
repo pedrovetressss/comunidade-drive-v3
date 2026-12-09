@@ -1,12 +1,12 @@
 // Início: a pergunta do dia, os 4 cards da planta 1.4 (JARVIS, página de vendas,
 // carrosséis automáticos e vídeo), a missão do dia (com a sequência) e o insight do dia.
 // Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612090546';
-import * as C from '../conta.js?v=202612090546';
-import * as D from '../dados.js?v=202612090546';
-import * as F from './forbia.js?v=202612090546';
-import { doDia } from './aprenda.js?v=202612090546';
-import { cssDaTela } from '../ui.js?v=202612090546';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612090619';
+import * as C from '../conta.js?v=202612090619';
+import * as D from '../dados.js?v=202612090619';
+import * as F from './forbia.js?v=202612090619';
+import { doDia } from './aprenda.js?v=202612090619';
+import { cssDaTela } from '../ui.js?v=202612090619';
 await cssDaTela(import.meta.url);
 
 // Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência
@@ -19,7 +19,7 @@ function missaoDoDia(d, nome) {
   return `<a class="card seguir-nivel missao-dia" href="${d.href}">${img(v640(d.jornada.capa), null, '')}
     <span><small class="rotulo">${d.ondeParou ? 'Continue de onde parou' : nome ? `${esc(nome)}, sua missão de hoje` : 'Sua missão de hoje'}</small>
       <b>${esc(d.titulo)}</b><small>${esc(d.jornada.titulo)} · ${esc(d.ilha.titulo)}</small>
-      <small>${ic('flame', 'p')} ${seq}${feitas ? ` Você já fez ${feitas} ${feitas === 1 ? 'missão' : 'missões'}.` : ''}</small></span>${ic('chevron-right')}</a>`;
+      <small class="hj-seq">${ic('flame', 'p')} ${seq}${feitas ? ` Você já fez ${feitas} ${feitas === 1 ? 'missão' : 'missões'}.` : ''}</small></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
 }
 
 export async function inicio() {
@@ -59,7 +59,7 @@ export async function inicio() {
       ${grade}
       <section class="secao hoje-seguir" aria-label="Seu caminho">
         ${dia ? missaoDoDia(dia, nome) : ''}
-        ${ins ? `<a class="card hoje-insight" href="#/1-minuto">${ic('timer', 'g')}<span><small>Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b></span>${ic('chevron-right')}</a>` : ''}
+        ${ins ? `<a class="card hoje-insight" href="#/1-minuto">${ins.arte ? `<span class="hj-ic arte" aria-hidden="true">${img(ins.arte, ins.arte_640 || null, '')}</span>` : `<span class="hj-ic" aria-hidden="true">${ic('timer')}</span>`}<span><small class="rotulo">${ic('timer', 'p')} Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b>${ins.o_que_e ? `<small class="hj-linha">${esc(ins.o_que_e)}</small>` : ''}</span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>` : ''}
       </section>
       ${C.admin() ? '<p class="fraco" style="margin-top:32px">Só o administrador vê: "Casos reais" volta para o Início quando houver caso em <code>data/casos.json</code>.</p>' : ''}`,
   };
