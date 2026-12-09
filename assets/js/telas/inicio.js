@@ -1,12 +1,12 @@
 // Início: a pergunta do dia, os 4 cards da planta 1.4 (JARVIS, página de vendas,
 // carrosséis automáticos e vídeo), a missão do dia (com a sequência) e o insight do dia.
 // Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612090202';
-import * as C from '../conta.js?v=202612090202';
-import * as D from '../dados.js?v=202612090202';
-import * as F from './forbia.js?v=202612090202';
-import { doDia } from './aprenda.js?v=202612090202';
-import { cssDaTela } from '../ui.js?v=202612090202';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612090210';
+import * as C from '../conta.js?v=202612090210';
+import * as D from '../dados.js?v=202612090210';
+import * as F from './forbia.js?v=202612090210';
+import { doDia } from './aprenda.js?v=202612090210';
+import { cssDaTela } from '../ui.js?v=202612090210';
 await cssDaTela(import.meta.url);
 
 // Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência

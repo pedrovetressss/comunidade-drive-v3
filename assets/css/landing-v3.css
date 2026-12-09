@@ -106,7 +106,8 @@ html:has(body.lp) { scroll-padding-top: 84px; }
   .lp-nav .lp-pilula { min-height: 44px; padding: 6px 20px; font-size: 1rem; }
   .lp-dentro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .lp-dentro .item-corpo p { display: none; }
-  .lp-dentro .item h3 { -webkit-line-clamp: 3; }
+  .lp-dentro .item-corpo { padding: 12px 14px 14px; }
+  .lp-dentro .item h3 { -webkit-line-clamp: 4; font-size: 1rem; line-height: 1.25; letter-spacing: -.01em; }
   .lp-planos .opcoes { grid-template-columns: 1fr; }
   .lp-secao { padding-top: 64px; }
   .lp-heroi + .lp-secao { padding-top: 20px; }
