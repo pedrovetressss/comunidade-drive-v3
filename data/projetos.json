@@ -244,7 +244,7 @@
   },
   {
    "slug": "scroll-video",
-   "titulo": "Vídeo que anda com a rolagem",
+   "titulo": "Faça a página em que o vídeo avança com a rolagem",
    "o_que_faz": "Converte o vídeo do imóvel, do carro ou do produto numa página em que o vídeo avança com a rolagem, no estilo das páginas da Apple. Você pede ao Claude Code e ele converte o vídeo, monta a página e testa.",
    "ganho": "Uma página que prende o olho para quem vende imóvel, carro ou produto bonito. Vende como landing premium.",
    "cenario": "Antes: o vídeo do imóvel fica parado num player que ninguém aperta. Depois: o vídeo avança conforme a pessoa rola a página, e ela vê o imóvel inteiro sem clicar em nada.",
@@ -463,9 +463,9 @@
   {
    "slug": "zapflow",
    "titulo": "Atenda, venda e feche contratos pelo WhatsApp com IA",
-   "o_que_faz": "O cliente fala no WhatsApp e a IA responde; a conversa vira card no funil, a proposta aceita vira contrato e o contrato vira processo com prazos. Cada pessoa da equipe abre o sistema no que é dela, e várias empresas ou unidades cabem num painel só, sem mensalidade.",
+   "o_que_faz": "O cliente fala no WhatsApp e a IA responde; a conversa vira card no funil, a proposta aceita vira contrato e o contrato vira processo com prazos. Cada funcionário vê só os clientes e tarefas dele, e várias empresas ou unidades cabem num painel só, sem mensalidade.",
    "ganho": "Atendimento, vendas, contratos e equipe no mesmo lugar, sem mensalidade. Vende como central de atendimento e operação para negócios.",
-   "cenario": "Antes: cliente esquecido no WhatsApp, proposta perdida no e-mail e cada funcionário perguntando o que fazer. Depois: a IA responde, a conversa vira card, a proposta aceita vira contrato com prazos e cada pessoa abre o sistema no que é dela.",
+   "cenario": "Antes: cliente esquecido no WhatsApp, proposta perdida no e-mail e cada funcionário perguntando o que fazer. Depois: a IA responde, a conversa vira card, a proposta aceita vira contrato com prazos e cada funcionário vê só o que é dele.",
    "negocio": {
     "id": "atendente-whatsapp",
     "nome": "Atendente de WhatsApp com IA",
@@ -559,7 +559,7 @@
     "demo": null
    },
    "pdf": true,
-   "linha": "A IA atende, a proposta vira contrato e cada pessoa da equipe abre o sistema no que é dela."
+   "linha": "A IA atende, a proposta vira contrato e cada funcionário vê só os clientes dele."
   },
   {
    "slug": "pega-oferta",

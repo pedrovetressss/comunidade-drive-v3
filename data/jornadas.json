@@ -185,7 +185,7 @@
       {
        "id": "jarvis-3-1",
        "titulo": "Monte seu cofre com o modelo do CEO do Obsidian",
-       "resultado": "cofre do Obsidian organizado com o template do kepano",
+       "resultado": "suas notas organizadas no Obsidian com o modelo do criador dele",
        "problema": "notas espalhadas que você nunca reencontra",
        "fonte": "kepano/kepano-obsidian (#261)",
        "conteudo": {
@@ -601,18 +601,18 @@
      "missoes": [
       {
        "id": "carrosseis-1-1",
-       "titulo": "Descubra o que bombou no seu tema em 30 dias",
-       "resultado": "relatório da Last30Days com Reddit, X, YouTube e TikTok",
+       "titulo": "Descubra o que bombou no seu tema no último mês",
+       "resultado": "a lista do que mais bombou no seu tema, com links e números (Last30Days)",
        "problema": "postar sem saber o que o público quer",
        "fonte": "last30days-skill (#247 TREND RESEARCH)",
        "conteudo": {
         "passos": [
          {
-          "texto": "Crie uma pasta para o seu conteúdo (ex.: **conteudo**) e abra o Claude Code dentro dela (`cd conteudo` e depois `claude`). Tudo desta jornada fica nessa pasta. Sem plano pago do Claude, use o agy (missão 1 do JARVIS) e instale cada skill com npx skills add [repositório] -a antigravity. Instale a Last30Days, que busca o que as pessoas estão falando agora no Reddit, X, YouTube, TikTok e mais, e ordena pelo que teve curtida, voto e visualização de verdade. Digite no Claude Code, uma linha por vez:",
+          "texto": "Crie uma pasta para o seu conteúdo (ex.: **conteudo**) e abra o Claude Code dentro dela (`cd conteudo` e depois `claude`). Tudo desta jornada fica nessa pasta. Sem o plano pago do Claude? Use o Antigravity, que é grátis (veja a missão 1 do JARVIS), e cole o comando do passo seguinte. Instale a Last30Days, que busca o que as pessoas estão falando agora no Reddit, X, YouTube, TikTok e mais, e ordena pelo que teve curtida, voto e visualização de verdade. Digite no Claude Code, uma linha por vez:",
           "comando": "/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days"
          },
          {
-          "texto": "No agy:",
+          "texto": "No Antigravity, que é grátis (agy):",
           "comando": "npx skills add mvanhorn/last30days-skill -g -a antigravity"
          },
          {
@@ -693,7 +693,7 @@
           "comando": "/plugin marketplace add charlie947/social-media-skills\n/plugin install social-media-skills"
          },
          {
-          "texto": "No agy:",
+          "texto": "No Antigravity, que é grátis (agy):",
           "comando": "npx skills add charlie947/social-media-skills -a antigravity"
          },
          {

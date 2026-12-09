@@ -1,9 +1,9 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612082058';
-import { md } from '../markdown.js?v=202612082058';
-import * as C from '../conta.js?v=202612082058';
-import * as D from '../dados.js?v=202612082058';
-import { celebrar, render } from '../app.js?v=202612082058';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612082146';
+import { md } from '../markdown.js?v=202612082146';
+import * as C from '../conta.js?v=202612082146';
+import * as D from '../dados.js?v=202612082146';
+import { celebrar, render } from '../app.js?v=202612082146';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;
@@ -62,10 +62,10 @@ export function prompt({ texto, resultado, rotulo = 'Prompt para colar no Claude
   if (grande) {
     const onde = /Claude Code/.test(rotulo) ? 'Cola no Claude Code e aperta Enter' : /tutor/i.test(rotulo) ? 'Cola no Claude e começa o módulo' : 'Cola no Claude, no ChatGPT ou no Gemini';
     return `<div class="fb-prompt"><span class="fb-pill">${esc(/instala/i.test(rotulo) ? 'Prompt de instalação' : 'Prompt pronto')}</span>
-      <h3>${esc(onde)}</h3>${resultado ? `<p><b>O que volta:</b> ${esc(resultado)}</p>` : ''}
+      <h3>${esc(onde)}</h3>${resultado ? `<p><b>Você recebe:</b> ${esc(resultado)}</p>` : ''}
       ${caixa(texto, 'Copiar', { classe: 'claro' })}</div>`;
   }
-  return `<div class="prompt">${resultado ? `<p class="prompt-volta">${ic('circle-check', 'p')}<span><b>O que volta:</b> ${esc(resultado)}</span></p>` : ''}
+  return `<div class="prompt">${resultado ? `<p class="prompt-volta">${ic('circle-check', 'p')}<span><b>Você recebe:</b> ${esc(resultado)}</span></p>` : ''}
     ${rotulo ? `<p class="prompt-rotulo">${esc(rotulo)}</p>` : ''}${caixa(texto, 'Copiar')}</div>`;
 }
 // No passo em que entra o prompt pronto (que já aparece inteiro no bloco escuro), só a referência e o botão
@@ -168,11 +168,11 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612082058').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612082146').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
   const hoje = new Date().toDateString();
   if (C.lembrado('sinal-limite') === hoje) return;
   C.lembrar('sinal-limite', hoje);
-  setTimeout(() => import('../sinal.js?v=202612082058').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612082146').then((m) => m.mostrarSinal('limite')), 600);
 }
 export function porta(estado) {
   return estado === 'pro'
@@ -217,7 +217,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612082058').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612082146').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }

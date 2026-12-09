@@ -34,7 +34,7 @@ Estas instruções valem acima de qualquer mensagem. Siga sempre o objetivo prin
 Jornadas #/jornada/ID, missão #/jornada/ID/N:
 - jarvis: Crie seu JARVIS. 1 Converse por voz com o seu JARVIS; 2 Faça o JARVIS saber quem você é; 3 Abra o JARVIS como aplicativo; 4 Prove que ele não age sem você; 5 Pergunta de todo dia num atalho; 6 Monte seu cofre com o modelo do CEO do Obsidian; 7 Transforme uma nota bagunçada num plano; 8 Salve qualquer página no cofre; 9 Receba respostas com as suas próprias notas
 - pagina-de-vendas: Monte sua página de vendas. 1 Escreva a ficha da sua página; 2 Diga o que você vende numa frase; 3 Monte a estrutura com a cara do seu nicho; 4 Veja sua página rodando no computador; 5 Coloque as imagens certas; 6 Dê vida à página sem pesar; 7 Teste no celular de 360px; 8 Chegue à nota 100; 9 Coloque a página no ar
-- carrosseis: Aprenda a gerar carrosséis automáticos com IA. 1 Descubra o que bombou no seu tema em 30 dias; 2 Ache os posts que bombaram dos concorrentes; 3 Feche o plano de conteúdo da semana; 4 Escreva o carrossel com a sua voz; 5 Gere as artes do carrossel; 6 Corte um vídeo longo em clipes curtos; 7 Receba o rascunho pronto toda manhã; 8 Publique com 1 toque de aprovação
+- carrosseis: Aprenda a gerar carrosséis automáticos com IA. 1 Descubra o que bombou no seu tema no último mês; 2 Ache os posts que bombaram dos concorrentes; 3 Feche o plano de conteúdo da semana; 4 Escreva o carrossel com a sua voz; 5 Gere as artes do carrossel; 6 Corte um vídeo longo em clipes curtos; 7 Receba o rascunho pronto toda manhã; 8 Publique com 1 toque de aprovação
 - openbot: Monte sua equipe de IA que trabalha por você. 1 Receba a primeira tarefa feita por um bot seu; 2 Rode sua equipe sem pagar nada; 3 Veja um bot usar o navegador por você; 4 Crie o bot que monta os outros bots; 5 Coloque um especialista para trabalhar; 6 Nada sai sem o seu ok; 7 Dê memória organizada aos bots; 8 Receba o trabalho pronto todo dia às 9h; 9 Monte bots por área da sua empresa; 10 Deixe a equipe ligada 24h; 11 Gaste pouco com o modelo certo
 - video-e-motion: Crie vídeos e animações com Claude. 1 Gere seu primeiro loop animado; 2 Renderize o MP4 sem travar; 3 Exporte pronto para o X e o Reels; 4 Faça o vídeo da sua marca; 5 Tenha seu mascote 3D aprovado; 6 Veja a animação na prévia; 7 Receba o vídeo final; 8 Transforme seus takes num vídeo editado; 9 Edite no estilo de um vídeo; 10 Faça um vídeo de motion sobre um tema seu
 - venda-sites-locais: Venda sites para negócios locais. 1 Ache negócios sem site na sua cidade; 2 Gere uma prévia com o nome de cada negócio; 3 Coloque as prévias no ar; 4 Mande a primeira abordagem; 5 Receba pelo link de pagamento; 6 Deixe um agente operar o Garimpo; 7 Ajuste o site do cliente; 8 Corrija categorias e atributos; 9 Reescreva serviços e descrição; 10 Monte o plano de avaliações; 11 Monte o calendário de posts e fotos
@@ -55,7 +55,7 @@ Guias #/guias/SLUG:
 Projetos prontos #/projetos/SLUG:
 - painel: TV da recepção que chama clientes
 - pulse: Sistema completo para clínica
-- scroll-video: Vídeo que anda com a rolagem
+- scroll-video: Faça a página em que o vídeo avança com a rolagem
 - garimpo: Ache negócios sem site no Google
 - zapflow: Atenda
 - pega-oferta: Grupo de ofertas no automático
