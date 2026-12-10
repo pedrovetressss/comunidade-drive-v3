@@ -320,13 +320,21 @@ async function buscarFoto(termo: string, deitada: boolean, usados: Set<number>) 
   const r = await fetch(`https://api.magnific.com/v1/resources?${q}`, { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } });
   if (!r.ok) return null;
   const d = await r.json();
-  for (const it of d.data || []) {
-    const u = it?.image?.source?.url as string | undefined;
-    if (!u || usados.has(it.id)) continue;
-    usados.add(it.id);
-    return { id: it.id as number, caminho: new URL(u).pathname, titulo: String(it.title || '') };
+  const candidatas = (d.data || []).filter((it: Record<string, unknown>) => {
+    const u = (it?.image as Record<string, unknown> | undefined)?.source as Record<string, unknown> | undefined;
+    return typeof u?.url === 'string' && u.url && !usados.has(it.id as number);
+  });
+  // Sorteio entre as 12 melhores por relevância: cada geração usa uma foto
+  // diferente em vez de repetir sempre a primeira da lista.
+  for (let i = candidatas.length - 1; i > 0; i--) {
+    const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1);
+    [candidatas[i], candidatas[j]] = [candidatas[j], candidatas[i]];
   }
-  return null;
+  const it = candidatas[0];
+  if (!it) return null;
+  const u = ((it.image as Record<string, unknown>).source as Record<string, unknown>).url as string;
+  usados.add(it.id as number);
+  return { id: it.id as number, caminho: new URL(u).pathname, titulo: String(it.title || '') };
 }
 async function linkSemMarca(id: number) {
   const r = await fetch(`https://api.magnific.com/v1/resources/${id}/download?image_size=medium`, { headers: { 'x-magnific-api-key': MAGNIFIC } }).catch(() => null);
@@ -732,7 +740,7 @@ async function prepararBriefingLP(uid: string, briefing: Record<string, unknown>
   if (briefing.efeito !== undefined && briefing.efeito !== 'nenhum' && !EFEITOS_LP.has(String(briefing.efeito))) throw new Error('Escolha um efeito válido.');
   return { ...briefing, estilo };
 }
-const SCRIPT_EFEITOS_LP = `<script>(()=>{const b=document.body,fx=new Set((b.dataset.efeitos||'').split(/\\s+/)),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;let raf=0;const hero=b.querySelector('.hero-foto');if(fx.has('reveal')&&!reduce&&'IntersectionObserver'in window){document.documentElement.classList.add('lp-reveal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lp-visivel');io.unobserve(e.target)}}),{threshold:.12});b.querySelectorAll('section,footer').forEach(e=>io.observe(e))}if(hero&&fine&&!reduce&&(fx.has('tilt')||fx.has('float'))){const img=hero.querySelector('img');if(img){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;img.style.setProperty('--tilt-x',(-y*5)+'deg');img.style.setProperty('--tilt-y',(x*7)+'deg')});hero.addEventListener('pointerleave',()=>{img.style.setProperty('--tilt-x','0deg');img.style.setProperty('--tilt-y','0deg')})}}if(hero&&fx.has('xray')&&fine&&!reduce){const base=hero.querySelector('img');if(base){const lens=base.cloneNode();lens.alt='';lens.setAttribute('aria-hidden','true');lens.className+=' lp-xray';hero.append(lens);hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();lens.style.setProperty('--x',((e.clientX-r.left)/r.width*100)+'%');lens.style.setProperty('--y',((e.clientY-r.top)/r.height*100)+'%')});hero.addEventListener('pointerleave',()=>{lens.style.setProperty('--x','50%');lens.style.setProperty('--y','50%')})}}if((fx.has('zoom')||fx.has('parallax'))&&hero){const img=hero.querySelector('img');if(img&&!reduce){const move=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect(),v=Math.max(0,Math.min(1,1-r.bottom/Math.max(1,innerHeight)));if(fx.has('zoom'))img.style.setProperty('--scroll-scale',(1+v*.12).toFixed(3));if(fx.has('parallax'))img.style.setProperty('--scroll-y',(v*24)+'px')})};addEventListener('scroll',move,{passive:true});move()}}if(fx.has('matrix')&&!reduce){const c=document.createElement('canvas'),x=c.getContext('2d');if(x){c.className='lp-matrix';c.setAttribute('aria-hidden','true');b.prepend(c);let w=0,h=0,cols=[],timer;const size=16,fit=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Array(Math.ceil(w/size)).fill(0).map(()=>Math.random()*-30)};fit();addEventListener('resize',fit,{passive:true});timer=setInterval(()=>{x.fillStyle='rgba(3,9,6,.12)';x.fillRect(0,0,w,h);x.fillStyle='#39d86b';x.font=size+'px monospace';cols.forEach((y,i)=>{x.fillText(String.fromCharCode(0x30a0+Math.random()*96),i*size,y*size);if(y*size>h&&Math.random()>.975)cols[i]=0;else cols[i]++})},80);addEventListener('pagehide',()=>clearInterval(timer),{once:true})}}})();</script>`;
+const SCRIPT_EFEITOS_LP = `<script>(()=>{const b=document.body,fx=new Set((b.dataset.efeitos||'').split(/\\s+/)),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;let raf=0;const hero=b.querySelector('.hero-foto');if(fx.has('reveal')&&!reduce&&'IntersectionObserver'in window){document.documentElement.classList.add('lp-reveal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lp-visivel');io.unobserve(e.target)}}),{threshold:.12});const alvos=[...b.querySelectorAll('section,footer')];alvos.forEach(e=>io.observe(e));setTimeout(()=>alvos.forEach(e=>e.classList.add('lp-visivel')),4000)}if(hero&&!reduce&&(fx.has('tilt')||fx.has('float'))){const img=hero.querySelector('img');if(img){if(fine){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;img.style.setProperty('--tilt-x',(-y*5)+'deg');img.style.setProperty('--tilt-y',(x*7)+'deg')});hero.addEventListener('pointerleave',()=>{img.style.setProperty('--tilt-x','0deg');img.style.setProperty('--tilt-y','0deg')})}else{let rt=0;const move=()=>{if(rt)return;rt=requestAnimationFrame(()=>{rt=0;const r=hero.getBoundingClientRect(),p=Math.max(-.5,Math.min(.5,.5-r.top/Math.max(1,innerHeight)));img.style.setProperty('--tilt-x',(p*8)+'deg');img.style.setProperty('--tilt-y','0deg')})};addEventListener('scroll',move,{passive:true});move()}}}if((fx.has('zoom')||fx.has('parallax'))&&hero){const img=hero.querySelector('img');if(img&&!reduce){const move=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect(),v=Math.max(0,Math.min(1,1-r.bottom/Math.max(1,innerHeight)));if(fx.has('zoom'))img.style.setProperty('--scroll-scale',(1+v*.12).toFixed(3));if(fx.has('parallax'))img.style.setProperty('--scroll-y',(v*24)+'px')})};addEventListener('scroll',move,{passive:true});move()}}if(fx.has('matrix')&&!reduce){const c=document.createElement('canvas'),x=c.getContext('2d');if(x){c.className='lp-matrix';c.setAttribute('aria-hidden','true');b.prepend(c);let w=0,h=0,cols=[],timer;const size=16,fit=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Array(Math.ceil(w/size)).fill(0).map(()=>Math.random()*-30)};fit();addEventListener('resize',fit,{passive:true});timer=setInterval(()=>{x.fillStyle='rgba(3,9,6,.12)';x.fillRect(0,0,w,h);x.fillStyle='#39d86b';x.font=size+'px monospace';cols.forEach((y,i)=>{x.fillText(String.fromCharCode(0x30a0+Math.random()*96),i*size,y*size);if(y*size>h&&Math.random()>.975)cols[i]=0;else cols[i]++})},80);addEventListener('pagehide',()=>clearInterval(timer),{once:true})}}})();</script>`;
 async function montarLP(d: { titulo: string; descricao: string; cores: Record<string, string>; corpo: string }, estilo = 'apple', paleta: PaletaUsuario | null = null, efeito = 'nenhum', configExtra: Record<string, unknown> = {}) {
   const config = ESTILOS_LP[estilo] || ESTILOS_LP.apple;
   const hex = (v: unknown, padrao: string) => (/^#[0-9a-f]{6}$/i.test(String(v || '').trim()) ? String(v).trim().toLowerCase() : padrao);
@@ -744,7 +752,10 @@ async function montarLP(d: { titulo: string; descricao: string; cores: Record<st
   const borda = paleta?.fundo2 ? `${textoBase}24` : config.borda;
   const escuro = contraste(fundo, '#000000') < contraste(fundo, '#ffffff');
   const contrasteSecoes = (c: string) => Math.min(contraste(c, fundo), contraste(c, alternado));
-  const melhorTexto = (c: string) => [c, '#ffffff', '#141414'].sort((a, b) => contrasteSecoes(b) - contrasteSecoes(a))[0];
+  // A cor do estilo fica como está quando o contraste com os fundos já é bom
+  // (>= 3, o mesmo mínimo usado para as cores de destaque); só troca por
+  // branco ou preto puro quando o contraste é ruim de verdade.
+  const melhorTexto = (c: string) => contrasteSecoes(c) >= 3 ? c : ['#ffffff', '#141414'].sort((a, b) => contrasteSecoes(b) - contrasteSecoes(a))[0];
   const textoLP = melhorTexto(textoBase), mutado = melhorTexto(mutadoBase);
   // Cor que some no fundo (botão creme no branco) escurece ou clareia até aparecer
   const visivel = (c: string) => {

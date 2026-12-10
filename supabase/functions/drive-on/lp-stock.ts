@@ -104,6 +104,26 @@ export async function buscarPacotesBancoLP(termo: string, estilo: 'parallax' | '
     const quantidadeMinima = estilo === 'parallax' ? 3 : 2;
     if (itens.length >= quantidadeMinima) pacotes.push({ serie, titulo: grupo.titulo, itens });
   }
+
+  // Sem série suficiente: fotos parecidas pela palavra-chave, no mesmo formato
+  // de pacote (serie, titulo, itens), para a pessoa escolher as imagens.
+  // Reaproveita a busca por termo já feita acima, sem nova chamada ao banco.
+  if (!pacotes.length) {
+    const quantidadeMinima = estilo === 'parallax' ? 3 : 2;
+    const vistos = new Set<number>();
+    const itens = buscas.flat().flatMap((recurso) => {
+      const id = idValido(recurso.id);
+      const imagem = recurso.image && typeof recurso.image === 'object' ? recurso.image as Recurso : {};
+      const source = imagem.source && typeof imagem.source === 'object' ? imagem.source as Recurso : {};
+      const previa = typeof source.url === 'string' ? source.url : '';
+      if (!id || vistos.has(id) || !previa.startsWith('https://') || !formatos(recurso).has('png')) return [];
+      vistos.add(id);
+      return [{ id, titulo: String(recurso.title || recurso.name || 'Imagem do banco'), previa }];
+    });
+    for (let i = 0; i + quantidadeMinima <= itens.length && pacotes.length < 4; i += quantidadeMinima) {
+      pacotes.push({ serie: `busca:${busca}`, titulo: `Fotos parecidas com “${busca}”`, itens: itens.slice(i, i + quantidadeMinima) });
+    }
+  }
   return pacotes;
 }
 
