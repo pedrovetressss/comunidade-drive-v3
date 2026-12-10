@@ -137,6 +137,8 @@
   .ia-previa iframe { height: 620px; }
 }
 .ia-campos .campo.inteiro { grid-column: 1 / -1; }
+/* Clonar Site: o botão fica no topo do card, à direita, para não ficar escondido abaixo da dobra */
+.clone-topo { display: flex; justify-content: flex-end; }
 .ia-paleta { display: grid; gap: 10px; }
 .ia-paleta-mapa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .ia-paleta-mapa[hidden] { display: none; }

@@ -371,12 +371,12 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .campo { display: grid; gap: 6px; }
 .campo label { font-weight: 700; font-size: .9375rem; }
 .campo small { color: var(--texto-3); font-size: .8125rem; }
-.campo input[type="text"], .campo input[type="email"], .campo input[type="password"], .campo input[type="url"], .campo textarea, .vit-meu input[type="url"] {
+.campo input[type="text"], .campo input[type="email"], .campo input[type="password"], .campo input[type="url"], .campo input[type="tel"], .campo input:not([type]), .campo textarea, .vit-meu input[type="url"] {
   width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--borda-forte);
-  background: var(--fundo); color: var(--texto); font: inherit;
+  background: var(--fundo); color: var(--texto); font: inherit; font-size: 16px;
 }
 .campo textarea { min-height: 64px; resize: vertical; }
-.campo input:focus, .campo textarea:focus { outline: none; border-color: var(--destaque); box-shadow: 0 0 0 3px color-mix(in srgb, var(--destaque) 25%, transparent); }
+.campo input:focus, .campo input[type="tel"]:focus, .campo input:not([type]):focus, .campo textarea:focus { outline: none; border-color: var(--destaque); box-shadow: 0 0 0 3px color-mix(in srgb, var(--destaque) 25%, transparent); }
 .campo input[type="file"] { font-size: .875rem; color: var(--texto-2); }
 .senha-campo { position: relative; }
 .senha-campo input { padding-right: 52px !important; }

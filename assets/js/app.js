@@ -86,12 +86,12 @@ const ROTAS = [
   [/^#\/voce$/, () => import('./telas/perfil.js?v=202612100239').then((m) => m.voce())],
   [/^#\/como-funciona$/, () => import('./telas/perfil.js?v=202612100239').then((m) => m.comoFunciona())],
   [/^#\/salvos$/, () => import('./telas/salvos.js?v=202612100239').then((m) => m.salvos())],
-  [/^#\/ia$/, () => import('./telas/ia.js?v=202612100526').then((m) => m.chat())],
-  [/^#\/ia\/pagina$/, () => import('./telas/ia.js?v=202612100526').then((m) => m.pagina())],
-  [/^#\/ia\/clonar-site$/, () => import('./telas/ia.js?v=202612100526').then((m) => m.clonarSite())],
-  [/^#\/ia\/posts$/, () => import('./telas/ia.js?v=202612100526').then((m) => m.posts())],
-  [/^#\/ia\/motion$/, () => import('./telas/ia.js?v=202612100526').then((m) => m.motion())], // Parte 3C
-  [/^#\/ia\/carrossel$/, () => import('./telas/ia.js?v=202612100526').then((m) => m.carrossel())], // parte 3.5
+  [/^#\/ia$/, () => import('./telas/ia.js?v=202612100914').then((m) => m.chat())],
+  [/^#\/ia\/pagina$/, () => import('./telas/ia.js?v=202612100914').then((m) => m.pagina())],
+  [/^#\/ia\/clonar-site$/, () => import('./telas/ia.js?v=202612100914').then((m) => m.clonarSite())],
+  [/^#\/ia\/posts$/, () => import('./telas/ia.js?v=202612100914').then((m) => m.posts())],
+  [/^#\/ia\/motion$/, () => import('./telas/ia.js?v=202612100914').then((m) => m.motion())], // Parte 3C
+  [/^#\/ia\/carrossel$/, () => import('./telas/ia.js?v=202612100914').then((m) => m.carrossel())], // parte 3.5
   [/^#\/criadores$/, () => import('./telas/criadores.js?v=202612100239').then((m) => m.criadores())],
   [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612100239').then((m) => m.creditos())],
 ];
