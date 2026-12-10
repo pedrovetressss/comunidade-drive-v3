@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612101955';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612101955';
-import * as D from './dados.js?v=202612101955';
+import { MARCA, logoImg } from './marca.js?v=202612101959';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612101959';
+import * as D from './dados.js?v=202612101959';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -32,7 +32,7 @@ async function montar() {
     ['app/#/cadastro', 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', 'Carrosséis automáticos com IA', 'Um time de IA que monta seus carrosséis virais, você só aprova.', '', '#/ia/carrossel'],
     ['app/#/cadastro', video?.capa, video?.titulo, video?.subtitulo, '', '#/jornada/video-e-motion/1'],
     ['#jornadas', capaDe(jornadas, 'atendimento-whatsapp'), 'Jornadas e Missões', 'Vender mais, atender no automático ou criar seu app, com o prompt de cada missão.'],
-    ['#projetos', 'assets/midia/capas/telas/lp-projetos.webp', 'Projetos prontos', 'Aprenda a criar sistemas com IA e fature vendendo para clínicas e pequenos negócios.'],
+    ['#projetos', 'assets/midia/capas/telas/lp-projetos.webp', 'Projetos prontos pra vender', 'Aprenda a criar sistemas com IA e fature vendendo para clínicas e pequenos negócios.'],
     ['#negocios', neg.capa?.src, 'Negócios com IA', `${neg.modelos.length} maneiras de ganhar dinheiro usando IA`],
     ['#curso', eng.capa, 'Vire engenheiro de IA', 'Aprenda a criar assistentes e agentes de IA que funcionam de verdade.'],
     ['app/#/cadastro', bib.itens[0]?.midia, 'Biblioteca', `${bib.itens.length} ferramentas grátis que o Claude instala e usa por você.`, '', '#/biblioteca'],
