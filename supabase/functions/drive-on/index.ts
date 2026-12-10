@@ -1,8 +1,8 @@
 // Comunidade DRIVE v3 · DRIVE AI.
-// Uma função, 6 ações: 'chat' (persona.md), 'lp' (lp-gerador.md + banco de imagens do Freepik/Magnific), 'clone-site' (lp-clone.md),
+// Uma função, 6 ações: 'chat' (persona.md), 'lp' (lp-gerador.md + banco de imagens do Magnific), 'clone-site' (lp-clone.md),
 // 'posts' (posts-anuncios.md),
 // 'motion' (motion.md: a IA escolhe as cenas da biblioteca do motor do site, que o navegador grava em vídeo) e 'carrossel'
-// (carrossel.md: o texto dos slides; a arte da capa sai do texto para imagem do Freepik e, se falhar, do banco de imagens).
+// (carrossel.md: o texto dos slides; a arte da capa sai do banco de imagens e, se o banco não achar nada, da ilustração em SVG que o Gemini desenhou).
 // O pg_cron também chama a função, com o segredo CARROSSEL_MANHA_SEGREDO, para o rascunho de carrossel de toda manhã.
 // Regras do servidor:
 // - exige sessão (visitante também) e confere mensagens e cotas de geração no banco antes de chamar a IA;
@@ -10,7 +10,7 @@
 //   ou um erro que volta na hora (429, 503, 500, rede), e o próximo modelo da lista é chamado na hora (a pessoa não reenvia nada);
 //   o modelo que caiu descansa 60 s, para a próxima pessoa não pagar a mesma espera;
 // - as instruções ficam no servidor: o navegador manda só o texto ou o briefing, e o histórico vem do banco.
-// Segredos: GEMINI_API_KEY, FREEPIK_API_KEY e CARROSSEL_MANHA_SEGREDO (secrets do Supabase). Nunca vão para o navegador nem para o log.
+// Segredos: GEMINI_API_KEY, MAGNIFIC_API_KEY (o nome antigo FREEPIK_API_KEY ainda funciona como reserva) e CARROSSEL_MANHA_SEGREDO (secrets do Supabase). Nunca vão para o navegador nem para o log.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { decodificarMidia, dimensoesImagem, pngTemTransparencia } from './lp-media.ts';
 import { baixarPNGDoBancoLP, buscarPacotesBancoLP } from './lp-stock.ts';
@@ -253,7 +253,7 @@ function lerBriefing(b: Record<string, unknown>, campos: [string, number, boolea
   }
   return out;
 }
-const briefingTexto = (b: Record<string, string>, rotulos: Record<string, string>) =>
+const briefingTexto = (b: Record<string, string | undefined>, rotulos: Record<string, string | undefined>) =>
   `<briefing>\n${Object.entries(rotulos).map(([k, r]) => `${r}: ${b[k] || '(não informado)'}`).join('\n')}\n</briefing>`;
 type FotoUsuario = { id: number; mime_type: string; data: string };
 type ParteGemini = { text: string } | { inline_data: { mime_type: string; data: string } };
@@ -1078,7 +1078,7 @@ async function posts(uid: string, briefing: Record<string, unknown>, falhar: num
 }
 
 // ---- Carrossel (parte 3.5): o método da fábrica de conteúdo (@s4yonnara): pauta → estratégia → escrita → design → aprovação ----
-// O Gemini escreve o texto e descreve a arte da capa; a arte sai do Freepik (texto para imagem) e, se falhar, a foto do banco.
+// O Gemini escreve o texto e descreve a arte da capa; a capa usa foto pronta do banco. Se o banco não achar nada, vale a ilustração em SVG que o Gemini desenhou.
 // O site desenha os slides (o set visual, o logo e as fotos da pessoa ficam no navegador) e baixa os PNG.
 const OBJETIVOS = ['Atrair seguidores', 'Ensinar', 'Vender'];
 const FORMATOS_CAR = ['Lista', 'Erro x certo', 'Passo a passo', 'Mito x verdade', 'Antes e depois'];
@@ -1087,17 +1087,6 @@ const ICONES_CAR = ['check', 'x', 'target', 'trending-up', 'clock', 'timer', 'wa
   'send', 'mail', 'map-pin', 'house', 'briefcase', 'gift', 'star', 'trophy', 'flame', 'sparkles', 'shield', 'lock', 'eye', 'search', 'list-checks',
   'triangle-alert', 'circle-help', 'book-open', 'graduation-cap', 'palette', 'image', 'play', 'package', 'layers', 'cog', 'cpu', 'compass', 'flag',
   'magnet', 'gauge', 'footprints', 'mountain', 'bell', 'calendar', 'heart', 'smartphone', 'camera', 'shopping-cart', 'coffee', 'dumbbell', 'scissors', 'utensils', 'stethoscope', 'car', 'lightbulb', 'rocket', 'zap'];
-async function arteIA(prompt: string) {
-  const r = await fetch('https://api.freepik.com/v1/ai/text-to-image', {
-    method: 'POST', headers: { 'x-freepik-api-key': FREEPIK, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt: `${prompt}, no text, no letters, no logo`, num_images: 1, image: { size: 'social_post_4_5' }, filter_nsfw: true }),
-    signal: AbortSignal.timeout(40000),
-  }).catch(() => null);
-  if (!r?.ok) return null;
-  const d = await r.json().catch(() => null);
-  const b = d?.data?.[0]?.base64 as string | undefined;
-  return b ? { b64: b, tipo: 'image/jpeg', fonte: 'ia' } : null;
-}
 async function arteBanco(busca: string) {
   const achou = await buscarFoto(busca, false, new Set()).catch(() => null);
   const url = achou && (await linkSemMarca(achou.id));
@@ -1189,9 +1178,9 @@ async function carrossel(uid: string, briefing: Record<string, unknown>, falhar:
   }, falhar);
   if (!g.valor) { await registrar(uid, 'carrossel', g); return null; }
   const v = g.valor as Record<string, unknown> & { arte: { prompt: string; busca: string; foto_usuario: number }; svg: string; slides: { foto_usuario: number }[] };
-  // Com foto da pessoa ('minha'), a capa usa a foto dela. Sem ela: a arte de IA do Freepik; senão a ilustração em SVG que o
-  // Gemini desenhou (grátis, já veio na resposta); o banco de imagens só se nem o SVG vier
-  // Até 3 slides do miolo (4 com 6 ou mais) ganham foto própria (a IA escolhe quais), gerada junto com a capa
+  // Com foto da pessoa ('minha'), a capa usa a foto dela. Sem ela: foto pronta do banco de imagens; se o banco não achar
+  // nada, a ilustração em SVG que o Gemini desenhou (grátis, já veio na resposta)
+  // Até 3 slides do miolo (4 com 6 ou mais) ganham foto própria do banco (a IA escolhe quais)
   const alvoFotos = n >= 6 ? 4 : 3, todos = v.slides as Record<string, unknown>[];
   const slidesFoto = todos.filter((s) => Number(s.foto_usuario) < 0 && (s.foto || s.busca)).slice(0, alvoFotos);
   // A IA marcou menos slides do que devia: os que faltam ganham foto do assunto do próprio slide, alternados
@@ -1201,8 +1190,8 @@ async function carrossel(uid: string, briefing: Record<string, unknown>, falhar:
     s.foto = `editorial photo, ${s.titulo}, ${b.negocio}, natural light, no text, no letters, no logo`; slidesFoto.push(s);
   }
   const [arte, ...fotos] = await Promise.all([
-    v.arte.foto_usuario >= 0 ? null : (async () => (v.arte.prompt && (await arteIA(v.arte.prompt))) || (v.svg ? null : await arteBanco(v.arte.busca)))(),
-    ...slidesFoto.map(async (s) => (s.foto && (await arteIA(String(s.foto)))) || (s.busca ? await arteBanco(String(s.busca)) : null)),
+    v.arte.foto_usuario >= 0 ? null : arteBanco(v.arte.busca),
+    ...slidesFoto.map(async (s) => (s.busca || s.titulo ? await arteBanco(String(s.busca || s.titulo)) : null)),
   ]);
   slidesFoto.forEach((s, k) => { if (fotos[k]) s.imagem = fotos[k]; });
   for (const s of v.slides as Record<string, unknown>[]) { delete s.foto; delete s.busca; }
@@ -1377,7 +1366,7 @@ async function motion(uid: string, briefing: Record<string, unknown>, falhar: nu
   if (!g.valor) { await registrar(uid, 'motion', g); return null; }
   const v = g.valor as { titulo: string; frases: string[]; cta: string; paleta: Record<string, string>; cenas: Record<string, unknown>[]; motivos: string[] };
   const textos = [...v.frases, v.cta];
-  // Até 2 cenas ganham foto gerada (a IA escolhe quais); a cena "produto" usa a foto da pessoa quando ela enviou
+  // Até 2 cenas ganham foto do banco (a IA escolhe quais); a cena "produto" usa a foto da pessoa quando ela enviou
   const podeFoto = (c: Record<string, unknown>) => ['manchete', 'cartao', 'produto'].includes(String(c.cena)) && Number(c.foto_usuario) < 0;
   const comFoto = v.cenas.filter((c) => c.foto && podeFoto(c)).slice(0, 2);
   // A IA não marcou as 2: as primeiras cenas que podem ter foto ganham uma do assunto da própria frase
@@ -1386,7 +1375,7 @@ async function motion(uid: string, briefing: Record<string, unknown>, falhar: nu
     if (comFoto.includes(c) || !podeFoto(c)) continue;
     c.foto = `editorial photo, ${textos[Number(c.frase)] || ''}, ${b.negocio}, natural light, vertical, no text, no letters, no logo`; comFoto.push(c);
   }
-  const fotos = await Promise.all(comFoto.map((c) => arteIA(String(c.foto))));
+  const fotos = await Promise.all(comFoto.map((c) => arteBanco(textos[Number(c.frase)] || b.negocio)));
   comFoto.forEach((c, k) => { if (fotos[k]) c.imagem = fotos[k]; });
   for (const c of v.cenas) delete c.foto;
   await registrar(uid, 'motion', g, fotos.filter(Boolean).length);
@@ -1463,6 +1452,7 @@ Deno.serve(async (req) => {
     if (error) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
     if (!data) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
     uso = data;
+    if (!uso) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
     if (!uso.permitido) return json(200, { ok: false, motivo: 'limite', uso });
   }
 
