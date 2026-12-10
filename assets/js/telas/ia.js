@@ -3,15 +3,15 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos da pessoa ficam no navegador.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612092210';
-import { sb } from '../supabase.js?v=202612092210';
-import { md } from '../markdown.js?v=202612092210';
-import * as C from '../conta.js?v=202612092210';
-import { esfera } from '../esfera.js?v=202612092210';
-import { voltarSimples } from './forbia.js?v=202612092210';
-import * as MO from '../motion.js?v=202612092210';
-import { ICONES } from '../icones.js?v=202612092210';
-import { cssDaTela } from '../ui.js?v=202612092210';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612092238';
+import { sb } from '../supabase.js?v=202612092238';
+import { md } from '../markdown.js?v=202612092238';
+import * as C from '../conta.js?v=202612092238';
+import { esfera } from '../esfera.js?v=202612092238';
+import { voltarSimples } from './forbia.js?v=202612092238';
+import * as MO from '../motion.js?v=202612092238';
+import { ICONES } from '../icones.js?v=202612092238';
+import { cssDaTela } from '../ui.js?v=202612092238';
 await cssDaTela(import.meta.url);
 
 async function chamar(corpo) {
@@ -38,7 +38,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612092210').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612092238').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -49,7 +49,6 @@ const SUGESTOES = [
   ['Por onde começo com IA?', 'Por onde eu começo, se nunca usei IA?'],
   ['3 serviços com IA para vender', 'Me dá 3 ideias de serviço com IA para vender ainda este mês'],
   ['Trazer cliente antigo de volta', 'Escreve uma mensagem de WhatsApp para trazer cliente antigo de volta'],
-  ['Qual jornada combina comigo?', 'Qual jornada da comunidade combina com o meu objetivo?'],
 ];
 // Os 4 geradores numa barra só, ícone + nome
 const CRIAR = [['#/ia/pagina', 'app-window', 'Página'], ['#/ia/carrossel', 'layers', 'Carrossel'], ['#/ia/motion', 'play', 'Vídeo'], ['#/ia/posts', 'flame', 'Posts']];
