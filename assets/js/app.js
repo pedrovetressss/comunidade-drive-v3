@@ -199,6 +199,7 @@ export const rodape = () => `<footer class="rodape-app">
 // ---------- Depois de concluir: um aviso só, ou a tela de nível novo ----------
 export async function celebrar(r) {
   if (!r) return;
+  marcarTopoSujo();
   atualizarTopo().catch(() => {});
   const [niv, conq] = await Promise.all([D.niveis(), D.conquistas()]);
   const todas = conq.grupos.flatMap((g) => g.badges);
@@ -347,6 +348,7 @@ function checarEntrada(login = false) {
   const ult = Number(C.lembrado('ultima-atividade')) || 0;
   ultimaMarca = 0; marcarAtividade();
   if (!login && Date.now() - ult < ENTRADA_MS) return;
+  marcarTopoSujo(); // volta depois de um tempo fora: nível, sequência e novidades podem ter mudado
   evento('sessao', login ? 'login' : 'volta');
   if (!C.pro()) setTimeout(() => import('./sinal.js?v=202612101445').then((m) => m.mostrarSinal('entrada')), 1200);
 }
@@ -389,7 +391,7 @@ async function iniciar() {
     if (ev === 'PASSWORD_RECOVERY') recuperando = true;
     if (ev === 'SIGNED_IN' || ev === 'SIGNED_OUT' || ev === 'USER_UPDATED' || ev === 'PASSWORD_RECOVERY') {
       const mudou = (s2?.user?.id || null) !== (C.E.usuario?.id || null);
-      if (mudou || ev === 'USER_UPDATED') { await C.carregar(s2?.user || null); if (mudou) { render(); if (ev === 'SIGNED_IN') checarEntrada(true); } }
+      if (mudou || ev === 'USER_UPDATED') { await C.carregar(s2?.user || null); marcarTopoSujo(); if (mudou) { render(); if (ev === 'SIGNED_IN') checarEntrada(true); } }
     }
   });
   if (s?.user) checarEntrada();

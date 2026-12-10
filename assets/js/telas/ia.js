@@ -1065,6 +1065,7 @@ function resultadoMotion(r) {
     </section>`;
 }
 async function ligarMotion(saida, r) {
+  const MO = await carregarMotion();
   const ifr = saida.querySelector('.ia-palco iframe');
   const fonte = await MO.carregarFonte();
   if (!ifr.isConnected) return;
