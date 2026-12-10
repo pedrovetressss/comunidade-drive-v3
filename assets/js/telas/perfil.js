@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612102001';
-import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612102001';
-import * as C from '../conta.js?v=202612102001';
-import * as D from '../dados.js?v=202612102001';
-import { render } from '../app.js?v=202612102001';
-import { linhaNivel } from './nivel.js?v=202612102001';
+import { MARCA } from '../marca.js?v=202612102007';
+import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612102007';
+import * as C from '../conta.js?v=202612102007';
+import * as D from '../dados.js?v=202612102007';
+import { render } from '../app.js?v=202612102007';
+import { linhaNivel } from './nivel.js?v=202612102007';
 import './planos.js'; // botão do pacote de prompts
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
