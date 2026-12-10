@@ -24,11 +24,11 @@ async function montar() {
   // Cada bloco mostra a coisa de verdade: a capa da jornada, o print do projeto, o mockup do guia, o card da ferramenta…
   const capaDe = (lista, id) => (lista.find((x) => x.id === id || x.slug === id) || lista[0])?.capa;
   // Os 4 primeiros são as jornadas 1, 2, 3 e 5 da planta (JARVIS, página, carrossel, vídeo); depois os blocos de antes, sem Guias
-  const capaProj = pro.itens.find((x) => x.slug === 'chicote');
+  const pagina = js.find((x) => x.id === 'pagina-de-vendas');
   const video = js.find((x) => x.id === 'video-e-motion');
   $('#lp-dentro').innerHTML = [
-    ['app/#/cadastro', 'assets/midia/capas/telas/inicio-jarvis.webp', 'Crie seu JARVIS', 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO.', 'jarvis', '#/jornada/jarvis/1'],
-    ['app/#/cadastro', capaProj?.capa, 'Crie sua página de vendas', 'Diga como quer seu site e a IA monta em 30 segundos.', '', '#/ia/pagina'],
+    ['app/#/cadastro', 'assets/midia/capas/jornadas/jarvis.webp', 'Crie seu JARVIS', 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO.', 'jarvis', '#/jornada/jarvis/1'],
+    ['app/#/cadastro', pagina?.capa, 'Crie sua página de vendas', 'Diga como quer seu site e a IA monta em 30 segundos.', '', '#/ia/pagina'],
     ['app/#/cadastro', 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', 'Carrosséis automáticos com IA', 'Um time de IA que monta seus carrosséis virais, você só aprova.', '', '#/ia/carrossel'],
     ['app/#/cadastro', video?.capa, video?.titulo, video?.subtitulo, '', '#/jornada/video-e-motion/1'],
     ['#jornadas', capaDe(jornadas, 'atendimento-whatsapp'), 'Jornadas e Missões', 'Vender mais, atender no automático ou criar seu app, com o prompt de cada missão.'],
@@ -39,7 +39,9 @@ async function montar() {
     ['#niveis', niv.niveis[1]?.capa, 'Seu nível', 'Aprendiz, Praticante, Profissional, Especialista e Referência. Sobe a cada missão concluída.'],
   ].map(([h, c, t, l, k, d]) => `<a class="card item lp-bloco${k ? ` ${k}` : ''}" href="${h}"${dest(d)}>${c ? `<div class="midia">${img(c, /\/biblioteca\//.test(c) ? c : v640(c), '')}</div>` : ''}<div class="item-corpo"><h3>${t}</h3><p>${esc(l)}</p></div></a>`).join('');
 
-  $('#lp-jornadas').innerHTML = jornadas.map((x) => card({ capa: x.capa, titulo: x.titulo, linha: x.subtitulo, destino: `#/jornada/${x.id}/1`,
+  // "O que tem dentro" já mostra Jarvis, página, carrosséis e vídeo: esses 4 + grupo-de-ofertas (que fica só em Negócios com IA) saem de "Uma jornada para cada objetivo" para não repetir o card na LP.
+  const foraDaJornada = ['jarvis', 'pagina-de-vendas', 'carrosseis', 'video-e-motion', 'grupo-de-ofertas'];
+  $('#lp-jornadas').innerHTML = jornadas.filter((x) => !foraDaJornada.includes(x.id)).map((x) => card({ capa: x.capa, titulo: x.titulo, linha: x.subtitulo, destino: `#/jornada/${x.id}/1`,
     meta: `<div class="meta"><span>${ic('list-checks')}${D.missoesDe(x).length} missões</span></div>`, rodape: 'Começar' })).join('');
 
   // Projetos com vídeo primeiro: o vídeo é do próprio repositório e mostra o projeto rodando
