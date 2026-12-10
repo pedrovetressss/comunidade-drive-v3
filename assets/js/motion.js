@@ -8,7 +8,7 @@
 // ======================================================================================================
 // Motor (vai como texto para dentro do iframe: não pode usar nada de fora desta função)
 // ======================================================================================================
-import { ICONES } from './icones.js?v=202612092259';
+import { ICONES } from './icones.js?v=202612100011';
 
 export function motor() {
   'use strict';
@@ -618,13 +618,18 @@ const cenaSegura = (c) => typeof c === 'string' && c.trim() && !/<\/|<!--|<scrip
 // Logo e foto da pessoa (parte 3.5): só data URL de imagem, que a CSP do HTML aceita (img-src data:)
 const imagemSegura = (u) => (typeof u === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u) ? u : null);
 export function montarHTML(r, fonte = '', midia = {}) {
+  const temMapaFotos = r.cenas.some((c) => Number.isInteger(c.foto_usuario));
   const dados = {
     formato: r.formato, w: r.w, h: r.h, fps: r.fps || 30, duracao: r.duracao, paleta: r.paleta, textos: r.textos,
     cenas: r.cenas.map((c) => ({ inicio: c.inicio, fim: c.fim, frase: c.frase, efeito: c.efeito, transicao: c.transicao, cena: c.cena || null, codigo: cenaSegura(c.codigo) ? true : false })),
-    logo: imagemSegura(midia.logo), foto: imagemSegura(midia.imagens?.[0]),
+    logo: imagemSegura(midia.logo), foto: temMapaFotos ? null : imagemSegura(midia.imagens?.[0]),
     // Parte 4: o ícone de cada cena (Lucide, na cor de destaque) e a foto que o servidor gerou para a cena
     icones: r.cenas.map((c) => (c.icone && ICONES[c.icone] ? `data:image/svg+xml;base64,${btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="${/^#[0-9a-f]{6}$/i.test(r.paleta?.fundo || '') ? r.paleta.fundo : '#000000'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONES[c.icone]}</svg>`)}` : null)),
-    fotos: r.cenas.map((c) => imagemSegura(c.imagem?.b64 ? `data:${c.imagem.tipo || 'image/jpeg'};base64,${c.imagem.b64}` : null)),
+    fotos: r.cenas.map((c) => {
+      const fotoUsuario = Number.isInteger(c.foto_usuario) ? midia.imagens?.[c.foto_usuario] : null;
+      const fotoGerada = c.imagem?.b64 ? `data:${c.imagem.tipo || 'image/jpeg'};base64,${c.imagem.b64}` : null;
+      return imagemSegura(fotoUsuario || fotoGerada);
+    }),
   };
   const json = JSON.stringify(dados).replace(/</g, '\\u003c');
   const cenas = r.cenas.map((c, i) => (cenaSegura(c.codigo) ? `<script>__C[${i}]=function(ctx,p,W,H,M,T,s){\n${c.codigo}\n};</script>` : '')).join('\n');

@@ -237,6 +237,11 @@ async function chat(uid: string, msg: string, uso: Record<string, unknown>, falh
 
 // Briefing: só texto, cada campo com teto. Nada do navegador vira instrução (vai entre <briefing> como dado).
 function limpo(v: unknown, max: number) { return String(v ?? '').replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, max); }
+function nomeNegocio(b: Record<string, unknown>, max: number) {
+  const origem = String(b.negocio || b.briefing || '');
+  const nome = origem.match(/(?:neg[oó]cio(?:\s+e\s+cidade)?|empresa|marca)\s*:\s*([^\n.;]+)/i)?.[1] || origem;
+  return limpo(nome, max);
+}
 function lerBriefing(b: Record<string, unknown>, campos: [string, number, boolean][]) {
   const out: Record<string, string> = {};
   for (const [k, max, obrig] of campos) {
@@ -247,13 +252,49 @@ function lerBriefing(b: Record<string, unknown>, campos: [string, number, boolea
 }
 const briefingTexto = (b: Record<string, string>, rotulos: Record<string, string>) =>
   `<briefing>\n${Object.entries(rotulos).map(([k, r]) => `${r}: ${b[k] || '(não informado)'}`).join('\n')}\n</briefing>`;
+type FotoUsuario = { id: number; mime_type: string; data: string };
+type ParteGemini = { text: string } | { inline_data: { mime_type: string; data: string } };
+type PaletaUsuario = { preset?: string; fundo?: string; fundo2?: string; texto?: string; suave?: string; principal?: string; destaque?: string };
+function paletaDoBriefing(v: unknown): PaletaUsuario | null {
+  if (v == null) return null;
+  if (typeof v === 'string') {
+    try { v = JSON.parse(v); } catch { throw new Error('Revise o mapa de cores.'); }
+  }
+  if (typeof v !== 'object' || Array.isArray(v)) throw new Error('Revise o mapa de cores.');
+  const p = v as Record<string, unknown>, out: PaletaUsuario = {};
+  const chaves = ['fundo', 'fundo2', 'texto', 'suave', 'principal', 'destaque'] as const;
+  for (const k of chaves) {
+    if (p[k] === undefined) continue;
+    const c = String(p[k]);
+    if (!/^#[0-9a-f]{6}$/i.test(c)) throw new Error('Revise o mapa de cores.');
+    out[k] = c.toLowerCase();
+  }
+  out.preset = typeof p.preset === 'string' ? p.preset : undefined;
+  return out.fundo ? out : null;
+}
+function fotosDoBriefing(v: unknown): FotoUsuario[] {
+  if (v == null) return [];
+  if (!Array.isArray(v) || v.length > 3) throw new Error('Envie no máximo 3 fotos.');
+  return v.map((item, id) => {
+    const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(item));
+    if (!m || m[2].length > 1200000) throw new Error(`A foto ${id + 1} não pôde ser lida. Tente uma imagem menor.`);
+    return { id, mime_type: m[1], data: m[2] };
+  });
+}
+function partesComFotos(texto: string, fotos: FotoUsuario[]): ParteGemini[] {
+  return [{ text: texto }, ...fotos.flatMap((f) => [
+    { text: `Foto enviada ${f.id}. Analise esta imagem para escolher onde ela combina.` },
+    { inline_data: { mime_type: f.mime_type, data: f.data } },
+  ])];
+}
 
 // ---- Página de vendas ----
 function whatsappLink(numero: string, oferta: string) {
   let d = numero.replace(/\D/g, '');
   if (d.length === 10 || d.length === 11) d = '55' + d;
   if (d.length < 12 || d.length > 13) throw new Error('Confira o WhatsApp: use DDD e número, como (62) 99999-1234.');
-  const msg = `Olá! Vi a página e quero saber mais sobre ${oferta.split(/[.,;]/)[0].slice(0, 80)}.`;
+  const assunto = oferta ? ` sobre ${oferta.split(/[.,;]/)[0].slice(0, 80)}` : '';
+  const msg = `Olá! Vi a página e quero saber mais${assunto}.`;
   return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`;
 }
 async function buscarFoto(termo: string, deitada: boolean, usados: Set<number>) {
@@ -286,41 +327,111 @@ function sanear(html: string) {
 }
 // ---- Página de vendas: o documento sai do molde ----
 const attr = (t: string) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string));
-async function montarLP(d: { titulo: string; descricao: string; cores: Record<string, string>; corpo: string }) {
+type EstiloLP = { nome: string; instrucao: string; layout: string; efeitos: string[]; fundo: string; alternado: string; texto: string; mutado: string; card: string; borda: string; raio: string; fonte: string; display: string; sombra: string };
+const estiloLP = (nome: string, instrucao: string, cores: [string, string, string, string, string, string], raio: string, fonte: string, layout: string, efeitos: string[] = [], sombra = '0 10px 30px rgba(0,0,0,.08)', display = fonte): EstiloLP => ({
+  nome, instrucao, layout, efeitos, fundo: cores[0], alternado: cores[1], texto: cores[2], mutado: cores[3], card: cores[4], borda: cores[5],
+  raio, fonte, display, sombra,
+});
+const ESTILOS_LP: Record<string, EstiloLP> = {
+  apple: estiloLP('Minimalista Premium · Apple', 'Galeria de produto: muito espaço, título grande e leve, foto protagonista, um único destaque de cor, sem sombras decorativas.', ['#ffffff', '#f5f5f7', '#1d1d1f', '#6e6e73', '#ffffff', '#e0e0e0'], '8px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'gallery', [], 'none'),
+  resend: estiloLP('Dark Premium · Resend', 'Canvas quase preto, títulos editoriais com serifa, linhas brancas quase invisíveis, brilho discreto e sem enfeites.', ['#000000', '#08090b', '#fcfdff', '#a1a4a5', '#0a0a0c', 'rgba(255,255,255,.08)'], '12px', 'Inter,system-ui,sans-serif', 'editorial', [], '0 16px 42px rgba(0,0,0,.3)', 'Georgia,"Times New Roman",serif'),
+  netlify: estiloLP('SaaS Moderno · Netlify', 'SaaS moderno e legível: fundo grafite, superfície em camadas, gradiente de destaque, cards bem agrupados e CTA visível.', ['#0b0c0e', '#15171b', '#f5f5f7', '#a6a8ad', '#111317', 'rgba(255,255,255,.12)'], '16px', 'Inter,system-ui,sans-serif', 'split'),
+  anthropic: estiloLP('Editorial Elegante · Anthropic', 'Editorial elegante em creme e tons terrosos, títulos serifados, linhas finas e parágrafos confortáveis.', ['#faf9f6', '#f1efe9', '#24221f', '#66625c', '#fffefa', '#e4dfd5'], '6px', 'Georgia,"Times New Roman",serif', 'editorial', [], '0 12px 30px rgba(47,39,28,.06)'),
+  openai: estiloLP('Editorial Preto e Branco · OpenAI', 'Editorial preto e branco de alto contraste, hierarquia tipográfica forte, grid preciso e sem gradientes decorativos.', ['#ffffff', '#f4f4f4', '#101010', '#525252', '#ffffff', '#d6d6d6'], '4px', 'Arial,Helvetica,sans-serif', 'editorial', [], '0 8px 22px rgba(0,0,0,.06)'),
+  lovable: estiloLP('Startup Criativa · Lovable', 'Startup criativa com fundos suaves, formas arredondadas, gradientes controlados e cards dinâmicos sem perder leitura.', ['#fbf8ff', '#f3edff', '#241c31', '#6f6579', '#ffffff', '#e8def5'], '24px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'split'),
+  supabase: estiloLP('Tech Minimalista · Supabase', 'Tech minimalista em carvão, verde como sinal de ação, painéis técnicos e bordas finas; sem excesso de neon.', ['#121212', '#181a18', '#f4f4f4', '#a6aaa6', '#191b19', 'rgba(255,255,255,.1)'], '10px', 'Inter,system-ui,sans-serif', 'split'),
+  mastercard: estiloLP('Corporativo Premium · Mastercard', 'Editorial corporativo em creme, formas circulares, curvas amplas, CTA preto e tipografia geométrica sem serifa.', ['#f3f0ee', '#fcfbfa', '#141413', '#696969', '#ffffff', '#e4dfda'], '28px', 'Arial,Helvetica,sans-serif', 'editorial', [], '0 24px 48px rgba(0,0,0,.08)'),
+  shopify: estiloLP('E-commerce Premium · Shopify', 'Comércio cinematográfico: foto grande, produto e oferta em destaque, texto curto e CTA em formato de pílula.', ['#0b1112', '#172123', '#f8faf8', '#b6c1bd', '#111a1b', 'rgba(255,255,255,.12)'], '22px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'bands', ['reveal', 'zoom']),
+  airbnb: estiloLP('Marketplace Moderno · Airbnb', 'Marketplace acolhedor, branco quente, fotos grandes, cards leves e cantos bem arredondados.', ['#ffffff', '#f7f7f7', '#222222', '#717171', '#ffffff', '#e6e6e6'], '22px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'split'),
+  gemini: estiloLP('App de IA · Gemini', 'Tecnologia luminosa com gradientes azul-violeta suaves, cartões claros, ícones limpos e sensação de interface inteligente.', ['#f7f8ff', '#eef1ff', '#171a2c', '#62677e', '#ffffff', '#dfe3f3'], '24px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'split'),
+  'agent-wave': estiloLP('IA Futurista · Agent Wave', 'IA futurista em azul profundo, acentos ciano, halo de luz e ondas abstratas discretas atrás do conteúdo.', ['#080d19', '#0e1724', '#eff8ff', '#9eb1c5', '#101b29', 'rgba(147,220,255,.14)'], '18px', 'Inter,system-ui,sans-serif', 'cinematic', ['reveal']),
+  'facet-glass': estiloLP('Vidro 3D Premium · Facet Glass', 'Painéis de vidro escuro com contorno luminoso e desfoque moderado; cada texto deve continuar legível.', ['#080b14', '#101522', '#f4f7ff', '#a8b1c7', 'rgba(255,255,255,.07)', 'rgba(255,255,255,.16)'], '20px', 'Inter,system-ui,sans-serif', 'cinematic', ['tilt']),
+  playstation: estiloLP('Lançamento Gamer · PlayStation', 'Ritmo de lançamento gamer em faixas escuras e claras, azul como CTA e imagens de produto dominantes.', ['#080a10', '#111722', '#f7f8fa', '#acb5c3', '#121722', 'rgba(255,255,255,.12)'], '8px', 'Arial,Helvetica,sans-serif', 'bands', ['reveal']),
+  vasari: estiloLP('Portfólio Retrô VHS · Vasari', 'Arquivo retrô de cinema: preto, etiquetas compactas, contraste forte e tipografia de arquivo sem sacrificar a leitura.', ['#090909', '#151515', '#f0eee8', '#aaa69c', '#111111', '#343434'], '4px', 'ui-monospace,SFMono-Regular,Consolas,monospace', 'editorial', ['reveal']),
+  matrix: estiloLP('Efeito Matrix · Glyph Landing', 'Estética Matrix escura com chuva de caracteres verde discreta no fundo, sem sobrepor texto ou chamadas.', ['#030906', '#07120b', '#e9ffef', '#9ab8a0', '#07100a', 'rgba(70,255,125,.18)'], '6px', 'ui-monospace,SFMono-Regular,Consolas,monospace', 'matrix', ['matrix']),
+  'cinematic-3d': estiloLP('Experiência 3D · Cinematic Website', 'Hero cinematográfico com foto em profundidade, superfícies escuras e movimentos 3D pequenos, sem bibliotecas externas.', ['#080b12', '#101520', '#f6f7fb', '#aeb6c4', '#10151f', 'rgba(255,255,255,.12)'], '18px', 'Inter,system-ui,sans-serif', 'cinematic', ['reveal', 'tilt', 'parallax']),
+  'follow-mouse': estiloLP('Follow the Mouse · Pixel Perfect', 'A imagem principal acompanha o cursor com leve inclinação e retorno elástico; no toque e teclado fica estável.', ['#0b0d12', '#141820', '#f5f6f8', '#aeb3be', '#11151c', 'rgba(255,255,255,.12)'], '14px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'cinematic', ['tilt']),
+  tunnel: estiloLP('Galeria em Túnel 3D · Codrops', 'Cards com perspectiva e profundidade de túnel, navegação convencional preservada e sem dependência de WebGPU.', ['#050505', '#111111', '#f5f5f5', '#a4a4a4', '#0b0b0b', '#292929'], '12px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'tunnel', ['tunnel', 'reveal']),
+  xray: estiloLP('Lanterna de Raio-X · Pixel Perfect', 'Imagem do hero com foco circular que segue o cursor e realça a própria foto; fallback estático em celulares.', ['#10131a', '#191e28', '#f7f8fb', '#b4bac5', '#151a22', 'rgba(255,255,255,.12)'], '16px', 'Inter,system-ui,sans-serif', 'cinematic', ['xray']),
+  axon: estiloLP('Logo em Partículas · AXON', 'Fundo escuro tecnológico com pontos orbitais lentos em torno do topo; marca e textos permanecem nítidos.', ['#090714', '#15102a', '#f8f6ff', '#b4accb', '#120e20', 'rgba(184,144,255,.18)'], '16px', 'Inter,system-ui,sans-serif', 'cinematic', ['particles']),
+  'moss-island': estiloLP('Objeto 3D Flutuante · Moss Island', 'Imagem do produto flutua sobre uma ilha visual orgânica, com verde musgo, luz natural e movimento lento.', ['#edf1e9', '#e3eadf', '#1e281e', '#657160', '#f8faf5', '#d5ddcf'], '26px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'gallery', ['float']),
+  parallax: estiloLP('Paisagem em Camadas 3D · Pixel Perfect', 'Cena em camadas com sensação de paisagem e parallax comedido; texto e CTA ficam sempre imóveis e legíveis.', ['#10191a', '#182526', '#f5f8f5', '#b1c0b9', '#172221', 'rgba(255,255,255,.12)'], '18px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'cinematic', ['parallax', 'reveal']),
+  mashhad: estiloLP('Produto 3D ao Rolar · Mashhad', 'Destaque de produto com perspectiva e aproximação gradual durante a rolagem, sem gerar ou exigir um modelo 3D.', ['#090a0b', '#151718', '#f5f5f4', '#afb3b1', '#101213', 'rgba(255,255,255,.12)'], '14px', 'Inter,system-ui,sans-serif', 'cinematic', ['tilt', 'zoom']),
+  'scroll-transition': estiloLP('Transição ao Rolar · Codrops', 'Seções entram em sequência com transições suaves no scroll; conteúdo completo continua disponível sem JavaScript.', ['#f4f0e9', '#eae4da', '#27231e', '#70695f', '#fcfaf6', '#ddd6ca'], '12px', 'Georgia,"Times New Roman",serif', 'editorial', ['reveal']),
+  'scroll-film': estiloLP('Vídeo ao Rolar · Scroll Film Studio', 'Ritmo de filme ao rolar, com aproximação gradual da imagem principal e entradas cinematográficas entre seções, sem depender de vídeo externo.', ['#09090d', '#16151d', '#f7f5fa', '#b6b1bf', '#111017', 'rgba(255,255,255,.12)'], '12px', 'Inter,system-ui,sans-serif', 'cinematic', ['reveal', 'parallax', 'zoom']),
+  'laptop-zoom': estiloLP('Zoom no Notebook · Laptop Portfolio', 'A foto principal se aproxima como uma câmera mergulhando na tela de um notebook, mantendo texto e navegação acessíveis.', ['#0b0d12', '#151a23', '#f6f7fa', '#b4bac5', '#11151c', 'rgba(255,255,255,.12)'], '14px', 'Inter,system-ui,sans-serif', 'cinematic', ['zoom', 'reveal']),
+  'pixel-perfect': estiloLP('Pixel Perfect · nível avançado', 'Hero de alto impacto, imagem integrada à composição, hierarquia precisa e movimento comedido em telas pequenas.', ['#0a0d14', '#151b25', '#f6f8fb', '#aeb8c7', '#111722', 'rgba(255,255,255,.12)'], '14px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'cinematic', ['tilt', 'reveal']),
+};
+const EFEITOS_LP = new Set(['reveal', 'tilt', 'parallax', 'zoom', 'float', 'xray', 'matrix', 'tunnel', 'particles']);
+const SCRIPT_EFEITOS_LP = `<script>(()=>{const b=document.body,fx=new Set((b.dataset.efeitos||'').split(/\\s+/)),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;let raf=0;const hero=b.querySelector('.hero-foto');if(fx.has('reveal')&&!reduce&&'IntersectionObserver'in window){document.documentElement.classList.add('lp-reveal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lp-visivel');io.unobserve(e.target)}}),{threshold:.12});b.querySelectorAll('section,footer').forEach(e=>io.observe(e))}if(hero&&fine&&!reduce&&(fx.has('tilt')||fx.has('float'))){const img=hero.querySelector('img');if(img){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;img.style.setProperty('--tilt-x',(-y*5)+'deg');img.style.setProperty('--tilt-y',(x*7)+'deg')});hero.addEventListener('pointerleave',()=>{img.style.setProperty('--tilt-x','0deg');img.style.setProperty('--tilt-y','0deg')})}}if(hero&&fx.has('xray')&&fine&&!reduce){const base=hero.querySelector('img');if(base){const lens=base.cloneNode();lens.alt='';lens.setAttribute('aria-hidden','true');lens.className+=' lp-xray';hero.append(lens);hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();lens.style.setProperty('--x',((e.clientX-r.left)/r.width*100)+'%');lens.style.setProperty('--y',((e.clientY-r.top)/r.height*100)+'%')});hero.addEventListener('pointerleave',()=>{lens.style.setProperty('--x','50%');lens.style.setProperty('--y','50%')})}}if((fx.has('zoom')||fx.has('parallax'))&&hero){const img=hero.querySelector('img');if(img&&!reduce){const move=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect(),v=Math.max(0,Math.min(1,1-r.bottom/Math.max(1,innerHeight)));if(fx.has('zoom'))img.style.setProperty('--scroll-scale',(1+v*.12).toFixed(3));if(fx.has('parallax'))img.style.setProperty('--scroll-y',(v*24)+'px')})};addEventListener('scroll',move,{passive:true});move()}}if(fx.has('matrix')&&!reduce){const c=document.createElement('canvas'),x=c.getContext('2d');if(x){c.className='lp-matrix';c.setAttribute('aria-hidden','true');b.prepend(c);let w=0,h=0,cols=[],timer;const size=16,fit=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Array(Math.ceil(w/size)).fill(0).map(()=>Math.random()*-30)};fit();addEventListener('resize',fit,{passive:true});timer=setInterval(()=>{x.fillStyle='rgba(3,9,6,.12)';x.fillRect(0,0,w,h);x.fillStyle='#39d86b';x.font=size+'px monospace';cols.forEach((y,i)=>{x.fillText(String.fromCharCode(0x30a0+Math.random()*96),i*size,y*size);if(y*size>h&&Math.random()>.975)cols[i]=0;else cols[i]++})},80);addEventListener('pagehide',()=>clearInterval(timer),{once:true})}}})();</script>`;
+async function montarLP(d: { titulo: string; descricao: string; cores: Record<string, string>; corpo: string }, estilo = 'apple', paleta: PaletaUsuario | null = null) {
+  const config = ESTILOS_LP[estilo] || ESTILOS_LP.apple;
   const hex = (v: unknown, padrao: string) => (/^#[0-9a-f]{6}$/i.test(String(v || '').trim()) ? String(v).trim().toLowerCase() : padrao);
-  const escuro = d.cores?.fundo === 'escuro', fundo = escuro ? '#0d0f14' : '#ffffff';
+  const fundo = hex(paleta?.fundo, config.fundo);
+  const alternado = hex(paleta?.fundo2, config.alternado);
+  const textoBase = hex(paleta?.texto, config.texto);
+  const mutadoBase = hex(paleta?.suave, config.mutado);
+  const card = paleta?.fundo2 ? alternado : config.card;
+  const borda = paleta?.fundo2 ? `${textoBase}24` : config.borda;
+  const escuro = contraste(fundo, '#000000') < contraste(fundo, '#ffffff');
+  const contrasteSecoes = (c: string) => Math.min(contraste(c, fundo), contraste(c, alternado));
+  const melhorTexto = (c: string) => [c, '#ffffff', '#141414'].sort((a, b) => contrasteSecoes(b) - contrasteSecoes(a))[0];
+  const texto = melhorTexto(textoBase), mutado = melhorTexto(mutadoBase);
   // Cor que some no fundo (botão creme no branco) escurece ou clareia até aparecer
   const visivel = (c: string) => {
-    for (let k = 0; k < 12 && contraste(c, fundo) < 3; k++) c = `#${[1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)).map((x) => Math.round(escuro ? x + (255 - x) * 0.18 : x * 0.82).toString(16).padStart(2, '0')).join('')}`;
+    for (let k = 0; k < 12 && contrasteSecoes(c) < 3; k++) c = `#${[1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)).map((x) => Math.round(escuro ? x + (255 - x) * 0.18 : x * 0.82).toString(16).padStart(2, '0')).join('')}`;
     return c;
   };
-  const p = visivel(hex(d.cores?.principal, '#0f766e')), dd = visivel(hex(d.cores?.destaque, '#f97316'));
+  const p = visivel(hex(paleta?.principal, hex(d.cores?.principal, '#0f766e'))), dd = visivel(hex(paleta?.destaque, hex(d.cores?.destaque, '#f97316')));
   const sobre = (c: string) => (contraste(c, '#ffffff') >= contraste(c, '#141414') ? '#ffffff' : '#141414');
   const corpo = String(d.corpo || '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/\sstyle\s*=\s*("[^"]*"|'[^']*')/gi, '')
     .replace(/\[\[i:([a-z0-9-]+)\]\]/g, (_, n: string) => (`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${(ICONES_LP as Record<string, string>)[n] || (ICONES_LP as Record<string, string>).sparkles}</svg>`));
+  const efeitos = config.efeitos.filter((e) => EFEITOS_LP.has(e)).join(' ');
+  const script = efeitos ? SCRIPT_EFEITOS_LP.slice(8, -9) : '';
+  const digest = script ? new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(script))) : null;
+  const hashScript = digest ? `'sha256-${btoa(String.fromCharCode(...digest))}'` : "'none'";
+  const csp = `default-src 'none'; img-src 'self' data: https:; style-src 'unsafe-inline'; script-src ${hashScript}; connect-src 'none'; font-src data:; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'`;
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${attr(limpo(d.titulo, 70))}</title><meta name="description" content="${attr(limpo(d.descricao, 160))}">
+<meta http-equiv="Content-Security-Policy" content="${attr(csp)}">
 <style>${await texto('lp-molde.css')}
-:root{--p:${p};--d:${dd};--sobre-p:${sobre(p)};--sobre-d:${sobre(dd)}}</style></head>
-<body${escuro ? ' class="escuro"' : ''}>
+ :root{--p:${p};--d:${dd};--sobre-p:${sobre(p)};--sobre-d:${sobre(dd)};--f:${fundo};--f2:${alternado};--t:${texto};--m:${mutado};--c:${card};--b:${borda};--r:${config.raio};--lp-fonte:${config.fonte};--lp-display:${config.display};--lp-sombra:${config.sombra}}</style></head>
+<body${escuro ? ' class="escuro"' : ''} data-estilo="${estilo}" data-layout="${config.layout}" data-efeitos="${efeitos}">
 ${corpo}
+${efeitos ? SCRIPT_EFEITOS_LP : ''}
 </body></html>`;
 }
 async function lp(uid: string, briefing: Record<string, unknown>, falhar: number) {
-  const b = lerBriefing(briefing, [['negocio', 160, true], ['oferta', 240, true], ['publico', 240, true], ['diferencial', 240, true], ['prova', 300, false], ['whatsapp', 30, true], ['tom', 80, true]]);
-  const link = whatsappLink(b.whatsapp, b.oferta);
+  const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
+  const moderno = typeof briefing?.briefing === 'string';
+  const b = moderno
+    ? { ...lerBriefing(briefing, [['briefing', 1200, true], ['whatsapp', 30, true], ['tom', 80, true]]), negocio: nomeNegocio(briefing, 160) }
+    : lerBriefing(briefing, [['negocio', 160, true], ['oferta', 240, true], ['publico', 240, true], ['diferencial', 240, true], ['prova', 300, false], ['whatsapp', 30, true], ['tom', 80, true]]);
+  const link = whatsappLink(b.whatsapp, b.oferta || '');
+  const negocioSeparado = moderno && limpo(briefing.negocio, 160);
+  const estilo = typeof briefing?.estilo === 'string' && ESTILOS_LP[briefing.estilo] ? briefing.estilo : 'apple';
+  const configEstilo = ESTILOS_LP[estilo];
+  const paleta = paletaDoBriefing(briefing?.paleta);
+  const briefingExtra = moderno ? '' : limpo(briefing?.briefing_extra, 400);
+  const coresPersonalizadas = paleta ? JSON.stringify(paleta) : limpo(briefing?.cores, 80);
+  const dados = moderno
+    ? { ...(negocioSeparado ? { negocio: b.negocio } : {}), briefing: b.briefing, tom: b.tom, estilo: `${configEstilo.nome}: ${configEstilo.instrucao}`, cores: coresPersonalizadas || '(use as cores próprias do estilo)' }
+    : { ...b, estilo: `${configEstilo.nome}: ${configEstilo.instrucao}`, cores: coresPersonalizadas || '(use as cores próprias do estilo)', pedido: briefingExtra };
+  const rotulos = moderno
+    ? { ...(negocioSeparado ? { negocio: 'Negócio e cidade' } : {}), briefing: 'Briefing completo: negócio e cidade, oferta e preço, público, diferencial, provas reais e objetivo da página', tom: 'Tom', estilo: 'Estilo visual e direção de arte', cores: 'Mapa de cores escolhido' }
+    : { negocio: 'Negócio e cidade', oferta: 'Oferta e preço', publico: 'Para quem', diferencial: 'Diferencial', prova: 'Prova', tom: 'Tom', estilo: 'Estilo visual e direção de arte', cores: 'Cores escolhidas pela pessoa', pedido: 'Pedido específico para a página' };
   const sistema = await texto('lp-gerador.md');
   const corpo = {
     systemInstruction: { parts: [{ text: sistema }] },
-    contents: [{ role: 'user', parts: [{ text: `${briefingTexto(b, { negocio: 'Negócio e cidade', oferta: 'Oferta e preço', publico: 'Para quem', diferencial: 'Diferencial', prova: 'Prova', tom: 'Tom' })}\nGere a página.` }] }],
+    contents: [{ role: 'user', parts: partesComFotos(`${briefingTexto({ ...dados, fotos: fotosUsuario.length ? fotosUsuario.map((f) => f.id).join(', ') : 'nenhuma' }, { ...rotulos, fotos: 'Fotos anexadas, com índices para escolha' })}\nEm cada item de imagens, foto_usuario deve ser o índice da foto anexada que combina com aquela seção, ou -1. Não repita uma foto. Gere a página.`, fotosUsuario) }],
     generationConfig: {
       temperature: 0.7, maxOutputTokens: 20000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
       responseJsonSchema: {
         type: 'object', required: ['titulo', 'descricao', 'cores', 'imagens', 'corpo'], properties: {
           titulo: { type: 'string' }, descricao: { type: 'string' },
           cores: { type: 'object', required: ['principal', 'destaque', 'fundo'], properties: { principal: { type: 'string' }, destaque: { type: 'string' }, fundo: { type: 'string', enum: ['claro', 'escuro'] } } },
-          imagens: { type: 'array', minItems: 3, maxItems: 5, items: { type: 'object', required: ['id', 'busca', 'alt'], properties: { id: { type: 'integer' }, busca: { type: 'string' }, alt: { type: 'string' } } } },
+          imagens: { type: 'array', minItems: 3, maxItems: 5, items: { type: 'object', required: ['id', 'busca', 'alt', 'foto_usuario'], properties: { id: { type: 'integer' }, busca: { type: 'string' }, alt: { type: 'string' }, foto_usuario: { type: 'integer', minimum: -1, maximum: 2 } } } },
           corpo: { type: 'string' },
         },
       },
@@ -331,18 +442,24 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
     if (!/<section[\s>]/i.test(d.corpo || '') || !/<\/footer>/i.test(d.corpo)) throw new Error('corpo incompleto');
     if (!d.corpo.includes('{{WHATSAPP}}')) throw new Error('sem botão de WhatsApp');
     if (!Array.isArray(d.imagens) || !d.imagens.length) throw new Error('sem imagens');
+    if (d.imagens.some((im: Record<string, unknown>) => !Number.isInteger(im.foto_usuario) || Number(im.foto_usuario) < -1 || Number(im.foto_usuario) >= fotosUsuario.length)) throw new Error('foto_usuario fora das imagens enviadas');
     return d;
   }, falhar);
   if (!g.valor) { await registrar(uid, 'lp', g); return null; }
-  const d = g.valor as { titulo: string; descricao: string; cores: Record<string, string>; imagens: { id: number; busca: string; alt: string }[]; corpo: string; html: string };
+  const d = g.valor as { titulo: string; descricao: string; cores: Record<string, string>; imagens: { id: number; busca: string; alt: string; foto_usuario: number }[]; corpo: string; html: string };
+  const cores = moderno ? [] : coresPersonalizadas.match(/#[0-9a-fA-F]{6}/g) || [];
+  if (cores[0]) d.cores.principal = cores[0];
+  if (cores[1]) d.cores.destaque = cores[1];
   // O molde do site (lp-molde.css: seções, cards, ícones, botões) com as cores que a IA escolheu; o corpo vem da IA
-  d.html = await montarLP(d);
+  d.html = await montarLP(d, estilo, paleta);
   // Fotos do banco (busca pela API; nada gerado). A 1 é a do topo, deitada e maior.
   const usados = new Set<number>();
-  // Parte 3.5: as primeiras fotos são as da pessoa (o navegador troca o "minha-foto-N" pela foto dela; nada sai do banco)
-  const minhas = Math.min(3, Math.max(0, Math.round(Number(briefing?.minhas_fotos) || 0)));
+  const fotosUsuarioUsadas = new Set<number>();
   const fotos = await Promise.all(d.imagens.slice(0, 5).map(async (im, i) => {
-    if (i < minhas) return { id: im.id, url: `minha-foto-${i}`, arquivo: `imagens/sua-foto-${i + 1}.jpg`, b64: '', kb: 0, minha: true };
+    if (im.foto_usuario >= 0 && im.foto_usuario < fotosUsuario.length && !fotosUsuarioUsadas.has(im.foto_usuario)) {
+      fotosUsuarioUsadas.add(im.foto_usuario);
+      return { id: im.id, url: `minha-foto-${im.foto_usuario}`, arquivo: `imagens/sua-foto-${im.foto_usuario + 1}.jpg`, b64: '', kb: 0, minha: true, foto_usuario: im.foto_usuario };
+    }
     const achou = (await buscarFoto(im.busca, i === 0, usados).catch(() => null)) || (await buscarFoto(b.negocio.split(/[,.-]/)[0], true, usados).catch(() => null));
     if (!achou) return null;
     // Ajustes 3 · Parte 4: a foto vem do download da API (sem marca d'água), em tamanho médio (~1.200 px), e não da prévia do banco
@@ -367,7 +484,7 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   html = html.split(/(<style[\s\S]*?<\/style>)/i).map((parte, i) => (i % 2 ? parte : parte.replace(/>([^<]+)</g, (_, t) => `>${semInvencao(t, numeros)}<`))).join('');
   const ok = fotos.filter(Boolean);
   await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length);
-  return { titulo: limpo(d.titulo, 80) || b.negocio, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
+  return { titulo: limpo(d.titulo, 80) || b.negocio, estilo: configEstilo.nome, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
 }
 
 // ---- Posts e anúncios ----
@@ -382,13 +499,19 @@ function semInvencao(s: string, numerosBriefing: Set<string>) {
   });
 }
 async function posts(uid: string, briefing: Record<string, unknown>, falhar: number) {
-  const b = lerBriefing(briefing, [['negocio', 160, true], ['oferta', 240, true], ['publico', 300, true], ['diferencial', 240, true], ['rede', 60, true], ['tom', 80, true], ['prova', 300, false]]);
+  const moderno = typeof briefing?.briefing === 'string';
+  const b = moderno
+    ? lerBriefing(briefing, [['briefing', 1200, true], ['rede', 60, true], ['tom', 80, true]])
+    : lerBriefing(briefing, [['negocio', 160, true], ['oferta', 240, true], ['publico', 300, true], ['diferencial', 240, true], ['rede', 60, true], ['tom', 80, true], ['prova', 300, false]]);
   const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((n) => n.replace(/\./g, '').split(',')[0]));
   const sistema = await texto('posts-anuncios.md');
   const str = { type: 'string' };
+  const rotulos = moderno
+    ? { briefing: 'Briefing completo: negócio e cidade, oferta e preço, público, diferencial, prova real e ação desejada', rede: 'Rede', tom: 'Tom' }
+    : { negocio: 'Negócio e nicho', oferta: 'Oferta e preço', publico: 'Público e dor', diferencial: 'Diferencial', rede: 'Rede', tom: 'Tom', prova: 'Prova' };
   const corpo = {
     systemInstruction: { parts: [{ text: sistema }] },
-    contents: [{ role: 'user', parts: [{ text: `${briefingTexto(b, { negocio: 'Negócio e nicho', oferta: 'Oferta e preço', publico: 'Público e dor', diferencial: 'Diferencial', rede: 'Rede', tom: 'Tom', prova: 'Prova' })}\nGere os 10 ganchos e os 5 anúncios.` }] }],
+    contents: [{ role: 'user', parts: [{ text: `${briefingTexto(b, rotulos)}\nGere os 10 ganchos e os 5 anúncios.` }] }],
     generationConfig: {
       temperature: 0.35, maxOutputTokens: 8000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
       responseJsonSchema: {
@@ -470,74 +593,88 @@ function svgSeguro(svg: unknown) {
   return ok || /<(rect|circle|path|ellipse|polygon)/.test(limpo) ? limpo.replace(/<svg(?![^>]*xmlns=)/, '<svg xmlns="http://www.w3.org/2000/svg"') : '';
 }
 async function carrossel(uid: string, briefing: Record<string, unknown>, falhar: number) {
-  const b = lerBriefing(briefing, [['negocio', 160, true], ['publico', 300, true], ['tema', 200, false], ['oferta', 240, false], ['prova', 300, false], ['cta', 80, false], ['tom', 80, false]]);
+  const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
+  const moderno = typeof briefing?.briefing === 'string';
+  const b = moderno
+    ? { ...lerBriefing(briefing, [['briefing', 1200, true], ['tom', 80, true]]), negocio: nomeNegocio(briefing, 160) }
+    : lerBriefing(briefing, [['negocio', 160, true], ['publico', 300, true], ['tema', 200, false], ['oferta', 240, false], ['prova', 300, false], ['cta', 80, false], ['tom', 80, false], ['briefing_extra', 400, false]]);
+  const negocioSeparado = moderno && limpo(briefing.negocio, 160);
+  const paleta = paletaDoBriefing(briefing?.paleta);
   const objetivo = OBJETIVOS.includes(String(briefing?.objetivo)) ? String(briefing?.objetivo) : OBJETIVOS[0];
   const formato = FORMATOS_CAR.includes(String(briefing?.formato)) ? String(briefing?.formato) : FORMATOS_CAR[0];
   const n = Math.min(8, Math.max(3, Math.round(Number(briefing?.slides) || 5)));
   const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((x) => x.replace(/\./g, '').split(',')[0]));
   const sistema = await texto('carrossel.md');
   const str = { type: 'string' };
+  const dados = moderno ? { ...(negocioSeparado ? { negocio: b.negocio } : {}), briefing: b.briefing, tom: b.tom, objetivo, formato, slides: String(n), paleta: JSON.stringify(paleta || {}) }
+    : { ...b, objetivo, formato, slides: String(n), paleta: JSON.stringify(paleta || {}) };
+  const rotulos = moderno ? { ...(negocioSeparado ? { negocio: 'Negócio e cidade' } : {}), briefing: 'Briefing completo: negócio e cidade, oferta e preço se houver, público, assunto, fatos reais e ação final', tom: 'Tom', objetivo: 'Objetivo', formato: 'Formato', slides: 'Slides no miolo', paleta: 'Mapa de cores' }
+    : { negocio: 'Negócio e cidade', publico: 'Público e dor', tema: 'Tema', oferta: 'Oferta e preço', prova: 'Prova', cta: 'Chamada final', tom: 'Tom', briefing_extra: 'Briefing adicional sobre o que a pessoa quer', objetivo: 'Objetivo', formato: 'Formato', slides: 'Slides no miolo', paleta: 'Mapa de cores' };
   const corpo = {
     systemInstruction: { parts: [{ text: sistema }] },
-    contents: [{ role: 'user', parts: [{ text: `${briefingTexto({ ...b, objetivo, formato, slides: String(n) }, { negocio: 'Negócio e cidade', publico: 'Público e dor', tema: 'Tema', oferta: 'Oferta e preço', prova: 'Prova', cta: 'Chamada final', tom: 'Tom', objetivo: 'Objetivo', formato: 'Formato', slides: 'Slides no miolo' })}\nEscreva o carrossel.` }] }],
+    contents: [{ role: 'user', parts: partesComFotos(`${briefingTexto({ ...dados, fotos: fotosUsuario.length ? fotosUsuario.map((f) => f.id).join(', ') : 'nenhuma' }, { ...rotulos, fotos: 'Fotos anexadas e seus índices' })}\nEm arte e em cada slide, foto_usuario deve ser o índice da imagem anexada que combina com aquele quadro, ou -1. Não repita uma foto. Escreva o carrossel.`, fotosUsuario) }],
     generationConfig: {
       temperature: 0.5, maxOutputTokens: 12000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
       responseJsonSchema: {
         type: 'object', required: ['pauta', 'titulo', 'capa', 'slides', 'final', 'legenda', 'hashtags', 'arte'], properties: {
           pauta: str, titulo: str,
           capa: { type: 'object', required: ['titulo', 'subtitulo'], properties: { titulo: str, subtitulo: str } },
-          slides: { type: 'array', minItems: n, maxItems: n, items: { type: 'object', required: ['titulo', 'texto', 'icone', 'destaque'], properties: { titulo: str, texto: str, icone: { type: 'string', enum: ICONES_CAR }, destaque: str, antes: str, foto: str, busca: str } } },
+          slides: { type: 'array', minItems: n, maxItems: n, items: { type: 'object', required: ['titulo', 'texto', 'icone', 'destaque', 'foto_usuario'], properties: { titulo: str, texto: str, icone: { type: 'string', enum: ICONES_CAR }, destaque: str, antes: str, foto: str, busca: str, foto_usuario: { type: 'integer', minimum: -1, maximum: 2 } } } },
           final: { type: 'object', required: ['titulo', 'texto', 'cta'], properties: { titulo: str, texto: str, cta: str } },
           legenda: str, hashtags: { type: 'array', minItems: 3, maxItems: 8, items: str },
-          arte: { type: 'object', required: ['prompt', 'busca', 'svg'], properties: { prompt: str, busca: str, svg: str } },
+          arte: { type: 'object', required: ['prompt', 'busca', 'svg', 'foto_usuario'], properties: { prompt: str, busca: str, svg: str, foto_usuario: { type: 'integer', minimum: -1, maximum: 2 } } },
         },
       },
     },
   };
   const g = await gerar('carrossel', corpo, (t) => {
     const d = JSON.parse(t);
+    const indicesFoto = [d.arte?.foto_usuario, ...(d.slides || []).map((s: Record<string, unknown>) => s?.foto_usuario)];
+    if (indicesFoto.some((i) => !Number.isInteger(i) || Number(i) < -1 || Number(i) >= fotosUsuario.length)) throw new Error('foto_usuario fora das imagens enviadas');
+    const fotosUsadas = indicesFoto.filter((i) => Number(i) >= 0);
+    if (new Set(fotosUsadas).size !== fotosUsadas.length) throw new Error('foto repetida em mais de um slide');
     const fix = (s: unknown, max: number) => semInvencao(limpo(s, max), numeros);
-    const slides = (d.slides || []).filter((s: Record<string, string>) => s?.titulo?.trim() && s?.texto?.trim()).slice(0, n);
-    if (slides.length < Math.min(3, n)) throw new Error(`${slides.length} slides`);
+    const slides = (d.slides || []).filter((s: Record<string, unknown>) => String(s?.titulo || '').trim() && String(s?.texto || '').trim()).slice(0, n);
+    if (slides.length !== n) throw new Error(`${slides.length} de ${n} slides`);
     if (!d.capa?.titulo?.trim() || !d.final?.titulo?.trim()) throw new Error('sem capa ou final');
     const vistos = new Set<string>();
     for (const s of slides) { const k = norm(s.titulo); if (vistos.has(k)) throw new Error('slide repetido'); vistos.add(k); }
     return {
       pauta: limpo(d.pauta, 200), titulo: limpo(d.titulo, 60) || limpo(d.capa.titulo, 60),
       capa: { titulo: fix(d.capa.titulo, 90), subtitulo: fix(d.capa.subtitulo, 120) },
-      slides: slides.map((s: Record<string, string>) => {
+      slides: slides.map((s: Record<string, unknown>) => {
         const titulo = fix(String(s.titulo || '').replace(/^\s*\d+\s*[.)\-–:]\s*/, ''), 80), dest = limpo(s.destaque, 40);
-        return { titulo, texto: fix(s.texto, 260), icone: ICONES_CAR.includes(s.icone) ? s.icone : 'sparkles',
-          destaque: dest && norm(titulo).includes(norm(dest)) ? dest : '', antes: fix(s.antes, 140), foto: limpo(s.foto, 300), busca: limpo(s.busca, 60) };
+        return { titulo, texto: fix(s.texto, 260), icone: ICONES_CAR.includes(String(s.icone)) ? String(s.icone) : 'sparkles',
+          destaque: dest && norm(titulo).includes(norm(dest)) ? dest : '', antes: fix(s.antes, 140), foto: limpo(s.foto, 300), busca: limpo(s.busca, 60), foto_usuario: Number(s.foto_usuario) };
       }),
       final: { titulo: fix(d.final.titulo, 80), texto: fix(d.final.texto, 200), cta: fix(d.final.cta, 40) },
       legenda: semInvencao(String(d.legenda || '').replace(/[<>{}]/g, '').trim().slice(0, 900), numeros),
       hashtags: (d.hashtags || []).map((h: string) => `#${norm(String(h)).replace(/\s+/g, '')}`).filter((h: string) => h.length > 2).slice(0, 8),
-      arte: { prompt: limpo(d.arte?.prompt, 400), busca: limpo(d.arte?.busca, 60) || b.negocio.split(/[,.-]/)[0] },
+      arte: { prompt: limpo(d.arte?.prompt, 400), busca: limpo(d.arte?.busca, 60) || b.negocio.split(/[,.-]/)[0], foto_usuario: Number(d.arte.foto_usuario) },
       svg: svgSeguro(d.arte?.svg),
     };
   }, falhar);
   if (!g.valor) { await registrar(uid, 'carrossel', g); return null; }
-  const v = g.valor as Record<string, unknown> & { arte: { prompt: string; busca: string }; svg: string };
+  const v = g.valor as Record<string, unknown> & { arte: { prompt: string; busca: string; foto_usuario: number }; svg: string; slides: { foto_usuario: number }[] };
   // Com foto da pessoa ('minha'), a capa usa a foto dela. Sem ela: a arte de IA do Freepik; senão a ilustração em SVG que o
   // Gemini desenhou (grátis, já veio na resposta); o banco de imagens só se nem o SVG vier
   // Até 3 slides do miolo (4 com 6 ou mais) ganham foto própria (a IA escolhe quais), gerada junto com a capa
   const alvoFotos = n >= 6 ? 4 : 3, todos = v.slides as Record<string, unknown>[];
-  const slidesFoto = todos.filter((s) => s.foto || s.busca).slice(0, alvoFotos);
+  const slidesFoto = todos.filter((s) => Number(s.foto_usuario) < 0 && (s.foto || s.busca)).slice(0, alvoFotos);
   // A IA marcou menos slides do que devia: os que faltam ganham foto do assunto do próprio slide, alternados
   for (const s of todos.filter((_, k) => k % 2 === 0).concat(todos)) {
     if (slidesFoto.length >= alvoFotos) break;
-    if (slidesFoto.includes(s)) continue;
+    if (slidesFoto.includes(s) || Number(s.foto_usuario) >= 0) continue;
     s.foto = `editorial photo, ${s.titulo}, ${b.negocio}, natural light, no text, no letters, no logo`; slidesFoto.push(s);
   }
   const [arte, ...fotos] = await Promise.all([
-    briefing?.arte === 'minha' ? null : (async () => (v.arte.prompt && (await arteIA(v.arte.prompt))) || (v.svg ? null : await arteBanco(v.arte.busca)))(),
+    v.arte.foto_usuario >= 0 ? null : (async () => (v.arte.prompt && (await arteIA(v.arte.prompt))) || (v.svg ? null : await arteBanco(v.arte.busca)))(),
     ...slidesFoto.map(async (s) => (s.foto && (await arteIA(String(s.foto)))) || (s.busca ? await arteBanco(String(s.busca)) : null)),
   ]);
   slidesFoto.forEach((s, k) => { if (fotos[k]) s.imagem = fotos[k]; });
   for (const s of v.slides as Record<string, unknown>[]) { delete s.foto; delete s.busca; }
   await registrar(uid, 'carrossel', g, (arte ? 1 : 0) + fotos.filter(Boolean).length);
-  return { ...v, objetivo, formato, imagem: arte, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
+  return { ...v, objetivo, formato, imagem: arte, foto_usuario: v.arte.foto_usuario, paleta: paletaCarrossel(paleta), modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
 }
 
 // Toda manhã com aprovação (parte 3.5): o pg_cron chama a função com o segredo, 1 pessoa por chamada; o rascunho espera o "Aprovar"
@@ -559,8 +696,7 @@ async function carrosselManha(uid: string, id: number) {
 }
 
 // ---- Animação em motion (Parte 3C) ----
-// O Gemini escolhe a cena da biblioteca fixa para cada frase, a paleta e o título; o motor do site desenha, e o navegador
-// grava o vídeo. Nada do texto vem da IA: a cena aponta o número da frase do briefing. Abertura e encerramento são fixos.
+// O Gemini escreve as frases a partir do briefing (ou preserva as exatas) e escolhe as cenas; o motor do site desenha e o navegador grava.
 const FORMATOS: Record<string, [number, number, string]> = { '9:16': [1080, 1920, 'Reels/Stories 9:16'], '1:1': [1080, 1080, 'Feed 1:1'], '16:9': [1920, 1080, 'Horizontal 16:9'] };
 const ESTILOS = ['Texto cinético', 'Dados e números', 'Revelação de produto', 'Antes e depois', 'Passo a passo'];
 const TRANSICOES = ['corte', 'fade', 'deslizar', 'zoom', 'cortina', 'chicote', 'circulo'];
@@ -570,7 +706,7 @@ const EFEITOS_MANCHETE = ['slide up', 'split text', 'kinetic typography', 'blur 
 // Contraste (WCAG) para o texto aparecer no celular, mesmo com a paleta que a IA escolheu
 const lum = (h: string) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
 const contraste = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
-function paletaSegura(p: Record<string, unknown>) {
+function paletaSegura(p: PaletaUsuario | Record<string, unknown>) {
   const hex = (v: unknown, padrao: string) => { const s = String(v || '').trim(); return /^#[0-9a-f]{6}$/i.test(s) ? s.toLowerCase() : /^#[0-9a-f]{3}$/i.test(s) ? `#${s.slice(1).split('').map((c) => c + c).join('')}`.toLowerCase() : padrao; };
   const r = { fundo: hex(p?.fundo, '#1b0039'), fundo2: hex(p?.fundo2, '#4a0f8f'), texto: hex(p?.texto, '#ffffff'), destaque: hex(p?.destaque, '#dfff3f') };
   // Os 2 fundos da mesma família (um escuro e outro claro não deixam o texto aparecer nos dois): o 2º vira o 1º um pouco mais claro ou escuro
@@ -588,6 +724,13 @@ function paletaSegura(p: Record<string, unknown>) {
     }
   }
   return r;
+}
+function paletaCarrossel(p: PaletaUsuario | null) {
+  if (!p) return null;
+  const segura = paletaSegura(p);
+  const suave = /^#[0-9a-f]{6}$/i.test(String(p.suave || '')) ? String(p.suave).toLowerCase() : segura.texto;
+  const contrasteSuave = Math.min(contraste(suave, segura.fundo), contraste(suave, segura.fundo2));
+  return { ...segura, suave: contrasteSuave >= 4.5 ? suave : segura.texto, preset: p.preset };
 }
 // Tempo de cada cena: sem buraco, até a duração pedida, e com tempo de leitura (0,9 s + 0,3 s por palavra)
 function ajustarTempos(cenas: { inicio: number; fim: number; frase: number }[], dur: number, textos: string[]) {
@@ -615,34 +758,65 @@ function ajustarTempos(cenas: { inicio: number; fim: number; frase: number }[], 
   cenas.forEach((c, i) => { c.inicio = Math.round(t * 100) / 100; t += d[i] * k; c.fim = i === n - 1 ? dur : Math.round(t * 100) / 100; });
 }
 async function motion(uid: string, briefing: Record<string, unknown>, falhar: number) {
-  const b = lerBriefing(briefing, [['negocio', 200, true], ['cores', 80, false], ['cta', 60, true]]);
-  const frases = String(briefing?.frases ?? '').split(/\r?\n/).map((f) => limpo(f, 80)).filter((f) => f.length >= 2).slice(0, 5);
-  if (!frases.length) throw new Error('Escreva pelo menos 1 frase para aparecer na tela.');
+  const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
+  const moderno = typeof briefing?.briefing === 'string';
+  const b = moderno
+    ? { ...lerBriefing(briefing, [['briefing', 1200, true], ['cta', 60, true], ['tom', 80, true]]), negocio: nomeNegocio(briefing, 200) }
+    : lerBriefing(briefing, [['negocio', 200, true], ['cores', 80, false], ['cta', 60, true], ['briefing_extra', 400, false]]);
+  const negocioSeparado = moderno && limpo(briefing.negocio, 200);
+  const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((n) => n.replace(/\./g, '').split(',')[0]));
+  const linhasFrases = String(briefing?.frases ?? '').split(/\r?\n/).map((f) => f.trim()).filter(Boolean);
+  if (linhasFrases.length > 5) throw new Error('Use no máximo 5 frases exatas.');
+  if (linhasFrases.some((f) => f.length > 80 || limpo(f, 80).length < 2)) throw new Error('Cada frase exata deve ter de 2 a 80 caracteres.');
+  const frasesManuais = linhasFrases.map((f) => limpo(f, 80));
   const formato = FORMATOS[String(briefing?.formato)] ? String(briefing?.formato) : '9:16';
   const [w, h, rotFormato] = FORMATOS[formato];
   const duracao = Math.min(20, Math.max(6, Math.round(Number(briefing?.duracao) || 12)));
+  const quantidadeFrases = frasesManuais.length || Math.min(5, Math.max(3, Math.round(duracao / 3)));
   const estilo = ESTILOS.includes(String(briefing?.estilo)) ? String(briefing?.estilo) : ESTILOS[0];
-  const textos = [...frases, b.cta];
+  const paletaEscolhida = paletaDoBriefing(briefing?.paleta);
+  const ctaDoUsuario = b.cta === 'Use a chamada do briefing' ? '' : b.cta;
+  let frases = frasesManuais;
+  let ctaFinal = ctaDoUsuario;
   const sistema = await texto('motion.md');
+  const dados = moderno
+    ? { ...(negocioSeparado ? { negocio: b.negocio } : {}), briefing: b.briefing, tom: b.tom, cta: b.cta, formato: `${rotFormato} (${w}×${h})`, duracao: `${duracao} segundos`, estilo }
+    : { ...b, formato: `${rotFormato} (${w}×${h})`, duracao: `${duracao} segundos`, estilo };
+  const rotulos = moderno
+    ? { ...(negocioSeparado ? { negocio: 'Negócio e cidade' } : {}), briefing: 'Briefing completo: negócio e cidade, o que anunciar, para quem, oferta e resultado real', tom: 'Tom', cta: 'Chamada final', formato: 'Formato', duracao: 'Duração', estilo: 'Estilo' }
+    : { negocio: 'Negócio e o que o vídeo anuncia', cores: 'Cores da marca', cta: 'Chamada final', briefing_extra: 'Briefing adicional sobre o que a pessoa quer', formato: 'Formato', duracao: 'Duração', estilo: 'Estilo' };
+  const textoFrases = frasesManuais.length
+    ? `<frases exatas>\n${frasesManuais.map((t, i) => `${i}: ${t}`).join('\n')}\n</frases exatas>\nUse essas frases sem reescrever.`
+    : `Escreva exatamente ${quantidadeFrases} frases curtas para aparecer na tela, baseadas no briefing.`;
   const corpo = {
     systemInstruction: { parts: [{ text: sistema }] },
-    contents: [{ role: 'user', parts: [{ text: `${briefingTexto({ ...b, formato: `${rotFormato} (${w}×${h})`, duracao: `${duracao} segundos`, estilo, foto: briefing?.tem_foto ? 'sim' : 'não' }, { negocio: 'Negócio e o que o vídeo anuncia', cores: 'Cores da marca', formato: 'Formato', duracao: 'Duração', estilo: 'Estilo', foto: 'Tem foto do produto' })}\n<textos>\n${frases.map((t, i) => `${i}: ${t}`).join('\n')}\n</textos>\nEscolha as cenas.` }] }],
+    contents: [{ role: 'user', parts: partesComFotos(`${briefingTexto({ ...dados, fotos: fotosUsuario.length ? fotosUsuario.map((f) => f.id).join(', ') : 'nenhuma' }, { ...rotulos, fotos: 'Fotos anexadas e seus índices' })}\n${textoFrases}\nEscolha as cenas e indique foto_usuario (índice da foto anexada; -1 se nenhuma se encaixar). Não invente dados.`, fotosUsuario) }],
     generationConfig: {
       temperature: 0.5, maxOutputTokens: 3000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
       responseJsonSchema: {
-        type: 'object', required: ['titulo', 'paleta', 'cenas'], properties: {
+        type: 'object', required: ['titulo', 'frases', 'cta', 'paleta', 'cenas'], properties: {
           titulo: { type: 'string' },
+          frases: { type: 'array', minItems: quantidadeFrases, maxItems: quantidadeFrases, items: { type: 'string' } },
+          cta: { type: 'string' },
           paleta: { type: 'object', required: ['fundo', 'fundo2', 'texto', 'destaque'], properties: { fundo: { type: 'string' }, fundo2: { type: 'string' }, texto: { type: 'string' }, destaque: { type: 'string' } } },
-          cenas: { type: 'array', minItems: 1, maxItems: 5, items: { type: 'object', required: ['frase', 'cena', 'efeito', 'transicao', 'icone'], properties: {
+          cenas: { type: 'array', minItems: quantidadeFrases, maxItems: quantidadeFrases, items: { type: 'object', required: ['frase', 'cena', 'efeito', 'transicao', 'icone', 'foto_usuario'], properties: {
             frase: { type: 'integer' }, cena: { type: 'string', enum: CENAS }, efeito: { type: 'string', enum: EFEITOS_MANCHETE }, transicao: { type: 'string', enum: TRANSICOES },
-            icone: { type: 'string', enum: ICONES_CAR }, foto: { type: 'string' } } } },
+            icone: { type: 'string', enum: ICONES_CAR }, foto: { type: 'string' }, foto_usuario: { type: 'integer', minimum: -1, maximum: 2 } } } },
         },
       },
     },
   };
   const g = await gerar('motion', corpo, (t) => {
     const d = JSON.parse(t);
-    if (!Array.isArray(d.cenas) || !d.cenas.length) throw new Error('sem cenas');
+    if (!Array.isArray(d.frases) || d.frases.length !== quantidadeFrases) throw new Error('quantidade de frases diferente do pedido');
+    if (!Array.isArray(d.cenas) || d.cenas.length !== quantidadeFrases) throw new Error('quantidade de cenas diferente das frases');
+    if (d.cenas.some((c: Record<string, unknown>) => !Number.isInteger(c.foto_usuario) || Number(c.foto_usuario) < -1 || Number(c.foto_usuario) >= fotosUsuario.length)) throw new Error('foto_usuario fora das imagens enviadas');
+    const fotosUsadas = d.cenas.map((c: Record<string, unknown>) => Number(c.foto_usuario)).filter((i: number) => i >= 0);
+    if (new Set(fotosUsadas).size !== fotosUsadas.length) throw new Error('foto repetida em mais de uma cena');
+    frases = frasesManuais.length ? frasesManuais : d.frases.map((f: unknown) => semInvencao(limpo(f, 80), numeros));
+    ctaFinal = ctaDoUsuario || semInvencao(limpo(d.cta, 60), numeros);
+    if (frases.some((f) => f.length < 2) || ctaFinal.length < 2) throw new Error('frases ou chamada final vazias');
+    const textos = [...frases, ctaFinal];
     // O miolo: 1 cena por frase, na ordem, com a cena da biblioteca que a IA escolheu (a que faltar vira "manchete")
     const porFrase = new Map<number, Record<string, unknown>>();
     for (const c of d.cenas) if (Number.isInteger(c?.frase) && c.frase >= 0 && c.frase < frases.length && !porFrase.has(c.frase)) porFrase.set(c.frase, c);
@@ -653,7 +827,7 @@ async function motion(uid: string, briefing: Record<string, unknown>, falhar: nu
         const c = porFrase.get(k) || {};
         return { inicio: 0, fim: 0, frase: k, cena: CENAS.includes(String(c.cena)) ? String(c.cena) : 'manchete',
           efeito: EFEITOS_MANCHETE.includes(String(c.efeito)) ? String(c.efeito) : 'slide up', transicao: TRANSICOES.includes(String(c.transicao)) ? String(c.transicao) : 'cortina',
-          icone: ICONES_CAR.includes(String(c.icone)) ? String(c.icone) : 'sparkles', foto: limpo(c.foto, 300) };
+          icone: ICONES_CAR.includes(String(c.icone)) ? String(c.icone) : 'sparkles', foto: limpo(c.foto, 300), foto_usuario: Number(c.foto_usuario) };
       }),
       { inicio: 0, fim: 0, frase: textos.length - 1, cena: 'encerramento', efeito: 'spring', transicao: 'deslizar' },
     ];
@@ -665,12 +839,13 @@ async function motion(uid: string, briefing: Record<string, unknown>, falhar: nu
     cenas[0].fim = Math.round(abre * 100) / 100;
     miolo.forEach((c) => { c.inicio = Math.round((c.inicio + abre) * 100) / 100; c.fim = Math.round((c.fim + abre) * 100) / 100; });
     const ult = cenas[cenas.length - 1]; ult.inicio = miolo[miolo.length - 1].fim; ult.fim = duracao;
-    return { titulo: limpo(d.titulo, 60) || b.negocio.slice(0, 60), paleta: paletaSegura(d.paleta || {}), cenas, motivos };
+    return { titulo: limpo(d.titulo, 60) || b.negocio.slice(0, 60), frases, cta: ctaFinal, paleta: paletaSegura({ ...(d.paleta || {}), ...(paletaEscolhida || {}) }), cenas, motivos };
   }, falhar);
   if (!g.valor) { await registrar(uid, 'motion', g); return null; }
-  const v = g.valor as { titulo: string; paleta: Record<string, string>; cenas: Record<string, unknown>[]; motivos: string[] };
+  const v = g.valor as { titulo: string; frases: string[]; cta: string; paleta: Record<string, string>; cenas: Record<string, unknown>[]; motivos: string[] };
+  const textos = [...v.frases, v.cta];
   // Até 2 cenas ganham foto gerada (a IA escolhe quais); a cena "produto" usa a foto da pessoa quando ela enviou
-  const podeFoto = (c: Record<string, unknown>) => ['manchete', 'cartao', 'produto'].includes(String(c.cena)) && !(c.cena === 'produto' && briefing?.tem_foto);
+  const podeFoto = (c: Record<string, unknown>) => ['manchete', 'cartao', 'produto'].includes(String(c.cena)) && Number(c.foto_usuario) < 0;
   const comFoto = v.cenas.filter((c) => c.foto && podeFoto(c)).slice(0, 2);
   // A IA não marcou as 2: as primeiras cenas que podem ter foto ganham uma do assunto da própria frase
   for (const c of v.cenas) {

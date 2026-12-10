@@ -1,17 +1,17 @@
 // DRIVE AI: o chat da comunidade e os geradores (página de vendas, posts e anúncios, animação em motion e carrossel).
 // Motion: o Gemini escolhe as cenas da biblioteca do motor, a prévia roda num iframe sandbox e o vídeo é gravado aqui.
-// Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos da pessoa ficam no navegador.
+// Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612092259';
-import { sb } from '../supabase.js?v=202612092259';
-import { md } from '../markdown.js?v=202612092259';
-import * as C from '../conta.js?v=202612092259';
-import { esfera } from '../esfera.js?v=202612092259';
-import { voltarSimples } from './forbia.js?v=202612092259';
-import * as MO from '../motion.js?v=202612092259';
-import { ICONES } from '../icones.js?v=202612092259';
-import { cssDaTela } from '../ui.js?v=202612092259';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612100011';
+import { sb } from '../supabase.js?v=202612100011';
+import { md } from '../markdown.js?v=202612100011';
+import * as C from '../conta.js?v=202612100011';
+import { esfera } from '../esfera.js?v=202612100011';
+import { voltarSimples } from './forbia.js?v=202612100011';
+import * as MO from '../motion.js?v=202612100011';
+import { ICONES } from '../icones.js?v=202612100011';
+import { cssDaTela } from '../ui.js?v=202612100011';
 await cssDaTela(import.meta.url);
 
 async function chamar(corpo) {
@@ -38,7 +38,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612092259').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612100011').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -186,39 +186,75 @@ function montarChat(el, usoInicial) {
 }
 
 // =====================================================================================
-// Geradores: briefing curto com um exemplo real em cada campo
+// Geradores: um briefing principal e controles visuais ou de formato
 // =====================================================================================
+const ESTILOS_LP_UI = {
+  apple: 'Fotos de produto em destaque, áreas limpas, tipografia grande e poucos elementos na tela.',
+  resend: 'Fundo preto, linhas finas, brilho discreto e títulos editoriais de alto contraste.',
+  netlify: 'Visual de SaaS escuro, blocos organizados, gradientes e chamadas claras.',
+  anthropic: 'Editorial quente, fundo creme, serifas elegantes e leitura confortável.',
+  openai: 'Preto e branco, tipografia forte, grid preciso e contraste direto.',
+  lovable: 'Startup vibrante, cores vivas, cards arredondados e ritmo dinâmico.',
+  supabase: 'Tech minimalista escuro, verde esmeralda, bordas discretas e conteúdo técnico.',
+  mastercard: 'Editorial corporativo em creme, formas circulares, pílulas e arcos de destaque.',
+  shopify: 'Comércio cinematográfico: produto e fotos grandes, oferta clara e botões marcantes.',
+  airbnb: 'Marketplace acolhedor, fotos grandes, cards leves e cantos suaves.',
+  gemini: 'App de IA luminoso, cores suaves, gradientes e componentes arredondados.',
+  'agent-wave': 'IA futurista escura, ondas abstratas, brilho controlado e sensação de profundidade.',
+  'facet-glass': 'Vidro translúcido, reflexos leves e superfícies com desfoque, sem reduzir legibilidade.',
+  playstation: 'Lançamento gamer em blocos escuros e claros, azul de ação e imagens impactantes.',
+  vasari: 'Portfólio retrô em preto, etiquetas de arquivo e tipografia inspirada em VHS.',
+  matrix: 'Fundo escuro com detalhes verdes e caracteres em movimento, mantendo texto e botões legíveis.',
+  'cinematic-3d': 'Hero cinematográfico com camadas e profundidade 3D sutil, sem depender de modelo externo.',
+  'follow-mouse': 'Imagem principal acompanha o cursor com movimento 3D leve; fica estática no toque.',
+  tunnel: 'Cards em perspectiva de túnel 3D, com navegação e conteúdo da página preservados.',
+  xray: 'Lanterna circular na imagem principal, revelando uma versão tratada da própria foto.',
+  axon: 'Pontos e partículas orbitam a marca e o destaque principal, sem cobrir o conteúdo.',
+  'moss-island': 'Imagem principal flutua em uma cena 3D suave, com foco no objeto ou produto.',
+  parallax: 'Paisagem em camadas com parallax discreto durante a rolagem.',
+  mashhad: 'Imagem do produto ganha profundidade e aproximação conforme a pessoa rola a página.',
+  'scroll-transition': 'Seções entram em cena com transições suaves conforme aparecem na tela.',
+  'scroll-film': 'A imagem principal se aproxima e as seções entram em ritmo cinematográfico, sem vídeo externo.',
+  'laptop-zoom': 'A imagem principal se aproxima como uma câmera mergulhando na tela de um notebook.',
+  'pixel-perfect': 'Hero de alto impacto, imagem integrada, composição precisa e movimento controlado.',
+};
+const ESTILOS_LP_GRUPOS = [
+  { nome: 'Sistemas visuais', opcoes: [
+    ['apple', 'Minimalista Premium · Apple'], ['resend', 'Dark Premium · Resend'], ['netlify', 'SaaS Moderno · Netlify'],
+    ['anthropic', 'Editorial Elegante · Anthropic'], ['openai', 'Editorial Preto e Branco · OpenAI'],
+    ['lovable', 'Startup Criativa · Lovable'], ['supabase', 'Tech Minimalista · Supabase'],
+    ['mastercard', 'Corporativo Premium · Mastercard'], ['shopify', 'E-commerce Premium · Shopify'],
+    ['airbnb', 'Marketplace Moderno · Airbnb'], ['gemini', 'App de IA · Gemini'],
+    ['agent-wave', 'IA Futurista · Agent Wave'], ['facet-glass', 'Vidro 3D Premium · Facet Glass'],
+    ['playstation', 'Lançamento Gamer · PlayStation'], ['vasari', 'Portfólio Retrô VHS · Vasari'],
+  ] },
+  { nome: 'Efeitos e experiências', opcoes: [
+    ['matrix', 'Efeito Matrix · Glyph Landing'], ['cinematic-3d', 'Experiência 3D · Cinematic Website'],
+    ['follow-mouse', 'Follow the Mouse · Pixel Perfect'], ['tunnel', 'Galeria em Túnel 3D · Codrops'],
+    ['xray', 'Lanterna de Raio-X · Pixel Perfect'], ['axon', 'Logo em Partículas · AXON'],
+    ['moss-island', 'Objeto 3D Flutuante · Moss Island'], ['parallax', 'Paisagem em Camadas 3D · Pixel Perfect'],
+    ['mashhad', 'Produto 3D ao Rolar · Mashhad'], ['scroll-transition', 'Transição ao Rolar · Codrops'],
+    ['scroll-film', 'Vídeo ao Rolar · Scroll Film Studio'], ['laptop-zoom', 'Zoom no Notebook · Laptop Portfolio'],
+    ['pixel-perfect', 'Pixel Perfect · nível avançado'],
+  ] },
+];
+const estiloAntigoLP = (v) => {
+  const s = String(v || '');
+  if (ESTILOS_LP_UI[s]) return s;
+  const porNome = ESTILOS_LP_GRUPOS.flatMap((g) => g.opcoes).find(([, label]) => s.includes(label.split(' · ')[0]));
+  return porNome ? porNome[0] : 'apple';
+};
 const GER = {
   pagina: {
     acao: 'lp', chave: 'ia-lp', titulo: 'Monte sua página de vendas',
     sub: 'Conte do seu negócio e receba a página pronta, com fotos, botão de WhatsApp e o passo a passo para pôr no ar.', midia: true,
     botao: 'Criar minha página', esperando: 'Escrevendo os textos, montando a página e buscando as fotos…',
     campos: [
-      { id: 'negocio', rotulo: 'Negócio e cidade', ex: 'Doce Encanto, confeitaria de bolos de pote em Goiânia (Setor Bueno)', max: 160 },
-      { id: 'oferta', rotulo: 'Oferta e preço', ex: 'Kit com 6 bolos de pote sortidos por R$ 79, entrega no mesmo dia', max: 240 },
-      { id: 'publico', rotulo: 'Para quem', ex: 'Mães que trabalham fora e querem um doce caseiro para a família sem cozinhar', max: 240 },
-      { id: 'diferencial', rotulo: 'Diferencial', ex: 'Receita da avó, sem conservante, e o bolo chega gelado em casa', max: 240 },
-      { id: 'estilo', rotulo: 'Estilo visual da página', escolha: [
-        ['Minimalista Premium (Apple): fundo limpo, tipografia grande, muito respiro e foco no produto', 'Minimalista Premium (Apple)'],
-        ['Dark Premium (Resend): fundo #09090b, bordas sutis 1px, brilho suave e visual tech', 'Dark Premium (Resend)'],
-        ['SaaS Moderno (Netlify): gradientes limpos, cards estruturados e CTAs de alta conversão', 'SaaS Moderno (Netlify)'],
-        ['Editorial Elegante (Anthropic): tons quentes/creme, leitura refinada e visual editorial', 'Editorial Elegante (Anthropic)'],
-        ['Editorial Preto e Branco (OpenAI): alto contraste P&B, grid geométrico e tipografia forte', 'Editorial P&B (OpenAI)'],
-        ['Startup Criativa (Lovable): cores vibrantes, cantos arredondados e visual dinâmico', 'Startup Criativa (Lovable)'],
-        ['Tech Minimalista (Supabase): fundo escuro #121212 com acento verde esmeralda e cards técnicos', 'Tech Minimalista (Supabase)'],
-        ['Corporativo Premium (Mastercard): sóbrio, confiável, alto contraste e foco em autoridade', 'Corporativo Premium (Mastercard)'],
-        ['E-commerce Premium (Shopify): foco em produto, prova social, oferta e botão de compra', 'E-commerce Premium (Shopify)'],
-        ['Marketplace Moderno (Airbnb): cards leves, fotos grandes e visual acolhedor', 'Marketplace Moderno (Airbnb)'],
-        ['IA Futurista (Agent Wave): visual futurista, neon sutil e glassmorphism', 'IA Futurista (Agent Wave)'],
-        ['Vidro 3D Premium (Facet Glass): glassmorphism, desfoque de fundo e reflexos suaves', 'Vidro 3D Premium (Facet Glass)'],
-        ['Lançamento Gamer (PlayStation): alto impacto, contraste forte e visual de lançamento', 'Lançamento Gamer (PlayStation)'],
-        ['Portfólio Retrô VHS (Vasari): estética retrô marcante e contraste alto', 'Portfólio Retrô VHS (Vasari)'],
-      ] },
-      { id: 'cores', rotulo: 'Cores da marca', tipo: 'cores', opcional: true, ex: '#500397 e #dfff3f' },
-      { id: 'briefing_extra', rotulo: 'Briefing do que você quer', tipo: 'area', opcional: true, inteiro: true, ex: 'Ex.: Quero foco no antes e depois, seção de depoimentos e botão grande de WhatsApp', max: 400 },
-      { id: 'prova', rotulo: 'Prova', opcional: true, avancado: true, ex: 'Nota 4,9 no Google com 212 avaliações (pode deixar em branco)', max: 300 },
-      { id: 'whatsapp', rotulo: 'WhatsApp', ex: '(62) 99812-4455', max: 30, tipo: 'tel' },
-      { id: 'tom', rotulo: 'Tom', avancado: true, ex: 'Divertido e acolhedor', max: 80, opcoes: ['Divertido e acolhedor', 'Profissional e confiante', 'Direto e provocador', 'Sofisticado e calmo'] },
+      { id: 'briefing', rotulo: 'Briefing da página', tipo: 'area', inteiro: true, ex: 'Ex.: [negócio e cidade]. Vendo [oferta e preço] para [público]. Meu diferencial é [fato real]. Quero destacar [benefício] e levar a pessoa a [ação]. Prova real, se houver: [dado].', max: 1200 },
+      { id: 'estilo', rotulo: 'Estilo visual da página', grupos: ESTILOS_LP_GRUPOS },
+      { id: 'paleta', rotulo: 'Cores da página', tipo: 'paleta', padrao: 'estilo' },
+      { id: 'whatsapp', rotulo: 'WhatsApp', ex: 'Número com DDD', max: 30, tipo: 'tel' },
+      { id: 'tom', rotulo: 'Tom da página', max: 80, opcoes: ['Direto e simples', 'Profissional e confiante', 'Acolhedor', 'Sofisticado e calmo'] },
     ],
   },
   posts: {
@@ -226,30 +262,31 @@ const GER = {
     sub: 'Conte do seu negócio e receba 10 começos de vídeo que prendem quem está rolando o feed (os ganchos) e 5 anúncios prontos, cada um com um argumento diferente.',
     botao: 'Criar meus posts', esperando: 'Escrevendo os 10 ganchos e os 5 anúncios com o que você contou…',
     campos: [
-      { id: 'negocio', rotulo: 'Negócio e nicho', ex: 'Studio Corpo Livre, pilates em Curitiba', max: 160 },
-      { id: 'oferta', rotulo: 'Oferta e preço', ex: 'Plano mensal 2x por semana por R$ 289, com aula experimental grátis', max: 240 },
-      { id: 'publico', rotulo: 'Público e dor', ex: 'Mulheres de 35 a 55 anos com dor nas costas de ficar o dia sentadas no trabalho', max: 300 },
-      { id: 'diferencial', rotulo: 'Diferencial', ex: 'Turmas de no máximo 3 alunas e fisioterapeuta em toda aula', max: 240 },
+      { id: 'briefing', rotulo: 'Briefing do negócio', tipo: 'area', inteiro: true, ex: 'Ex.: [negócio e cidade]. Oferta e preço: [o que vende e valor]. Para quem: [público e necessidade]. Diferencial: [fato real]. Prova, se houver: [dado real]. Quero criar conteúdo sobre [assunto] e levar a pessoa a [ação].', max: 1200 },
       { id: 'rede', rotulo: 'Rede', ex: 'Instagram', max: 60, opcoes: ['Instagram', 'TikTok', 'YouTube Shorts', 'Facebook', 'LinkedIn', 'Kwai'] },
-      { id: 'tom', rotulo: 'Tom', avancado: true, ex: 'Acolhedor e direto', max: 80, opcoes: ['Acolhedor e direto', 'Engraçado e provocador', 'Profissional e confiante', 'Inspirador'] },
-      { id: 'prova', rotulo: 'Prova', opcional: true, avancado: true, ex: 'Mais de 1.200 kits entregues em 2026 (pode deixar em branco)', max: 300 },
+      { id: 'tom', rotulo: 'Tom', max: 80, opcoes: ['Acolhedor e direto', 'Engraçado e provocador', 'Profissional e confiante', 'Inspirador'] },
     ],
   },
   // Parte 3C: "sabe esses videos virais editados com claude em 2026? gerado em html e convertido pra video" / "é com o gemini api"
   motion: {
     acao: 'motion', chave: 'ia-motion', titulo: 'Faça um vídeo animado do seu negócio',
-    sub: 'Escreva as frases e receba um vídeo animado do seu negócio, com o seu logo, pronto para postar.', midia: true,
+    sub: 'Conte o que o vídeo precisa mostrar. A IA escreve as frases e monta a animação para você.', midia: true,
     botao: 'Criar minha animação', esperando: 'Escrevendo as cenas da sua animação…', leva: 'Leva de 5 a 30 segundos.',
     campos: [
-      { id: 'negocio', rotulo: 'Negócio e o que o vídeo anuncia', ex: 'Doce Encanto, confeitaria em Goiânia: o kit de 6 bolos de pote', max: 200, inteiro: true },
-      { id: 'frases', rotulo: 'Frases que aparecem na tela (1 por linha, até 5)', tipo: 'area', max: 420, inteiro: true,
-        exemplo: 'Bateu vontade de doce?\nKit com 6 bolos de pote\nR$ 79 com entrega no mesmo dia\nReceita da vó, sem conservante',
-        ex: 'Bateu vontade de doce? / Kit com 6 bolos de pote / R$ 79 com entrega no mesmo dia / Receita da vó, sem conservante. Só aparece o que você escrever aqui.' },
-      { id: 'cores', rotulo: 'Cores da marca', tipo: 'cores', opcional: true, avancado: true, ex: '#e91e63 e #3e2723' },
-      { id: 'formato', rotulo: 'Formato', avancado: true, ex: 'Reels/Stories 9:16', escolha: [['9:16', 'Reels/Stories 9:16 (1080×1920)'], ['1:1', 'Feed 1:1 (1080×1080)'], ['16:9', 'Horizontal 16:9 (1920×1080)']] },
+      { id: 'briefing', rotulo: 'Briefing do vídeo', tipo: 'area', inteiro: true, ex: 'Ex.: [negócio e cidade] oferece [produto/serviço e preço, se houver] para [público]. Destaque [benefício ou diferencial real] e termine convidando para [ação].', max: 1200 },
+      { id: 'frases', rotulo: 'Frases exatas, uma por linha', tipo: 'area', opcional: true, inteiro: true, ex: 'Deixe vazio para a IA escrever com base no briefing.', max: 420 },
+      { id: 'paleta', rotulo: 'Cores do vídeo', tipo: 'paleta', padrao: 'marca' },
+      { id: 'formato', rotulo: 'Formato', ex: 'Reels/Stories 9:16', escolha: [['9:16', 'Reels e Stories · vertical'], ['1:1', 'Feed · quadrado'], ['16:9', 'Horizontal · vídeo ou tela']] },
       { id: 'duracao', rotulo: 'Duração (segundos)', ex: '12 (de 6 a 20)', exemplo: '12', tipo: 'numero', min: 6, max: 20 },
-      { id: 'estilo', rotulo: 'Estilo', avancado: true, ex: 'Texto cinético: frases grandes entrando no ritmo, como nos Reels', escolha: [['Texto cinético', 'Texto cinético'], ['Dados e números', 'Dados e números'], ['Revelação de produto', 'Revelação de produto'], ['Antes e depois', 'Antes e depois'], ['Passo a passo', 'Passo a passo']] },
-      { id: 'cta', rotulo: 'Chamada final', ex: 'Peça no WhatsApp (62) 99812-4455', max: 60, inteiro: true },
+      { id: 'estilo', rotulo: 'Estilo da animação', ex: 'Escolha o ritmo visual que combina com o que quer mostrar', escolha: [
+        ['Texto cinético', 'Texto cinético · palavras entram no ritmo'],
+        ['Dados e números', 'Dados e números · destaca preço e quantidade'],
+        ['Revelação de produto', 'Revelação de produto · apresenta o produto'],
+        ['Antes e depois', 'Antes e depois · mostra a virada'],
+        ['Passo a passo', 'Passo a passo · organiza etapas'],
+      ] },
+      { id: 'cta', rotulo: 'Chamada final', escolha: [['Use a chamada do briefing', 'A que descrevi no briefing'], ['Chame no WhatsApp', 'Chame no WhatsApp'], ['Peça agora', 'Peça agora'], ['Agende seu horário', 'Agende seu horário'], ['Saiba mais', 'Saiba mais'], ['Siga o perfil', 'Siga o perfil']] },
+      { id: 'tom', rotulo: 'Tom', opcoes: ['Direto e simples', 'Profissional e confiante', 'Acolhedor', 'Engraçado e provocador'] },
     ],
   },
   // Parte 3.5: o método da fábrica de conteúdo (@s4yonnara): pauta → estratégia → escrita → design → aprovação → publicação
@@ -258,21 +295,31 @@ const GER = {
     sub: 'Diga o assunto e receba o carrossel pronto para postar: capa com arte, slides, legenda e as imagens em PNG.',
     botao: 'Criar meu carrossel', esperando: 'Escolhendo a pauta, escrevendo os slides e criando a arte da capa…', leva: 'Leva de 20 a 60 segundos.',
     campos: [
-      { id: 'negocio', rotulo: 'Negócio e cidade', ex: 'Studio Corpo Livre, pilates em Curitiba', max: 160 },
-      { id: 'publico', rotulo: 'Público e dor', ex: 'Mulheres de 35 a 55 anos com dor nas costas de ficar o dia sentadas no trabalho', max: 300 },
-      { id: 'tema', rotulo: 'Assunto do carrossel', opcional: true, ex: 'Postura no home office (em branco, a IA escolhe a pauta que o seu público mais quer)', max: 200 },
+      { id: 'briefing', rotulo: 'Briefing do carrossel', tipo: 'area', inteiro: true, ex: 'Ex.: [negócio e cidade]. Para [público], quero falar de [assunto ou problema] e incluir [fatos úteis]. Oferta e preço, se relevante: [informação]. Meu diferencial é [fato real]. No final, quero que a pessoa [ação].', max: 1200 },
       { id: 'objetivo', rotulo: 'Objetivo', ex: 'Vender: o último slide leva à sua oferta e ao contato', escolha: [['Atrair seguidores', 'Atrair seguidores'], ['Ensinar', 'Ensinar'], ['Vender', 'Vender']] },
-      { id: 'formato', rotulo: 'Formato', avancado: true, ex: 'Erro x certo: o erro comum e o jeito certo em cada slide', escolha: [['Lista', 'Lista'], ['Erro x certo', 'Erro x certo'], ['Passo a passo', 'Passo a passo'], ['Mito x verdade', 'Mito x verdade'], ['Antes e depois', 'Antes e depois']] },
-      { id: 'slides', rotulo: 'Quantos slides no meio', ex: '5 (de 3 a 8)', exemplo: '5', tipo: 'numero', min: 3, max: 8 },
-      { id: 'cores', rotulo: 'Cores da marca', tipo: 'cores', opcional: true, ex: '#2e7d32 e #fff8e1' },
-      { id: 'briefing_extra', rotulo: 'Briefing do que você quer', tipo: 'area', opcional: true, inteiro: true, ex: 'Ex.: Quero linguagem direta, sem enrolação, com CTA para o WhatsApp no último slide', max: 400 },
-      { id: 'oferta', rotulo: 'Oferta e preço', opcional: true, avancado: true, ex: 'Plano mensal 2x por semana por R$ 289, com aula experimental grátis', max: 240 },
-      { id: 'cta', rotulo: 'Chamada final', opcional: true, avancado: true, ex: 'Chame no WhatsApp (41) 99999-1234', max: 80 },
-      { id: 'prova', rotulo: 'Prova', opcional: true, avancado: true, ex: 'Mais de 300 alunas atendidas (pode deixar em branco)', max: 300 },
-      { id: 'tom', rotulo: 'Tom', avancado: true, ex: 'Acolhedor e direto', max: 80, opcoes: ['Acolhedor e direto', 'Engraçado e provocador', 'Profissional e confiante', 'Inspirador'] },
-      { id: 'cores', rotulo: 'Cores da marca', tipo: 'cores', opcional: true, avancado: true, ex: '#2e7d32 e #fff8e1' },
+      { id: 'formato', rotulo: 'Formato do carrossel', ex: 'Escolha como organizar as ideias', escolha: [
+        ['Lista', 'Lista · uma ideia prática por slide'],
+        ['Erro x certo', 'Erro x certo · o erro e como corrigir'],
+        ['Passo a passo', 'Passo a passo · uma sequência para fazer'],
+        ['Mito x verdade', 'Mito x verdade · explica o que procede'],
+        ['Antes e depois', 'Antes e depois · mostra a transformação'],
+      ] },
+      { id: 'slides', rotulo: 'Slides de conteúdo', ex: '5 (de 3 a 8)', ajuda: 'A capa e o slide final são incluídos além desse número.', exemplo: '5', tipo: 'numero', min: 3, max: 8 },
+      { id: 'paleta', rotulo: 'Cores do carrossel', tipo: 'paleta', padrao: 'marca' },
+      { id: 'tom', rotulo: 'Tom', opcoes: ['Direto e prático', 'Acolhedor', 'Engraçado e provocador', 'Profissional e confiante'] },
     ],
   },
+};
+const PALETAS_UI = {
+  marca: { nome: 'Roxo e limão', fundo: '#1b0039', fundo2: '#3a0b78', texto: '#ffffff', suave: '#d9cdf0', principal: '#500397', destaque: '#dfff3f' },
+  claro: { nome: 'Claro editorial', fundo: '#f6f3ee', fundo2: '#ece6dc', texto: '#17151a', suave: '#5d5a60', principal: '#3a6b55', destaque: '#e4572e' },
+  escuro: { nome: 'Escuro', fundo: '#0f0f12', fundo2: '#1d1d22', texto: '#f6f6f6', suave: '#a6a6ae', principal: '#7c3aed', destaque: '#ffffff' },
+  pastel: { nome: 'Pastel', fundo: '#fde9e4', fundo2: '#f9d7cf', texto: '#3a1d29', suave: '#76525e', principal: '#8c4a60', destaque: '#c2255c' },
+};
+const CORES_PALETA = {
+  pagina: [['fundo', 'Fundo'], ['fundo2', 'Fundo alternativo'], ['texto', 'Texto'], ['suave', 'Texto secundário'], ['principal', 'Cor principal'], ['destaque', 'Destaque']],
+  carrossel: [['fundo', 'Fundo'], ['fundo2', 'Fundo alternativo'], ['texto', 'Texto'], ['suave', 'Texto secundário'], ['destaque', 'Destaque']],
+  motion: [['fundo', 'Fundo'], ['fundo2', 'Fundo alternativo'], ['texto', 'Texto'], ['destaque', 'Destaque']],
 };
 
 export const pagina = () => gerador('pagina');
@@ -280,10 +327,29 @@ export const posts = () => gerador('posts');
 export const motion = () => gerador('motion');
 export const carrossel = () => gerador('carrossel');
 
-// Parte 3.5: 1 briefing do negócio para todos os geradores (preenche uma vez, vale nos outros), o logo e as fotos da pessoa
-// (ficam só neste navegador) e as opções avançadas fechadas por padrão.
-const NEGOCIO = ['negocio', 'oferta', 'publico', 'diferencial', 'prova', 'whatsapp', 'tom', 'cores'];
-const midia = () => C.lembrado('ia-midia') || { logo: null, imagens: [] };
+// Briefings textuais ficam locais; logo e fotos existem apenas na memória desta sessão.
+let MIDIA = { owner: null, logo: null, imagens: [] };
+const midia = () => MIDIA;
+function migrarBriefing(qual, salvo) {
+  const campos = {
+    pagina: [['negocio', 'Negócio e cidade'], ['oferta', 'Oferta e preço'], ['publico', 'Público'], ['diferencial', 'Diferencial'], ['prova', 'Prova real'], ['briefing_extra', 'Pedido adicional'], ['briefing', 'Pedido para a página']],
+    posts: [['negocio', 'Negócio e cidade'], ['oferta', 'Oferta e preço'], ['publico', 'Público'], ['diferencial', 'Diferencial'], ['prova', 'Prova real'], ['briefing', 'Pedido para os posts']],
+    carrossel: [['negocio', 'Negócio e cidade'], ['publico', 'Público'], ['tema', 'Assunto'], ['oferta', 'Oferta e preço'], ['prova', 'Prova real'], ['cta', 'Ação desejada'], ['briefing_extra', 'Pedido adicional'], ['briefing', 'Assunto e conteúdo']],
+    motion: [['negocio', 'Negócio e cidade'], ['briefing_extra', 'Pedido adicional'], ['briefing', 'O que o vídeo deve mostrar']],
+  }[qual];
+  if (!campos || !campos.some(([k]) => k !== 'briefing' && String(salvo[k] || '').trim())) return salvo;
+  const briefing = campos.map(([k, rotulo]) => {
+    const valor = String(salvo[k] || '').trim();
+    return valor ? `${rotulo}: ${valor}` : '';
+  }).filter(Boolean).join('\n');
+  return { ...salvo, briefing };
+}
+async function prepararMidia() {
+  const { data } = await sb.auth.getSession();
+  const owner = data.session?.user?.id || 'anon';
+  if (MIDIA.owner !== owner) MIDIA = { owner, logo: null, imagens: [] };
+  C.lembrar('ia-midia', null);
+}
 function lerArquivo(arq, max, png) {
   return new Promise((ok, falha) => {
     const im = new Image();
@@ -304,11 +370,11 @@ function midiaHTML() {
       <div class="campo"><span class="ia-midia-rot">Logo <span class="fraco">(opcional)</span></span>
         <div class="ia-midia-linha">${m.logo ? `<img src="${m.logo}" alt="Seu logo" class="ia-midia-logo"><button class="btn pequeno fantasma" type="button" data-tirar="logo">Tirar</button>` : ''}
           <label class="btn pequeno">${ic('upload')}${m.logo ? 'Trocar' : 'Enviar logo'}<input type="file" accept="image/png,image/jpeg,image/webp" data-midia="logo" hidden></label></div>
-        <small>PNG com fundo transparente fica melhor. Fica só neste navegador.</small></div>
-      <div class="campo"><span class="ia-midia-rot">Fotos do produto <span class="fraco">(até 3, opcional)</span></span>
+        <small>PNG com fundo transparente fica melhor. O logo fica só nesta sessão.</small></div>
+      <div class="campo"><span class="ia-midia-rot">Fotos para a criação <span class="fraco">(até 3, opcional)</span></span>
         <div class="ia-midia-linha">${(m.imagens || []).map((u, i) => `<span class="ia-midia-foto"><img src="${u}" alt="Foto ${i + 1}"><button class="btn pequeno fantasma" type="button" data-tirar="${i}" aria-label="Tirar a foto ${i + 1}">${ic('x')}</button></span>`).join('')}
           ${(m.imagens || []).length < 3 ? `<label class="btn pequeno">${ic('image')}Enviar foto<input type="file" accept="image/png,image/jpeg,image/webp" data-midia="foto" hidden></label>` : ''}</div>
-        <small>Suas fotos entram no lugar das imagens que a IA escolheria.</small></div>
+        <small>Para escolher onde cada foto combina, a IA as envia ao Gemini durante a geração. Elas não são salvas no banco da DRIVE e ficam só nesta sessão.</small></div>
     </div>`;
 }
 function ligarMidia(form, aoMudar) {
@@ -319,8 +385,6 @@ function ligarMidia(form, aoMudar) {
       const m = midia();
       if (inp.dataset.midia === 'logo') m.logo = await lerArquivo(inp.files[0], 600, true);
       else m.imagens = [...(m.imagens || []), await lerArquivo(inp.files[0], 1350, false)].slice(0, 3);
-      C.lembrar('ia-midia', m);
-      if (JSON.stringify(C.lembrado('ia-midia')) !== JSON.stringify(m)) toast('Sem espaço no navegador para guardar essa imagem. Tente uma menor.', 'info');
     } catch (erro) { toast(esc(erro.message), 'info'); }
     form.querySelector('[data-midia-bloco]').outerHTML = midiaHTML(); aoMudar?.();
   });
@@ -329,49 +393,83 @@ function ligarMidia(form, aoMudar) {
     if (!t) return;
     const m = midia();
     if (t.dataset.tirar === 'logo') m.logo = null; else m.imagens.splice(Number(t.dataset.tirar), 1);
-    C.lembrar('ia-midia', m);
     form.querySelector('[data-midia-bloco]').outerHTML = midiaHTML(); aoMudar?.();
   });
 }
+function parsePaleta(v) {
+  if (typeof v === 'string') { try { return JSON.parse(v); } catch { return {}; } }
+  return v && typeof v === 'object' ? v : {};
+}
+function atualizarPaleta(form, preset, valores = {}) {
+  const bloco = form.querySelector('[data-paleta-bloco]');
+  const mapa = bloco.querySelector('.ia-paleta-mapa');
+  const salvo = form.elements.paleta;
+  const cores = CORES_PALETA[form.dataset.gerador] || CORES_PALETA.pagina;
+  const autoPreset = form.dataset.gerador === 'pagina' ? 'estilo' : 'ia';
+  const atual = Object.fromEntries(cores.map(([k]) => [k, /^#[0-9a-f]{6}$/i.test(String(valores[k] || '')) ? valores[k] : PALETAS_UI.marca[k]]));
+  bloco.querySelector('[data-paleta-preset]').value = preset;
+  mapa.hidden = preset === autoPreset;
+  for (const [k] of cores) bloco.querySelector(`[data-paleta-cor="${k}"]`).value = atual[k];
+  salvo.value = JSON.stringify(preset === autoPreset ? { preset } : { preset, ...atual });
+  bloco.querySelector('[data-paleta-ajuda]').textContent = preset === autoPreset
+    ? (autoPreset === 'estilo' ? 'Cada estilo aplica sua própria paleta.' : 'A IA escolhe uma paleta legível para o conteúdo.')
+    : 'Toque em qualquer cor para ajustar o mapa.';
+}
 
 async function gerador(qual) {
+  await prepararMidia();
   const G = GER[qual];
-  const neg = C.lembrado('ia-negocio') || {};
-  const salvo = { ...(C.lembrado(`${G.chave}-briefing`) || {}), ...Object.fromEntries(NEGOCIO.filter((k) => neg[k]).map((k) => [k, neg[k]])) };
+  const salvoOriginal = C.lembrado(`${G.chave}-briefing`) || {};
+  const salvo = migrarBriefing(qual, salvoOriginal.briefing ? salvoOriginal : { ...(C.lembrado('ia-negocio') || {}), ...salvoOriginal });
   const ultimo = C.lembrado(`${G.chave}-resultado`);
   const campo = (f) => {
-    const v = esc(salvo[f.id] || '');
-    if (f.escolha) {
-      const atual = salvo[f.id] || f.escolha[0][0];
-      return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><select id="b-${f.id}" name="${f.id}">${f.escolha.map(([val, rot]) => `<option value="${esc(val)}"${val === atual ? ' selected' : ''}>${esc(rot)}</option>`).join('')}</select></div>`;
+    const salvoCampo = f.id === 'estilo' ? estiloAntigoLP(salvo[f.id]) : salvo[f.id];
+    const v = esc(salvoCampo || '');
+    if (f.escolha || f.grupos || f.opcoes) {
+      const opcoes = f.opcoes ? f.opcoes.map((o) => [o, o]) : f.escolha;
+      const grupos = f.grupos || [{ nome: '', opcoes }];
+      const atual = salvoCampo || grupos[0].opcoes[0][0];
+      const select = grupos.map((g) => `${g.nome ? `<optgroup label="${esc(g.nome)}">` : ''}${g.opcoes.map(([val, rot]) => `<option value="${esc(val)}"${val === atual ? ' selected' : ''}>${esc(rot)}</option>`).join('')}${g.nome ? '</optgroup>' : ''}`).join('');
+      return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><select id="b-${f.id}" name="${f.id}">${select}</select>${f.id === 'estilo' ? `<small class="fraco" data-estilo-ajuda>${esc(ESTILOS_LP_UI[atual] || '')}</small>` : ''}</div>`;
     }
-    if (f.tipo === 'cores') {
-      const hex = (salvo[f.id] || f.ex || '#500397 e #dfff3f').match(/#[0-9a-fA-F]{6}/g) || ['#500397', '#dfff3f'];
-      const c1 = hex[0] || '#500397', c2 = hex[1] || '#dfff3f';
-      return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)} <span class="fraco">(opcional)</span></label>
-        <div class="ia-cores"><input type="color" value="${c1}" aria-label="Cor principal" data-cor="1"><input type="color" value="${c2}" aria-label="Cor secundária" data-cor="2">
-          <input type="text" id="b-${f.id}" name="${f.id}" maxlength="80" value="${v}" placeholder="${esc(f.ex)}"></div></div>`;
+    if (f.tipo === 'paleta') {
+      const salvaPaleta = parsePaleta(salvo[f.id]);
+      const autoPreset = qual === 'pagina' ? 'estilo' : 'ia';
+      const preset = [autoPreset, ...Object.keys(PALETAS_UI), 'personalizada'].includes(salvaPaleta.preset) ? salvaPaleta.preset : f.padrao;
+      const base = PALETAS_UI[preset] || PALETAS_UI.marca;
+      const cores = CORES_PALETA[qual] || CORES_PALETA.pagina;
+      const valores = Object.fromEntries(cores.map(([k]) => [k, /^#[0-9a-f]{6}$/i.test(String(salvaPaleta[k] || '')) ? salvaPaleta[k] : base[k]]));
+      const automatico = preset === autoPreset;
+      const salva = automatico ? { preset } : { preset, ...valores };
+      return `<div class="campo inteiro"><label for="paleta-preset-${qual}">${esc(f.rotulo)}</label>
+        <div class="ia-paleta" data-paleta-bloco>
+          <select id="paleta-preset-${qual}" data-paleta-preset aria-label="Conjunto de cores">
+            <option value="${autoPreset}"${automatico ? ' selected' : ''}>${qual === 'pagina' ? 'Usar as cores do estilo' : 'Deixar a IA escolher'}</option>
+            ${Object.entries(PALETAS_UI).map(([k, p]) => `<option value="${k}"${preset === k ? ' selected' : ''}>${esc(p.nome)}</option>`).join('')}
+            <option value="personalizada"${preset === 'personalizada' ? ' selected' : ''}>Personalizada</option>
+          </select>
+          <div class="ia-paleta-mapa"${automatico ? ' hidden' : ''}>${cores.map(([k, nome]) => `<label><span>${nome}</span><input type="color" value="${valores[k]}" data-paleta-cor="${k}" aria-label="${nome}"></label>`).join('')}</div>
+          <input type="hidden" name="paleta" value="${esc(JSON.stringify(salva))}">
+          <small class="fraco" data-paleta-ajuda>${automatico ? (qual === 'pagina' ? 'Cada estilo aplica sua própria paleta.' : 'A IA escolhe uma paleta legível para o conteúdo.') : 'Toque em qualquer cor para ajustar o mapa.'}</small>
+        </div></div>`;
     }
-    if (f.tipo === 'area') return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label for="b-${f.id}">${esc(f.rotulo)}${f.opcional ? ' <span class="fraco">(opcional)</span>' : ''}</label><textarea class="frases" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" rows="4" placeholder="${esc(f.ex)}" ${f.opcional ? '' : 'required'}>${v}</textarea></div>`;
-    if (f.tipo === 'numero') return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><input type="number" id="b-${f.id}" name="${f.id}" min="${f.min}" max="${f.max}" step="1" inputmode="numeric" value="${v || f.exemplo}" placeholder="${esc(f.ex)}" required></div>`;
-    const entrada = f.opcoes
-      ? `<input type="text" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" list="l-${f.id}" value="${v || esc(f.opcoes[0])}" placeholder="${esc(f.ex)}" ${f.opcional ? '' : 'required'}><datalist id="l-${f.id}">${f.opcoes.map((o) => `<option value="${esc(o)}">`).join('')}</datalist>`
-      : `<input type="text" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" value="${v}" placeholder="${esc(f.ex)}" ${f.opcional ? '' : 'required'} ${f.tipo === 'tel' ? 'inputmode="tel" autocomplete="tel"' : ''}>`;
-    return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label for="b-${f.id}">${esc(f.rotulo)}${f.opcional ? ' <span class="fraco">(opcional)</span>' : ''}</label>${entrada}</div>`;
+    const rotuloAcessivel = `${f.rotulo}${f.opcional ? ' (opcional)' : ''}`;
+    const placeholder = `${rotuloAcessivel} · ${f.ex || ''}`;
+    if (f.tipo === 'area') return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label class="sr" for="b-${f.id}">${esc(rotuloAcessivel)}</label><textarea class="frases" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" rows="4" placeholder="${esc(placeholder)}" ${f.opcional ? '' : 'required'}>${v}</textarea></div>`;
+    if (f.tipo === 'numero') return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><input type="number" id="b-${f.id}" name="${f.id}" min="${f.min}" max="${f.max}" step="1" inputmode="numeric" value="${v || f.exemplo}" placeholder="${esc(f.ex)}" required>${f.ajuda ? `<small class="fraco">${esc(f.ajuda)}</small>` : ''}</div>`;
+    const entrada = `<input type="text" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" value="${v}" placeholder="${esc(placeholder)}" aria-label="${esc(rotuloAcessivel)}" ${f.opcional ? '' : 'required'} ${f.tipo === 'tel' ? 'inputmode="tel" autocomplete="tel"' : ''}>`;
+    return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label class="sr" for="b-${f.id}">${esc(rotuloAcessivel)}</label>${entrada}</div>`;
   };
-  const avancados = G.campos.filter((f) => f.avancado);
   return {
     titulo: G.titulo,
     classe: 'estreito ia-tela',
     html: `${voltarSimples('#/ia')}
       <header class="cab"><h1>${esc(G.titulo)}</h1><p>${esc(G.sub)}</p></header>
       <form class="card pad ia-briefing" data-gerador="${qual}" novalidate>
-        <div class="ia-campos">${G.campos.filter((f) => !f.avancado).map(campo).join('')}</div>
+        <div class="ia-campos">${G.campos.map(campo).join('')}</div>
         ${G.midia ? midiaHTML() : ''}
-        ${avancados.length ? `<details class="ia-avancado"><summary>${ic('cog')}Opções avançadas</summary><div class="ia-campos">${avancados.map(campo).join('')}</div></details>` : ''}
-        <div class="acoes"><button class="btn acao" type="submit">${ic('sparkles')}${esc(G.botao)}</button>
-          <button class="btn fantasma" type="button" data-exemplo>Preencher com o exemplo</button></div>
-        <p class="fraco">Usa 1 geração do dia (Free: 1 · Pro: 10). Se a IA falhar, não conta. O que você preenche aqui já aparece nos outros geradores.</p>
+        <div class="acoes"><button class="btn acao" type="submit">${ic('sparkles')}${esc(G.botao)}</button></div>
+        <p class="fraco">Usa 1 geração do dia (Free: 1 · Pro: 10). Se a IA falhar, não conta. Seu briefing fica salvo neste navegador; as imagens, só nesta sessão.</p>
       </form>
       <div class="ia-resultado" aria-live="polite">${ultimo ? resultado(qual, ultimo) : ''}</div>
       ${qual === 'carrossel' ? '<div class="ia-manha" data-manha></div>' : ''}`,
@@ -388,32 +486,48 @@ function montarGerador(el, qual) {
   let atual = C.lembrado(`${G.chave}-resultado`);
   if (atual) ligarResultado(saida, qual, atual);
   form.addEventListener('input', (e) => {
-    const c = e.target.closest('[data-cor]');
-    if (!c) return;
-    const box = c.closest('.ia-cores');
-    const c1 = box.querySelector('[data-cor="1"]').value;
-    const c2 = box.querySelector('[data-cor="2"]').value;
-    box.querySelector('input[type="text"]').value = `${c1} e ${c2}`;
+    const color = e.target.closest('[data-paleta-cor]');
+    if (!color) return;
+    const atual = parsePaleta(form.elements.paleta.value);
+    atualizarPaleta(form, 'personalizada', { ...atual, [color.dataset.paletaCor]: color.value });
   });
-  form.querySelector('[data-exemplo]').addEventListener('click', () => {
-    for (const f of G.campos) if (!f.escolha && !f.opcoes) form.elements[f.id].value = f.exemplo ?? f.ex.replace(/ \(.*\)$/, '');
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'estilo') {
+      const ajuda = form.querySelector('[data-estilo-ajuda]');
+      if (ajuda) ajuda.textContent = ESTILOS_LP_UI[e.target.value] || '';
+    }
+    const preset = e.target.closest('[data-paleta-preset]');
+    if (preset) {
+      const atual = parsePaleta(form.elements.paleta.value);
+      atualizarPaleta(form, preset.value, PALETAS_UI[preset.value] || atual);
+    }
   });
   if (G.midia) ligarMidia(form, () => { if (atual) { saida.innerHTML = resultado(qual, atual); ligarResultado(saida, qual, atual); } });
   if (qual === 'carrossel') manha(el, form);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const briefing = Object.fromEntries(G.campos.map((f) => [f.id, form.elements[f.id].value.trim()]));
-    const falta = G.campos.find((f) => !f.opcional && briefing[f.id].length < 2);
+    const briefing = Object.fromEntries(G.campos.map((f) => [f.id, f.tipo === 'paleta' ? parsePaleta(form.elements[f.id].value) : form.elements[f.id].value.trim()]));
+    const numeroInvalido = G.campos.find((f) => f.tipo === 'numero' && (!Number.isInteger(Number(briefing[f.id])) || Number(briefing[f.id]) < f.min || Number(briefing[f.id]) > f.max));
+    if (numeroInvalido) {
+      form.elements[numeroInvalido.id].focus();
+      toast(`Escolha um número de ${numeroInvalido.min} a ${numeroInvalido.max}.`, 'info');
+      return;
+    }
+    if (qual === 'motion') {
+      const linhas = briefing.frases.split(/\r?\n/).map((f) => f.trim()).filter(Boolean);
+      if (linhas.length > 5 || linhas.some((f) => f.length < 2 || f.length > 80)) {
+        form.elements.frases.focus();
+        toast('Use até 5 frases exatas, com 2 a 80 caracteres cada. Deixe vazio para a IA escrever.', 'info');
+        return;
+      }
+    }
+    const falta = G.campos.find((f) => f.tipo !== 'paleta' && !f.opcional && briefing[f.id].length < 2);
     if (falta) {
-      falta.avancado && (form.querySelector('.ia-avancado').open = true);
       form.elements[falta.id].focus(); toast(`Preencha "${esc(falta.rotulo)}".`, 'info'); return;
     }
     C.lembrar(`${G.chave}-briefing`, briefing);
-    C.lembrar('ia-negocio', { ...(C.lembrado('ia-negocio') || {}), ...Object.fromEntries(NEGOCIO.filter((k) => k in briefing && briefing[k]).map((k) => [k, briefing[k]])) });
     const m = midia();
-    if (qual === 'motion') briefing.tem_foto = Boolean(m.imagens?.length);
-    if (qual === 'pagina') briefing.minhas_fotos = m.imagens?.length || 0;
-    if (qual === 'carrossel') briefing.arte = m.imagens?.length ? 'minha' : 'ia';
+    briefing.fotos_usuario = m.imagens || [];
     const bt = form.querySelector('[type=submit]'); bt.disabled = true;
     saida.innerHTML = `<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b>${esc(G.esperando)}</b></p><p class="fraco">${esc(G.leva || 'Leva de 15 a 60 segundos.')} Não feche esta tela.</p></div>`;
     const core = esfera(saida.querySelector('.ia-esfera')); core.estado('pensando');
@@ -422,6 +536,7 @@ function montarGerador(el, qual) {
       const r = await chamar({ acao: G.acao, briefing });
       core.parar();
       if (r.ok) {
+        if (qual === 'carrossel' && r.paleta) C.lembrar('ia-carrossel-set', 'sua');
         atual = r;
         try { C.lembrar(`${G.chave}-resultado`, r); } catch { /* sem espaço no navegador: fica só nesta tela */ }
         saida.innerHTML = resultado(qual, r);
@@ -458,10 +573,10 @@ const PASSOS_GITHUB = [
 function resultadoLP(r) {
   return `<section class="card pad ia-lp">
       <div class="ia-lp-cab"><div><span class="rotulo">Página pronta</span><h2>${esc(r.titulo)}</h2>
-        <p class="fraco">${midia().imagens?.length ? 'Suas fotos' : `${r.imagens?.length || 0} fotos escolhidas pela IA`} · botão de WhatsApp ligado ao seu número</p></div>
+        <p class="fraco">${esc(r.estilo || 'Estilo personalizado')} · ${midia().imagens?.length ? 'Suas fotos' : `${r.imagens?.length || 0} fotos escolhidas pela IA`} · botão de WhatsApp ligado ao seu número</p></div>
         <div class="acoes"><button class="btn acao" data-baixar="zip">${ic('download')}Baixar ZIP</button><button class="btn" data-baixar="html">${ic('file-text')}Baixar HTML</button></div></div>
       <div class="ia-previa-abas" role="group" aria-label="Tamanho da prévia"><button class="btn pequeno" aria-pressed="true" data-previa="celular">Celular</button><button class="btn pequeno" aria-pressed="false" data-previa="computador">Computador</button></div>
-      <div class="ia-previa celular"><iframe title="Prévia da página gerada" sandbox="allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+      <div class="ia-previa celular"><iframe title="Prévia da página gerada" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></div>
       ${String(r.html || '').includes('[preencha') ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> você não contou nas respostas: troque por um dado real antes de publicar.</p>' : ''}
       <p class="fraco">O ZIP leva o <code>index.html</code> e a pasta <code>imagens</code>. O HTML sozinho já leva as fotos dentro dele.</p>
       <div class="ia-publicar">
@@ -552,13 +667,13 @@ const SETS = {
   escuro: { nome: 'Preto e branco', fundo: '#0f0f12', fundo2: '#1d1d22', texto: '#f6f6f6', destaque: '#ffffff', suave: '#a6a6ae' },
   pastel: { nome: 'Pastel', fundo: '#fde9e4', fundo2: '#f9d7cf', texto: '#3a1d29', destaque: '#c2255c', suave: '#76525e' },
 };
-const hexes = (s) => (String(s || '').match(/#[0-9a-f]{6}\b/gi) || []).map((h) => h.toLowerCase());
 const luz = (h) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
-function setsDisponiveis() {
-  const c = hexes(C.lembrado('ia-negocio')?.cores);
-  if (!c.length) return SETS;
-  const [a, b = c[0]] = c, escuro = luz(a) < 0.45;
-  return { sua: { nome: 'Cores da sua marca', fundo: a, fundo2: a, texto: escuro ? '#ffffff' : '#141414', destaque: b === a ? (escuro ? '#ffffff' : '#141414') : b, suave: escuro ? '#e6e6e6' : '#4a4a4a' }, ...SETS };
+function setsDisponiveis(r) {
+  const p = parsePaleta(r?.paleta);
+  if (!p.fundo || !p.fundo2 || !p.texto || !p.destaque) return SETS;
+  const nome = PALETAS_UI[p.preset]?.nome || 'Sua paleta';
+  const outros = Object.fromEntries(Object.entries(SETS).filter(([k]) => k !== p.preset));
+  return { sua: { nome, fundo: p.fundo, fundo2: p.fundo2, texto: p.texto, destaque: p.destaque, suave: p.suave || p.texto }, ...outros };
 }
 const fonteDe = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || 'sans-serif';
 const imagens = new Map();
@@ -632,13 +747,14 @@ function progresso(ctx, i, total, S, W, H, M) {
   const w = 44, gap = 14, x0 = W / 2 - (total * w + (total - 1) * gap) / 2;
   for (let k = 0; k < total; k++) { ctx.beginPath(); ctx.roundRect(x0 + k * (w + gap), H - M + 2, w, 10, 5); ctx.fillStyle = k === i ? S.destaque : alfa(S.suave, 0.3); ctx.fill(); }
 }
-async function desenharSlide(cv, r, i, S, m) {
+async function desenharSlide(cv, r, i, S, m, fotoEscolhida) {
   const W = 1080, H = 1350, M = 88; cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d'), disp = fonteDe('--drive-font-display'), corpo = fonteDe('--drive-font-body');
   const lista = slidesDe(r), s = lista[i], total = lista.length;
   const logo = await carregarImg(m.logo);
   const dataImg = (im) => (im?.b64 ? `data:${im.tipo || 'image/jpeg'};base64,${im.b64}` : null);
-  const fotoCapa = await carregarImg(m.imagens?.[0] || dataImg(r.imagem));
+  const indiceCapa = Number.isInteger(r.foto_usuario) ? r.foto_usuario : 0;
+  const fotoCapa = await carregarImg(fotoEscolhida || m.imagens?.[indiceCapa] || dataImg(r.imagem));
   // A ilustração em SVG que a IA desenhou: as 4 cores-código viram as cores do visual escolhido
   const svg = !fotoCapa && r.svg ? await carregarImg(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(r.svg.replace(/#a00001/gi, S.destaque).replace(/#a00002/gi, S.texto).replace(/#a00003/gi, S.fundo2).replace(/#a00004/gi, S.suave))}`) : null;
   ctx.fillStyle = S.fundo; ctx.fillRect(0, 0, W, H);
@@ -667,7 +783,9 @@ async function desenharSlide(cv, r, i, S, m) {
     // Foto do slide: a da pessoa (da 2ª em diante) ou a que a IA gerou para este slide
     const fotosDela = (m.imagens || []).slice(1);
     const comparar = !!s.antes;
-    const foto = await carregarImg(fotosDela[i - 1] || dataImg(s.imagem));
+    const indiceFoto = Number.isInteger(s.foto_usuario) ? s.foto_usuario : null;
+    const fotoUsuario = indiceFoto === null ? fotosDela[i - 1] : m.imagens?.[indiceFoto];
+    const foto = await carregarImg(fotoEscolhida || fotoUsuario || dataImg(s.imagem));
     const passo = r.formato === 'Passo a passo';
     // Cabeçalho: número grande, o selo do ícone e a etiqueta do formato
     ctx.font = `800 120px ${disp}`; ctx.fillStyle = alfa(S.destaque, 0.9); ctx.textAlign = 'left'; ctx.textBaseline = 'top';
@@ -723,7 +841,7 @@ async function desenharSlide(cv, r, i, S, m) {
     const tit = caber(ctx, s.titulo, 800, disp, 100, W - 2 * M - 80, 420, 1.05);
     const txt = caber(ctx, s.texto, 400, corpo, 46, W - 2 * M - 120, 300, 1.35);
     const alto = 200 + 50 + tit.alt + 40 + txt.alt + 70 + 84, y0 = (H - alto) / 2;
-    const fotoFim = await carregarImg(m.imagens?.[1] || m.imagens?.[0]);
+    const fotoFim = await carregarImg(fotoEscolhida || m.imagens?.[1] || m.imagens?.[0]);
     if (fotoFim) {
       ctx.save(); ctx.beginPath(); ctx.arc(W / 2, y0 + 100, 100, 0, Math.PI * 2); ctx.clip(); cobrirImg(ctx, fotoFim, W / 2 - 100, y0, 200, 200); ctx.restore();
       ctx.beginPath(); ctx.arc(W / 2, y0 + 100, 104, 0, Math.PI * 2); ctx.strokeStyle = S.destaque; ctx.lineWidth = 8; ctx.stroke();
@@ -742,24 +860,32 @@ async function desenharSlide(cv, r, i, S, m) {
   return cv;
 }
 function resultadoCarrossel(r, rascunho) {
-  const sets = setsDisponiveis(), atual = C.lembrado('ia-carrossel-set');
+  const sets = setsDisponiveis(r), atual = C.lembrado('ia-carrossel-set');
   const set = sets[atual] ? atual : Object.keys(sets)[0];
   const n = slidesDe(r).length;
   const preencha = JSON.stringify([r.capa, r.slides, r.final]).includes('[preencha');
+  const capaFoto = Number(r.foto_usuario) >= 0;
+  const fotosSlides = (r.slides || []).filter((s) => Number(s.foto_usuario) >= 0).length;
   return `<section class="card pad ia-car"${rascunho ? ` data-rascunho="${rascunho}"` : ''}>
       <div class="ia-lp-cab"><div><span class="rotulo">${rascunho ? 'Rascunho de hoje · espera a sua aprovação' : 'Carrossel pronto'}</span><h2>${esc(r.titulo)}</h2>
-        <p class="fraco">${n} slides · ${esc(r.formato || '')} · ${midia().imagens?.length ? 'capa com a sua foto' : r.imagem?.fonte === 'ia' ? 'capa com arte de IA' : r.imagem?.fonte === 'banco' ? 'capa com foto de banco' : r.svg ? 'capa com ilustração da IA' : 'capa só com texto'}</p></div>
+        <p class="fraco">${n} slides · ${esc(r.formato || '')} · ${capaFoto ? 'capa com uma foto sua' : r.imagem?.fonte === 'ia' ? 'capa com arte de IA' : r.imagem?.fonte === 'banco' ? 'capa com foto de banco' : r.svg ? 'capa com ilustração da IA' : 'capa só com texto'}${fotosSlides ? ` · ${fotosSlides} ${fotosSlides === 1 ? 'foto sua em um slide' : 'fotos suas em slides'}` : ''}</p></div>
         <div class="acoes">${rascunho ? `<button class="btn acao" data-aprovar>${ic('check')}Aprovar e baixar</button><button class="btn fantasma" data-descartar>Descartar</button>`
           : `<button class="btn acao" data-png>${ic('download')}Baixar PNGs</button>`}<button class="btn" data-legenda>${ic('copy')}Copiar legenda</button></div></div>
       <div class="car-sets" role="group" aria-label="Visual dos slides">${Object.entries(sets).map(([k, v]) => `<button class="btn pequeno car-set" type="button" data-set="${k}" aria-pressed="${k === set}"><i style="background:${v.fundo};box-shadow:inset -10px 0 0 ${v.destaque}"></i>${esc(v.nome)}</button>`).join('')}</div>
       <div class="car-slides" tabindex="0" aria-label="Slides do carrossel">${Array.from({ length: n }, (_, i) => `<canvas class="car-slide" width="1080" height="1350" aria-label="Slide ${i + 1} de ${n}"></canvas>`).join('')}</div>
       ${preencha ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> você não contou nas respostas: troque em "Editar os textos" antes de postar.</p>' : ''}
-      <details class="car-editar"><summary>${ic('square-pen')}Editar os textos</summary>
+      <details class="car-editar"><summary>${ic('square-pen')}Editar textos e imagens</summary>
         ${slidesDe(r).map((s, i) => `<div class="campo"><label>${i === 0 ? 'Capa' : i === n - 1 ? 'Final' : `Slide ${i + 1}`}</label>
-          <input type="text" data-ed="${i}" data-k="titulo" value="${esc(s.titulo)}" maxlength="90">
-          <textarea rows="2" data-ed="${i}" data-k="${s.tipo === 'capa' ? 'subtitulo' : 'texto'}" maxlength="260">${esc(s.tipo === 'capa' ? s.subtitulo : s.texto)}</textarea>
-          ${s.antes ? `<textarea rows="2" data-ed="${i}" data-k="antes" maxlength="160">${esc(s.antes)}</textarea>` : ''}
-          ${s.tipo === 'final' ? `<input type="text" data-ed="${i}" data-k="cta" value="${esc(s.cta)}" maxlength="40">` : ''}</div>`).join('')}</details>
+          <input type="text" data-ed="${i}" data-k="titulo" value="${esc(s.titulo)}" placeholder="Título" aria-label="Título do slide ${i + 1}" maxlength="90">
+          <textarea rows="2" data-ed="${i}" data-k="${s.tipo === 'capa' ? 'subtitulo' : 'texto'}" placeholder="${s.tipo === 'capa' ? 'Subtítulo da capa' : s.tipo === 'final' ? 'Texto final' : 'Texto do slide'}" aria-label="Texto do slide ${i + 1}" maxlength="260">${esc(s.tipo === 'capa' ? s.subtitulo : s.texto)}</textarea>
+          ${s.antes ? `<textarea rows="2" data-ed="${i}" data-k="antes" placeholder="Antes (opcional)" aria-label="Texto de antes do slide ${i + 1}" maxlength="160">${esc(s.antes)}</textarea>` : ''}
+          ${s.tipo === 'final' ? `<input type="text" data-ed="${i}" data-k="cta" value="${esc(s.cta)}" placeholder="Chamada final" aria-label="Chamada final" maxlength="40">` : ''}
+          <div class="car-foto" data-foto-box="${i}">
+            <img data-foto-preview alt="Prévia da imagem do slide ${i + 1}" hidden>
+            <label class="btn pequeno">${ic('image')}Escolher imagem para este slide<input type="file" accept="image/png,image/jpeg,image/webp" data-foto-slide="${i}" hidden></label>
+            <button class="btn pequeno fantasma" type="button" data-tirar-foto="${i}" hidden>Remover imagem</button>
+            <small class="fraco">A imagem escolhida substitui a foto gerada neste slide.</small>
+          </div></div>`).join('')}</details>
       <div class="car-legenda"><h3 class="ia-sec">Legenda</h3><p>${marcarPreencha(r.legenda)}</p><p class="fraco">${esc((r.hashtags || []).join(' '))}</p></div>
       <p class="fraco">Para postar: no Instagram, toque em + › Post e escolha os PNG na ordem. Para agendar a semana, a <a href="#/jornada/carrosseis/1">jornada de carrosséis</a> mostra como.</p>
     </section>`;
@@ -767,10 +893,11 @@ function resultadoCarrossel(r, rascunho) {
 function ligarCarrossel(saida, r, aoAprovar) {
   const sec = saida.querySelector('.ia-car');
   if (!sec) return;
-  const sets = setsDisponiveis();
+  const sets = setsDisponiveis(r);
+  const fotosEscolhidas = new Map();
   let chave = sec.querySelector('[data-set][aria-pressed="true"]')?.dataset.set || Object.keys(sets)[0];
   const canvases = [...sec.querySelectorAll('.car-slide')];
-  const pintar = (i) => desenharSlide(canvases[i], r, i, sets[chave], midia());
+  const pintar = (i) => desenharSlide(canvases[i], r, i, sets[chave], midia(), fotosEscolhidas.get(i));
   const tudo = async () => { const disp = fonteDe('--drive-font-display'), corpo = fonteDe('--drive-font-body'); await Promise.all([document.fonts?.load(`800 60px ${disp}`), document.fonts?.load(`400 40px ${corpo}`), document.fonts?.load(`700 40px ${corpo}`)].map((p) => p?.catch(() => null))); await Promise.all(canvases.map((_, i) => pintar(i))); };
   tudo();
   const legenda = () => `${r.legenda}\n\n${(r.hashtags || []).join(' ')}`;
@@ -781,6 +908,15 @@ function ligarCarrossel(saida, r, aoAprovar) {
     baixar(zip(arquivos), `${slug(r.titulo || 'carrossel')}.zip`);
   };
   sec.onclick = async (e) => {
+    const tirarFoto = e.target.closest('[data-tirar-foto]');
+    if (tirarFoto) {
+      const i = Number(tirarFoto.dataset.tirarFoto), box = sec.querySelector(`[data-foto-box="${i}"]`);
+      fotosEscolhidas.delete(i);
+      box.querySelector('[data-foto-preview]').hidden = true;
+      tirarFoto.hidden = true;
+      pintar(i);
+      return;
+    }
     const b = e.target.closest('[data-set]');
     if (b) { chave = b.dataset.set; C.lembrar('ia-carrossel-set', chave); sec.querySelectorAll('[data-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); tudo(); return; }
     if (e.target.closest('[data-png]')) { await baixarPNGs(); return; }
@@ -788,6 +924,20 @@ function ligarCarrossel(saida, r, aoAprovar) {
     if (e.target.closest('[data-aprovar]')) { await baixarPNGs(); aoAprovar?.('aprovado'); return; }
     if (e.target.closest('[data-descartar]')) aoAprovar?.('descartado');
   };
+  sec.addEventListener('change', async (e) => {
+    const input = e.target.closest('[data-foto-slide]');
+    if (!input?.files?.[0]) return;
+    const i = Number(input.dataset.fotoSlide), box = sec.querySelector(`[data-foto-box="${i}"]`);
+    try {
+      const foto = await lerArquivo(input.files[0], 1350, false);
+      fotosEscolhidas.set(i, foto);
+      const preview = box.querySelector('[data-foto-preview]');
+      preview.src = foto; preview.hidden = false;
+      box.querySelector('[data-tirar-foto]').hidden = false;
+      await pintar(i);
+    } catch (erro) { toast(esc(erro.message), 'info'); }
+    input.value = '';
+  });
   sec.oninput = (e) => {
     const f = e.target.closest('[data-ed]'); if (!f) return;
     const i = Number(f.dataset.ed), k = f.dataset.k, n = canvases.length;
@@ -824,8 +974,8 @@ async function manha(el, form) {
   caixa.onclick = async (e) => {
     const liga = e.target.closest('[data-manha-salvar]'), desliga = e.target.closest('[data-manha-desligar]');
     if (!liga && !desliga) return;
-    const briefing = Object.fromEntries(GER.carrossel.campos.map((f) => [f.id, form.elements[f.id].value.trim()]));
-    if (liga && (briefing.negocio.length < 2 || briefing.publico.length < 2)) { toast('Preencha o negócio e o público primeiro.', 'info'); form.elements.negocio.focus(); return; }
+    const briefing = Object.fromEntries(GER.carrossel.campos.map((f) => [f.id, f.tipo === 'paleta' ? parsePaleta(form.elements[f.id].value) : form.elements[f.id].value.trim()]));
+    if (liga && briefing.briefing.length < 2) { toast('Preencha o briefing primeiro.', 'info'); form.elements.briefing.focus(); return; }
     const { error } = await sb.rpc('carrossel_manha_salvar_v3', { p_briefing: briefing, p_ativo: Boolean(liga) });
     if (error) { toast(esc(error.message), 'erro'); return; }
     toast(liga ? 'Pronto: amanhã às 7h tem rascunho novo aqui.' : 'Desligado.', 'ok');
@@ -868,7 +1018,7 @@ function baixar(blob, nome) {
 
 // Ajustes 3 · Parte 4: as fotos vêm do download da API (sem marca d'água), num link que expira. A prévia e o "Baixar HTML"
 // levam a foto dentro do próprio HTML; o ZIP aponta para a pasta imagens/.
-// Parte 3.5: as fotos da pessoa entram no lugar das do banco, na ordem, e o logo dela vai no topo da página
+// Fotos escolhidas pela IA ocupam os espaços associados; o logo entra no topo da página.
 function comLogo(html, logo) {
   if (!logo) return html;
   // Página do molde: o logo entra no lugar do nome, no topo
@@ -882,7 +1032,8 @@ function htmlComFotos(r) {
   let html = String(r.html || '');
   const m = midia();
   (r.imagens || []).forEach((im, i) => {
-    const foto = m.imagens?.[i] || (im.b64 ? `data:image/jpeg;base64,${im.b64}` : null);
+    const indiceFoto = Number.isInteger(im.foto_usuario) ? im.foto_usuario : i;
+    const foto = (im.minha ? m.imagens?.[indiceFoto] : null) || (im.b64 ? `data:image/jpeg;base64,${im.b64}` : null);
     if (im.url) html = foto ? html.split(im.url).join(foto) : semImg(html, im.url);
   });
   return comLogo(html, m.logo);
@@ -895,7 +1046,8 @@ function zipLP(r) {
   const arquivos = [];
   const m = midia();
   (r.imagens || []).forEach((im, i) => {
-    const b = m.imagens?.[i]?.split(',')[1] || im.b64;
+    const indiceFoto = Number.isInteger(im.foto_usuario) ? im.foto_usuario : i;
+    const b = (im.minha ? m.imagens?.[indiceFoto]?.split(',')[1] : null) || im.b64;
     if (!b) { html = semImg(html, im.url); return; }
     html = html.split(im.url).join(im.arquivo);
     arquivos.push({ nome: im.arquivo, dados: deB64(b) });
