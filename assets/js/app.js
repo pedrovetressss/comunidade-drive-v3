@@ -1,29 +1,29 @@
 // Área do membro da v3: shell, rotas e travas (login, primeiro acesso).
-import { MARCA, marcaHTML } from './marca.js?v=202612101215';
-import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, src, primeiroNome } from './ui.js?v=202612101215';
-import * as C from './conta.js?v=202612101215';
-import * as D from './dados.js?v=202612101215';
-import { evento } from './uso.js?v=202612101215';
+import { MARCA, marcaHTML } from './marca.js?v=202612101838';
+import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, src, primeiroNome } from './ui.js?v=202612101838';
+import * as C from './conta.js?v=202612101838';
+import * as D from './dados.js?v=202612101838';
+import { evento } from './uso.js?v=202612101838';
 // topo.js usa telas que importam este arquivo: carregar sob demanda evita o ciclo na abertura
-const atualizarTopo = () => import('./topo.js?v=202612101215').then((m) => m.atualizarTopo());
+const atualizarTopo = () => import('./topo.js?v=202612101838').then((m) => m.atualizarTopo());
 
 // Versão única do deploy: TODOS os módulos, CSS e JSONs usam este mesmo ?v=.
 // Quando ela muda, o navegador baixa tudo novo junto — sem mistura de versão velha
 // com versão nova, e o adiantar() abaixo aquece exatamente os módulos que as rotas pedem.
-const VERSAO = '202612101215';
+const VERSAO = '202612101838';
 aplicarTema();
 
 // ---------- Menu (ARQUITETURA 3.2): Início + 3 grupos. Ajustes 3 (1.4): entra "Salvos" e "Como funciona" vai para o fim ----------
 const MENU = [
   // Ajustes 3 (3.5): "DRIVE AI" logo abaixo do Início, o lugar de destaque que a Parte 2 deixou medido
-  { grupo: null, itens: [{ id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' }, { id: 'ia', rota: '#/ia', nome: 'DRIVE AI', icone: 'robot', classe: 'menu-ia' }, { id: 'criadores', rota: '#/criadores', nome: 'Criadores', icone: 'lock', classe: 'menu-cri' }] },
+  { grupo: null, itens: [{ id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' }, { id: 'ia', rota: '#/ia', nome: 'DRIVE AI', icone: 'brain', classe: 'menu-ia' }, { id: 'criadores', rota: '#/criadores', nome: 'Criadores', icone: 'lock', classe: 'menu-cri' }] },
   { grupo: 'estudar', itens: [
     { id: 'jornada', rota: '#/jornada', nome: 'Jornada', icone: 'map' },
     { id: 'negocios', rota: '#/negocios', nome: 'Negócios com IA', icone: 'wallet' },
-  ] },
-  { grupo: 'pôr em prática', itens: [
     { id: 'projetos', rota: '#/projetos', nome: 'Projetos', icone: 'package' },
     { id: '1-minuto', rota: '#/1-minuto', nome: 'Aprenda em 1 min', icone: 'timer' },
+  ] },
+  { grupo: 'pôr em prática', itens: [
     { id: 'biblioteca', rota: '#/biblioteca', nome: 'Biblioteca', icone: 'library' },
   ] },
   { grupo: 'você', itens: [
@@ -35,12 +35,10 @@ const MENU = [
 ];
 const ABAS = [
   { id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' },
-  { id: 'ia', rota: '#/ia', nome: 'IA', icone: 'robot' },
-  { id: 'jornada', rota: '#/jornada', nome: 'Jornada', icone: 'map', tambem: ['1-minuto'] },
-  { id: 'negocios', rota: '#/negocios', nome: 'Negócios', icone: 'wallet' },
-  { id: 'projetos', rota: '#/projetos', nome: 'Projetos', icone: 'package', tambem: ['guias', 'biblioteca'] },
-  { id: 'salvos', rota: '#/salvos', nome: 'Salvos', icone: 'bookmark' },
-  { id: 'voce', rota: '#/voce', nome: 'Você', icone: 'user', tambem: ['nivel', 'conquistas', 'planos', 'perfil', 'certificado', 'como-funciona', 'criadores'] },
+  { id: 'ia', rota: '#/ia', nome: 'IA', icone: 'brain' },
+  { id: 'jornada', rota: '#/jornada', nome: 'Jornada', icone: 'map', tambem: ['negocios', 'projetos', '1-minuto'] },
+  { id: 'biblioteca', rota: '#/biblioteca', nome: 'Biblioteca', icone: 'library', tambem: ['guias'] },
+  { id: 'voce', rota: '#/voce', nome: 'Você', icone: 'user', tambem: ['salvos', 'nivel', 'conquistas', 'planos', 'perfil', 'certificado', 'como-funciona', 'criadores'] },
 ];
 
 // ---------- Rotas ----------
@@ -54,50 +52,50 @@ const PROJETO_VIROU = { chicote: 'pagina-de-vendas/1', garimpo: 'venda-sites-loc
 const JORNADA_VIROU = { 'comece-aqui': 'jarvis', 'do-zero': 'claude-do-zero', 'vender-mais': 'pagina-de-vendas', 'atendimento-automatico': 'atendimento-whatsapp',
   'conteudo-que-traz-cliente': 'carrosseis', 'primeiro-dinheiro': 'venda-sites-locais', 'seu-software': 'crie-seu-app' };
 const ROTAS = [
-  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612101215').then((m) => m.inicio())],
+  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612101838').then((m) => m.inicio())],
   // Links antigos: #/mapas virou #/jornada (parte 3.3); mapa que virou outra jornada abre a jornada nova
   [/^#\/(?:mapas|jornada)\/(comece-aqui|do-zero|vender-mais|atendimento-automatico|conteudo-que-traz-cliente|primeiro-dinheiro|seu-software)(?:\/\d+)?$/, (id) => { location.replace(`#/jornada/${JORNADA_VIROU[id]}`); return null; }],
   [/^#\/mapas(\/[\w/-]+)?$/, (sub) => { location.replace(`#/jornada${sub || ''}`); return null; }],
-  [/^#\/temporada\/metodo$/, () => import('./telas/temporada.js?v=202612101215').then((m) => m.metodo())],
-  [/^#\/jornada$/, () => import('./telas/jornada.js?v=202612101215').then((m) => m.lista())],
-  [/^#\/jornada\/([\w-]+)$/, (id) => import('./telas/jornada.js?v=202612101215').then((m) => m.pagina(id))],
-  [/^#\/jornada\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/jornada.js?v=202612101215').then((m) => m.missao(id, Number(n)))],
+  [/^#\/temporada\/metodo$/, () => import('./telas/temporada.js?v=202612101838').then((m) => m.metodo())],
+  [/^#\/jornada$/, () => import('./telas/jornada.js?v=202612101838').then((m) => m.lista())],
+  [/^#\/jornada\/([\w-]+)$/, (id) => import('./telas/jornada.js?v=202612101838').then((m) => m.pagina(id))],
+  [/^#\/jornada\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/jornada.js?v=202612101838').then((m) => m.missao(id, Number(n)))],
   // O curso de Engenharia virou a jornada engenharia-de-ia (parte 3.3)
   [/^#\/engenharia(?:\/(e\d\d))?$/, async (estudo) => {
     const j = await D.jornada('engenharia-de-ia');
     const m = estudo && D.missoesDe(j).find((x) => x.estudo === estudo);
     location.replace(`#/jornada/engenharia-de-ia${m ? `/${m.numero}` : ''}`); return null;
   }],
-  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612101215').then((m) => m.aprenda(i))],
-  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612101215').then((m) => m.projetos())],
-  [/^#\/projetos\/([\w-]+)\/(\d+)$/, (s, n) => import('./telas/conteudos.js?v=202612101215').then((m) => m.projetoEtapa(s, Number(n)))],
-  [/^#\/projetos\/([\w-]+)$/, (s) => PROJETO_VIROU[s] ? (location.replace(`#/jornada/${PROJETO_VIROU[s]}`), null) : import('./telas/conteudos.js?v=202612101215').then((m) => m.projeto(s))],
+  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612101838').then((m) => m.aprenda(i))],
+  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612101838').then((m) => m.projetos())],
+  [/^#\/projetos\/([\w-]+)\/(\d+)$/, (s, n) => import('./telas/conteudos.js?v=202612101838').then((m) => m.projetoEtapa(s, Number(n)))],
+  [/^#\/projetos\/([\w-]+)$/, (s) => PROJETO_VIROU[s] ? (location.replace(`#/jornada/${PROJETO_VIROU[s]}`), null) : import('./telas/conteudos.js?v=202612101838').then((m) => m.projeto(s))],
   [/^#\/guias$/, () => (location.replace('#/biblioteca'), null)],
-  [/^#\/guias\/([\w-]+)$/, (s) => s === 'chefe-de-gabinete-ia' ? (location.replace('#/guias/grok-bot'), null) : GUIA_VIROU[s] ? (location.replace(`#/jornada/${GUIA_VIROU[s]}`), null) : GUIA_SAIU.includes(s) ? (location.replace('#/biblioteca'), null) : import('./telas/conteudos.js?v=202612101215').then((m) => m.guia(s))],
-  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612101215').then((m) => m.biblioteca())],
-  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612101215').then((m) => m.ferramenta(s))],
-  [/^#\/negocios$/, () => import('./telas/negocios.js?v=202612101215').then((m) => m.lista())],
-  [/^#\/negocios\/([\w-]+)\/([\w-]+)$/, (id, b) => import('./telas/negocios.js?v=202612101215').then((m) => m.etapa(id, b))],
-  [/^#\/negocios\/([\w-]+)$/, (id) => import('./telas/negocios.js?v=202612101215').then((m) => m.modelo(id))],
+  [/^#\/guias\/([\w-]+)$/, (s) => s === 'chefe-de-gabinete-ia' ? (location.replace('#/guias/grok-bot'), null) : GUIA_VIROU[s] ? (location.replace(`#/jornada/${GUIA_VIROU[s]}`), null) : GUIA_SAIU.includes(s) ? (location.replace('#/biblioteca'), null) : import('./telas/conteudos.js?v=202612101838').then((m) => m.guia(s))],
+  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612101838').then((m) => m.biblioteca())],
+  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612101838').then((m) => m.ferramenta(s))],
+  [/^#\/negocios$/, () => import('./telas/negocios.js?v=202612101838').then((m) => m.lista())],
+  [/^#\/negocios\/([\w-]+)\/([\w-]+)$/, (id, b) => import('./telas/negocios.js?v=202612101838').then((m) => m.etapa(id, b))],
+  [/^#\/negocios\/([\w-]+)$/, (id) => import('./telas/negocios.js?v=202612101838').then((m) => m.modelo(id))],
   [/^#\/(?:renda|ganhar-dinheiro)(\/[\w-]+)?$/, (sub) => { location.replace(`#/negocios${sub || ''}`); return null; }], // nomes antigos
-  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612101215').then((m) => m.nivel())],
-  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612101215').then((m) => m.certificado())],
-  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612101215').then((m) => m.certificadoEngenharia())],
-  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612101215').then((m) => m.conquistas())],
-  [/^#\/planos$/, () => import('./telas/planos.js?v=202612101215').then((m) => m.planos())],
-  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612101215').then((m) => m.bemVindoPro())],
-  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612101215').then((m) => m.perfil())],
-  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612101215').then((m) => m.voce())],
-  [/^#\/como-funciona$/, () => import('./telas/perfil.js?v=202612101215').then((m) => m.comoFunciona())],
-  [/^#\/salvos$/, () => import('./telas/salvos.js?v=202612101215').then((m) => m.salvos())],
-  [/^#\/ia$/, () => import('./telas/ia.js?v=202612101215').then((m) => m.chat())],
-  [/^#\/ia\/pagina$/, () => import('./telas/ia.js?v=202612101215').then((m) => m.pagina())],
-  [/^#\/ia\/clonar-site$/, () => import('./telas/ia.js?v=202612101215').then((m) => m.clonarSite())],
-  [/^#\/ia\/posts$/, () => import('./telas/ia.js?v=202612101215').then((m) => m.posts())],
-  [/^#\/ia\/motion$/, () => import('./telas/ia.js?v=202612101215').then((m) => m.motion())], // Parte 3C
-  [/^#\/ia\/carrossel$/, () => import('./telas/ia.js?v=202612101215').then((m) => m.carrossel())], // parte 3.5
-  [/^#\/criadores$/, () => import('./telas/criadores.js?v=202612101215').then((m) => m.criadores())],
-  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612101215').then((m) => m.creditos())],
+  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612101838').then((m) => m.nivel())],
+  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612101838').then((m) => m.certificado())],
+  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612101838').then((m) => m.certificadoEngenharia())],
+  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612101838').then((m) => m.conquistas())],
+  [/^#\/planos$/, () => import('./telas/planos.js?v=202612101838').then((m) => m.planos())],
+  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612101838').then((m) => m.bemVindoPro())],
+  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612101838').then((m) => m.perfil())],
+  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612101838').then((m) => m.voce())],
+  [/^#\/como-funciona$/, () => import('./telas/perfil.js?v=202612101838').then((m) => m.comoFunciona())],
+  [/^#\/salvos$/, () => import('./telas/salvos.js?v=202612101838').then((m) => m.salvos())],
+  [/^#\/ia$/, () => import('./telas/ia.js?v=202612101838').then((m) => m.chat())],
+  [/^#\/ia\/pagina$/, () => import('./telas/ia.js?v=202612101838').then((m) => m.pagina())],
+  [/^#\/ia\/clonar-site$/, () => import('./telas/ia.js?v=202612101838').then((m) => m.clonarSite())],
+  [/^#\/ia\/posts$/, () => import('./telas/ia.js?v=202612101838').then((m) => m.posts())],
+  [/^#\/ia\/motion$/, () => import('./telas/ia.js?v=202612101838').then((m) => m.motion())], // Parte 3C
+  [/^#\/ia\/carrossel$/, () => import('./telas/ia.js?v=202612101838').then((m) => m.carrossel())], // parte 3.5
+  [/^#\/criadores$/, () => import('./telas/criadores.js?v=202612101838').then((m) => m.criadores())],
+  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612101838').then((m) => m.creditos())],
 ];
 const TELAS_SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz)/;
 const TELAS_ABERTAS = /^#\/(entrar|cadastro|esqueci)$/;
@@ -205,11 +203,11 @@ export async function celebrar(r) {
   const todas = conq.grupos.flatMap((g) => g.badges);
   const novas = (r.badges || []).map((id) => todas.find((b) => b.id === id)).filter(Boolean);
   // Momento de intenção: subiu de nível → o cartão de sinal vem depois da festa
-  if (r.subiu) import('./sinal.js?v=202612101215').then((m) => m.mostrarSinal('nivel'));
+  if (r.subiu) import('./sinal.js?v=202612101838').then((m) => m.mostrarSinal('nivel'));
   // Ilha conquistada (parte 3.3): o baú; o cartão de sinal vem como recompensa depois dele
-  if (r.ilha_concluida && await import('./telas/bau.js?v=202612101215').then((m) => m.mostrarBau(r.ilha_concluida))) {
+  if (r.ilha_concluida && await import('./telas/bau.js?v=202612101838').then((m) => m.mostrarBau(r.ilha_concluida))) {
     for (const b of novas) toast(`Medalha nova: <b>${esc(b.nome)}</b>. ${esc(b.descricao)}`, b.icone);
-    import('./sinal.js?v=202612101215').then((m) => m.mostrarSinal('nivel'));
+    import('./sinal.js?v=202612101838').then((m) => m.mostrarSinal('nivel'));
     return;
   }
   if (r.subiu) {
@@ -274,7 +272,7 @@ export async function render() {
     location.replace('#/quiz'); return;
   }
   if (TELAS_SEM_SHELL.test(hash)) {
-    const m = await (hash.startsWith('#/quiz') ? import('./telas/quiz.js?v=202612101215') : import('./telas/entrada.js?v=202612101215'));
+    const m = await (hash.startsWith('#/quiz') ? import('./telas/quiz.js?v=202612101838') : import('./telas/entrada.js?v=202612101838'));
     if (id !== renderId) return;
     document.body.innerHTML = '';
     await m.tela(hash, { aoTerminar: () => { recuperando = false; const d = veioDeCard(); veioDeCard(null); history.replaceState(null, '', location.pathname + (d || '#/inicio')); render(); } });
@@ -334,7 +332,7 @@ export async function render() {
 // No celular, as telas de lista de um grupo do menu ganham os atalhos do grupo (a barra de baixo só tem 5 abas)
 function subnavMovel(hash) {
   const grupo = MENU.find((g) => g.grupo && g.grupo !== 'você' && g.itens.some((i) => i.rota === hash));
-  if (!grupo) return '';
+  if (!grupo || grupo.itens.length < 2) return '';
   return `<nav class="subnav-movel" aria-label="${esc(grupo.grupo)}">${grupo.itens.map((i) => `<a href="${i.rota}"${i.rota === hash ? ' aria-current="page"' : ''}>${esc(i.nome)}</a>`).join('')}</nav>`;
 }
 const naoAchou = () => `<div class="card vazio">${ic('compass', 'g')}<h2>Essa página não existe</h2><p>O link pode ter mudado.</p><a class="btn" href="#/inicio">Voltar ao início</a></div>`;
@@ -350,7 +348,7 @@ function checarEntrada(login = false) {
   if (!login && Date.now() - ult < ENTRADA_MS) return;
   marcarTopoSujo(); // volta depois de um tempo fora: nível, sequência e novidades podem ter mudado
   evento('sessao', login ? 'login' : 'volta');
-  if (!C.pro()) setTimeout(() => import('./sinal.js?v=202612101215').then((m) => m.mostrarSinal('entrada')), 1200);
+  if (!C.pro()) setTimeout(() => import('./sinal.js?v=202612101838').then((m) => m.mostrarSinal('entrada')), 1200);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checarEntrada(); else { ultimaMarca = 0; marcarAtividade(); } });
 document.addEventListener('pointerdown', marcarAtividade, { passive: true });
