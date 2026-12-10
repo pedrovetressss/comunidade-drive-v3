@@ -250,7 +250,7 @@
    "id": "agente-de-voz",
    "ordem": 5,
    "nome": "Atendente de voz no telefone",
-   "linha": "Ponha uma IA que atende a ligação e marca o horário direto na agenda.",
+   "linha": "Nenhuma ligação perdida: a IA atende e marca a reunião na sua agenda.",
    "capa": "assets/midia/capas/negocios/agente-de-voz.webp",
    "tipos": [
     "mensalidade",
@@ -513,7 +513,7 @@
   {
    "id": "google-maps-e-ias",
    "ordem": 10,
-   "nome": "Ponha negócios no Google Maps e nas respostas das IAs",
+   "nome": "Seu negócio achado no Google e nas respostas das IAs",
    "linha": "Arrume o perfil no Google e o site para o negócio aparecer no Maps e nas IAs.",
    "capa": "assets/midia/capas/negocios/google-maps-e-ias.webp",
    "tipos": [

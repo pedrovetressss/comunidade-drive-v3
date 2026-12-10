@@ -27,7 +27,7 @@ async function montar() {
   const capaProj = pro.itens.find((x) => x.slug === 'chicote');
   const video = js.find((x) => x.id === 'video-e-motion');
   $('#lp-dentro').innerHTML = [
-    ['app/#/cadastro', 'assets/midia/capas/telas/inicio-jarvis.webp', 'Crie seu JARVIS', 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO.', 'jarvis', '#/jornada/jarvis/1'],
+    ['app/#/cadastro', 'assets/midia/capas/telas/inicio-jarvis-robo.svg', 'Crie seu JARVIS', 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO.', 'jarvis', '#/jornada/jarvis/1'],
     ['app/#/cadastro', capaProj?.capa, 'Crie sua página de vendas', 'Diga como quer seu site e a IA monta em 30 segundos.', '', '#/ia/pagina'],
     ['app/#/cadastro', 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', 'Carrosséis automáticos com IA', 'Um time de IA que monta seus carrosséis virais, você só aprova.', '', '#/ia/carrossel'],
     ['app/#/cadastro', video?.capa, video?.titulo, video?.subtitulo, '', '#/jornada/video-e-motion/1'],

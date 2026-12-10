@@ -6,7 +6,7 @@
    "ordem": 1,
    "titulo": "Crie seu JARVIS",
    "subtitulo": "Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO de graça.",
-   "capa": "assets/midia/capas/jornadas/jarvis.webp",
+   "capa": "assets/midia/capas/jornadas/jarvis-robo.svg",
    "bau_opcoes": [
     "jarvis: JARVIS com memória",
     "openbot: Bots que você controla",
@@ -1264,7 +1264,7 @@
      "tipo": "ilha",
      "ref": "atendimento-whatsapp-2",
      "titulo": "Do contato à venda",
-     "de": "Ponha uma IA para atender seu WhatsApp"
+     "de": "Coloque uma IA pra atender seus clientes e marcar reuniões"
     }
    ]
   },
@@ -2122,8 +2122,8 @@
   {
    "id": "atendimento-whatsapp",
    "ordem": 7,
-   "titulo": "Ponha uma IA para atender seu WhatsApp",
-   "subtitulo": "Ponha uma IA respondendo o WhatsApp do seu negócio, cobrando no Pix, marcando horário e organizando cada cliente na etapa certa da venda (o funil), usando o ZapFlow, que é grátis e roda no seu computador.",
+   "titulo": "Coloque uma IA pra atender seus clientes e marcar reuniões",
+   "subtitulo": "Coloque uma IA pra atender seus clientes e marcar reuniões: ela responde no WhatsApp, cobra no Pix, marca o horário e organiza cada cliente na etapa certa da venda (o funil), usando o ZapFlow, que é grátis e roda no seu computador.",
    "capa": "assets/midia/capas/jornadas/atendimento-automatico.webp",
    "fonte_principal": "Matheus Mongarde (@mongarde_), #114: ZapFlow OS, github.com/matheusmongarde/zapflow (README e código lidos em 08/12/2026)",
    "negocio": "atendente-whatsapp",
@@ -2394,7 +2394,7 @@
      "tipo": "ilha",
      "ref": "atendimento-whatsapp-2",
      "titulo": "Do contato à venda",
-     "de": "Ponha uma IA para atender seu WhatsApp"
+     "de": "Coloque uma IA pra atender seus clientes e marcar reuniões"
     },
     {
      "tipo": "ilha",

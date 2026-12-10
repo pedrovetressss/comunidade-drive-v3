@@ -36,7 +36,7 @@ export async function inicio() {
     // O card de vídeo leva ao gerador de animação do DRIVE AI (a jornada de vídeo continua na Jornada)
     { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'A IA monta um vídeo com seu logo pronto pra você postar.', capa: video.capa, href: '#/ia/motion', cta: 'Criar minha animação', abre: 'O gerador de animação, com o seu logo' },
     { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
-      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis', cta: 'Criar meu JARVIS', abre: `As ilhas do JARVIS, com as ${D.missoesDe(jarvis).length} missões` },
+      capa: 'assets/midia/capas/jornadas/jarvis-robo.svg', capa640: 'assets/midia/capas/jornadas/jarvis-robo.svg', href: '#/jornada/jarvis', cta: 'Criar meu JARVIS', abre: `As ilhas do JARVIS, com as ${D.missoesDe(jarvis).length} missões` },
   ];
   // Página de vendas fica em destaque; os outros 3 cards mantêm o mesmo tamanho abaixo.
   const card = (k, i) => `<a class="ini-b-card k-${k.id}${i ? '' : ' destaque'}" href="${k.href}">
