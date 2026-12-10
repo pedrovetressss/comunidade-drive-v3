@@ -1,18 +1,39 @@
 // Carrega os JSON de site-v3/data uma vez só (as telas e a landing leem os mesmos arquivos).
-import { raiz } from './marca.js?v=202612100239';
+import { raiz } from './marca.js?v=202612101445';
 
 // A versão é a mesma do ?v= dos módulos: quando ela muda (deploy), o endereço do JSON muda e o
 // navegador baixa o novo; enquanto ela não muda, vale o cache HTTP do GitHub Pages (max-age=600 + ETag),
 // então revisitar o app dentro da janela não baixa o JSON de novo — antes, cache:'no-cache' obrigava
 // a revalidar cada JSON no primeiro uso de cada sessão.
+// Além do cache HTTP, os JSONs ficam guardados na Cache API com a versão do deploy: o GitHub Pages
+// não deixa subir o max-age de 600 s pelo repo, mas a Cache API vale enquanto a versão for a mesma,
+// então o app aberto várias vezes ao dia não baixa os 1,2 MB de JSON de novo a cada 10 minutos.
 const V = new URL(import.meta.url).searchParams.get('v');
+const CACHE_NOME = `drive-dados-${V || '1'}`;
 const cache = new Map();
 export function json(nome) {
   if (!cache.has(nome)) {
-    cache.set(nome, fetch(`${raiz()}data/${nome}.json${V ? `?v=${V}` : ''}`).then((r) => {
+    cache.set(nome, (async () => {
+      const url = new URL(`${raiz()}data/${nome}.json${V ? `?v=${V}` : ''}`, location.href).href;
+      if ('caches' in window) {
+        try {
+          const c = await caches.open(CACHE_NOME);
+          const hit = await c.match(url);
+          if (hit) return hit.json();
+        } catch { /* sem Cache API: segue para o fetch direto */ }
+      }
+      const r = await fetch(url);
       if (!r.ok) throw new Error(`Não consegui carregar ${nome}.json (${r.status}).`);
+      if ('caches' in window) {
+        try {
+          const c = await caches.open(CACHE_NOME);
+          c.put(url, r.clone()).catch(() => {});
+          // limpa os caches de deploys antigos, para não acumular 1,2 MB por versão
+          caches.keys().then((nomes) => nomes.forEach((n) => { if (n.startsWith('drive-dados-') && n !== CACHE_NOME) caches.delete(n); })).catch(() => {});
+        } catch { /* sem Cache API: o JSON já veio, só não fica guardado */ }
+      }
       return r.json();
-    }).catch((e) => { cache.delete(nome); throw e; }));
+    })().catch((e) => { cache.delete(nome); throw e; }));
   }
   return cache.get(nome);
 }

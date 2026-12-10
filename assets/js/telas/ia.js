@@ -3,16 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612100239';
-import { sb } from '../supabase.js?v=202612100239';
-import { md } from '../markdown.js?v=202612100239';
-import * as C from '../conta.js?v=202612100239';
-import { esfera } from '../esfera.js?v=202612100239';
-import { voltarSimples } from './forbia.js?v=202612100239';
-import * as MO from '../motion.js?v=202612100239';
-import { ICONES } from '../icones.js?v=202612100239';
-import { cssDaTela } from '../ui.js?v=202612100239';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612101445';
+import { sb } from '../supabase.js?v=202612101445';
+import { md } from '../markdown.js?v=202612101445';
+import * as C from '../conta.js?v=202612101445';
+import { esfera } from '../esfera.js?v=202612101445';
+import { voltarSimples } from './forbia.js?v=202612101445';
+import { ICONES } from '../icones.js?v=202612101445';
+import { cssDaTela } from '../ui.js?v=202612101445';
 await cssDaTela(import.meta.url);
+// O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
+// antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
+let _motion = null;
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612101445'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -39,7 +42,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612100239').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612101445').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -58,8 +61,7 @@ const CRIAR = [['#/ia/pagina', 'app-window', 'Página'], ['#/ia/carrossel', 'lay
 // ao abrir, apaga o que sobrou (fechou a aba no meio); ao trocar de tela, apaga na hora. O RLS só deixa apagar as próprias linhas.
 const limparConversa = () => sb.from('chat_v3').delete().gte('id', 0).then(() => {}, () => {});
 let vigiaSaida = false;
-export async function chat() {
-  const [, uso] = await Promise.all([limparConversa(), usoHoje().catch(() => null)]);
+export function chat() {
   if (!vigiaSaida) {
     vigiaSaida = true;
     let naTela = true;
@@ -69,9 +71,12 @@ export async function chat() {
       naTela = agora;
     });
   }
+  // O chat aparece na hora, sem esperar o servidor: o limite do dia e a limpeza da
+  // conversa antiga rodam em segundo plano e só atualizam a área de digitar quando
+  // chegam. Antes, 2 idas ao Supabase travavam a entrada na IA.
+  const uso = null;
   const msgs = [];
   const bolha = (m) => `<div class="ia-msg ${m.papel === 'user' ? 'eu' : 'ela'}">${m.papel === 'user' ? `<p>${esc(m.texto)}</p>` : `<div class="ia-md">${md(m.texto)}</div>`}</div>`;
-  const resta = uso ? uso.lim_mensagens - uso.mensagens : null;
   return {
     titulo: 'DRIVE AI',
     classe: 'estreito ia-tela',
@@ -79,7 +84,7 @@ export async function chat() {
         <div class="ia-topo"><h1 class="sr">DRIVE AI</h1><canvas class="ia-esfera" aria-hidden="true"></canvas><p class="ia-sub">Converse com a IA e peça a página de vendas, o carrossel, o vídeo animado ou os posts do seu negócio.</p></div>
         <div class="ia-msgs" aria-live="polite">${msgs.map(bolha).join('')}</div>
         <div class="ia-sugestoes" aria-label="Sugestões para começar">${SUGESTOES.map(([r, t]) => `<button type="button" data-sugestao="${esc(t)}">${esc(r)}</button>`).join('')}</div>
-        <div class="ia-entrada">${uso && resta <= 0 ? limiteHTML(uso, 'mensagem') : formHTML(uso)}</div>
+        <div class="ia-entrada">${formHTML(uso)}</div>
       </section>`,
     montar: (el) => montarChat(el, uso),
   };
@@ -162,6 +167,26 @@ function montarChat(el, usoInicial) {
     ta.addEventListener('input', () => { ta.style.height = ''; ta.style.height = `${Math.min(ta.scrollHeight, 180)}px`; });
   }
   ligarForm();
+  // Limite do dia em segundo plano (só quando o chat abriu sem ele): apaga a conversa
+  // antiga e lê o uso, e só então troca a área de digitar pelo aviso de limite, se
+  // acabou — sem travar a entrada. Se a pessoa já digitou algo, não mexe no texto.
+  if (usoInicial == null) {
+    Promise.all([limparConversa(), usoHoje().catch(() => null)]).then(([, uso]) => {
+      if (!raiz.isConnected || !uso) return;
+      const entrada = raiz.querySelector('.ia-entrada');
+      if (!entrada) return;
+      const ta = entrada.querySelector('textarea');
+      const digitado = ta ? ta.value : '';
+      const resta = uso.lim_mensagens - uso.mensagens;
+      entrada.innerHTML = resta <= 0 ? limiteHTML(uso, 'mensagem') : formHTML(uso);
+      ligarForm();
+      const t2 = entrada.querySelector('textarea');
+      if (t2 && digitado) t2.value = digitado;
+      if (resta <= 0 && !uso.pro) semLimite('chat');
+    }).catch(() => {});
+  } else {
+    limparConversa();
+  }
   // Mobile: ajusta a barra de entrada ao teclado virtual e garante que volte ao lugar ao fechar
   const vv = window.visualViewport;
   if (vv) {

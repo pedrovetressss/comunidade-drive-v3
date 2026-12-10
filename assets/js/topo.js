@@ -1,11 +1,11 @@
 // Topo do app, à direita: a barra de nível (abre a escada dos 5 níveis) e o sino de notificações.
 // As notificações saem do estado do membro (nível, badges, sequência, conteúdos do dia, próximo passo)
 // e de data/novidades.json. O que já foi lido e o que está ligado ficam guardados neste aparelho, por conta.
-import { esc, ic, $$ } from './ui.js?v=202612100239';
-import * as C from './conta.js?v=202612100239';
-import * as D from './dados.js?v=202612100239';
-import { linhaNivel } from './telas/nivel.js?v=202612100239';
-import { proximaMissao } from './telas/forbia.js?v=202612100239';
+import { esc, ic, $$ } from './ui.js?v=202612101445';
+import * as C from './conta.js?v=202612101445';
+import * as D from './dados.js?v=202612101445';
+import { linhaNivel } from './telas/nivel.js?v=202612101445';
+import { proximaMissao } from './telas/forbia.js?v=202612101445';
 
 // ---------- Tipos e preferências ----------
 export const TIPOS = [
@@ -75,6 +75,7 @@ async function gerar() {
 
 // ---------- HTML ----------
 let ultima = [];
+let ultimoTopoHTML = '';
 function listaHTML(itens) {
   const novas = itens.filter((x) => !x.lida).length;
   return `<div class="topo-painel-cab"><b>Notificações</b>${novas ? `<button type="button" class="link-botao" data-notif="todas">Marcar todas como lidas</button>` : ''}</div>
@@ -118,9 +119,14 @@ export async function atualizarTopo() {
   if (g !== geracao) return;
   ultima = itens;
   const novas = itens.filter((x) => !x.lida).length;
+  // Não reescreve o cabeçalho se nada mudou: reescrever a cada vez fazia o sino e o chip
+  // do jogo sumirem e reaparecerem depois da tela, dando salto no topo.
+  const novoHTML = `${jogoHTML()}${sinoHTML(novas)}<div class="topo-painel" hidden></div>`;
+  if (novoHTML === ultimoTopoHTML) return;
+  ultimoTopoHTML = novoHTML;
   caixas.forEach((c) => {
     const aberto = c.querySelector('.topo-painel:not([hidden])')?.dataset.vista;
-    c.innerHTML = `${jogoHTML()}${sinoHTML(novas)}<div class="topo-painel" hidden></div>`;
+    c.innerHTML = novoHTML;
     if (aberto) abrir(c, aberto);
   });
 }
@@ -137,7 +143,7 @@ async function abrir(c, vista) {
   p.className = 'topo-painel painel-notif';
   p.innerHTML = vista === 'config' ? configHTML() : listaHTML(ultima);
   p.hidden = false;
-  if (vista === 'config') import('./push.js?v=202612100239').then(async (P) => { const x = p.querySelector('[data-push]'); if (x) x.checked = await P.ligado(); });
+  if (vista === 'config') import('./push.js?v=202612101445').then(async (P) => { const x = p.querySelector('[data-push]'); if (x) x.checked = await P.ligado(); });
   c.querySelectorAll('[data-topo]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
 }
 
@@ -174,7 +180,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); 
 
 // Aviso das 21h: liga ou desliga neste aparelho (o mesmo botão do sino e do cartão da sequência)
 export async function alternarPush(caixa) {
-  const P = await import('./push.js?v=202612100239');
+  const P = await import('./push.js?v=202612101445');
   const erro = caixa.closest('li, .seq')?.querySelector('[data-push-erro]');
   caixa.disabled = true;
   let motivo = '';
