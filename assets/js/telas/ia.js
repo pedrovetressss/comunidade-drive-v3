@@ -368,7 +368,6 @@ export async function clonarSite() {
     html: `${voltarSimples('#/ia/pagina')}
       <header class="cab"><h1>Clonar Site</h1><p>Cole a URL e conte sobre o projeto. A IA lê a página e monta um HTML completo com a mesma ordem e ritmo.</p></header>
       <form class="card pad ia-briefing" data-clonador novalidate>
-        <div class="clone-topo"><button class="btn acao" type="submit">${ic('copy')}Clonar site</button></div>
         <div class="ia-campos">
           <div class="campo inteiro"><label for="clone-url">URL do site que você controla</label><input id="clone-url" name="url" type="url" maxlength="2048" placeholder="https://seusite.com.br" required><small class="fraco">Use um endereço público https. Sites que exigem login ou carregam conteúdo só no navegador podem não ser lidos.</small></div>
           <div class="campo inteiro"><label for="clone-briefing">Projeto e dados reais</label><textarea class="frases" id="clone-briefing" name="briefing" maxlength="1800" rows="5" placeholder="Nome, o que oferece, para quem, diferencial, preço/provas reais, cores e o que a página deve levar a pessoa a fazer." required></textarea></div>
@@ -378,6 +377,7 @@ export async function clonarSite() {
         </div>
         ${midiaHTML()}
         <p class="fraco">A IA usa o conteúdo da página como referência, mas não reaproveita logo ou imagens do site. Envie as imagens do seu projeto acima.</p>
+        <div class="acoes"><button class="btn acao" type="submit">${ic('copy')}Clonar site</button></div>
       </form>
       <div class="ia-resultado" aria-live="polite">${ultimo ? resultadoLP(ultimo) : ''}</div>`,
     montar: (el) => montarClonador(el, ultimo),
@@ -758,12 +758,11 @@ async function gerador(qual) {
     classe: 'estreito ia-tela',
     html: `${voltarSimples('#/ia')}
       <header class="cab"><h1>${esc(G.titulo)}</h1><p>${esc(G.sub)}</p></header>
-      ${qual === 'pagina' && C.admin() ? '<div class="acoes"><a class="btn pequeno" href="#/ia/clonar-site">Clonar Site</a></div>' : ''}
       <form class="card pad ia-briefing" data-gerador="${qual}" novalidate>
         <div class="ia-campos">${G.campos.map(campo).join('')}</div>
         ${qual === 'pagina' ? '<aside class="ia-midia-dica" data-estilo-dica hidden></aside>' : ''}
         ${G.midia ? midiaHTML(qual, salvo.estilo || 'apple') : ''}
-        <div class="acoes"><button class="btn acao" type="submit">${ic('sparkles')}${esc(G.botao)}</button></div>
+        <div class="acoes"><button class="btn acao" type="submit">${ic('sparkles')}${esc(G.botao)}</button>${qual === 'pagina' && C.admin() ? `<a class="btn" href="#/ia/clonar-site">${ic('copy')}Clonar site</a>` : ''}</div>
       </form>
       <div class="ia-resultado" aria-live="polite">${ultimo ? resultado(qual, ultimo) : ''}</div>
       ${qual === 'carrossel' ? '<div class="ia-manha" data-manha></div>' : ''}`,
