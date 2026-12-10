@@ -21,8 +21,8 @@
   {
    "tipo": "guia",
    "slug": "guia-grok-bot",
-   "nome": "Ninguém fica sem resposta no seu WhatsApp",
-   "nome_curto": "Ninguém fica sem resposta no seu WhatsApp",
+   "nome": "Quem espera resposta no seu WhatsApp, na sua tela",
+   "nome_curto": "Quem espera resposta no seu WhatsApp, na sua tela",
    "href": "#/guias/grok-bot",
    "o_que_e": "Ele lê suas conversas, diz quem espera resposta e só envia o que você aprovar.",
    "categoria": "Jarvis e assistentes",

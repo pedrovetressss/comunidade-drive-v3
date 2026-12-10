@@ -2123,7 +2123,7 @@
    "id": "atendimento-whatsapp",
    "ordem": 7,
    "titulo": "Coloque uma IA pra atender seus clientes e marcar reuniões",
-   "subtitulo": "Coloque uma IA pra atender seus clientes e marcar reuniões: ela responde no WhatsApp, cobra no Pix, marca o horário e organiza cada cliente na etapa certa da venda (o funil), usando o ZapFlow, que é grátis e roda no seu computador.",
+   "subtitulo": "Ela responde no WhatsApp, cobra no Pix, marca o horário e organiza cada cliente na etapa certa da venda, com o ZapFlow, grátis e no seu computador.",
    "capa": "assets/midia/capas/jornadas/atendimento-automatico.webp",
    "fonte_principal": "Matheus Mongarde (@mongarde_), #114: ZapFlow OS, github.com/matheusmongarde/zapflow (README e código lidos em 08/12/2026)",
    "negocio": "atendente-whatsapp",
