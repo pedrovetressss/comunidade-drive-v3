@@ -207,17 +207,43 @@ const ESTILOS_LP_UI = {
   vasari: 'Portfólio retrô em preto, etiquetas de arquivo e tipografia inspirada em VHS.',
   matrix: 'Fundo escuro com detalhes verdes e caracteres em movimento, mantendo texto e botões legíveis.',
   'cinematic-3d': 'Hero cinematográfico com camadas e profundidade 3D sutil, sem depender de modelo externo.',
-  'follow-mouse': 'Imagem principal acompanha o cursor com movimento 3D leve; fica estática no toque.',
+  'follow-mouse': 'O cursor avança e volta um vídeo curto; sem envio, a busca tenta achar um vídeo do assunto no banco conectado.',
   tunnel: 'Cards em perspectiva de túnel 3D, com navegação e conteúdo da página preservados.',
-  xray: 'Lanterna circular na imagem principal, revelando uma versão tratada da própria foto.',
+  xray: 'Uma lanterna revela outra imagem alinhada do mesmo objeto; escolha duas imagens da mesma série no banco ou envie o par.',
   axon: 'Pontos e partículas orbitam a marca e o destaque principal, sem cobrir o conteúdo.',
   'moss-island': 'Imagem principal flutua em uma cena 3D suave, com foco no objeto ou produto.',
-  parallax: 'Paisagem em camadas com parallax discreto durante a rolagem.',
+  parallax: 'Três camadas transparentes da mesma série se movem em velocidades diferentes; escolha o conjunto no banco ou envie as três.',
   mashhad: 'Imagem do produto ganha profundidade e aproximação conforme a pessoa rola a página.',
   'scroll-transition': 'Seções entram em cena com transições suaves conforme aparecem na tela.',
   'scroll-film': 'A imagem principal se aproxima e as seções entram em ritmo cinematográfico, sem vídeo externo.',
   'laptop-zoom': 'A imagem principal se aproxima como uma câmera mergulhando na tela de um notebook.',
-  'pixel-perfect': 'Hero de alto impacto, imagem integrada, composição precisa e movimento controlado.',
+};
+const ESTILOS_PRO_LP = new Set(['follow-mouse', 'parallax', 'xray']);
+const DICAS_MIDIA_LP = {
+  'follow-mouse': `<p><b>Para buscar no banco:</b> descreva o personagem, para onde ele se move e onde deve sobrar espaço. Ex.: “robô azul vira o rosto da esquerda para a direita; fica à direita, com fundo simples e espaço vazio à esquerda”.</p><p><b>Para criar no ChatGPT:</b> peça uma imagem horizontal 16:9 com esse enquadramento. Depois, use-a como referência para um vídeo curto, sem áudio, em que o personagem vira da esquerda para a direita. O pôster é tirado automaticamente do primeiro quadro do vídeo enviado.</p>`,
+  parallax: `<p><b>Para buscar no banco:</b> escreva no briefing a paisagem e o que deve ficar ao fundo, no meio e na frente. Ex.: “montanhas ao fundo, colina no meio e trilheiro no primeiro plano”. Depois, use <b>Buscar conjunto no banco</b> e escolha as três camadas da mesma série.</p><p><b>Se criar no ChatGPT:</b> peça três PNGs separados, com a mesma câmera, luz e enquadramento: fundo completo, camada do meio isolada e primeiro plano isolado.</p>`,
+  xray: `<p><b>Para buscar no banco:</b> escreva no briefing o objeto e o que a lanterna deve revelar. Ex.: “câmera fotográfica preta; por dentro, lentes e engrenagens”. Depois, use <b>Buscar conjunto no banco</b> e confira as duas imagens da mesma série.</p><p><b>Se criar no ChatGPT:</b> peça primeiro a imagem base. Depois, edite essa mesma imagem: “mantenha o enquadramento, a posição, o tamanho e a luz; altere somente o interior para mostrar [o que quer revelar]”.</p>`,
+};
+function dicaMidiaLP(estilo) {
+  const dica = DICAS_MIDIA_LP[estilo];
+  return dica ? `<b>Ideia para o briefing</b>${dica}` : '';
+}
+function atualizarDicaMidiaLP(form, estilo) {
+  const bloco = form.querySelector('[data-estilo-dica]');
+  if (!bloco) return;
+  bloco.innerHTML = dicaMidiaLP(estilo);
+  bloco.hidden = !bloco.innerHTML;
+}
+const EFEITOS_LP_UI = {
+  nenhum: 'Nenhum',
+  reveal: 'Entrada ao rolar',
+  tilt: 'Inclinação 3D',
+  parallax: 'Parallax ao rolar',
+  zoom: 'Zoom ao rolar',
+  float: 'Objeto flutuante',
+  matrix: 'Código Matrix',
+  tunnel: 'Perspectiva de túnel',
+  particles: 'Partículas orbitais',
 };
 const ESTILOS_LP_GRUPOS = [
   { nome: 'Estilos de página', opcoes: [
@@ -231,19 +257,18 @@ const ESTILOS_LP_GRUPOS = [
   ] },
   { nome: 'Estilos de página com efeitos visuais', opcoes: [
     ['matrix', 'Efeito Matrix · Glyph Landing'], ['cinematic-3d', 'Experiência 3D · Cinematic Website'],
-    ['follow-mouse', 'Follow the Mouse · Pixel Perfect'], ['tunnel', 'Galeria em Túnel 3D · Codrops'],
-    ['xray', 'Lanterna de Raio-X · Pixel Perfect'], ['axon', 'Logo em Partículas · AXON'],
-    ['moss-island', 'Objeto 3D Flutuante · Moss Island'], ['parallax', 'Paisagem em Camadas 3D · Pixel Perfect'],
+    ['follow-mouse', 'Follow the Mouse · Pixel Perfect · Pro'], ['tunnel', 'Galeria em Túnel 3D · Codrops'],
+    ['xray', 'Lanterna de Raio-X · Pixel Perfect · Pro'], ['axon', 'Logo em Partículas · AXON'],
+    ['moss-island', 'Objeto 3D Flutuante · Moss Island'], ['parallax', 'Paisagem em Camadas 3D · Pixel Perfect · Pro'],
     ['mashhad', 'Produto 3D ao Rolar · Mashhad'], ['scroll-transition', 'Transição ao Rolar · Codrops'],
     ['scroll-film', 'Vídeo ao Rolar · Scroll Film Studio'], ['laptop-zoom', 'Zoom no Notebook · Laptop Portfolio'],
-    ['pixel-perfect', 'Pixel Perfect · nível avançado'],
   ] },
 ];
 const estiloAntigoLP = (v) => {
   const s = String(v || '');
   if (ESTILOS_LP_UI[s]) return s;
   const porNome = ESTILOS_LP_GRUPOS.flatMap((g) => g.opcoes).find(([, label]) => s.includes(label.split(' · ')[0]));
-  return porNome ? porNome[0] : 'apple';
+  return porNome ? porNome[0] : s || 'apple';
 };
 const GER = {
   pagina: {
@@ -253,6 +278,11 @@ const GER = {
     campos: [
       { id: 'briefing', rotulo: 'Briefing da página', tipo: 'area', inteiro: true, ex: 'Ex.: [negócio e cidade]. Vendo [oferta e preço] para [público]. Meu diferencial é [fato real]. Quero destacar [benefício] e levar a pessoa a [ação]. Prova real, se houver: [dado].', max: 1200 },
       { id: 'estilo', rotulo: 'Estilo visual da página', grupos: ESTILOS_LP_GRUPOS },
+      { id: 'efeito', rotulo: 'Efeito opcional', escolha: [['nenhum', 'Nenhum'], ['reveal', 'Entrada ao rolar'], ['tilt', 'Inclinação 3D'], ['parallax', 'Parallax ao rolar'], ['zoom', 'Zoom ao rolar'], ['float', 'Objeto flutuante'], ['particles', 'Partículas orbitais'], ['matrix', 'Código Matrix'], ['tunnel', 'Perspectiva de túnel']] },
+      { id: 'mouse_sensibilidade', rotulo: 'Sensibilidade do mouse', ex: '0.8', exemplo: '0.8', tipo: 'numero', min: 0.2, max: 2 },
+      { id: 'parallax_intensidade', rotulo: 'Intensidade do parallax', ex: '22', exemplo: '22', tipo: 'numero', min: 10, max: 60 },
+      { id: 'xray_raio', rotulo: 'Raio da máscara', ex: '125', exemplo: '125', tipo: 'numero', min: 60, max: 220 },
+      { id: 'xray_modo', rotulo: 'Modo da lanterna', escolha: [['mouse', 'Mouse'], ['touch', 'Toque'], ['ambos', 'Mouse e toque']] },
       { id: 'paleta', rotulo: 'Cores da página', tipo: 'paleta', padrao: 'personalizada' },
       { id: 'whatsapp', rotulo: 'WhatsApp', ex: 'Número com DDD', max: 30, tipo: 'tel' },
       { id: 'instagram', rotulo: 'Instagram', ex: '@seuperfil ou instagram.com/seuperfil', max: 120, opcional: true },
@@ -355,7 +385,7 @@ export async function clonarSite() {
 }
 
 // Briefings textuais ficam locais; logo e fotos existem apenas na memória desta sessão.
-let MIDIA = { owner: null, logo: null, imagens: [] };
+let MIDIA = { owner: null, logo: null, imagens: [], video: null, poster: null, parallax: { fundo: null, meio: null, frente: null }, xray: { base: null, revelacao: null }, parallaxBank: null, xrayBank: null, bankResults: { parallax: null, xray: null }, bankErrors: { parallax: null, xray: null } };
 const midia = () => MIDIA;
 function migrarBriefing(qual, salvo) {
   const campos = {
@@ -374,10 +404,12 @@ function migrarBriefing(qual, salvo) {
 async function prepararMidia() {
   const { data } = await sb.auth.getSession();
   const owner = data.session?.user?.id || 'anon';
-  if (MIDIA.owner !== owner) MIDIA = { owner, logo: null, imagens: [] };
+  if (MIDIA.owner !== owner) MIDIA = { owner, logo: null, imagens: [], video: null, poster: null, parallax: { fundo: null, meio: null, frente: null }, xray: { base: null, revelacao: null }, parallaxBank: null, xrayBank: null, bankResults: { parallax: null, xray: null }, bankErrors: { parallax: null, xray: null } };
   C.lembrar('ia-midia', null);
 }
 function lerArquivo(arq, max, png) {
+  if (!/^image\/(?:png|jpeg|webp)$/i.test(arq.type)) return Promise.reject(new Error('Use uma imagem JPG, PNG ou WebP.'));
+  if (arq.size > 12 * 1024 * 1024) return Promise.reject(new Error('Use uma imagem de até 12 MB.'));
   return new Promise((ok, falha) => {
     const im = new Image();
     const src = URL.createObjectURL(arq);
@@ -394,8 +426,107 @@ function lerArquivo(arq, max, png) {
     im.src = src;
   });
 }
-function midiaHTML() {
+function dimensoesDaImagem(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve([img.naturalWidth, img.naturalHeight]);
+    img.onerror = () => reject(new Error('Não deu para conferir o enquadramento da imagem.'));
+    img.src = src;
+  });
+}
+async function validarCamadaTransparente(src) {
+  const img = new Image();
+  await new Promise((resolve, reject) => {
+    img.onload = resolve;
+    img.onerror = () => reject(new Error('Não deu para conferir a transparência da camada.'));
+    img.src = src;
+  });
+  const canvas = Object.assign(document.createElement('canvas'), { width: img.naturalWidth, height: img.naturalHeight });
+  const contexto = canvas.getContext('2d', { willReadFrequently: true });
+  if (!contexto) throw new Error('Não deu para conferir a transparência da camada.');
+  contexto.drawImage(img, 0, 0);
+  const pixels = contexto.getImageData(0, 0, canvas.width, canvas.height).data;
+  for (let i = 3; i < pixels.length; i += 4) {
+    if (pixels[i] < 255) return;
+  }
+  throw new Error('A camada precisa ter áreas transparentes reais. Exporte como PNG com fundo transparente.');
+}
+async function validarMesmoEnquadramento(imagens) {
+  const presentes = imagens.filter(Boolean);
+  if (presentes.length < 2) return;
+  const dimensoes = await Promise.all(presentes.map(dimensoesDaImagem));
+  if (dimensoes.some(([largura, altura]) => largura !== dimensoes[0][0] || altura !== dimensoes[0][1])) {
+    throw new Error('As imagens precisam ter o mesmo tamanho e enquadramento.');
+  }
+}
+function posterDoVideo(file) {
+  const url = URL.createObjectURL(file);
+  const video = document.createElement('video');
+  video.muted = true;
+  video.preload = 'auto';
+  video.src = url;
+  return new Promise((resolve, reject) => {
+    const limpar = () => {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      URL.revokeObjectURL(url);
+    };
+    const tempo = setTimeout(() => { limpar(); reject(new Error('Não deu para ler o primeiro quadro deste vídeo.')); }, 15000);
+    video.addEventListener('loadeddata', () => {
+      clearTimeout(tempo);
+      try {
+        const k = Math.min(1, 1350 / Math.max(video.videoWidth, video.videoHeight));
+        const canvas = Object.assign(document.createElement('canvas'), {
+          width: Math.round(video.videoWidth * k),
+          height: Math.round(video.videoHeight * k),
+        });
+        canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+        const poster = canvas.toDataURL('image/jpeg', 0.9);
+        limpar();
+        resolve(poster);
+      } catch (erro) {
+        limpar();
+        reject(erro);
+      }
+    }, { once: true });
+    video.addEventListener('error', () => {
+      clearTimeout(tempo);
+      limpar();
+      reject(new Error('Não deu para ler o primeiro quadro deste vídeo.'));
+    }, { once: true });
+    video.load();
+  });
+}
+function pacotesBancoHTML(estilo) {
   const m = midia();
+  const campos = estilo === 'parallax'
+    ? [['fundo', 'Fundo'], ['meio', 'Camada do meio'], ['frente', 'Primeiro plano']]
+    : [['base', 'Imagem base'], ['revelacao', 'Imagem revelada']];
+  const pacotes = m.bankResults[estilo] || [];
+  return `<div class="ia-banco-busca">
+    <button class="btn pequeno" type="button" data-buscar-banco="${estilo}">${ic('search')}Buscar conjunto no banco</button>
+    <small>Busca imagens da mesma série. Não gera imagens nem usa a cota. Confira as prévias e depois clique em Gerar uma vez.</small>
+    ${m.bankErrors[estilo] ? `<p class="fraco">${esc(m.bankErrors[estilo])}</p>` : pacotes.length ? pacotes.map((pacote, indice) => `<article class="ia-banco-pacote" data-banco-pacote="${indice}" data-banco-estilo="${estilo}">
+      <b>${esc(pacote.titulo || 'Imagens da mesma série')}</b>
+      <div class="ia-banco-previas">${pacote.itens.map((item) => `<figure><img src="${esc(item.previa)}" alt="${esc(item.titulo)}" loading="lazy"><figcaption>${esc(item.titulo)}</figcaption></figure>`).join('')}</div>
+      ${campos.map(([campo, rotulo]) => `<label class="ia-banco-campo">${rotulo}<select data-banco-campo="${campo}"><option value="">Escolha a imagem</option>${pacote.itens.map((item) => `<option value="${item.id}">${esc(item.titulo)}</option>`).join('')}</select></label>`).join('')}
+      <button class="btn pequeno" type="button" data-usar-banco="${indice}" data-banco-estilo="${estilo}">Usar este conjunto</button>
+    </article>`).join('') : m.bankResults[estilo] ? '<p class="fraco">Não encontrei um conjunto da mesma série com arquivos PNG suficientes. Envie as imagens alinhadas abaixo.</p>' : ''}
+  </div>`;
+}
+function midiaHTML(qual = 'pagina', estilo = '') {
+  const m = midia();
+  const mouse = qual === 'pagina' && estilo === 'follow-mouse';
+  const parallax = qual === 'pagina' && estilo === 'parallax';
+  const xray = qual === 'pagina' && estilo === 'xray';
+  const uploadImagem = (rotulo, valor, dataset, selecionadaBanco) => {
+    const previa = selecionadaBanco?.previa || valor;
+    return `<div class="campo"><span class="ia-midia-rot">${rotulo}</span>
+      <div class="ia-midia-linha">${previa ? `<span class="ia-midia-foto"><img src="${esc(previa)}" alt="${rotulo}"><button class="btn pequeno fantasma" type="button" data-tirar="${dataset}" aria-label="Tirar ${rotulo.toLowerCase()}">${ic('x')}</button></span>` : ''}
+        ${selecionadaBanco ? `<small>Do banco: ${esc(selecionadaBanco.titulo)}</small>` : ''}
+        <label class="btn pequeno">${ic('image')}${valor ? 'Trocar' : 'Enviar'}<input type="file" accept="image/png,image/jpeg,image/webp" data-midia="${dataset}" hidden></label></div></div>`;
+  };
   return `<div class="ia-midia" data-midia-bloco>
       <div class="campo"><span class="ia-midia-rot">Logo <span class="fraco">(opcional)</span></span>
         <div class="ia-midia-linha">${m.logo ? `<img src="${m.logo}" alt="Seu logo" class="ia-midia-logo"><button class="btn pequeno fantasma" type="button" data-tirar="logo">Tirar</button>` : ''}
@@ -405,6 +536,21 @@ function midiaHTML() {
         <div class="ia-midia-linha">${(m.imagens || []).map((u, i) => `<span class="ia-midia-foto"><img src="${u}" alt="Foto ${i + 1}"><button class="btn pequeno fantasma" type="button" data-tirar="${i}" aria-label="Tirar a foto ${i + 1}">${ic('x')}</button></span>`).join('')}
           ${(m.imagens || []).length < 3 ? `<label class="btn pequeno">${ic('image')}Enviar foto<input type="file" accept="image/png,image/jpeg,image/webp" data-midia="foto" multiple hidden></label>` : ''}</div>
       </div>
+      ${mouse ? `<div class="campo" data-midia-mouse><span class="ia-midia-rot">Vídeo para controlar com o mouse <span class="fraco">(opcional)</span></span>
+        <div class="ia-midia-linha">${m.video ? `<video src="${m.video}" muted playsinline preload="metadata" style="max-width:180px"></video><button class="btn pequeno fantasma" type="button" data-tirar="video">Tirar</button>` : ''}
+          <label class="btn pequeno">${ic('play')}${m.video ? 'Trocar vídeo' : 'Enviar vídeo'}<input type="file" accept="video/mp4,video/webm" data-midia="video" hidden></label></div>
+        <small>MP4 ou WebM, até 2,5 MB. Se deixar vazio, buscamos um vídeo no banco conectado. O pôster vem do primeiro quadro do vídeo enviado.</small></div>` : ''}
+      ${parallax ? `<div class="campo inteiro" data-midia-parallax><span class="ia-midia-rot">Camadas da paisagem</span>
+        ${pacotesBancoHTML('parallax')}
+        ${uploadImagem('Fundo', m.parallax.fundo, 'parallax-fundo', m.parallaxBank?.fundo)}
+        ${uploadImagem('Camada do meio', m.parallax.meio, 'parallax-meio', m.parallaxBank?.meio)}
+        ${uploadImagem('Primeiro plano', m.parallax.frente, 'parallax-frente', m.parallaxBank?.frente)}
+        <small>Use um conjunto do banco ou envie as três imagens. As camadas do meio e da frente precisam de transparência real.</small></div>` : ''}
+      ${xray ? `<div class="campo inteiro" data-midia-xray><span class="ia-midia-rot">Imagens da lanterna</span>
+        ${pacotesBancoHTML('xray')}
+        ${uploadImagem('Imagem base', m.xray.base, 'xray-base', m.xrayBank?.base)}
+        ${uploadImagem('Imagem revelada', m.xray.revelacao, 'xray-revelacao', m.xrayBank?.revelacao)}
+        <small>Use um conjunto do banco ou envie as duas imagens do mesmo objeto, com o mesmo recorte, tamanho e posição.</small></div>` : ''}
     </div>`;
 }
 function ligarMidia(form, aoMudar) {
@@ -414,25 +560,127 @@ function ligarMidia(form, aoMudar) {
     try {
       const m = midia();
       if (inp.dataset.midia === 'logo') m.logo = await lerArquivo(inp.files[0], 600, true);
+      else if (inp.dataset.midia === 'parallax-fundo') {
+        m.parallaxBank = null;
+        const fundo = await lerArquivo(inp.files[0], 1350, false);
+        await validarMesmoEnquadramento([fundo, m.parallax.meio, m.parallax.frente]);
+        m.parallax = { ...m.parallax, fundo };
+      }
+      else if (inp.dataset.midia === 'parallax-meio') {
+        m.parallaxBank = null;
+        const meio = await lerArquivo(inp.files[0], 1350, true);
+        await validarCamadaTransparente(meio);
+        await validarMesmoEnquadramento([m.parallax.fundo, meio, m.parallax.frente]);
+        m.parallax = { ...m.parallax, meio };
+      }
+      else if (inp.dataset.midia === 'parallax-frente') {
+        m.parallaxBank = null;
+        const frente = await lerArquivo(inp.files[0], 1350, true);
+        await validarCamadaTransparente(frente);
+        await validarMesmoEnquadramento([m.parallax.fundo, m.parallax.meio, frente]);
+        m.parallax = { ...m.parallax, frente };
+      }
+      else if (inp.dataset.midia === 'xray-base') {
+        m.xrayBank = null;
+        const base = await lerArquivo(inp.files[0], 1350, false);
+        await validarMesmoEnquadramento([base, m.xray.revelacao]);
+        m.xray = { ...m.xray, base };
+      }
+      else if (inp.dataset.midia === 'xray-revelacao') {
+        m.xrayBank = null;
+        const revelacao = await lerArquivo(inp.files[0], 1350, false);
+        await validarMesmoEnquadramento([m.xray.base, revelacao]);
+        m.xray = { ...m.xray, revelacao };
+      }
+      else if (inp.dataset.midia === 'video') {
+        if (!/^video\/(mp4|webm)$/i.test(inp.files[0].type)) throw new Error('Use um vídeo MP4 ou WebM.');
+        if (inp.files[0].size > 2.5 * 1024 * 1024) throw new Error('Use um vídeo de até 2,5 MB.');
+        const video = await new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = () => reject(new Error('Não deu para ler este vídeo.')); r.readAsDataURL(inp.files[0]); });
+        const poster = await posterDoVideo(inp.files[0]);
+        m.video = video;
+        m.poster = poster;
+      }
       else {
         const arquivos = Array.from(inp.files);
         const restantes = 3 - (m.imagens || []).length;
-        if (arquivos.length > restantes) toast(`Você pode usar até 3 fotos. Só vou adicionar mais ${restantes}.`, 'info');
-        const lidas = await Promise.all(arquivos.slice(0, restantes).map(async (arquivo) => {
-          try { return await lerArquivo(arquivo, 1350, false); }
-          catch (erro) { toast(esc(erro.message), 'info'); return null; }
-        }));
-        m.imagens = [...(m.imagens || []), ...lidas.filter(Boolean)].slice(0, 3);
+        if (arquivos.length > restantes) throw new Error(`Você pode usar até 3 fotos. Ainda há espaço para ${restantes}.`);
+        const lidas = await Promise.all(arquivos.map((arquivo) => lerArquivo(arquivo, 1350, false)));
+        m.imagens = [...(m.imagens || []), ...lidas];
       }
     } catch (erro) { toast(esc(erro.message), 'info'); }
-    form.querySelector('[data-midia-bloco]').outerHTML = midiaHTML(); aoMudar?.();
+    form.querySelector('[data-midia-bloco]').outerHTML = midiaHTML(form.dataset.gerador, form.elements.estilo?.value); aoMudar?.();
   });
-  form.addEventListener('click', (e) => {
+  form.addEventListener('click', async (e) => {
+    const buscar = e.target.closest('[data-buscar-banco]');
+    if (buscar) {
+      const estilo = buscar.dataset.buscarBanco;
+      const termo = String(form.elements.briefing?.value || '').trim();
+      if (termo.length < 3) {
+        form.elements.briefing?.focus();
+        toast('Descreva no briefing as imagens que o conjunto deve mostrar.', 'info');
+        return;
+      }
+      buscar.disabled = true;
+      try {
+        const resultado = await chamar({ acao: 'lp-assets', briefing: { estilo, termo } });
+        if (!resultado?.ok) throw new Error(resultado?.erro || 'Não foi possível buscar esse conjunto no banco.');
+        const m = midia();
+        m.bankResults[estilo] = Array.isArray(resultado.pacotes) ? resultado.pacotes : [];
+        m.bankErrors[estilo] = null;
+      } catch (erro) {
+        const m = midia();
+        m.bankResults[estilo] = null;
+        m.bankErrors[estilo] = erro.message || 'Não foi possível buscar esse conjunto no banco.';
+      }
+      form.querySelector('[data-midia-bloco]').outerHTML = midiaHTML(form.dataset.gerador, form.elements.estilo?.value);
+      aoMudar?.();
+      return;
+    }
+    const usarBanco = e.target.closest('[data-usar-banco]');
+    if (usarBanco) {
+      const estilo = usarBanco.dataset.bancoEstilo;
+      const indice = Number(usarBanco.dataset.usarBanco);
+      const pacote = midia().bankResults[estilo]?.[indice];
+      const card = usarBanco.closest('[data-banco-pacote]');
+      const campos = estilo === 'parallax' ? ['fundo', 'meio', 'frente'] : ['base', 'revelacao'];
+      const ids = campos.map((campo) => Number(card.querySelector(`[data-banco-campo="${campo}"]`)?.value || 0));
+      if (!pacote || ids.some((id) => !Number.isSafeInteger(id) || id < 1) || new Set(ids).size !== ids.length) {
+        toast('Escolha uma imagem diferente para cada parte do efeito.', 'info');
+        return;
+      }
+      const selecionados = Object.fromEntries(campos.map((campo, i) => {
+        const item = pacote.itens.find((candidato) => Number(candidato.id) === ids[i]);
+        return [campo, item];
+      }));
+      if (Object.values(selecionados).some((item) => !item)) {
+        toast('Escolha imagens deste mesmo conjunto.', 'info');
+        return;
+      }
+      const m = midia();
+      if (estilo === 'parallax') {
+        m.parallax = { fundo: null, meio: null, frente: null };
+        m.parallaxBank = selecionados;
+      } else {
+        m.xray = { base: null, revelacao: null };
+        m.xrayBank = selecionados;
+      }
+      form.querySelector('[data-midia-bloco]').outerHTML = midiaHTML(form.dataset.gerador, form.elements.estilo?.value);
+      aoMudar?.();
+      return;
+    }
     const t = e.target.closest('[data-tirar]');
     if (!t) return;
     const m = midia();
-    if (t.dataset.tirar === 'logo') m.logo = null; else m.imagens.splice(Number(t.dataset.tirar), 1);
-    form.querySelector('[data-midia-bloco]').outerHTML = midiaHTML(); aoMudar?.();
+    if (t.dataset.tirar === 'logo') m.logo = null;
+    else if (t.dataset.tirar === 'video') { m.video = null; m.poster = null; }
+    else if (t.dataset.tirar === 'poster') m.poster = null;
+    else if (t.dataset.tirar === 'parallax-fundo') { m.parallax.fundo = null; m.parallaxBank = null; }
+    else if (t.dataset.tirar === 'parallax-meio') { m.parallax.meio = null; m.parallaxBank = null; }
+    else if (t.dataset.tirar === 'parallax-frente') { m.parallax.frente = null; m.parallaxBank = null; }
+    else if (t.dataset.tirar === 'xray-base') { m.xray.base = null; m.xrayBank = null; }
+    else if (t.dataset.tirar === 'xray-revelacao') { m.xray.revelacao = null; m.xrayBank = null; }
+    else m.imagens.splice(Number(t.dataset.tirar), 1);
+    form.querySelector('[data-midia-bloco]').outerHTML = midiaHTML(form.dataset.gerador, form.elements.estilo?.value); aoMudar?.();
   });
 }
 function parsePaleta(v) {
@@ -468,8 +716,13 @@ async function gerador(qual) {
       const opcoes = f.opcoes ? f.opcoes.map((o) => [o, o]) : f.escolha;
       const grupos = f.grupos || [{ nome: '', opcoes }];
       const atual = salvoCampo || grupos[0].opcoes[0][0];
-      const select = grupos.map((g) => `${g.nome ? `<optgroup label="${esc(g.nome)}">` : ''}${g.opcoes.map(([val, rot]) => `<option value="${esc(val)}"${val === atual ? ' selected' : ''}>${esc(rot)}</option>`).join('')}${g.nome ? '</optgroup>' : ''}`).join('');
-      return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><select id="b-${f.id}" name="${f.id}">${select}</select>${f.id === 'estilo' ? `<small class="fraco" data-estilo-ajuda>${esc(ESTILOS_LP_UI[atual] || '')}</small>` : ''}</div>`;
+      const existe = grupos.some((g) => g.opcoes.some(([val]) => val === atual));
+      const select = grupos.map((g) => `${g.nome ? `<optgroup label="${esc(g.nome)}">` : ''}${g.opcoes.map(([val, rot]) => {
+        const bloqueado = f.id === 'estilo' && ESTILOS_PRO_LP.has(val) && !C.pro();
+        return `<option value="${esc(val)}"${val === atual ? ' selected' : ''}${bloqueado ? ' disabled' : ''}>${esc(rot)}</option>`;
+      }).join('')}${g.nome ? '</optgroup>' : ''}`).join('');
+      const desconhecida = f.id === 'estilo' && !existe ? `<option value="${esc(atual)}" selected disabled>Estilo salvo não reconhecido: ${esc(atual)}</option>` : '';
+      return `<div class="campo" ${f.id === 'mouse_sensibilidade' ? 'data-estilo-campo="follow-mouse"' : f.id === 'parallax_intensidade' ? 'data-estilo-campo="parallax"' : f.id === 'xray_raio' || f.id === 'xray_modo' ? 'data-estilo-campo="xray"' : ''}${f.id === 'efeito' ? ' data-efeito-campo' : ''}><label for="b-${f.id}">${esc(f.rotulo)}</label><select id="b-${f.id}" name="${f.id}">${desconhecida}${select}</select>${f.id === 'estilo' ? `<small class="fraco" data-estilo-ajuda>${esc(ESTILOS_LP_UI[atual] || '')}</small>` : ''}</div>`;
     }
     if (f.tipo === 'paleta') {
       const salvaPaleta = parsePaleta(salvo[f.id]);
@@ -495,7 +748,8 @@ async function gerador(qual) {
     const rotuloAcessivel = `${f.rotulo}${f.opcional ? ' (opcional)' : ''}`;
     const placeholder = `${rotuloAcessivel} · ${f.ex || ''}`;
     if (f.tipo === 'area') return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label class="sr" for="b-${f.id}">${esc(rotuloAcessivel)}</label><textarea class="frases" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" rows="4" placeholder="${esc(placeholder)}" ${f.opcional ? '' : 'required'}>${v}</textarea></div>`;
-    if (f.tipo === 'numero') return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><input type="number" id="b-${f.id}" name="${f.id}" min="${f.min}" max="${f.max}" step="1" inputmode="numeric" value="${v || f.exemplo}" placeholder="${esc(f.ex)}" required>${f.ajuda ? `<small class="fraco">${esc(f.ajuda)}</small>` : ''}</div>`;
+    const estiloCampo = f.id === 'mouse_sensibilidade' ? 'follow-mouse' : f.id === 'parallax_intensidade' ? 'parallax' : f.id === 'xray_raio' ? 'xray' : '';
+    if (f.tipo === 'numero') return `<div class="campo"${estiloCampo ? ` data-estilo-campo="${estiloCampo}"` : ''}><label for="b-${f.id}">${esc(f.rotulo)}</label><input type="number" id="b-${f.id}" name="${f.id}" min="${f.min}" max="${f.max}" step="${f.id === 'mouse_sensibilidade' ? '0.1' : '1'}" inputmode="numeric" value="${v || f.exemplo}" placeholder="${esc(f.ex)}" required>${f.ajuda ? `<small class="fraco">${esc(f.ajuda)}</small>` : ''}</div>`;
     const entrada = `<input type="text" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" value="${v}" placeholder="${esc(placeholder)}" aria-label="${esc(rotuloAcessivel)}" ${f.opcional ? '' : 'required'} ${f.tipo === 'tel' ? 'inputmode="tel" autocomplete="tel"' : ''}>`;
     return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label class="sr" for="b-${f.id}">${esc(rotuloAcessivel)}</label>${entrada}</div>`;
   };
@@ -507,7 +761,8 @@ async function gerador(qual) {
       ${qual === 'pagina' && C.admin() ? '<div class="acoes"><a class="btn pequeno" href="#/ia/clonar-site">Clonar Site</a></div>' : ''}
       <form class="card pad ia-briefing" data-gerador="${qual}" novalidate>
         <div class="ia-campos">${G.campos.map(campo).join('')}</div>
-        ${G.midia ? midiaHTML() : ''}
+        ${qual === 'pagina' ? '<aside class="ia-midia-dica" data-estilo-dica hidden></aside>' : ''}
+        ${G.midia ? midiaHTML(qual, salvo.estilo || 'apple') : ''}
         <div class="acoes"><button class="btn acao" type="submit">${ic('sparkles')}${esc(G.botao)}</button></div>
       </form>
       <div class="ia-resultado" aria-live="polite">${ultimo ? resultado(qual, ultimo) : ''}</div>
@@ -568,6 +823,13 @@ function montarGerador(el, qual) {
   const G = GER[qual];
   const form = el.querySelector('[data-gerador]');
   const saida = el.querySelector('.ia-resultado');
+  if (qual === 'pagina') {
+    const estiloAtual = form.elements.estilo?.value;
+    form.querySelectorAll('[data-estilo-campo]').forEach((bloco) => { bloco.hidden = bloco.dataset.estiloCampo !== estiloAtual; });
+    const efeitoCampo = form.querySelector('[data-efeito-campo]');
+    if (efeitoCampo) efeitoCampo.hidden = ESTILOS_PRO_LP.has(estiloAtual);
+    atualizarDicaMidiaLP(form, estiloAtual);
+  }
   let atual = C.lembrado(`${G.chave}-resultado`);
   if (atual) ligarResultado(saida, qual, atual);
   form.addEventListener('input', (e) => {
@@ -580,6 +842,12 @@ function montarGerador(el, qual) {
     if (e.target.name === 'estilo') {
       const ajuda = form.querySelector('[data-estilo-ajuda]');
       if (ajuda) ajuda.textContent = ESTILOS_LP_UI[e.target.value] || '';
+      atualizarDicaMidiaLP(form, e.target.value);
+      form.querySelectorAll('[data-estilo-campo]').forEach((bloco) => { bloco.hidden = bloco.dataset.estiloCampo !== e.target.value; });
+      const efeitoCampo = form.querySelector('[data-efeito-campo]');
+      if (efeitoCampo) efeitoCampo.hidden = ESTILOS_PRO_LP.has(e.target.value);
+      const midiaBloco = form.querySelector('[data-midia-bloco]');
+      if (midiaBloco) midiaBloco.outerHTML = midiaHTML(qual, e.target.value);
     }
     const preset = e.target.closest('[data-paleta-preset]');
     if (preset) {
@@ -592,7 +860,12 @@ function montarGerador(el, qual) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const briefing = Object.fromEntries(G.campos.map((f) => [f.id, f.tipo === 'paleta' ? parsePaleta(form.elements[f.id].value) : form.elements[f.id].value.trim()]));
-    const numeroInvalido = G.campos.find((f) => f.tipo === 'numero' && (!Number.isInteger(Number(briefing[f.id])) || Number(briefing[f.id]) < f.min || Number(briefing[f.id]) > f.max));
+    const numeroInvalido = G.campos.find((f) => f.tipo === 'numero' && (
+      !Number.isFinite(Number(briefing[f.id]))
+      || (f.id !== 'mouse_sensibilidade' && !Number.isInteger(Number(briefing[f.id])))
+      || Number(briefing[f.id]) < f.min
+      || Number(briefing[f.id]) > f.max
+    ));
     if (numeroInvalido) {
       form.elements[numeroInvalido.id].focus();
       toast(`Escolha um número de ${numeroInvalido.min} a ${numeroInvalido.max}.`, 'info');
@@ -606,13 +879,45 @@ function montarGerador(el, qual) {
         return;
       }
     }
-    const falta = G.campos.find((f) => f.tipo !== 'paleta' && !f.opcional && briefing[f.id].length < 2);
+    if (qual === 'pagina' && ESTILOS_PRO_LP.has(briefing.estilo) && !C.pro()) {
+      toast('Este estilo é exclusivo do Pro.', 'info');
+      form.elements.estilo.focus();
+      return;
+    }
+    const ativaEstilo = (f) => f.id === 'mouse_sensibilidade' ? briefing.estilo === 'follow-mouse'
+      : f.id === 'parallax_intensidade' ? briefing.estilo === 'parallax'
+      : f.id === 'xray_raio' || f.id === 'xray_modo' ? briefing.estilo === 'xray'
+      : true;
+    const falta = G.campos.find((f) => ativaEstilo(f) && f.tipo !== 'paleta' && !f.opcional && briefing[f.id].length < 2);
     if (falta) {
       form.elements[falta.id].focus(); toast(`Preencha "${esc(falta.rotulo)}".`, 'info'); return;
     }
     C.lembrar(`${G.chave}-briefing`, briefing);
     const m = midia();
     briefing.fotos_usuario = m.imagens || [];
+    if (qual === 'pagina') {
+      briefing.video_usuario = briefing.estilo === 'follow-mouse' ? m.video || null : null;
+      briefing.poster_usuario = briefing.estilo === 'follow-mouse' ? m.poster || null : null;
+      briefing.parallax_usuario = briefing.estilo === 'parallax' && !m.parallaxBank ? m.parallax || null : null;
+      briefing.parallax_banco = briefing.estilo === 'parallax' && m.parallaxBank
+        ? Object.fromEntries(Object.entries(m.parallaxBank).map(([campo, item]) => [campo, item.id]))
+        : null;
+      briefing.xray_usuario = briefing.estilo === 'xray' && !m.xrayBank ? m.xray || null : null;
+      briefing.xray_banco = briefing.estilo === 'xray' && m.xrayBank
+        ? Object.fromEntries(Object.entries(m.xrayBank).map(([campo, item]) => [campo, item.id]))
+        : null;
+      const tamanhoMidia = [
+        ...briefing.fotos_usuario,
+        briefing.video_usuario,
+        briefing.poster_usuario,
+        ...Object.values(briefing.parallax_usuario || {}),
+        ...Object.values(briefing.xray_usuario || {}),
+      ].reduce((total, item) => total + (typeof item === 'string' ? item.length : 0), 0);
+      if (tamanhoMidia > 6 * 1024 * 1024) {
+        toast('Os arquivos passam de 6 MB juntos. Reduza ou remova algum antes de criar a página.', 'info');
+        return;
+      }
+    }
     const bt = form.querySelector('[type=submit]'); bt.disabled = true;
     saida.innerHTML = `<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b>${esc(G.esperando)}</b></p><p class="fraco">${esc(G.leva || 'Leva de 15 a 60 segundos.')} Não feche esta tela.</p></div>`;
     const core = esfera(saida.querySelector('.ia-esfera')); core.estado('pensando');

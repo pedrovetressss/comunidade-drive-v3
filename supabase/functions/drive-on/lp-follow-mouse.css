@@ -1,0 +1,5 @@
+.hero-foto video[data-mouse] { display:block; width:100%; height:100%; object-fit:cover; }
+.hero-foto[data-static="true"] video[data-mouse] { pointer-events:none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-foto video[data-mouse] { transform:none; }
+}

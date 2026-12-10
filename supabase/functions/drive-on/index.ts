@@ -1,5 +1,5 @@
 // Comunidade DRIVE v3 · DRIVE AI.
-// Uma função, 6 ações: 'chat' (persona.md), 'lp' (lp-gerador.md + banco de imagens do Freepik/Magnific), 'clone-site' (lp-clone-site.md),
+// Uma função, 6 ações: 'chat' (persona.md), 'lp' (lp-gerador.md + banco de imagens do Freepik/Magnific), 'clone-site' (lp-clone.md),
 // 'posts' (posts-anuncios.md),
 // 'motion' (motion.md: a IA escolhe as cenas da biblioteca do motor do site, que o navegador grava em vídeo) e 'carrossel'
 // (carrossel.md: o texto dos slides; a arte da capa sai do texto para imagem do Freepik e, se falhar, do banco de imagens).
@@ -12,10 +12,12 @@
 // - as instruções ficam no servidor: o navegador manda só o texto ou o briefing, e o histórico vem do banco.
 // Segredos: GEMINI_API_KEY, FREEPIK_API_KEY e CARROSSEL_MANHA_SEGREDO (secrets do Supabase). Nunca vão para o navegador nem para o log.
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { decodificarMidia, dimensoesImagem, pngTemTransparencia } from './lp-media.ts';
+import { baixarPNGDoBancoLP, buscarPacotesBancoLP } from './lp-stock.ts';
 import ICONES_LP from './icones.json' with { type: 'json' };
 
 const GEMINI = Deno.env.get('GEMINI_API_KEY') ?? '';
-const FREEPIK = Deno.env.get('FREEPIK_API_KEY') ?? '';
+const MAGNIFIC = Deno.env.get('MAGNIFIC_API_KEY') ?? Deno.env.get('FREEPIK_API_KEY') ?? '';
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 
 // Ordem dos modelos (DECISÃO no LOG-V3, Ajustes 3 · Parte 3D, medida no nível grátis da chave): o 3.5 Flash Lite é o principal
@@ -314,7 +316,7 @@ function instagramLink(perfil: string) {
 async function buscarFoto(termo: string, deitada: boolean, usados: Set<number>) {
   const q = new URLSearchParams({ term: termo, limit: '12', order: 'relevance', 'filters[content_type][photo]': '1', 'filters[license][freemium]': '1' });
   if (deitada) q.set('filters[orientation][landscape]', '1');
-  const r = await fetch(`https://api.freepik.com/v1/resources?${q}`, { headers: { 'x-freepik-api-key': FREEPIK, 'Accept-Language': 'pt-BR' } });
+  const r = await fetch(`https://api.magnific.com/v1/resources?${q}`, { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } });
   if (!r.ok) return null;
   const d = await r.json();
   for (const it of d.data || []) {
@@ -326,10 +328,42 @@ async function buscarFoto(termo: string, deitada: boolean, usados: Set<number>) 
   return null;
 }
 async function linkSemMarca(id: number) {
-  const r = await fetch(`https://api.freepik.com/v1/resources/${id}/download?image_size=medium`, { headers: { 'x-freepik-api-key': FREEPIK } }).catch(() => null);
+  const r = await fetch(`https://api.magnific.com/v1/resources/${id}/download?image_size=medium`, { headers: { 'x-magnific-api-key': MAGNIFIC } }).catch(() => null);
   if (!r?.ok) return null;
   const d = await r.json().catch(() => null);
   return (d?.data?.url as string | undefined) || null;
+}
+async function buscarVideo(termo: string) {
+  const q = new URLSearchParams({ term: termo, page: '1', order: 'relevance' });
+  q.append('filters[aspect_ratio]', '16:9');
+  q.append('filters[license][free]', 'true');
+  q.append('filters[resolution][720]', 'true');
+  q.append('filters[duration][from]', '1');
+  q.append('filters[duration][to]', '8');
+  const r = await fetch(`https://api.magnific.com/v1/videos?${q}`, { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } });
+  if (!r.ok) throw new Error(`A busca de vídeos no banco falhou (HTTP ${r.status}).`);
+  const d = await r.json();
+  const video = (d.data || []).find((item: Record<string, unknown>) => item.active !== false && item.premium !== 1);
+  if (!video) return null;
+  const id = Number(video.best_asset_for_ai || video.id);
+  if (!Number.isInteger(id) || id < 1) return null;
+  const download = await fetch(`https://api.magnific.com/v1/videos/${id}/download`, { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } });
+  if (!download.ok) throw new Error(`O vídeo do banco não pôde ser baixado (HTTP ${download.status}).`);
+  const respostaDownload = await download.json();
+  const nomeArquivo = String(respostaDownload?.data?.filename || '');
+  if (!/\.mp4$/i.test(nomeArquivo)) throw new Error('O vídeo encontrado no banco não está em MP4.');
+  const link = respostaDownload?.data?.url;
+  if (typeof link !== 'string' || new URL(link).protocol !== 'https:') throw new Error('O banco não devolveu um link seguro para o vídeo.');
+  const arquivo = await fetch(link);
+  if (!arquivo.ok) throw new Error(`O arquivo de vídeo do banco não pôde ser lido (HTTP ${arquivo.status}).`);
+  const bytes = new Uint8Array(await arquivo.arrayBuffer());
+  if (!bytes.length || bytes.length > 2.5 * 1024 * 1024) throw new Error('O vídeo encontrado no banco passa do limite de 2,5 MB.');
+  const videoValidado = decodificarMidia(`data:video/mp4;base64,${b64(bytes)}`, 'video', 2.5 * 1024 * 1024, 'Vídeo do banco');
+  if (!videoValidado) throw new Error('O banco não devolveu um vídeo válido.');
+  return {
+    video: videoValidado.data,
+    nome: String(video.name || 'Vídeo do banco'),
+  };
 }
 function b64(bytes: Uint8Array) {
   let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
@@ -574,21 +608,131 @@ const ESTILOS_LP: Record<string, EstiloLP> = {
   vasari: estiloLP('Portfólio Retrô VHS · Vasari', 'Arquivo retrô de cinema: preto, etiquetas compactas, contraste forte e tipografia de arquivo sem sacrificar a leitura.', ['#090909', '#151515', '#f0eee8', '#aaa69c', '#111111', '#343434'], '4px', 'ui-monospace,SFMono-Regular,Consolas,monospace', 'editorial', ['reveal']),
   matrix: estiloLP('Efeito Matrix · Glyph Landing', 'Estética Matrix escura com chuva de caracteres verde discreta no fundo, sem sobrepor texto ou chamadas.', ['#030906', '#07120b', '#e9ffef', '#9ab8a0', '#07100a', 'rgba(70,255,125,.18)'], '6px', 'ui-monospace,SFMono-Regular,Consolas,monospace', 'matrix', ['matrix']),
   'cinematic-3d': estiloLP('Experiência 3D · Cinematic Website', 'Hero cinematográfico com foto em profundidade, superfícies escuras e movimentos 3D pequenos, sem bibliotecas externas.', ['#080b12', '#101520', '#f6f7fb', '#aeb6c4', '#10151f', 'rgba(255,255,255,.12)'], '18px', 'Inter,system-ui,sans-serif', 'cinematic', ['reveal', 'tilt', 'parallax']),
-  'follow-mouse': estiloLP('Follow the Mouse · Pixel Perfect', 'A imagem principal acompanha o cursor com leve inclinação e retorno elástico; no toque e teclado fica estável.', ['#0b0d12', '#141820', '#f5f6f8', '#aeb3be', '#11151c', 'rgba(255,255,255,.12)'], '14px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'cinematic', ['tilt']),
+  'follow-mouse': estiloLP('Follow the Mouse · Pixel Perfect', 'Vídeo real de um personagem controlado pelo deslocamento horizontal do cursor, sem autoplay; começa no meio e fica estático no toque e com movimento reduzido.', ['#0b0d12', '#141820', '#f5f6f8', '#aeb3be', '#11151c', 'rgba(255,255,255,.12)'], '14px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'cinematic'),
   tunnel: estiloLP('Galeria em Túnel 3D · Codrops', 'Cards com perspectiva e profundidade de túnel, navegação convencional preservada e sem dependência de WebGPU.', ['#050505', '#111111', '#f5f5f5', '#a4a4a4', '#0b0b0b', '#292929'], '12px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'tunnel', ['tunnel', 'reveal']),
-  xray: estiloLP('Lanterna de Raio-X · Pixel Perfect', 'Imagem do hero com foco circular que segue o cursor e realça a própria foto; fallback estático em celulares.', ['#10131a', '#191e28', '#f7f8fb', '#b4bac5', '#151a22', 'rgba(255,255,255,.12)'], '16px', 'Inter,system-ui,sans-serif', 'cinematic', ['xray']),
+  xray: estiloLP('Lanterna de Raio-X · Pixel Perfect', 'Duas imagens distintas e alinhadas: uma base e uma revelação real sobreposta por uma máscara radial suave, controlada por mouse ou toque.', ['#10131a', '#191e28', '#f7f8fb', '#b4bac5', '#151a22', 'rgba(255,255,255,.12)'], '16px', 'Inter,system-ui,sans-serif', 'cinematic'),
   axon: estiloLP('Logo em Partículas · AXON', 'Fundo escuro tecnológico com pontos orbitais lentos em torno do topo; marca e textos permanecem nítidos.', ['#090714', '#15102a', '#f8f6ff', '#b4accb', '#120e20', 'rgba(184,144,255,.18)'], '16px', 'Inter,system-ui,sans-serif', 'cinematic', ['particles']),
   'moss-island': estiloLP('Objeto 3D Flutuante · Moss Island', 'Imagem do produto flutua sobre uma ilha visual orgânica, com verde musgo, luz natural e movimento lento.', ['#edf1e9', '#e3eadf', '#1e281e', '#657160', '#f8faf5', '#d5ddcf'], '26px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'gallery', ['float']),
-  parallax: estiloLP('Paisagem em Camadas 3D · Pixel Perfect', 'Cena em camadas com sensação de paisagem e parallax comedido; texto e CTA ficam sempre imóveis e legíveis.', ['#10191a', '#182526', '#f5f8f5', '#b1c0b9', '#172221', 'rgba(255,255,255,.12)'], '18px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'cinematic', ['parallax', 'reveal']),
+  parallax: estiloLP('Paisagem em Camadas 3D · Pixel Perfect', 'Camadas separadas e alinhadas em fundo, meio e frente, com transparência preservada e parallax amortecido; texto e CTA ficam imóveis e legíveis.', ['#10191a', '#182526', '#f5f8f5', '#b1c0b9', '#172221', 'rgba(255,255,255,.12)'], '18px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'cinematic', ['reveal']),
   mashhad: estiloLP('Produto 3D ao Rolar · Mashhad', 'Destaque de produto com perspectiva e aproximação gradual durante a rolagem, sem gerar ou exigir um modelo 3D.', ['#090a0b', '#151718', '#f5f5f4', '#afb3b1', '#101213', 'rgba(255,255,255,.12)'], '14px', 'Inter,system-ui,sans-serif', 'cinematic', ['tilt', 'zoom']),
   'scroll-transition': estiloLP('Transição ao Rolar · Codrops', 'Seções entram em sequência com transições suaves no scroll; conteúdo completo continua disponível sem JavaScript.', ['#f4f0e9', '#eae4da', '#27231e', '#70695f', '#fcfaf6', '#ddd6ca'], '12px', 'Georgia,"Times New Roman",serif', 'editorial', ['reveal']),
   'scroll-film': estiloLP('Vídeo ao Rolar · Scroll Film Studio', 'Ritmo de filme ao rolar, com aproximação gradual da imagem principal e entradas cinematográficas entre seções, sem depender de vídeo externo.', ['#09090d', '#16151d', '#f7f5fa', '#b6b1bf', '#111017', 'rgba(255,255,255,.12)'], '12px', 'Inter,system-ui,sans-serif', 'cinematic', ['reveal', 'parallax', 'zoom']),
   'laptop-zoom': estiloLP('Zoom no Notebook · Laptop Portfolio', 'A foto principal se aproxima como uma câmera mergulhando na tela de um notebook, mantendo texto e navegação acessíveis.', ['#0b0d12', '#151a23', '#f6f7fa', '#b4bac5', '#11151c', 'rgba(255,255,255,.12)'], '14px', 'Inter,system-ui,sans-serif', 'cinematic', ['zoom', 'reveal']),
-  'pixel-perfect': estiloLP('Pixel Perfect · nível avançado', 'Hero de alto impacto, imagem integrada à composição, hierarquia precisa e movimento comedido em telas pequenas.', ['#0a0d14', '#151b25', '#f6f8fb', '#aeb8c7', '#111722', 'rgba(255,255,255,.12)'], '14px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'cinematic', ['tilt', 'reveal']),
 };
-const EFEITOS_LP = new Set(['reveal', 'tilt', 'parallax', 'zoom', 'float', 'xray', 'matrix', 'tunnel', 'particles']);
+const ESTILOS_PRO_LP = new Set(['follow-mouse', 'parallax', 'xray']);
+const EFEITOS_LP = new Set(['reveal', 'tilt', 'parallax', 'zoom', 'float', 'matrix', 'tunnel', 'particles']);
+const MODULOS_LP: Record<string, { css: string; js: string }> = {
+  'follow-mouse': { css: 'lp-follow-mouse.css', js: 'lp-follow-mouse.js' },
+  parallax: { css: 'lp-parallax.css', js: 'lp-parallax.js' },
+  xray: { css: 'lp-xray.css', js: 'lp-xray.js' },
+};
+function idsPacoteBanco(valor: unknown, campos: string[]) {
+  if (valor == null) return null;
+  if (typeof valor !== 'object' || Array.isArray(valor)) throw new Error('Escolha um conjunto de mídia válido no banco.');
+  const pacote = valor as Record<string, unknown>;
+  const ids = campos.map((campo) => {
+    const id = Number(pacote[campo]);
+    if (!Number.isSafeInteger(id) || id < 1) throw new Error('Escolha todos os arquivos do conjunto no banco.');
+    return id;
+  });
+  if (new Set(ids).size !== ids.length) throw new Error('Escolha arquivos diferentes para cada parte do efeito.');
+  return ids;
+}
+
+async function resolverPacoteBanco(briefing: Record<string, unknown>, estilo: string) {
+  const campos = estilo === 'parallax' ? ['fundo', 'meio', 'frente'] : ['base', 'revelacao'];
+  const chave = estilo === 'parallax' ? 'parallax_banco' : 'xray_banco';
+  const chaveUpload = estilo === 'parallax' ? 'parallax_usuario' : 'xray_usuario';
+  const ids = idsPacoteBanco(briefing[chave], campos);
+  if (!ids) return briefing;
+  const uploads = briefing[chaveUpload] && typeof briefing[chaveUpload] === 'object'
+    ? briefing[chaveUpload] as Record<string, unknown>
+    : {};
+  if (Object.values(uploads).some((item) => typeof item === 'string' && item.startsWith('data:image/'))) {
+    throw new Error('Use o conjunto completo do banco ou envie os arquivos do efeito; não misture os dois.');
+  }
+  const arquivos = await Promise.all(ids.map((id) => baixarPNGDoBancoLP(id, MAGNIFIC)));
+  if (new Set(arquivos.map((arquivo) => arquivo.serie.replace(/\/$/, ''))).size !== 1) {
+    throw new Error('As imagens escolhidas não pertencem à mesma série do banco.');
+  }
+  const midias = Object.fromEntries(campos.map((campo, i) => [campo, `data:image/png;base64,${b64(arquivos[i].bytes)}`]));
+  return { ...briefing, [chaveUpload]: midias, [chave]: null };
+}
+
+async function prepararBriefingLP(uid: string, briefing: Record<string, unknown>) {
+  if (!briefing || typeof briefing !== 'object' || Array.isArray(briefing)) throw new Error('Revise os dados da página.');
+  const estilo = briefing.estilo === undefined ? 'apple' : String(briefing.estilo);
+  if (!ESTILOS_LP[estilo]) throw new Error('Escolha um estilo de página válido.');
+  if (ESTILOS_PRO_LP.has(estilo)) {
+    const { data: perfil, error } = await sb.from('profiles').select('plano,is_admin,pro_ate').eq('id', uid).single();
+    if (error || !perfil) throw new Error('Não foi possível conferir o acesso Pro agora. Tente de novo.');
+    const proAte = Date.parse(String(perfil.pro_ate || ''));
+    if (!perfil.is_admin && perfil.plano !== 'pro' && !(proAte > Date.now())) throw new Error('Este estilo é Pro.');
+  }
+
+  if (estilo === 'parallax' || estilo === 'xray') briefing = await resolverPacoteBanco(briefing, estilo);
+  const fotos = fotosDoBriefing(briefing.fotos_usuario);
+  const imagens: { campo: string; valor: unknown; limite: number }[] = [
+    { campo: 'poster', valor: briefing.poster_usuario, limite: 1 * 1024 * 1024 },
+    ...['fundo', 'meio', 'frente'].map((campo) => ({ campo: `parallax_${campo}`, valor: (briefing.parallax_usuario as Record<string, unknown> | undefined)?.[campo], limite: 3 * 1024 * 1024 })),
+    ...['base', 'revelacao'].map((campo) => ({ campo: `xray_${campo}`, valor: (briefing.xray_usuario as Record<string, unknown> | undefined)?.[campo], limite: 3 * 1024 * 1024 })),
+  ];
+  const lidas = new Map<string, ReturnType<typeof decodificarMidia>>();
+  let total = fotos.reduce((n, foto) => n + foto.data.length, 0);
+  for (const imagem of imagens) {
+    if (imagem.valor == null || imagem.valor === '') continue;
+    const arquivo = decodificarMidia(imagem.valor, 'imagem', imagem.limite, imagem.campo.replace('_', ' '));
+    if (!arquivo) continue;
+    total += arquivo.data.length;
+    lidas.set(imagem.campo, arquivo);
+  }
+  const video = decodificarMidia(briefing.video_usuario, 'video', 2.5 * 1024 * 1024, 'Vídeo');
+  if (video) total += video.data.length;
+  if (total > 6 * 1024 * 1024) throw new Error('Os arquivos passam de 6 MB juntos. Reduza ou remova algum antes de criar a página.');
+  if (briefing.poster_usuario && !video) throw new Error('Envie o vídeo correspondente ao pôster.');
+
+  if (estilo === 'follow-mouse' && !video) {
+    const termo = limpo([briefing.briefing, briefing.oferta, briefing.negocio].filter(Boolean).join(' '), 300);
+    if (!termo) throw new Error('Descreva no briefing o vídeo que a página deve buscar no banco.');
+    const encontrado = await buscarVideo(termo);
+    if (!encontrado) throw new Error('O banco conectado não encontrou um vídeo compatível. Envie um vídeo MP4 ou WebM para usar este estilo.');
+    briefing = { ...briefing, video_usuario: encontrado.video, poster_usuario: null };
+  }
+  if (estilo === 'parallax') {
+    const fundo = lidas.get('parallax_fundo'), meio = lidas.get('parallax_meio'), frente = lidas.get('parallax_frente');
+    if (!fundo || !meio || !frente) throw new Error('Envie as três camadas da paisagem. O banco não garante um conjunto alinhado e com transparência.');
+    if (meio.mime !== 'image/png' || frente.mime !== 'image/png' || !await pngTemTransparencia(meio.bytes) || !await pngTemTransparencia(frente.bytes)) {
+      throw new Error('As camadas do meio e da frente precisam ser PNG com transparência real.');
+    }
+    const tamanhos = [fundo, meio, frente].map((arquivo) => dimensoesImagem(arquivo.bytes, arquivo.mime));
+    if (tamanhos.some((t) => !t) || tamanhos.some((t) => t![0] !== tamanhos[0]![0] || t![1] !== tamanhos[0]![1])) {
+      throw new Error('As três camadas precisam ter o mesmo tamanho e enquadramento.');
+    }
+  }
+  if (estilo === 'xray') {
+    const base = lidas.get('xray_base'), revelacao = lidas.get('xray_revelacao');
+    if (!base || !revelacao) throw new Error('Envie as imagens base e revelada. O banco não garante um par alinhado do mesmo objeto.');
+    if (base.data === revelacao.data) throw new Error('A imagem revelada precisa ser diferente da imagem base.');
+    const tamanhoBase = dimensoesImagem(base.bytes, base.mime), tamanhoRevelacao = dimensoesImagem(revelacao.bytes, revelacao.mime);
+    if (!tamanhoBase || !tamanhoRevelacao || tamanhoBase[0] !== tamanhoRevelacao[0] || tamanhoBase[1] !== tamanhoRevelacao[1]) {
+      throw new Error('As duas imagens do Raio-X precisam ter o mesmo tamanho e enquadramento.');
+    }
+  }
+
+  const ranges: Record<string, [number, number]> = { mouse_sensibilidade: [.2, 2], parallax_intensidade: [10, 60], xray_raio: [60, 220] };
+  for (const [campo, [min, max]] of Object.entries(ranges)) {
+    if (briefing[campo] === undefined || briefing[campo] === '') continue;
+    const valor = Number(briefing[campo]);
+    if (!Number.isFinite(valor) || valor < min || valor > max || (campo !== 'mouse_sensibilidade' && !Number.isInteger(valor))) {
+      throw new Error(`Confira o valor de ${campo.replace('_', ' ')}.`);
+    }
+  }
+  if (briefing.xray_modo !== undefined && !['mouse', 'touch', 'ambos'].includes(String(briefing.xray_modo))) throw new Error('Escolha um modo válido para a lanterna.');
+  if (briefing.efeito !== undefined && briefing.efeito !== 'nenhum' && !EFEITOS_LP.has(String(briefing.efeito))) throw new Error('Escolha um efeito válido.');
+  return { ...briefing, estilo };
+}
 const SCRIPT_EFEITOS_LP = `<script>(()=>{const b=document.body,fx=new Set((b.dataset.efeitos||'').split(/\\s+/)),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;let raf=0;const hero=b.querySelector('.hero-foto');if(fx.has('reveal')&&!reduce&&'IntersectionObserver'in window){document.documentElement.classList.add('lp-reveal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lp-visivel');io.unobserve(e.target)}}),{threshold:.12});b.querySelectorAll('section,footer').forEach(e=>io.observe(e))}if(hero&&fine&&!reduce&&(fx.has('tilt')||fx.has('float'))){const img=hero.querySelector('img');if(img){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;img.style.setProperty('--tilt-x',(-y*5)+'deg');img.style.setProperty('--tilt-y',(x*7)+'deg')});hero.addEventListener('pointerleave',()=>{img.style.setProperty('--tilt-x','0deg');img.style.setProperty('--tilt-y','0deg')})}}if(hero&&fx.has('xray')&&fine&&!reduce){const base=hero.querySelector('img');if(base){const lens=base.cloneNode();lens.alt='';lens.setAttribute('aria-hidden','true');lens.className+=' lp-xray';hero.append(lens);hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();lens.style.setProperty('--x',((e.clientX-r.left)/r.width*100)+'%');lens.style.setProperty('--y',((e.clientY-r.top)/r.height*100)+'%')});hero.addEventListener('pointerleave',()=>{lens.style.setProperty('--x','50%');lens.style.setProperty('--y','50%')})}}if((fx.has('zoom')||fx.has('parallax'))&&hero){const img=hero.querySelector('img');if(img&&!reduce){const move=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect(),v=Math.max(0,Math.min(1,1-r.bottom/Math.max(1,innerHeight)));if(fx.has('zoom'))img.style.setProperty('--scroll-scale',(1+v*.12).toFixed(3));if(fx.has('parallax'))img.style.setProperty('--scroll-y',(v*24)+'px')})};addEventListener('scroll',move,{passive:true});move()}}if(fx.has('matrix')&&!reduce){const c=document.createElement('canvas'),x=c.getContext('2d');if(x){c.className='lp-matrix';c.setAttribute('aria-hidden','true');b.prepend(c);let w=0,h=0,cols=[],timer;const size=16,fit=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Array(Math.ceil(w/size)).fill(0).map(()=>Math.random()*-30)};fit();addEventListener('resize',fit,{passive:true});timer=setInterval(()=>{x.fillStyle='rgba(3,9,6,.12)';x.fillRect(0,0,w,h);x.fillStyle='#39d86b';x.font=size+'px monospace';cols.forEach((y,i)=>{x.fillText(String.fromCharCode(0x30a0+Math.random()*96),i*size,y*size);if(y*size>h&&Math.random()>.975)cols[i]=0;else cols[i]++})},80);addEventListener('pagehide',()=>clearInterval(timer),{once:true})}}})();</script>`;
-async function montarLP(d: { titulo: string; descricao: string; cores: Record<string, string>; corpo: string }, estilo = 'apple', paleta: PaletaUsuario | null = null) {
+async function montarLP(d: { titulo: string; descricao: string; cores: Record<string, string>; corpo: string }, estilo = 'apple', paleta: PaletaUsuario | null = null, efeito = 'nenhum', configExtra: Record<string, unknown> = {}) {
   const config = ESTILOS_LP[estilo] || ESTILOS_LP.apple;
   const hex = (v: unknown, padrao: string) => (/^#[0-9a-f]{6}$/i.test(String(v || '').trim()) ? String(v).trim().toLowerCase() : padrao);
   const fundo = hex(paleta?.fundo, config.fundo);
@@ -610,24 +754,51 @@ async function montarLP(d: { titulo: string; descricao: string; cores: Record<st
   const sobre = (c: string) => (contraste(c, '#ffffff') >= contraste(c, '#141414') ? '#ffffff' : '#141414');
   const corpo = String(d.corpo || '').replace(/<style[\s\S]*?<\/style>/gi, '').replace(/\sstyle\s*=\s*("[^"]*"|'[^']*')/gi, '')
     .replace(/\[\[i:([a-z0-9-]+)\]\]/g, (_, n: string) => (`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${(ICONES_LP as Record<string, string>)[n] || (ICONES_LP as Record<string, string>).sparkles}</svg>`));
-  const efeitos = config.efeitos.filter((e) => EFEITOS_LP.has(e)).join(' ');
-  const script = efeitos ? SCRIPT_EFEITOS_LP.slice(8, -9) : '';
-  const digest = script ? new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(script))) : null;
-  const hashScript = digest ? `'sha256-${btoa(String.fromCharCode(...digest))}'` : "'none'";
-  const csp = `default-src 'none'; img-src 'self' data: https:; style-src 'unsafe-inline'; script-src ${hashScript}; connect-src 'none'; font-src data:; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'`;
+  const efeitosBase = config.efeitos;
+  const efeitosEscolhidos = efeito && efeito !== 'nenhum' && EFEITOS_LP.has(efeito) ? [efeito] : [];
+  const efeitos = [...new Set([...efeitosBase.filter((e) => EFEITOS_LP.has(e)), ...efeitosEscolhidos])].join(' ');
+  const scripts: string[] = [];
+  if (efeitos) scripts.push(SCRIPT_EFEITOS_LP.slice(8, -9));
+  const modulo = MODULOS_LP[estilo];
+  if (modulo) {
+    let js = await texto(modulo.js);
+    js = js.replace('{{SENSIBILIDADE}}', String(Math.max(.2, Math.min(2, Number(configExtra.mouse_sensibilidade) || .8))));
+    js = js.replace('{{INTENSIDADE}}', String(Math.max(10, Math.min(60, Number(configExtra.parallax_intensidade) || 22))));
+    js = js.replace('{{RAIO}}', String(Math.max(60, Math.min(220, Number(configExtra.xray_raio) || 125))));
+    js = js.replace('{{MODO}}', JSON.stringify(configExtra.xray_modo));
+    scripts.push(js);
+  }
+  const scriptConteudo = scripts.join('\n');
+  const scriptCompleto = scriptConteudo ? `<script>${scriptConteudo}</script>` : '';
+  const hashScript = scriptConteudo ? `'sha256-${btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(scriptConteudo)))))}'` : "'none'";
+  const csp = `default-src 'none'; media-src data: https:; img-src 'self' data: https:; style-src 'unsafe-inline'; script-src ${hashScript}; connect-src 'none'; font-src data:; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'`;
+  const cssEstilo = modulo ? await texto(modulo.css) : '';
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${attr(limpo(d.titulo, 70))}</title><meta name="description" content="${attr(limpo(d.descricao, 160))}">
 <meta http-equiv="Content-Security-Policy" content="${attr(csp)}">
 <style>${await texto('lp-molde.css')}
+${cssEstilo}
  :root{--p:${p};--d:${dd};--sobre-p:${sobre(p)};--sobre-d:${sobre(dd)};--f:${fundo};--f2:${alternado};--t:${textoLP};--m:${mutado};--c:${card};--b:${borda};--r:${config.raio};--lp-fonte:${config.fonte};--lp-display:${config.display};--lp-sombra:${config.sombra}}</style></head>
 <body${escuro ? ' class="escuro"' : ''} data-estilo="${estilo}" data-layout="${config.layout}" data-efeitos="${efeitos}">
 ${corpo}
-${efeitos ? SCRIPT_EFEITOS_LP : ''}
+${scriptCompleto}
 </body></html>`;
 }
 async function lp(uid: string, briefing: Record<string, unknown>, falhar: number) {
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
+  const videoUsuario = /^data:video\/(?:mp4|webm);base64,/i.test(String(briefing?.video_usuario || '')) ? String(briefing.video_usuario) : '';
+  const posterUsuario = /^data:image\/(?:jpeg|png|webp);base64,/i.test(String(briefing?.poster_usuario || '')) ? String(briefing.poster_usuario) : '';
+  const parallaxUsuario = briefing?.parallax_usuario && typeof briefing.parallax_usuario === 'object'
+    ? briefing.parallax_usuario as Record<string, unknown> : {};
+  const xrayUsuario = briefing?.xray_usuario && typeof briefing.xray_usuario === 'object'
+    ? briefing.xray_usuario as Record<string, unknown> : {};
+  const dataImagem = (v: unknown) => /^data:image\/(?:jpeg|png|webp);base64,/i.test(String(v || '')) ? String(v) : '';
+  const parallaxFundo = dataImagem(parallaxUsuario.fundo);
+  const parallaxMeio = dataImagem(parallaxUsuario.meio);
+  const parallaxFrente = dataImagem(parallaxUsuario.frente);
+  const xrayBase = dataImagem(xrayUsuario.base);
+  const xrayRevelacao = dataImagem(xrayUsuario.revelacao);
   const moderno = typeof briefing?.briefing === 'string';
   const b = moderno
     ? { ...lerBriefing(briefing, [['briefing', 1200, true], ['whatsapp', 30, true], ['instagram', 120, false], ['tom', 80, true]]), negocio: nomeNegocio(briefing, 160) }
@@ -636,17 +807,29 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   const instagram = moderno ? instagramLink(b.instagram) : '';
   const negocioSeparado = moderno && limpo(briefing.negocio, 160);
   const estilo = typeof briefing?.estilo === 'string' && ESTILOS_LP[briefing.estilo] ? briefing.estilo : 'apple';
+  if (estilo === 'follow-mouse' && !videoUsuario) throw new Error('Envie um vídeo ou escolha uma busca compatível no banco para o estilo Follow the Mouse.');
+  if (estilo === 'xray' && (!xrayBase || !xrayRevelacao)) throw new Error('Envie a imagem base e a imagem revelada separadas para o Raio-X.');
+  if (estilo === 'parallax' && (!parallaxFundo || !parallaxMeio || !parallaxFrente)) throw new Error('Envie fundo, meio e frente separados para as camadas da paisagem.');
   const configEstilo = ESTILOS_LP[estilo];
   const paleta = paletaDoBriefing(briefing?.paleta);
+  const efeito = typeof briefing?.efeito === 'string' && EFEITOS_LP.has(briefing.efeito) ? briefing.efeito : 'nenhum';
+  const configExtra = {
+    mouse_sensibilidade: Math.max(.2, Math.min(2, Number(briefing?.mouse_sensibilidade) || .8)),
+    parallax_intensidade: Math.max(10, Math.min(60, Number(briefing?.parallax_intensidade) || 22)),
+    xray_raio: Math.max(60, Math.min(220, Number(briefing?.xray_raio) || 125)),
+    xray_modo: ['mouse', 'touch', 'ambos'].includes(String(briefing?.xray_modo)) ? String(briefing.xray_modo) : 'ambos',
+  };
   const briefingExtra = moderno ? '' : limpo(briefing?.briefing_extra, 400);
   const coresPersonalizadas = paleta ? JSON.stringify(paleta) : limpo(briefing?.cores, 80);
   const dados = moderno
-    ? { ...(negocioSeparado ? { negocio: b.negocio } : {}), briefing: b.briefing, tom: b.tom, estilo: `${configEstilo.nome}: ${configEstilo.instrucao}`, cores: coresPersonalizadas || '(use as cores próprias do estilo)' }
-    : { ...b, estilo: `${configEstilo.nome}: ${configEstilo.instrucao}`, cores: coresPersonalizadas || '(use as cores próprias do estilo)', pedido: briefingExtra };
+    ? { ...(negocioSeparado ? { negocio: b.negocio } : {}), briefing: b.briefing, tom: b.tom, estilo: `${configEstilo.nome}: ${configEstilo.instrucao}`, efeito: ESTILOS_PRO_LP.has(estilo) ? 'central obrigatório' : efeito, configuracao: ESTILOS_PRO_LP.has(estilo) ? JSON.stringify(configExtra) : 'nenhuma', cores: coresPersonalizadas || '(use as cores próprias do estilo)' }
+    : { ...b, estilo: `${configEstilo.nome}: ${configEstilo.instrucao}`, efeito: ESTILOS_PRO_LP.has(estilo) ? 'central obrigatório' : efeito, configuracao: ESTILOS_PRO_LP.has(estilo) ? JSON.stringify(configExtra) : 'nenhuma', cores: coresPersonalizadas || '(use as cores próprias do estilo)', pedido: briefingExtra };
   const rotulos = moderno
     ? { ...(negocioSeparado ? { negocio: 'Negócio e cidade' } : {}), briefing: 'Briefing completo: negócio e cidade, oferta e preço, público, diferencial, provas reais e objetivo da página', tom: 'Tom', estilo: 'Estilo visual e direção de arte', cores: 'Mapa de cores escolhido' }
     : { negocio: 'Negócio e cidade', oferta: 'Oferta e preço', publico: 'Para quem', diferencial: 'Diferencial', prova: 'Prova', tom: 'Tom', estilo: 'Estilo visual e direção de arte', cores: 'Cores escolhidas pela pessoa', pedido: 'Pedido específico para a página' };
-  const sistema = await texto('lp-gerador.md');
+  const sistemaBase = await texto('lp-gerador.md');
+  const promptHibrido = estilo === 'follow-mouse' ? await texto('lp-follow-mouse.md') : estilo === 'parallax' ? await texto('lp-parallax.md') : estilo === 'xray' ? await texto('lp-xray.md') : '';
+  const sistema = `${sistemaBase}${promptHibrido ? `\n\n## Receita obrigatória deste estilo híbrido\n${promptHibrido}` : ''}`;
   const corpo = {
     systemInstruction: { parts: [{ text: sistema }] },
     contents: [{ role: 'user', parts: partesComFotos(`${briefingTexto({ ...dados, fotos: fotosUsuario.length ? fotosUsuario.map((f) => f.id).join(', ') : 'nenhuma' }, { ...rotulos, fotos: 'Fotos anexadas, com índices para escolha' })}\nEm cada item de imagens, foto_usuario deve ser o índice da foto anexada que combina com aquela seção, ou -1. Não repita uma foto. Gere a página.`, fotosUsuario) }],
@@ -676,7 +859,7 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   if (cores[0]) d.cores.principal = cores[0];
   if (cores[1]) d.cores.destaque = cores[1];
   // O molde do site (lp-molde.css: seções, cards, ícones, botões) com as cores que a IA escolheu; o corpo vem da IA
-  d.html = await montarLP(d, estilo, paleta);
+  d.html = await montarLP(d, estilo, paleta, efeito, configExtra);
   // Fotos do banco (busca pela API; nada gerado). A 1 é a do topo, deitada e maior.
   const usados = new Set<number>();
   const fotosUsuarioUsadas = new Set<number>();
@@ -704,6 +887,18 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
     html = f ? html.replaceAll(marca, f.url) : html.replace(new RegExp(`<img[^>]*\\{\\{IMG_${im.id}\\}\\}[^>]*>`, 'g'), '');
   }
   html = html.replace(/<img[^>]*\{\{IMG_\d+\}\}[^>]*>/g, ''); // id que o modelo usou sem listar
+  if (estilo === 'follow-mouse' && videoUsuario) {
+    html = html.replace(/<div class="hero-foto">[\s\S]*?<img[^>]*>[\s\S]*?<\/div>/i, (hero) => hero
+      .replace(/<img[^>]*>/i, `<video data-mouse muted playsinline preload="auto"${posterUsuario ? ` poster="${posterUsuario}"` : ''}><source src="${videoUsuario}" type="${/^data:video\/webm/i.test(videoUsuario) ? 'video/webm' : 'video/mp4'}"></video>`));
+  }
+  if (estilo === 'xray' && xrayBase && xrayRevelacao) {
+    html = html.replace(/(<div class="hero-foto">)/i, `$1<img class="lp-xray-revelada" src="${xrayRevelacao}" alt="" aria-hidden="true">`);
+    html = html.replace(/(<div class="hero-foto">[\s\S]*?)<img(?![^>]*lp-xray-revelada)[^>]*>/i, `$1<img class="lp-xray-base" src="${xrayBase}" alt="" aria-hidden="true">`);
+  }
+  if (estilo === 'parallax' && parallaxFundo && parallaxMeio && parallaxFrente) {
+    const camadas = [parallaxFundo, parallaxMeio, parallaxFrente].map((src, i) => `<img src="${src}" alt="" aria-hidden="true" class="lp-camada lp-camada-${i + 1}">`).join('');
+    html = html.replace(/(<div class="hero-foto">)/i, `$1<div class="lp-parallax">${camadas}</div>`);
+  }
   // Parte 3D: com o fallback, um reserva pode inventar número ("Mais de 200 pessoas"). O mesmo guarda dos posts vale no texto
   // da página (o CSS fica de fora): número que não veio do briefing vira [preencha: número real].
   const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((n) => n.replace(/\./g, '').split(',')[0]));
@@ -744,7 +939,7 @@ async function clonarSite(uid: string, briefing: Record<string, unknown>, falhar
   const whatsapp = numero ? whatsappLink(numero, projeto) : '';
   const instagram = instagramLink(limpo(briefing?.instagram, 120));
   const referencia = await lerReferenciaSite(url);
-  const sistema = await texto('lp-clone-site.md');
+  const sistema = await texto('lp-clone.md');
   const contexto = `URL lida: ${referencia.url}
 Projeto de destino e dados reais: ${projeto}
 Identidade e direção de arte: preserve os elementos visuais estruturais da referência, mas use a identidade do projeto descrita acima e as imagens enviadas/buscadas.
@@ -1218,7 +1413,31 @@ Deno.serve(async (req) => {
   let corpo: Record<string, unknown>;
   try { corpo = await req.json(); } catch { return json(400, { erro: 'Pedido inválido.' }); }
   const acao = String(corpo.acao || '');
-  if (!['chat', 'lp', 'clone-site', 'posts', 'motion', 'carrossel'].includes(acao)) return json(400, { erro: 'Ação inválida.' });
+  if (!['chat', 'lp', 'lp-assets', 'clone-site', 'posts', 'motion', 'carrossel'].includes(acao)) return json(400, { erro: 'Ação inválida.' });
+  if (acao === 'lp-assets') {
+    const b = corpo.briefing && typeof corpo.briefing === 'object' && !Array.isArray(corpo.briefing)
+      ? corpo.briefing as Record<string, unknown> : {};
+    const estilo = String(b.estilo || '');
+    if (estilo !== 'parallax' && estilo !== 'xray') return json(400, { erro: 'Escolha Paisagem em Camadas ou Raio-X para buscar mídia.' });
+    const { data: perfil, error } = await sb.from('profiles').select('plano,is_admin,pro_ate').eq('id', uid).single();
+    if (error || !perfil) return json(500, { erro: 'Não foi possível conferir o acesso Pro agora. Tente de novo.' });
+    const proAte = Date.parse(String(perfil.pro_ate || ''));
+    if (!perfil.is_admin && perfil.plano !== 'pro' && !(proAte > Date.now())) return json(403, { erro: 'Este estilo é Pro.' });
+    try {
+      const pacotes = await buscarPacotesBancoLP(String(b.termo || ''), estilo, MAGNIFIC);
+      return json(200, { ok: true, pacotes });
+    } catch (e) {
+      return json(200, { ok: false, erro: String((e as Error).message || e).slice(0, 200) });
+    }
+  }
+  let briefingLP: Record<string, unknown> | null = null;
+  if (acao === 'lp') {
+    try {
+      briefingLP = await prepararBriefingLP(uid, corpo.briefing as Record<string, unknown>);
+    } catch (e) {
+      return json(200, { ok: false, motivo: 'dados', erro: String((e as Error).message || e).slice(0, 200) });
+    }
+  }
   if (acao === 'clone-site') {
     const { data: perfil } = await sb.from('profiles').select('is_admin').eq('id', uid).single();
     if (!perfil?.is_admin) return json(403, { erro: 'Clonar Site está disponível apenas na conta de administrador.' });
@@ -1252,7 +1471,7 @@ Deno.serve(async (req) => {
     if (acao === 'chat') {
       if (!uso) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
       r = await chat(uid, msg, uso, falhar);
-    } else if (acao === 'lp') r = await lp(uid, corpo.briefing as Record<string, unknown>, falhar);
+    } else if (acao === 'lp') r = await lp(uid, briefingLP!, falhar);
     else if (acao === 'clone-site') r = await clonarSite(uid, corpo.briefing as Record<string, unknown>, falhar);
     else if (acao === 'motion') r = await motion(uid, corpo.briefing as Record<string, unknown>, falhar);
     else if (acao === 'carrossel') r = await carrossel(uid, corpo.briefing as Record<string, unknown>, falhar);

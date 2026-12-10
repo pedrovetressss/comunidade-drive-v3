@@ -114,15 +114,22 @@ html.lp-reveal body[data-efeitos~="reveal"] section,html.lp-reveal body[data-efe
 html.lp-reveal body[data-efeitos~="reveal"] .lp-visivel{opacity:1;transform:none}
 body[data-efeitos~="float"] .hero-foto img{animation:lp-float 6s ease-in-out infinite}
 @keyframes lp-float{0%,100%{translate:0 0}50%{translate:0 -12px}}
-body[data-efeitos~="xray"] .hero-foto{overflow:hidden}
-body[data-efeitos~="xray"] .hero-foto .lp-xray{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;filter:saturate(1.7) contrast(1.18) hue-rotate(25deg);clip-path:circle(125px at var(--x,50%) var(--y,50%));opacity:0;pointer-events:none;transition:clip-path .08s linear,opacity .12s}
-body[data-efeitos~="xray"] .hero-foto:hover .lp-xray{opacity:1}
 body[data-efeitos~="particles"] .topo .cont{position:relative}
 body[data-efeitos~="particles"] .topo .cont:before,body[data-efeitos~="particles"] .topo .cont:after{content:"";position:absolute;z-index:1;top:50%;left:5%;width:8px;height:8px;border-radius:50%;background:var(--d);box-shadow:0 0 18px var(--d);animation:lp-orbit 8s linear infinite;pointer-events:none}
 body[data-efeitos~="particles"] .topo .cont:after{left:16%;width:5px;height:5px;animation-duration:12s;animation-direction:reverse;opacity:.7}
 @keyframes lp-orbit{from{top:8%;left:10%}25%{top:16%;left:85%}50%{top:88%;left:78%}75%{top:76%;left:4%}to{top:8%;left:10%}}
 body[data-efeitos~="matrix"] .lp-matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.16}
 body[data-efeitos~="matrix"]>:not(.lp-matrix){position:relative;z-index:1}
+body[data-estilo="follow-mouse"] .hero-foto video{display:block;width:100%;aspect-ratio:4/3.4;border-radius:28px;object-fit:cover;box-shadow:0 30px 60px rgba(0,0,0,.18)}
+body[data-estilo="xray"] .hero-foto{overflow:hidden}
+body[data-estilo="xray"] .lp-xray-revelada{position:absolute!important;inset:0;width:100%!important;height:100%!important;border-radius:inherit;object-fit:cover;mask-image:radial-gradient(circle var(--r,125px) at var(--x,50%) var(--y,50%),#fff 0%,#fff 40%,rgba(255,255,255,.75) 60%,rgba(255,255,255,.4) 75%,rgba(255,255,255,.12) 88%,transparent 100%);-webkit-mask-image:radial-gradient(circle var(--r,125px) at var(--x,50%) var(--y,50%),#fff 0%,#fff 40%,rgba(255,255,255,.75) 60%,rgba(255,255,255,.4) 75%,rgba(255,255,255,.12) 88%,transparent 100%);pointer-events:none}
+body[data-estilo="parallax"] .hero{position:relative;overflow:hidden}
+body[data-estilo="parallax"] .lp-parallax{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+body[data-estilo="parallax"] .hero .cont{position:relative;z-index:10}
+body[data-estilo="parallax"] .lp-parallax .lp-camada{position:absolute;inset:-8%;width:116%!important;height:116%!important;object-fit:cover;border-radius:0!important;box-shadow:none!important}
+body[data-estilo="parallax"] .lp-camada-1{transform:translate(var(--tx1,0),var(--ty1,0)) scale(1.08)}
+body[data-estilo="parallax"] .lp-camada-2{transform:translate(var(--tx2,0),var(--ty2,0))}
+body[data-estilo="parallax"] .lp-camada-3{transform:translate(var(--tx3,0),var(--ty3,0))}
 @media (hover:none),(prefers-reduced-motion:reduce){
   body[data-layout="tunnel"] .grade .card,body[data-layout="tunnel"] .grade .card:nth-child(even){transform:none}
   body[data-efeitos~="float"] .hero-foto img{animation:none}

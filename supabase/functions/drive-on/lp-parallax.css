@@ -1,0 +1,10 @@
+body[data-estilo="parallax"] .hero-foto { aspect-ratio:4/3.4; overflow:hidden; }
+body[data-estilo="parallax"] .hero-foto>img { display:none; }
+.lp-parallax { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.lp-parallax .lp-camada { position:absolute; inset:-8%; width:116%; height:116%; object-fit:cover; will-change:transform; }
+.lp-parallax .lp-camada-1 { transform:translate3d(var(--tx1,0),var(--ty1,0),0) scale(1.04); }
+.lp-parallax .lp-camada-2 { transform:translate3d(var(--tx2,0),var(--ty2,0),0) scale(1.025); }
+.lp-parallax .lp-camada-3 { transform:translate3d(var(--tx3,0),var(--ty3,0),0) scale(1.015); }
+@media (prefers-reduced-motion: reduce) {
+  .lp-parallax .lp-camada { transform:none; }
+}

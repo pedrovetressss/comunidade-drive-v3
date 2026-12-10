@@ -92,6 +92,11 @@
 .ia-item p { color: var(--texto-2); }
 /* Parte 3.5: mídia temporária e carrossel (slides 4:5 desenhados no canvas) */
 .ia-midia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; padding-top: 4px; }
+.ia-midia-dica { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie-2); color: var(--texto-2); }
+.ia-midia-dica[hidden] { display: none; }
+.ia-midia-dica b { color: var(--texto); }
+.ia-midia-dica p { margin: 0; }
+.ia-midia-dica p + p { margin-top: 2px; }
 .ia-midia-rot { font-weight: 600; font-size: .9375rem; }
 .ia-midia-linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 44px; }
 .ia-midia-linha label.btn { cursor: pointer; }
@@ -99,6 +104,14 @@
 .ia-midia-foto { position: relative; display: inline-flex; }
 .ia-midia-foto img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
 .ia-midia-foto .btn { position: absolute; top: -8px; right: -8px; min-height: 26px; width: 26px; padding: 0; justify-content: center; border-radius: 50%; background: var(--superficie); }
+.ia-banco-busca { display: grid; gap: 10px; }
+.ia-banco-pacote { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--borda); border-radius: 12px; background: var(--superficie); }
+.ia-banco-previas { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; }
+.ia-banco-previas figure { flex: 0 0 96px; margin: 0; display: grid; gap: 4px; color: var(--texto-2); font-size: .75rem; }
+.ia-banco-previas img { width: 96px; height: 72px; object-fit: contain; border-radius: 8px; background: var(--superficie-2); }
+.ia-banco-previas figcaption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ia-banco-campo { display: grid; gap: 5px; font-size: .8125rem; }
+.ia-banco-campo select { width: 100%; }
 .ia-car { display: grid; gap: 16px; }
 .car-sets { display: flex; flex-wrap: wrap; gap: 8px; }
 .car-sets [aria-pressed="true"] { background: var(--ativo-fundo); border-color: var(--destaque); color: var(--texto); }
