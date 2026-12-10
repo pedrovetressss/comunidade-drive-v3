@@ -1,13 +1,13 @@
 {
  "versao": 3,
  "titulo": "Planos",
- "linha": "Comece grátis. No Pro, abre tudo e sem limite por dia.",
+ "linha": "Comece grátis. No Pro, abra todos os conteúdos e use mais a DRIVE AI.",
  "capa": {
   "src": "assets/midia/capas/telas/planos.webp",
   "src_640": "assets/midia/capas/telas/planos-640.webp",
   "legenda": "Jornadas, projetos e Negócios com IA: tudo isso abre no Pro."
  },
- "o_que_conta_no_limite": "Missões não gastam o limite do dia. Projeto ou conteúdo: abriu, saiu, abre de novo amanhã.",
+ "o_que_conta_no_limite": "Conteúdos gratuitos abrem sem limite diário. No grátis, cada gerador de página, carrossel e animação permite 1 geração por dia; bônus de sequência e temporada liberam extras. Posts não têm limite diário.",
  "free": {
   "nome": "Free",
   "preco": "R$ 0",
@@ -15,10 +15,10 @@
   "resumo": "Sem prazo para acabar.",
   "itens": [
    "A ilha 1 de todas as 13 jornadas, sem limite",
-   "Projetos e conteúdos: cada um abre 1 vez por dia",
+   "Conteúdos e projetos não Pro, sem limite diário",
    "Biblioteca com 134 ferramentas",
    "12 maneiras de ganhar dinheiro com IA",
-   "DRIVE AI: 5 mensagens e 1 criação diária",
+   "DRIVE AI: 5 mensagens e 1 geração diária de cada tipo (página, carrossel e animação); Posts sem limite diário",
    "5 perguntas que montam o seu plano",
    "Níveis por missões concluídas, do Aprendiz ao Referência",
    "Engenharia de IA: a ilha 1 grátis"
@@ -27,14 +27,14 @@
  },
  "pro": {
   "nome": "Pro",
-  "resumo": "Tudo liberado, sem limite no dia.",
+  "resumo": "Todas as ilhas e conteúdos Pro, mais 100 mensagens e até 10 gerações diárias na DRIVE AI.",
   "itens": [
    {
     "titulo": "Todas as ilhas, projetos e conteúdos, sem limite",
     "texto": ""
    },
    {
-    "titulo": "DRIVE AI: 100 mensagens e 10 criações diárias",
+    "titulo": "DRIVE AI: 100 mensagens e até 10 gerações diárias de página, carrossel e animação. Posts sem limite.",
     "texto": ""
    },
    {
@@ -101,13 +101,13 @@
   ],
   [
    "Projetos e conteúdos",
-   "1 vez por dia cada",
+   "Sem limite em conteúdos não Pro",
    "Sem limite"
   ],
   [
    "DRIVE AI (mensagens e gerações por dia)",
-   "5 e 1",
-   "100 e 10"
+   "5 mensagens; 1 por tipo; Posts sem limite",
+   "100 mensagens; até 10 gerações"
   ],
   [
    "5 perguntas e seu plano",

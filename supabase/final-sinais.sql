@@ -2,7 +2,7 @@
 -- Pedido do Pedro: "crie ou encontre uma feature de código que consiga entender o uso e comportamento do usuário no app"
 -- e "3 tipos de ofertas inteligentes: SINAL VERMELHO, SINAL AMARELO E SINAL VERDE"; Pro "por 24h".
 -- Só ADITIVO: 3 tabelas novas, 1 coluna nova (profiles.pro_ate), 1 gatilho novo e funções novas.
--- A única função trocada é registrar_acesso_v3 (mesma assinatura): o Pro por 24 h também tira o limite do dia.
+-- registrar_acesso_v3 preserva o Pro temporário e não limita a abertura de conteúdos gratuitos por dia.
 -- v1 e v2 não usam nada daqui. Os links e os preços especiais ficam em sinal_config_v3.segredo, que o navegador
 -- não lê: chegam à pessoa só pela sinal_v3(), para a conta elegível. Os cortes vêm de site-v3/data/ofertas.json
 -- (08-revisao-v3/_p3/sinais_cfg.py copia para sinal_config_v3.cfg; sem a cópia, valem os padrões abaixo).
@@ -272,29 +272,27 @@ end $$;
 revoke execute on function public.resgatar_sinal(bigint, text) from public, anon;
 grant execute on function public.resgatar_sinal(bigint, text) to authenticated;
 
--- ---------- 7. Limite do dia: o Pro por 24 h também não tem limite (o resto igual ao schema-v3.sql) ----------
+-- ---------- 7. Abertura de conteúdo: grátis sem limite diário; conteúdos Pro continuam protegidos ----------
 create or replace function public.registrar_acesso_v3(p_tipo text, p_ref text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
-  v_uid uuid := auth.uid(); v_hoje date := public.hoje_br(); v_plano text; v_admin boolean; v_usados int; v_pro_ate timestamptz;
-  v_chave text := 'v3:' || p_tipo || ':' || p_ref; v_limite int := 3;
+  v_uid uuid := auth.uid(); v_hoje date := public.hoje_br(); v_plano text; v_admin boolean; v_pro_ate timestamptz;
+  v_chave text := 'v3:' || p_tipo || ':' || p_ref; v_pro boolean;
 begin
   if v_uid is null then raise exception 'Sessão expirada. Entre de novo.'; end if;
-  if p_tipo not in ('etapa', 'guia', 'projeto') then raise exception 'Tipo inválido.'; end if;
-  if not exists (select 1 from public.catalogo_v3 where tipo = p_tipo and ref = p_ref) then raise exception 'Conteúdo inexistente.'; end if;
+  if p_tipo not in ('missao', 'guia', 'projeto') then raise exception 'Tipo inválido.'; end if;
+  select pro into v_pro from public.catalogo_v3 where tipo = p_tipo and ref = p_ref;
+  if not found then raise exception 'Conteúdo inexistente.'; end if;
   select plano, is_admin, pro_ate into v_plano, v_admin, v_pro_ate from public.profiles where id = v_uid;
-  select count(*) into v_usados from public.acessos_diarios where user_id = v_uid and dia = v_hoje and ref like 'v3:%';
+  if v_pro and not v_admin and not (v_plano = 'pro' or coalesce(v_pro_ate > now(), false)) and not public.liberado_v3(v_uid, p_tipo, p_ref) then
+    return jsonb_build_object('permitido', false, 'motivo', 'pro');
+  end if;
+  if p_tipo = 'missao' then return jsonb_build_object('permitido', true, 'motivo', 'missao'); end if;
   if exists (select 1 from public.acessos_diarios where user_id = v_uid and dia = v_hoje and ref = v_chave) then
-    return jsonb_build_object('permitido', true, 'usados', v_usados, 'limite', v_limite, 'motivo', 'reaberto');
+    return jsonb_build_object('permitido', true, 'motivo', 'reaberto');
   end if;
-  if exists (select 1 from public.progresso_v3 where user_id = v_uid and tipo = p_tipo and ref = p_ref) then
-    return jsonb_build_object('permitido', true, 'usados', v_usados, 'limite', v_limite, 'motivo', 'revisao');
-  end if;
-  if v_plano <> 'pro' and not v_admin and not coalesce(v_pro_ate > now(), false) and v_usados >= v_limite then
-    return jsonb_build_object('permitido', false, 'usados', v_usados, 'limite', v_limite, 'motivo', 'limite');
-  end if;
-  insert into public.acessos_diarios (user_id, dia, ref) values (v_uid, v_hoje, v_chave);
-  return jsonb_build_object('permitido', true, 'usados', v_usados + 1, 'limite', v_limite, 'motivo', 'novo');
+  insert into public.acessos_diarios (user_id, dia, ref) values (v_uid, v_hoje, v_chave) on conflict do nothing;
+  return jsonb_build_object('permitido', true, 'motivo', 'novo');
 end $$;
 
 -- ---------- 8. Medição (rodar com sql.py): conversão por cor e variante ----------

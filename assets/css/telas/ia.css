@@ -65,6 +65,7 @@
 }
 /* Geradores: briefing com exemplo em cada campo, prévia e passo a passo para publicar */
 .ia-briefing { display: grid; gap: 18px; }
+.ia-briefing[data-gerador="pagina"] { gap: 14px; }
 .ia-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
 .ia-resultado { margin-top: 24px; display: grid; gap: 16px; scroll-margin-top: 80px; }
 .ia-resultado:empty { display: none; }

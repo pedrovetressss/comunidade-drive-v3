@@ -326,36 +326,31 @@ begin
   return jsonb_build_object('nivel', v_n, 'nivel_quiz', v_nq, 'mapa', v_mapa);
 end $$;
 
--- ---------- 11. Limite do Free na v3: 3 conteúdos abertos por dia (etapa, guia ou projeto) ----------
+-- ---------- 11. Registro de acesso a conteúdos (sem limite diário) ----------
 create or replace function public.registrar_acesso_v3(p_tipo text, p_ref text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
-  v_uid uuid := auth.uid(); v_hoje date := public.hoje_br(); v_plano text; v_admin boolean; v_usados int;
-  v_chave text := 'v3:' || p_tipo || ':' || p_ref; v_limite int := 3;
+  v_uid uuid := auth.uid(); v_hoje date := public.hoje_br(); v_usados int;
+  v_chave text := 'v3:' || p_tipo || ':' || p_ref;
 begin
   if v_uid is null then raise exception 'Sessão expirada. Entre de novo.'; end if;
   if p_tipo not in ('etapa', 'guia', 'projeto') then raise exception 'Tipo inválido.'; end if;
   if not exists (select 1 from public.catalogo_v3 where tipo = p_tipo and ref = p_ref) then raise exception 'Conteúdo inexistente.'; end if;
-  select plano, is_admin into v_plano, v_admin from public.profiles where id = v_uid;
   select count(*) into v_usados from public.acessos_diarios where user_id = v_uid and dia = v_hoje and ref like 'v3:%';
   if exists (select 1 from public.acessos_diarios where user_id = v_uid and dia = v_hoje and ref = v_chave) then
-    return jsonb_build_object('permitido', true, 'usados', v_usados, 'limite', v_limite, 'motivo', 'reaberto');
+    return jsonb_build_object('permitido', true, 'usados', v_usados, 'motivo', 'reaberto');
   end if;
   if exists (select 1 from public.progresso_v3 where user_id = v_uid and tipo = p_tipo and ref = p_ref) then
-    return jsonb_build_object('permitido', true, 'usados', v_usados, 'limite', v_limite, 'motivo', 'revisao');
-  end if;
-  if v_plano <> 'pro' and not v_admin and v_usados >= v_limite then
-    return jsonb_build_object('permitido', false, 'usados', v_usados, 'limite', v_limite, 'motivo', 'limite');
+    return jsonb_build_object('permitido', true, 'usados', v_usados, 'motivo', 'revisao');
   end if;
   insert into public.acessos_diarios (user_id, dia, ref) values (v_uid, v_hoje, v_chave);
-  return jsonb_build_object('permitido', true, 'usados', v_usados + 1, 'limite', v_limite, 'motivo', 'novo');
+  return jsonb_build_object('permitido', true, 'usados', v_usados + 1, 'motivo', 'novo');
 end $$;
 
 create or replace function public.acessos_hoje_v3() returns jsonb
 language sql stable security definer set search_path = '' as $$
   select jsonb_build_object(
     'usados', (select count(*) from public.acessos_diarios where user_id = auth.uid() and dia = public.hoje_br() and ref like 'v3:%'),
-    'limite', 3,
     'refs', coalesce((select jsonb_agg(substr(ref, 4)) from public.acessos_diarios
                        where user_id = auth.uid() and dia = public.hoje_br() and ref like 'v3:%'), '[]'::jsonb))
 $$;

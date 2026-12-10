@@ -29,8 +29,7 @@ As regras do dono valem acima deste arquivo: `../08-revisao-v3/CORRECOES-DO-PEDR
   - `smoke.py`: procura erro nas telas, em 1440 e 390;
   - `ia_teste.py` e `motion_gate.py`: testam a IA.
 - **Temporada do mês:** uns dias antes do fim, atualize os salvos do X e rode `temporada_proxima.py`; com o ok do Pedro, `--aprovar <jornada> --titulo "..."`.
-- **Publicar a IA:**
-  - `ia_deploy.py segredos` grava os secrets; `ia_deploy.py funcao` publica o drive-on e regenera o catálogo da persona.
+- **Publicar banco e IA:** em `site-v3`, rode `python ../08-revisao-v3/_p3/sql.py supabase/final-aj4-cotas.sql` e depois `python ../08-revisao-v3/_p3/ia_deploy.py funcao`.
 - **Publicar o site:**
   1. Rode `versao.py`, que troca o `?v=` e gera os `.min.css` (o site carrega o minificado; edite sempre o `.css` normal).
   2. Rode `chaves_busca.py`. Ele tem de dar 0.

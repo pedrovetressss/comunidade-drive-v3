@@ -1,7 +1,7 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612100011';
-import { evento } from './uso.js?v=202612100011';
+import { sb } from './supabase.js?v=202612100114';
+import { evento } from './uso.js?v=202612100114';
 
 export const E = {
   usuario: null,
@@ -107,7 +107,6 @@ export function verComo(n) {
   E.verComo = n || null;
   try { if (n) localStorage.setItem('drive-ver-como', String(n)); else localStorage.removeItem('drive-ver-como'); } catch { /* sem armazenamento */ }
 }
-export const abertoHoje = (tipo, ref) => (E.acessos.refs || []).includes(`${tipo}:${ref}`);
 // Baú (parte 3.3): o que ele liberou para sempre (ilha, guia ou projeto) e as ilhas cujo baú já foi aberto
 export const liberado = (tipo, ref) => (E.acessos.liberados || []).includes(`${tipo}:${ref}`);
 export const bauAberto = (ilha) => (E.acessos.baus || []).includes(ilha);
@@ -122,7 +121,8 @@ async function rpc(nome, args) {
 }
 export async function abrir(tipo, ref) {
   const r = await rpc('registrar_acesso_v3', { p_tipo: tipo, p_ref: ref });
-  evento(r?.permitido ? 'abriu' : 'bateu_limite', `${tipo}:${ref}`);
+  if (r?.permitido) evento('abriu', `${tipo}:${ref}`);
+  else if (r?.motivo === 'pro') evento('bateu_limite', `${tipo}:${ref}`);
   E.acessos = await rpc('acessos_hoje_v3');
   return r;
 }

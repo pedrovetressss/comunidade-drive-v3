@@ -31,7 +31,7 @@ language sql stable security definer set search_path = '' as $$
     from public.profiles where id = p_uid
 $$;
 
--- Criações extras por dia na IA (o grátis tem 1): +1 com a sequência de 3 dias viva, +1 com 2 missões da temporada do mês
+-- Criações extras por dia na IA (o grátis tem 1 por gerador): +1 com a sequência de 3 dias viva, +1 com 2 missões da temporada do mês
 create or replace function public.ia_bonus_v3(p_uid uuid) returns int
 language plpgsql stable security definer set search_path = '' as $$
 declare v_t public.temporadas_v3;

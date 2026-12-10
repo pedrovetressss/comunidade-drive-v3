@@ -4,7 +4,7 @@
 // (carrossel.md: o texto dos slides; a arte da capa sai do texto para imagem do Freepik e, se falhar, do banco de imagens).
 // O pg_cron também chama a função, com o segredo CARROSSEL_MANHA_SEGREDO, para o rascunho de carrossel de toda manhã.
 // Regras do servidor:
-// - exige sessão (visitante também) e confere o limite do dia no banco (ia_consumir_v3) antes de chamar a IA;
+// - exige sessão (visitante também) e confere mensagens e cotas de geração no banco antes de chamar a IA;
 // - 1 chamada ao Gemini por pedido. Só se a chamada cair entra o fallback (Parte 3D): 6 s sem nenhum pedaço da resposta,
 //   ou um erro que volta na hora (429, 503, 500, rede), e o próximo modelo da lista é chamado na hora (a pessoa não reenvia nada);
 //   o modelo que caiu descansa 60 s, para a próxima pessoa não pagar a mesma espera;
@@ -297,6 +297,19 @@ function whatsappLink(numero: string, oferta: string) {
   const msg = `Olá! Vi a página e quero saber mais${assunto}.`;
   return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`;
 }
+function instagramLink(perfil: string) {
+  const raw = limpo(perfil, 120);
+  if (!raw) return '';
+  const instagramUrl = /^(?:https?:\/\/)?(?:www\.)?instagram\.com(?:\/|$)/i.test(raw);
+  let nome = raw.replace(/^@/, '');
+  if (instagramUrl) {
+    const url = new URL(/^[a-z]+:\/\//i.test(raw) ? raw : `https://${raw}`);
+    const partes = url.pathname.split('/').filter(Boolean);
+    nome = partes.length === 1 ? partes[0] : '';
+  }
+  if (!/^[a-zA-Z0-9._]{1,30}$/.test(nome)) throw new Error('Confira o Instagram: use @seuperfil ou instagram.com/seuperfil.');
+  return `https://www.instagram.com/${nome}/`;
+}
 async function buscarFoto(termo: string, deitada: boolean, usados: Set<number>) {
   const q = new URLSearchParams({ term: termo, limit: '12', order: 'relevance', 'filters[content_type][photo]': '1', 'filters[license][freemium]': '1' });
   if (deitada) q.set('filters[orientation][landscape]', '1');
@@ -406,9 +419,10 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
   const moderno = typeof briefing?.briefing === 'string';
   const b = moderno
-    ? { ...lerBriefing(briefing, [['briefing', 1200, true], ['whatsapp', 30, true], ['tom', 80, true]]), negocio: nomeNegocio(briefing, 160) }
+    ? { ...lerBriefing(briefing, [['briefing', 1200, true], ['whatsapp', 30, true], ['instagram', 120, false], ['tom', 80, true]]), negocio: nomeNegocio(briefing, 160) }
     : lerBriefing(briefing, [['negocio', 160, true], ['oferta', 240, true], ['publico', 240, true], ['diferencial', 240, true], ['prova', 300, false], ['whatsapp', 30, true], ['tom', 80, true]]);
   const link = whatsappLink(b.whatsapp, b.oferta || '');
+  const instagram = moderno ? instagramLink(b.instagram) : '';
   const negocioSeparado = moderno && limpo(briefing.negocio, 160);
   const estilo = typeof briefing?.estilo === 'string' && ESTILOS_LP[briefing.estilo] ? briefing.estilo : 'apple';
   const configEstilo = ESTILOS_LP[estilo];
@@ -471,7 +485,8 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
       return { id: im.id, url, arquivo: `imagens/foto-${im.id}.jpg`, b64: b64(bytes), kb: Math.round(bytes.length / 1024) };
     } catch { return null; }
   }));
-  let html = sanear(d.html).replaceAll('{{WHATSAPP}}', link);
+  const linkInstagram = instagram ? ` <a class="lp-instagram" href="${attr(instagram)}" target="_blank" rel="noopener">Instagram</a>` : '';
+  let html = sanear(d.html).replaceAll('{{WHATSAPP}}', link).replace(/<\/footer>/i, `${linkInstagram}</footer>`);
   for (const im of d.imagens) {
     const f = fotos.find((x) => x?.id === im.id);
     const marca = `{{IMG_${im.id}}}`;
@@ -682,15 +697,15 @@ async function carrosselManha(uid: string, id: number) {
   const { data: m } = await sb.from('carrossel_manha_v3').select('briefing, ativo').eq('user_id', uid).single();
   const falha = async (erro: string) => { await sb.from('carrossel_rascunho_v3').update({ status: 'falhou', erro: erro.slice(0, 200) }).eq('id', id); return json(200, { ok: false, erro }); };
   if (!m?.ativo) return falha('desligado');
-  const { data: uso } = await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao', p_delta: 1 });
+  const { data: uso } = await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao_carrossel', p_delta: 1 });
   if (!uso?.permitido) return falha('limite do dia');
   try {
     const r = await carrossel(uid, m.briefing as Record<string, unknown>, 0);
-    if (!r) { await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao', p_delta: -1 }); return falha('IA cheia'); }
+    if (!r) { await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao_carrossel', p_delta: -1 }); return falha('IA cheia'); }
     await sb.from('carrossel_rascunho_v3').update({ status: 'rascunho', resultado: r }).eq('id', id);
     return json(200, { ok: true });
   } catch (e) {
-    await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao', p_delta: -1 });
+    await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao_carrossel', p_delta: -1 });
     return falha(String((e as Error).message || e));
   }
 }
@@ -889,30 +904,40 @@ Deno.serve(async (req) => {
     if (p?.is_admin) falhar = corpo.forcar_falha === true ? 1 : Math.min(3, Math.max(0, Math.round(Number(corpo.forcar_falha)) || 0));
   }
 
-  const tipoLimite = acao === 'chat' ? 'mensagem' : 'geracao';
+  const tipoLimite = acao === 'chat' ? 'mensagem' : acao === 'posts' ? null : `geracao_${acao}`;
   let msg = '';
   if (acao === 'chat') {
     msg = String(corpo.texto ?? '').replace(/\u0000/g, '').trim();
     if (!msg) return json(400, { erro: 'Escreva a sua mensagem.' });
     if (msg.length > MAX_MSG) return json(400, { erro: `A mensagem passou de ${MAX_MSG} caracteres. Corte um pouco e mande de novo.` });
   }
-  const { data: uso, error } = await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: 1 });
-  if (error) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
-  if (!uso.permitido) return json(200, { ok: false, motivo: 'limite', uso });
+  let uso: Record<string, unknown> | null = null;
+  if (tipoLimite) {
+    const { data, error } = await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: 1 });
+    if (error) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
+    if (!data) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
+    uso = data;
+    if (!uso.permitido) return json(200, { ok: false, motivo: 'limite', uso });
+  }
 
   try {
-    const r = acao === 'chat' ? await chat(uid, msg, uso, falhar)
-      : acao === 'lp' ? await lp(uid, corpo.briefing as Record<string, unknown>, falhar)
-        : acao === 'motion' ? await motion(uid, corpo.briefing as Record<string, unknown>, falhar)
-          : acao === 'carrossel' ? await carrossel(uid, corpo.briefing as Record<string, unknown>, falhar)
-          : await posts(uid, corpo.briefing as Record<string, unknown>, falhar);
+    let r: Record<string, unknown> | null;
+    if (acao === 'chat') {
+      if (!uso) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
+      r = await chat(uid, msg, uso, falhar);
+    } else if (acao === 'lp') r = await lp(uid, corpo.briefing as Record<string, unknown>, falhar);
+    else if (acao === 'motion') r = await motion(uid, corpo.briefing as Record<string, unknown>, falhar);
+    else if (acao === 'carrossel') r = await carrossel(uid, corpo.briefing as Record<string, unknown>, falhar);
+    else r = await posts(uid, corpo.briefing as Record<string, unknown>, falhar);
     if (!r) {
-      const volta = await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: -1 });
-      return json(200, { ok: false, motivo: 'fora', uso: volta.data || uso, erro: 'A IA está cheia agora. Não contou no seu limite.', ms_funcao: Date.now() - t0 });
+      const volta = tipoLimite ? await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: -1 }) : null;
+      const usoFinal = volta?.data || uso;
+      return json(200, { ok: false, motivo: 'fora', ...(usoFinal ? { uso: usoFinal } : {}), erro: 'A IA está cheia agora. Não contou no seu limite.', ms_funcao: Date.now() - t0 });
     }
-    return json(200, { ok: true, uso, ...r, ms_funcao: Date.now() - t0 });
+    return json(200, { ok: true, ...(uso ? { uso } : {}), ...r, ms_funcao: Date.now() - t0 });
   } catch (e) {
-    const volta = await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: -1 });
-    return json(200, { ok: false, motivo: 'dados', uso: volta.data || uso, erro: String((e as Error).message || e).slice(0, 200) });
+    const volta = tipoLimite ? await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: -1 }) : null;
+    const usoFinal = volta?.data || uso;
+    return json(200, { ok: false, motivo: 'dados', ...(usoFinal ? { uso: usoFinal } : {}), erro: String((e as Error).message || e).slice(0, 200) });
   }
 });

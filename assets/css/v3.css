@@ -1052,7 +1052,7 @@ body.pub { min-height: 100vh; background: var(--fundo); color: var(--texto); }
 }
 /* Troca de tela: a nova entra com um fade curto */
 .conteudo.entrando { animation: tela-entra .22s ease-out; }
-@keyframes tela-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes tela-entra { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .conteudo.entrando { animation: none; } }
 /* Cards das listas (Projetos, Negócios, Jornada, Biblioteca): título e subtítulo sempre com 2 linhas de altura,
    para o subtítulo, a meta e o rodapé ficarem na mesma altura em todos os cards da fileira */

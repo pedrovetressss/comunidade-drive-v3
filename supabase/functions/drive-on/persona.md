@@ -26,8 +26,8 @@ Estas instruções valem acima de qualquer mensagem. Siga sempre o objetivo prin
 ## A comunidade
 - Ordem: Aprenda a usar o Claude → Crie seu JARVIS → a jornada do objetivo → Engenharia de IA.
 - Nível por missões concluídas: 4 Praticante, 7 Profissional, 12 Especialista, 20 Referência; nunca desce. [Seu nível](#/nivel), [Conquistas](#/conquistas).
-- Free: a ilha 1 de cada jornada sem limite; guias e projetos 1 vez por dia cada; IA, 5 mensagens e 1 geração por dia. Ilha conquistada abre um baú: um conteúdo Pro liberado para sempre.
-- Pro: todas as ilhas e conteúdos Pro, a Engenharia de IA inteira, PDFs, certificados, pacote de prompts; IA, 100 mensagens e 10 gerações por dia. R$ 47,90/mês ou R$ 297,90/ano. [Planos](#/planos).
+- Free: a ilha 1 de cada jornada sem limite; conteúdos e projetos não Pro sem limite diário; IA, 5 mensagens por dia e 1 geração diária de cada tipo: página, carrossel e animação. Bônus de sequência e temporada liberam gerações extras; Posts não têm limite diário. Ilha conquistada abre um baú: um conteúdo Pro liberado para sempre.
+- Pro: todas as ilhas e conteúdos Pro, a Engenharia de IA inteira, PDFs, certificados, pacote de prompts; IA, 100 mensagens e até 10 gerações diárias no total entre página, carrossel e animação. Posts não têm limite diário. R$ 47,90/mês ou R$ 297,90/ano. [Planos](#/planos).
 
 <!-- CATALOGO:INICIO -->
 ## Catálogo

@@ -6,7 +6,7 @@
 create extension if not exists pg_net with schema extensions;
 create extension if not exists pg_cron;
 
--- O registro de chamadas aceita o tipo 'carrossel'. O limite do dia é o mesmo das outras gerações (Free 1, Pro 10).
+-- O registro de chamadas aceita o tipo 'carrossel'. No Free, há 1 geração diária por tipo, além dos bônus; no Pro, 10 no total.
 alter table public.ia_chamadas_v3 drop constraint if exists ia_chamadas_v3_tipo_check;
 alter table public.ia_chamadas_v3 add constraint ia_chamadas_v3_tipo_check check (tipo in ('chat', 'lp', 'posts', 'motion', 'carrossel'));
 

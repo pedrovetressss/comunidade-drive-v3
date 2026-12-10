@@ -1,9 +1,10 @@
 /* Estilo só da tela inicio (assets/js/telas/inicio.js carrega este arquivo antes de desenhar). O que é comum fica no v3.css. */
 .aviso-quiz span { flex: 1 1 260px; }
 /* Cards do Início. Escala de tipo: h1 72 → destaque 44 → card 28 → texto 16 → meta 13.
-   O JARVIS é o destaque (largo, arte à direita); os 3 de baixo têm a mesma proporção, com a arte de ponta a ponta
+   A página de vendas é o destaque (largo, arte à direita); os 3 de baixo têm a mesma proporção, com a arte de ponta a ponta
    que se funde na superfície do card. O brilho de cada card usa a cor dominante da arte dele (--k). */
 .ini-b { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ini-limite { display: block; margin: 10px 0 0; text-align: right; font-size: .75rem; }
 .ini-b-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--k) 70%, var(--borda)); box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--k) 60%, transparent); text-decoration: none; }
 .ini-b-card.k-jarvis { --k: #c8f53c; }
 .ini-b-card.k-pagina { --k: #8b5cf6; }

@@ -1,12 +1,12 @@
-// Início: a pergunta do dia, os 4 cards da planta 1.4 (JARVIS, página de vendas,
-// carrosséis automáticos e vídeo), a missão do dia (com a sequência) e o insight do dia.
+// Início: a pergunta do dia, os 4 cards da planta 1.4 (página de vendas, carrosséis,
+// vídeo e JARVIS), a missão do dia (com a sequência) e o insight do dia.
 // Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612100011';
-import * as C from '../conta.js?v=202612100011';
-import * as D from '../dados.js?v=202612100011';
-import * as F from './forbia.js?v=202612100011';
-import { doDia } from './aprenda.js?v=202612100011';
-import { cssDaTela } from '../ui.js?v=202612100011';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612100114';
+import * as C from '../conta.js?v=202612100114';
+import * as D from '../dados.js?v=202612100114';
+import * as F from './forbia.js?v=202612100114';
+import { doDia } from './aprenda.js?v=202612100114';
+import { cssDaTela } from '../ui.js?v=202612100114';
 await cssDaTela(import.meta.url);
 
 // Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência
@@ -27,20 +27,18 @@ export async function inicio() {
   const p = C.E.perfil || {};
   const ins = doDia(a.cards);
   const nome = C.visitante() ? '' : primeiroNome(p.nome);
-  // Os 4 cards da planta 1.4: o JARVIS abre as ilhas da jornada; os outros, o gerador do DRIVE AI; "abre" diz qual tela abre
-  const T = 'assets/midia/capas/telas/';
+  // Página de vendas abre o destaque; os outros cards preservam suas rotas.
   const cartoes = [
-    { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
-      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis', cta: 'Criar meu JARVIS', abre: `As ilhas do JARVIS, com as ${D.missoesDe(jarvis).length} missões` },
-    { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Responda 5 perguntas e a IA monta a página do seu negócio, pronta para pôr no ar.',
-      capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', href: '#/ia/pagina', cta: 'Criar minha página', abre: 'O gerador de página, com as 5 perguntas' },
-    { id: 'carrossel', titulo: carrossel.titulo, texto: 'Um time de IA que monta seus carrosséis virais de forma automática, você só configura e aprova.',
+    { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Diga como quer seu site e a IA monta em 30 segundos.',
+      capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', href: '#/ia/pagina', cta: 'Criar minha página', abre: 'O gerador de página, com o seu briefing' },
+    { id: 'carrossel', titulo: carrossel.titulo, texto: 'Um time de IA que monta seus carrosséis virais, você só aprova.',
       capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', href: '#/ia/carrossel', cta: 'Montar meus carrosséis', abre: 'O gerador de carrossel, com o rascunho de toda manhã' },
     // O card de vídeo leva ao gerador de animação do DRIVE AI (a jornada de vídeo continua na Jornada)
-    { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'A IA monta o vídeo com o seu logo, pronto para postar.', capa: video.capa, href: '#/ia/motion', cta: 'Criar minha animação', abre: 'O gerador de animação, com o seu logo' },
+    { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'A IA monta um vídeo com seu logo pronto pra você postar.', capa: video.capa, href: '#/ia/motion', cta: 'Criar minha animação', abre: 'O gerador de animação, com o seu logo' },
+    { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
+      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis', cta: 'Criar meu JARVIS', abre: `As ilhas do JARVIS, com as ${D.missoesDe(jarvis).length} missões` },
   ];
-  // Hierarquia: o JARVIS é o destaque (largo, arte horizontal) e os outros 3 ficam iguais embaixo, com a arte de ponta a
-  // ponta que se funde no card; a cor do brilho de cada card vem da arte dele
+  // Página de vendas fica em destaque; os outros 3 cards mantêm o mesmo tamanho abaixo.
   const card = (k, i) => `<a class="ini-b-card k-${k.id}${i ? '' : ' destaque'}" href="${k.href}">
         ${k.capa ? `<span class="ini-b-capa">${img(k.capa, k.capa640 || null, '')}</span>` : ''}
         <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
@@ -57,6 +55,7 @@ export async function inicio() {
       </header>
       </div>
       ${grade}
+      ${C.pro() ? '' : '<p class="fraco ini-limite">No Grátis: 1 geração por dia de página, carrossel e animação. Bônus de sequência e temporada liberam extras; Posts não têm limite diário.</p>'}
       <section class="secao hoje-seguir" aria-label="Seu caminho">
         ${dia ? missaoDoDia(dia, nome) : ''}
         ${ins ? `<a class="card hoje-insight" href="#/1-minuto">${ins.arte ? `<span class="hj-ic arte" aria-hidden="true">${img(ins.arte, ins.arte_640 || null, '')}</span>` : `<span class="hj-ic" aria-hidden="true">${ic('timer')}</span>`}<span><small class="rotulo">${ic('timer', 'p')} Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b>${ins.o_que_e ? `<small class="hj-linha">${esc(ins.o_que_e)}</small>` : ''}</span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>` : ''}

@@ -216,9 +216,8 @@ end $$;
 revoke execute on function public.abrir_bau_v3(text, text[]) from public, anon;
 grant execute on function public.abrir_bau_v3(text, text[]) to authenticated;
 
--- ---------- Abrir conteúdo (parte 3.1): sem o limite de 3 por dia ----------
--- Grátis: cada guia e projeto abre 1 visita por dia (Pedro 08/12); a tela guarda a visita, o servidor registra a abertura do dia.
--- Missão nunca gasta nada (planta 1.3). Conteúdo pro: só no Pro (pago, presente ou admin).
+-- ---------- Abrir conteúdo (parte 3.1): conteúdos gratuitos sem limite diário ----------
+-- Missão não gasta cota. Conteúdo Pro: só no Pro (pago, presente ou admin).
 create or replace function public.registrar_acesso_v3(p_tipo text, p_ref text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
@@ -237,11 +236,11 @@ begin
   if exists (select 1 from public.acessos_diarios where user_id = v_uid and dia = v_hoje and ref = v_chave) then
     return jsonb_build_object('permitido', true, 'motivo', 'reaberto');
   end if;
-  insert into public.acessos_diarios (user_id, dia, ref) values (v_uid, v_hoje, v_chave);
+  insert into public.acessos_diarios (user_id, dia, ref) values (v_uid, v_hoje, v_chave) on conflict do nothing;
   return jsonb_build_object('permitido', true, 'motivo', 'novo');
 end $$;
 
--- O que a pessoa já abriu hoje (a visita única do dia), o que o baú liberou, os baús já abertos e os prêmios resgatados (schema-v3-temporada.sql)
+-- Acessos registrados hoje para métricas, conteúdos liberados pelo baú, baús abertos e prêmios resgatados.
 create or replace function public.acessos_hoje_v3() returns jsonb
 language sql stable security definer set search_path = '' as $$
   select jsonb_build_object('refs', coalesce((select jsonb_agg(substr(ref, 4)) from public.acessos_diarios

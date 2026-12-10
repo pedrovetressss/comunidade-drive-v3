@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612100011';
-import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612100011';
-import * as C from '../conta.js?v=202612100011';
-import * as D from '../dados.js?v=202612100011';
-import { render } from '../app.js?v=202612100011';
-import { linhaNivel } from './nivel.js?v=202612100011';
+import { MARCA } from '../marca.js?v=202612100114';
+import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612100114';
+import * as C from '../conta.js?v=202612100114';
+import * as D from '../dados.js?v=202612100114';
+import { render } from '../app.js?v=202612100114';
+import { linhaNivel } from './nivel.js?v=202612100114';
 import './planos.js'; // botão do pacote de prompts
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -41,7 +41,7 @@ export async function perfil() {
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Plano</h2>
         ${C.pro() ? `<p>${C.admin() ? 'Administrador: tudo liberado.' : `<span class="selo-pro">PRO</span> Seu Pro está ligado.`}</p>
           <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de nível</a></div>`
-        : `<p>Free · a ilha 1 de cada jornada sem limite; projetos e conteúdos 1 vez por dia cada.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
+        : `<p>Free · a ilha 1 de cada jornada sem limite; conteúdos gratuitos e projetos não Pro sem limite diário.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Seu plano de estudo</h2>
         <p class="mudo">${p.onboarding_ok ? 'Você já respondeu as 5 perguntas. Refaça se o seu objetivo mudou.' : 'Responda as 5 perguntas para ter o seu plano.'}</p>
         <div class="acoes"><a class="btn" href="#/quiz${p.onboarding_ok ? '/refazer' : ''}">${ic('repeat')}${p.onboarding_ok ? 'Refazer as 5 perguntas' : 'Responder as 5 perguntas'}</a></div></section>

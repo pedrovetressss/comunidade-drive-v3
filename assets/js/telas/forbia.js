@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612100011';
-import { md } from '../markdown.js?v=202612100011';
-import * as C from '../conta.js?v=202612100011';
-import * as D from '../dados.js?v=202612100011';
-import { celebrar, render } from '../app.js?v=202612100011';
-import { cssDaTela } from '../ui.js?v=202612100011';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612100114';
+import { md } from '../markdown.js?v=202612100114';
+import * as C from '../conta.js?v=202612100114';
+import * as D from '../dados.js?v=202612100114';
+import { celebrar, render } from '../app.js?v=202612100114';
+import { cssDaTela } from '../ui.js?v=202612100114';
 await cssDaTela(import.meta.url);
 
 let seq = 0;
@@ -137,53 +137,36 @@ export function montarIndice(raizEl) {
 }
 
 // ---------- Trava do Free (parte 3.1) ----------
-// Pro abre tudo. Missão: sempre aberta, menos a de ilha Pro (missão nunca gasta nada). Guia e projeto da lista Pro: só no Pro.
-// Os outros: 1 visita por dia (Pedro 08/12). Abriu, fica aberto nesta tela, mesmo recarregando; saiu e voltou no mesmo dia, abre amanhã.
-// A visita mora na aba (drive-visita); o app.js apaga quando a pessoa troca de tela.
-const VISITA = 'drive-visita';
-const lerVisita = () => { try { return JSON.parse(sessionStorage.getItem(VISITA) || 'null'); } catch { return null; } };
-const marcarVisita = (chave) => { try { sessionStorage.setItem(VISITA, JSON.stringify({ chave, hash: location.hash })); } catch { /* sem armazenamento */ } };
-// Devolve '' (aberto), 'pro' (só no Pro) ou 'visto' (já abriu hoje). Abre direto, sem botão no meio.
+// Conteúdos gratuitos abrem sem limite diário; o servidor continua conferindo os conteúdos Pro.
 export async function abrirDireto(tipo, ref, { pro = false } = {}) {
   if (C.pro()) return '';
   if (pro) { bateuLimite(tipo, ref); return 'pro'; }
   if (tipo === 'missao' || C.feito(tipo, ref)) return '';
-  const chave = `${tipo}:${ref}`;
-  if (lerVisita()?.chave === chave) return '';
-  if (C.abertoHoje(tipo, ref)) { bateuLimite(tipo, ref); return 'visto'; }
   try {
     const r = await C.abrir(tipo, ref);
-    if (r && !r.permitido) { bateuLimite(tipo, ref); return r.motivo === 'pro' ? 'pro' : 'visto'; }
+    if (r && !r.permitido && r.motivo === 'pro') { bateuLimite(tipo, ref); return 'pro'; }
   } catch { /* sem rede: abre; o conteúdo já está na tela */ }
-  marcarVisita(chave);
   return '';
 }
-// Aviso do limite no topo do conteúdo aberto (Pedro: "com o aviso do limite no topo")
-export function avisoLimite(tipo, ref, estado = '') {
+// Só explica um bloqueio real; não exibe aviso preventivo de acesso diário.
+export function avisoLimite(estado = '') {
   const linha = (icone, t, link = 'No Pro, sem limite.') => `<p class="aviso-limite">${ic(icone, 'p')}<span>${t} <a href="#/planos">${link}</a></span></p>`;
   if (estado === 'pro') return linha('lock', 'O passo a passo deste conteúdo abre no Pro.', 'Ver o Pro.');
-  if (estado === 'visto') return linha('lock', 'Você já abriu este conteúdo hoje: o passo a passo abre de novo amanhã.');
-  return C.pro() || tipo === 'missao' || C.feito(tipo, ref) ? '' : linha('clock', 'No grátis, este conteúdo abre 1 vez por dia: se sair, abre de novo amanhã.');
+  return '';
 }
-// Bateu na trava: registra (uma vez por conteúdo) e abre o cartão de sinal na hora, uma vez por dia
+// Bateu na trava: registra o evento uma vez por conteúdo.
 const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612100011').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
-  const hoje = new Date().toDateString();
-  if (C.lembrado('sinal-limite') === hoje) return;
-  C.lembrar('sinal-limite', hoje);
-  setTimeout(() => import('../sinal.js?v=202612100011').then((m) => m.mostrarSinal('limite')), 600);
+  import('../uso.js?v=202612100114').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
 }
 export function porta(estado) {
   return estado === 'pro'
     ? `<div class="card porta">${ic('lock', 'g')}<h3>Este conteúdo abre no Pro</h3>
       <p class="mudo">No Pro, abre agora, com todas as ilhas, projetos e conteúdos sem limite.</p>
       <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>`
-    : `<div class="card porta">${ic('lock', 'g')}<h3>Você já abriu este conteúdo hoje</h3>
-      <p class="mudo">No grátis, cada guia e projeto abre 1 vez por dia. Abre de novo amanhã, ou agora com o Pro.</p>
-      <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>`;
+    : `<div class="card porta">${ic('lock', 'g')}<h3>Conteúdo fechado</h3></div>`;
 }
 
 // ---------- Deu certo / travei aqui ----------
@@ -219,7 +202,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612100011').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612100114').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }

@@ -72,6 +72,8 @@ body.escuro .card .icone{color:color-mix(in srgb,var(--p) 60%,#fff)}
 .final{background:linear-gradient(135deg,var(--p),color-mix(in srgb,var(--p) 55%,#000));color:var(--sobre-p);text-align:center;border-radius:32px;padding:56px 24px;margin:0 auto}
 .final .sub{color:inherit;opacity:.88;margin:12px auto 28px}
 footer{padding:36px 0 110px;text-align:center;color:var(--m);font-size:.95rem}
+footer .lp-instagram{display:inline-flex;margin-left:12px;color:var(--p);font-weight:700;text-decoration:none}
+footer .lp-instagram:hover{text-decoration:underline}
 .zap{position:fixed;right:18px;bottom:18px;z-index:9;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);text-decoration:none}
 .zap .ico{font-size:1.9rem}
 @media (min-width:760px){

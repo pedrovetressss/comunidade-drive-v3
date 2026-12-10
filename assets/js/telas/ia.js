@@ -3,15 +3,15 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612100011';
-import { sb } from '../supabase.js?v=202612100011';
-import { md } from '../markdown.js?v=202612100011';
-import * as C from '../conta.js?v=202612100011';
-import { esfera } from '../esfera.js?v=202612100011';
-import { voltarSimples } from './forbia.js?v=202612100011';
-import * as MO from '../motion.js?v=202612100011';
-import { ICONES } from '../icones.js?v=202612100011';
-import { cssDaTela } from '../ui.js?v=202612100011';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612100114';
+import { sb } from '../supabase.js?v=202612100114';
+import { md } from '../markdown.js?v=202612100114';
+import * as C from '../conta.js?v=202612100114';
+import { esfera } from '../esfera.js?v=202612100114';
+import { voltarSimples } from './forbia.js?v=202612100114';
+import * as MO from '../motion.js?v=202612100114';
+import { ICONES } from '../icones.js?v=202612100114';
+import { cssDaTela } from '../ui.js?v=202612100114';
 await cssDaTela(import.meta.url);
 
 async function chamar(corpo) {
@@ -27,18 +27,19 @@ const usoHoje = async () => { const { data } = await sb.rpc('ia_uso_hoje_v3'); r
 
 // Bateu no limite: o caminho para o Pro (o evento bateu_limite já foi gravado no servidor, e alimenta os sinais)
 function limiteHTML(uso, tipo) {
-  const msg = tipo === 'geracao';
-  if (uso?.pro) return `<div class="card porta ia-porta">${ic('clock', 'g')}<h3>Você usou ${msg ? `as ${uso.lim_geracoes} gerações` : `as ${uso.lim_mensagens} mensagens`} de hoje</h3>
+  const msg = tipo === 'mensagem';
+  const gerador = { pagina: 'página', carrossel: 'carrossel', motion: 'animação' }[tipo] || 'geração';
+  if (uso?.pro) return `<div class="card porta ia-porta">${ic('clock', 'g')}<h3>Você usou ${msg ? `as ${uso.lim_mensagens} mensagens` : `as ${uso.lim_geracoes} gerações`} de hoje</h3>
     <p class="mudo">O limite volta amanhã, à meia-noite de Brasília.</p></div>`;
-  return `<div class="card porta ia-porta">${ic('lock', 'g')}<h3>${msg ? 'Sua geração grátis de hoje já foi' : `Suas ${uso?.lim_mensagens || 5} mensagens grátis de hoje acabaram`}</h3>
-    <p class="mudo">Volta amanhã, ou agora com o Pro: 100 mensagens e 10 gerações por dia na DRIVE AI, e tudo da comunidade sem limite.</p>
+  return `<div class="card porta ia-porta">${ic('lock', 'g')}<h3>${msg ? `Suas ${uso?.lim_mensagens || 5} mensagens grátis de hoje acabaram` : `Sua geração grátis de ${gerador} de hoje já foi`}</h3>
+    <p class="mudo">Volta amanhã, ou agora com o Pro: 100 mensagens e até 10 gerações por dia de páginas, carrosséis e animações.</p>
     <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>`;
 }
 function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612100011').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612100114').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -219,7 +220,7 @@ const ESTILOS_LP_UI = {
   'pixel-perfect': 'Hero de alto impacto, imagem integrada, composição precisa e movimento controlado.',
 };
 const ESTILOS_LP_GRUPOS = [
-  { nome: 'Sistemas visuais', opcoes: [
+  { nome: 'Estilos de página', opcoes: [
     ['apple', 'Minimalista Premium · Apple'], ['resend', 'Dark Premium · Resend'], ['netlify', 'SaaS Moderno · Netlify'],
     ['anthropic', 'Editorial Elegante · Anthropic'], ['openai', 'Editorial Preto e Branco · OpenAI'],
     ['lovable', 'Startup Criativa · Lovable'], ['supabase', 'Tech Minimalista · Supabase'],
@@ -228,7 +229,7 @@ const ESTILOS_LP_GRUPOS = [
     ['agent-wave', 'IA Futurista · Agent Wave'], ['facet-glass', 'Vidro 3D Premium · Facet Glass'],
     ['playstation', 'Lançamento Gamer · PlayStation'], ['vasari', 'Portfólio Retrô VHS · Vasari'],
   ] },
-  { nome: 'Efeitos e experiências', opcoes: [
+  { nome: 'Estilos de página com efeitos visuais', opcoes: [
     ['matrix', 'Efeito Matrix · Glyph Landing'], ['cinematic-3d', 'Experiência 3D · Cinematic Website'],
     ['follow-mouse', 'Follow the Mouse · Pixel Perfect'], ['tunnel', 'Galeria em Túnel 3D · Codrops'],
     ['xray', 'Lanterna de Raio-X · Pixel Perfect'], ['axon', 'Logo em Partículas · AXON'],
@@ -252,9 +253,10 @@ const GER = {
     campos: [
       { id: 'briefing', rotulo: 'Briefing da página', tipo: 'area', inteiro: true, ex: 'Ex.: [negócio e cidade]. Vendo [oferta e preço] para [público]. Meu diferencial é [fato real]. Quero destacar [benefício] e levar a pessoa a [ação]. Prova real, se houver: [dado].', max: 1200 },
       { id: 'estilo', rotulo: 'Estilo visual da página', grupos: ESTILOS_LP_GRUPOS },
-      { id: 'paleta', rotulo: 'Cores da página', tipo: 'paleta', padrao: 'estilo' },
+      { id: 'paleta', rotulo: 'Cores da página', tipo: 'paleta', padrao: 'personalizada' },
       { id: 'whatsapp', rotulo: 'WhatsApp', ex: 'Número com DDD', max: 30, tipo: 'tel' },
-      { id: 'tom', rotulo: 'Tom da página', max: 80, opcoes: ['Direto e simples', 'Profissional e confiante', 'Acolhedor', 'Sofisticado e calmo'] },
+      { id: 'instagram', rotulo: 'Instagram', ex: '@seuperfil ou instagram.com/seuperfil', max: 120, opcional: true },
+      { id: 'tom', rotulo: 'Tom dos textos', max: 80, opcoes: ['Direto e simples', 'Profissional e confiante', 'Acolhedor', 'Sofisticado e calmo'] },
     ],
   },
   posts: {
@@ -353,15 +355,18 @@ async function prepararMidia() {
 function lerArquivo(arq, max, png) {
   return new Promise((ok, falha) => {
     const im = new Image();
+    const src = URL.createObjectURL(arq);
     im.onload = () => {
-      const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
-      const c = Object.assign(document.createElement('canvas'), { width: Math.round(im.naturalWidth * k), height: Math.round(im.naturalHeight * k) });
-      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(im.src);
-      ok(png ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.85));
+      try {
+        const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+        const c = Object.assign(document.createElement('canvas'), { width: Math.round(im.naturalWidth * k), height: Math.round(im.naturalHeight * k) });
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        ok(png ? c.toDataURL('image/png') : c.toDataURL('image/jpeg', 0.85));
+      } catch (erro) { falha(erro); }
+      finally { URL.revokeObjectURL(src); }
     };
-    im.onerror = () => falha(new Error('Não deu para abrir essa imagem. Use JPG, PNG ou WebP.'));
-    im.src = URL.createObjectURL(arq);
+    im.onerror = () => { URL.revokeObjectURL(src); falha(new Error('Não deu para abrir essa imagem. Use JPG, PNG ou WebP.')); };
+    im.src = src;
   });
 }
 function midiaHTML() {
@@ -370,21 +375,30 @@ function midiaHTML() {
       <div class="campo"><span class="ia-midia-rot">Logo <span class="fraco">(opcional)</span></span>
         <div class="ia-midia-linha">${m.logo ? `<img src="${m.logo}" alt="Seu logo" class="ia-midia-logo"><button class="btn pequeno fantasma" type="button" data-tirar="logo">Tirar</button>` : ''}
           <label class="btn pequeno">${ic('upload')}${m.logo ? 'Trocar' : 'Enviar logo'}<input type="file" accept="image/png,image/jpeg,image/webp" data-midia="logo" hidden></label></div>
-        <small>PNG com fundo transparente fica melhor. O logo fica só nesta sessão.</small></div>
+        <small>Envie sua logo em PNG com fundo transparente.</small></div>
       <div class="campo"><span class="ia-midia-rot">Fotos para a criação <span class="fraco">(até 3, opcional)</span></span>
         <div class="ia-midia-linha">${(m.imagens || []).map((u, i) => `<span class="ia-midia-foto"><img src="${u}" alt="Foto ${i + 1}"><button class="btn pequeno fantasma" type="button" data-tirar="${i}" aria-label="Tirar a foto ${i + 1}">${ic('x')}</button></span>`).join('')}
-          ${(m.imagens || []).length < 3 ? `<label class="btn pequeno">${ic('image')}Enviar foto<input type="file" accept="image/png,image/jpeg,image/webp" data-midia="foto" hidden></label>` : ''}</div>
-        <small>Para escolher onde cada foto combina, a IA as envia ao Gemini durante a geração. Elas não são salvas no banco da DRIVE e ficam só nesta sessão.</small></div>
+          ${(m.imagens || []).length < 3 ? `<label class="btn pequeno">${ic('image')}Enviar foto<input type="file" accept="image/png,image/jpeg,image/webp" data-midia="foto" multiple hidden></label>` : ''}</div>
+      </div>
     </div>`;
 }
 function ligarMidia(form, aoMudar) {
   form.addEventListener('change', async (e) => {
     const inp = e.target.closest('[data-midia]');
-    if (!inp || !inp.files?.[0]) return;
+    if (!inp || !inp.files?.length) return;
     try {
       const m = midia();
       if (inp.dataset.midia === 'logo') m.logo = await lerArquivo(inp.files[0], 600, true);
-      else m.imagens = [...(m.imagens || []), await lerArquivo(inp.files[0], 1350, false)].slice(0, 3);
+      else {
+        const arquivos = Array.from(inp.files);
+        const restantes = 3 - (m.imagens || []).length;
+        if (arquivos.length > restantes) toast(`Você pode usar até 3 fotos. Só vou adicionar mais ${restantes}.`, 'info');
+        const lidas = await Promise.all(arquivos.slice(0, restantes).map(async (arquivo) => {
+          try { return await lerArquivo(arquivo, 1350, false); }
+          catch (erro) { toast(esc(erro.message), 'info'); return null; }
+        }));
+        m.imagens = [...(m.imagens || []), ...lidas.filter(Boolean)].slice(0, 3);
+      }
     } catch (erro) { toast(esc(erro.message), 'info'); }
     form.querySelector('[data-midia-bloco]').outerHTML = midiaHTML(); aoMudar?.();
   });
@@ -441,7 +455,7 @@ async function gerador(qual) {
       const valores = Object.fromEntries(cores.map(([k]) => [k, /^#[0-9a-f]{6}$/i.test(String(salvaPaleta[k] || '')) ? salvaPaleta[k] : base[k]]));
       const automatico = preset === autoPreset;
       const salva = automatico ? { preset } : { preset, ...valores };
-      return `<div class="campo inteiro"><label for="paleta-preset-${qual}">${esc(f.rotulo)}</label>
+      return `<div class="campo${qual === 'pagina' ? '' : ' inteiro'}"><label for="paleta-preset-${qual}">${esc(f.rotulo)}</label>
         <div class="ia-paleta" data-paleta-bloco>
           <select id="paleta-preset-${qual}" data-paleta-preset aria-label="Conjunto de cores">
             <option value="${autoPreset}"${automatico ? ' selected' : ''}>${qual === 'pagina' ? 'Usar as cores do estilo' : 'Deixar a IA escolher'}</option>
@@ -469,7 +483,6 @@ async function gerador(qual) {
         <div class="ia-campos">${G.campos.map(campo).join('')}</div>
         ${G.midia ? midiaHTML() : ''}
         <div class="acoes"><button class="btn acao" type="submit">${ic('sparkles')}${esc(G.botao)}</button></div>
-        <p class="fraco">Usa 1 geração do dia (Free: 1 · Pro: 10). Se a IA falhar, não conta. Seu briefing fica salvo neste navegador; as imagens, só nesta sessão.</p>
       </form>
       <div class="ia-resultado" aria-live="polite">${ultimo ? resultado(qual, ultimo) : ''}</div>
       ${qual === 'carrossel' ? '<div class="ia-manha" data-manha></div>' : ''}`,
@@ -543,7 +556,7 @@ function montarGerador(el, qual) {
         ligarResultado(saida, qual, r);
         saida.scrollIntoView({ block: 'start', behavior: 'smooth' });
       } else if (r.motivo === 'limite') {
-        saida.innerHTML = limiteHTML(r.uso, 'geracao'); semLimite('geracao');
+        saida.innerHTML = limiteHTML(r.uso, qual); semLimite('geracao');
       } else {
         saida.innerHTML = erroGerador(r.erro || 'Não deu certo agora.');
       }

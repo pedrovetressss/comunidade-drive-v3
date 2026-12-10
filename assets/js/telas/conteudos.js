@@ -1,10 +1,10 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612100011';
-import * as C from '../conta.js?v=202612100011';
-import * as D from '../dados.js?v=202612100011';
-import * as F from './forbia.js?v=202612100011';
-import { cssDaTela } from '../ui.js?v=202612100011';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612100011';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612100114';
+import * as C from '../conta.js?v=202612100114';
+import * as D from '../dados.js?v=202612100114';
+import * as F from './forbia.js?v=202612100114';
+import { cssDaTela } from '../ui.js?v=202612100114';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612100114';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
@@ -97,7 +97,7 @@ export async function projeto(slug) {
   const feitas = etapas.filter((x) => etapaFeita(grupo, x.n)).length;
   return {
     titulo: p.titulo,
-    html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite('projeto', p.slug, fechado)}
+    html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite(fechado)}
       ${F.capa({ voltarHTML: F.voltar('#/projetos', 'Projetos prontos'), titulo: p.titulo, objetivo: p.o_que_faz,
         meta: [F.metaItem('list-checks', `${etapas.length} etapas`), feitas ? F.metaItem('circle-check', `${feitas} de ${etapas.length} feitas`) : '',
           C.feito('projeto', p.slug) ? F.metaItem('circle-check', 'Você já usou') : ''],
@@ -144,7 +144,7 @@ export async function projetoEtapa(slug, n) {
   const acoes = primeira ? `${fechado ? '' : `<button class="btn acao" data-copiar="#pp-${esc(p.slug)}">${ic('copy')}${esc(p.primeiro_passo.rotulo)}</button>`}${p.acao.filter((a) => a.tipo === 'link' && !F.ehGithub(a)).map((a) => F.botaoAcao(a)).join('')}${F.botaoCopiarLink()}` : F.botaoCopiarLink();
   return {
     titulo: `${s.titulo} · ${p.titulo}`,
-    html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite('projeto', p.slug, fechado)}
+    html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite(fechado)}
       ${F.capa({ voltarHTML: F.voltar(mapa, `${p.titulo} · etapa ${k + 1} de ${p.passos.length}`), titulo: s.titulo, objetivo: primeira ? p.o_que_faz : '',
         meta: [etapaFeita(`projeto:${p.slug}`, s.n) ? F.metaItem('circle-check', 'Etapa feita') : ''], acoes })}
       ${apresentacao}
@@ -190,7 +190,7 @@ export async function guia(slug) {
   const depois = (g.depois || []).map((a) => `${a.titulo ? `<h3>${esc(a.titulo)}</h3>` : ''}${F.mdTexto(a.md)}`).join('');
   return {
     titulo: g.titulo,
-    html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite('guia', g.slug, fechado)}
+    html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite(fechado)}
       ${F.capa({ voltarHTML: pai ? F.voltar(`#/jornada/${pai.id}`, 'Jornada') : F.voltar('#/biblioteca', 'Biblioteca'), titulo: g.titulo, objetivo: g.objetivo, midia: img(g.capa, g.capa_640, g.titulo, { eager: true }),
         meta: [C.feito('guia', g.slug) ? F.metaItem('circle-check', 'Concluído') : ''],
         acoes: `${pp && !fechado ? `<button class="btn" data-copiar="${esc(pp)}">${ic('copy')}${esc(g.acao?.rotulo || 'Copiar')}</button>` : ''}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
