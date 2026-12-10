@@ -33,7 +33,7 @@ const TELAS = {
       <div class="campo"><label for="email">E-mail</label><input type="email" id="email" autocomplete="email" required></div>
       ${senhaCampo('senha', 'Senha (mínimo 8 caracteres)', 'new-password')}
       <p class="erro" id="msg" role="alert" hidden></p>
-      <button class="btn acao largo" type="submit">Criar conta grátis</button>
+      <button class="btn acao largo" type="submit">Testar grátis agora</button>
       <p class="rodape-login">Já tem conta? <a href="#/entrar">Entrar</a></p>
     </form>${termos()}`,
   esqueci: () => `<h1>Trocar a senha</h1><p class="sub">Mandamos um link para você criar uma senha nova.</p>
