@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612102012';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612102012';
-import * as D from './dados.js?v=202612102012';
+import { MARCA } from './marca.js?v=202612102031';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612102031';
+import * as D from './dados.js?v=202612102031';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -16,7 +16,7 @@ const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app', 
   <div class="item-corpo"><h3>${esc(titulo)}</h3>${linha ? `<p>${esc(linha)}</p>` : ''}${meta}${pe(rodape)}</div></a>`;
 
 async function montar() {
-  $('#lp-marca').insertAdjacentHTML('afterbegin', logoImg(36));
+  // A logo já está no HTML (index.html), não é inserida por JS — o topo nunca fica vazio no mobile.
   const [{ jornadas: js }, pro, bib, neg, niv, pla, cas] = await Promise.all([D.jornadas(), D.projetos(), D.biblioteca(), D.negocios(), D.niveis(), D.planos(), D.casos()]);
   const eng = js.find((x) => x.curso);
   const jornadas = js.filter((x) => !x.curso);
