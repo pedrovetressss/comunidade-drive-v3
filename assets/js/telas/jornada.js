@@ -217,11 +217,12 @@ export async function pagina(id) {
   const feitas = feitasDe(j);
   const prox = proximaDe(j);
   const s = new Set(j.secoes || []);
-  // Ajustes 3 (Parte 2): jornada concluída aponta a próxima; "Rever a missão 1" fica como segunda opção
-  const depois = prox ? null : await depoisDaJornada(j);
+  // Ajustes 3 (Parte 2): jornada concluída aponta a próxima; "Rever a missão 1" fica como segunda opção.
+  // O depoisDaJornada baixa jornadas.json: começa junto com o resto, em vez de esperar sozinho antes.
+  const depoisP = prox ? null : depoisDaJornada(j);
+  const [negocio, rel, depois] = await Promise.all([j.negocio ? cardNegocio(j.negocio, j.negocio_rotulo) : '', F.relacionados({ guias: j.guias, projetos: j.projetos }), depoisP]);
   const acoesCapa = prox ? `<a class="btn acao" href="${hrefMissao(j, prox)}">${feitas ? `Continuar na missão ${prox.numero}` : 'Começar'}${ic('arrow-right')}</a>`
     : `<a class="btn acao" href="${depois.href}">${esc(depois.rotulo)}${ic('arrow-right')}</a><a class="btn fantasma" href="#/jornada/${j.id}/1">Rever a missão 1</a>`;
-  const [negocio, rel] = await Promise.all([j.negocio ? cardNegocio(j.negocio, j.negocio_rotulo) : '', F.relacionados({ guias: j.guias, projetos: j.projetos })]);
   const extras = [s.has('demo') ? F.bloco('demo', F.demo(j.demo)) : '',
     F.resumo({ faz: j.faz_por_voce, naoFaz: j.nao_faz, precisa: F.precisaDL(j.precisa), testes: j.primeiros_testes }),
     s.has('boas_praticas') ? F.praticas(j.boas_praticas) : '',
@@ -292,12 +293,16 @@ export async function missao(id, n) {
   const ant = ms.find((x) => x.numero === n - 1);
   const seg = ms.find((x) => x.numero === n + 1);
   const comoSaber = c.como_saber || m.resultado;
+  // O estudo baixa engenharia.json (303 KB) e o "depois" baixa jornadas.json: os dois começam agora, juntos,
+  // em vez de um esperar o outro no fim. Antes, o estudo só começava depois que os passos já estavam prontos.
+  const estudoP = m.estudo && !fechado ? estudoDa(m) : Promise.resolve('');
+  const depoisP = seg ? null : depoisDaJornada(j);
   const passos = `<ol class="passos">${(c.passos || []).map((p, k) => `<li class="passo"><span class="passo-n">${k + 1}</span><div class="passo-txt">
       <p>${F.mdl(p.texto)}</p>${p.comando ? F.cmd(p.comando) : ''}${p.prompt ? F.prompt({ texto: p.prompt, rotulo: p.rotulo }) : ''}
       ${F.comoSaber(p.como_saber)}</div></li>`).join('')}</ol>
     ${F.comoSaber(comoSaber, 'No fim desta missão')}
-    ${F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: seg ? { href: hrefMissao(j, seg), rotulo: `Próxima missão: ${seg.numero}`, titulo: `missão ${seg.numero}, ${seg.titulo}` } : await depoisDaJornada(j) })}`;
-  const estudo = m.estudo && !fechado ? await estudoDa(m) : '';
+    ${F.deuCerto({ tipo: 'missao', ref: m.id, titulo: m.titulo, proxima: seg ? { href: hrefMissao(j, seg), rotulo: `Próxima missão: ${seg.numero}`, titulo: `missão ${seg.numero}, ${seg.titulo}` } : await depoisP })}`;
+  const estudo = await estudoP;
   return {
     titulo: `${m.titulo} · ${j.titulo}`,
     html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite(fechado)}

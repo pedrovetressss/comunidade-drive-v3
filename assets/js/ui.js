@@ -7,10 +7,10 @@ export const $ = (sel, el = document) => el.querySelector(sel);
 export const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 export const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
-// Ícone de linha (um só conjunto, traço 1,75)
+// Ícone de linha (Tabler Icons, traço 2)
 export function ic(nome, cls = '') {
   const corpo = ICONES[nome] || ICONES.circle || '';
-  return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${corpo}</svg>`;
+  return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${corpo}</svg>`;
 }
 
 // Caminho de mídia relativo à raiz do site
@@ -26,8 +26,13 @@ export function selo(texto, classe = '') {
     <svg viewBox="0 0 100 100"><defs><path id="${id}" d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"/></defs>${arco('selo-luz')}${arco('selo-tinta')}</svg></span>`;
 }
 
-// Imagem 16:9 com versão de 640 px quando existe
-export function img(p, p640, alt = '', { eager = false, sizes = eager ? '(max-width: 900px) 100vw, 960px' : '(max-width: 900px) 100vw, 800px' } = {}) {
+// Imagem 16:9 com versão de 640 px quando existe.
+// O tamanho do card na grade é ~330 px no computador (conteúdo de 1120 px, 3 colunas) e 100vw no celular;
+// o padrão antigo dizia 800 px, e o navegador escolhia a versão cheia (1200–1600 px) no computador.
+// Com 400 px, o computador sem retina pega a de 640 px (mediana 15 KB contra 34 KB da cheia, na Biblioteca).
+// Celular com tela retina e computador com retina continuam pegando a cheia — só uma versão de 960 px no meio
+// resolveria isso (próximo passo). O tamanho de capa (eager) não muda: a imagem de destaque vale a cheia.
+export function img(p, p640, alt = '', { eager = false, sizes = eager ? '(max-width: 900px) 100vw, 960px' : '(max-width: 900px) 100vw, 400px' } = {}) {
   if (!p) return '';
   const set = p640 && p640 !== p ? ` srcset="${src(p640)} 640w, ${src(p)} 1600w" sizes="${sizes}"` : '';
   return `<img src="${src(p640 || p)}"${set} alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;

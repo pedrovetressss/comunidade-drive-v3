@@ -1,10 +1,15 @@
 // Carrega os JSON de site-v3/data uma vez só (as telas e a landing leem os mesmos arquivos).
 import { raiz } from './marca.js?v=202612100239';
 
+// A versão é a mesma do ?v= dos módulos: quando ela muda (deploy), o endereço do JSON muda e o
+// navegador baixa o novo; enquanto ela não muda, vale o cache HTTP do GitHub Pages (max-age=600 + ETag),
+// então revisitar o app dentro da janela não baixa o JSON de novo — antes, cache:'no-cache' obrigava
+// a revalidar cada JSON no primeiro uso de cada sessão.
+const V = new URL(import.meta.url).searchParams.get('v');
 const cache = new Map();
 export function json(nome) {
   if (!cache.has(nome)) {
-    cache.set(nome, fetch(`${raiz()}data/${nome}.json`, { cache: 'no-cache' }).then((r) => {
+    cache.set(nome, fetch(`${raiz()}data/${nome}.json${V ? `?v=${V}` : ''}`).then((r) => {
       if (!r.ok) throw new Error(`Não consegui carregar ${nome}.json (${r.status}).`);
       return r.json();
     }).catch((e) => { cache.delete(nome); throw e; }));

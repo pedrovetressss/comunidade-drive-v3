@@ -513,6 +513,14 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .carregando { padding: 64px 0; color: var(--texto-3); display: flex; gap: 10px; align-items: center; }
 .giro { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--borda-forte); border-top-color: var(--destaque); animation: gira .8s linear infinite; }
 @keyframes gira { to { transform: rotate(360deg); } }
+/* Esqueleto da troca de aba: entra na hora do toque, sem esperar os dados, para a navegação não parecer parada.
+   São só blocos com a cor de fundo — não baixam nada e não pesam o primeiro paint. */
+.esqueleto { display: grid; gap: 14px; padding-top: 8px; }
+.esq-linha { height: 34px; width: min(420px, 70%); border-radius: 8px; background: var(--superficie-2); animation: esq-pulso 1.2s ease-in-out infinite; }
+.esq-linha:not(.g) { height: 18px; width: min(560px, 90%); }
+.esq-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; margin-top: 14px; }
+.esq-grade i { display: block; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--superficie-2); animation: esq-pulso 1.2s ease-in-out infinite; }
+@keyframes esq-pulso { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 /* ---------- Aviso (toast) e modal ---------- */
 .toasts { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: grid; gap: 8px; max-width: min(380px, calc(100vw - 40px)); }
 .toast { display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 12px; background: var(--superficie-2); border: 1px solid var(--borda-forte); color: var(--texto); box-shadow: var(--sombra); font-size: .9375rem; animation: drive-sobe .3s var(--drive-ease); }

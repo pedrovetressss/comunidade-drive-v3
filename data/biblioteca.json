@@ -1,20 +1,20 @@
 {
- "total": 134,
+ "total": 144,
  "categorias": {
   "Conecte o Claude a outros apps (MCP)": 16,
-  "Programação com IA e Claude Code": 17,
-  "Jarvis e assistentes": 11,
-  "Visual de sites e apps (design system)": 24,
-  "Carrosséis, imagens e vídeos": 21,
+  "Programação com IA e Claude Code": 19,
+  "Jarvis e assistentes": 12,
+  "Visual de sites e apps (design system)": 25,
+  "Carrosséis, imagens e vídeos": 24,
   "Páginas de vendas e marketing": 1,
-  "Automação e workflows": 7,
-  "IA que lembra mais e gasta menos (RAG)": 15,
+  "Automação e workflows": 9,
+  "IA que lembra mais e gasta menos (RAG)": 16,
   "Puxe dados de sites (APIs e scraping)": 10,
   "Jogos": 1,
   "Conteúdo viral e social": 5,
   "Utilidades": 6
  },
- "versao": 3,
+ "versao": 4,
  "titulo": "Biblioteca",
  "linha": "{n} ferramentas grátis que o Claude instala e usa por você.",
  "itens": [
@@ -8153,6 +8153,631 @@
       "tipo": "copiar_prompt"
      },
      "como_saber": "Você recebe o que aproveitar e o primeiro passo."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "openclaw/openclaw",
+   "url": "https://github.com/openclaw/openclaw",
+   "o_que_e": "Um assistente no seu computador que responde no WhatsApp e no Telegram e executa tarefas sozinho, como organizar arquivos e responder mensagens.",
+   "categoria": "Jarvis e assistentes",
+   "categoria_id": 3,
+   "nivel": "Praticante",
+   "linguagem": "TypeScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 395961,
+   "ultima_atualizacao": "2026-12-10",
+   "arquivado": false,
+   "homepage": "https://openclaw.ai",
+   "topics": [
+    "ai",
+    "assistant",
+    "crustacean",
+    "molty",
+    "openclaw",
+    "own-your-data",
+    "personal"
+   ],
+   "como_a_comunidade_usa": "Deixar ele de plantão no WhatsApp respondendo as dúvidas mais comuns dos clientes.",
+   "slug": "openclaw-openclaw",
+   "nome_curto": "Assistente no WhatsApp que trabalha sozinho",
+   "midia": "assets/midia/biblioteca/openclaw-openclaw.webp",
+   "midia_640": "assets/midia/biblioteca/openclaw-openclaw-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/openclaw/openclaw"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://openclaw.ai"
+   },
+   "prompt_primeiro_uso": "Quero usar o openclaw/openclaw (https://github.com/openclaw/openclaw). O que ele é: um assistente no seu computador que responde no WhatsApp e no Telegram e executa tarefas sozinho, como organizar arquivos e responder mensagens. Como a comunidade usa: deixar ele de plantão no WhatsApp respondendo as dúvidas mais comuns dos clientes.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/openclaw/openclaw"
+     },
+     "como_saber": "A página do GitHub abre com o nome da ferramenta no topo."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "O fim do prompt já pede uma tarefa de exemplo. Troque o exemplo por uma tarefa real do seu dia antes de colar.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "anomalyco/opencode",
+   "url": "https://github.com/anomalyco/opencode",
+   "o_que_e": "Um programa de terminal, parecido com o Claude Code, que escreve e corrige código com a IA que você escolher — e é grátis para usar.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Praticante",
+   "linguagem": "TypeScript",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 232208,
+   "ultima_atualizacao": "2026-12-10",
+   "arquivado": false,
+   "homepage": "https://opencode.ai",
+   "topics": [],
+   "como_a_comunidade_usa": "Pedir para ele criar uma página nova do site e revisar o código antes de publicar.",
+   "slug": "anomalyco-opencode",
+   "nome_curto": "Escreva código com a IA que você escolher",
+   "midia": "assets/midia/biblioteca/anomalyco-opencode.webp",
+   "midia_640": "assets/midia/biblioteca/anomalyco-opencode-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/anomalyco/opencode"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://opencode.ai"
+   },
+   "prompt_primeiro_uso": "Quero usar o anomalyco/opencode (https://github.com/anomalyco/opencode). O que ele é: um programa de terminal, parecido com o Claude Code, que escreve e corrige código com a IA que você escolher — e é grátis para usar. Como a comunidade usa: pedir para ele criar uma página nova do site e revisar o código antes de publicar.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/anomalyco/opencode"
+     },
+     "como_saber": "A página do GitHub abre com o nome da ferramenta no topo."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "O fim do prompt já pede uma tarefa de exemplo. Troque o exemplo por uma tarefa real do seu dia antes de colar.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "ComposioHQ/awesome-claude-skills",
+   "url": "https://github.com/ComposioHQ/awesome-claude-skills",
+   "o_que_e": "Uma coleção de habilidades prontas para o Claude Code: planilhas, PDFs, apresentações e muito mais, instaladas com um comando.",
+   "categoria": "Programação com IA e Claude Code",
+   "categoria_id": 2,
+   "nivel": "Aprendiz",
+   "linguagem": "Python",
+   "licenca": "Não identificada",
+   "uso_comercial": "verificar",
+   "estrelas": 81366,
+   "ultima_atualizacao": "2026-12-10",
+   "arquivado": false,
+   "homepage": "",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "antigravity",
+    "automation",
+    "claude",
+    "claude-code",
+    "codex",
+    "composio",
+    "cursor",
+    "developer-tools"
+   ],
+   "como_a_comunidade_usa": "Instalar a habilidade de planilha e pedir ao Claude para montar o controle de vendas do mês.",
+   "slug": "composiohq-awesome-claude-skills",
+   "nome_curto": "Habilidades prontas para o Claude Code",
+   "midia": "assets/midia/biblioteca/composiohq-awesome-claude-skills.webp",
+   "midia_640": "assets/midia/biblioteca/composiohq-awesome-claude-skills-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/ComposioHQ/awesome-claude-skills"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Quero usar o ComposioHQ/awesome-claude-skills (https://github.com/ComposioHQ/awesome-claude-skills). O que ele é: uma coleção de habilidades prontas para o Claude Code: planilhas, PDFs, apresentações e muito mais, instaladas com um comando. Como a comunidade usa: instalar a habilidade de planilha e pedir ao Claude para montar o controle de vendas do mês.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/ComposioHQ/awesome-claude-skills"
+     },
+     "como_saber": "A página do GitHub abre com o nome da ferramenta no topo."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "O fim do prompt já pede uma tarefa de exemplo. Troque o exemplo por uma tarefa real do seu dia antes de colar.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "langflow-ai/langflow",
+   "url": "https://github.com/langflow-ai/langflow",
+   "o_que_e": "Monte fluxos de IA arrastando blocos na tela, sem escrever código: o pedido entra, a IA responde e o resultado sai pronto.",
+   "categoria": "Automação e workflows",
+   "categoria_id": 7,
+   "nivel": "Praticante",
+   "linguagem": "Python",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 157199,
+   "ultima_atualizacao": "2026-12-10",
+   "arquivado": false,
+   "homepage": "http://www.langflow.org",
+   "topics": [
+    "agents",
+    "chatgpt",
+    "generative-ai",
+    "large-language-models",
+    "multiagent",
+    "react-flow"
+   ],
+   "como_a_comunidade_usa": "Criar um fluxo que lê os e-mails do dia e resume tudo numa mensagem só.",
+   "slug": "langflow-ai-langflow",
+   "nome_curto": "Monte fluxos de IA arrastando blocos",
+   "midia": "assets/midia/biblioteca/langflow-ai-langflow.webp",
+   "midia_640": "assets/midia/biblioteca/langflow-ai-langflow-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/langflow-ai/langflow"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "http://www.langflow.org"
+   },
+   "prompt_primeiro_uso": "Quero usar o langflow-ai/langflow (https://github.com/langflow-ai/langflow). O que ele é: monte fluxos de IA arrastando blocos na tela, sem escrever código: o pedido entra, a IA responde e o resultado sai pronto. Como a comunidade usa: criar um fluxo que lê os e-mails do dia e resume tudo numa mensagem só.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/langflow-ai/langflow"
+     },
+     "como_saber": "A página do GitHub abre com o nome da ferramenta no topo."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "O fim do prompt já pede uma tarefa de exemplo. Troque o exemplo por uma tarefa real do seu dia antes de colar.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "langgenius/dify",
+   "url": "https://github.com/langgenius/dify",
+   "o_que_e": "Crie assistentes e fluxos de IA com blocos visuais, sem código, e publique como app ou no site. A licença dele é a Dify Open Source License, baseada na Apache 2.0 com condições próprias — confira antes de usar num projeto comercial.",
+   "categoria": "Automação e workflows",
+   "categoria_id": 7,
+   "nivel": "Praticante",
+   "linguagem": "Python",
+   "licenca": "Dify Open Source License",
+   "uso_comercial": "verificar",
+   "estrelas": 162776,
+   "ultima_atualizacao": "2026-12-10",
+   "arquivado": false,
+   "homepage": "https://dify.ai",
+   "topics": [
+    "agent",
+    "agentic-ai",
+    "agentic-framework",
+    "agentic-workflow",
+    "ai",
+    "automation",
+    "claude",
+    "deepseek",
+    "genai",
+    "gpt"
+   ],
+   "como_a_comunidade_usa": "Montar um assistente que responde dúvidas dos alunos com base nas aulas da comunidade.",
+   "slug": "langgenius-dify",
+   "nome_curto": "Crie assistentes de IA sem escrever código",
+   "midia": "assets/midia/biblioteca/langgenius-dify.webp",
+   "midia_640": "assets/midia/biblioteca/langgenius-dify-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/langgenius/dify"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://dify.ai"
+   },
+   "prompt_primeiro_uso": "Quero usar o langgenius/dify (https://github.com/langgenius/dify). O que ele é: crie assistentes e fluxos de IA com blocos visuais, sem código, e publique como app ou no site. A licença dele é a Dify Open Source License, baseada na Apache 2.0 com condições próprias — confira antes de usar num projeto comercial. Como a comunidade usa: montar um assistente que responde dúvidas dos alunos com base nas aulas da comunidade.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/langgenius/dify"
+     },
+     "como_saber": "A página do GitHub abre com o nome da ferramenta no topo."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "O fim do prompt já pede uma tarefa de exemplo. Troque o exemplo por uma tarefa real do seu dia antes de colar.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "Nutlope/hallmark",
+   "url": "https://github.com/Nutlope/hallmark",
+   "o_que_e": "Peça um site em palavras simples e receba um visual bonito e moderno, com animações, pronto para ajustar.",
+   "categoria": "Visual de sites e apps (design system)",
+   "categoria_id": 4,
+   "nivel": "Aprendiz",
+   "linguagem": "CSS",
+   "licenca": "MIT",
+   "uso_comercial": "sim",
+   "estrelas": 69143,
+   "ultima_atualizacao": "2026-12-10",
+   "arquivado": false,
+   "homepage": "https://www.usehallmark.com/",
+   "topics": [],
+   "como_a_comunidade_usa": "Gerar a primeira versão da página de vendas e pedir os ajustes de texto e cor.",
+   "slug": "nutlope-hallmark",
+   "nome_curto": "Peça um site e receba o visual pronto",
+   "midia": "assets/midia/biblioteca/nutlope-hallmark.webp",
+   "midia_640": "assets/midia/biblioteca/nutlope-hallmark-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/Nutlope/hallmark"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://www.usehallmark.com/"
+   },
+   "prompt_primeiro_uso": "Quero usar o Nutlope/hallmark (https://github.com/Nutlope/hallmark). O que ele é: peça um site em palavras simples e receba um visual bonito e moderno, com animações, pronto para ajustar. Como a comunidade usa: gerar a primeira versão da página de vendas e pedir os ajustes de texto e cor.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/Nutlope/hallmark"
+     },
+     "como_saber": "A página do GitHub abre com o nome da ferramenta no topo."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "O fim do prompt já pede uma tarefa de exemplo. Troque o exemplo por uma tarefa real do seu dia antes de colar.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "Comfy-Org/ComfyUI",
+   "url": "https://github.com/Comfy-Org/ComfyUI",
+   "o_que_e": "Crie imagens e vídeos com IA ligando blocos num quadro visual: cada bloco faz uma parte, como gerar, ampliar ou animar.",
+   "categoria": "Carrosséis, imagens e vídeos",
+   "categoria_id": 5,
+   "nivel": "Profissional",
+   "linguagem": "Python",
+   "licenca": "GPL-3.0",
+   "uso_comercial": "verificar",
+   "estrelas": 150759,
+   "ultima_atualizacao": "2026-12-10",
+   "arquivado": false,
+   "homepage": "https://www.comfy.org/",
+   "topics": [
+    "ai",
+    "comfy",
+    "comfyui",
+    "python",
+    "pytorch",
+    "stable-diffusion"
+   ],
+   "como_a_comunidade_usa": "Montar um fluxo que gera a imagem do carrossel no estilo da marca, sempre igual.",
+   "slug": "comfy-org-comfyui",
+   "nome_curto": "Crie imagens e vídeos ligando blocos",
+   "midia": "assets/midia/biblioteca/comfy-org-comfyui.webp",
+   "midia_640": "assets/midia/biblioteca/comfy-org-comfyui-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/Comfy-Org/ComfyUI"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://www.comfy.org/"
+   },
+   "prompt_primeiro_uso": "Quero usar o Comfy-Org/ComfyUI (https://github.com/Comfy-Org/ComfyUI). O que ele é: crie imagens e vídeos com IA ligando blocos num quadro visual: cada bloco faz uma parte, como gerar, ampliar ou animar. Como a comunidade usa: montar um fluxo que gera a imagem do carrossel no estilo da marca, sempre igual.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/Comfy-Org/ComfyUI"
+     },
+     "como_saber": "A página do GitHub abre com o nome da ferramenta no topo."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "O fim do prompt já pede uma tarefa de exemplo. Troque o exemplo por uma tarefa real do seu dia antes de colar.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "ATH-MaaS/Pixelle-Video",
+   "url": "https://github.com/ATH-MaaS/Pixelle-Video",
+   "o_que_e": "Transforme texto ou imagem em vídeo com IA, grátis e no seu computador. O README dele está em chinês — o Claude traduz na hora de instalar.",
+   "categoria": "Carrosséis, imagens e vídeos",
+   "categoria_id": 5,
+   "nivel": "Praticante",
+   "linguagem": "Python",
+   "licenca": "Apache-2.0",
+   "uso_comercial": "sim",
+   "estrelas": 30843,
+   "ultima_atualizacao": "2026-12-10",
+   "arquivado": false,
+   "homepage": "https://aidc-ai.github.io/Pixelle-Video/zh",
+   "topics": [
+    "aigc",
+    "comfyui",
+    "image-generation",
+    "tts",
+    "video-generation"
+   ],
+   "como_a_comunidade_usa": "Gerar um vídeo curto do produto a partir de uma foto para postar no Instagram.",
+   "slug": "ath-maas-pixelle-video",
+   "nome_curto": "Transforme texto ou foto em vídeo com IA",
+   "midia": "assets/midia/biblioteca/ath-maas-pixelle-video.webp",
+   "midia_640": "assets/midia/biblioteca/ath-maas-pixelle-video-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/ATH-MaaS/Pixelle-Video"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://aidc-ai.github.io/Pixelle-Video/zh"
+   },
+   "prompt_primeiro_uso": "Quero usar o ATH-MaaS/Pixelle-Video (https://github.com/ATH-MaaS/Pixelle-Video). O que ele é: transforme texto ou imagem em vídeo com IA, grátis e no seu computador. O README dele está em chinês — o Claude traduz na hora de instalar. Como a comunidade usa: gerar um vídeo curto do produto a partir de uma foto para postar no Instagram.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/ATH-MaaS/Pixelle-Video"
+     },
+     "como_saber": "A página do GitHub abre com o nome da ferramenta no topo."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "O fim do prompt já pede uma tarefa de exemplo. Troque o exemplo por uma tarefa real do seu dia antes de colar.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "hexgrad/kokoro",
+   "url": "https://github.com/hexgrad/kokoro",
+   "o_que_e": "Transforme texto em voz com som natural, grátis e sem depender de serviço pago — ótimo para narrar vídeos e carrosséis.",
+   "categoria": "Carrosséis, imagens e vídeos",
+   "categoria_id": 5,
+   "nivel": "Aprendiz",
+   "linguagem": "JavaScript",
+   "licenca": "Apache-2.0",
+   "uso_comercial": "sim",
+   "estrelas": 10723,
+   "ultima_atualizacao": "2026-12-10",
+   "arquivado": false,
+   "homepage": "",
+   "topics": [],
+   "como_a_comunidade_usa": "Narrar o vídeo da aula com uma voz natural, sem gravar nada.",
+   "slug": "hexgrad-kokoro",
+   "nome_curto": "Texto em voz natural, grátis",
+   "midia": "assets/midia/biblioteca/hexgrad-kokoro.webp",
+   "midia_640": "assets/midia/biblioteca/hexgrad-kokoro-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/hexgrad/kokoro"
+   },
+   "acao_2": null,
+   "prompt_primeiro_uso": "Quero usar o hexgrad/kokoro (https://github.com/hexgrad/kokoro). O que ele é: transforme texto em voz com som natural, grátis e sem depender de serviço pago — ótimo para narrar vídeos e carrosséis. Como a comunidade usa: narrar o vídeo da aula com uma voz natural, sem gravar nada.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/hexgrad/kokoro"
+     },
+     "como_saber": "A página do GitHub abre com o nome da ferramenta no topo."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "O fim do prompt já pede uma tarefa de exemplo. Troque o exemplo por uma tarefa real do seu dia antes de colar.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
+    }
+   ]
+  },
+  {
+   "tipo": "repositorio",
+   "nome": "mem0ai/mem0",
+   "url": "https://github.com/mem0ai/mem0",
+   "o_que_e": "Dê memória ao seu assistente: ele lembra o que você já disse e usa isso nas próximas respostas, sem gastar fichas à toa.",
+   "categoria": "IA que lembra mais e gasta menos (RAG)",
+   "categoria_id": 8,
+   "nivel": "Profissional",
+   "linguagem": "Python",
+   "licenca": "Apache-2.0",
+   "uso_comercial": "sim",
+   "estrelas": 70296,
+   "ultima_atualizacao": "2026-12-10",
+   "arquivado": false,
+   "homepage": "https://mem0.ai",
+   "topics": [
+    "agentic-memory",
+    "agentic-memory-system",
+    "agents",
+    "ai",
+    "ai-agents",
+    "chatgpt",
+    "genai",
+    "llm",
+    "long-term-memory",
+    "memory"
+   ],
+   "como_a_comunidade_usa": "Fazer o assistente lembrar as preferências de cada cliente e responder já sabendo o contexto.",
+   "slug": "mem0ai-mem0",
+   "nome_curto": "Dê memória ao seu assistente de IA",
+   "midia": "assets/midia/biblioteca/mem0ai-mem0.webp",
+   "midia_640": "assets/midia/biblioteca/mem0ai-mem0-640.webp",
+   "acao": {
+    "rotulo": "Abrir no GitHub",
+    "url": "https://github.com/mem0ai/mem0"
+   },
+   "acao_2": {
+    "rotulo": "Abrir o site",
+    "url": "https://mem0.ai"
+   },
+   "prompt_primeiro_uso": "Quero usar o mem0ai/mem0 (https://github.com/mem0ai/mem0). O que ele é: dê memória ao seu assistente: ele lembra o que você já disse e usa isso nas próximas respostas, sem gastar fichas à toa. Como a comunidade usa: fazer o assistente lembrar as preferências de cada cliente e responder já sabendo o contexto.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
+   "passos": [
+    {
+     "n": 1,
+     "titulo": "Abra o repositório",
+     "acao": {
+      "tipo": "link",
+      "url": "https://github.com/mem0ai/mem0"
+     },
+     "como_saber": "A página do GitHub abre com o nome da ferramenta no topo."
+    },
+    {
+     "n": 2,
+     "titulo": "Cole o prompt no Claude Code",
+     "acao": {
+      "tipo": "copiar_prompt"
+     },
+     "como_saber": "Ele resume a ferramenta, lista o que você precisa e começa a instalação passo a passo."
+    },
+    {
+     "n": 3,
+     "titulo": "Faça o primeiro uso de verdade",
+     "acao": null,
+     "texto": "O fim do prompt já pede uma tarefa de exemplo. Troque o exemplo por uma tarefa real do seu dia antes de colar.",
+     "como_saber": "O agente termina a tarefa e mostra o resultado, sem você mexer no meio."
     }
    ]
   }

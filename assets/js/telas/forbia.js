@@ -138,14 +138,31 @@ export function montarIndice(raizEl) {
 
 // ---------- Trava do Free (parte 3.1) ----------
 // Conteúdos gratuitos abrem sem limite diário; o servidor continua conferindo os conteúdos Pro.
+// Vereditos negados pelo servidor (conteúdo Pro no catálogo, mesmo com a flag do cliente dizendo
+// grátis): guardados aqui para a remontagem fechar sem perguntar de novo — sem isso, o redesenho
+// dispararia outro RPC e voltaria a abrir.
+const negadoPro = new Set();
 export async function abrirDireto(tipo, ref, { pro = false } = {}) {
   if (C.pro()) return '';
   if (pro) { bateuLimite(tipo, ref); return 'pro'; }
   if (tipo === 'missao' || C.feito(tipo, ref)) return '';
-  try {
-    const r = await C.abrir(tipo, ref);
-    if (r && !r.permitido && r.motivo === 'pro') { bateuLimite(tipo, ref); return 'pro'; }
-  } catch { /* sem rede: abre; o conteúdo já está na tela */ }
+  const chave = `${tipo}:${ref}`;
+  if (negadoPro.has(chave)) return 'pro';
+  const hash = location.hash;
+  // Conteúdo grátis: o servidor não trava a abertura (registrar_acesso_v3 só registra o acesso do dia;
+  // o limite diário não se aplica a conteúdo grátis — ver supabase/final-sinais.sql). O registro roda em
+  // segundo plano, depois que a página já apareceu: antes, a página esperava 2 RPCs em série
+  // (registrar_acesso_v3 e acessos_hoje_v3, dentro de C.abrir) antes de mostrar qualquer coisa.
+  // Se o servidor negar (motivo 'pro'), o veredito fica guardado e a tela é redesenhada: na remontagem
+  // abrirDireto devolve 'pro' do cache e os chamadores montam fechado (F.porta('pro'), sem passos nem
+  // prompt — conteudos.js e jornada.js). Só redesenha se a pessoa ainda estiver neste conteúdo.
+  C.abrir(tipo, ref).then((r) => {
+    if (!r || r.permitido) return;
+    bateuLimite(tipo, ref);
+    if (r.motivo !== 'pro') return;
+    negadoPro.add(chave);
+    if (location.hash === hash) render();
+  }).catch(() => { /* sem rede: abre; o conteúdo já está na tela */ });
   return '';
 }
 // Só explica um bloqueio real; não exibe aviso preventivo de acesso diário.

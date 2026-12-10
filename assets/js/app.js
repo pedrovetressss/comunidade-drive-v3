@@ -270,12 +270,12 @@ export async function render() {
   if (telaAtual && telaAtual !== hash) rolagem.set(telaAtual, window.scrollY);
   const voltando = hash === telaAnterior;
   main.setAttribute('aria-busy', 'true');
-  // a tela anterior fica até a nova ficar pronta; "Carregando" só aparece se demorar (sem o piscar entre telas)
-  const giro = setTimeout(() => { if (id === renderId) main.innerHTML = '<div class="carregando" role="status"><span class="giro"></span>Carregando</div>'; }, 300);
+  // Resposta imediata ao toque: o esqueleto entra na hora, sem esperar os dados. Antes, a tela antiga
+  // ficava parada por 300 ms (e depois até a nova ficar pronta), e o toque parecia não ter funcionado.
+  main.innerHTML = '<div class="esqueleto" role="status" aria-label="Carregando"><span class="esq-linha g"></span><span class="esq-linha"></span><div class="esq-grade"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>';
   const rota = ROTAS.find(([re]) => re.test(hash));
   try {
     const t = rota ? await rota[1](...hash.match(rota[0]).slice(1)) : { html: naoAchou() };
-    clearTimeout(giro);
     if (id !== renderId) return;
     main.removeAttribute('aria-busy');
     // null = redirecionou (o hash mudou) ou o item não existe (ex.: missão 4 de uma jornada de 3): sem isso ficava "Carregando"
@@ -286,14 +286,15 @@ export async function render() {
     main.innerHTML = subnavMovel(hash) + t.html + (/^#\/(perfil|voce)\b/.test(hash) ? rodape() : '');
     // a tela nova entra com um fade curto (sem o corte seco entre telas)
     main.classList.remove('entrando'); void main.offsetWidth; main.classList.add('entrando');
-    adiantar();
     document.title = `${t.titulo ? `${t.titulo} · ` : ''}${MARCA.nome}`;
     window.scrollTo(0, 0);
     if (t.montar) await t.montar(main);
+    // Só depois que a aba atual terminou de montar: o pré-carregamento em segundo plano não disputa
+    // rede nem CPU com a tela que a pessoa está abrindo.
+    adiantar();
     if (voltando && rolagem.get(hash)) window.scrollTo(0, rolagem.get(hash));
     main.focus({ preventScroll: true });
   } catch (erro) {
-    clearTimeout(giro);
     console.error(erro);
     if (id !== renderId) return;
     main.removeAttribute('aria-busy');
@@ -325,17 +326,20 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 document.addEventListener('pointerdown', marcarAtividade, { passive: true });
 
 // ---------- Adiantar: com a pessoa dentro e o navegador ocioso, baixa as telas e os dados do menu em segundo plano,
-// para o primeiro clique em cada tela abrir na hora (sem a fila código → estilo → dados) ----------
+// para o primeiro clique em cada tela abrir na hora (sem a fila código → estilo → dados). Só começa depois que
+// a aba atual terminou de montar (o render chama adiantar() no fim), um item por vez e só quando ocioso —
+// e os 2 JSONs pesados (jornadas, biblioteca) vão por último, para não disputarem a rede com a aba atual. ----------
 let adiantado = false;
 function adiantar() {
   if (adiantado || !C.logado()) return;
   adiantado = true;
   const V = new URL(import.meta.url).searchParams.get('v');
   const ocioso = window.requestIdleCallback || ((f) => setTimeout(f, 1200));
-  const fila = [() => D.jornadas(), () => D.temporadas(), () => D.projetos(), () => D.negocios(), () => D.aprenda(), () => D.conquistas(), () => D.biblioteca(), () => D.niveis(),
-    ...['inicio', 'jornada', 'temporada', 'conteudos', 'negocios', 'aprenda', 'conquistas', 'ia', 'salvos', 'nivel', 'perfil', 'planos'].map((n) => () => import(`./telas/${n}.js?v=${V}`))];
-  const proximo = () => { const f = fila.shift(); if (!f) return; Promise.resolve().then(f).catch(() => {}).finally(() => ocioso(proximo, { timeout: 3000 })); };
-  ocioso(proximo, { timeout: 3000 });
+  const fila = [() => D.temporadas(), () => D.projetos(), () => D.negocios(), () => D.aprenda(), () => D.conquistas(), () => D.niveis(),
+    ...['inicio', 'jornada', 'temporada', 'conteudos', 'negocios', 'aprenda', 'conquistas', 'ia', 'salvos', 'nivel', 'perfil', 'planos'].map((n) => () => import(`./telas/${n}.js?v=${V}`)),
+    () => D.jornadas(), () => D.biblioteca()];
+  const proximo = () => { const f = fila.shift(); if (!f) return; Promise.resolve().then(f).catch(() => {}).finally(() => ocioso(proximo, { timeout: 8000 })); };
+  ocioso(proximo, { timeout: 8000 });
 }
 
 // ---------- Início ----------
