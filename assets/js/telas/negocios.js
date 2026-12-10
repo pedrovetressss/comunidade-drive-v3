@@ -1,8 +1,8 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, $$ } from '../ui.js?v=202612101838';
-import * as D from '../dados.js?v=202612101838';
-import * as F from './forbia.js?v=202612101838';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612101838';
+import { esc, ic, img, v640, $$ } from '../ui.js?v=202612101955';
+import * as D from '../dados.js?v=202612101955';
+import * as F from './forbia.js?v=202612101955';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612101955';
 
 export async function lista() {
   const r = await D.negocios();
