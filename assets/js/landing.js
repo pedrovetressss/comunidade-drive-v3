@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA, logoImg } from './marca.js?v=202612092157';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612092157';
-import * as D from './dados.js?v=202612092157';
+import { MARCA, logoImg } from './marca.js?v=202612092210';
+import { esc, ic, img, v640, src, $ } from './ui.js?v=202612092210';
+import * as D from './dados.js?v=202612092210';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)

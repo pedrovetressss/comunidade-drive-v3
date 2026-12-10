@@ -1,9 +1,9 @@
 // Login, cadastro, esqueci a senha e criar nova senha. Padrão Discord (item 1 do pedido):
 // a arte de fundo em tela cheia, escura e calma, e um card neutro por cima. Sem enfeite além disso.
-import { MARCA, raiz, logoImg } from '../marca.js?v=202612092157';
-import { esc, ic, $ } from '../ui.js?v=202612092157';
-import * as C from '../conta.js?v=202612092157';
-import { cssDaTela } from '../ui.js?v=202612092157';
+import { MARCA, raiz, logoImg } from '../marca.js?v=202612092210';
+import { esc, ic, $ } from '../ui.js?v=202612092210';
+import * as C from '../conta.js?v=202612092210';
+import { cssDaTela } from '../ui.js?v=202612092210';
 await cssDaTela(import.meta.url);
 
 const fundo = () => `<style>

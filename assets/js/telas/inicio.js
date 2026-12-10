@@ -1,12 +1,12 @@
 // Início: a pergunta do dia, os 4 cards da planta 1.4 (JARVIS, página de vendas,
 // carrosséis automáticos e vídeo), a missão do dia (com a sequência) e o insight do dia.
 // Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612092157';
-import * as C from '../conta.js?v=202612092157';
-import * as D from '../dados.js?v=202612092157';
-import * as F from './forbia.js?v=202612092157';
-import { doDia } from './aprenda.js?v=202612092157';
-import { cssDaTela } from '../ui.js?v=202612092157';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612092210';
+import * as C from '../conta.js?v=202612092210';
+import * as D from '../dados.js?v=202612092210';
+import * as F from './forbia.js?v=202612092210';
+import { doDia } from './aprenda.js?v=202612092210';
+import { cssDaTela } from '../ui.js?v=202612092210';
 await cssDaTela(import.meta.url);
 
 // Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência
@@ -44,7 +44,7 @@ export async function inicio() {
   const card = (k, i) => `<a class="ini-b-card k-${k.id}${i ? '' : ' destaque'}" href="${k.href}">
         ${k.capa ? `<span class="ini-b-capa">${img(k.capa, k.capa640 || null, '')}</span>` : ''}
         <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
-        <span class="ini-b-pe"><span class="btn acao${i ? ' pequeno' : ''}">${esc(k.cta)} ${ic('arrow-right', 'p')}</span><small>Abre: ${esc(k.abre)}</small></span></span></a>`;
+        <span class="ini-b-pe"><span class="btn acao${i ? ' pequeno' : ''}">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span></a>`;
   const grade = `<div class="ini-b">${cartoes.map(card).join('')}</div>`
 ;
   return {
