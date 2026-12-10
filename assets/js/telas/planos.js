@@ -4,7 +4,7 @@ import { MARCA } from '../marca.js?v=202612101445';
 import { esc, ic, img, toast } from '../ui.js?v=202612101445';
 import * as C from '../conta.js?v=202612101445';
 import * as D from '../dados.js?v=202612101445';
-import { render } from '../app.js?v=202612101445';
+import { render, marcarTopoSujo } from '../app.js?v=202612101445';
 import { evento, enviar } from '../uso.js?v=202612101445';
 
 // Pacote com todos os prompts (Pro): montado no navegador, a partir dos mesmos dados das telas
@@ -90,7 +90,7 @@ export async function bemVindoPro() {
       espera = setInterval(async () => {
         if (location.hash !== '#/bem-vindo-pro') { clearInterval(espera); espera = null; return; }
         try { await C.recarregar(); } catch { /* tenta de novo no próximo ciclo */ }
-        if (C.pro()) { clearInterval(espera); espera = null; render(); return; }
+        if (C.pro()) { clearInterval(espera); espera = null; marcarTopoSujo(); render(); return; }
         if (Date.now() - inicio > 10 * 60 * 1000) { const d = document.getElementById('bv-demora'); if (d) d.hidden = false; }
       }, 5000);
     },

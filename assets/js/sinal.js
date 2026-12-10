@@ -142,7 +142,9 @@ function abrirCartao(s, cfg, L, prox, barra) {
         const r = await C.resgatarSinal(o.id, s.variante);
         fechar();
         toast(preencher(cfg.oferta.resgatado, { quando: quando(r.pro_ate) }), 'key-round', 6000);
-        (await import('./app.js?v=202612101445')).render();
+        const App = await import('./app.js?v=202612101445');
+        App.marcarTopoSujo();
+        App.render();
       } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }
     }
   }, { capture: true }); // antes do clique do modal, para a ação ficar marcada antes de o cartão sumir

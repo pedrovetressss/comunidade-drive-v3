@@ -185,7 +185,7 @@ function atualizarShell(hash) {
   $('#btn-planos').hidden = sec === 'planos' || sec === 'bem-vindo-pro' || (C.pro() && !C.proTemporario());
 }
 document.addEventListener('change', (e) => {
-  if (e.target.matches('[data-ver-como]')) { C.verComo(Number(e.target.value) || null); render(); }
+  if (e.target.matches('[data-ver-como]')) { C.verComo(Number(e.target.value) || null); marcarTopoSujo(); render(); }
 });
 
 export const atualizarSaldo = () => { if ($('#saldo-lat')) { $('#saldo-lat').innerHTML = saldoHTML(); $('#saldo-mov').innerHTML = saldoHTML(); atualizarTopo().catch(() => {}); } };

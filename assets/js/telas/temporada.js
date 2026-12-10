@@ -5,7 +5,7 @@ import { esc, ic, img, toast } from '../ui.js?v=202612101445';
 import * as C from '../conta.js?v=202612101445';
 import * as D from '../dados.js?v=202612101445';
 import * as F from './forbia.js?v=202612101445';
-import { render } from '../app.js?v=202612101445';
+import { render, marcarTopoSujo } from '../app.js?v=202612101445';
 import { cssDaTela } from '../ui.js?v=202612101445';
 await cssDaTela(import.meta.url);
 
@@ -127,6 +127,7 @@ document.addEventListener('click', async (e) => {
   try {
     const r = await C.resgatarPremio(premio);
     toast(`3 dias de Pro ligados, até ${new Date(r.pro_ate).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}. Tudo aberto.`, 'sparkles');
+    marcarTopoSujo();
     render();
   } catch (erro) { toast(esc(erro.message), 'triangle-alert'); b.disabled = false; }
 });
