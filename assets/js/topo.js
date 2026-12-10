@@ -28,9 +28,17 @@ const quando = (d) => {
 };
 
 // ---------- Lista de notificações ----------
+// Tudo que o sino precisa é independente (nível, medalhas, próximo passo, novidades): busca em paralelo.
+// Antes era em série — linhaNivel, depois conquistas, depois proximaMissao (que baixa jornadas.json), depois
+// novidades — e isso rodava a cada troca de aba, porque o render chama atualizarTopo() sempre.
 async function gerar() {
   const p = prefs();
-  const L = await linhaNivel();
+  const [L, conq, prox, nov] = await Promise.all([
+    linhaNivel(),
+    p.nivel ? D.conquistas() : null,
+    (p.passo || p.sequencia) ? proximaMissao() : null,
+    p.novidades ? D.json('novidades').catch(() => null) : null,
+  ]);
   const out = [];
   if (p.nivel) {
     if (C.nivelReal() > 1) {
@@ -40,7 +48,6 @@ async function gerar() {
     if (L.prox && L.faltam === 1) {
       out.push({ id: `quase-${L.prox.n}-${L.total}`, tipo: 'nivel', icone: 'flag', titulo: `Falta 1 missão para ${L.prox.nome}`, texto: 'Conclua mais uma missão e suba de nível.', href: '#/nivel' });
     }
-    const conq = await D.conquistas();
     const todas = conq.grupos.flatMap((g) => g.badges);
     const limite = Date.now() - 30 * 86400000;
     for (const [id, em] of C.E.badges) {
@@ -48,7 +55,6 @@ async function gerar() {
       if (b && new Date(em).getTime() >= limite) out.push({ id: `badge-${id}`, tipo: 'nivel', icone: b.icone || 'trophy', titulo: `Medalha nova: ${b.nome}`, texto: b.descricao, href: '#/conquistas', data: em });
     }
   }
-  const prox = p.passo || p.sequencia ? await proximaMissao() : null;
   if (p.sequencia) {
     const s = C.sequencia();
     const ultimo = C.E.perfil?.ultimo_dia_streak;
@@ -60,10 +66,7 @@ async function gerar() {
     out.push({ id: `passo-${prox.missao.id}`, tipo: 'passo', icone: 'footprints', titulo: `Seu próximo passo: ${prox.titulo}`, texto: `${prox.jornada.titulo} · missão ${prox.missao.numero}`, href: prox.href });
   }
   if (p.novidades) {
-    try {
-      const nov = await D.json('novidades');
-      for (const x of nov.itens || []) out.push({ id: `nov-${x.id}`, tipo: 'novidades', icone: 'star', titulo: x.titulo, texto: x.texto, href: x.href || '#/inicio', data: x.data });
-    } catch { /* sem o arquivo de novidades, segue sem elas */ }
+    for (const x of nov?.itens || []) out.push({ id: `nov-${x.id}`, tipo: 'novidades', icone: 'star', titulo: x.titulo, texto: x.texto, href: x.href || '#/inicio', data: x.data });
   }
   const l = lidas();
   out.forEach((x) => { x.lida = l.has(x.id); });

@@ -207,7 +207,7 @@ const ESTILOS_LP_UI = {
   vasari: 'Portfólio retrô em preto, etiquetas de arquivo e tipografia inspirada em VHS.',
   matrix: 'Fundo escuro com detalhes verdes e caracteres em movimento, mantendo texto e botões legíveis.',
   'cinematic-3d': 'Hero cinematográfico com camadas e profundidade 3D sutil, sem depender de modelo externo.',
-  'follow-mouse': 'O cursor avança e volta um vídeo curto; sem envio, a busca tenta achar um vídeo do assunto no banco conectado.',
+  'follow-mouse': 'O cursor avança e volta um vídeo curto enviado por você; sem o vídeo, este estilo não gera.',
   tunnel: 'Cards em perspectiva de túnel 3D, com navegação e conteúdo da página preservados.',
   xray: 'Uma lanterna revela outra imagem alinhada do mesmo objeto; escolha duas imagens da mesma série no banco ou envie o par.',
   axon: 'Pontos e partículas orbitam a marca e o destaque principal, sem cobrir o conteúdo.',
@@ -220,7 +220,7 @@ const ESTILOS_LP_UI = {
 };
 const ESTILOS_PRO_LP = new Set(['follow-mouse', 'parallax', 'xray']);
 const DICAS_MIDIA_LP = {
-  'follow-mouse': `<p><b>Para buscar no banco:</b> descreva o personagem, para onde ele se move e onde deve sobrar espaço. Ex.: “robô azul vira o rosto da esquerda para a direita; fica à direita, com fundo simples e espaço vazio à esquerda”.</p><p><b>Para criar no ChatGPT:</b> peça uma imagem horizontal 16:9 com esse enquadramento. Depois, use-a como referência para um vídeo curto, sem áudio, em que o personagem vira da esquerda para a direita. O pôster é tirado automaticamente do primeiro quadro do vídeo enviado.</p>`,
+  'follow-mouse': `<p><b>Envie o vídeo:</b> este estilo só gera com um vídeo MP4 ou WebM enviado por você — o banco não devolve vídeo compatível. Descreva no briefing o personagem, para onde ele se move e onde deve sobrar espaço. Ex.: “robô azul vira o rosto da esquerda para a direita; fica à direita, com fundo simples e espaço vazio à esquerda”.</p><p><b>Para criar no ChatGPT:</b> peça uma imagem horizontal 16:9 com esse enquadramento. Depois, use-a como referência para um vídeo curto, sem áudio, em que o personagem vira da esquerda para a direita. O pôster é tirado automaticamente do primeiro quadro do vídeo enviado.</p>`,
   parallax: `<p><b>Para buscar no banco:</b> escreva no briefing a paisagem e o que deve ficar ao fundo, no meio e na frente. Ex.: “montanhas ao fundo, colina no meio e trilheiro no primeiro plano”. Depois, use <b>Buscar conjunto no banco</b> e escolha as três camadas da mesma série.</p><p><b>Se criar no ChatGPT:</b> peça três PNGs separados, com a mesma câmera, luz e enquadramento: fundo completo, camada do meio isolada e primeiro plano isolado.</p>`,
   xray: `<p><b>Para buscar no banco:</b> escreva no briefing o objeto e o que a lanterna deve revelar. Ex.: “câmera fotográfica preta; por dentro, lentes e engrenagens”. Depois, use <b>Buscar conjunto no banco</b> e confira as duas imagens da mesma série.</p><p><b>Se criar no ChatGPT:</b> peça primeiro a imagem base. Depois, edite essa mesma imagem: “mantenha o enquadramento, a posição, o tamanho e a luz; altere somente o interior para mostrar [o que quer revelar]”.</p>`,
 };
@@ -536,17 +536,17 @@ function midiaHTML(qual = 'pagina', estilo = '') {
         <div class="ia-midia-linha">${(m.imagens || []).map((u, i) => `<span class="ia-midia-foto"><img src="${u}" alt="Foto ${i + 1}"><button class="btn pequeno fantasma" type="button" data-tirar="${i}" aria-label="Tirar a foto ${i + 1}">${ic('x')}</button></span>`).join('')}
           ${(m.imagens || []).length < 3 ? `<label class="btn pequeno">${ic('image')}Enviar foto<input type="file" accept="image/png,image/jpeg,image/webp" data-midia="foto" multiple hidden></label>` : ''}</div>
       </div>
-      ${mouse ? `<div class="campo" data-midia-mouse><span class="ia-midia-rot">Vídeo para controlar com o mouse <span class="fraco">(opcional)</span></span>
+      ${mouse ? `<div class="campo" data-midia-mouse><span class="ia-midia-rot">Vídeo para controlar com o mouse <span class="fraco">(obrigatório)</span></span>
         <div class="ia-midia-linha">${m.video ? `<video src="${m.video}" muted playsinline preload="metadata" style="max-width:180px"></video><button class="btn pequeno fantasma" type="button" data-tirar="video">Tirar</button>` : ''}
           <label class="btn pequeno">${ic('play')}${m.video ? 'Trocar vídeo' : 'Enviar vídeo'}<input type="file" accept="video/mp4,video/webm" data-midia="video" hidden></label></div>
-        <small>MP4 ou WebM, até 2,5 MB. Se deixar vazio, buscamos um vídeo no banco conectado. O pôster vem do primeiro quadro do vídeo enviado.</small></div>` : ''}
-      ${parallax ? `<div class="campo inteiro" data-midia-parallax><span class="ia-midia-rot">Camadas da paisagem</span>
+        <small>MP4 ou WebM, até 2,5 MB. Este estilo só gera com o vídeo enviado — o banco não devolve vídeo compatível. O pôster vem do primeiro quadro do vídeo enviado.</small></div>` : ''}
+      ${parallax ? `<div class="campo inteiro" data-midia-parallax><span class="ia-midia-rot">Camadas da paisagem <span class="fraco">(obrigatório)</span></span>
         ${pacotesBancoHTML('parallax')}
         ${uploadImagem('Fundo', m.parallax.fundo, 'parallax-fundo', m.parallaxBank?.fundo)}
         ${uploadImagem('Camada do meio', m.parallax.meio, 'parallax-meio', m.parallaxBank?.meio)}
         ${uploadImagem('Primeiro plano', m.parallax.frente, 'parallax-frente', m.parallaxBank?.frente)}
         <small>Use um conjunto do banco ou envie as três imagens. As camadas do meio e da frente precisam de transparência real.</small></div>` : ''}
-      ${xray ? `<div class="campo inteiro" data-midia-xray><span class="ia-midia-rot">Imagens da lanterna</span>
+      ${xray ? `<div class="campo inteiro" data-midia-xray><span class="ia-midia-rot">Imagens da lanterna <span class="fraco">(obrigatório)</span></span>
         ${pacotesBancoHTML('xray')}
         ${uploadImagem('Imagem base', m.xray.base, 'xray-base', m.xrayBank?.base)}
         ${uploadImagem('Imagem revelada', m.xray.revelacao, 'xray-revelacao', m.xrayBank?.revelacao)}
@@ -888,9 +888,36 @@ function montarGerador(el, qual) {
       : f.id === 'parallax_intensidade' ? briefing.estilo === 'parallax'
       : f.id === 'xray_raio' || f.id === 'xray_modo' ? briefing.estilo === 'xray'
       : true;
-    const falta = G.campos.find((f) => ativaEstilo(f) && f.tipo !== 'paleta' && !f.opcional && briefing[f.id].length < 2);
+    const falta = G.campos.find((f) => ativaEstilo(f) && f.tipo !== 'paleta' && f.tipo !== 'numero' && !f.opcional && briefing[f.id].length < 2);
     if (falta) {
       form.elements[falta.id].focus(); toast(`Preencha "${esc(falta.rotulo)}".`, 'info'); return;
+    }
+    // Estilos Pro de LP só geram com a mídia do efeito: o banco não garante vídeo compatível
+    // (follow-mouse) nem conjunto alinhado com transparência (parallax/xray). Travar aqui, antes
+    // de chamar o servidor, para o usuário não descobrir só depois de clicar em gerar.
+    if (qual === 'pagina' && ESTILOS_PRO_LP.has(briefing.estilo)) {
+      const midiaAtual = midia();
+      const rolarAte = (seletor) => form.querySelector(seletor)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (briefing.estilo === 'follow-mouse' && !midiaAtual.video) {
+        toast('Este estilo precisa de um vídeo MP4 ou WebM enviado. Envie o vídeo antes de gerar.', 'info');
+        rolarAte('[data-midia-mouse]'); return;
+      }
+      if (briefing.estilo === 'parallax') {
+        const pronto = (midiaAtual.parallax.fundo && midiaAtual.parallax.meio && midiaAtual.parallax.frente)
+          || (midiaAtual.parallaxBank?.fundo && midiaAtual.parallaxBank?.meio && midiaAtual.parallaxBank?.frente);
+        if (!pronto) {
+          toast('Este estilo precisa das três camadas: envie as três imagens ou escolha um conjunto completo no banco antes de gerar.', 'info');
+          rolarAte('[data-midia-parallax]'); return;
+        }
+      }
+      if (briefing.estilo === 'xray') {
+        const pronto = (midiaAtual.xray.base && midiaAtual.xray.revelacao)
+          || (midiaAtual.xrayBank?.base && midiaAtual.xrayBank?.revelacao);
+        if (!pronto) {
+          toast('Este estilo precisa das duas imagens: envie a base e a revelada ou escolha um conjunto completo no banco antes de gerar.', 'info');
+          rolarAte('[data-midia-xray]'); return;
+        }
+      }
     }
     C.lembrar(`${G.chave}-briefing`, briefing);
     const m = midia();
