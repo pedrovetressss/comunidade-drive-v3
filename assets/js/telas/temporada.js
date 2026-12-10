@@ -1,12 +1,12 @@
 // Temporada (parte 3.3, lote 6; planta 1.3): a jornada do mês, com o assunto de IA do momento, e a barra de prêmios grátis e Pro.
 // Também os prêmios da sequência (3, 7 e 30 dias). O servidor confere e entrega cada prêmio (schema-v3-temporada.sql);
 // a tela só mostra quanto falta e o botão de resgatar.
-import { esc, ic, img, toast } from '../ui.js?v=202612092244';
-import * as C from '../conta.js?v=202612092244';
-import * as D from '../dados.js?v=202612092244';
-import * as F from './forbia.js?v=202612092244';
-import { render } from '../app.js?v=202612092244';
-import { cssDaTela } from '../ui.js?v=202612092244';
+import { esc, ic, img, toast } from '../ui.js?v=202612092259';
+import * as C from '../conta.js?v=202612092259';
+import * as D from '../dados.js?v=202612092259';
+import * as F from './forbia.js?v=202612092259';
+import { render } from '../app.js?v=202612092259';
+import { cssDaTela } from '../ui.js?v=202612092259';
 await cssDaTela(import.meta.url);
 
 const hojeBR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
@@ -118,7 +118,7 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   const premio = b.dataset.premio;
   if (premio.startsWith('bau:')) {
-    const B = await import('./bau.js?v=202612092244');
+    const B = await import('./bau.js?v=202612092259');
     const jornada = b.dataset.jornada || (await F.proximaMissao())?.jornada?.id;
     B.mostrarBauPremio(premio, premio.includes('temporada') ? 'Prêmio da temporada' : 'Prêmio da sequência · 7 dias', jornada);
     return;

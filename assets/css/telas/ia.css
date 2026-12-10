@@ -121,6 +121,9 @@
   .ia-previa iframe { height: 620px; }
 }
 .ia-campos .campo.inteiro { grid-column: 1 / -1; }
+.ia-cores { display: flex; gap: 8px; align-items: center; }
+.ia-cores input[type="color"] { width: 44px; height: 44px; padding: 2px; border-radius: 10px; border: 1px solid var(--borda-forte); background: var(--fundo); cursor: pointer; flex: none; }
+.ia-cores input[type="text"] { flex: 1; min-width: 0; }
 .ia-motion { display: grid; gap: 16px; }
 .ia-palco { margin-inline: auto; width: 100%; border-radius: 18px; overflow: hidden; background: #0b0b10; border: 1px solid var(--borda-forte); }
 .ia-palco.f-9x16 { max-width: 340px; aspect-ratio: 9 / 16; }

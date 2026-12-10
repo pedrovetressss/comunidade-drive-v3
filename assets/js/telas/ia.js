@@ -3,15 +3,15 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos da pessoa ficam no navegador.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612092244';
-import { sb } from '../supabase.js?v=202612092244';
-import { md } from '../markdown.js?v=202612092244';
-import * as C from '../conta.js?v=202612092244';
-import { esfera } from '../esfera.js?v=202612092244';
-import { voltarSimples } from './forbia.js?v=202612092244';
-import * as MO from '../motion.js?v=202612092244';
-import { ICONES } from '../icones.js?v=202612092244';
-import { cssDaTela } from '../ui.js?v=202612092244';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612092259';
+import { sb } from '../supabase.js?v=202612092259';
+import { md } from '../markdown.js?v=202612092259';
+import * as C from '../conta.js?v=202612092259';
+import { esfera } from '../esfera.js?v=202612092259';
+import { voltarSimples } from './forbia.js?v=202612092259';
+import * as MO from '../motion.js?v=202612092259';
+import { ICONES } from '../icones.js?v=202612092259';
+import { cssDaTela } from '../ui.js?v=202612092259';
 await cssDaTela(import.meta.url);
 
 async function chamar(corpo) {
@@ -38,7 +38,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612092244').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612092259').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -198,6 +198,24 @@ const GER = {
       { id: 'oferta', rotulo: 'Oferta e preço', ex: 'Kit com 6 bolos de pote sortidos por R$ 79, entrega no mesmo dia', max: 240 },
       { id: 'publico', rotulo: 'Para quem', ex: 'Mães que trabalham fora e querem um doce caseiro para a família sem cozinhar', max: 240 },
       { id: 'diferencial', rotulo: 'Diferencial', ex: 'Receita da avó, sem conservante, e o bolo chega gelado em casa', max: 240 },
+      { id: 'estilo', rotulo: 'Estilo visual da página', escolha: [
+        ['Minimalista Premium (Apple): fundo limpo, tipografia grande, muito respiro e foco no produto', 'Minimalista Premium (Apple)'],
+        ['Dark Premium (Resend): fundo #09090b, bordas sutis 1px, brilho suave e visual tech', 'Dark Premium (Resend)'],
+        ['SaaS Moderno (Netlify): gradientes limpos, cards estruturados e CTAs de alta conversão', 'SaaS Moderno (Netlify)'],
+        ['Editorial Elegante (Anthropic): tons quentes/creme, leitura refinada e visual editorial', 'Editorial Elegante (Anthropic)'],
+        ['Editorial Preto e Branco (OpenAI): alto contraste P&B, grid geométrico e tipografia forte', 'Editorial P&B (OpenAI)'],
+        ['Startup Criativa (Lovable): cores vibrantes, cantos arredondados e visual dinâmico', 'Startup Criativa (Lovable)'],
+        ['Tech Minimalista (Supabase): fundo escuro #121212 com acento verde esmeralda e cards técnicos', 'Tech Minimalista (Supabase)'],
+        ['Corporativo Premium (Mastercard): sóbrio, confiável, alto contraste e foco em autoridade', 'Corporativo Premium (Mastercard)'],
+        ['E-commerce Premium (Shopify): foco em produto, prova social, oferta e botão de compra', 'E-commerce Premium (Shopify)'],
+        ['Marketplace Moderno (Airbnb): cards leves, fotos grandes e visual acolhedor', 'Marketplace Moderno (Airbnb)'],
+        ['IA Futurista (Agent Wave): visual futurista, neon sutil e glassmorphism', 'IA Futurista (Agent Wave)'],
+        ['Vidro 3D Premium (Facet Glass): glassmorphism, desfoque de fundo e reflexos suaves', 'Vidro 3D Premium (Facet Glass)'],
+        ['Lançamento Gamer (PlayStation): alto impacto, contraste forte e visual de lançamento', 'Lançamento Gamer (PlayStation)'],
+        ['Portfólio Retrô VHS (Vasari): estética retrô marcante e contraste alto', 'Portfólio Retrô VHS (Vasari)'],
+      ] },
+      { id: 'cores', rotulo: 'Cores da marca', tipo: 'cores', opcional: true, ex: '#500397 e #dfff3f' },
+      { id: 'briefing_extra', rotulo: 'Briefing do que você quer', tipo: 'area', opcional: true, inteiro: true, ex: 'Ex.: Quero foco no antes e depois, seção de depoimentos e botão grande de WhatsApp', max: 400 },
       { id: 'prova', rotulo: 'Prova', opcional: true, avancado: true, ex: 'Nota 4,9 no Google com 212 avaliações (pode deixar em branco)', max: 300 },
       { id: 'whatsapp', rotulo: 'WhatsApp', ex: '(62) 99812-4455', max: 30, tipo: 'tel' },
       { id: 'tom', rotulo: 'Tom', avancado: true, ex: 'Divertido e acolhedor', max: 80, opcoes: ['Divertido e acolhedor', 'Profissional e confiante', 'Direto e provocador', 'Sofisticado e calmo'] },
@@ -227,9 +245,9 @@ const GER = {
       { id: 'frases', rotulo: 'Frases que aparecem na tela (1 por linha, até 5)', tipo: 'area', max: 420, inteiro: true,
         exemplo: 'Bateu vontade de doce?\nKit com 6 bolos de pote\nR$ 79 com entrega no mesmo dia\nReceita da vó, sem conservante',
         ex: 'Bateu vontade de doce? / Kit com 6 bolos de pote / R$ 79 com entrega no mesmo dia / Receita da vó, sem conservante. Só aparece o que você escrever aqui.' },
-      { id: 'cores', rotulo: 'Cores da marca', opcional: true, avancado: true, ex: 'Rosa #e91e63 e chocolate #3e2723 (pode deixar em branco)', max: 80 },
+      { id: 'cores', rotulo: 'Cores da marca', tipo: 'cores', opcional: true, avancado: true, ex: '#e91e63 e #3e2723' },
       { id: 'formato', rotulo: 'Formato', avancado: true, ex: 'Reels/Stories 9:16', escolha: [['9:16', 'Reels/Stories 9:16 (1080×1920)'], ['1:1', 'Feed 1:1 (1080×1080)'], ['16:9', 'Horizontal 16:9 (1920×1080)']] },
-      { id: 'duracao', rotulo: 'Duração (segundos)', avancado: true, ex: '12 (de 6 a 20)', exemplo: '12', tipo: 'numero', min: 6, max: 20 },
+      { id: 'duracao', rotulo: 'Duração (segundos)', ex: '12 (de 6 a 20)', exemplo: '12', tipo: 'numero', min: 6, max: 20 },
       { id: 'estilo', rotulo: 'Estilo', avancado: true, ex: 'Texto cinético: frases grandes entrando no ritmo, como nos Reels', escolha: [['Texto cinético', 'Texto cinético'], ['Dados e números', 'Dados e números'], ['Revelação de produto', 'Revelação de produto'], ['Antes e depois', 'Antes e depois'], ['Passo a passo', 'Passo a passo']] },
       { id: 'cta', rotulo: 'Chamada final', ex: 'Peça no WhatsApp (62) 99812-4455', max: 60, inteiro: true },
     ],
@@ -245,12 +263,14 @@ const GER = {
       { id: 'tema', rotulo: 'Assunto do carrossel', opcional: true, ex: 'Postura no home office (em branco, a IA escolhe a pauta que o seu público mais quer)', max: 200 },
       { id: 'objetivo', rotulo: 'Objetivo', ex: 'Vender: o último slide leva à sua oferta e ao contato', escolha: [['Atrair seguidores', 'Atrair seguidores'], ['Ensinar', 'Ensinar'], ['Vender', 'Vender']] },
       { id: 'formato', rotulo: 'Formato', avancado: true, ex: 'Erro x certo: o erro comum e o jeito certo em cada slide', escolha: [['Lista', 'Lista'], ['Erro x certo', 'Erro x certo'], ['Passo a passo', 'Passo a passo'], ['Mito x verdade', 'Mito x verdade'], ['Antes e depois', 'Antes e depois']] },
-      { id: 'slides', rotulo: 'Slides no meio', avancado: true, ex: '5 (de 3 a 8, fora a capa e o final)', exemplo: '5', tipo: 'numero', min: 3, max: 8 },
+      { id: 'slides', rotulo: 'Quantos slides no meio', ex: '5 (de 3 a 8)', exemplo: '5', tipo: 'numero', min: 3, max: 8 },
+      { id: 'cores', rotulo: 'Cores da marca', tipo: 'cores', opcional: true, ex: '#2e7d32 e #fff8e1' },
+      { id: 'briefing_extra', rotulo: 'Briefing do que você quer', tipo: 'area', opcional: true, inteiro: true, ex: 'Ex.: Quero linguagem direta, sem enrolação, com CTA para o WhatsApp no último slide', max: 400 },
       { id: 'oferta', rotulo: 'Oferta e preço', opcional: true, avancado: true, ex: 'Plano mensal 2x por semana por R$ 289, com aula experimental grátis', max: 240 },
       { id: 'cta', rotulo: 'Chamada final', opcional: true, avancado: true, ex: 'Chame no WhatsApp (41) 99999-1234', max: 80 },
       { id: 'prova', rotulo: 'Prova', opcional: true, avancado: true, ex: 'Mais de 300 alunas atendidas (pode deixar em branco)', max: 300 },
       { id: 'tom', rotulo: 'Tom', avancado: true, ex: 'Acolhedor e direto', max: 80, opcoes: ['Acolhedor e direto', 'Engraçado e provocador', 'Profissional e confiante', 'Inspirador'] },
-      { id: 'cores', rotulo: 'Cores da marca', opcional: true, avancado: true, ex: 'Verde #2e7d32 e creme #fff8e1 (viram o set "Cores da sua marca")', max: 80 },
+      { id: 'cores', rotulo: 'Cores da marca', tipo: 'cores', opcional: true, avancado: true, ex: '#2e7d32 e #fff8e1' },
     ],
   },
 };
@@ -323,14 +343,21 @@ async function gerador(qual) {
     const v = esc(salvo[f.id] || '');
     if (f.escolha) {
       const atual = salvo[f.id] || f.escolha[0][0];
-      return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><select id="b-${f.id}" name="${f.id}">${f.escolha.map(([val, rot]) => `<option value="${esc(val)}"${val === atual ? ' selected' : ''}>${esc(rot)}</option>`).join('')}</select><small>Ex.: ${esc(f.ex)}</small></div>`;
+      return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><select id="b-${f.id}" name="${f.id}">${f.escolha.map(([val, rot]) => `<option value="${esc(val)}"${val === atual ? ' selected' : ''}>${esc(rot)}</option>`).join('')}</select></div>`;
     }
-    if (f.tipo === 'area') return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label for="b-${f.id}">${esc(f.rotulo)}</label><textarea class="frases" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" rows="5" required>${v}</textarea><small>Ex.: ${esc(f.ex)}</small></div>`;
-    if (f.tipo === 'numero') return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><input type="number" id="b-${f.id}" name="${f.id}" min="${f.min}" max="${f.max}" step="1" inputmode="numeric" value="${v || f.exemplo}" required><small>Ex.: ${esc(f.ex)}</small></div>`;
+    if (f.tipo === 'cores') {
+      const hex = (salvo[f.id] || f.ex || '#500397 e #dfff3f').match(/#[0-9a-fA-F]{6}/g) || ['#500397', '#dfff3f'];
+      const c1 = hex[0] || '#500397', c2 = hex[1] || '#dfff3f';
+      return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)} <span class="fraco">(opcional)</span></label>
+        <div class="ia-cores"><input type="color" value="${c1}" aria-label="Cor principal" data-cor="1"><input type="color" value="${c2}" aria-label="Cor secundária" data-cor="2">
+          <input type="text" id="b-${f.id}" name="${f.id}" maxlength="80" value="${v}" placeholder="${esc(f.ex)}"></div></div>`;
+    }
+    if (f.tipo === 'area') return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label for="b-${f.id}">${esc(f.rotulo)}${f.opcional ? ' <span class="fraco">(opcional)</span>' : ''}</label><textarea class="frases" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" rows="4" placeholder="${esc(f.ex)}" ${f.opcional ? '' : 'required'}>${v}</textarea></div>`;
+    if (f.tipo === 'numero') return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><input type="number" id="b-${f.id}" name="${f.id}" min="${f.min}" max="${f.max}" step="1" inputmode="numeric" value="${v || f.exemplo}" placeholder="${esc(f.ex)}" required></div>`;
     const entrada = f.opcoes
-      ? `<input type="text" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" list="l-${f.id}" value="${v || esc(f.opcoes[0])}" ${f.opcional ? '' : 'required'}><datalist id="l-${f.id}">${f.opcoes.map((o) => `<option value="${esc(o)}">`).join('')}</datalist>`
-      : `<input type="text" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" value="${v}" ${f.opcional ? '' : 'required'} ${f.tipo === 'tel' ? 'inputmode="tel" autocomplete="tel"' : ''}>`;
-    return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label for="b-${f.id}">${esc(f.rotulo)}${f.opcional ? ' <span class="fraco">(opcional)</span>' : ''}</label>${entrada}<small>Ex.: ${esc(f.ex)}</small></div>`;
+      ? `<input type="text" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" list="l-${f.id}" value="${v || esc(f.opcoes[0])}" placeholder="${esc(f.ex)}" ${f.opcional ? '' : 'required'}><datalist id="l-${f.id}">${f.opcoes.map((o) => `<option value="${esc(o)}">`).join('')}</datalist>`
+      : `<input type="text" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" value="${v}" placeholder="${esc(f.ex)}" ${f.opcional ? '' : 'required'} ${f.tipo === 'tel' ? 'inputmode="tel" autocomplete="tel"' : ''}>`;
+    return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label for="b-${f.id}">${esc(f.rotulo)}${f.opcional ? ' <span class="fraco">(opcional)</span>' : ''}</label>${entrada}</div>`;
   };
   const avancados = G.campos.filter((f) => f.avancado);
   return {
@@ -360,6 +387,14 @@ function montarGerador(el, qual) {
   const saida = el.querySelector('.ia-resultado');
   let atual = C.lembrado(`${G.chave}-resultado`);
   if (atual) ligarResultado(saida, qual, atual);
+  form.addEventListener('input', (e) => {
+    const c = e.target.closest('[data-cor]');
+    if (!c) return;
+    const box = c.closest('.ia-cores');
+    const c1 = box.querySelector('[data-cor="1"]').value;
+    const c2 = box.querySelector('[data-cor="2"]').value;
+    box.querySelector('input[type="text"]').value = `${c1} e ${c2}`;
+  });
   form.querySelector('[data-exemplo]').addEventListener('click', () => {
     for (const f of G.campos) if (!f.escolha && !f.opcoes) form.elements[f.id].value = f.exemplo ?? f.ex.replace(/ \(.*\)$/, '');
   });
@@ -371,7 +406,7 @@ function montarGerador(el, qual) {
     const falta = G.campos.find((f) => !f.opcional && briefing[f.id].length < 2);
     if (falta) {
       falta.avancado && (form.querySelector('.ia-avancado').open = true);
-      form.elements[falta.id].focus(); toast(`Preencha "${esc(falta.rotulo)}". O exemplo embaixo do campo mostra como.`, 'info'); return;
+      form.elements[falta.id].focus(); toast(`Preencha "${esc(falta.rotulo)}".`, 'info'); return;
     }
     C.lembrar(`${G.chave}-briefing`, briefing);
     C.lembrar('ia-negocio', { ...(C.lembrado('ia-negocio') || {}), ...Object.fromEntries(NEGOCIO.filter((k) => k in briefing && briefing[k]).map((k) => [k, briefing[k]])) });
