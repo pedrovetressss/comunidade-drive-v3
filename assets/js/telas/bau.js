@@ -1,11 +1,11 @@
 // Baú (parte 3.3, planta 1.3): conquistou a ilha, escolhe 1 entre 3 conteúdos Pro da jornada (2 na primeira semana), liberado para sempre.
 // O mesmo baú abre como prêmio da temporada (5 missões) e da sequência (7 dias): 1 conteúdo.
 // Quem já é Pro não precisa de baú: tudo já está aberto.
-import { esc, ic, modal, toast } from '../ui.js?v=202612100114';
-import * as C from '../conta.js?v=202612100114';
-import * as D from '../dados.js?v=202612100114';
-import { render } from '../app.js?v=202612100114';
-import { cssDaTela } from '../ui.js?v=202612100114';
+import { esc, ic, modal, toast } from '../ui.js?v=202612100239';
+import * as C from '../conta.js?v=202612100239';
+import * as D from '../dados.js?v=202612100239';
+import { render } from '../app.js?v=202612100239';
+import { cssDaTela } from '../ui.js?v=202612100239';
 await cssDaTela(import.meta.url);
 
 function escolher({ rotulo, opcoes, max, liberar }) {

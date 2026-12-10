@@ -1,17 +1,17 @@
-// DRIVE AI: o chat da comunidade e os geradores (página de vendas, posts e anúncios, animação em motion e carrossel).
+// DRIVE AI: o chat, os geradores de página, posts, animação e carrossel, e a clonagem de sites da conta admin.
 // Motion: o Gemini escolhe as cenas da biblioteca do motor, a prévia roda num iframe sandbox e o vídeo é gravado aqui.
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612100114';
-import { sb } from '../supabase.js?v=202612100114';
-import { md } from '../markdown.js?v=202612100114';
-import * as C from '../conta.js?v=202612100114';
-import { esfera } from '../esfera.js?v=202612100114';
-import { voltarSimples } from './forbia.js?v=202612100114';
-import * as MO from '../motion.js?v=202612100114';
-import { ICONES } from '../icones.js?v=202612100114';
-import { cssDaTela } from '../ui.js?v=202612100114';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612100239';
+import { sb } from '../supabase.js?v=202612100239';
+import { md } from '../markdown.js?v=202612100239';
+import * as C from '../conta.js?v=202612100239';
+import { esfera } from '../esfera.js?v=202612100239';
+import { voltarSimples } from './forbia.js?v=202612100239';
+import * as MO from '../motion.js?v=202612100239';
+import { ICONES } from '../icones.js?v=202612100239';
+import { cssDaTela } from '../ui.js?v=202612100239';
 await cssDaTela(import.meta.url);
 
 async function chamar(corpo) {
@@ -39,7 +39,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612100114').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612100239').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -328,6 +328,31 @@ export const pagina = () => gerador('pagina');
 export const posts = () => gerador('posts');
 export const motion = () => gerador('motion');
 export const carrossel = () => gerador('carrossel');
+export async function clonarSite() {
+  await prepararMidia();
+  if (!C.admin()) return { titulo: 'Clonar Site', classe: 'estreito ia-tela', html: '<section class="card pad"><p>Esta função não está disponível nesta conta.</p></section>' };
+  const ultimo = C.lembrado('ia-clone-resultado');
+  return {
+    titulo: 'Clonar Site',
+    classe: 'estreito ia-tela',
+    html: `${voltarSimples('#/ia/pagina')}
+      <header class="cab"><h1>Clonar Site</h1><p>Cole a URL e conte sobre o projeto. A IA lê a página e monta um HTML completo com a mesma ordem e ritmo.</p></header>
+      <form class="card pad ia-briefing" data-clonador novalidate>
+        <div class="ia-campos">
+          <div class="campo inteiro"><label for="clone-url">URL do site que você controla</label><input id="clone-url" name="url" type="url" maxlength="2048" placeholder="https://seusite.com.br" required><small class="fraco">Use um endereço público https. Sites que exigem login ou carregam conteúdo só no navegador podem não ser lidos.</small></div>
+          <div class="campo inteiro"><label for="clone-briefing">Projeto e dados reais</label><textarea class="frases" id="clone-briefing" name="briefing" maxlength="1800" rows="5" placeholder="Nome, o que oferece, para quem, diferencial, preço/provas reais, cores e o que a página deve levar a pessoa a fazer." required></textarea></div>
+          <div class="campo"><label for="clone-idioma">Idioma da página</label><select id="clone-idioma" name="idioma"><option>Português (Brasil)</option><option>English</option><option>Español</option></select></div>
+          <div class="campo"><label for="clone-whatsapp">WhatsApp <span class="fraco">(opcional)</span></label><input id="clone-whatsapp" name="whatsapp" type="tel" maxlength="30" inputmode="tel" placeholder="DDD e número"></div>
+          <div class="campo"><label for="clone-instagram">Instagram <span class="fraco">(opcional)</span></label><input id="clone-instagram" name="instagram" maxlength="120" placeholder="@seuperfil"></div>
+        </div>
+        ${midiaHTML()}
+        <p class="fraco">A IA usa o conteúdo da página como referência, mas não reaproveita logo ou imagens do site. Envie as imagens do seu projeto acima.</p>
+        <div class="acoes"><button class="btn acao" type="submit">${ic('copy')}Clonar site</button></div>
+      </form>
+      <div class="ia-resultado" aria-live="polite">${ultimo ? resultadoLP(ultimo) : ''}</div>`,
+    montar: (el) => montarClonador(el, ultimo),
+  };
+}
 
 // Briefings textuais ficam locais; logo e fotos existem apenas na memória desta sessão.
 let MIDIA = { owner: null, logo: null, imagens: [] };
@@ -479,6 +504,7 @@ async function gerador(qual) {
     classe: 'estreito ia-tela',
     html: `${voltarSimples('#/ia')}
       <header class="cab"><h1>${esc(G.titulo)}</h1><p>${esc(G.sub)}</p></header>
+      ${qual === 'pagina' && C.admin() ? '<div class="acoes"><a class="btn pequeno" href="#/ia/clonar-site">Clonar Site</a></div>' : ''}
       <form class="card pad ia-briefing" data-gerador="${qual}" novalidate>
         <div class="ia-campos">${G.campos.map(campo).join('')}</div>
         ${G.midia ? midiaHTML() : ''}
@@ -491,6 +517,52 @@ async function gerador(qual) {
 }
 
 const resultado = (qual, r) => (qual === 'pagina' ? resultadoLP(r) : qual === 'motion' ? resultadoMotion(r) : qual === 'carrossel' ? resultadoCarrossel(r) : resultadoPosts(r));
+
+function montarClonador(el, ultimo) {
+  const form = el.querySelector('[data-clonador]');
+  const saida = el.querySelector('.ia-resultado');
+  let atual = ultimo;
+  if (atual) ligarResultado(saida, 'pagina', atual);
+  ligarMidia(form, () => { if (atual) { saida.innerHTML = resultadoLP(atual); ligarResultado(saida, 'pagina', atual); } });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const url = form.elements.url.value.trim();
+    const briefing = form.elements.briefing.value.trim();
+    let ref;
+    try { ref = new URL(url); } catch { ref = null; }
+    if (!ref || ref.protocol !== 'https:' || !ref.hostname) {
+      form.elements.url.focus(); toast('Use o endereço completo do site, começando com https://.', 'info'); return;
+    }
+    if (briefing.length < 2) { form.elements.briefing.focus(); toast('Conte o que o seu projeto oferece e os dados reais da página.', 'info'); return; }
+    const dados = {
+      url, briefing, idioma: form.elements.idioma.value,
+      whatsapp: form.elements.whatsapp.value.trim(), instagram: form.elements.instagram.value.trim(),
+      fotos_usuario: midia().imagens || [],
+    };
+    const bt = form.querySelector('[type=submit]'); bt.disabled = true;
+    saida.innerHTML = '<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b>Lendo a referência e montando o site…</b></p><p class="fraco">Pode levar até 60 segundos. Não feche esta tela.</p></div>';
+    const core = esfera(saida.querySelector('.ia-esfera')); core.estado('pensando');
+    saida.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    try {
+      const r = await chamar({ acao: 'clone-site', briefing: dados });
+      core.parar();
+      if (r.ok) {
+        atual = { ...r, clone: true };
+        try {
+          if (midia().logo || atual.imagens?.some((im) => im.minha)) C.lembrar('ia-clone-resultado', null);
+          else C.lembrar('ia-clone-resultado', atual);
+        } catch { /* sem espaço no navegador: fica só nesta tela */ }
+        saida.innerHTML = resultadoLP(atual); ligarResultado(saida, 'pagina', atual);
+        saida.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      } else if (r.motivo === 'limite') {
+        saida.innerHTML = limiteHTML(r.uso, 'pagina'); semLimite('pagina');
+      } else saida.innerHTML = erroGerador(r.erro || 'Não deu certo agora.');
+    } catch (erro) {
+      core.parar(); saida.innerHTML = erroGerador(erro.message);
+    } finally { bt.disabled = false; }
+  });
+  saida.addEventListener('click', (e) => { if (e.target.closest('.erro-ia [data-tentar]')) form.requestSubmit(); });
+}
 
 function montarGerador(el, qual) {
   const G = GER[qual];
@@ -585,11 +657,12 @@ const PASSOS_GITHUB = [
 ];
 function resultadoLP(r) {
   return `<section class="card pad ia-lp">
-      <div class="ia-lp-cab"><div><span class="rotulo">Página pronta</span><h2>${esc(r.titulo)}</h2>
-        <p class="fraco">${esc(r.estilo || 'Estilo personalizado')} · ${midia().imagens?.length ? 'Suas fotos' : `${r.imagens?.length || 0} fotos escolhidas pela IA`} · botão de WhatsApp ligado ao seu número</p></div>
+      <div class="ia-lp-cab"><div><span class="rotulo">${r.clone ? 'Site clonado' : 'Página pronta'}</span><h2>${esc(r.titulo)}</h2>
+        <p class="fraco">${esc(r.estilo || 'Estilo personalizado')} · ${midia().imagens?.length ? 'Suas fotos' : `${r.imagens?.length || 0} fotos escolhidas pela IA`}${r.clone ? '' : ' · botão de WhatsApp ligado ao seu número'}</p></div>
         <div class="acoes"><button class="btn acao" data-baixar="zip">${ic('download')}Baixar ZIP</button><button class="btn" data-baixar="html">${ic('file-text')}Baixar HTML</button></div></div>
       <div class="ia-previa-abas" role="group" aria-label="Tamanho da prévia"><button class="btn pequeno" aria-pressed="true" data-previa="celular">Celular</button><button class="btn pequeno" aria-pressed="false" data-previa="computador">Computador</button></div>
       <div class="ia-previa celular"><iframe title="Prévia da página gerada" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+      ${r.avisoLeitura ? `<p class="fraco">${esc(r.avisoLeitura)}</p>` : ''}
       ${String(r.html || '').includes('[preencha') ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> você não contou nas respostas: troque por um dado real antes de publicar.</p>' : ''}
       <p class="fraco">O ZIP leva o <code>index.html</code> e a pasta <code>imagens</code>. O HTML sozinho já leva as fotos dentro dele.</p>
       <div class="ia-publicar">
