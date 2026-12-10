@@ -1,6 +1,6 @@
 // Área do membro da v3: shell, rotas e travas (login, primeiro acesso).
 import { MARCA, marcaHTML } from './marca.js?v=202612100239';
-import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, primeiroNome } from './ui.js?v=202612100239';
+import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, src, primeiroNome } from './ui.js?v=202612100239';
 import * as C from './conta.js?v=202612100239';
 import * as D from './dados.js?v=202612100239';
 import { evento } from './uso.js?v=202612100239';
@@ -31,7 +31,7 @@ const MENU = [
 ];
 const ABAS = [
   { id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' },
-  { id: 'ia', rota: '#/ia', nome: 'IA', icone: 'sparkles' },
+  { id: 'ia', rota: '#/ia', nome: 'IA', imagem: 'assets/midia/capas/telas/inicio-jarvis-robo.svg' },
   { id: 'jornada', rota: '#/jornada', nome: 'Jornada', icone: 'map', tambem: ['1-minuto'] },
   { id: 'negocios', rota: '#/negocios', nome: 'Negócios', icone: 'wallet' },
   { id: 'projetos', rota: '#/projetos', nome: 'Projetos', icone: 'package', tambem: ['guias', 'biblioteca'] },
@@ -50,7 +50,7 @@ const PROJETO_VIROU = { chicote: 'pagina-de-vendas/1', garimpo: 'venda-sites-loc
 const JORNADA_VIROU = { 'comece-aqui': 'jarvis', 'do-zero': 'claude-do-zero', 'vender-mais': 'pagina-de-vendas', 'atendimento-automatico': 'atendimento-whatsapp',
   'conteudo-que-traz-cliente': 'carrosseis', 'primeiro-dinheiro': 'venda-sites-locais', 'seu-software': 'crie-seu-app' };
 const ROTAS = [
-  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612100239').then((m) => m.inicio())],
+  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612101246').then((m) => m.inicio())],
   // Links antigos: #/mapas virou #/jornada (parte 3.3); mapa que virou outra jornada abre a jornada nova
   [/^#\/(?:mapas|jornada)\/(comece-aqui|do-zero|vender-mais|atendimento-automatico|conteudo-que-traz-cliente|primeiro-dinheiro|seu-software)(?:\/\d+)?$/, (id) => { location.replace(`#/jornada/${JORNADA_VIROU[id]}`); return null; }],
   [/^#\/mapas(\/[\w/-]+)?$/, (sub) => { location.replace(`#/jornada${sub || ''}`); return null; }],
@@ -149,7 +149,7 @@ function montarShell() {
         <header class="topo-movel">${marcaHTML()}<div class="topo-acoes" data-topo-acoes></div><div id="saldo-mov"></div></header>
         <header class="topo-app"><div class="topo-acoes" data-topo-acoes></div></header>
         <main id="conteudo" class="conteudo" tabindex="-1"></main>
-        <nav class="abas-movel" aria-label="Atalhos">${ABAS.map((a) => `<a href="${a.rota}" data-aba="${a.id}">${ic(a.icone)}<span>${a.nome}</span></a>`).join('')}</nav>
+        <nav class="abas-movel" aria-label="Atalhos">${ABAS.map((a) => `<a href="${a.rota}" data-aba="${a.id}">${a.imagem ? `<img class="ic ic-robo" src="${src(a.imagem)}" alt="" aria-hidden="true">` : ic(a.icone)}<span>${a.nome}</span></a>`).join('')}</nav>
       </div>
     </div>`;
   aplicarTema();
