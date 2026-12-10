@@ -12,7 +12,7 @@ aplicarTema();
 // ---------- Menu (ARQUITETURA 3.2): Início + 3 grupos. Ajustes 3 (1.4): entra "Salvos" e "Como funciona" vai para o fim ----------
 const MENU = [
   // Ajustes 3 (3.5): "DRIVE AI" logo abaixo do Início, o lugar de destaque que a Parte 2 deixou medido
-  { grupo: null, itens: [{ id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' }, { id: 'ia', rota: '#/ia', nome: 'DRIVE AI', icone: 'cpu', classe: 'menu-ia' }, { id: 'criadores', rota: '#/criadores', nome: 'Criadores', icone: 'lock', classe: 'menu-cri' }] },
+  { grupo: null, itens: [{ id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' }, { id: 'ia', rota: '#/ia', nome: 'DRIVE AI', icone: 'robot', classe: 'menu-ia' }, { id: 'criadores', rota: '#/criadores', nome: 'Criadores', icone: 'lock', classe: 'menu-cri' }] },
   { grupo: 'estudar', itens: [
     { id: 'jornada', rota: '#/jornada', nome: 'Jornada', icone: 'map' },
     { id: 'negocios', rota: '#/negocios', nome: 'Negócios com IA', icone: 'wallet' },
@@ -31,7 +31,7 @@ const MENU = [
 ];
 const ABAS = [
   { id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' },
-  { id: 'ia', rota: '#/ia', nome: 'IA', imagem: 'assets/midia/capas/telas/inicio-jarvis-robo.svg' },
+  { id: 'ia', rota: '#/ia', nome: 'IA', icone: 'robot' },
   { id: 'jornada', rota: '#/jornada', nome: 'Jornada', icone: 'map', tambem: ['1-minuto'] },
   { id: 'negocios', rota: '#/negocios', nome: 'Negócios', icone: 'wallet' },
   { id: 'projetos', rota: '#/projetos', nome: 'Projetos', icone: 'package', tambem: ['guias', 'biblioteca'] },
