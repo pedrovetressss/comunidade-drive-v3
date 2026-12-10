@@ -577,7 +577,7 @@
   {
    "id": "carrosseis",
    "ordem": 3,
-   "titulo": "Aprenda a gerar carrosséis automáticos com IA",
+   "titulo": "Carrosséis automáticos com IA",
    "subtitulo": "Monte um time de IA que pesquisa o que bombou, escreve na sua voz e prepara os carrosséis toda manhã: você só aprova.",
    "capa": "assets/midia/capas/jornadas/conteudo-que-traz-cliente.webp",
    "fonte_principal": "@s4yonnara (#247): last30days-skill, social-media-research-skills, marketingskills, social-media-skills, Whisper, Activepieces, PostSider",
@@ -842,7 +842,7 @@
      "tipo": "ilha",
      "ref": "carrosseis-2",
      "titulo": "Toda manhã, você só aprova",
-     "de": "Aprenda a gerar carrosséis automáticos com IA"
+     "de": "Carrosséis automáticos com IA"
     },
     {
      "tipo": "ilha",

@@ -569,6 +569,10 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .abas-movel a { display: grid; justify-items: center; gap: 2px; min-height: 52px; padding: 6px 2px; text-decoration: none; color: var(--texto-3); font-size: .6875rem; font-weight: 500; border-radius: 10px; }
   .abas-movel a[aria-current="page"] { color: var(--texto); font-weight: 700; }
   .abas-movel a[aria-current="page"] .ic { color: var(--destaque); }
+  [data-tema="claro"] .abas-movel { background: var(--drive-noite); border-top-color: rgba(201, 168, 255, .2); }
+  [data-tema="claro"] .abas-movel a { color: var(--drive-texto-sobre-noite); }
+  [data-tema="claro"] .abas-movel a[aria-current="page"] { color: var(--drive-branco); }
+  [data-tema="claro"] .abas-movel a[aria-current="page"] .ic { color: var(--drive-sol); }
   .conteudo { padding: 24px 16px 112px; }
   .largo { grid-template-columns: minmax(0, 1fr); }
   .largo .midia { aspect-ratio: 16 / 9; min-height: 0; }
