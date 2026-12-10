@@ -564,9 +564,11 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .lateral { display: none; }
   .topo-movel {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    position: sticky; top: 0; z-index: 30; padding: 10px 16px; background: var(--fundo); border-bottom: 1px solid var(--borda);
+    position: static; padding: 16px 16px 0; background: transparent; border-bottom: 0;
   }
   .topo-movel .marca-link { padding: 0; }
+  /* Pedro (10/12): no celular, só "Comunidade DRIVE" no topo — os dois botões, o Pro e a barra somem */
+  .topo-movel .topo-acoes, .topo-movel #saldo-mov { display: none; }
   .marca-link img, [data-tema] .marca-link img { display: none !important; }
   /* Pedro (08/12): "na versão mobile retire o logo da 2P" */
   .topo-movel .saldo { padding: 0; text-align: right; }
