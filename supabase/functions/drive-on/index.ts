@@ -15,6 +15,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { decodificarMidia, dimensoesImagem, pngTemTransparencia } from './lp-media.ts';
 import { baixarPNGDoBancoLP, buscarPacotesBancoLP } from './lp-stock.ts';
 import ICONES_LP from './icones.json' with { type: 'json' };
+import { MODULOS_LP_TEXTO } from './modulos-lp.ts';
 
 const GEMINI = Deno.env.get('GEMINI_API_KEY') ?? '';
 const MAGNIFIC = Deno.env.get('MAGNIFIC_API_KEY') ?? Deno.env.get('FREEPIK_API_KEY') ?? '';
@@ -761,7 +762,7 @@ async function montarLP(d: { titulo: string; descricao: string; cores: Record<st
   if (efeitos) scripts.push(SCRIPT_EFEITOS_LP.slice(8, -9));
   const modulo = MODULOS_LP[estilo];
   if (modulo) {
-    let js = await texto(modulo.js);
+    let js = MODULOS_LP_TEXTO[modulo.js];
     js = js.replace('{{SENSIBILIDADE}}', String(Math.max(.2, Math.min(2, Number(configExtra.mouse_sensibilidade) || .8))));
     js = js.replace('{{INTENSIDADE}}', String(Math.max(10, Math.min(60, Number(configExtra.parallax_intensidade) || 22))));
     js = js.replace('{{RAIO}}', String(Math.max(60, Math.min(220, Number(configExtra.xray_raio) || 125))));
@@ -772,12 +773,12 @@ async function montarLP(d: { titulo: string; descricao: string; cores: Record<st
   const scriptCompleto = scriptConteudo ? `<script>${scriptConteudo}</script>` : '';
   const hashScript = scriptConteudo ? `'sha256-${btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(scriptConteudo)))))}'` : "'none'";
   const csp = `default-src 'none'; media-src data: https:; img-src 'self' data: https:; style-src 'unsafe-inline'; script-src ${hashScript}; connect-src 'none'; font-src data:; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'`;
-  const cssEstilo = modulo ? await texto(modulo.css) : '';
+  const cssEstilo = modulo ? MODULOS_LP_TEXTO[modulo.css] : '';
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${attr(limpo(d.titulo, 70))}</title><meta name="description" content="${attr(limpo(d.descricao, 160))}">
 <meta http-equiv="Content-Security-Policy" content="${attr(csp)}">
-<style>${await texto('lp-molde.css')}
+<style>${MODULOS_LP_TEXTO['lp-molde.css']}
 ${cssEstilo}
  :root{--p:${p};--d:${dd};--sobre-p:${sobre(p)};--sobre-d:${sobre(dd)};--f:${fundo};--f2:${alternado};--t:${textoLP};--m:${mutado};--c:${card};--b:${borda};--r:${config.raio};--lp-fonte:${config.fonte};--lp-display:${config.display};--lp-sombra:${config.sombra}}</style></head>
 <body${escuro ? ' class="escuro"' : ''} data-estilo="${estilo}" data-layout="${config.layout}" data-efeitos="${efeitos}">
