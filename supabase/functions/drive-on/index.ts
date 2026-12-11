@@ -114,13 +114,17 @@ async function chamarModelo(modelo: string, corpo: unknown, esperaPrimeiro: numb
     if (!r.ok) {
       // F11: o corpo do erro passa a ser lido para qualquer HTTP, não só
       // 429 — até 200 caracteres, sem lançar se a leitura falhar. O
-      // regex PerDay continua decidindo o texto de `erro`; o corpo só
-      // vira `erro_detalhe` (é o corpo da resposta de erro do provedor,
-      // nunca o prompt enviado, e não tem base64 de foto).
+      // regex PerDay só decide o texto de `erro` quando o status é 429
+      // (fix revisão Task 10, I1: um 503 com PerDay no corpo não pode
+      // virar 'HTTP 429 cota do dia'); o corpo só vira `erro_detalhe`
+      // (é o corpo da resposta de erro do provedor, nunca o prompt
+      // enviado, e não tem base64 de foto).
       const corpoErro = await r.text().catch(() => '');
-      const erroHttp = new Error(/PerDay/i.test(corpoErro) ? 'HTTP 429 cota do dia' : `HTTP ${r.status}`) as Error & { status_http?: number; erro_detalhe?: string };
+      const erroHttp = new Error(r.status === 429 && /PerDay/i.test(corpoErro) ? 'HTTP 429 cota do dia' : `HTTP ${r.status}`) as Error & { status_http?: number; erro_detalhe?: string };
       erroHttp.status_http = r.status;
-      erroHttp.erro_detalhe = corpoErro.slice(0, 200);
+      // Fix revisão Task 10, M1: corpo vazio (ou leitura falhada) não
+      // ganha o campo — "sem trecho" é campo ausente, não string vazia.
+      if (corpoErro) erroHttp.erro_detalhe = corpoErro.slice(0, 200);
       throw erroHttp;
     }
     if (!r.body) throw new Error(`HTTP ${r.status}`);
@@ -151,8 +155,14 @@ async function chamarModelo(modelo: string, corpo: unknown, esperaPrimeiro: numb
     // F11: o catch reembrulha o erro — sem copiar, o status_http e o
     // erro_detalhe anexados acima se perderiam antes de chegar a gerar().
     const origem = e as { status_http?: number; erro_detalhe?: string };
-    if (typeof origem?.status_http === 'number') erro.status_http = origem.status_http;
-    if (typeof origem?.erro_detalhe === 'string') erro.erro_detalhe = origem.erro_detalhe;
+    // Fix revisão Task 10, M2: se o aborto disparou durante a leitura
+    // do corpo, a mensagem final é a de aborto — os campos do HTTP
+    // (status/detalhe) não valem para ela e não são copiados.
+    // M1: erro_detalhe vazio também não é copiado.
+    if (!ctrl.signal.aborted) {
+      if (typeof origem?.status_http === 'number') erro.status_http = origem.status_http;
+      if (origem?.erro_detalhe) erro.erro_detalhe = origem.erro_detalhe;
+    }
     throw erro;
   } finally { clearTimeout(t1); clearTimeout(t2); }
 }
@@ -219,7 +229,9 @@ export async function gerar(tipo: string, corpo: unknown, validar: (t: string) =
         const tentativa: Tentativa = { modelo, ok: false, ms: Date.now() - t0, pb: marca.pb, erro: rodada ? `r${rodada + 1}: ${erro}` : erro };
         const origem = e as { status_http?: number; erro_detalhe?: string };
         if (typeof origem?.status_http === 'number') tentativa.status_http = origem.status_http;
-        if (typeof origem?.erro_detalhe === 'string') tentativa.erro_detalhe = origem.erro_detalhe;
+        // Fix revisão Task 10, M1: erro_detalhe vazio não é copiado —
+        // "sem trecho" é campo ausente, não string vazia.
+        if (origem?.erro_detalhe) tentativa.erro_detalhe = origem.erro_detalhe;
         tentativas.push(tentativa);
         if (/cota do dia/.test(erro)) { semCota.add(modelo); descanso.set(modelo, Date.now() + DESCANSO_DIA_MS); }
         else if (/HTTP 429|HTTP 503|UNAVAILABLE|RESOURCE_EXHAUSTED|sem resposta/.test(erro)) descanso.set(modelo, Date.now() + DESCANSO_MS);

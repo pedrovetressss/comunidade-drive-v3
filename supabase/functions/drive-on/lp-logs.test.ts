@@ -667,18 +667,21 @@ describe('detalhe do erro por tentativa (F11)', () => {
       const g = await gerar('lp', {}, validar);
       expect(g.valor).toEqual({ ok: true });
       expect(g.tentativas).toHaveLength(3);
-      expect(g.tentativas[0].modelo).toBe('gemini-3.8-flash');
-      expect(g.tentativas[0].ok).toBe(false);
-      expect(g.tentativas[0].erro).toBe('HTTP 429 cota do dia');
-      expect(g.tentativas[0].status_http).toBe(429);
-      expect(g.tentativas[0].erro_detalhe).toContain('PerDay');
-      expect(g.tentativas[1].modelo).toBe('gemini-3.5-flash-lite');
-      expect(g.tentativas[1].status_http).toBe(429);
-      expect(g.tentativas[1].erro_detalhe).toContain('PerDay');
+      // Fix revisão Task 10, M3: as tentativas de 429 são encontradas
+      // por status_http, não por índice — a ordem dos modelos depende
+      // do descanso acumulado dos testes anteriores do arquivo.
+      const falhas429 = g.tentativas.filter((t) => t.status_http === 429);
+      expect(falhas429).toHaveLength(2);
+      for (const f of falhas429) {
+        expect(f.ok).toBe(false);
+        expect(f.erro).toBe('HTTP 429 cota do dia');
+        expect(f.erro_detalhe).toContain('PerDay');
+      }
       // A tentativa vencedora não ganha status_http nem erro_detalhe.
-      expect(g.tentativas[2].ok).toBe(true);
-      expect(g.tentativas[2].status_http).toBeUndefined();
-      expect(g.tentativas[2].erro_detalhe).toBeUndefined();
+      const vencedora = g.tentativas.find((t) => t.ok);
+      expect(vencedora).toBeDefined();
+      expect(vencedora?.status_http).toBeUndefined();
+      expect(vencedora?.erro_detalhe).toBeUndefined();
     } finally {
       globalThis.fetch = fetchOriginal;
     }
@@ -702,6 +705,29 @@ describe('detalhe do erro por tentativa (F11)', () => {
       expect(g.tentativas[0].status_http).toBe(503);
       expect(g.tentativas[0].erro_detalhe).toBe(corpoLongo.slice(0, 200));
       expect(g.tentativas[0].erro_detalhe?.length).toBe(200);
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+  });
+
+  it('gerar com 503 cujo corpo menciona PerDay registra erro HTTP 503, não cota do dia (fix I1)', async () => {
+    // Reprodução do caso do revisor: 503 com PerDay no corpo não pode
+    // virar 'HTTP 429 cota do dia' (que tiraria o modelo por 30 min) —
+    // o texto do erro segue o status real, e o detalhe guarda o corpo.
+    let chamadas = 0;
+    const corpo = JSON.stringify({ error: { message: 'Quota exceeded for quota metric PerDay: foo' } });
+    globalThis.fetch = (async () => {
+      chamadas++;
+      if (chamadas === 1) return new Response(corpo, { status: 503 });
+      return new Response(sseSucesso(JSON.stringify({ ok: true })), { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+    }) as typeof fetch;
+    try {
+      const g = await gerar('lp', {}, validar);
+      expect(g.valor).toEqual({ ok: true });
+      expect(g.tentativas).toHaveLength(2);
+      expect(g.tentativas[0].erro).toBe('HTTP 503');
+      expect(g.tentativas[0].status_http).toBe(503);
+      expect(g.tentativas[0].erro_detalhe).toContain('PerDay');
     } finally {
       globalThis.fetch = fetchOriginal;
     }
