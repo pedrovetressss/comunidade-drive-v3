@@ -132,15 +132,23 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
    (assets/css/telas/inicio.css; a base .ini-b-card, o corpo, o título, o texto
    e o pé já vêm de v3.min.css). Aqui vão só as regras que vivem no inicio.css:
    a cor de cada card (--k), a capa 16/10 com o degradê que se funde no card,
-   o hover e o alinhamento em grade — com os mesmos valores exatos. */
+   o hover e o alinhamento em grade — com os mesmos valores exatos.
+   O :active repete o :hover com os mesmos valores: no celular o toque não
+   dispara :hover enquanto o dedo está no card (o app também não tem :active),
+   então sem ele o card não acende nem levanta durante o toque. */
 #lp-dentro .ini-b-card.k-jarvis { --k: #c8f53c; }
 #lp-dentro .ini-b-card.k-pagina { --k: #8b5cf6; }
 #lp-dentro .ini-b-card.k-carrossel { --k: #f0a23a; }
 #lp-dentro .ini-b-card.k-video { --k: #b4ff4a; }
-#lp-dentro .ini-b-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--k) 70%, var(--borda)); box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--k) 60%, transparent); text-decoration: none; }
+#lp-dentro .ini-b-card:hover, #lp-dentro .ini-b-card:active { transform: translateY(-4px); border-color: color-mix(in srgb, var(--k) 70%, var(--borda)); box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--k) 60%, transparent); text-decoration: none; }
 #lp-dentro .ini-b-capa { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--superficie); }
 #lp-dentro .ini-b-capa::after { content: ''; position: absolute; inset: auto 0 -1px; height: 45%; background: linear-gradient(transparent, var(--superficie)); pointer-events: none; }
-#lp-dentro .ini-b-card:hover .ini-b-capa img { transform: scale(1.04); }
+#lp-dentro .ini-b-card:hover .ini-b-capa img, #lp-dentro .ini-b-card:active .ini-b-capa img { transform: scale(1.04); }
+/* Título dos 4 cards com o tamanho dos cards NÃO-destaque do Início
+   (v3.css .ini-b-txt h2): .lp-secao h2 tem a mesma especificidade (0,1,1) e o
+   landing carrega depois, então vencia e deixava o título maior (38px a 1280px,
+   28px a 390px). O #lp-dentro (1,1,1) vence; vale em todas as larguras. */
+#lp-dentro .ini-b-txt h2 { font-size: clamp(1.5rem, 1.25rem + .6vw, 1.75rem); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 /* a borda de baixo da arte some em transparente: no hover o Chrome desenhava ali 1px escuro, sob a 1a linha do titulo */
 #lp-dentro .ini-b-capa { -webkit-mask-image: linear-gradient(#000 calc(100% - 6px), transparent); mask-image: linear-gradient(#000 calc(100% - 6px), transparent); }
 #lp-dentro .ini-b-pe .btn .ic { margin-left: 4px; }
