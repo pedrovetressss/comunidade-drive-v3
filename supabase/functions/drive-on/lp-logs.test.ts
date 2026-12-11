@@ -67,7 +67,7 @@ function eloDb(est: EloEstado = {}): Record<string, unknown> {
 // do Supabase do primeiro arquivo carregado venceria (mesmo padrão de
 // lp-fase4.test.ts, que usa `?fase4`). Sem ele, registrar() aqui usaria o
 // mock genérico de outro arquivo e nunca devolveria o id.
-const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp, receitaEstilo, registrar, textoPromptSemFotos, registrarPromptResposta, registrarProgressoLP } = await import('./index.ts?logs');
+const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp, receitaEstilo, registrar, textoPromptSemFotos, registrarPromptResposta, registrarProgressoLP, buscarCandidatas, linkSemMarca } = await import('./index.ts?logs');
 
 describe('função central de log (F9)', () => {
   it('linhaLogLP põe evento e ts primeiro e serializa em 1 linha', () => {
@@ -475,5 +475,170 @@ describe('registrarProgressoLP com erro (F6)', () => {
     await registrarProgressoLP('uid-teste', uuid, 'pronto', 'não devia gravar');
     expect(ultimoUpsert).not.toBeNull();
     expect('erro' in (ultimoUpsert as Record<string, unknown>)).toBe(false);
+  });
+});
+
+describe('motivo de falha de foto do banco (F10)', () => {
+  const fetchOriginal = globalThis.fetch;
+  const fotoBanco = (id: number) => ({ id, title: `Foto ${id}`, tags: ['padaria'], image: { source: { url: `https://img.exemplo/foto-${id}.jpg` } } });
+
+  it('buscarCandidatas preenche info.motivo http_503 quando a API dá 503', async () => {
+    globalThis.fetch = (async () => new Response('{}', { status: 503 })) as typeof fetch;
+    try {
+      const info: Record<string, unknown> = {};
+      const lista = await buscarCandidatas('cozinha planejada', false, new Set(), info);
+      expect(lista).toEqual([]);
+      expect(info.motivo).toBe('http_503');
+      expect(info.status).toBe(503);
+      expect(typeof info.ms).toBe('number');
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+  });
+
+  it('buscarCandidatas com sucesso preenche motivo ok', async () => {
+    globalThis.fetch = (async () => new Response(JSON.stringify({ data: [fotoBanco(11)] }), { status: 200 })) as typeof fetch;
+    try {
+      const info: { motivo?: string; ms?: number; status?: number | null } = {};
+      const lista = await buscarCandidatas('pão fresco', false, new Set(), info);
+      expect(lista).toHaveLength(1);
+      expect(lista[0].id).toBe(11);
+      expect(info.motivo).toBe('ok');
+      expect(info.status).toBe(200);
+      expect(typeof info.ms).toBe('number');
+      expect(info.ms as number).toBeGreaterThanOrEqual(0);
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+  });
+
+  it('buscarCandidatas sem data no corpo preenche motivo sem_dados', async () => {
+    globalThis.fetch = (async () => new Response(JSON.stringify({}), { status: 200 })) as typeof fetch;
+    try {
+      const info: { motivo?: string; ms?: number; status?: number | null } = {};
+      const lista = await buscarCandidatas('pão fresco', false, new Set(), info);
+      expect(lista).toEqual([]);
+      expect(info.motivo).toBe('sem_dados');
+      expect(info.status).toBe(200);
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+  });
+
+  it('buscarCandidatas com a rede fora preenche motivo rede e status null', async () => {
+    globalThis.fetch = (async () => { throw new Error('rede fora'); }) as typeof fetch;
+    try {
+      const info: { motivo?: string; ms?: number; status?: number | null } = {};
+      const lista = await buscarCandidatas('pão fresco', false, new Set(), info);
+      expect(lista).toEqual([]);
+      expect(info.motivo).toBe('rede');
+      expect(info.status).toBeNull();
+      expect(typeof info.ms).toBe('number');
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+  });
+
+  it('buscarCandidatas sem info continua devolvendo a lista (parâmetro opcional)', async () => {
+    globalThis.fetch = (async () => new Response(JSON.stringify({ data: [fotoBanco(11)] }), { status: 200 })) as typeof fetch;
+    try {
+      const lista = await buscarCandidatas('pão fresco', false, new Set());
+      expect(lista.map((c) => c.id)).toEqual([11]);
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+  });
+
+  it('linkSemMarca com sucesso preenche motivo ok e devolve a url', async () => {
+    globalThis.fetch = (async () => new Response(JSON.stringify({ data: { url: 'https://cdn.exemplo/foto-11.jpg' } }), { status: 200 })) as typeof fetch;
+    try {
+      const info: { motivo?: string; status?: number | null } = {};
+      const url = await linkSemMarca(11, info);
+      expect(url).toBe('https://cdn.exemplo/foto-11.jpg');
+      expect(info.motivo).toBe('ok');
+      expect(info.status).toBe(200);
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+  });
+
+  it('linkSemMarca com 503 preenche motivo http_503 e devolve null', async () => {
+    globalThis.fetch = (async () => new Response('{}', { status: 503 })) as typeof fetch;
+    try {
+      const info: { motivo?: string; status?: number | null } = {};
+      const url = await linkSemMarca(11, info);
+      expect(url).toBeNull();
+      expect(info.motivo).toBe('http_503');
+      expect(info.status).toBe(503);
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+  });
+
+  it('linkSemMarca sem url no corpo preenche motivo sem_url', async () => {
+    globalThis.fetch = (async () => new Response(JSON.stringify({ data: {} }), { status: 200 })) as typeof fetch;
+    try {
+      const info: { motivo?: string; status?: number | null } = {};
+      const url = await linkSemMarca(11, info);
+      expect(url).toBeNull();
+      expect(info.motivo).toBe('sem_url');
+      expect(info.status).toBe(200);
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+  });
+
+  it('linkSemMarca com a rede fora preenche motivo rede e status null', async () => {
+    globalThis.fetch = (async () => { throw new Error('rede fora'); }) as typeof fetch;
+    try {
+      const info: { motivo?: string; status?: number | null } = {};
+      const url = await linkSemMarca(11, info);
+      expect(url).toBeNull();
+      expect(info.motivo).toBe('rede');
+      expect(info.status).toBeNull();
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+  });
+
+  it('lp() com o banco de fotos fora (503) ainda devolve a LP — os contadores não mudam o comportamento', async () => {
+    // Gemini devolve LP válida; Magnific dá 503 em tudo; o embedding dá
+    // 400 e cai para relevância. A geração continua: as fotos do banco
+    // somem do HTML e a LP volta normalmente (contadores F10 só coletam).
+    const saidaIA = JSON.stringify({
+      titulo: 'Padaria Pão Dourado',
+      descricao: 'Pão fresco todo dia em São Paulo.',
+      cores: { principal: '#7c2d12', destaque: '#f59e0b', fundo: 'claro' },
+      imagens: [
+        { id: 1, busca: 'pão fresco padaria', alt: 'Pães frescos', foto_usuario: -1 },
+        { id: 2, busca: 'bolo caseiro', alt: 'Bolo caseiro', foto_usuario: -1 },
+        { id: 3, busca: 'café da manhã', alt: 'Café da manhã', foto_usuario: -1 },
+      ],
+      corpo: '<header class="topo"><span>Padaria Pão Dourado</span><a class="btn" href="{{WHATSAPP}}">Chamar</a></header>\n<section><div class="hero-foto"><img src="{{IMG_1}}" alt="Pães frescos"></div><h1>Pão fresco todo dia</h1></section>\n<footer>Padaria Pão Dourado · São Paulo</footer>',
+      css: '',
+    });
+    globalThis.fetch = (async (url: unknown) => {
+      const u = String(url);
+      if (u.includes('streamGenerateContent')) {
+        const sse = `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: saidaIA }] }, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 200 } })}\n`;
+        return new Response(sse, { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+      }
+      if (u.includes('batchEmbedContents')) return new Response('{}', { status: 400 });
+      if (u.includes('api.magnific.com')) return new Response('{}', { status: 503 });
+      throw new Error(`fetch inesperado: ${u}`);
+    }) as typeof fetch;
+    try {
+      const r = await lp('uid-teste', {
+        briefing: 'Padaria Pão Dourado em Goiânia. Vendo pão francês e bolo caseiro a partir de R$ 12 para famílias do bairro. Diferencial: forno a lenha.',
+        whatsapp: '(62) 99999-1234',
+        tom: 'Direto e simples',
+        estilo: 'apple',
+      }, 0, null);
+      expect(r).not.toBeNull();
+      expect(r?.modelo).toBe('gemini-3.8-flash');
+      expect(r?.imagens).toEqual([]);
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
   });
 });

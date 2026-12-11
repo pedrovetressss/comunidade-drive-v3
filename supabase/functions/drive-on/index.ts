@@ -522,24 +522,31 @@ function textoCandidata(it: Record<string, unknown>): string {
   return partes.join(' ').slice(0, 500);
 }
 // Igual à busca do buscarFoto, mas devolve a lista em ordem de relevância,
-// sem embaralhar, para o embedding escolher por sentido.
-export async function buscarCandidatas(termo: string, deitada: boolean, usados: Set<number>): Promise<CandidataFoto[]> {
+// sem embaralhar, para o embedding escolher por sentido. `info` (F10) é
+// opcional e só coleta o motivo da falha: 'ok' | 'http_<status>' |
+// 'sem_dados' | 'rede' — nunca muda a lista devolvida.
+export async function buscarCandidatas(termo: string, deitada: boolean, usados: Set<number>, info?: { motivo?: string; ms?: number; status?: number | null }): Promise<CandidataFoto[]> {
+  const inicio = Date.now();
+  const fim = (lista: CandidataFoto[], motivo: string, status: number | null) => {
+    if (info) { info.motivo = motivo; info.status = status; info.ms = Date.now() - inicio; }
+    return lista;
+  };
   try {
     const q = new URLSearchParams({ term: termo, limit: '12', order: 'relevance', 'filters[content_type][photo]': '1', 'filters[license][freemium]': '1' });
     if (deitada) q.set('filters[orientation][landscape]', '1');
     const r = await fetch(`https://api.magnific.com/v1/resources?${q}`, { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } });
-    if (!r.ok) return [];
+    if (!r.ok) return fim([], `http_${r.status}`, r.status);
     const d = await r.json().catch(() => null);
-    if (!d || !Array.isArray(d.data)) return [];
-    return (d.data as Record<string, unknown>[]).filter((it) => {
+    if (!d || !Array.isArray(d.data)) return fim([], 'sem_dados', r.status);
+    return fim((d.data as Record<string, unknown>[]).filter((it) => {
       const u = (it?.image as Record<string, unknown> | undefined)?.source as Record<string, unknown> | undefined;
       return typeof u?.url === 'string' && u.url && !usados.has(it.id as number);
     }).map((it) => {
       const u = ((it.image as Record<string, unknown>).source as Record<string, unknown>).url as string;
       return { id: it.id as number, caminho: new URL(u).pathname, titulo: String(it.title || ''), texto: textoCandidata(it) };
-    });
+    }), 'ok', r.status);
   } catch {
-    return [];
+    return fim([], 'rede', null);
   }
 }
 // Uma só chamada em lote para transformar textos em vetores. Em qualquer
@@ -615,11 +622,18 @@ export function escolherFotosPorSentido(
     return melhor;
   });
 }
-async function linkSemMarca(id: number) {
+// Link de download sem marca d'água da foto do banco. `info` (F10) é
+// opcional e só coleta o motivo do null: 'ok' | 'http_<status>' |
+// 'sem_url' | 'rede' — nunca muda o valor devolvido. Exportada só para
+// teste, como buscarCandidatas/receitaEstilo/embedsEmLote.
+export async function linkSemMarca(id: number, info?: { motivo?: string; status?: number | null }) {
   const r = await fetch(`https://api.magnific.com/v1/resources/${id}/download?image_size=medium`, { headers: { 'x-magnific-api-key': MAGNIFIC } }).catch(() => null);
-  if (!r?.ok) return null;
+  if (!r) { if (info) { info.motivo = 'rede'; info.status = null; } return null; }
+  if (!r.ok) { if (info) { info.motivo = `http_${r.status}`; info.status = r.status; } return null; }
   const d = await r.json().catch(() => null);
-  return (d?.data?.url as string | undefined) || null;
+  const url = (d?.data?.url as string | undefined) || null;
+  if (info) { info.motivo = url ? 'ok' : 'sem_url'; info.status = r.status; }
+  return url;
 }
 async function buscarVideo(termo: string) {
   const q = new URLSearchParams({ term: termo, page: '1', order: 'relevance' });
@@ -1419,6 +1433,12 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   let embeddingOk = false;
   let embeddingMotivo: string | null = null;
   let embeddingMs = 0;
+  // F10 — contadores para a linha F9 (Task 11): falhas silenciosas de
+  // foto do banco. Só coleta; nada aqui muda a LP devolvida.
+  let candidatasTotal = 0;
+  let espacosSemCandidata = 0;
+  let linksNulos = 0;
+  let downloadsFalhados = 0;
   // A IA precisa saber qual é o contato desta página: sem essa linha ela
   // usaria {{WHATSAPP}} mesmo sem WhatsApp no briefing.
   const instrucaoContato = link ? '' : contato
@@ -1494,9 +1514,18 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   const espacos = d.imagens.slice(0, 5);
   const espacosBanco = espacos.map((im, i) => ({ im, i })).filter(({ im }) => !(im.foto_usuario >= 0 && im.foto_usuario < fotosUsuario.length));
   const candidatasPorEspaco = await Promise.all(espacosBanco.map(async ({ im, i }) => {
-    const lista = await buscarCandidatas(im.busca, i === 0, usados);
+    // F10: um `info` novo por chamada; os motivos ficam com o chamador
+    // (aqui só contam: total de candidatas e espaços sem nada nas 2
+    // tentativas) e a lista devolvida é a mesma de antes.
+    const infoBusca: { motivo?: string; ms?: number; status?: number | null } = {};
+    const lista = await buscarCandidatas(im.busca, i === 0, usados, infoBusca);
+    candidatasTotal += lista.length;
     if (lista.length) return lista;
-    return await buscarCandidatas(b.negocio.split(/[,.-]/)[0], true, usados);
+    const infoReserva: { motivo?: string; ms?: number; status?: number | null } = {};
+    const reserva = await buscarCandidatas(b.negocio.split(/[,.-]/)[0], true, usados, infoReserva);
+    candidatasTotal += reserva.length;
+    if (!reserva.length) espacosSemCandidata++;
+    return reserva;
   }));
   const textosEspacos = espacosBanco.map(({ im }) => `${im.busca}. ${im.alt}`);
   const textosCandidatas = candidatasPorEspaco.flatMap((lista, k) => lista.map((c) => c.texto || espacosBanco[k].im.busca));
@@ -1541,13 +1570,16 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     const achou = escolhidaPorEspaco.get(i) ?? null;
     if (!achou) return null;
     // Ajustes 3 · Parte 4: a foto vem do download da API (sem marca d'água), em tamanho médio (~1.200 px), e não da prévia do banco
-    const url = await linkSemMarca(achou.id);
-    if (!url) return null;
+    // F10: url null conta em linksNulos; download com !r.ok ou catch
+    // conta em downloadsFalhados — só coleta, o retorno é o mesmo.
+    const infoLink: { motivo?: string; status?: number | null } = {};
+    const url = await linkSemMarca(achou.id, infoLink);
+    if (!url) { linksNulos++; return null; }
     try {
-      const r = await fetch(url); if (!r.ok) return null;
+      const r = await fetch(url); if (!r.ok) { downloadsFalhados++; return null; }
       const bytes = new Uint8Array(await r.arrayBuffer());
       return { id: im.id, url, arquivo: `imagens/foto-${im.id}.jpg`, b64: b64(bytes), kb: Math.round(bytes.length / 1024) };
-    } catch { return null; }
+    } catch { downloadsFalhados++; return null; }
   }));
   d.html = await htmlPronto;
   const fotos = await fotosProntas;
