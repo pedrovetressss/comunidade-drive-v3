@@ -1,5 +1,5 @@
 // Comunidade DRIVE v3 · DRIVE AI.
-// Uma função, 6 ações: 'chat' (persona.md), 'lp' (lp-gerador.md + banco de imagens do Magnific), 'clone-site' (lp-clone.md),
+// Uma função, 6 ações: 'chat' (persona.md), 'lp' (lp-livre.md + banco de imagens do Magnific), 'clone-site' (lp-clone.md),
 // 'posts' (posts-anuncios.md),
 // 'motion' (motion.md: a IA escolhe as cenas da biblioteca do motor do site, que o navegador grava em vídeo) e 'carrossel'
 // (carrossel.md: o texto dos slides; a arte da capa sai do banco de imagens e, se o banco não achar nada, da ilustração em SVG que o Gemini desenhou).
@@ -25,8 +25,12 @@ const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SE
 // (1º pedaço em 0,7 a 1,8 s). O 3.6 Flash é o reserva mais rápido enquanto tem cota (1º pedaço em 1,5 a 2,1 s; o grátis dá 20 pedidos
 // por dia); sem cota, ele volta 429 na hora e descansa, e o 3.1 Flash Lite (1º pedaço em 2,3 a 17 s, cota maior) assume.
 // O 3.8 Flash fica por último: no grátis ele deu 503 ou 429 (20 pedidos por dia) em quase todas as medições.
+// Fase 3 (item 10): só a LP começa no 3.8 Flash, o mais capaz — a página é a geração que mais ganha com ele. Os leves continuam
+// como reserva, com o mesmo roteamento de hoje. chat, posts, motion e carrossel continuam começando no 3.5 Flash Lite.
+// `clonarSite` também usa gerar('lp', ...) e passa a começar no 3.8 — aceito: é geração de página, só de admin.
 const ORDEM = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'];
-const MODELOS: Record<string, string[]> = { chat: ORDEM, lp: ORDEM, posts: ORDEM, motion: ORDEM, carrossel: ORDEM };
+const ORDEM_LP = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite'];
+export const MODELOS: Record<string, string[]> = { chat: ORDEM, lp: ORDEM_LP, posts: ORDEM, motion: ORDEM, carrossel: ORDEM };
 // US$ por 1 milhão de tokens (entrada, saída com raciocínio, entrada em cache), tabela do Google AI Studio de 07/12/2026
 const PRECO: Record<string, [number, number, number]> = {
   'gemini-3.1-flash-lite': [0.25, 1.5, 0.025],
@@ -755,7 +759,7 @@ const MODULOS_LP: Record<string, { css: string; js: string }> = {
 };
 // Receita de cada estilo (Fase 2): só o arquivo do estilo escolhido entra no
 // contexto da IA, nunca os outros. Arquivo ausente no deploy = sem receita
-// (só a base lp-gerador.md), sem quebrar a geração.
+// (só a base lp-livre.md), sem quebrar a geração.
 const RECEITAS_LP: Record<string, string> = {
   apple: 'lp-apple.md',
   resend: 'lp-resend.md',
@@ -896,7 +900,158 @@ async function prepararBriefingLP(uid: string, briefing: Record<string, unknown>
   return { ...briefing, estilo };
 }
 const SCRIPT_EFEITOS_LP = `<script>(()=>{const b=document.body,fx=new Set((b.dataset.efeitos||'').split(/\\s+/)),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;let raf=0;const hero=b.querySelector('.hero-foto');if(fx.has('reveal')&&!reduce&&'IntersectionObserver'in window){document.documentElement.classList.add('lp-reveal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lp-visivel');io.unobserve(e.target)}}),{threshold:.12});const alvos=[...b.querySelectorAll('section,footer')];alvos.forEach(e=>io.observe(e));setTimeout(()=>alvos.forEach(e=>e.classList.add('lp-visivel')),4000)}if(hero&&!reduce&&(fx.has('tilt')||fx.has('float'))){const img=hero.querySelector('img');if(img){if(fine){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;img.style.setProperty('--tilt-x',(-y*5)+'deg');img.style.setProperty('--tilt-y',(x*7)+'deg')});hero.addEventListener('pointerleave',()=>{img.style.setProperty('--tilt-x','0deg');img.style.setProperty('--tilt-y','0deg')})}else{let rt=0;const move=()=>{if(rt)return;rt=requestAnimationFrame(()=>{rt=0;const r=hero.getBoundingClientRect(),p=Math.max(-.5,Math.min(.5,.5-r.top/Math.max(1,innerHeight)));img.style.setProperty('--tilt-x',(p*8)+'deg');img.style.setProperty('--tilt-y','0deg')})};addEventListener('scroll',move,{passive:true});move()}}}if((fx.has('zoom')||fx.has('parallax'))&&hero){const img=hero.querySelector('img');if(img&&!reduce){const move=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect(),v=Math.max(0,Math.min(1,1-r.bottom/Math.max(1,innerHeight)));if(fx.has('zoom'))img.style.setProperty('--scroll-scale',(1+v*.12).toFixed(3));if(fx.has('parallax'))img.style.setProperty('--scroll-y',(v*24)+'px')})};addEventListener('scroll',move,{passive:true});move()}}if(fx.has('matrix')&&!reduce){const c=document.createElement('canvas'),x=c.getContext('2d');if(x){c.className='lp-matrix';c.setAttribute('aria-hidden','true');b.prepend(c);let w=0,h=0,cols=[],timer;const size=16,fit=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Array(Math.ceil(w/size)).fill(0).map(()=>Math.random()*-30)};fit();addEventListener('resize',fit,{passive:true});timer=setInterval(()=>{x.fillStyle='rgba(3,9,6,.12)';x.fillRect(0,0,w,h);x.fillStyle='#39d86b';x.font=size+'px monospace';cols.forEach((y,i)=>{x.fillText(String.fromCharCode(0x30a0+Math.random()*96),i*size,y*size);if(y*size>h&&Math.random()>.975)cols[i]=0;else cols[i]++})},80);addEventListener('pagehide',()=>clearInterval(timer),{once:true})}}})();</script>`;
-async function montarLP(d: { titulo: string; descricao: string; cores: Record<string, string>; corpo: string }, estilo = 'apple', paleta: PaletaUsuario | null = null, efeito = 'nenhum', configExtra: Record<string, unknown> = {}) {
+// Fase 3 (correção): decodifica os escapes CSS antes de qualquer remoção.
+// Sem isso `u\72l(...)` e `@imp\6frt` passavam ilesos pelos replaces (que
+// olham o texto cru) e o navegador decodificava o escape ao interpretar —
+// o `url()` escapado carregava imagem externa e vazava o IP do visitante.
+// Regra do CSS: `\XX` é 1 a 6 dígitos hexadecimais + 1 espaço opcional
+// (CRLF conta como um só), `\c` é o caractere `c` literal, e `\` + quebra
+// de linha some (continuação de linha). Ponto de código inválido (0,
+// acima de 0x10FFFF ou substituto) vira U+FFFD, como o navegador faz.
+function decodificarEscapesCss(css: string) {
+  return css.replace(/\\([0-9a-fA-F]{1,6})(?:\r\n|[ \t\n\r\f])?|\\(\r\n|[\n\r\f])|\\(.)/gs, (_m, hex?: string, quebra?: string, c?: string) => {
+    if (quebra !== undefined) return '';
+    if (hex !== undefined) {
+      const cp = Number.parseInt(hex, 16);
+      if (cp === 0 || cp > 0x10ffff || (cp >= 0xd800 && cp <= 0xdfff)) return '�';
+      return String.fromCodePoint(cp);
+    }
+    return c ?? '';
+  });
+}
+
+// Fase 3 (item 9): o CSS da página vem da IA, no campo `css` da saída —
+// o servidor só higieniza antes de injetar. Tira o que pode puxar recurso
+// externo ou executar código, e corta no teto de tamanho.
+export function higienizarCssLP(css: string) {
+  return decodificarEscapesCss(String(css || ''))
+    .replace(/@import[^;]*;?/gi, '')
+    .replace(/url\(([^)]*)\)/gi, '')
+    .replace(/javascript:/gi, '')
+    .replace(/expression\s*\(/gi, '')
+    .replace(/behavior\s*:[^;}]*;?/gi, '')
+    .replace(/<\/?style[^>]*>/gi, '')
+    .slice(0, 20000);
+}
+
+// Token exato de uma classe no atributo `class` de uma tag: `\b` trata o
+// hífen como fronteira de palavra, então `topo-extra` passava como `topo`
+// e `hero-foto-extra` como `hero-foto`. Aqui o valor é dividido por espaço
+// e o token inteiro é comparado. Aceita aspas simples ou duplas.
+function temClasse(tag: string, classe: string): boolean {
+  const m = tag.match(/(?:^|\s)class\s*=\s*(?:"([^"]*)"|'([^']*)')/i);
+  if (!m) return false;
+  return (m[1] ?? m[2] ?? '').split(/\s+/).includes(classe);
+}
+
+// Posição do primeiro <div> com o token exato `hero-foto` na classe, com o
+// fechamento achado por contagem de profundidade — um <div> aninhado antes
+// da imagem não encerra o hero no primeiro `</div>`. Null sem hero ou sem
+// fechamento.
+function localizarHeroFoto(corpo: string): { inicio: number; fimAbertura: number; inicioFechamento: number; fim: number } | null {
+  for (const m of corpo.matchAll(/<div\b[^>]*>/gi)) {
+    if (m.index === undefined || !temClasse(m[0], 'hero-foto') || /\/>$/.test(m[0])) continue;
+    let profundidade = 1;
+    const i = m.index + m[0].length;
+    const resto = corpo.slice(i);
+    for (const t of resto.matchAll(/<\/?div\b[^>]*>/gi)) {
+      if (t.index === undefined) continue;
+      if (t[0].startsWith('</')) {
+        profundidade--;
+        if (profundidade === 0) return { inicio: m.index, fimAbertura: i, inicioFechamento: i + t.index, fim: i + t.index + t[0].length };
+      } else if (!/\/>$/.test(t[0])) profundidade++;
+    }
+    return null;
+  }
+  return null;
+}
+
+// Conteúdo interno do primeiro <div> com a classe `hero-foto`, ou null se
+// não houver.
+function conteudoHeroFoto(corpo: string): string | null {
+  const h = localizarHeroFoto(corpo);
+  return h ? corpo.slice(h.fimAbertura, h.inicioFechamento) : null;
+}
+
+// Injeções Pro no hero-foto (follow-mouse, xray, parallax), extraídas de
+// `lp()` para poder testar sem rede. Aceitam classe composta e aspas
+// simples no hero e acham o fechamento por profundidade, como o validador
+// — o que o validador aceita, a injeção consome. Sem hero, devolve o html
+// como veio.
+export function injetarHeroPro(html: string, op: { videoTag?: string; xrayBase?: string; xrayRevelacao?: string; camadasParallax?: string }): string {
+  let out = html;
+  if (op.videoTag) {
+    const h = localizarHeroFoto(out);
+    if (h) {
+      const hero = out.slice(h.inicio, h.fim).replace(/<img[^>]*>/i, op.videoTag);
+      out = out.slice(0, h.inicio) + hero + out.slice(h.fim);
+    }
+  }
+  if (op.xrayBase && op.xrayRevelacao) {
+    const h = localizarHeroFoto(out);
+    if (h) {
+      let hero = out.slice(h.inicio, h.fim);
+      const aberturaLen = h.fimAbertura - h.inicio;
+      hero = hero.slice(0, aberturaLen) + `<img class="lp-xray-revelada" src="${op.xrayRevelacao}" alt="" aria-hidden="true">` + hero.slice(aberturaLen);
+      const mImg = hero.slice(aberturaLen).match(/<img(?![^>]*lp-xray-revelada)[^>]*>/i);
+      if (mImg && mImg.index !== undefined) {
+        const pos = aberturaLen + mImg.index;
+        hero = hero.slice(0, pos) + `<img class="lp-xray-base" src="${op.xrayBase}" alt="" aria-hidden="true">` + hero.slice(pos);
+      }
+      out = out.slice(0, h.inicio) + hero + out.slice(h.fim);
+    }
+  }
+  if (op.camadasParallax) {
+    const h = localizarHeroFoto(out);
+    if (h) out = out.slice(0, h.fimAbertura) + `<div class="lp-parallax">${op.camadasParallax}</div>` + out.slice(h.fimAbertura);
+  }
+  return out;
+}
+
+// Fase 3 (item 9): validador puro da saída da LP em estrutura livre.
+// O contato exigido é o do briefing (regra condicional da Fase 2): com
+// WhatsApp exige {{WHATSAPP}}, com outro contato exige esse contato, sem
+// contato não exige nada. `fotosUsuario` é a quantidade de fotos enviadas.
+export function validarLP(texto: string, opts: { link: string; contato: string; fotosUsuario: number }) {
+  const d = JSON.parse(texto) as Record<string, unknown>;
+  if (!d || typeof d !== 'object' || Array.isArray(d)) throw new Error('saída inválida');
+  if (typeof d.titulo !== 'string' || !d.titulo.trim()) throw new Error('sem título');
+  if (typeof d.descricao !== 'string' || !d.descricao.trim()) throw new Error('sem descrição');
+  const cores = d.cores as Record<string, unknown> | null;
+  if (!cores || typeof cores !== 'object' || typeof cores.principal !== 'string' || typeof cores.destaque !== 'string' || typeof cores.fundo !== 'string') throw new Error('sem cores');
+  const corpo = d.corpo;
+  if (typeof corpo !== 'string' || !corpo.trim()) throw new Error('corpo vazio');
+  // Comentários HTML não contam: um <h1> ou <header class="topo"> só
+  // dentro de <!-- --> não é conteúdo real, e um segundo <h1> comentado
+  // não invalida a página. Todas as checagens abaixo lêem o corpo sem os
+  // comentários; o corpo devolvido continua o original.
+  const semComentarios = corpo.replace(/<!--[\s\S]*?-->/g, '');
+  if (!/<\/footer>/i.test(semComentarios)) throw new Error('corpo incompleto');
+  // Cabeçalho obrigatório do lp-livre.md: <header> com a classe `topo`.
+  // Aceita aspas simples ou duplas e qualquer ordem dos atributos; o token
+  // da classe é comparado inteiro (`topo-extra` não é `topo`).
+  const temTopo = [...semComentarios.matchAll(/<header\b[^>]*>/gi)].some((m) => temClasse(m[0], 'topo'));
+  if (!temTopo) throw new Error('sem cabeçalho topo');
+  const h1 = semComentarios.match(/<h1[\s>]/gi) || [];
+  if (h1.length === 0) throw new Error('sem título principal');
+  if (h1.length > 1) throw new Error('mais de um título principal');
+  if (!/\{\{IMG_\d+\}\}/.test(semComentarios)) throw new Error('sem imagem no corpo');
+  // O hero-foto precisa conter a primeira imagem dentro dele — não basta a
+  // classe existir nem a imagem estar em outra seção. Conta a profundidade
+  // dos <div> para achar o fechamento certo mesmo com <div> aninhado dentro.
+  const hero = conteudoHeroFoto(semComentarios);
+  if (hero === null) throw new Error('sem hero-foto');
+  if (!/<img\b[^>]*\bsrc\s*=\s*(?:"\{\{IMG_1\}\}"|'\{\{IMG_1\}\}')/i.test(hero)) throw new Error('hero-foto sem a primeira imagem');
+  if (opts.link) { if (!semComentarios.includes('{{WHATSAPP}}')) throw new Error('sem botão de WhatsApp'); }
+  else if (opts.contato) { if (!semComentarios.includes(opts.contato)) throw new Error('sem contato do briefing'); }
+  if (!Array.isArray(d.imagens) || !d.imagens.length) throw new Error('sem imagens');
+  if (d.imagens.some((im) => {
+    const f = (im as Record<string, unknown>)?.foto_usuario;
+    return !Number.isInteger(f) || Number(f) < -1 || Number(f) >= opts.fotosUsuario;
+  })) throw new Error('foto_usuario fora das imagens enviadas');
+  return d;
+}
+async function montarLP(d: { titulo: string; descricao: string; cores: Record<string, string>; corpo: string; css?: string }, estilo = 'apple', paleta: PaletaUsuario | null = null, efeito = 'nenhum', configExtra: Record<string, unknown> = {}) {
   const config = ESTILOS_LP[estilo] || ESTILOS_LP.apple;
   const hex = (v: unknown, padrao: string) => (/^#[0-9a-f]{6}$/i.test(String(v || '').trim()) ? String(v).trim().toLowerCase() : padrao);
   const fundo = hex(paleta?.fundo, config.fundo);
@@ -940,12 +1095,18 @@ async function montarLP(d: { titulo: string; descricao: string; cores: Record<st
   const hashScript = scriptConteudo ? `'sha256-${btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(scriptConteudo)))))}'` : "'none'";
   const csp = `default-src 'none'; media-src data: https:; img-src 'self' data: https:; style-src 'unsafe-inline'; script-src ${hashScript}; connect-src 'none'; font-src data:; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'`;
   const cssEstilo = modulo ? MODULOS_LP_TEXTO[modulo.css] : '';
+  // Fase 3 (item 9): o CSS da IA entra depois do molde e do CSS do módulo
+  // Pro, então vence em mesma especificidade; os presets de layout
+  // (body[data-layout=...]) e os `!important` Pro continuam vencendo.
+  // Higienizado; vazio quando a IA não mandou.
+  const cssIA = higienizarCssLP(d.css || '');
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${attr(limpo(d.titulo, 70))}</title><meta name="description" content="${attr(limpo(d.descricao, 160))}">
 <meta http-equiv="Content-Security-Policy" content="${attr(csp)}">
 <style>${MODULOS_LP_TEXTO['lp-molde.css']}
 ${cssEstilo}
+${cssIA}
  :root{--p:${p};--d:${dd};--sobre-p:${sobre(p)};--sobre-d:${sobre(dd)};--f:${fundo};--f2:${alternado};--t:${textoLP};--m:${mutado};--c:${card};--b:${borda};--r:${config.raio};--lp-fonte:${config.fonte};--lp-display:${config.display};--lp-sombra:${config.sombra}}</style></head>
 <body${escuro ? ' class="escuro"' : ''} data-estilo="${estilo}" data-layout="${config.layout}" data-efeitos="${efeitos}">
 ${corpo}
@@ -996,10 +1157,10 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   const rotulos = moderno
     ? { ...(negocioSeparado ? { negocio: 'Negócio e cidade' } : {}), briefing: 'Briefing completo: negócio e cidade, oferta e preço, público, diferencial, provas reais e objetivo da página', tom: 'Tom', estilo: 'Estilo visual e direção de arte', cores: 'Mapa de cores escolhido' }
     : { negocio: 'Negócio e cidade', oferta: 'Oferta e preço', publico: 'Para quem', diferencial: 'Diferencial', prova: 'Prova', tom: 'Tom', estilo: 'Estilo visual e direção de arte', cores: 'Cores escolhidas pela pessoa', pedido: 'Pedido específico para a página' };
-  const sistemaBase = await texto('lp-gerador.md');
+  const sistemaBase = await texto('lp-livre.md');
   const promptHibrido = await receitaEstilo(estilo);
   // A IA precisa saber qual é o contato desta página: sem essa linha ela
-  // seguiria o modelo fixo e usaria {{WHATSAPP}} mesmo sem WhatsApp.
+  // usaria {{WHATSAPP}} mesmo sem WhatsApp no briefing.
   const instrucaoContato = link ? '' : contato
     ? `\n\nContato desta página: ${contato}. Use esse contato em todos os botões de contato (href="${linkDoContato(contato)}") e não use WhatsApp nem {{WHATSAPP}}.`
     : '\n\nEsta página não tem contato: não inclua botão, link ou texto de contato (nada de WhatsApp, e-mail ou telefone).';
@@ -1008,30 +1169,28 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
     systemInstruction: { parts: [{ text: sistema }] },
     contents: [{ role: 'user', parts: partesComFotos(`${briefingTexto({ ...dados, fotos: fotosUsuario.length ? fotosUsuario.map((f) => f.id).join(', ') : 'nenhuma' }, { ...rotulos, fotos: 'Fotos anexadas, com índices para escolha' })}\nEm cada item de imagens, foto_usuario deve ser o índice da foto anexada que combina com aquela seção, ou -1. Não repita uma foto. Gere a página.`, fotosUsuario) }],
     generationConfig: {
-      temperature: 0.7, maxOutputTokens: 20000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
+      // Fase 3 (item 9): temperatura 0.85 para variar a composição por
+      // padrão; teto de 30.000 tokens porque página inteira + CSS é mais
+      // longa — com 20.000 o corte por token quebraria a geração em todos
+      // os modelos. thinkingLevel fica 'low': o 1º pedaço da resposta
+      // precisa chegar em até 6 s (ESPERA_PRIMEIRO_MS) e raciocínio alto
+      // atrasa o primeiro token.
+      temperature: 0.85, maxOutputTokens: 30000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
       responseJsonSchema: {
         type: 'object', required: ['titulo', 'descricao', 'cores', 'imagens', 'corpo'], properties: {
           titulo: { type: 'string' }, descricao: { type: 'string' },
           cores: { type: 'object', required: ['principal', 'destaque', 'fundo'], properties: { principal: { type: 'string' }, destaque: { type: 'string' }, fundo: { type: 'string', enum: ['claro', 'escuro'] } } },
           imagens: { type: 'array', minItems: 3, maxItems: 5, items: { type: 'object', required: ['id', 'busca', 'alt', 'foto_usuario'], properties: { id: { type: 'integer' }, busca: { type: 'string' }, alt: { type: 'string' }, foto_usuario: { type: 'integer', minimum: -1, maximum: 2 } } } },
           corpo: { type: 'string' },
+          // `css` não entra em `required`: pode vir vazio e o servidor usa ''.
+          css: { type: 'string' },
         },
       },
     },
   };
-  const g = await gerar('lp', corpo, (t) => {
-    const d = JSON.parse(t);
-    if (!/<section[\s>]/i.test(d.corpo || '') || !/<\/footer>/i.test(d.corpo)) throw new Error('corpo incompleto');
-    // O contato exigido é o do briefing: WhatsApp quando há WhatsApp, o outro
-    // contato (URL ou e-mail) quando não há, e nenhum quando não há contato.
-    if (link) { if (!d.corpo.includes('{{WHATSAPP}}')) throw new Error('sem botão de WhatsApp'); }
-    else if (contato) { if (!d.corpo.includes(contato)) throw new Error('sem contato do briefing'); }
-    if (!Array.isArray(d.imagens) || !d.imagens.length) throw new Error('sem imagens');
-    if (d.imagens.some((im: Record<string, unknown>) => !Number.isInteger(im.foto_usuario) || Number(im.foto_usuario) < -1 || Number(im.foto_usuario) >= fotosUsuario.length)) throw new Error('foto_usuario fora das imagens enviadas');
-    return d;
-  }, falhar);
+  const g = await gerar('lp', corpo, (t) => validarLP(t, { link, contato, fotosUsuario: fotosUsuario.length }), falhar);
   if (!g.valor) { await registrar(uid, 'lp', g); return null; }
-  const d = g.valor as { titulo: string; descricao: string; cores: Record<string, string>; imagens: { id: number; busca: string; alt: string; foto_usuario: number }[]; corpo: string; html: string };
+  const d = g.valor as { titulo: string; descricao: string; cores: Record<string, string>; imagens: { id: number; busca: string; alt: string; foto_usuario: number }[]; corpo: string; css: string; html: string };
   const cores = moderno ? [] : coresPersonalizadas.match(/#[0-9a-fA-F]{6}/g) || [];
   if (cores[0]) d.cores.principal = cores[0];
   if (cores[1]) d.cores.destaque = cores[1];
@@ -1102,8 +1261,8 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
     // flutuante é só do WhatsApp, então sai em vez de apontar para outro lugar.
     html = html.replace(/<a\b(?=[^>]*\bclass="zap")(?=[^>]*href=(["'])\{\{WHATSAPP\}\}\1)[^>]*>[\s\S]*?<\/a>/gi, '');
     html = html.replaceAll('{{WHATSAPP}}', linkDoContato(contato));
-    // O texto literal do modelo fixo ("Chamar no WhatsApp", botão do topo em
-    // lp-gerador.md) não pode sobreviver apontando para outro contato: só esse
+    // O texto literal do modelo fixo antigo ("Chamar no WhatsApp", botão do
+    // topo) não pode sobreviver apontando para outro contato: só esse
     // literal vira um rótulo neutro. Texto livre do corpo continua sendo da IA
     // (instrução do sistema); o botão flutuante .zap já saiu acima.
     html = html.replaceAll('Chamar no WhatsApp', 'Entrar em contato');
@@ -1119,16 +1278,14 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   }
   html = html.replace(/<img[^>]*\{\{IMG_\d+\}\}[^>]*>/g, ''); // id que o modelo usou sem listar
   if (estilo === 'follow-mouse' && videoUsuario) {
-    html = html.replace(/<div class="hero-foto">[\s\S]*?<img[^>]*>[\s\S]*?<\/div>/i, (hero) => hero
-      .replace(/<img[^>]*>/i, `<video data-mouse muted playsinline preload="auto"${posterUsuario ? ` poster="${posterUsuario}"` : ''}><source src="${videoUsuario}" type="${/^data:video\/webm/i.test(videoUsuario) ? 'video/webm' : 'video/mp4'}"></video>`));
+    html = injetarHeroPro(html, { videoTag: `<video data-mouse muted playsinline preload="auto"${posterUsuario ? ` poster="${posterUsuario}"` : ''}><source src="${videoUsuario}" type="${/^data:video\/webm/i.test(videoUsuario) ? 'video/webm' : 'video/mp4'}"></video>` });
   }
   if (estilo === 'xray' && xrayBase && xrayRevelacao) {
-    html = html.replace(/(<div class="hero-foto">)/i, `$1<img class="lp-xray-revelada" src="${xrayRevelacao}" alt="" aria-hidden="true">`);
-    html = html.replace(/(<div class="hero-foto">[\s\S]*?)<img(?![^>]*lp-xray-revelada)[^>]*>/i, `$1<img class="lp-xray-base" src="${xrayBase}" alt="" aria-hidden="true">`);
+    html = injetarHeroPro(html, { xrayBase, xrayRevelacao });
   }
   if (estilo === 'parallax' && parallaxFundo && parallaxMeio && parallaxFrente) {
     const camadas = [parallaxFundo, parallaxMeio, parallaxFrente].map((src, i) => `<img src="${src}" alt="" aria-hidden="true" class="lp-camada lp-camada-${i + 1}">`).join('');
-    html = html.replace(/(<div class="hero-foto">)/i, `$1<div class="lp-parallax">${camadas}</div>`);
+    html = injetarHeroPro(html, { camadasParallax: camadas });
   }
   // Parte 3D: com o fallback, um reserva pode inventar número ("Mais de 200 pessoas"). O mesmo guarda dos posts vale no texto
   // da página (o CSS fica de fora): número que não veio do briefing vira [preencha: número real].
