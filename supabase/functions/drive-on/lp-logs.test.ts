@@ -23,11 +23,13 @@ function eloDb(): Record<string, unknown> {
   serve: (_h: unknown) => {},
   // lp() lê lp-livre.md e a receita do estilo via texto(): o conteúdo não
   // importa aqui (só vira prompt), então o stub devolve um texto fixo —
-  // mesmo padrão de lp-fase4.test.ts.
-  readTextFile: (_p: unknown) => Promise.resolve('# base lp-livre'),
+  // mesmo padrão de lp-fase4.test.ts. A receita devolve um texto longo
+  // (a real, lp-apple.md, tem ~37 mil caracteres), para o teste de F2
+  // provar chars > 1000 com um tamanho realista.
+  readTextFile: (p: unknown) => Promise.resolve(String(p).endsWith('lp-livre.md') ? '# base lp-livre' : 'r'.repeat(2000)),
 };
 
-const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp } = await import('./index.ts');
+const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp, receitaEstilo } = await import('./index.ts');
 
 describe('função central de log (F9)', () => {
   it('linhaLogLP põe evento e ts primeiro e serializa em 1 linha', () => {
@@ -133,5 +135,16 @@ describe('carimbo de tempo por etapa (F7)', () => {
     }
     expect(etapas[1].ms_desde_inicio as number).toBeGreaterThanOrEqual(etapas[0].ms_desde_inicio as number);
     expect(etapas[2].ms_desde_inicio as number).toBeGreaterThanOrEqual(etapas[1].ms_desde_inicio as number);
+  });
+});
+
+describe('receita do estilo carregada ou não (F2)', () => {
+  it('receitaEstilo devolve arquivo, achou e chars; estilo inexistente dá achou false sem lançar', async () => {
+    const r = await receitaEstilo('apple');
+    expect(r.arquivo).toBe('lp-apple.md');
+    expect(r.achou).toBe(true);
+    expect(r.chars).toBeGreaterThan(1000);
+    const ausente = await receitaEstilo('estilo-que-nao-existe');
+    expect(ausente).toEqual({ texto: '', arquivo: null, achou: false, chars: 0 });
   });
 });

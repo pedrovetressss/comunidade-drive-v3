@@ -855,10 +855,13 @@ const RECEITAS_LP: Record<string, string> = {
   'scroll-film': 'lp-scroll-film.md',
   'laptop-zoom': 'lp-laptop-zoom.md',
 };
-async function receitaEstilo(estilo: string): Promise<string> {
-  const arquivo = RECEITAS_LP[estilo];
-  if (!arquivo) return '';
-  try { return await texto(arquivo); } catch { return ''; }
+export async function receitaEstilo(estilo: string): Promise<{ texto: string; arquivo: string | null; achou: boolean; chars: number }> {
+  const arquivo = RECEITAS_LP[estilo] ?? null;
+  if (!arquivo) return { texto: '', arquivo: null, achou: false, chars: 0 };
+  try {
+    const textoReceita = await texto(arquivo);
+    return { texto: textoReceita, arquivo, achou: true, chars: textoReceita.length };
+  } catch { return { texto: '', arquivo, achou: false, chars: 0 }; }
 }
 function idsPacoteBanco(valor: unknown, campos: string[]) {
   if (valor == null) return null;
@@ -1312,13 +1315,19 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   // depois do retorno seria uma rejeição não tratada no Deno.
   const midiaBanco = prepararMidiaBancoLP(briefing);
   midiaBanco.catch(() => {});
-  const [sistemaBase, promptHibrido] = await Promise.all([texto('lp-livre.md'), receitaEstilo(estilo)]);
+  const [sistemaBase, receitaInfo] = await Promise.all([texto('lp-livre.md'), receitaEstilo(estilo)]);
+  // F1/F2 — coleta para a linha F9 (Task 11): só metadados, nunca o texto
+  // do briefing (negocio vira negocioChars) nem base64 de foto. `estilo`
+  // (após o fallback para 'apple'), `efeito` e `fotosUsuario.length` já
+  // são variáveis locais de lp().
+  const baseChars = sistemaBase.length;
+  const negocioChars = b.negocio.length;
   // A IA precisa saber qual é o contato desta página: sem essa linha ela
   // usaria {{WHATSAPP}} mesmo sem WhatsApp no briefing.
   const instrucaoContato = link ? '' : contato
     ? `\n\nContato desta página: ${contato}. Use esse contato em todos os botões de contato (href="${linkDoContato(contato)}") e não use WhatsApp nem {{WHATSAPP}}.`
     : '\n\nEsta página não tem contato: não inclua botão, link ou texto de contato (nada de WhatsApp, e-mail ou telefone).';
-  const sistema = `${sistemaBase}${promptHibrido ? `\n\n## Receita obrigatória deste estilo híbrido\n${promptHibrido}` : ''}${instrucaoContato}`;
+  const sistema = `${sistemaBase}${receitaInfo.texto ? `\n\n## Receita obrigatória deste estilo híbrido\n${receitaInfo.texto}` : ''}${instrucaoContato}`;
   const corpo = {
     systemInstruction: { parts: [{ text: sistema }] },
     contents: [{ role: 'user', parts: partesComFotos(`${briefingTexto({ ...dados, fotos: fotosUsuario.length ? fotosUsuario.map((f) => f.id).join(', ') : 'nenhuma' }, { ...rotulos, fotos: 'Fotos anexadas, com índices para escolha' })}\nEm cada item de imagens, foto_usuario deve ser o índice da foto anexada que combina com aquela seção, ou -1. Não repita uma foto. Gere a página.`, fotosUsuario) }],
