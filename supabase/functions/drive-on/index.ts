@@ -301,6 +301,18 @@ function whatsappLink(numero: string, oferta: string) {
   const msg = `Olá! Vi a página e quero saber mais${assunto}.`;
   return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`;
 }
+// Contato que não é WhatsApp: primeira URL ou e-mail no texto do briefing.
+function contatoDoBriefing(texto: string): string {
+  const email = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.exec(texto);
+  const url = /https?:\/\/[^\s<>"')\]]+/.exec(texto);
+  const achados = [email, url].filter((m): m is RegExpExecArray => Boolean(m));
+  if (!achados.length) return '';
+  achados.sort((a, b) => a.index - b.index);
+  return achados[0][0].replace(/[.,;)]+$/, '');
+}
+function linkDoContato(contato: string): string {
+  return contato.includes('@') ? `mailto:${contato}` : contato;
+}
 function instagramLink(perfil: string) {
   const raw = limpo(perfil, 120);
   if (!raw) return '';
@@ -635,6 +647,43 @@ const MODULOS_LP: Record<string, { css: string; js: string }> = {
   parallax: { css: 'lp-parallax.css', js: 'lp-parallax.js' },
   xray: { css: 'lp-xray.css', js: 'lp-xray.js' },
 };
+// Receita de cada estilo (Fase 2): só o arquivo do estilo escolhido entra no
+// contexto da IA, nunca os outros. Arquivo ausente no deploy = sem receita
+// (só a base lp-gerador.md), sem quebrar a geração.
+const RECEITAS_LP: Record<string, string> = {
+  apple: 'lp-apple.md',
+  resend: 'lp-resend.md',
+  netlify: 'lp-netlify.md',
+  anthropic: 'lp-anthropic.md',
+  openai: 'lp-openai.md',
+  lovable: 'lp-lovable.md',
+  supabase: 'lp-supabase.md',
+  mastercard: 'lp-mastercard.md',
+  shopify: 'lp-shopify.md',
+  airbnb: 'lp-airbnb.md',
+  gemini: 'lp-gemini.md',
+  'agent-wave': 'lp-agent-wave.md',
+  'facet-glass': 'lp-facet-glass.md',
+  playstation: 'lp-playstation.md',
+  vasari: 'lp-vasari.md',
+  matrix: 'lp-matrix.md',
+  'cinematic-3d': 'lp-cinematic-3d.md',
+  'follow-mouse': 'lp-follow-mouse.md',
+  tunnel: 'lp-tunnel.md',
+  xray: 'lp-xray.md',
+  axon: 'lp-axon.md',
+  'moss-island': 'lp-moss-island.md',
+  parallax: 'lp-parallax.md',
+  mashhad: 'lp-mashhad.md',
+  'scroll-transition': 'lp-scroll-transition.md',
+  'scroll-film': 'lp-scroll-film.md',
+  'laptop-zoom': 'lp-laptop-zoom.md',
+};
+async function receitaEstilo(estilo: string): Promise<string> {
+  const arquivo = RECEITAS_LP[estilo];
+  if (!arquivo) return '';
+  try { return await texto(arquivo); } catch { return ''; }
+}
 function idsPacoteBanco(valor: unknown, campos: string[]) {
   if (valor == null) return null;
   if (typeof valor !== 'object' || Array.isArray(valor)) throw new Error('Escolha um conjunto de mídia válido no banco.');
@@ -813,9 +862,11 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   const xrayRevelacao = dataImagem(xrayUsuario.revelacao);
   const moderno = typeof briefing?.briefing === 'string';
   const b = moderno
-    ? { ...lerBriefing(briefing, [['briefing', 1200, true], ['whatsapp', 30, true], ['instagram', 120, false], ['tom', 80, true]]), negocio: nomeNegocio(briefing, 160) }
-    : lerBriefing(briefing, [['negocio', 160, true], ['oferta', 240, true], ['publico', 240, true], ['diferencial', 240, true], ['prova', 300, false], ['whatsapp', 30, true], ['tom', 80, true]]);
-  const link = whatsappLink(b.whatsapp, b.oferta || '');
+    ? { ...lerBriefing(briefing, [['briefing', 1200, true], ['whatsapp', 30, false], ['instagram', 120, false], ['tom', 80, true]]), negocio: nomeNegocio(briefing, 160) }
+    : lerBriefing(briefing, [['negocio', 160, true], ['oferta', 240, true], ['publico', 240, true], ['diferencial', 240, true], ['prova', 300, false], ['whatsapp', 30, false], ['tom', 80, true]]);
+  const link = b.whatsapp ? whatsappLink(b.whatsapp, b.oferta || '') : '';
+  const textoContato = moderno ? b.briefing : [b.negocio, b.oferta, b.publico, b.diferencial, b.prova].join('\n');
+  const contato = link ? '' : contatoDoBriefing(textoContato);
   const instagram = moderno ? instagramLink(b.instagram) : '';
   const negocioSeparado = moderno && limpo(briefing.negocio, 160);
   const estilo = typeof briefing?.estilo === 'string' && ESTILOS_LP[briefing.estilo] ? briefing.estilo : 'apple';
@@ -840,8 +891,13 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
     ? { ...(negocioSeparado ? { negocio: 'Negócio e cidade' } : {}), briefing: 'Briefing completo: negócio e cidade, oferta e preço, público, diferencial, provas reais e objetivo da página', tom: 'Tom', estilo: 'Estilo visual e direção de arte', cores: 'Mapa de cores escolhido' }
     : { negocio: 'Negócio e cidade', oferta: 'Oferta e preço', publico: 'Para quem', diferencial: 'Diferencial', prova: 'Prova', tom: 'Tom', estilo: 'Estilo visual e direção de arte', cores: 'Cores escolhidas pela pessoa', pedido: 'Pedido específico para a página' };
   const sistemaBase = await texto('lp-gerador.md');
-  const promptHibrido = estilo === 'follow-mouse' ? await texto('lp-follow-mouse.md') : estilo === 'parallax' ? await texto('lp-parallax.md') : estilo === 'xray' ? await texto('lp-xray.md') : '';
-  const sistema = `${sistemaBase}${promptHibrido ? `\n\n## Receita obrigatória deste estilo híbrido\n${promptHibrido}` : ''}`;
+  const promptHibrido = await receitaEstilo(estilo);
+  // A IA precisa saber qual é o contato desta página: sem essa linha ela
+  // seguiria o modelo fixo e usaria {{WHATSAPP}} mesmo sem WhatsApp.
+  const instrucaoContato = link ? '' : contato
+    ? `\n\nContato desta página: ${contato}. Use esse contato em todos os botões de contato (href="${linkDoContato(contato)}") e não use WhatsApp nem {{WHATSAPP}}.`
+    : '\n\nEsta página não tem contato: não inclua botão, link ou texto de contato (nada de WhatsApp, e-mail ou telefone).';
+  const sistema = `${sistemaBase}${promptHibrido ? `\n\n## Receita obrigatória deste estilo híbrido\n${promptHibrido}` : ''}${instrucaoContato}`;
   const corpo = {
     systemInstruction: { parts: [{ text: sistema }] },
     contents: [{ role: 'user', parts: partesComFotos(`${briefingTexto({ ...dados, fotos: fotosUsuario.length ? fotosUsuario.map((f) => f.id).join(', ') : 'nenhuma' }, { ...rotulos, fotos: 'Fotos anexadas, com índices para escolha' })}\nEm cada item de imagens, foto_usuario deve ser o índice da foto anexada que combina com aquela seção, ou -1. Não repita uma foto. Gere a página.`, fotosUsuario) }],
@@ -860,7 +916,10 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   const g = await gerar('lp', corpo, (t) => {
     const d = JSON.parse(t);
     if (!/<section[\s>]/i.test(d.corpo || '') || !/<\/footer>/i.test(d.corpo)) throw new Error('corpo incompleto');
-    if (!d.corpo.includes('{{WHATSAPP}}')) throw new Error('sem botão de WhatsApp');
+    // O contato exigido é o do briefing: WhatsApp quando há WhatsApp, o outro
+    // contato (URL ou e-mail) quando não há, e nenhum quando não há contato.
+    if (link) { if (!d.corpo.includes('{{WHATSAPP}}')) throw new Error('sem botão de WhatsApp'); }
+    else if (contato) { if (!d.corpo.includes(contato)) throw new Error('sem contato do briefing'); }
     if (!Array.isArray(d.imagens) || !d.imagens.length) throw new Error('sem imagens');
     if (d.imagens.some((im: Record<string, unknown>) => !Number.isInteger(im.foto_usuario) || Number(im.foto_usuario) < -1 || Number(im.foto_usuario) >= fotosUsuario.length)) throw new Error('foto_usuario fora das imagens enviadas');
     return d;
@@ -892,7 +951,19 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
     } catch { return null; }
   }));
   const linkInstagram = instagram ? ` <a class="lp-instagram" href="${attr(instagram)}" target="_blank" rel="noopener">Instagram</a>` : '';
-  let html = sanear(d.html).replaceAll('{{WHATSAPP}}', link).replace(/<\/footer>/i, `${linkInstagram}</footer>`);
+  let html = sanear(d.html);
+  if (link) {
+    html = html.replaceAll('{{WHATSAPP}}', link);
+  } else if (contato) {
+    // Sem WhatsApp: o contato do briefing vira o destino dos botões; o botão
+    // flutuante é só do WhatsApp, então sai em vez de apontar para outro lugar.
+    html = html.replace(/<a\b(?=[^>]*\bclass="zap")(?=[^>]*href=(["'])\{\{WHATSAPP\}\}\1)[^>]*>[\s\S]*?<\/a>/gi, '');
+    html = html.replaceAll('{{WHATSAPP}}', linkDoContato(contato));
+  } else {
+    // Sem contato no briefing: tira os botões sem destino em vez de deixar link quebrado ou falso.
+    html = html.replace(/<a\b[^>]*href=(["'])\{\{WHATSAPP\}\}\1[^>]*>[\s\S]*?<\/a>/gi, '').replaceAll('{{WHATSAPP}}', '');
+  }
+  html = html.replace(/<\/footer>/i, `${linkInstagram}</footer>`);
   for (const im of d.imagens) {
     const f = fotos.find((x) => x?.id === im.id);
     const marca = `{{IMG_${im.id}}}`;
