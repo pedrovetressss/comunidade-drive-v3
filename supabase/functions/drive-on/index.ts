@@ -959,6 +959,11 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
     // flutuante é só do WhatsApp, então sai em vez de apontar para outro lugar.
     html = html.replace(/<a\b(?=[^>]*\bclass="zap")(?=[^>]*href=(["'])\{\{WHATSAPP\}\}\1)[^>]*>[\s\S]*?<\/a>/gi, '');
     html = html.replaceAll('{{WHATSAPP}}', linkDoContato(contato));
+    // O texto literal do modelo fixo ("Chamar no WhatsApp", botão do topo em
+    // lp-gerador.md) não pode sobreviver apontando para outro contato: só esse
+    // literal vira um rótulo neutro. Texto livre do corpo continua sendo da IA
+    // (instrução do sistema); o botão flutuante .zap já saiu acima.
+    html = html.replaceAll('Chamar no WhatsApp', 'Entrar em contato');
   } else {
     // Sem contato no briefing: tira os botões sem destino em vez de deixar link quebrado ou falso.
     html = html.replace(/<a\b[^>]*href=(["'])\{\{WHATSAPP\}\}\1[^>]*>[\s\S]*?<\/a>/gi, '').replaceAll('{{WHATSAPP}}', '');
