@@ -1,5 +1,5 @@
 // Carrega os JSON de site-v3/data uma vez só (as telas e a landing leem os mesmos arquivos).
-import { raiz } from './marca.js?v=202612102053';
+import { raiz } from './marca.js?v=202612110027';
 
 // A versão é a mesma do ?v= dos módulos: quando ela muda (deploy), o endereço do JSON muda e o
 // navegador baixa o novo; enquanto ela não muda, vale o cache HTTP do GitHub Pages (max-age=600 + ETag),
