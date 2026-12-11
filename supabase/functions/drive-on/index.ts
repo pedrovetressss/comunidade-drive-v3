@@ -312,10 +312,17 @@ export type EtapaProgressoLP = typeof ETAPAS_PROGRESSO_LP[number];
 export function progressoIdValido(v: unknown): v is string {
   return typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 }
-async function registrarProgressoLP(uid: string, id: string | null, etapa: EtapaProgressoLP): Promise<void> {
+export async function registrarProgressoLP(uid: string, id: string | null, etapa: EtapaProgressoLP, erro?: string): Promise<void> {
   if (!id || !progressoIdValido(id)) return;
   try {
-    await sb.from('ia_progresso_v3').upsert({ id, user_id: uid, etapa }, { onConflict: 'id' });
+    // A coluna `erro` é criada pela migration final-aj5 (Task 1) e só é
+    // aplicada no banco ao vivo na Task 12: até lá o upsert com `erro`
+    // falha e é engolido aqui, sem quebrar a geração — mesmo padrão das
+    // Tasks 5 e 6 (coluna inexistente). O console.error do handler já
+    // registra o motivo desde agora.
+    const obj: Record<string, unknown> = { id, user_id: uid, etapa };
+    if (etapa === 'erro' && erro) obj.erro = erro.slice(0, 200);
+    await sb.from('ia_progresso_v3').upsert(obj, { onConflict: 'id' });
     if (etapa === 'pronto' || etapa === 'erro') {
       // Limpeza: no fim da geração, apaga os registros deste usuário com mais
       // de 1 dia, para a tabela não crescer sem fim. Só o registro atual fica.
@@ -2195,8 +2202,10 @@ Deno.serve(async (req) => {
       await registrarProgressoLP(uid, progressoId, 'validando');
       briefingLP = await prepararBriefingLP(uid, corpo.briefing as Record<string, unknown>);
     } catch (e) {
-      await registrarProgressoLP(uid, progressoId, 'erro');
-      return json(200, { ok: false, motivo: 'dados', erro: String((e as Error).message || e).slice(0, 200) });
+      const msg = String((e as Error).message || e).slice(0, 200);
+      logErroLP('validando', { progresso_id: progressoId, erro: msg });
+      await registrarProgressoLP(uid, progressoId, 'erro', msg);
+      return json(200, { ok: false, motivo: 'dados', erro: msg });
     }
   }
   if (acao === 'clone-site') {
@@ -2246,9 +2255,11 @@ Deno.serve(async (req) => {
     }
     return json(200, { ok: true, ...(uso ? { uso } : {}), ...r, ms_funcao: Date.now() - t0 });
   } catch (e) {
-    await registrarProgressoLP(uid, progressoId, 'erro');
+    const msg = String((e as Error).message || e).slice(0, 200);
+    logErroLP('lp', { progresso_id: progressoId, erro: msg });
+    await registrarProgressoLP(uid, progressoId, 'erro', msg);
     const volta = tipoLimite ? await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: -1 }) : null;
     const usoFinal = volta?.data || uso;
-    return json(200, { ok: false, motivo: 'dados', ...(usoFinal ? { uso: usoFinal } : {}), erro: String((e as Error).message || e).slice(0, 200) });
+    return json(200, { ok: false, motivo: 'dados', ...(usoFinal ? { uso: usoFinal } : {}), erro: msg });
   }
 });

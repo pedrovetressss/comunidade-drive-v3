@@ -14,6 +14,7 @@ import { describe, expect, it, mock } from 'bun:test';
 // inexistente); `semIdInsert` faz resolver { data: {} } sem id. Ambos
 // resetados em finally, como falharInsert.
 let ultimoInsert: Record<string, unknown> | null = null;
+let ultimoUpsert: Record<string, unknown> | null = null;
 let insertsPorTabela: { tabela: string; obj: Record<string, unknown> }[] = [];
 let falharInsert = false;
 let erroInsert: Record<string, unknown> | null = null;
@@ -36,6 +37,7 @@ function eloDb(est: EloEstado = {}): Record<string, unknown> {
   );
   const o: Record<string, unknown> = {};
   for (const m of ['select', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'order', 'limit', 'single', 'maybeSingle', 'upsert', 'delete', 'update']) o[m] = () => eloDb(est);
+  o.upsert = (obj: unknown) => { ultimoUpsert = obj as Record<string, unknown>; return eloDb(est); };
   o.insert = (obj: unknown) => {
     if (falharInsert) throw new Error('banco fora');
     ultimoInsert = obj as Record<string, unknown>;
@@ -65,7 +67,7 @@ function eloDb(est: EloEstado = {}): Record<string, unknown> {
 // do Supabase do primeiro arquivo carregado venceria (mesmo padrão de
 // lp-fase4.test.ts, que usa `?fase4`). Sem ele, registrar() aqui usaria o
 // mock genérico de outro arquivo e nunca devolveria o id.
-const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp, receitaEstilo, registrar, textoPromptSemFotos, registrarPromptResposta } = await import('./index.ts?logs');
+const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp, receitaEstilo, registrar, textoPromptSemFotos, registrarPromptResposta, registrarProgressoLP } = await import('./index.ts?logs');
 
 describe('função central de log (F9)', () => {
   it('linhaLogLP põe evento e ts primeiro e serializa em 1 linha', () => {
@@ -444,5 +446,34 @@ describe('lp() grava prompt e resposta crua em ia_prompt_resposta_v3 (F3/F4)', (
     expect(chamada).toBeDefined();
     expect(chamada!.obj.fotos_por).toBe('relevancia');
     expect(chamada!.obj.estilo).toBe('apple');
+  });
+});
+
+describe('registrarProgressoLP com erro (F6)', () => {
+  const uuid = '11111111-2222-3333-4444-555555555555';
+
+  it('registrarProgressoLP grava erro cortado a 200 chars quando etapa é erro', async () => {
+    ultimoUpsert = null;
+    await registrarProgressoLP('uid-teste', uuid, 'erro', 'x'.repeat(300));
+    expect(ultimoUpsert).not.toBeNull();
+    expect(ultimoUpsert?.id).toBe(uuid);
+    expect(ultimoUpsert?.user_id).toBe('uid-teste');
+    expect(ultimoUpsert?.etapa).toBe('erro');
+    expect(ultimoUpsert?.erro).toBe('x'.repeat(200));
+  });
+
+  it('registrarProgressoLP sem erro não inclui a coluna erro', async () => {
+    ultimoUpsert = null;
+    await registrarProgressoLP('uid-teste', uuid, 'pronto');
+    expect(ultimoUpsert).not.toBeNull();
+    expect(ultimoUpsert?.etapa).toBe('pronto');
+    expect('erro' in (ultimoUpsert as Record<string, unknown>)).toBe(false);
+  });
+
+  it('registrarProgressoLP com erro em etapa diferente de erro não inclui a coluna erro', async () => {
+    ultimoUpsert = null;
+    await registrarProgressoLP('uid-teste', uuid, 'pronto', 'não devia gravar');
+    expect(ultimoUpsert).not.toBeNull();
+    expect('erro' in (ultimoUpsert as Record<string, unknown>)).toBe(false);
   });
 });
