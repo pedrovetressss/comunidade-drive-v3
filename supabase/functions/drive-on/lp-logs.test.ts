@@ -301,6 +301,14 @@ describe('textoPromptSemFotos e registrarPromptResposta (F3/F4)', () => {
     expect(ultimoInsert?.modelo).toBeNull();
   });
 
+  it('registrarPromptResposta com resposta vazia guarda o hash do vazio e resposta_chars 0 (M-2)', async () => {
+    ultimoInsert = null;
+    await registrarPromptResposta(7, { user_id: 'uid-teste', promptTexto: 'abc', promptSistemaChars: 2, promptUsuarioChars: 1, respostaTexto: '' });
+    expect(ultimoInsert?.resposta_texto).toBe('');
+    expect(ultimoInsert?.resposta_hash).toBe('e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
+    expect(ultimoInsert?.resposta_chars).toBe(0);
+  });
+
   it('registrarPromptResposta sem chamadaId não lança e não insere', async () => {
     ultimoInsert = null;
     insertsPorTabela.length = 0;

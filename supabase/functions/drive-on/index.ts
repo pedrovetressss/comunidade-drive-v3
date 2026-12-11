@@ -284,14 +284,14 @@ export async function registrarPromptResposta(chamadaId: number | null, campos: 
     const respostaTexto = campos.respostaTexto ?? null;
     const [promptHash, respostaHash] = await Promise.all([
       sha256Hex(promptTexto),
-      respostaTexto ? sha256Hex(respostaTexto) : Promise.resolve(null as string | null),
+      respostaTexto != null ? sha256Hex(respostaTexto) : Promise.resolve(null as string | null),
     ]);
     await sb.from('ia_prompt_resposta_v3').insert({
       chamada_id: chamadaId, user_id: campos.user_id, progresso_id: campos.progressoId ?? null,
       estilo: campos.estilo ?? null, prompt_hash: promptHash,
       prompt_sistema_chars: campos.promptSistemaChars, prompt_usuario_chars: campos.promptUsuarioChars,
       prompt_texto: promptTexto, resposta_hash: respostaHash,
-      resposta_chars: respostaTexto ? respostaTexto.length : 0,
+      resposta_chars: respostaTexto != null ? respostaTexto.length : 0,
       resposta_texto: respostaTexto, modelo: campos.modelo ?? null,
     });
   } catch { /* registro nunca quebra a geração */ }
@@ -1569,7 +1569,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   html = html.split(/(<style[\s\S]*?<\/style>)/i).map((parte, i) => (i % 2 ? parte : parte.replace(/>([^<]+)</g, (_, t) => `>${semInvencao(t, numeros)}<`))).join('');
   const ok = fotos.filter(Boolean);
   const chamadaId = await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length, { estilo, fotosPor, progressoId });
-  await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto: g.valor ? cortarTextoLog(g.cru) : null, modelo: g.modelo });
+  await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto: 'cru' in g ? cortarTextoLog(g.cru) : null, modelo: g.modelo });
   await progresso('pronto');
   return { titulo: limpo(d.titulo, 80) || b.negocio, estilo: configEstilo.nome, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
 }
