@@ -1,8 +1,8 @@
 // Conquistas (parte 3.3): sequência com folgas e os prêmios dela, e medalhas de ilhas, missões, dias seguidos e temporada (sem ranking, pedido do Pedro). Nenhuma ação limão.
-import { esc, ic, data } from '../ui.js?v=202612110027';
-import * as C from '../conta.js?v=202612110027';
-import * as D from '../dados.js?v=202612110027';
-import { cssDaTela } from '../ui.js?v=202612110027';
+import { esc, ic, data } from '../ui.js?v=202612110119';
+import * as C from '../conta.js?v=202612110119';
+import * as D from '../dados.js?v=202612110119';
+import { cssDaTela } from '../ui.js?v=202612110119';
 await cssDaTela(import.meta.url);
 
 // Quanto falta para cada medalha (o servidor é quem concede; aqui é só para mostrar o caminho)
@@ -48,7 +48,7 @@ export function sequenciaHTML(conq, { curto = false, push = null } = {}) {
 
 export async function conquistas() {
   const conq = await D.conquistas();
-  const P = await import('../push.js?v=202612110027');
+  const P = await import('../push.js?v=202612110119');
   const push = P.suportado() && !C.visitante() ? await P.ligado() : null;
   const grupos = [];
   let total = 0; let ganhas = 0;
@@ -70,7 +70,7 @@ export async function conquistas() {
     titulo: conq.titulo,
     classe: 'cq',
     html: `<header class="cab"><h1>${esc(conq.titulo)}</h1><p>${esc(conq.intro)}</p></header>
-      <section class="secao cq-topo">${sequenciaHTML(conq, { push })}${(await import('./temporada.js?v=202612110027')).premiosSequencia(conq)}</section>
+      <section class="secao cq-topo">${sequenciaHTML(conq, { push })}${(await import('./temporada.js?v=202612110119')).premiosSequencia(conq)}</section>
       <section class="secao"><div class="cq-cab"><h2>Medalhas</h2><span class="cq-total"><b>${ganhas}</b> de ${total} conquistadas</span></div>
         <div class="cq-barra"><i style="width:${total ? Math.round((ganhas / total) * 100) : 0}%"></i></div>${grupos.join('')}</section>`,
   };

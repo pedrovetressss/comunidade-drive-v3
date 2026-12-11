@@ -6,8 +6,19 @@
 import { describe, expect, it, mock } from 'bun:test';
 
 mock.module('npm:@supabase/supabase-js@2', () => ({
-  createClient: () => ({ rpc: async () => ({ data: null, error: null }) }),
+  // Fase 4: o `from` precisa existir porque o registro de módulos é
+  // compartilhado na suíte e outro teste importa o index.ts, que usa
+  // insert/upsert/delete em registrar() e no progresso — sem ler o resultado.
+  createClient: () => ({ from: () => eloDb(), rpc: async () => ({ data: null, error: null }) }),
 }));
+function eloDb(): Record<string, unknown> {
+  const p = Promise.resolve({ data: null, error: null });
+  const o: Record<string, unknown> = {};
+  for (const m of ['select', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'order', 'limit', 'single', 'maybeSingle', 'upsert', 'insert', 'delete', 'update']) o[m] = () => eloDb();
+  o.then = p.then.bind(p);
+  o.catch = p.catch.bind(p);
+  return o;
+}
 (globalThis as unknown as { Deno: unknown }).Deno = {
   env: {
     get: (k: string) =>
