@@ -348,6 +348,112 @@ async function buscarFoto(termo: string, deitada: boolean, usados: Set<number>) 
   usados.add(it.id as number);
   return { id: it.id as number, caminho: new URL(u).pathname, titulo: String(it.title || '') };
 }
+// Embedding opção 1 (item 13 do workflow): ranquear por sentido as fotos que
+// o banco já devolve, na geração da LP. Só escolhe foto, nunca escreve nada.
+type CandidataFoto = { id: number; caminho: string; titulo: string; texto: string };
+function textoCandidata(it: Record<string, unknown>): string {
+  const partes: string[] = [];
+  const titulo = String(it.title || '').trim();
+  if (titulo) partes.push(titulo);
+  const extra = (v: unknown) => {
+    if (typeof v === 'string' && v.trim()) partes.push(v.trim());
+    else if (Array.isArray(v)) {
+      for (const s of v) {
+        if (typeof s === 'string' && s.trim()) partes.push(s.trim());
+        else if (s && typeof s === 'object' && typeof (s as Record<string, unknown>).name === 'string') partes.push(String((s as Record<string, unknown>).name).trim());
+      }
+    }
+  };
+  extra(it.tags); extra(it.keywords); extra(it.description);
+  return partes.join(' ').slice(0, 500);
+}
+// Igual à busca do buscarFoto, mas devolve a lista em ordem de relevância,
+// sem embaralhar, para o embedding escolher por sentido.
+export async function buscarCandidatas(termo: string, deitada: boolean, usados: Set<number>): Promise<CandidataFoto[]> {
+  try {
+    const q = new URLSearchParams({ term: termo, limit: '12', order: 'relevance', 'filters[content_type][photo]': '1', 'filters[license][freemium]': '1' });
+    if (deitada) q.set('filters[orientation][landscape]', '1');
+    const r = await fetch(`https://api.magnific.com/v1/resources?${q}`, { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } });
+    if (!r.ok) return [];
+    const d = await r.json().catch(() => null);
+    if (!d || !Array.isArray(d.data)) return [];
+    return (d.data as Record<string, unknown>[]).filter((it) => {
+      const u = (it?.image as Record<string, unknown> | undefined)?.source as Record<string, unknown> | undefined;
+      return typeof u?.url === 'string' && u.url && !usados.has(it.id as number);
+    }).map((it) => {
+      const u = ((it.image as Record<string, unknown>).source as Record<string, unknown>).url as string;
+      return { id: it.id as number, caminho: new URL(u).pathname, titulo: String(it.title || ''), texto: textoCandidata(it) };
+    });
+  } catch {
+    return [];
+  }
+}
+// Uma só chamada em lote para transformar textos em vetores. Em qualquer
+// falha devolve null e nunca lança erro — a geração continua por relevância.
+export async function embedsEmLote(textos: string[]): Promise<number[][] | null> {
+  try {
+    if (!GEMINI || !textos.length) return null;
+    const controle = new AbortController();
+    const tempo = setTimeout(() => controle.abort(), 10000);
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:batchEmbedContents', {
+        method: 'POST',
+        headers: { 'x-goog-api-key': GEMINI, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ requests: textos.map((text) => ({ model: 'models/text-embedding-004', content: { parts: [{ text }] } })) }),
+        signal: controle.signal,
+      });
+      if (!r.ok) return null;
+      const d = await r.json().catch(() => null);
+      const vetores = d?.embeddings;
+      if (!Array.isArray(vetores) || vetores.length !== textos.length) return null;
+      const saida: number[][] = [];
+      for (const e of vetores) {
+        const v = (e as Record<string, unknown>)?.values;
+        if (!Array.isArray(v) || !v.every((n) => typeof n === 'number')) return null;
+        saida.push(v as number[]);
+      }
+      return saida;
+    } finally {
+      clearTimeout(tempo);
+    }
+  } catch {
+    return null;
+  }
+}
+export function cosseno(a: number[], b: number[]): number {
+  let soma = 0, na = 0, nb = 0;
+  const n = Math.min(a.length, b.length);
+  for (let i = 0; i < n; i++) { soma += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
+  const denominador = Math.sqrt(na) * Math.sqrt(nb);
+  return denominador === 0 ? 0 : soma / denominador;
+}
+// Escolha por sentido: para cada espaço, em ordem, a candidata de maior
+// cosseno entre as ainda não usadas. Função pura — não toca em rede nem em
+// segredo. Não muda o conjunto recebido; a repetição entre espaços é evitada
+// com uma cópia interna.
+export function escolherFotosPorSentido(
+  vetoresEspacos: number[][],
+  porEspaco: { candidatas: CandidataFoto[]; vetores: number[][] }[],
+  usados: Set<number>,
+): (CandidataFoto | null)[] {
+  const jaUsadas = new Set(usados);
+  return vetoresEspacos.map((vetorEspaco, i) => {
+    const espaco = porEspaco[i];
+    let melhor: CandidataFoto | null = null;
+    let melhorValor = -Infinity;
+    if (espaco) {
+      for (let j = 0; j < espaco.candidatas.length; j++) {
+        const c = espaco.candidatas[j];
+        const v = espaco.vetores[j];
+        if (!v || jaUsadas.has(c.id)) continue;
+        const s = cosseno(vetorEspaco, v);
+        if (s > melhorValor) { melhorValor = s; melhor = c; }
+      }
+    }
+    if (melhor) jaUsadas.add(melhor.id);
+    return melhor;
+  });
+}
 async function linkSemMarca(id: number) {
   const r = await fetch(`https://api.magnific.com/v1/resources/${id}/download?image_size=medium`, { headers: { 'x-magnific-api-key': MAGNIFIC } }).catch(() => null);
   if (!r?.ok) return null;
@@ -932,14 +1038,51 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   // O molde do site (lp-molde.css: seções, cards, ícones, botões) com as cores que a IA escolheu; o corpo vem da IA
   d.html = await montarLP(d, estilo, paleta, efeito, configExtra);
   // Fotos do banco (busca pela API; nada gerado). A 1 é a do topo, deitada e maior.
+  // Embedding opção 1: as candidatas dos espaços do banco são buscadas em
+  // paralelo e ranqueadas por sentido num lote só; se o lote falhar, volta a
+  // primeira por relevância e a geração continua.
   const usados = new Set<number>();
   const fotosUsuarioUsadas = new Set<number>();
-  const fotos = await Promise.all(d.imagens.slice(0, 5).map(async (im, i) => {
+  const espacos = d.imagens.slice(0, 5);
+  const espacosBanco = espacos.map((im, i) => ({ im, i })).filter(({ im }) => !(im.foto_usuario >= 0 && im.foto_usuario < fotosUsuario.length));
+  const candidatasPorEspaco = await Promise.all(espacosBanco.map(async ({ im, i }) => {
+    const lista = await buscarCandidatas(im.busca, i === 0, usados);
+    if (lista.length) return lista;
+    return await buscarCandidatas(b.negocio.split(/[,.-]/)[0], true, usados);
+  }));
+  const textosEspacos = espacosBanco.map(({ im }) => `${im.busca}. ${im.alt}`);
+  const textosCandidatas = candidatasPorEspaco.flatMap((lista, k) => lista.map((c) => c.texto || espacosBanco[k].im.busca));
+  const vetores = await embedsEmLote([...textosEspacos, ...textosCandidatas]);
+  let fotosPor: 'embedding' | 'relevancia' = 'relevancia';
+  let escolhidas: (CandidataFoto | null)[] = espacosBanco.map(() => null);
+  if (vetores && vetores.length === textosEspacos.length + textosCandidatas.length) {
+    let pos = textosEspacos.length;
+    const porEspaco = candidatasPorEspaco.map((candidatas) => {
+      const vetoresC = vetores.slice(pos, pos + candidatas.length);
+      pos += candidatas.length;
+      return { candidatas, vetores: vetoresC };
+    });
+    escolhidas = escolherFotosPorSentido(vetores.slice(0, textosEspacos.length), porEspaco, usados);
+    if (escolhidas.some(Boolean)) fotosPor = 'embedding';
+  }
+  // Espaço sem escolha por sentido (lote falhou ou sem candidata): primeira
+  // não usada em ordem de relevância.
+  for (let k = 0; k < escolhidas.length; k++) {
+    if (escolhidas[k]) usados.add(escolhidas[k]!.id);
+  }
+  escolhidas = escolhidas.map((c, k) => {
+    if (c) return c;
+    const primeira = candidatasPorEspaco[k].find((x) => !usados.has(x.id)) || null;
+    if (primeira) usados.add(primeira.id);
+    return primeira;
+  });
+  const escolhidaPorEspaco = new Map<number, CandidataFoto | null>(espacosBanco.map(({ i }, k) => [i, escolhidas[k]]));
+  const fotos = await Promise.all(espacos.map(async (im, i) => {
     if (im.foto_usuario >= 0 && im.foto_usuario < fotosUsuario.length && !fotosUsuarioUsadas.has(im.foto_usuario)) {
       fotosUsuarioUsadas.add(im.foto_usuario);
       return { id: im.id, url: `minha-foto-${im.foto_usuario}`, arquivo: `imagens/sua-foto-${im.foto_usuario + 1}.jpg`, b64: '', kb: 0, minha: true, foto_usuario: im.foto_usuario };
     }
-    const achou = (await buscarFoto(im.busca, i === 0, usados).catch(() => null)) || (await buscarFoto(b.negocio.split(/[,.-]/)[0], true, usados).catch(() => null));
+    const achou = escolhidaPorEspaco.get(i) ?? null;
     if (!achou) return null;
     // Ajustes 3 · Parte 4: a foto vem do download da API (sem marca d'água), em tamanho médio (~1.200 px), e não da prévia do banco
     const url = await linkSemMarca(achou.id);
@@ -993,7 +1136,7 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   html = html.split(/(<style[\s\S]*?<\/style>)/i).map((parte, i) => (i % 2 ? parte : parte.replace(/>([^<]+)</g, (_, t) => `>${semInvencao(t, numeros)}<`))).join('');
   const ok = fotos.filter(Boolean);
   await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length);
-  return { titulo: limpo(d.titulo, 80) || b.negocio, estilo: configEstilo.nome, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
+  return { titulo: limpo(d.titulo, 80) || b.negocio, estilo: configEstilo.nome, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
 }
 
 function sanearClone(html: string) {
