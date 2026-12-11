@@ -733,3 +733,225 @@ describe('detalhe do erro por tentativa (F11)', () => {
     }
   });
 });
+
+describe('linha única por geração (F9)', () => {
+  const fetchOriginal = globalThis.fetch;
+  const hex64 = /^[0-9a-f]{64}$/;
+
+  const corpoValido = `<header class="topo"><span>Padaria Pão Dourado</span><a class="btn" href="{{WHATSAPP}}">Chamar</a></header>
+<section><div class="hero-foto"><img src="{{IMG_1}}" alt="Pães frescos"></div><h1>Pão fresco todo dia</h1></section>
+<footer>Padaria Pão Dourado · São Paulo</footer>`;
+  const saidaIA = JSON.stringify({
+    titulo: 'Padaria Pão Dourado',
+    descricao: 'Pão fresco todo dia em São Paulo.',
+    cores: { principal: '#7c2d12', destaque: '#f59e0b', fundo: 'claro' },
+    imagens: [
+      { id: 1, busca: 'pão fresco padaria', alt: 'Pães frescos', foto_usuario: -1 },
+      { id: 2, busca: 'bolo caseiro', alt: 'Bolo caseiro', foto_usuario: -1 },
+      { id: 3, busca: 'café da manhã', alt: 'Café da manhã', foto_usuario: -1 },
+    ],
+    corpo: corpoValido,
+    css: '.hero-foto img{border-radius:var(--r)}',
+  });
+
+  // Mesmo mock de sucesso do bloco F3/F4: Gemini devolve a LP válida,
+  // Magnific devolve candidatas, o embedding dá 400 e cai para relevância.
+  const mockFetchSucesso = async (url: unknown) => {
+    const u = String(url);
+    if (u.includes('streamGenerateContent')) {
+      const sse = `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: saidaIA }] }, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 200 } })}\n`;
+      return new Response(sse, { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+    }
+    if (u.includes('batchEmbedContents')) return new Response('{}', { status: 400 });
+    if (u.includes('/v1/resources?')) {
+      return new Response(JSON.stringify({
+        data: [11, 12, 13].map((id) => ({ id, title: `Foto ${id}`, tags: ['padaria'], image: { source: { url: `https://img.exemplo/foto-${id}.jpg` } } })),
+      }), { status: 200 });
+    }
+    if (u.includes('/download?image_size=medium')) {
+      const id = Number(/resources\/(\d+)\/download/.exec(u)?.[1] || 0);
+      return new Response(JSON.stringify({ data: { url: `https://cdn.exemplo/foto-${id}.jpg` } }), { status: 200 });
+    }
+    if (u.startsWith('https://cdn.exemplo/foto-')) {
+      return new Response(new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]), { status: 200 });
+    }
+    throw new Error(`fetch inesperado: ${u}`);
+  };
+
+  const briefingComFoto = {
+    briefing: 'Padaria Pão Dourado em Goiânia. Vendo pão francês e bolo caseiro a partir de R$ 12 para famílias do bairro. Diferencial: forno a lenha.',
+    whatsapp: '(62) 99999-1234',
+    tom: 'Direto e simples',
+    estilo: 'apple',
+    fotos_usuario: [`data:image/jpeg;base64,${'A'.repeat(100)}`],
+  };
+
+  // Captura console.log durante a chamada e devolve as linhas lp_geracao
+  // já parseadas (as lp_etapa da Task 3 continuam existindo — não são
+  // linhas de geração e não entram aqui).
+  const linhasGeracao = async (fn: () => Promise<unknown>) => {
+    const linhas: unknown[] = [];
+    const orig = console.log;
+    console.log = (...a: unknown[]) => { linhas.push(...a); };
+    try { await fn(); } finally { console.log = orig; }
+    return linhas
+      .map((l) => { try { return JSON.parse(String(l)); } catch { return null; } })
+      .filter((o): o is Record<string, unknown> => Boolean(o) && o.evento === 'lp_geracao');
+  };
+  const linhasTodas = async (fn: () => Promise<unknown>) => {
+    const linhas: unknown[] = [];
+    const orig = console.log;
+    console.log = (...a: unknown[]) => { linhas.push(...a); };
+    try { await fn(); } finally { console.log = orig; }
+    return linhas.map((l) => String(l));
+  };
+
+  it('lp() bem-sucedida emite exatamente 1 linha lp_geracao com todos os campos F9', async () => {
+    globalThis.fetch = mockFetchSucesso as typeof fetch;
+    insertsPorTabela.length = 0;
+    let r: Awaited<ReturnType<typeof lp>> = null;
+    let linhas: Record<string, unknown>[] = [];
+    try {
+      linhas = await linhasGeracao(async () => { r = await lp('uid-teste', briefingComFoto, 0, '123e4567-e89b-12d3-a456-426614174000'); });
+      expect(r).not.toBeNull();
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+    expect(linhas).toHaveLength(1);
+    const l = linhas[0];
+    // Chaves exatamente do formato F9 (além de evento/ts, postos por
+    // linhaLogLP): nenhuma a mais, nenhuma a menos.
+    expect(Object.keys(l).sort()).toEqual([
+      'anon', 'base_chars', 'candidatas_total', 'downloads_falhados', 'efeito',
+      'embedding_motivo', 'embedding_ms', 'embedding_ok', 'erro', 'espacos_sem_candidata',
+      'estilo', 'etapas_ms', 'evento', 'fotos_por', 'fotos_usuario', 'links_nulos',
+      'modelo', 'ms_gerar', 'ms_total', 'ok', 'progresso_id', 'prompt_hash',
+      'prompt_sistema_chars', 'prompt_usuario_chars', 'receita_achou',
+      'receita_arquivo', 'receita_chars', 'resposta_chars', 'resposta_hash',
+      'tentativas', 'ts', 'user_id',
+    ].sort());
+    expect(l.progresso_id).toBe('123e4567-e89b-12d3-a456-426614174000');
+    expect(l.user_id).toBe('uid-teste');
+    expect(l.anon).toBe(false);
+    expect(l.estilo).toBe('apple');
+    expect(l.efeito).toBe('nenhum');
+    expect(l.fotos_usuario).toBe(1);
+    expect(l.receita_arquivo).toBe('lp-apple.md');
+    expect(l.receita_achou).toBe(true);
+    expect(l.receita_chars).toBe(2000);
+    expect(l.base_chars).toBe('# base lp-livre'.length);
+    expect(String(l.prompt_hash)).toMatch(hex64);
+    expect(l.prompt_sistema_chars).toBeGreaterThan(0);
+    expect(l.prompt_usuario_chars).toBeGreaterThan(0);
+    expect(l.fotos_por).toBe('relevancia');
+    expect(l.embedding_ok).toBe(false);
+    expect(l.embedding_motivo).toBe('http_400');
+    expect(typeof l.embedding_ms).toBe('number');
+    expect(l.candidatas_total).toBe(9);
+    expect(l.espacos_sem_candidata).toBe(0);
+    expect(l.links_nulos).toBe(0);
+    expect(l.downloads_falhados).toBe(0);
+    // O modelo vencedor depende do descanso acumulado dos testes
+    // anteriores (fila põe quem descansou por último), então só se
+    // prova que é o modelo devolvido por lp() — não um nome fixo.
+    expect(typeof l.modelo).toBe('string');
+    expect(l.modelo).toBe(r?.modelo);
+    expect(l.tentativas).toBe(r?.tentativas);
+    expect(l.ok).toBe(true);
+    expect(typeof l.ms_gerar).toBe('number');
+    expect(typeof l.ms_total).toBe('number');
+    expect(l.ms_total as number).toBeGreaterThanOrEqual(l.ms_gerar as number);
+    const etapas = l.etapas_ms as Record<string, number>;
+    expect(etapas.validando).toBe(0);
+    for (const e of ['preparando', 'escrevendo', 'fotos', 'montando', 'pronto']) {
+      expect(typeof etapas[e]).toBe('number');
+      expect(etapas[e]).toBeGreaterThanOrEqual(0);
+    }
+    expect(String(l.resposta_hash)).toMatch(hex64);
+    expect(l.resposta_hash).toBe(await sha256Hex(saidaIA));
+    expect(l.resposta_chars).toBe(saidaIA.length);
+    expect(l.erro).toBeNull();
+    // O prompt_hash é o sha256 do prompt guardado em ia_prompt_resposta_v3.
+    const pr = insertsPorTabela.find((i) => i.tabela === 'ia_prompt_resposta_v3');
+    expect(pr).toBeDefined();
+    expect(l.prompt_hash).toBe(await sha256Hex(String(pr!.obj.prompt_texto)));
+    expect(l.prompt_sistema_chars).toBe(pr!.obj.prompt_sistema_chars);
+    expect(l.prompt_usuario_chars).toBe(pr!.obj.prompt_usuario_chars);
+  });
+
+  it('linha lp_geracao nunca contém texto do briefing nem base64 (Review Focus 1)', async () => {
+    globalThis.fetch = mockFetchSucesso as typeof fetch;
+    let linhas: string[] = [];
+    try {
+      linhas = await linhasTodas(async () => {
+        const r = await lp('uid-teste', {
+          briefing: 'Padaria FRASE-UNICA-DO-BRIEFING em Goiânia. Vendo pão francês a partir de R$ 12.',
+          whatsapp: '(62) 99999-1234',
+          tom: 'Direto e simples',
+          estilo: 'apple',
+          fotos_usuario: [`data:image/jpeg;base64,${'B'.repeat(100)}`],
+        }, 0, '123e4567-e89b-12d3-a456-426614174000');
+        expect(r).not.toBeNull();
+      });
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+    expect(linhas.length).toBeGreaterThan(0);
+    for (const linha of linhas) {
+      expect(linha.includes('FRASE-UNICA-DO-BRIEFING')).toBe(false);
+      expect(linha.includes('data:image')).toBe(false);
+      expect(linha.includes('B'.repeat(100))).toBe(false);
+    }
+  });
+
+  it('lp() que falha na IA emite a linha com ok false, modelo null e erro preenchido', async () => {
+    globalThis.fetch = (async () =>
+      new Response(JSON.stringify({ error: { message: 'Quota exceeded for quota metric PerDay' } }), { status: 429 })) as typeof fetch;
+    insertsPorTabela.length = 0;
+    let r: Awaited<ReturnType<typeof lp>> = null;
+    let linhas: Record<string, unknown>[] = [];
+    try {
+      linhas = await linhasGeracao(async () => { r = await lp('uid-teste', briefingComFoto, 0, '123e4567-e89b-12d3-a456-426614174000'); });
+      expect(r).toBeNull();
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+    expect(linhas).toHaveLength(1);
+    const l = linhas[0];
+    expect(l.ok).toBe(false);
+    expect(l.modelo).toBeNull();
+    expect(l.resposta_hash).toBeNull();
+    expect(l.resposta_chars).toBe(0);
+    expect(typeof l.erro).toBe('string');
+    expect((l.erro as string).length).toBeGreaterThan(0);
+    expect((l.erro as string).length).toBeLessThanOrEqual(200);
+    expect(l.fotos_por).toBe('relevancia');
+    expect(l.candidatas_total).toBe(0);
+    expect(l.espacos_sem_candidata).toBe(0);
+    expect(l.links_nulos).toBe(0);
+    expect(l.downloads_falhados).toBe(0);
+    expect(l.embedding_ok).toBe(false);
+    expect(l.embedding_motivo).toBeNull();
+    expect(l.embedding_ms).toBe(0);
+    expect(String(l.prompt_hash)).toMatch(hex64);
+    expect(typeof l.tentativas).toBe('number');
+    expect(l.tentativas as number).toBeGreaterThan(0);
+    expect(typeof l.ms_gerar).toBe('number');
+    expect(typeof l.ms_total).toBe('number');
+    const etapas = l.etapas_ms as Record<string, number>;
+    expect(etapas.validando).toBe(0);
+    for (const e of ['preparando', 'escrevendo', 'erro']) {
+      expect(typeof etapas[e]).toBe('number');
+    }
+    expect('fotos' in etapas).toBe(false);
+    expect('montando' in etapas).toBe(false);
+    expect('pronto' in etapas).toBe(false);
+    expect(l.estilo).toBe('apple');
+    expect(l.fotos_usuario).toBe(1);
+    // O prompt_hash é o sha256 do prompt guardado (que existe, pois é
+    // calculado antes de gerar()).
+    const pr = insertsPorTabela.find((i) => i.tabela === 'ia_prompt_resposta_v3');
+    expect(pr).toBeDefined();
+    expect(l.prompt_hash).toBe(await sha256Hex(String(pr!.obj.prompt_texto)));
+  });
+});

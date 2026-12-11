@@ -1406,6 +1406,12 @@ ${scriptCompleto}
 export async function lp(uid: string, briefing: Record<string, unknown>, falhar: number, progressoId: string | null = null, anon = false) {
   const t0LP = Date.now();
   const etapasMs: Record<string, number> = {};
+  // F9 (Task 11, ruling M1 da Task 3): 'validando' é emitido pelo handler,
+  // antes de lp() — lp() nunca vê esse instante. Semeia-se 0: t0LP é
+  // criado na entrada de lp(), imediatamente após o validando do handler
+  // (só a leitura do briefing acontece entre os dois), então 0 é o valor
+  // honesto de "início da geração" — e o importante é a chave existir.
+  etapasMs['validando'] = 0;
   const progresso = (etapa: EtapaProgressoLP) => {
     etapasMs[etapa] = Date.now() - t0LP;
     logLP('lp_etapa', { progresso_id: progressoId, etapa, ms_desde_inicio: etapasMs[etapa] });
@@ -1511,6 +1517,11 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     await progresso('erro');
     const chamadaId = await registrar(uid, 'lp', g, 0, { estilo, fotosPor: 'relevancia', progressoId });
     await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto: null, modelo: g.modelo });
+    // F9 — linha única por geração (falha): depois de registrar(), antes
+    // do return. O lote de embedding nem rodou (defaults false/null/0),
+    // as fotos do banco nem foram buscadas (contadores em 0) e não há
+    // resposta (hash null, 0 chars). O erro é o da última tentativa.
+    logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaInfo.chars, base_chars: baseChars, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: 'relevancia', embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, modelo: null, tentativas: g.tentativas.length, ok: false, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: null, resposta_chars: 0, erro: (g.tentativas[g.tentativas.length - 1]?.erro ?? 'falha na geração').slice(0, 200) });
     return null;
   }
   // A IA respondeu: agora sim esperar a mídia do banco (que já vinha
@@ -1655,9 +1666,20 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((n) => n.replace(/\./g, '').split(',')[0]));
   html = html.split(/(<style[\s\S]*?<\/style>)/i).map((parte, i) => (i % 2 ? parte : parte.replace(/>([^<]+)</g, (_, t) => `>${semInvencao(t, numeros)}<`))).join('');
   const ok = fotos.filter(Boolean);
+  // F3/F4 — resposta crua cortada, capturada num local para reutilizar
+  // aqui (resposta_chars/resposta_hash da linha F9) sem calcular 2 vezes.
+  // É o texto pós-corte (200.000), como o plano — dívida M-1 da Task 6.
+  const respostaTexto = 'cru' in g ? cortarTextoLog(g.cru) : null;
   const chamadaId = await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length, { estilo, fotosPor, progressoId });
-  await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto: 'cru' in g ? cortarTextoLog(g.cru) : null, modelo: g.modelo });
+  await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto, modelo: g.modelo });
   await progresso('pronto');
+  // F9 — linha única por geração (sucesso): depois de registrar() e
+  // registrarPromptResposta, após progresso('pronto') (para etapas_ms
+  // incluir 'pronto') e antes do return. Os hashes são recalculados com
+  // sha256Hex sobre os mesmos textos já guardados (promptTexto e
+  // respostaTexto) — registrarPromptResposta calcula os dele internamente
+  // e não os devolve; o custo é desprezível e o valor é idêntico.
+  logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaInfo.chars, base_chars: baseChars, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: fotosPor, embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, modelo: g.modelo, tentativas: g.tentativas.length, ok: true, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: respostaTexto != null ? await sha256Hex(respostaTexto) : null, resposta_chars: respostaTexto?.length ?? 0, erro: null });
   return { titulo: limpo(d.titulo, 80) || b.negocio, estilo: configEstilo.nome, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
 }
 
