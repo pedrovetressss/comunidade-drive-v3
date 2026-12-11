@@ -1,6 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
 import { MARCA } from './marca.js?v=202612110119';
-import { esc, ic, img, v640, src, $ } from './ui.js?v=202612110119';
+import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612110119';
+import { sb } from './supabase.js?v=202612110119';
 import * as D from './dados.js?v=202612110119';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
@@ -21,23 +22,27 @@ async function montar() {
   const eng = js.find((x) => x.curso);
   const jornadas = js.filter((x) => !x.curso);
 
-  // Cada bloco mostra a coisa de verdade: a capa da jornada, o print do projeto, o mockup do guia, o card da ferramenta…
-  const capaDe = (lista, id) => (lista.find((x) => x.id === id || x.slug === id) || lista[0])?.capa;
-  // Os 4 primeiros são as jornadas 1, 2, 3 e 5 da planta (JARVIS, página, carrossel, vídeo); depois os blocos de antes, sem Guias
-  const pagina = js.find((x) => x.id === 'pagina-de-vendas');
-  const video = js.find((x) => x.id === 'video-e-motion');
-  $('#lp-dentro').innerHTML = [
-    ['app/#/cadastro', 'assets/midia/capas/jornadas/jarvis.webp', 'Crie seu JARVIS', 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO.', 'jarvis', '#/jornada/jarvis/1'],
-    ['app/#/cadastro', pagina?.capa, 'Crie sua página de vendas', 'Diga como quer seu site e a IA monta em 30 segundos.', '', '#/ia/pagina'],
-    ['app/#/cadastro', 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', 'Carrosséis automáticos com IA', 'Um time de IA que monta seus carrosséis virais, você só aprova.', '', '#/ia/carrossel'],
-    ['app/#/cadastro', video?.capa, video?.titulo, video?.subtitulo, '', '#/jornada/video-e-motion/1'],
-    ['#jornadas', capaDe(jornadas, 'atendimento-whatsapp'), 'Jornadas, missões e brindes', 'Vender mais, atender no automático ou criar seu app, com o prompt de cada missão.'],
-    ['#projetos', 'assets/midia/capas/telas/lp-projetos.webp', 'Projetos prontos pra vender', 'Aprenda a criar sistemas com IA e fature vendendo para clínicas e pequenos negócios.'],
-    ['#negocios', neg.capa?.src, 'Negócios com IA', `${neg.modelos.length} maneiras de ganhar dinheiro usando IA`],
-    ['#curso', eng.capa, 'Vire engenheiro de IA', 'Aprenda a criar assistentes e agentes de IA que funcionam de verdade.'],
-    ['app/#/cadastro', bib.itens[0]?.midia, 'Biblioteca', `${bib.itens.length} ferramentas grátis que o Claude instala e usa por você.`, '', '#/biblioteca'],
-    ['#niveis', niv.niveis[1]?.capa, 'Seu nível', 'Aprendiz, Praticante, Profissional, Especialista e Referência. Sobe a cada missão concluída.'],
-  ].map(([h, c, t, l, k, d]) => `<a class="card item lp-bloco${k ? ` ${k}` : ''}" href="${h}"${dest(d)}>${c ? `<div class="midia">${img(c, /\/biblioteca\//.test(c) ? c : v640(c), '')}</div>` : ''}<div class="item-corpo"><h3>${t}</h3><p>${esc(l)}</p></div></a>`).join('');
+  // Os 4 cards de geração — o mesmo conteúdo e visual do Início do app (telas/inicio.js):
+  // página, carrosséis e animação geram aqui mesmo, sem cadastro; o JARVIS abre no app.
+  const carrosselJ = js.find((x) => x.id === 'carrosseis');
+  const videoJ = js.find((x) => x.id === 'video-e-motion');
+  const cartoes = [
+    { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Diga como quer seu site e a IA monta em 30 segundos.',
+      capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', cta: 'Criar minha página' },
+    { id: 'carrossel', titulo: carrosselJ?.titulo || 'Carrosséis automáticos com IA', texto: 'Um time de IA que monta seus carrosséis virais, você só aprova.',
+      capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', cta: 'Montar meus carrosséis' },
+    { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'A IA monta um vídeo com seu logo pronto pra você postar.',
+      capa: videoJ?.capa, capa640: videoJ?.capa ? v640(videoJ.capa) : null, cta: 'Criar minha animação' },
+    { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
+      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', cta: 'Criar meu JARVIS' },
+  ];
+  const cardGer = (k) => `<span class="midia">${img(k.capa, k.capa640, '')}</span>
+    <span class="item-corpo"><h3>${esc(k.titulo)}</h3><p>${esc(k.texto)}</p>
+    <span class="lp-ger-cta"><span class="btn acao pequeno">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span>`;
+  $('#lp-dentro').innerHTML = cartoes.map((k) => (k.id === 'jarvis'
+    ? `<a class="card item lp-bloco jarvis lp-ger-card" href="app/#/jornada/jarvis"${dest('#/jornada/jarvis/1')}>${cardGer(k)}</a>`
+    : `<button type="button" class="card item lp-bloco lp-ger-card" data-gerador="${k.id}" aria-pressed="false">${cardGer(k)}</button>`)).join('');
+  PLANOS = pla;
 
   // "O que tem dentro" já mostra Jarvis, página, carrosséis e vídeo: esses 4 + grupo-de-ofertas (que fica só em Negócios com IA) saem de "Uma jornada para cada objetivo" para não repetir o card na LP.
   const foraDaJornada = ['jarvis', 'pagina-de-vendas', 'carrosseis', 'video-e-motion', 'grupo-de-ofertas'];
@@ -94,6 +99,249 @@ async function montar() {
   $('#lp-perguntas').innerHTML = [...extras, ...pla.perguntas].map((x) => `<details><summary>${esc(x.p)}${ic('chevron-down')}</summary><p>${esc(x.r)}</p></details>`).join('');
   document.title = `${MARCA.nome} · IA no seu trabalho e no seu negócio`;
 }
+// ---------- Geradores na LP (sem cadastro) ----------
+// O mesmo briefing do app (telas/ia.js), só com os campos essenciais. A geração usa o login anônimo do
+// Supabase: quem já tem sessão continua com ela (e com a cota de quem é logado); quem não tem ganha uma
+// sessão anônima na hora de gerar, com a cota do grátis (1/dia por tipo). Nada de mídia enviada aqui.
+let PLANOS = null;
+let ULTIMO_HTML = null;
+// Estilos de página grátis, com os nomes do servidor (drive-on): os 3 Pro (follow-mouse, parallax, xray) ficam fora.
+const ESTILOS_LP = [
+  ['apple', 'Minimalista Premium · Apple'], ['resend', 'Dark Premium · Resend'], ['netlify', 'SaaS Moderno · Netlify'],
+  ['anthropic', 'Editorial Elegante · Anthropic'], ['openai', 'Editorial Preto e Branco · OpenAI'], ['lovable', 'Startup Criativa · Lovable'],
+  ['supabase', 'Tech Minimalista · Supabase'], ['mastercard', 'Corporativo Premium · Mastercard'], ['shopify', 'E-commerce Premium · Shopify'],
+  ['airbnb', 'Marketplace Moderno · Airbnb'], ['gemini', 'App de IA · Gemini'], ['agent-wave', 'IA Futurista · Agent Wave'],
+  ['facet-glass', 'Vidro 3D Premium · Facet Glass'], ['playstation', 'Lançamento Gamer · PlayStation'], ['vasari', 'Portfólio Retrô VHS · Vasari'],
+  ['matrix', 'Efeito Matrix · Glyph Landing'], ['cinematic-3d', 'Experiência 3D · Cinematic Website'], ['tunnel', 'Galeria em Túnel 3D · Codrops'],
+  ['axon', 'Logo em Partículas · AXON'], ['moss-island', 'Objeto 3D Flutuante · Moss Island'], ['mashhad', 'Produto 3D ao Rolar · Mashhad'],
+  ['scroll-transition', 'Transição ao Rolar · Codrops'], ['scroll-film', 'Vídeo ao Rolar · Scroll Film Studio'], ['laptop-zoom', 'Zoom no Notebook · Laptop Portfolio'],
+];
+const GER = {
+  pagina: { acao: 'lp', nome: 'página', titulo: 'Monte sua página de vendas',
+    sub: 'Conte do seu negócio e receba a página pronta, com fotos e botão de contato.',
+    esperando: 'Escrevendo os textos, montando a página e buscando as fotos… Pode levar até 3 minutos.',
+    botao: 'Criar minha página' },
+  carrossel: { acao: 'carrossel', nome: 'carrossel', titulo: 'Crie seu carrossel com IA',
+    sub: 'Diga o assunto e receba o carrossel pronto para postar: capa com arte, slides e legenda.',
+    esperando: 'Escolhendo a pauta, escrevendo os slides e criando a arte da capa… Leva de 20 a 60 segundos.',
+    botao: 'Criar meu carrossel' },
+  video: { acao: 'motion', nome: 'animação', titulo: 'Faça um vídeo animado do seu negócio',
+    sub: 'Conte o que o vídeo precisa mostrar. A IA escreve as frases e monta a animação para você.',
+    esperando: 'Escrevendo as cenas da sua animação… Leva de 5 a 30 segundos.',
+    botao: 'Criar minha animação' },
+};
+const campoArea = (id, rotulo, ex, max) => `<div class="campo inteiro"><label for="lp-${id}">${rotulo}</label>
+  <textarea id="lp-${id}" name="${id}" rows="5" maxlength="${max}" placeholder="${esc(ex)}" required></textarea></div>`;
+const campoSelect = (id, rotulo, opcoes, padrao) => `<div class="campo"><label for="lp-${id}">${rotulo}</label>
+  <select id="lp-${id}" name="${id}">${opcoes.map(([v, t]) => `<option value="${esc(v)}"${v === padrao ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></div>`;
+const campoTexto = (id, rotulo, ex, max, tipo = 'text') => `<div class="campo"><label for="lp-${id}">${rotulo} <span class="fraco">(opcional)</span></label>
+  <input id="lp-${id}" name="${id}" type="${tipo}" maxlength="${max}" placeholder="${esc(ex)}"></div>`;
+const campoNumero = (id, rotulo, min, max, valor) => `<div class="campo"><label for="lp-${id}">${rotulo}</label>
+  <input id="lp-${id}" name="${id}" type="number" min="${min}" max="${max}" value="${valor}" inputmode="numeric"></div>`;
+function formGerador(tipo) {
+  const G = GER[tipo];
+  const campos = tipo === 'pagina' ? `
+      ${campoArea('briefing', 'Briefing da página', 'Ex.: [negócio e cidade]. Vendo [oferta e preço] para [público]. Meu diferencial é [fato real]. Quero destacar [benefício] e levar a pessoa a [ação]. Prova real, se houver: [dado].', 1200)}
+      ${campoSelect('estilo', 'Estilo visual da página', ESTILOS_LP, 'apple')}
+      ${campoSelect('tom', 'Tom dos textos', [['Direto e simples', 'Direto e simples'], ['Profissional e confiante', 'Profissional e confiante'], ['Acolhedor', 'Acolhedor'], ['Sofisticado e calmo', 'Sofisticado e calmo'], ['Urgente e direto', 'Urgente e direto'], ['Calmo e explicativo', 'Calmo e explicativo']], 'Direto e simples')}
+      ${campoTexto('whatsapp', 'WhatsApp', 'Número com DDD', 30, 'tel')}
+      ${campoTexto('instagram', 'Instagram', '@seuperfil ou instagram.com/seuperfil', 120)}`
+    : tipo === 'carrossel' ? `
+      ${campoArea('briefing', 'Briefing do carrossel', 'Ex.: [negócio e cidade]. Para [público], quero falar de [assunto ou problema] e incluir [fatos úteis]. Oferta e preço, se relevante: [informação]. Meu diferencial é [fato real]. No final, quero que a pessoa [ação].', 1200)}
+      ${campoSelect('objetivo', 'Objetivo', [['Atrair seguidores', 'Atrair seguidores'], ['Ensinar', 'Ensinar'], ['Vender', 'Vender']], 'Atrair seguidores')}
+      ${campoSelect('formato', 'Formato do carrossel', [['Lista', 'Lista · uma ideia prática por slide'], ['Erro x certo', 'Erro x certo · o erro e como corrigir'], ['Passo a passo', 'Passo a passo · uma sequência para fazer'], ['Mito x verdade', 'Mito x verdade · explica o que procede'], ['Antes e depois', 'Antes e depois · mostra a transformação']], 'Lista')}
+      ${campoNumero('slides', 'Slides de conteúdo (de 3 a 8)', 3, 8, 5)}
+      ${campoSelect('tom', 'Tom', [['Direto e prático', 'Direto e prático'], ['Acolhedor', 'Acolhedor'], ['Engraçado e provocador', 'Engraçado e provocador'], ['Profissional e confiante', 'Profissional e confiante']], 'Direto e prático')}`
+    : `
+      ${campoArea('briefing', 'Briefing do vídeo', 'Ex.: [negócio e cidade] oferece [produto/serviço e preço, se houver] para [público]. Destaque [benefício ou diferencial real] e termine convidando para [ação].', 1200)}
+      ${campoSelect('formato', 'Formato', [['9:16', 'Reels e Stories · vertical'], ['1:1', 'Feed · quadrado'], ['16:9', 'Horizontal · vídeo ou tela']], '9:16')}
+      ${campoNumero('duracao', 'Duração em segundos (de 6 a 20)', 6, 20, 12)}
+      ${campoSelect('estilo', 'Estilo da animação', [['Texto cinético', 'Texto cinético · palavras entram no ritmo'], ['Dados e números', 'Dados e números · destaca preço e quantidade'], ['Revelação de produto', 'Revelação de produto · apresenta o produto'], ['Antes e depois', 'Antes e depois · mostra a virada'], ['Passo a passo', 'Passo a passo · organiza etapas']], 'Texto cinético')}
+      ${campoSelect('cta', 'Chamada final', [['Use a chamada do briefing', 'A que descrevi no briefing'], ['Chame no WhatsApp', 'Chame no WhatsApp'], ['Peça agora', 'Peça agora'], ['Agende seu horário', 'Agende seu horário'], ['Saiba mais', 'Saiba mais'], ['Siga o perfil', 'Siga o perfil']], 'Use a chamada do briefing')}
+      ${campoSelect('tom', 'Tom', [['Direto e simples', 'Direto e simples'], ['Profissional e confiante', 'Profissional e confiante'], ['Acolhedor', 'Acolhedor'], ['Engraçado e provocador', 'Engraçado e provocador']], 'Direto e simples')}`;
+  return `<form class="card pad lp-form" data-gerador="${tipo}" novalidate>
+    <header><h3>${esc(G.titulo)}</h3><p class="mudo">${esc(G.sub)}</p></header>
+    <div class="lp-campos">${campos}</div>
+    <p class="fraco">Grátis e sem cadastro: 1 geração por dia de cada tipo. O contato só entra na página se você escrever — nada é forçado.</p>
+    <div class="acoes"><button class="btn acao" type="submit">${esc(G.botao)}</button></div>
+    <div class="lp-status" role="status"></div>
+  </form>`;
+}
+// Sessão para gerar: quem já entrou continua com a conta; quem não tem ganha uma sessão anônima (sem cadastro),
+// com a cota do grátis. O login anônimo já está habilitado no projeto do Supabase.
+async function sessaoParaGerar() {
+  const { data } = await sb.auth.getSession();
+  if (data.session) return;
+  const { data: a, error } = await sb.auth.signInAnonymously();
+  if (error || !a.session) throw new Error('Não deu para começar sem cadastro agora. Tente de novo.');
+}
+async function chamarIA(corpo) {
+  const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
+  if (error) {
+    let msg = 'Sem conexão com a IA agora. Confira a internet e tente de novo.';
+    try { const j = await error.context?.json(); if (j?.erro) msg = j.erro; } catch { /* resposta sem corpo */ }
+    throw new Error(msg);
+  }
+  return data;
+}
+// A oferta retangular do Pro, com os dados reais de data/planos.json — preço e benefícios de verdade, nunca inventados.
+function ofertaProHTML() {
+  const pla = PLANOS;
+  if (!pla) return '';
+  const mensal = pla.pro.opcoes.find((o) => o.id === 'mensal');
+  const anual = pla.pro.opcoes.find((o) => o.id === 'anual');
+  return `<aside class="card lp-oferta">
+    <div class="lp-oferta-texto"><span class="rotulo">Pro</span>
+      <h3>${esc(pla.pro.resumo)}</h3>
+      <p class="lp-oferta-preco">A partir de <b>${esc(pla.a_partir)}</b><small> por mês no plano anual</small></p>
+      <ul>${pla.pro.itens.slice(0, 3).map((x) => `<li>${ic('check', 'p')}<span>${esc(x.titulo)}</span></li>`).join('')}</ul>
+      <p class="fraco">${ic('shield', 'p')} ${esc(pla.pro.garantia)}</p></div>
+    <div class="lp-oferta-acoes">
+      ${anual ? `<a class="btn acao largo" href="${esc(anual.checkout)}" target="_blank" rel="noopener">${esc(anual.botao)} · ${esc(anual.preco)}${anual.selo ? ` <span class="selo-economia">${esc(anual.selo)}</span>` : ''}</a><p class="fraco">${esc(anual.nota)}</p>` : ''}
+      ${mensal ? `<a class="btn largo" href="${esc(mensal.checkout)}" target="_blank" rel="noopener">${esc(mensal.botao)} · ${esc(mensal.preco)}</a><p class="fraco">${esc(mensal.nota)}</p>` : ''}
+      <p class="fraco">${esc(pla.pro.iguais)}</p></div>
+  </aside>`;
+}
+// A prévia da página: o mesmo htmlComFotos do app (telas/ia.js) — as fotos do banco entram no HTML
+// (base64) e o cabeçalho fixo vira estático só na prévia. Sem logo nem fotos do visitante aqui.
+function htmlComFotosLP(r) {
+  let html = String(r.html || '');
+  const semImg = (h, url) => h.replace(new RegExp(`<img[^>]*${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^>]*>`, 'g'), '');
+  (r.imagens || []).forEach((im) => {
+    const foto = im.b64 ? `data:image/jpeg;base64,${im.b64}` : null;
+    if (im.url) html = foto ? html.split(im.url).join(foto) : semImg(html, im.url);
+  });
+  const estiloPrevia = '<style>.topo{position:static!important}</style>';
+  return html.includes('</head>') ? html.replace('</head>', `${estiloPrevia}</head>`) : html;
+}
+const fone = (dentro) => `<div class="lp-fone"><div class="lp-fone-notch" aria-hidden="true"></div><div class="lp-fone-tela">${dentro}</div></div>`;
+const cabResultado = (rotulo, titulo, linha) => `<div class="lp-resultado-cab"><span class="rotulo">${esc(rotulo)}</span><h3>${esc(titulo)}</h3>
+  <p class="fraco">${linha}</p></div>`;
+const acoesConta = (baixar) => `<div class="acoes lp-resultado-acoes">${baixar || ''}
+  <a class="btn" href="app/#/cadastro">Criar conta grátis para guardar</a></div>`;
+function resultadoLP(r) {
+  ULTIMO_HTML = htmlComFotosLP(r);
+  return `<section class="card pad lp-resultado">
+    ${cabResultado('Página pronta', r.titulo, `${esc(r.estilo || 'Estilo personalizado')} · ${r.imagens?.length || 0} fotos escolhidas pela IA`)}
+    ${fone('<iframe title="Prévia da página gerada" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>')}
+    ${String(r.html || '').includes('[preencha') ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> você não contou nas respostas: troque por um dado real antes de publicar.</p>' : ''}
+    ${acoesConta(`<button class="btn acao" type="button" data-baixar-html>${ic('download')}Baixar HTML</button>`)}
+    ${ofertaProHTML()}</section>`;
+}
+const ROT_FORMATO = { '9:16': 'Reels/Stories 9:16', '1:1': 'Feed 1:1', '16:9': 'Horizontal 16:9' };
+function resultadoMotion(r) {
+  return `<section class="card pad lp-resultado">
+    ${cabResultado('Animação pronta', r.titulo, `${esc(ROT_FORMATO[r.formato] || r.formato)} · ${r.duracao} segundos · ${esc(r.estilo || '')}`)}
+    ${fone(`<iframe title="Prévia da animação" sandbox="allow-scripts" style="aspect-ratio:${r.w} / ${r.h}"></iframe>`)}
+    <p class="fraco">O vídeo sai em MP4, ${r.w}×${r.h}. Crie a conta grátis para baixar o vídeo.</p>
+    ${acoesConta('')}
+    ${ofertaProHTML()}</section>`;
+}
+function resultadoCarrossel(r) {
+  const pal = r.paleta || {};
+  const foto = (im) => (im?.b64 ? `data:${im.tipo || 'image/jpeg'};base64,${im.b64}` : null);
+  const marcar = (s) => esc(s).replace(/\[preencha:[^\]]*\]/g, (m) => `<mark class="preencha">${m}</mark>`);
+  const slides = [{ titulo: r.capa?.titulo, texto: r.capa?.subtitulo, imagem: r.imagem },
+    ...(r.slides || []).map((s) => ({ titulo: s.titulo, texto: s.texto, imagem: s.imagem })),
+    { titulo: r.final?.titulo, texto: r.final?.texto, cta: r.final?.cta }];
+  const n = slides.length;
+  const legenda = `${r.legenda || ''}\n\n${(r.hashtags || []).join(' ')}`.trim();
+  return `<section class="card pad lp-resultado">
+    ${cabResultado('Carrossel pronto', r.titulo, `${n} slides · ${esc(r.formato || '')}`)}
+    ${fone(`<div class="lp-car-faixa" tabindex="0" aria-label="Slides do carrossel">${slides.map((s, i) => {
+      const imgSrc = foto(s.imagem);
+      return `<div class="lp-car-slide" style="background:${esc(pal.fundo || '#1b0039')};color:${esc(pal.texto || '#ffffff')}">
+        ${imgSrc ? `<span class="lp-car-foto"><img src="${imgSrc}" alt=""></span>` : ''}
+        <b>${marcar(s.titulo || '')}</b><p style="color:${esc(pal.suave || pal.texto || '#ffffff')}">${marcar(s.texto || '')}</p>
+        ${s.cta ? `<span class="lp-car-cta" style="background:${esc(pal.destaque || '#dfff3f')}">${marcar(s.cta)}</span>` : ''}
+        <small>${i + 1}/${n}</small></div>`;
+    }).join('')}</div>`)}
+    <p class="fraco">Arraste para o lado para ver os slides.</p>
+    <div class="car-legenda"><h3 class="ia-sec">Legenda</h3><p>${marcar(r.legenda || '')}</p><p class="fraco">${esc((r.hashtags || []).join(' '))}</p></div>
+    ${acoesConta(`<button class="btn acao" type="button" data-copiar-legenda="${esc(legenda)}">${ic('copy')}Copiar legenda</button>`)}
+    ${ofertaProHTML()}</section>`;
+}
+function limiteHTML(tipo) {
+  const G = GER[tipo];
+  return `<div class="card pad lp-limite">${ic('lock', 'g')}<h3>Sua geração grátis de ${G.nome} de hoje já foi</h3>
+    <p class="mudo">Volta amanhã, ou agora com o Pro: 100 mensagens e até 10 gerações por dia de páginas, carrosséis e animações.</p>
+    <div class="acoes"><a class="btn acao" href="app/#/cadastro">Criar conta grátis</a></div>
+    ${ofertaProHTML()}</div>`;
+}
+// Abrir o gerador: o card vira o formulário; clicar de novo fecha.
+$('#lp-dentro').addEventListener('click', (e) => {
+  const bt = e.target.closest('[data-gerador]');
+  if (!bt) return;
+  const tipo = bt.dataset.gerador;
+  const aberto = bt.getAttribute('aria-pressed') === 'true';
+  document.querySelectorAll('#lp-dentro [data-gerador]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  const caixa = $('#lp-gerador');
+  if (aberto) { caixa.innerHTML = ''; return; }
+  bt.setAttribute('aria-pressed', 'true');
+  caixa.innerHTML = formGerador(tipo);
+  caixa.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  caixa.querySelector('textarea')?.focus({ preventScroll: true });
+});
+$('#lp-gerador').addEventListener('submit', async (e) => {
+  const form = e.target.closest('form[data-gerador]');
+  if (!form) return;
+  e.preventDefault();
+  const tipo = form.dataset.gerador;
+  const G = GER[tipo];
+  const bt = form.querySelector('[type="submit"]');
+  if (bt.disabled) return;
+  const briefing = {};
+  for (const [k, v] of new FormData(form).entries()) { const s = String(v).trim(); if (s) briefing[k] = s; }
+  if (!briefing.briefing || briefing.briefing.length < 2) { form.querySelector('textarea')?.focus(); return; }
+  const statusEl = form.querySelector('.lp-status');
+  bt.disabled = true;
+  statusEl.innerHTML = `<p class="lp-espera" role="status"><span class="lp-pontos" aria-hidden="true"><i></i><i></i><i></i></span> ${esc(G.esperando)}</p>`;
+  try {
+    await sessaoParaGerar();
+    const r = await chamarIA({ acao: G.acao, briefing });
+    if (r.ok) {
+      const html = tipo === 'pagina' ? resultadoLP(r) : tipo === 'carrossel' ? resultadoCarrossel(r) : resultadoMotion(r);
+      statusEl.innerHTML = html;
+      const sec = statusEl.querySelector('.lp-resultado');
+      if (tipo === 'pagina') {
+        const ifr = sec.querySelector('iframe');
+        if (ifr) ifr.srcdoc = ULTIMO_HTML;
+      }
+      if (tipo === 'video') {
+        const ifr = sec.querySelector('iframe');
+        try {
+          const MO = await import('./motion.js?v=202612110119');
+          const fonte = await MO.carregarFonte().catch(() => '');
+          if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
+        } catch { /* sem a prévia animada, o cartão e a oferta continuam */ }
+      }
+      sec.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    } else if (r.motivo === 'limite') {
+      statusEl.innerHTML = limiteHTML(tipo);
+      statusEl.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    } else {
+      statusEl.innerHTML = `<div class="card pad erro-ia"><p>${esc(r.erro || 'Não deu certo agora.')}</p>
+        <button class="btn fantasma" type="button" data-tentar>${ic('refresh-cw')}Tentar de novo</button></div>`;
+    }
+  } catch (erro) {
+    statusEl.innerHTML = `<div class="card pad erro-ia"><p>${esc(erro.message || 'Não deu certo agora.')}</p>
+      <button class="btn fantasma" type="button" data-tentar>${ic('refresh-cw')}Tentar de novo</button></div>`;
+  } finally { bt.disabled = false; }
+});
+$('#lp-gerador').addEventListener('click', (e) => {
+  if (e.target.closest('[data-tentar]')) { document.querySelector('#lp-gerador form')?.requestSubmit(); return; }
+  const baixar = e.target.closest('[data-baixar-html]');
+  if (baixar && ULTIMO_HTML) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ULTIMO_HTML], { type: 'text/html' })); a.download = 'minha-pagina.html';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return;
+  }
+  const leg = e.target.closest('[data-copiar-legenda]');
+  if (leg) copiar(leg.dataset.copiarLegenda, leg);
+});
+
 montar().catch((e) => { console.error(e); });
 
 // Vídeo da LP: troca a capa pelo player só no clique (o arquivo de 24 MB não pesa no carregamento da página)
