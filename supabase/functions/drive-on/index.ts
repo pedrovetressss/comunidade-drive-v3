@@ -163,7 +163,10 @@ function fila(ordem: string[]) {
 const INSISTIR_MS: Record<string, number> = { chat: 25000, lp: 60000, posts: 60000, motion: 60000, carrossel: 60000 };
 const PAUSAS_MS = [1500, 3000, 5000, 5000, 5000, 5000];
 const DESCANSO_DIA_MS = 30 * 60000;
-async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unknown, falharN = 0, anon = false) {
+async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unknown, falharN = 0, anon = false): Promise<
+  | { valor: unknown; modelo: string; uso: Uso; tentativas: Tentativa[]; ms: number; cru: string }
+  | { valor: null; modelo: null; uso: Uso; tentativas: Tentativa[]; ms: number }
+> {
   const inicio = Date.now(), prazo = inicio + PRAZO_TOTAL_MS, teto = inicio + (INSISTIR_MS[tipo] || 25000);
   const tentativas: Tentativa[] = [];
   // Anônimo: só os leves (ORDEM_ANON). Logado: a ordem do tipo, como antes.
@@ -192,7 +195,9 @@ async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unkno
         }
         tentativas.push({ modelo, ok: true, ms: Date.now() - t0, pb: marca.pb });
         descanso.delete(modelo); // respondeu: volta para o lugar dele na fila
-        return { valor, modelo, uso: r.uso, tentativas, ms: Date.now() - inicio };
+        // F4: `cru` é o texto da IA antes de validar() — é ele que vai para
+        // ia_prompt_resposta_v3, não o valor validado.
+        return { valor, modelo, uso: r.uso, tentativas, ms: Date.now() - inicio, cru: r.texto };
       } catch (e) {
         const erro = String((e as Error).message).slice(0, 160);
         tentativas.push({ modelo, ok: false, ms: Date.now() - t0, pb: marca.pb, erro: rodada ? `r${rodada + 1}: ${erro}` : erro });
@@ -231,6 +236,65 @@ export async function registrar(uid: string, tipo: string, g: Awaited<ReturnType
     if (error || !data) return null;
     return (data as { id: number }).id ?? null;
   } catch { /* registro nunca quebra a geração */ return null; }
+}
+
+// ---------- Prompt e resposta crua da LP (F3/F4) ----------
+// textoPromptSemFotos extrai o sistema e o texto do usuário do corpo
+// montado em lp(), trocando cada parte de foto por um marcador — o base64
+// nunca entra em log nem na tabela nova. Aceita `inlineData` (formato do
+// teste) e `inline_data` (formato real de partesComFotos). As fotos são
+// numeradas na ordem em que aparecem (0, 1, 2), como os ids de
+// fotosDoBriefing; X é o tamanho do base64 em caracteres.
+export function textoPromptSemFotos(corpo: unknown): { sistema: string; usuario: string } {
+  const c = (corpo ?? {}) as Record<string, unknown>;
+  const sistema = String((((c.systemInstruction as Record<string, unknown> | undefined)?.parts as { text?: unknown }[] | undefined)?.[0]?.text) ?? '');
+  const contents = Array.isArray(c.contents) ? (c.contents as Record<string, unknown>[]) : [];
+  const usuarioContents = contents.filter((x) => x?.role === 'user');
+  const partes = (usuarioContents.length ? usuarioContents : contents)
+    .flatMap((x) => (Array.isArray(x?.parts) ? (x.parts as unknown[]) : []));
+  let foto = 0;
+  const usuario = partes.map((p) => {
+    const parte = (p ?? {}) as Record<string, unknown>;
+    if (typeof parte.text === 'string') return parte.text;
+    const inline = (parte.inlineData ?? parte.inline_data) as Record<string, unknown> | undefined;
+    const data = typeof inline?.data === 'string' ? inline.data : null;
+    if (data !== null) return `[foto_usuario ${foto++}: base64 omitida, ${data.length} bytes]`;
+    return '';
+  }).filter(Boolean).join('\n');
+  return { sistema, usuario };
+}
+
+// Grava prompt e resposta de uma geração em ia_prompt_resposta_v3 (1 linha
+// por chamada, ligada por chamada_id). Os hashes são calculados AQUI, sobre
+// o texto que vai ser inserido, para hash e texto nunca divergirem
+// (Review Focus 3). O registro nunca quebra a geração: qualquer erro é
+// engolido, mesmo padrão de registrarProgressoLP. Sem chamadaId não há
+// linha a ligar — sai sem inserir e sem lançar.
+// Atenção: a tabela ia_prompt_resposta_v3 ainda não existe no banco ao
+// vivo (a migration da Task 1 só é aplicada na Task 12); até lá, o insert
+// falha e é engolido sem quebrar a geração.
+export async function registrarPromptResposta(chamadaId: number | null, campos: {
+  user_id: string; progressoId?: string | null; estilo?: string;
+  promptTexto: string; promptSistemaChars: number; promptUsuarioChars: number;
+  respostaTexto?: string | null; modelo?: string | null;
+}): Promise<void> {
+  if (!chamadaId) return;
+  try {
+    const promptTexto = campos.promptTexto;
+    const respostaTexto = campos.respostaTexto ?? null;
+    const [promptHash, respostaHash] = await Promise.all([
+      sha256Hex(promptTexto),
+      respostaTexto ? sha256Hex(respostaTexto) : Promise.resolve(null as string | null),
+    ]);
+    await sb.from('ia_prompt_resposta_v3').insert({
+      chamada_id: chamadaId, user_id: campos.user_id, progresso_id: campos.progressoId ?? null,
+      estilo: campos.estilo ?? null, prompt_hash: promptHash,
+      prompt_sistema_chars: campos.promptSistemaChars, prompt_usuario_chars: campos.promptUsuarioChars,
+      prompt_texto: promptTexto, resposta_hash: respostaHash,
+      resposta_chars: respostaTexto ? respostaTexto.length : 0,
+      resposta_texto: respostaTexto, modelo: campos.modelo ?? null,
+    });
+  } catch { /* registro nunca quebra a geração */ }
 }
 
 // ---------- Progresso da geração de LP (Fase 4, item 12) ----------
@@ -1364,9 +1428,19 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
       },
     },
   };
+  // F3/F4 — prompt guardado sem as fotos, pronto para registrarPromptResposta.
+  // `sistema` já existe como variável local de lp() (a instrução montada
+  // acima), por isso os nomes aqui são sistemaPrompt/usuarioPrompt.
+  const { sistema: sistemaPrompt, usuario: usuarioPrompt } = textoPromptSemFotos(corpo);
+  const promptTexto = cortarTextoLog(`${sistemaPrompt}\n---\n${usuarioPrompt}`);
   await progresso('escrevendo');
   const g = await gerar('lp', corpo, (t) => validarLP(t, { link, contato, fotosUsuario: fotosUsuario.length }), falhar, anon);
-  if (!g.valor) { await progresso('erro'); await registrar(uid, 'lp', g, 0, { estilo, fotosPor: 'relevancia', progressoId }); return null; }
+  if (!g.valor) {
+    await progresso('erro');
+    const chamadaId = await registrar(uid, 'lp', g, 0, { estilo, fotosPor: 'relevancia', progressoId });
+    await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto: null, modelo: g.modelo });
+    return null;
+  }
   // A IA respondeu: agora sim esperar a mídia do banco (que já vinha
   // baixando em paralelo) e conferir a mídia do efeito com o briefing
   // resolvido — upload ou banco, tanto faz a partir daqui.
@@ -1494,7 +1568,8 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((n) => n.replace(/\./g, '').split(',')[0]));
   html = html.split(/(<style[\s\S]*?<\/style>)/i).map((parte, i) => (i % 2 ? parte : parte.replace(/>([^<]+)</g, (_, t) => `>${semInvencao(t, numeros)}<`))).join('');
   const ok = fotos.filter(Boolean);
-  await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length, { estilo, fotosPor, progressoId });
+  const chamadaId = await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length, { estilo, fotosPor, progressoId });
+  await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto: g.valor ? cortarTextoLog(g.cru) : null, modelo: g.modelo });
   await progresso('pronto');
   return { titulo: limpo(d.titulo, 80) || b.negocio, estilo: configEstilo.nome, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
 }

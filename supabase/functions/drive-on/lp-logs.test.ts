@@ -5,20 +5,24 @@
 import { describe, expect, it, mock } from 'bun:test';
 
 // Estado do mock do Supabase, controlado pelos testes de registrar():
-// `ultimoInsert` guarda o objeto do último insert; `falharInsert` faz o
-// insert lançar (banco fora) para provar que registrar() nunca lança;
-// `erroInsert` faz o insert resolver { data: null, error } (erro de banco
-// no Supabase JS, ex.: coluna inexistente); `semIdInsert` faz resolver
-// { data: {} } sem id. Ambos resetados em finally, como falharInsert.
+// `ultimoInsert` guarda o objeto do último insert; `insertsPorTabela`
+// guarda todos os inserts com a tabela (para os testes de F3/F4
+// distinguirem o insert de ia_chamadas_v3 do de ia_prompt_resposta_v3);
+// `falharInsert` faz o insert lançar (banco fora) para provar que
+// registrar() nunca lança; `erroInsert` faz o insert resolver
+// { data: null, error } (erro de banco no Supabase JS, ex.: coluna
+// inexistente); `semIdInsert` faz resolver { data: {} } sem id. Ambos
+// resetados em finally, como falharInsert.
 let ultimoInsert: Record<string, unknown> | null = null;
+let insertsPorTabela: { tabela: string; obj: Record<string, unknown> }[] = [];
 let falharInsert = false;
 let erroInsert: Record<string, unknown> | null = null;
 let semIdInsert = false;
 
 mock.module('npm:@supabase/supabase-js@2', () => ({
-  createClient: () => ({ from: () => eloDb(), rpc: async () => ({ data: null, error: null }) }),
+  createClient: () => ({ from: (tabela: string) => eloDb({ tabela }), rpc: async () => ({ data: null, error: null }) }),
 }));
-type EloEstado = { inseriu?: unknown; erro?: unknown; semId?: boolean };
+type EloEstado = { inseriu?: unknown; erro?: unknown; semId?: boolean; tabela?: string };
 function eloDb(est: EloEstado = {}): Record<string, unknown> {
   // A cadeia que passou por insert resolve .single() com { id: 42 } (o id
   // que o banco devolveria); com erroInsert, resolve { data: null, error };
@@ -35,6 +39,7 @@ function eloDb(est: EloEstado = {}): Record<string, unknown> {
   o.insert = (obj: unknown) => {
     if (falharInsert) throw new Error('banco fora');
     ultimoInsert = obj as Record<string, unknown>;
+    insertsPorTabela.push({ tabela: est.tabela ?? '', obj: obj as Record<string, unknown> });
     return eloDb({ ...est, inseriu: obj, erro: erroInsert, semId: semIdInsert });
   };
   o.then = p.then.bind(p);
@@ -60,7 +65,7 @@ function eloDb(est: EloEstado = {}): Record<string, unknown> {
 // do Supabase do primeiro arquivo carregado venceria (mesmo padrão de
 // lp-fase4.test.ts, que usa `?fase4`). Sem ele, registrar() aqui usaria o
 // mock genérico de outro arquivo e nunca devolveria o id.
-const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp, receitaEstilo, registrar } = await import('./index.ts?logs');
+const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp, receitaEstilo, registrar, textoPromptSemFotos, registrarPromptResposta } = await import('./index.ts?logs');
 
 describe('função central de log (F9)', () => {
   it('linhaLogLP põe evento e ts primeiro e serializa em 1 linha', () => {
@@ -239,5 +244,181 @@ describe('registrar() devolve id e grava estilo, fotos_por, progresso_id (F1/F5/
     expect(ultimoInsert?.estilo).toBeNull();
     expect(ultimoInsert?.fotos_por).toBeNull();
     expect(ultimoInsert?.progresso_id).toBeNull();
+  });
+});
+
+describe('textoPromptSemFotos e registrarPromptResposta (F3/F4)', () => {
+  it('textoPromptSemFotos troca base64 por marcador e mantém o texto', () => {
+    const corpo = { systemInstruction: { parts: [{ text: 'SISTEMA' }] }, contents: [{ role: 'user', parts: [{ text: 'TEXTO' }, { inlineData: { data: 'AAAA', mimeType: 'image/jpeg' } }] }] };
+    const { sistema, usuario } = textoPromptSemFotos(corpo);
+    expect(sistema).toBe('SISTEMA');
+    expect(usuario.includes('TEXTO')).toBe(true);
+    expect(usuario.includes('AAAA')).toBe(false);
+    expect(usuario.includes('base64 omitida')).toBe(true);
+  });
+
+  it('textoPromptSemFotos aceita o formato real (inline_data) e numera as fotos', () => {
+    // partesComFotos() monta as fotos como { inline_data: { mime_type, data } };
+    // o teste do brief usa inlineData — os dois formatos têm de virar marcador.
+    const corpo = { systemInstruction: { parts: [{ text: 'S' }] }, contents: [{ role: 'user', parts: [{ text: 'T' }, { inline_data: { mime_type: 'image/jpeg', data: 'BBBB' } }, { text: 'U' }, { inline_data: { mime_type: 'image/png', data: 'CC' } }] }] };
+    const { usuario } = textoPromptSemFotos(corpo);
+    expect(usuario.includes('BBBB')).toBe(false);
+    expect(usuario.includes('CC')).toBe(false);
+    expect(usuario.includes('[foto_usuario 0: base64 omitida, 4 bytes]')).toBe(true);
+    expect(usuario.includes('[foto_usuario 1: base64 omitida, 2 bytes]')).toBe(true);
+    expect(usuario.includes('T')).toBe(true);
+    expect(usuario.includes('U')).toBe(true);
+  });
+
+  it('textoPromptSemFotos sem sistema nem conteúdo não lança e devolve vazio', () => {
+    expect(textoPromptSemFotos({})).toEqual({ sistema: '', usuario: '' });
+    expect(textoPromptSemFotos(null)).toEqual({ sistema: '', usuario: '' });
+    expect(textoPromptSemFotos(undefined)).toEqual({ sistema: '', usuario: '' });
+  });
+
+  it('prompt_hash é o sha256 do prompt_texto guardado (Review Focus 3)', async () => {
+    ultimoInsert = null;
+    await registrarPromptResposta(7, { user_id: 'uid-teste', progressoId: '11111111-2222-3333-4444-555555555555', estilo: 'apple', promptTexto: 'abc', promptSistemaChars: 2, promptUsuarioChars: 1, respostaTexto: 'xyz', modelo: 'gemini-3.5-flash-lite' });
+    expect(ultimoInsert?.chamada_id).toBe(7);
+    expect(ultimoInsert?.prompt_texto).toBe('abc');
+    expect(ultimoInsert?.prompt_hash).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+    expect(ultimoInsert?.resposta_texto).toBe('xyz');
+    expect(ultimoInsert?.resposta_hash).toBe(await sha256Hex('xyz'));
+    expect(ultimoInsert?.resposta_chars).toBe(3);
+    expect(ultimoInsert?.prompt_sistema_chars).toBe(2);
+    expect(ultimoInsert?.prompt_usuario_chars).toBe(1);
+    expect(ultimoInsert?.estilo).toBe('apple');
+    expect(ultimoInsert?.modelo).toBe('gemini-3.5-flash-lite');
+  });
+
+  it('registrarPromptResposta sem resposta guarda resposta_hash null e resposta_chars 0', async () => {
+    ultimoInsert = null;
+    await registrarPromptResposta(7, { user_id: 'uid-teste', promptTexto: 'abc', promptSistemaChars: 2, promptUsuarioChars: 1, respostaTexto: null });
+    expect(ultimoInsert?.resposta_hash).toBeNull();
+    expect(ultimoInsert?.resposta_chars).toBe(0);
+    expect(ultimoInsert?.resposta_texto).toBeNull();
+    expect(ultimoInsert?.progresso_id).toBeNull();
+    expect(ultimoInsert?.modelo).toBeNull();
+  });
+
+  it('registrarPromptResposta sem chamadaId não lança e não insere', async () => {
+    ultimoInsert = null;
+    insertsPorTabela.length = 0;
+    await expect(registrarPromptResposta(null, { user_id: 'uid-teste', promptTexto: 'x', promptSistemaChars: 0, promptUsuarioChars: 1 })).resolves.toBeUndefined();
+    expect(ultimoInsert).toBeNull();
+    expect(insertsPorTabela).toHaveLength(0);
+  });
+
+  it('registrarPromptResposta com o banco fora não lança (log nunca quebra a geração)', async () => {
+    falharInsert = true;
+    try {
+      await expect(registrarPromptResposta(7, { user_id: 'uid-teste', promptTexto: 'x', promptSistemaChars: 0, promptUsuarioChars: 1 })).resolves.toBeUndefined();
+    } finally { falharInsert = false; }
+  });
+});
+
+describe('lp() grava prompt e resposta crua em ia_prompt_resposta_v3 (F3/F4)', () => {
+  const fetchOriginal = globalThis.fetch;
+
+  // Saída da IA válida (mesmo corpo do lp-fase4.test.ts).
+  const corpoValido = `<header class="topo"><span>Padaria Pão Dourado</span><a class="btn" href="{{WHATSAPP}}">Chamar</a></header>
+<section><div class="hero-foto"><img src="{{IMG_1}}" alt="Pães frescos"></div><h1>Pão fresco todo dia</h1></section>
+<footer>Padaria Pão Dourado · São Paulo</footer>`;
+  const saidaIA = JSON.stringify({
+    titulo: 'Padaria Pão Dourado',
+    descricao: 'Pão fresco todo dia em São Paulo.',
+    cores: { principal: '#7c2d12', destaque: '#f59e0b', fundo: 'claro' },
+    imagens: [
+      { id: 1, busca: 'pão fresco padaria', alt: 'Pães frescos', foto_usuario: -1 },
+      { id: 2, busca: 'bolo caseiro', alt: 'Bolo caseiro', foto_usuario: -1 },
+      { id: 3, busca: 'café da manhã', alt: 'Café da manhã', foto_usuario: -1 },
+    ],
+    corpo: corpoValido,
+    css: '.hero-foto img{border-radius:var(--r)}',
+  });
+
+  // Gemini devolve a LP válida; Magnific devolve candidatas; o embedding
+  // dá 400 e cai para relevância (embedsEmLote devolve null sem lançar).
+  const mockFetchSucesso = async (url: unknown) => {
+    const u = String(url);
+    if (u.includes('streamGenerateContent')) {
+      const sse = `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: saidaIA }] }, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 200 } })}\n`;
+      return new Response(sse, { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+    }
+    if (u.includes('batchEmbedContents')) return new Response('{}', { status: 400 });
+    if (u.includes('/v1/resources?')) {
+      return new Response(JSON.stringify({
+        data: [11, 12, 13].map((id) => ({ id, title: `Foto ${id}`, tags: ['padaria'], image: { source: { url: `https://img.exemplo/foto-${id}.jpg` } } })),
+      }), { status: 200 });
+    }
+    if (u.includes('/download?image_size=medium')) {
+      const id = Number(/resources\/(\d+)\/download/.exec(u)?.[1] || 0);
+      return new Response(JSON.stringify({ data: { url: `https://cdn.exemplo/foto-${id}.jpg` } }), { status: 200 });
+    }
+    if (u.startsWith('https://cdn.exemplo/foto-')) {
+      return new Response(new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]), { status: 200 });
+    }
+    throw new Error(`fetch inesperado: ${u}`);
+  };
+
+  const briefingComFoto = {
+    briefing: 'Padaria Pão Dourado em Goiânia. Vendo pão francês e bolo caseiro a partir de R$ 12 para famílias do bairro. Diferencial: forno a lenha.',
+    whatsapp: '(62) 99999-1234',
+    tom: 'Direto e simples',
+    estilo: 'apple',
+    fotos_usuario: [`data:image/jpeg;base64,${'A'.repeat(100)}`],
+  };
+
+  it('lp() bem-sucedida insere prompt sem base64 e resposta crua igual à saída da IA', async () => {
+    globalThis.fetch = mockFetchSucesso as typeof fetch;
+    insertsPorTabela.length = 0;
+    try {
+      const r = await lp('uid-teste', briefingComFoto, 0, '123e4567-e89b-12d3-a456-426614174000');
+      expect(r).not.toBeNull();
+      expect(r?.modelo).toBe('gemini-3.8-flash');
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+    const pr = insertsPorTabela.find((i) => i.tabela === 'ia_prompt_resposta_v3');
+    expect(pr).toBeDefined();
+    // O chamada_id é o id que registrar() devolveu (42 no mock).
+    expect(pr!.obj.chamada_id).toBe(42);
+    expect(pr!.obj.user_id).toBe('uid-teste');
+    expect(pr!.obj.progresso_id).toBe('123e4567-e89b-12d3-a456-426614174000');
+    expect(pr!.obj.estilo).toBe('apple');
+    // O prompt guardado nunca contém o base64 da foto do usuário.
+    expect(String(pr!.obj.prompt_texto).includes('data:image')).toBe(false);
+    expect(String(pr!.obj.prompt_texto).includes('A'.repeat(100))).toBe(false);
+    expect(String(pr!.obj.prompt_texto).includes('base64 omitida')).toBe(true);
+    expect(String(pr!.obj.prompt_texto).includes('[foto_usuario 0: base64 omitida, 100 bytes]')).toBe(true);
+    // Hash calculado sobre o texto guardado, na mesma função.
+    expect(pr!.obj.prompt_hash).toBe(await sha256Hex(String(pr!.obj.prompt_texto)));
+    expect(pr!.obj.prompt_sistema_chars).toBeGreaterThan(0);
+    expect(pr!.obj.prompt_usuario_chars).toBeGreaterThan(0);
+    // A resposta crua é o texto da IA antes de validar(): byte a byte.
+    expect(pr!.obj.resposta_texto).toBe(saidaIA);
+    expect(pr!.obj.resposta_hash).toBe(await sha256Hex(saidaIA));
+    expect(pr!.obj.resposta_chars).toBe(saidaIA.length);
+    expect(pr!.obj.modelo).toBe('gemini-3.8-flash');
+  });
+
+  it('lp() que falha na IA insere prompt com resposta null', async () => {
+    globalThis.fetch = (async () =>
+      new Response(JSON.stringify({ error: { message: 'Quota exceeded for quota metric PerDay' } }), { status: 429 })) as typeof fetch;
+    insertsPorTabela.length = 0;
+    try {
+      const r = await lp('uid-teste', briefingComFoto, 0, '123e4567-e89b-12d3-a456-426614174000');
+      expect(r).toBeNull();
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+    const pr = insertsPorTabela.find((i) => i.tabela === 'ia_prompt_resposta_v3');
+    expect(pr).toBeDefined();
+    expect(pr!.obj.chamada_id).toBe(42);
+    expect(String(pr!.obj.prompt_texto).includes('base64 omitida')).toBe(true);
+    expect(pr!.obj.resposta_texto).toBeNull();
+    expect(pr!.obj.resposta_hash).toBeNull();
+    expect(pr!.obj.resposta_chars).toBe(0);
+    expect(pr!.obj.modelo).toBeNull();
   });
 });
