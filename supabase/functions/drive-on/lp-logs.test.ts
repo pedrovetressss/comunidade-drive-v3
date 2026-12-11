@@ -6,24 +6,36 @@ import { describe, expect, it, mock } from 'bun:test';
 
 // Estado do mock do Supabase, controlado pelos testes de registrar():
 // `ultimoInsert` guarda o objeto do último insert; `falharInsert` faz o
-// insert lançar (banco fora) para provar que registrar() nunca lança.
+// insert lançar (banco fora) para provar que registrar() nunca lança;
+// `erroInsert` faz o insert resolver { data: null, error } (erro de banco
+// no Supabase JS, ex.: coluna inexistente); `semIdInsert` faz resolver
+// { data: {} } sem id. Ambos resetados em finally, como falharInsert.
 let ultimoInsert: Record<string, unknown> | null = null;
 let falharInsert = false;
+let erroInsert: Record<string, unknown> | null = null;
+let semIdInsert = false;
 
 mock.module('npm:@supabase/supabase-js@2', () => ({
   createClient: () => ({ from: () => eloDb(), rpc: async () => ({ data: null, error: null }) }),
 }));
-type EloEstado = { inseriu?: unknown };
+type EloEstado = { inseriu?: unknown; erro?: unknown; semId?: boolean };
 function eloDb(est: EloEstado = {}): Record<string, unknown> {
   // A cadeia que passou por insert resolve .single() com { id: 42 } (o id
-  // que o banco devolveria); as demais cadeias resolvem { data: null }.
-  const p = Promise.resolve(est.inseriu ? { data: { id: 42 }, error: null } : { data: null, error: null });
+  // que o banco devolveria); com erroInsert, resolve { data: null, error };
+  // com semIdInsert, resolve { data: {} } sem id; as demais cadeias
+  // resolvem { data: null }.
+  const p = Promise.resolve(
+    est.erro ? { data: null, error: est.erro }
+    : est.semId ? { data: {}, error: null }
+    : est.inseriu ? { data: { id: 42 }, error: null }
+    : { data: null, error: null },
+  );
   const o: Record<string, unknown> = {};
   for (const m of ['select', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'order', 'limit', 'single', 'maybeSingle', 'upsert', 'delete', 'update']) o[m] = () => eloDb(est);
   o.insert = (obj: unknown) => {
     if (falharInsert) throw new Error('banco fora');
     ultimoInsert = obj as Record<string, unknown>;
-    return eloDb({ ...est, inseriu: obj });
+    return eloDb({ ...est, inseriu: obj, erro: erroInsert, semId: semIdInsert });
   };
   o.then = p.then.bind(p);
   o.catch = p.catch.bind(p);
@@ -193,6 +205,22 @@ describe('registrar() devolve id e grava estilo, fotos_por, progresso_id (F1/F5/
     try {
       await expect(registrar('uid-teste', 'lp', gFalso(), 0, { estilo: 'apple', fotosPor: 'relevancia', progressoId: uuid })).resolves.toBeNull();
     } finally { falharInsert = false; }
+  });
+
+  it('registrar com erro do Supabase devolve null e não lança (I-2: coluna inexistente até a Task 12)', async () => {
+    // No Supabase JS, um erro de banco volta como `error`, não como throw:
+    // é o ramo que certamente executa ao vivo até a Task 12 aplicar a migration.
+    erroInsert = { message: 'column "estilo" does not exist' };
+    try {
+      await expect(registrar('uid-teste', 'lp', gFalso(), 0, { estilo: 'apple', fotosPor: 'relevancia', progressoId: uuid })).resolves.toBeNull();
+    } finally { erroInsert = null; }
+  });
+
+  it('registrar com data sem id devolve null e não lança (I-2)', async () => {
+    semIdInsert = true;
+    try {
+      await expect(registrar('uid-teste', 'lp', gFalso(), 0, { estilo: 'apple', fotosPor: 'relevancia', progressoId: uuid })).resolves.toBeNull();
+    } finally { semIdInsert = false; }
   });
 
   it('registrar sem progresso_id grava progresso_id null (Review Focus 4)', async () => {
