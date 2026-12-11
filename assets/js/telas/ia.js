@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612110027';
-import { sb } from '../supabase.js?v=202612110027';
-import { md } from '../markdown.js?v=202612110027';
-import * as C from '../conta.js?v=202612110027';
-import { esfera } from '../esfera.js?v=202612110027';
-import { voltarSimples } from './forbia.js?v=202612110027';
-import { ICONES } from '../icones.js?v=202612110027';
-import { cssDaTela } from '../ui.js?v=202612110027';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612110119';
+import { sb } from '../supabase.js?v=202612110119';
+import { md } from '../markdown.js?v=202612110119';
+import * as C from '../conta.js?v=202612110119';
+import { esfera } from '../esfera.js?v=202612110119';
+import { voltarSimples } from './forbia.js?v=202612110119';
+import { ICONES } from '../icones.js?v=202612110119';
+import { cssDaTela } from '../ui.js?v=202612110119';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612110027'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612110119'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -42,7 +42,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612110027').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612110119').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -299,7 +299,7 @@ const GER = {
   pagina: {
     acao: 'lp', chave: 'ia-lp', titulo: 'Monte sua página de vendas',
     sub: 'Conte do seu negócio e receba a página pronta, com fotos, botão de contato e o passo a passo para pôr no ar.', midia: true,
-    botao: 'Criar minha página', esperando: 'Escrevendo os textos, montando a página e buscando as fotos…',
+    botao: 'Criar minha página', esperando: 'Escrevendo os textos, montando a página e buscando as fotos…', leva: 'Pode levar até 3 minutos.',
     campos: [
       { id: 'briefing', rotulo: 'Briefing da página', tipo: 'area', inteiro: true, ex: 'Ex.: [negócio e cidade]. Vendo [oferta e preço] para [público]. Meu diferencial é [fato real]. Quero destacar [benefício] e levar a pessoa a [ação]. Prova real, se houver: [dado].', max: 1200 },
       { id: 'estilo', rotulo: 'Estilo visual da página', grupos: ESTILOS_LP_GRUPOS },
@@ -367,6 +367,18 @@ const GER = {
     ],
   },
 };
+// Fase 4 (item 12): os passos reais da geração de LP, na ordem em que o
+// servidor os grava em ia_progresso_v3. Nada de porcentagem inventada: o
+// texto muda só quando o servidor confirma que o passo começou, e o contador
+// mostra o passo atual de 5 + os segundos desde o envio (medidos aqui).
+const ETAPAS_LP = {
+  validando: 'Conferindo seus dados e o limite do dia…',
+  preparando: 'Preparando o estilo e suas fotos…',
+  escrevendo: 'A IA está escrevendo os textos e a estrutura…',
+  fotos: 'Buscando as fotos que combinam com a página…',
+  montando: 'Montando a página com as fotos…',
+};
+const ORDEM_ETAPAS_LP = ['validando', 'preparando', 'escrevendo', 'fotos', 'montando'];
 const PALETAS_UI = {
   marca: { nome: 'Roxo e limão', fundo: '#1b0039', fundo2: '#3a0b78', texto: '#ffffff', suave: '#d9cdf0', principal: '#500397', destaque: '#dfff3f' },
   claro: { nome: 'Claro editorial', fundo: '#f6f3ee', fundo2: '#ece6dc', texto: '#17151a', suave: '#5d5a60', principal: '#3a6b55', destaque: '#e4572e' },
@@ -972,11 +984,39 @@ function montarGerador(el, qual) {
       }
     }
     const bt = form.querySelector('[type=submit]'); bt.disabled = true;
-    saida.innerHTML = `<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b>${esc(G.esperando)}</b></p><p class="fraco">${esc(G.leva || 'Leva de 15 a 60 segundos.')} Não feche esta tela.</p></div>`;
+    // Fase 4 (item 12): só a página mostra o passo atual de verdade. O
+    // servidor grava o passo em ia_progresso_v3 e o app consulta a tabela
+    // enquanto espera a resposta (o invoke devolve uma resposta só, então
+    // não dá para o servidor avisar pela mesma chamada). Os outros geradores
+    // continuam com o texto fixo de antes. Sem a tabela aplicada, ou sem
+    // randomUUID, a consulta falha em silêncio e fica o texto fixo.
+    const mostraProgresso = qual === 'pagina' && typeof crypto?.randomUUID === 'function';
+    const progressoId = mostraProgresso ? crypto.randomUUID() : null;
+    saida.innerHTML = mostraProgresso
+      ? `<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b data-progresso-etapa>${esc(G.esperando)}</b></p><p class="fraco" data-progresso-passo>Começando…</p><p class="fraco">${esc(G.leva || 'Leva de 15 a 60 segundos.')} Não feche esta tela.</p></div>`
+      : `<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b>${esc(G.esperando)}</b></p><p class="fraco">${esc(G.leva || 'Leva de 15 a 60 segundos.')} Não feche esta tela.</p></div>`;
     const core = esfera(saida.querySelector('.ia-esfera')); core.estado('pensando');
     saida.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    let vigiaProgresso = null;
+    if (progressoId) {
+      const inicio = Date.now();
+      const consultarProgresso = async () => {
+        try {
+          const { data } = await sb.from('ia_progresso_v3').select('etapa').eq('id', progressoId).maybeSingle();
+          const etapa = data?.etapa;
+          if (!ETAPAS_LP[etapa]) return;
+          const etapaEl = saida.querySelector('[data-progresso-etapa]');
+          if (!etapaEl) return;
+          etapaEl.textContent = ETAPAS_LP[etapa];
+          const passoEl = saida.querySelector('[data-progresso-passo]');
+          if (passoEl) passoEl.textContent = `Etapa ${ORDEM_ETAPAS_LP.indexOf(etapa) + 1} de ${ORDEM_ETAPAS_LP.length} · ${Math.round((Date.now() - inicio) / 1000)} s`;
+        } catch { /* sem a tabela de progresso, fica o texto fixo de antes */ }
+      };
+      consultarProgresso();
+      vigiaProgresso = setInterval(consultarProgresso, 2000);
+    }
     try {
-      const r = await chamar({ acao: G.acao, briefing });
+      const r = await chamar({ acao: G.acao, briefing, ...(progressoId ? { progresso_id: progressoId } : {}) });
       core.parar();
       if (r.ok) {
         if (qual === 'carrossel' && r.paleta) C.lembrar('ia-carrossel-set', 'sua');
@@ -993,7 +1033,7 @@ function montarGerador(el, qual) {
     } catch (erro) {
       core.parar();
       saida.innerHTML = erroGerador(erro.message);
-    } finally { bt.disabled = false; }
+    } finally { if (vigiaProgresso) clearInterval(vigiaProgresso); bt.disabled = false; }
   });
   saida.addEventListener('click', (e) => { if (e.target.closest('.erro-ia [data-tentar]')) form.requestSubmit(); });
 }

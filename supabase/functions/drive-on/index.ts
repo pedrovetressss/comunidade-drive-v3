@@ -181,6 +181,33 @@ async function registrar(uid: string, tipo: string, g: Awaited<ReturnType<typeof
   });
 }
 
+// ---------- Progresso da geração de LP (Fase 4, item 12) ----------
+// O app chama a função com sb.functions.invoke, que devolve uma resposta só:
+// não dá para o servidor empurrar o avanço pela mesma chamada. O que funciona
+// com esta arquitetura é o servidor gravar o passo atual numa tabela e o app
+// consultar essa tabela enquanto espera. O id da geração vem do navegador
+// (crypto.randomUUID) e volta no corpo como `progresso_id`; o servidor só
+// grava quando o id é um UUID válido, e só na linha daquele usuário (o RLS
+// deixa o navegador ler só as suas). Sem a tabela aplicada, ou sem id, a
+// geração continua igual e o app mostra o texto fixo de antes.
+// O registro nunca quebra a geração: qualquer erro aqui é engolido.
+export const ETAPAS_PROGRESSO_LP = ['validando', 'preparando', 'escrevendo', 'fotos', 'montando', 'pronto', 'erro'] as const;
+export type EtapaProgressoLP = typeof ETAPAS_PROGRESSO_LP[number];
+export function progressoIdValido(v: unknown): v is string {
+  return typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+}
+async function registrarProgressoLP(uid: string, id: string | null, etapa: EtapaProgressoLP): Promise<void> {
+  if (!id || !progressoIdValido(id)) return;
+  try {
+    await sb.from('ia_progresso_v3').upsert({ id, user_id: uid, etapa }, { onConflict: 'id' });
+    if (etapa === 'pronto' || etapa === 'erro') {
+      // Limpeza: no fim da geração, apaga os registros deste usuário com mais
+      // de 1 dia, para a tabela não crescer sem fim. Só o registro atual fica.
+      await sb.from('ia_progresso_v3').delete().eq('user_id', uid).lt('atualizado_em', new Date(Date.now() - 24 * 3600 * 1000).toISOString()).neq('id', id);
+    }
+  } catch { /* progresso nunca quebra a geração */ }
+}
+
 // ---------- Perfil de quem conversa (nível, quiz e etapas feitas) ----------
 const NIVEIS = ['Aprendiz', 'Praticante', 'Profissional', 'Especialista', 'Referência'];
 const QUIZ: Record<string, [string, Record<string, string>]> = {
@@ -838,7 +865,24 @@ async function prepararBriefingLP(uid: string, briefing: Record<string, unknown>
     if (!perfil.is_admin && perfil.plano !== 'pro' && !(proAte > Date.now())) throw new Error('Este estilo é Pro.');
   }
 
-  if (estilo === 'parallax' || estilo === 'xray') briefing = await resolverPacoteBanco(briefing, estilo);
+  // Fase 4: o download do conjunto do banco (parallax/xray) e a busca do vídeo
+  // (follow-mouse) saíram daqui para `prepararMidiaBancoLP`, que roda em
+  // paralelo com a IA dentro de lp(). Aqui fica só a validação barata e
+  // sequencial: os ids do conjunto precisam ser válidos e não podem vir
+  // misturados com arquivos enviados. A conferência das camadas baixadas
+  // (transparência, tamanho, total de 6 MB) acontece lá, no passo adiado.
+  if (estilo === 'parallax' || estilo === 'xray') {
+    const campos = estilo === 'parallax' ? ['fundo', 'meio', 'frente'] : ['base', 'revelacao'];
+    const chave = estilo === 'parallax' ? 'parallax_banco' : 'xray_banco';
+    const chaveUpload = estilo === 'parallax' ? 'parallax_usuario' : 'xray_usuario';
+    const banco = idsPacoteBanco(briefing[chave], campos);
+    const uploads = briefing[chaveUpload] && typeof briefing[chaveUpload] === 'object'
+      ? briefing[chaveUpload] as Record<string, unknown>
+      : {};
+    if (banco && Object.values(uploads).some((item) => typeof item === 'string' && item.startsWith('data:image/'))) {
+      throw new Error('Use o conjunto completo do banco ou envie os arquivos do efeito; não misture os dois.');
+    }
+  }
   const fotos = fotosDoBriefing(briefing.fotos_usuario);
   const imagens: { campo: string; valor: unknown; limite: number }[] = [
     { campo: 'poster', valor: briefing.poster_usuario, limite: 1 * 1024 * 1024 },
@@ -857,16 +901,11 @@ async function prepararBriefingLP(uid: string, briefing: Record<string, unknown>
   const video = decodificarMidia(briefing.video_usuario, 'video', 2.5 * 1024 * 1024, 'Vídeo');
   if (video) total += video.data.length;
   if (total > 6 * 1024 * 1024) throw new Error('Os arquivos passam de 6 MB juntos. Reduza ou remova algum antes de criar a página.');
+  // Fase 4: a busca do vídeo no banco (follow-mouse sem vídeo enviado) roda em
+  // paralelo com a IA em `prepararMidiaBancoLP`. Se o banco não achar vídeo,
+  // o erro aparece depois da IA — a cota do dia é devolvida pelo handler.
   if (briefing.poster_usuario && !video) throw new Error('Envie o vídeo correspondente ao pôster.');
-
-  if (estilo === 'follow-mouse' && !video) {
-    const termo = limpo([briefing.briefing, briefing.oferta, briefing.negocio].filter(Boolean).join(' '), 300);
-    if (!termo) throw new Error('Descreva no briefing o vídeo que a página deve buscar no banco.');
-    const encontrado = await buscarVideo(termo);
-    if (!encontrado) throw new Error('O banco conectado não encontrou um vídeo compatível. Envie um vídeo MP4 ou WebM para usar este estilo.');
-    briefing = { ...briefing, video_usuario: encontrado.video, poster_usuario: null };
-  }
-  if (estilo === 'parallax') {
+  if (estilo === 'parallax' && !idsPacoteBanco(briefing.parallax_banco, ['fundo', 'meio', 'frente'])) {
     const fundo = lidas.get('parallax_fundo'), meio = lidas.get('parallax_meio'), frente = lidas.get('parallax_frente');
     if (!fundo || !meio || !frente) throw new Error('Envie as três camadas da paisagem. O banco não garante um conjunto alinhado e com transparência.');
     if (meio.mime !== 'image/png' || frente.mime !== 'image/png' || !await pngTemTransparencia(meio.bytes) || !await pngTemTransparencia(frente.bytes)) {
@@ -877,7 +916,7 @@ async function prepararBriefingLP(uid: string, briefing: Record<string, unknown>
       throw new Error('As três camadas precisam ter o mesmo tamanho e enquadramento.');
     }
   }
-  if (estilo === 'xray') {
+  if (estilo === 'xray' && !idsPacoteBanco(briefing.xray_banco, ['base', 'revelacao'])) {
     const base = lidas.get('xray_base'), revelacao = lidas.get('xray_revelacao');
     if (!base || !revelacao) throw new Error('Envie as imagens base e revelada. O banco não garante um par alinhado do mesmo objeto.');
     if (base.data === revelacao.data) throw new Error('A imagem revelada precisa ser diferente da imagem base.');
@@ -898,6 +937,76 @@ async function prepararBriefingLP(uid: string, briefing: Record<string, unknown>
   if (briefing.xray_modo !== undefined && !['mouse', 'touch', 'ambos'].includes(String(briefing.xray_modo))) throw new Error('Escolha um modo válido para a lanterna.');
   if (briefing.efeito !== undefined && briefing.efeito !== 'nenhum' && !EFEITOS_LP.has(String(briefing.efeito))) throw new Error('Escolha um efeito válido.');
   return { ...briefing, estilo };
+}
+
+// Fase 4 (item 12): a parte da mídia que precisa de rede — baixar o conjunto
+// do banco (parallax/xray) ou buscar o vídeo (follow-mouse sem vídeo enviado).
+// Só depende do briefing, nunca da resposta da IA, então lp() dispara esta
+// função antes de chamar a IA e só espera o resultado depois que a IA
+// responde. Se a mídia falhar, a geração já aconteceu: o erro é o mesmo de
+// antes e a cota do dia é devolvida pelo handler — o que se perde é a chamada
+// à IA, não o limite do usuário. As conferências locais (transparência,
+// tamanho, total de 6 MB) são as mesmas de prepararBriefingLP, aplicadas
+// aqui às camadas que vieram do banco.
+export async function prepararMidiaBancoLP(briefing: Record<string, unknown>): Promise<Record<string, unknown>> {
+  const estilo = String(briefing.estilo || 'apple');
+  if (estilo === 'parallax' || estilo === 'xray') {
+    const campos = estilo === 'parallax' ? ['fundo', 'meio', 'frente'] : ['base', 'revelacao'];
+    const chave = estilo === 'parallax' ? 'parallax_banco' : 'xray_banco';
+    if (!idsPacoteBanco(briefing[chave], campos)) return briefing;
+    const resolvido = await resolverPacoteBanco(briefing, estilo);
+    await conferirPacoteBanco(resolvido, estilo);
+    return resolvido;
+  }
+  if (estilo === 'follow-mouse' && !briefing.video_usuario) {
+    const termo = limpo([briefing.briefing, briefing.oferta, briefing.negocio].filter(Boolean).join(' '), 300);
+    if (!termo) throw new Error('Descreva no briefing o vídeo que a página deve buscar no banco.');
+    const encontrado = await buscarVideo(termo);
+    if (!encontrado) throw new Error('O banco conectado não encontrou um vídeo compatível. Envie um vídeo MP4 ou WebM para usar este estilo.');
+    return { ...briefing, video_usuario: encontrado.video, poster_usuario: null };
+  }
+  return briefing;
+}
+
+async function conferirPacoteBanco(resolvido: Record<string, unknown>, estilo: 'parallax' | 'xray') {
+  const campos = estilo === 'parallax' ? ['fundo', 'meio', 'frente'] : ['base', 'revelacao'];
+  const chave = estilo === 'parallax' ? 'parallax_usuario' : 'xray_usuario';
+  const camadas = resolvido[chave] as Record<string, unknown> | undefined;
+  const arquivos = campos.map((campo) => decodificarMidia(camadas?.[campo], 'imagem', 3 * 1024 * 1024, `Camada ${campo}`));
+  if (arquivos.some((a) => !a)) {
+    throw new Error(estilo === 'parallax'
+      ? 'Envie as três camadas da paisagem. O banco não garante um conjunto alinhado e com transparência.'
+      : 'Envie as imagens base e revelada. O banco não garante um par alinhado do mesmo objeto.');
+  }
+  // O teto de 6 MB é o total que vai para a IA: fotos + pôster + vídeo +
+  // camadas do banco. Antes da Fase 4 o prepararBriefingLP somava tudo
+  // junto; aqui o pôster e o vídeo já foram validados lá, mas as camadas
+  // só existem depois do download — sem somá-los aqui, fotos 2 MB +
+  // pôster 1 MB + vídeo 2,5 MB + camadas 2 MB passavam nas duas checagens.
+  const poster = decodificarMidia(resolvido.poster_usuario, 'imagem', 1 * 1024 * 1024, 'Pôster');
+  const video = decodificarMidia(resolvido.video_usuario, 'video', 2.5 * 1024 * 1024, 'Vídeo');
+  const total = fotosDoBriefing(resolvido.fotos_usuario).reduce((n, f) => n + f.data.length, 0)
+    + arquivos.reduce((n, a) => n + (a?.data.length || 0), 0)
+    + (poster?.data.length || 0) + (video?.data.length || 0);
+  if (total > 6 * 1024 * 1024) throw new Error('Os arquivos passam de 6 MB juntos. Reduza ou remova algum antes de criar a página.');
+  if (estilo === 'parallax') {
+    const meio = arquivos[1] as { data: string; mime: string; bytes: Uint8Array };
+    const frente = arquivos[2] as { data: string; mime: string; bytes: Uint8Array };
+    if (meio.mime !== 'image/png' || frente.mime !== 'image/png' || !await pngTemTransparencia(meio.bytes) || !await pngTemTransparencia(frente.bytes)) {
+      throw new Error('As camadas do meio e da frente precisam ser PNG com transparência real.');
+    }
+    const tamanhos = arquivos.map((a) => dimensoesImagem(a!.bytes, a!.mime));
+    if (tamanhos.some((t) => !t) || tamanhos.some((t) => t![0] !== tamanhos[0]![0] || t![1] !== tamanhos[0]![1])) {
+      throw new Error('As três camadas precisam ter o mesmo tamanho e enquadramento.');
+    }
+  } else {
+    const [base, revelacao] = arquivos as { data: string; mime: string; bytes: Uint8Array }[];
+    if (base.data === revelacao.data) throw new Error('A imagem revelada precisa ser diferente da imagem base.');
+    const tamanhoBase = dimensoesImagem(base.bytes, base.mime), tamanhoRevelacao = dimensoesImagem(revelacao.bytes, revelacao.mime);
+    if (!tamanhoBase || !tamanhoRevelacao || tamanhoBase[0] !== tamanhoRevelacao[0] || tamanhoBase[1] !== tamanhoRevelacao[1]) {
+      throw new Error('As duas imagens do Raio-X precisam ter o mesmo tamanho e enquadramento.');
+    }
+  }
 }
 const SCRIPT_EFEITOS_LP = `<script>(()=>{const b=document.body,fx=new Set((b.dataset.efeitos||'').split(/\\s+/)),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;let raf=0;const hero=b.querySelector('.hero-foto');if(fx.has('reveal')&&!reduce&&'IntersectionObserver'in window){document.documentElement.classList.add('lp-reveal');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lp-visivel');io.unobserve(e.target)}}),{threshold:.12});const alvos=[...b.querySelectorAll('section,footer')];alvos.forEach(e=>io.observe(e));setTimeout(()=>alvos.forEach(e=>e.classList.add('lp-visivel')),4000)}if(hero&&!reduce&&(fx.has('tilt')||fx.has('float'))){const img=hero.querySelector('img');if(img){if(fine){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;img.style.setProperty('--tilt-x',(-y*5)+'deg');img.style.setProperty('--tilt-y',(x*7)+'deg')});hero.addEventListener('pointerleave',()=>{img.style.setProperty('--tilt-x','0deg');img.style.setProperty('--tilt-y','0deg')})}else{let rt=0;const move=()=>{if(rt)return;rt=requestAnimationFrame(()=>{rt=0;const r=hero.getBoundingClientRect(),p=Math.max(-.5,Math.min(.5,.5-r.top/Math.max(1,innerHeight)));img.style.setProperty('--tilt-x',(p*8)+'deg');img.style.setProperty('--tilt-y','0deg')})};addEventListener('scroll',move,{passive:true});move()}}}if((fx.has('zoom')||fx.has('parallax'))&&hero){const img=hero.querySelector('img');if(img&&!reduce){const move=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=hero.getBoundingClientRect(),v=Math.max(0,Math.min(1,1-r.bottom/Math.max(1,innerHeight)));if(fx.has('zoom'))img.style.setProperty('--scroll-scale',(1+v*.12).toFixed(3));if(fx.has('parallax'))img.style.setProperty('--scroll-y',(v*24)+'px')})};addEventListener('scroll',move,{passive:true});move()}}if(fx.has('matrix')&&!reduce){const c=document.createElement('canvas'),x=c.getContext('2d');if(x){c.className='lp-matrix';c.setAttribute('aria-hidden','true');b.prepend(c);let w=0,h=0,cols=[],timer;const size=16,fit=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Array(Math.ceil(w/size)).fill(0).map(()=>Math.random()*-30)};fit();addEventListener('resize',fit,{passive:true});timer=setInterval(()=>{x.fillStyle='rgba(3,9,6,.12)';x.fillRect(0,0,w,h);x.fillStyle='#39d86b';x.font=size+'px monospace';cols.forEach((y,i)=>{x.fillText(String.fromCharCode(0x30a0+Math.random()*96),i*size,y*size);if(y*size>h&&Math.random()>.975)cols[i]=0;else cols[i]++})},80);addEventListener('pagehide',()=>clearInterval(timer),{once:true})}}})();</script>`;
 // Fase 3 (correção): decodifica os escapes CSS antes de qualquer remoção.
@@ -1113,20 +1222,10 @@ ${corpo}
 ${scriptCompleto}
 </body></html>`;
 }
-async function lp(uid: string, briefing: Record<string, unknown>, falhar: number) {
+export async function lp(uid: string, briefing: Record<string, unknown>, falhar: number, progressoId: string | null = null) {
+  const progresso = (etapa: EtapaProgressoLP) => registrarProgressoLP(uid, progressoId, etapa);
+  await progresso('preparando');
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
-  const videoUsuario = /^data:video\/(?:mp4|webm);base64,/i.test(String(briefing?.video_usuario || '')) ? String(briefing.video_usuario) : '';
-  const posterUsuario = /^data:image\/(?:jpeg|png|webp);base64,/i.test(String(briefing?.poster_usuario || '')) ? String(briefing.poster_usuario) : '';
-  const parallaxUsuario = briefing?.parallax_usuario && typeof briefing.parallax_usuario === 'object'
-    ? briefing.parallax_usuario as Record<string, unknown> : {};
-  const xrayUsuario = briefing?.xray_usuario && typeof briefing.xray_usuario === 'object'
-    ? briefing.xray_usuario as Record<string, unknown> : {};
-  const dataImagem = (v: unknown) => /^data:image\/(?:jpeg|png|webp);base64,/i.test(String(v || '')) ? String(v) : '';
-  const parallaxFundo = dataImagem(parallaxUsuario.fundo);
-  const parallaxMeio = dataImagem(parallaxUsuario.meio);
-  const parallaxFrente = dataImagem(parallaxUsuario.frente);
-  const xrayBase = dataImagem(xrayUsuario.base);
-  const xrayRevelacao = dataImagem(xrayUsuario.revelacao);
   const moderno = typeof briefing?.briefing === 'string';
   const b = moderno
     ? { ...lerBriefing(briefing, [['briefing', 1200, true], ['whatsapp', 30, false], ['instagram', 120, false], ['tom', 80, true]]), negocio: nomeNegocio(briefing, 160) }
@@ -1137,9 +1236,9 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   const instagram = moderno ? instagramLink(b.instagram) : '';
   const negocioSeparado = moderno && limpo(briefing.negocio, 160);
   const estilo = typeof briefing?.estilo === 'string' && ESTILOS_LP[briefing.estilo] ? briefing.estilo : 'apple';
-  if (estilo === 'follow-mouse' && !videoUsuario) throw new Error('Envie um vídeo ou escolha uma busca compatível no banco para o estilo Follow the Mouse.');
-  if (estilo === 'xray' && (!xrayBase || !xrayRevelacao)) throw new Error('Envie a imagem base e a imagem revelada separadas para o Raio-X.');
-  if (estilo === 'parallax' && (!parallaxFundo || !parallaxMeio || !parallaxFrente)) throw new Error('Envie fundo, meio e frente separados para as camadas da paisagem.');
+  // Fase 4: as conferências de mídia do efeito (vídeo, base/revelada, 3
+  // camadas) acontecem depois que a mídia do banco resolve — ver abaixo,
+  // depois de `await midiaBanco`. Antes da IA, só o que não depende dela.
   const configEstilo = ESTILOS_LP[estilo];
   const paleta = paletaDoBriefing(briefing?.paleta);
   const efeito = typeof briefing?.efeito === 'string' && EFEITOS_LP.has(briefing.efeito) ? briefing.efeito : 'nenhum';
@@ -1157,8 +1256,16 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   const rotulos = moderno
     ? { ...(negocioSeparado ? { negocio: 'Negócio e cidade' } : {}), briefing: 'Briefing completo: negócio e cidade, oferta e preço, público, diferencial, provas reais e objetivo da página', tom: 'Tom', estilo: 'Estilo visual e direção de arte', cores: 'Mapa de cores escolhido' }
     : { negocio: 'Negócio e cidade', oferta: 'Oferta e preço', publico: 'Para quem', diferencial: 'Diferencial', prova: 'Prova', tom: 'Tom', estilo: 'Estilo visual e direção de arte', cores: 'Cores escolhidas pela pessoa', pedido: 'Pedido específico para a página' };
-  const sistemaBase = await texto('lp-livre.md');
-  const promptHibrido = await receitaEstilo(estilo);
+  // Fase 4: a mídia do banco (conjunto parallax/xray, vídeo do follow-mouse)
+  // começa a baixar agora, em paralelo com a IA — ela só depende do briefing.
+  // A receita do estilo e o arquivo base também são lidos juntos, em vez de
+  // um depois do outro.
+  // O `.catch` aqui é o guarda da Promise: se a IA falhar (`!g.valor`), o
+  // `lp()` retorna sem esperar a mídia — sem ele, uma rejeição da mídia
+  // depois do retorno seria uma rejeição não tratada no Deno.
+  const midiaBanco = prepararMidiaBancoLP(briefing);
+  midiaBanco.catch(() => {});
+  const [sistemaBase, promptHibrido] = await Promise.all([texto('lp-livre.md'), receitaEstilo(estilo)]);
   // A IA precisa saber qual é o contato desta página: sem essa linha ela
   // usaria {{WHATSAPP}} mesmo sem WhatsApp no briefing.
   const instrucaoContato = link ? '' : contato
@@ -1188,14 +1295,33 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
       },
     },
   };
+  await progresso('escrevendo');
   const g = await gerar('lp', corpo, (t) => validarLP(t, { link, contato, fotosUsuario: fotosUsuario.length }), falhar);
-  if (!g.valor) { await registrar(uid, 'lp', g); return null; }
+  if (!g.valor) { await progresso('erro'); await registrar(uid, 'lp', g); return null; }
+  // A IA respondeu: agora sim esperar a mídia do banco (que já vinha
+  // baixando em paralelo) e conferir a mídia do efeito com o briefing
+  // resolvido — upload ou banco, tanto faz a partir daqui.
+  const briefingMidia = await midiaBanco;
+  const videoUsuario = /^data:video\/(?:mp4|webm);base64,/i.test(String(briefingMidia?.video_usuario || '')) ? String(briefingMidia.video_usuario) : '';
+  const posterUsuario = /^data:image\/(?:jpeg|png|webp);base64,/i.test(String(briefingMidia?.poster_usuario || '')) ? String(briefingMidia.poster_usuario) : '';
+  const parallaxUsuario = briefingMidia?.parallax_usuario && typeof briefingMidia.parallax_usuario === 'object'
+    ? briefingMidia.parallax_usuario as Record<string, unknown> : {};
+  const xrayUsuario = briefingMidia?.xray_usuario && typeof briefingMidia.xray_usuario === 'object'
+    ? briefingMidia.xray_usuario as Record<string, unknown> : {};
+  const dataImagem = (v: unknown) => /^data:image\/(?:jpeg|png|webp);base64,/i.test(String(v || '')) ? String(v) : '';
+  const parallaxFundo = dataImagem(parallaxUsuario.fundo);
+  const parallaxMeio = dataImagem(parallaxUsuario.meio);
+  const parallaxFrente = dataImagem(parallaxUsuario.frente);
+  const xrayBase = dataImagem(xrayUsuario.base);
+  const xrayRevelacao = dataImagem(xrayUsuario.revelacao);
+  if (estilo === 'follow-mouse' && !videoUsuario) throw new Error('Envie um vídeo ou escolha uma busca compatível no banco para o estilo Follow the Mouse.');
+  if (estilo === 'xray' && (!xrayBase || !xrayRevelacao)) throw new Error('Envie a imagem base e a imagem revelada separadas para o Raio-X.');
+  if (estilo === 'parallax' && (!parallaxFundo || !parallaxMeio || !parallaxFrente)) throw new Error('Envie fundo, meio e frente separados para as camadas da paisagem.');
   const d = g.valor as { titulo: string; descricao: string; cores: Record<string, string>; imagens: { id: number; busca: string; alt: string; foto_usuario: number }[]; corpo: string; css: string; html: string };
   const cores = moderno ? [] : coresPersonalizadas.match(/#[0-9a-fA-F]{6}/g) || [];
   if (cores[0]) d.cores.principal = cores[0];
   if (cores[1]) d.cores.destaque = cores[1];
-  // O molde do site (lp-molde.css: seções, cards, ícones, botões) com as cores que a IA escolheu; o corpo vem da IA
-  d.html = await montarLP(d, estilo, paleta, efeito, configExtra);
+  await progresso('fotos');
   // Fotos do banco (busca pela API; nada gerado). A 1 é a do topo, deitada e maior.
   // Embedding opção 1: as candidatas dos espaços do banco são buscadas em
   // paralelo e ranqueadas por sentido num lote só; se o lote falhar, volta a
@@ -1236,7 +1362,12 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
     return primeira;
   });
   const escolhidaPorEspaco = new Map<number, CandidataFoto | null>(espacosBanco.map(({ i }, k) => [i, escolhidas[k]]));
-  const fotos = await Promise.all(espacos.map(async (im, i) => {
+  // Fase 4: montar o HTML (molde + cores da IA + corpo) e baixar as fotos do
+  // banco em paralelo — um não depende do outro, porque as fotos entram no
+  // HTML depois, pelos {{IMG_n}}.
+  await progresso('montando');
+  const htmlPronto = montarLP(d, estilo, paleta, efeito, configExtra);
+  const fotosProntas = Promise.all(espacos.map(async (im, i) => {
     if (im.foto_usuario >= 0 && im.foto_usuario < fotosUsuario.length && !fotosUsuarioUsadas.has(im.foto_usuario)) {
       fotosUsuarioUsadas.add(im.foto_usuario);
       return { id: im.id, url: `minha-foto-${im.foto_usuario}`, arquivo: `imagens/sua-foto-${im.foto_usuario + 1}.jpg`, b64: '', kb: 0, minha: true, foto_usuario: im.foto_usuario };
@@ -1252,6 +1383,8 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
       return { id: im.id, url, arquivo: `imagens/foto-${im.id}.jpg`, b64: b64(bytes), kb: Math.round(bytes.length / 1024) };
     } catch { return null; }
   }));
+  d.html = await htmlPronto;
+  const fotos = await fotosProntas;
   const linkInstagram = instagram ? ` <a class="lp-instagram" href="${attr(instagram)}" target="_blank" rel="noopener">Instagram</a>` : '';
   let html = sanear(d.html);
   if (link) {
@@ -1293,6 +1426,7 @@ async function lp(uid: string, briefing: Record<string, unknown>, falhar: number
   html = html.split(/(<style[\s\S]*?<\/style>)/i).map((parte, i) => (i % 2 ? parte : parte.replace(/>([^<]+)</g, (_, t) => `>${semInvencao(t, numeros)}<`))).join('');
   const ok = fotos.filter(Boolean);
   await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length);
+  await progresso('pronto');
   return { titulo: limpo(d.titulo, 80) || b.negocio, estilo: configEstilo.nome, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
 }
 
@@ -1790,6 +1924,9 @@ Deno.serve(async (req) => {
   let corpo: Record<string, unknown>;
   try { corpo = await req.json(); } catch { return json(400, { erro: 'Pedido inválido.' }); }
   const acao = String(corpo.acao || '');
+  // Fase 4: id da geração para o progresso na tela (só a LP usa). Sem id
+  // válido, a geração continua igual e o app mostra o texto fixo de antes.
+  const progressoId = acao === 'lp' && progressoIdValido(corpo.progresso_id) ? String(corpo.progresso_id) : null;
   if (!['chat', 'lp', 'lp-assets', 'clone-site', 'posts', 'motion', 'carrossel'].includes(acao)) return json(400, { erro: 'Ação inválida.' });
   if (acao === 'lp-assets') {
     const b = corpo.briefing && typeof corpo.briefing === 'object' && !Array.isArray(corpo.briefing)
@@ -1810,8 +1947,10 @@ Deno.serve(async (req) => {
   let briefingLP: Record<string, unknown> | null = null;
   if (acao === 'lp') {
     try {
+      await registrarProgressoLP(uid, progressoId, 'validando');
       briefingLP = await prepararBriefingLP(uid, corpo.briefing as Record<string, unknown>);
     } catch (e) {
+      await registrarProgressoLP(uid, progressoId, 'erro');
       return json(200, { ok: false, motivo: 'dados', erro: String((e as Error).message || e).slice(0, 200) });
     }
   }
@@ -1849,18 +1988,20 @@ Deno.serve(async (req) => {
     if (acao === 'chat') {
       if (!uso) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
       r = await chat(uid, msg, uso, falhar);
-    } else if (acao === 'lp') r = await lp(uid, briefingLP!, falhar);
+    } else if (acao === 'lp') r = await lp(uid, briefingLP!, falhar, progressoId);
     else if (acao === 'clone-site') r = await clonarSite(uid, corpo.briefing as Record<string, unknown>, falhar);
     else if (acao === 'motion') r = await motion(uid, corpo.briefing as Record<string, unknown>, falhar);
     else if (acao === 'carrossel') r = await carrossel(uid, corpo.briefing as Record<string, unknown>, falhar);
     else r = await posts(uid, corpo.briefing as Record<string, unknown>, falhar);
     if (!r) {
+      await registrarProgressoLP(uid, progressoId, 'erro');
       const volta = tipoLimite ? await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: -1 }) : null;
       const usoFinal = volta?.data || uso;
       return json(200, { ok: false, motivo: 'fora', ...(usoFinal ? { uso: usoFinal } : {}), erro: 'A IA está cheia agora. Não contou no seu limite.', ms_funcao: Date.now() - t0 });
     }
     return json(200, { ok: true, ...(uso ? { uso } : {}), ...r, ms_funcao: Date.now() - t0 });
   } catch (e) {
+    await registrarProgressoLP(uid, progressoId, 'erro');
     const volta = tipoLimite ? await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: -1 }) : null;
     const usoFinal = volta?.data || uso;
     return json(200, { ok: false, motivo: 'dados', ...(usoFinal ? { uso: usoFinal } : {}), erro: String((e as Error).message || e).slice(0, 200) });
