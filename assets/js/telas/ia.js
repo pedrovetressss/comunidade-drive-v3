@@ -298,7 +298,7 @@ const estiloAntigoLP = (v) => {
 const GER = {
   pagina: {
     acao: 'lp', chave: 'ia-lp', titulo: 'Monte sua página de vendas',
-    sub: 'Conte do seu negócio e receba a página pronta, com fotos, botão de WhatsApp e o passo a passo para pôr no ar.', midia: true,
+    sub: 'Conte do seu negócio e receba a página pronta, com fotos, botão de contato e o passo a passo para pôr no ar.', midia: true,
     botao: 'Criar minha página', esperando: 'Escrevendo os textos, montando a página e buscando as fotos…',
     campos: [
       { id: 'briefing', rotulo: 'Briefing da página', tipo: 'area', inteiro: true, ex: 'Ex.: [negócio e cidade]. Vendo [oferta e preço] para [público]. Meu diferencial é [fato real]. Quero destacar [benefício] e levar a pessoa a [ação]. Prova real, se houver: [dado].', max: 1200 },
@@ -309,7 +309,7 @@ const GER = {
       { id: 'xray_raio', rotulo: 'Raio da máscara', ex: '125', exemplo: '125', tipo: 'numero', min: 60, max: 220 },
       { id: 'xray_modo', rotulo: 'Modo da lanterna', escolha: [['mouse', 'Mouse'], ['touch', 'Toque'], ['ambos', 'Mouse e toque']] },
       { id: 'paleta', rotulo: 'Cores da página', tipo: 'paleta', padrao: 'personalizada' },
-      { id: 'whatsapp', rotulo: 'WhatsApp', ex: 'Número com DDD', max: 30, tipo: 'tel' },
+      { id: 'whatsapp', rotulo: 'WhatsApp', ex: 'Número com DDD', max: 30, tipo: 'tel', opcional: true },
       { id: 'instagram', rotulo: 'Instagram', ex: '@seuperfil ou instagram.com/seuperfil', max: 120, opcional: true },
       { id: 'tom', rotulo: 'Tom dos textos', max: 80, opcoes: ['Direto e simples', 'Profissional e confiante', 'Acolhedor', 'Sofisticado e calmo', 'Urgente e direto', 'Calmo e explicativo'] },
     ],
@@ -1003,7 +1003,7 @@ const PASSOS_NETLIFY = [
   'Clique em <b>Baixar ZIP</b> e descompacte o arquivo (no celular, use o app Arquivos).',
   'Abra <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> e entre com a sua conta grátis (dá para entrar com o Google).',
   'Arraste a pasta descompactada para a área pontilhada.',
-  'Em segundos aparece o link da página. Abra no celular e toque no botão de WhatsApp para testar.',
+  'Em segundos aparece o link da página. Abra no celular e toque no botão de contato para testar.',
   'Para trocar o endereço: <b>Site configuration › Change site name</b>.',
 ];
 const PASSOS_GITHUB = [
@@ -1014,9 +1014,10 @@ const PASSOS_GITHUB = [
   'Em 1 ou 2 minutos o link aparece no topo da mesma tela: <code>seu-usuario.github.io/nome-do-repositorio</code>.',
 ];
 function resultadoLP(r) {
+  const temZap = String(r.html || '').includes('wa.me');
   return `<section class="card pad ia-lp">
       <div class="ia-lp-cab"><div><span class="rotulo">${r.clone ? 'Site clonado' : 'Página pronta'}</span><h2>${esc(r.titulo)}</h2>
-        <p class="fraco">${esc(r.estilo || 'Estilo personalizado')} · ${midia().imagens?.length ? 'Suas fotos' : `${r.imagens?.length || 0} fotos escolhidas pela IA`}${r.clone ? '' : ' · botão de WhatsApp ligado ao seu número'}</p></div>
+        <p class="fraco">${esc(r.estilo || 'Estilo personalizado')} · ${midia().imagens?.length ? 'Suas fotos' : `${r.imagens?.length || 0} fotos escolhidas pela IA`}${r.clone ? '' : (temZap ? ' · botão de WhatsApp ligado ao seu número' : '')}</p></div>
         <div class="acoes"><button class="btn acao" data-baixar="zip">${ic('download')}Baixar ZIP</button><button class="btn" data-baixar="html">${ic('file-text')}Baixar HTML</button></div></div>
       <div class="ia-previa-abas" role="group" aria-label="Tamanho da prévia"><button class="btn pequeno" aria-pressed="true" data-previa="celular">Celular</button><button class="btn pequeno" aria-pressed="false" data-previa="computador">Computador</button></div>
       <div class="ia-previa celular"><iframe title="Prévia da página gerada" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></div>
