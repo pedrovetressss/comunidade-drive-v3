@@ -41,7 +41,6 @@ create table if not exists public.ia_prompt_resposta_v3 (
   modelo               text,
   criado_em            timestamptz not null default now()
 );
-create unique index if not exists ia_prompt_resposta_chamada on public.ia_prompt_resposta_v3 (chamada_id);
 create index if not exists ia_prompt_resposta_progresso on public.ia_prompt_resposta_v3 (progresso_id);
 alter table public.ia_prompt_resposta_v3 enable row level security;
 revoke all on public.ia_prompt_resposta_v3 from anon, authenticated, public;
