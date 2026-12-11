@@ -1,0 +1,9 @@
+# Produto 3D ao Rolar · Mashhad
+
+- Um curta-metragem do produto dirigido pela rolagem: um único movimento de câmera lento e suave através de uma cena 3D — aproximação, órbita gentil ou subida de grua — com 4–6 s de duração a 24 fps.
+- Direção de arte: uma cena por filme; o assunto é o produto, o logo ou a palavra-marca real, em escala real (metros — uma xícara tem 0,09 m de altura); escolha um dos visuais prontos — noir com névoa (dourado/escuro/feixes), manhã de janela (comida, bebida, artesanato) ou estúdio de produto (tecnologia, com brilho varrendo a peça).
+- Tokens: materiais de metal (dourado, prata, cobre, latão, titânio, cromo preto), vidro, cerâmica, plástico, líquido e água escura; névoa com densidade de 0,003–0,02; profundidade de campo com f/1,4–2,8 no alvo (f/4–f/8 para produtos pequenos a menos de 1 m); poeira, vapor em fiapos com contraluz e sombras de treliça ou persiana.
+- Enquadramento: comece aberto o bastante para ler a cena inteira e termine perto sem cortar a parte-chave do herói; luz aberta sobre o assunto, sem sombras de janela ou treliça caindo sobre ele; sem brancos estourados nem cinzas lamacentos.
+- Estrutura: filme em tela cheia comandado pela rolagem, com quadros JPEG, manifesto e pôster; textos e botões entram e saem em janelas de progresso da rolagem (de 0 a 1), posicionados com o CSS do site; gradiente suave atrás do texto para ler sobre quadros claros; versão retrato conferida para o herói caber no quadro estreito.
+- Com movimento reduzido, mostre um quadro parado; produtos pretos precisam de luz de contorno nas cores da marca para não sumir no cenário escuro; vidro fica sobre pedestal opaco, nunca sobre água escura (o reflexo some).
+- Não use pessoas, rostos, animais, tecido nem simulação de fluido — diga por quê e desvie; não gire nem corte seco no meio do plano; não troque o filme renderizado por vídeo gerado por IA.

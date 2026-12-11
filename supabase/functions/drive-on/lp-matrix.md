@@ -1,0 +1,9 @@
+# Efeito Matrix · Glyph Landing
+
+- Um só assunto em loop: o vídeo do assunto é redesenhado ao vivo como um mosaico de glifos (ASCII, braille, meio-tom, blocos, marcas orgânicas) por um shader WebGL sobre um fundo animado.
+- Cursor X divide foto à esquerda e glifos à direita; cursor Y define o tamanho da grade (fino em cima, grosso embaixo); um anel com mira segue o cursor e mostra o tamanho da grade.
+- Título de uma palavra partida em duas, desenhado pelo shader como o inverso do fundo desfocado, para ficar legível sobre foto e glifos.
+- Direção de arte: fundo nunca é cor chapada — escolha um princípio (nuvens de cor e estrelas, aquarela e papel, dither ordenado, névoa com raios de luz, cáusticas e partículas, meio-tom, bandas de varredura) e um halo suave ao redor do assunto; movimento lento, com períodos de 5–30 s.- Tokens: cerca de 6 tokens de cor; um acento forte e um contrapeso; glifos na cor do próprio assunto saturada, tinta fixa ou rampa (claro para amarelo ácido no mais brilhante); placa escurecida ou tingida atrás dos glifos para manter a leitura; três papéis de tipo — display para o título, corpo/editorial e mono para rótulos; acabamento com fringing de cor, grão de ±0,04–0,075, vinheta e, quando couber, scanlines ou bloom.
+- Linha de trabalho densa: uma linguagem de diagrama por página (constelações, espirais, mapas de clima, desenho técnico, sonar, contornos, circuitos), com dezenas a centenas de marcas, mais um ou dois elementos que seguem o assunto; escalas com mais de 100 ticks, rótulo a cada 10.
+- Estrutura: hero com a divisão foto/glifos; manifesto (um fato verdadeiro com uma virada); marquee; quatro especificações; CTA final sobre o assunto de novo; rodapé. Ao rolar, a grade se dissolve em pixels grandes e volta.
+- Não copie uma página de exemplo por atacado — cada página é desenhada do zero para o assunto; não use face display fina sem aumentar tamanho ou peso (ela some no título invertido).
