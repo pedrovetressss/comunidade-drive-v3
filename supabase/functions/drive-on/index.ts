@@ -1460,11 +1460,10 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   midiaBanco.catch(() => {});
   const [sistemaBase, receitaInfo] = await Promise.all([texto('lp-livre.md'), receitaEstilo(estilo)]);
   // F1/F2 — coleta para a linha F9 (Task 11): só metadados, nunca o texto
-  // do briefing (negocio vira negocioChars) nem base64 de foto. `estilo`
-  // (após o fallback para 'apple'), `efeito` e `fotosUsuario.length` já
-  // são variáveis locais de lp().
+  // do briefing nem base64 de foto. `estilo` (após o fallback para
+  // 'apple'), `efeito` e `fotosUsuario.length` já são variáveis locais de
+  // lp().
   const baseChars = sistemaBase.length;
-  const negocioChars = b.negocio.length;
   // F5 — coleta para a linha F9 (Task 11): resultado do lote de embedding
   // (ok/motivo/ms). Valores iniciais para o caminho de falha da IA, onde
   // o lote nem chega a rodar: ok false, motivo null, ms 0.
