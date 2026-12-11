@@ -104,6 +104,7 @@ export async function buscarPacotesBancoLP(termo: string, estilo: 'parallax' | '
     const quantidadeMinima = estilo === 'parallax' ? 3 : 2;
     if (itens.length >= quantidadeMinima) pacotes.push({ serie, titulo: grupo.titulo, itens });
   }
+
   return pacotes;
 }
 

@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612102046';
-import { sb } from '../supabase.js?v=202612102046';
-import { md } from '../markdown.js?v=202612102046';
-import * as C from '../conta.js?v=202612102046';
-import { esfera } from '../esfera.js?v=202612102046';
-import { voltarSimples } from './forbia.js?v=202612102046';
-import { ICONES } from '../icones.js?v=202612102046';
-import { cssDaTela } from '../ui.js?v=202612102046';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612102053';
+import { sb } from '../supabase.js?v=202612102053';
+import { md } from '../markdown.js?v=202612102053';
+import * as C from '../conta.js?v=202612102053';
+import { esfera } from '../esfera.js?v=202612102053';
+import { voltarSimples } from './forbia.js?v=202612102053';
+import { ICONES } from '../icones.js?v=202612102053';
+import { cssDaTela } from '../ui.js?v=202612102053';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612102046'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612102053'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -42,7 +42,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612102046').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612102053').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -311,7 +311,7 @@ const GER = {
       { id: 'paleta', rotulo: 'Cores da página', tipo: 'paleta', padrao: 'personalizada' },
       { id: 'whatsapp', rotulo: 'WhatsApp', ex: 'Número com DDD', max: 30, tipo: 'tel' },
       { id: 'instagram', rotulo: 'Instagram', ex: '@seuperfil ou instagram.com/seuperfil', max: 120, opcional: true },
-      { id: 'tom', rotulo: 'Tom dos textos', max: 80, opcoes: ['Direto e simples', 'Profissional e confiante', 'Acolhedor', 'Sofisticado e calmo'] },
+      { id: 'tom', rotulo: 'Tom dos textos', max: 80, opcoes: ['Direto e simples', 'Profissional e confiante', 'Acolhedor', 'Sofisticado e calmo', 'Urgente e direto', 'Calmo e explicativo'] },
     ],
   },
   posts: {
@@ -372,6 +372,8 @@ const PALETAS_UI = {
   claro: { nome: 'Claro editorial', fundo: '#f6f3ee', fundo2: '#ece6dc', texto: '#17151a', suave: '#5d5a60', principal: '#3a6b55', destaque: '#e4572e' },
   escuro: { nome: 'Escuro', fundo: '#0f0f12', fundo2: '#1d1d22', texto: '#f6f6f6', suave: '#a6a6ae', principal: '#7c3aed', destaque: '#ffffff' },
   pastel: { nome: 'Pastel', fundo: '#fde9e4', fundo2: '#f9d7cf', texto: '#3a1d29', suave: '#76525e', principal: '#8c4a60', destaque: '#c2255c' },
+  'verde-creme': { nome: 'Verde e creme', fundo: '#f4f1e6', fundo2: '#e7e2cf', texto: '#1e2b1f', suave: '#5c6b58', principal: '#2e6b3e', destaque: '#c98a2b' },
+  'azul-laranja': { nome: 'Azul e laranja', fundo: '#0f1f33', fundo2: '#1a2f4a', texto: '#f2f6fb', suave: '#9db1c7', principal: '#2563eb', destaque: '#f97316' },
 };
 const CORES_PALETA = {
   pagina: [['fundo', 'Fundo'], ['fundo2', 'Fundo alternativo'], ['texto', 'Texto'], ['suave', 'Texto secundário'], ['principal', 'Cor principal'], ['destaque', 'Destaque']],
@@ -782,12 +784,12 @@ async function gerador(qual) {
     titulo: G.titulo,
     classe: 'estreito ia-tela',
     html: `${voltarSimples('#/ia')}
-      <header class="cab"><h1>${esc(G.titulo)}</h1><p>${esc(G.sub)}</p></header>
+      <header class="cab"><h1>${esc(G.titulo)}</h1><p>${esc(G.sub)}</p>${qual === 'pagina' && C.admin() ? '<p class="fraco">Já tem um site pronto? <a href="#/ia/clonar-site">Clone ele aqui</a>.</p>' : ''}</header>
       <form class="card pad ia-briefing" data-gerador="${qual}" novalidate>
         <div class="ia-campos">${G.campos.map(campo).join('')}</div>
         ${qual === 'pagina' ? '<aside class="ia-midia-dica" data-estilo-dica hidden></aside>' : ''}
         ${G.midia ? midiaHTML(qual, salvo.estilo || 'apple') : ''}
-        <div class="acoes"><button class="btn acao" type="submit">${ic('sparkles')}${esc(G.botao)}</button>${qual === 'pagina' && C.admin() ? `<a class="btn" href="#/ia/clonar-site">${ic('copy')}Clonar site</a>` : ''}</div>
+        <div class="acoes"><button class="btn acao" type="submit">${ic('sparkles')}${esc(G.botao)}</button></div>
       </form>
       <div class="ia-resultado" aria-live="polite">${ultimo ? resultado(qual, ultimo) : ''}</div>
       ${qual === 'carrossel' ? '<div class="ia-manha" data-manha></div>' : ''}`,
@@ -1431,7 +1433,7 @@ function ligarResultado(saida, qual, r) {
   if (qual === 'motion') { ligarMotion(saida, r); return; }
   if (qual === 'carrossel') { ligarCarrossel(saida, r); return; }
   const ifr = saida.querySelector('iframe');
-  if (ifr) ifr.srcdoc = htmlComFotos(r);
+  if (ifr) ifr.srcdoc = htmlComFotos(r, true);
   saida.onclick = (e) => {
     const p = e.target.closest('[data-previa]');
     if (p) {
@@ -1471,7 +1473,11 @@ function comLogo(html, logo) {
 }
 // A foto i: a da pessoa (se ela enviou), senão a do banco; o lugar reservado para uma foto dela que ela tirou depois some
 const semImg = (html, url) => html.replace(new RegExp(`<img[^>]*${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^>]*>`, 'g'), '');
-function htmlComFotos(r) {
+// previa=true só para o iframe da prévia: o cabeçalho fixo da página (.topo,
+// position:sticky) cobre a primeira linha do título dentro da prévia, então
+// ele vira estático só ali. O HTML baixado e o ZIP usam htmlComFotos(r), sem
+// o estilo extra, e saem iguais a antes.
+function htmlComFotos(r, previa = false) {
   let html = String(r.html || '');
   const m = midia();
   (r.imagens || []).forEach((im, i) => {
@@ -1479,7 +1485,12 @@ function htmlComFotos(r) {
     const foto = (im.minha ? m.imagens?.[indiceFoto] : null) || (im.b64 ? `data:image/jpeg;base64,${im.b64}` : null);
     if (im.url) html = foto ? html.split(im.url).join(foto) : semImg(html, im.url);
   });
-  return comLogo(html, m.logo);
+  html = comLogo(html, m.logo);
+  if (previa) {
+    const estiloPrevia = '<style>.topo{position:static!important}</style>';
+    html = html.includes('</head>') ? html.replace('</head>', `${estiloPrevia}</head>`) : html.replace(/<body[^>]*>/i, (m2) => m2 + estiloPrevia);
+  }
+  return html;
 }
 
 // ZIP com o index.html (fotos apontando para a pasta imagens/) e as fotos. Formato ZIP "store" (sem compressão: JPG já é comprimido)
