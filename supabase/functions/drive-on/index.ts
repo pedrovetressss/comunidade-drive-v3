@@ -536,35 +536,42 @@ export async function buscarCandidatas(termo: string, deitada: boolean, usados: 
   }
 }
 // Uma só chamada em lote para transformar textos em vetores. Em qualquer
-// falha devolve null e nunca lança erro — a geração continua por relevância.
-export async function embedsEmLote(textos: string[]): Promise<number[][] | null> {
+// falha devolve { vetores: null, motivo, ms } e nunca lança erro — a
+// geração continua por relevância. `motivo` diz por que falhou, para o
+// log da geração (F5): 'sem_chave' | 'sem_textos' | 'http_<status>' |
+// 'resposta_invalida' | 'timeout_10s' | 'rede'. `ms` é o tempo da chamada.
+export async function embedsEmLote(textos: string[]): Promise<{ vetores: number[][] | null; motivo: string | null; ms: number }> {
+  const inicio = Date.now();
+  const fim = (vetores: number[][] | null, motivo: string | null) => ({ vetores, motivo, ms: Date.now() - inicio });
+  if (!GEMINI) return fim(null, 'sem_chave');
+  if (!textos.length) return fim(null, 'sem_textos');
+  const controle = new AbortController();
+  const tempo = setTimeout(() => controle.abort(), 10000);
   try {
-    if (!GEMINI || !textos.length) return null;
-    const controle = new AbortController();
-    const tempo = setTimeout(() => controle.abort(), 10000);
-    try {
-      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:batchEmbedContents', {
-        method: 'POST',
-        headers: { 'x-goog-api-key': GEMINI, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ requests: textos.map((text) => ({ model: 'models/text-embedding-004', content: { parts: [{ text }] } })) }),
-        signal: controle.signal,
-      });
-      if (!r.ok) return null;
-      const d = await r.json().catch(() => null);
-      const vetores = d?.embeddings;
-      if (!Array.isArray(vetores) || vetores.length !== textos.length) return null;
-      const saida: number[][] = [];
-      for (const e of vetores) {
-        const v = (e as Record<string, unknown>)?.values;
-        if (!Array.isArray(v) || !v.every((n) => typeof n === 'number')) return null;
-        saida.push(v as number[]);
-      }
-      return saida;
-    } finally {
-      clearTimeout(tempo);
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:batchEmbedContents', {
+      method: 'POST',
+      headers: { 'x-goog-api-key': GEMINI, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requests: textos.map((text) => ({ model: 'models/text-embedding-004', content: { parts: [{ text }] } })) }),
+      signal: controle.signal,
+    });
+    if (!r.ok) return fim(null, `http_${r.status}`);
+    const d = await r.json().catch(() => null);
+    const vetores = d?.embeddings;
+    if (!Array.isArray(vetores) || vetores.length !== textos.length) return fim(null, 'resposta_invalida');
+    const saida: number[][] = [];
+    for (const e of vetores) {
+      const v = (e as Record<string, unknown>)?.values;
+      if (!Array.isArray(v) || !v.every((n) => typeof n === 'number')) return fim(null, 'resposta_invalida');
+      saida.push(v as number[]);
     }
+    return fim(saida, null);
   } catch {
-    return null;
+    // O abort do timer de 10 s rejeita o fetch: distinguir do erro de rede
+    // pelo sinal abortado (o fetch pode lançar AbortError por outros
+    // motivos, mas aqui só o nosso timer aborta o sinal).
+    return fim(null, controle.signal.aborted ? 'timeout_10s' : 'rede');
+  } finally {
+    clearTimeout(tempo);
   }
 }
 export function cosseno(a: number[], b: number[]): number {
@@ -1399,6 +1406,12 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   // são variáveis locais de lp().
   const baseChars = sistemaBase.length;
   const negocioChars = b.negocio.length;
+  // F5 — coleta para a linha F9 (Task 11): resultado do lote de embedding
+  // (ok/motivo/ms). Valores iniciais para o caminho de falha da IA, onde
+  // o lote nem chega a rodar: ok false, motivo null, ms 0.
+  let embeddingOk = false;
+  let embeddingMotivo: string | null = null;
+  let embeddingMs = 0;
   // A IA precisa saber qual é o contato desta página: sem essa linha ela
   // usaria {{WHATSAPP}} mesmo sem WhatsApp no briefing.
   const instrucaoContato = link ? '' : contato
@@ -1480,7 +1493,10 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   }));
   const textosEspacos = espacosBanco.map(({ im }) => `${im.busca}. ${im.alt}`);
   const textosCandidatas = candidatasPorEspaco.flatMap((lista, k) => lista.map((c) => c.texto || espacosBanco[k].im.busca));
-  const vetores = await embedsEmLote([...textosEspacos, ...textosCandidatas]);
+  const { vetores, motivo: embeddingMotivoLote, ms: embeddingMsLote } = await embedsEmLote([...textosEspacos, ...textosCandidatas]);
+  embeddingOk = vetores !== null;
+  embeddingMotivo = embeddingMotivoLote;
+  embeddingMs = embeddingMsLote;
   let fotosPor: 'embedding' | 'relevancia' = 'relevancia';
   let escolhidas: (CandidataFoto | null)[] = espacosBanco.map(() => null);
   if (vetores && vetores.length === textosEspacos.length + textosCandidatas.length) {
@@ -1804,7 +1820,7 @@ export async function fotosCarrossel(
   if (!candidatasPorEspaco.some((lista) => lista.length)) return antigo();
   const textosEspacos = espacos.map((e) => e.texto);
   const textosCandidatas = candidatasPorEspaco.flatMap((lista, k) => lista.map((c) => c.texto || espacos[k].busca));
-  const vetores = await embedsEmLote([...textosEspacos, ...textosCandidatas]);
+  const { vetores } = await embedsEmLote([...textosEspacos, ...textosCandidatas]);
   if (!vetores || vetores.length !== textosEspacos.length + textosCandidatas.length) return antigo();
   let pos = textosEspacos.length;
   const porEspaco = candidatasPorEspaco.map((candidatas) => {

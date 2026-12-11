@@ -346,7 +346,7 @@ describe('lp() grava prompt e resposta crua em ia_prompt_resposta_v3 (F3/F4)', (
   });
 
   // Gemini devolve a LP válida; Magnific devolve candidatas; o embedding
-  // dá 400 e cai para relevância (embedsEmLote devolve null sem lançar).
+  // dá 400 e cai para relevância (embedsEmLote devolve motivo http_400).
   const mockFetchSucesso = async (url: unknown) => {
     const u = String(url);
     if (u.includes('streamGenerateContent')) {
@@ -428,5 +428,21 @@ describe('lp() grava prompt e resposta crua em ia_prompt_resposta_v3 (F3/F4)', (
     expect(pr!.obj.resposta_hash).toBeNull();
     expect(pr!.obj.resposta_chars).toBe(0);
     expect(pr!.obj.modelo).toBeNull();
+  });
+
+  it('lp() com embedding falho persiste fotos_por relevancia na linha da chamada (F5)', async () => {
+    globalThis.fetch = mockFetchSucesso as typeof fetch;
+    insertsPorTabela.length = 0;
+    try {
+      const r = await lp('uid-teste', briefingComFoto, 0, '123e4567-e89b-12d3-a456-426614174000');
+      expect(r).not.toBeNull();
+      expect(r?.fotosPor).toBe('relevancia');
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+    const chamada = insertsPorTabela.find((i) => i.tabela === 'ia_chamadas_v3');
+    expect(chamada).toBeDefined();
+    expect(chamada!.obj.fotos_por).toBe('relevancia');
+    expect(chamada!.obj.estilo).toBe('apple');
   });
 });
