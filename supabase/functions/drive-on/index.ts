@@ -66,6 +66,29 @@ const CORS = {
 };
 const json = (status: number, obj: unknown) => new Response(JSON.stringify(obj), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 
+// ---------- Log de aplicação da LP (F9) ----------
+// Canal único de log estruturado: 1 linha JSON por evento, só metadados —
+// nunca o texto do briefing nem base64 de foto (a foto fica no Supabase do
+// usuário, não no log). Funções puras, sem Supabase e sem rede; o deploy
+// envia só index.ts, então tudo novo vive aqui.
+export const LIMITE_TEXTO_LOG = 200000; // teto de caracteres de texto guardado em log/tabela
+export function linhaLogLP(evento: string, campos: Record<string, unknown>): string {
+  return JSON.stringify({ evento, ts: new Date().toISOString(), ...campos });
+}
+export function logLP(evento: string, campos: Record<string, unknown>): void {
+  console.log(linhaLogLP(evento, campos));
+}
+export function logErroLP(fase: string, campos: Record<string, unknown>): void {
+  console.error(linhaLogLP('lp_erro', { nivel: 'erro', fase, ...campos }));
+}
+export async function sha256Hex(s: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+export function cortarTextoLog(s: string): string {
+  return s.length <= LIMITE_TEXTO_LOG ? s : s.slice(0, LIMITE_TEXTO_LOG) + '...[cortado em 200000]';
+}
+
 const textos: Record<string, string> = {};
 async function texto(nome: string) {
   if (!textos[nome]) textos[nome] = await Deno.readTextFile(new URL(`./${nome}`, import.meta.url));
