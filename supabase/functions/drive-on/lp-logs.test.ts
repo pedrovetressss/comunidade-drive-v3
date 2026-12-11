@@ -798,14 +798,6 @@ describe('linha única por geração (F9)', () => {
       .map((l) => { try { return JSON.parse(String(l)); } catch { return null; } })
       .filter((o): o is Record<string, unknown> => Boolean(o) && o.evento === 'lp_geracao');
   };
-  const linhasTodas = async (fn: () => Promise<unknown>) => {
-    const linhas: unknown[] = [];
-    const orig = console.log;
-    console.log = (...a: unknown[]) => { linhas.push(...a); };
-    try { await fn(); } finally { console.log = orig; }
-    return linhas.map((l) => String(l));
-  };
-
   it('lp() bem-sucedida emite exatamente 1 linha lp_geracao com todos os campos F9', async () => {
     globalThis.fetch = mockFetchSucesso as typeof fetch;
     insertsPorTabela.length = 0;
@@ -881,9 +873,9 @@ describe('linha única por geração (F9)', () => {
 
   it('linha lp_geracao nunca contém texto do briefing nem base64 (Review Focus 1)', async () => {
     globalThis.fetch = mockFetchSucesso as typeof fetch;
-    let linhas: string[] = [];
+    let linhas: Record<string, unknown>[] = [];
     try {
-      linhas = await linhasTodas(async () => {
+      linhas = await linhasGeracao(async () => {
         const r = await lp('uid-teste', {
           briefing: 'Padaria FRASE-UNICA-DO-BRIEFING em Goiânia. Vendo pão francês a partir de R$ 12.',
           whatsapp: '(62) 99999-1234',
@@ -896,12 +888,13 @@ describe('linha única por geração (F9)', () => {
     } finally {
       globalThis.fetch = fetchOriginal;
     }
-    expect(linhas.length).toBeGreaterThan(0);
-    for (const linha of linhas) {
-      expect(linha.includes('FRASE-UNICA-DO-BRIEFING')).toBe(false);
-      expect(linha.includes('data:image')).toBe(false);
-      expect(linha.includes('B'.repeat(100))).toBe(false);
-    }
+    // Exige exatamente 1 linha lp_geracao antes de inspecioná-la: sem
+    // isso, as lp_etapa bastariam e o teste passaria mesmo sem a F9.
+    expect(linhas).toHaveLength(1);
+    const linha = JSON.stringify(linhas[0]);
+    expect(linha.includes('FRASE-UNICA-DO-BRIEFING')).toBe(false);
+    expect(linha.includes('data:image')).toBe(false);
+    expect(linha.includes('B'.repeat(100))).toBe(false);
   });
 
   it('lp() que falha na IA emite a linha com ok false, modelo null e erro preenchido', async () => {
@@ -918,6 +911,17 @@ describe('linha única por geração (F9)', () => {
     }
     expect(linhas).toHaveLength(1);
     const l = linhas[0];
+    // Mesmo conjunto exato de chaves do teste de sucesso (Minor 4 da
+    // revisão Task 11): nenhuma a mais, nenhuma a menos — nem só na falha.
+    expect(Object.keys(l).sort()).toEqual([
+      'anon', 'base_chars', 'candidatas_total', 'downloads_falhados', 'efeito',
+      'embedding_motivo', 'embedding_ms', 'embedding_ok', 'erro', 'espacos_sem_candidata',
+      'estilo', 'etapas_ms', 'evento', 'fotos_por', 'fotos_usuario', 'links_nulos',
+      'modelo', 'ms_gerar', 'ms_total', 'ok', 'progresso_id', 'prompt_hash',
+      'prompt_sistema_chars', 'prompt_usuario_chars', 'receita_achou',
+      'receita_arquivo', 'receita_chars', 'resposta_chars', 'resposta_hash',
+      'tentativas', 'ts', 'user_id',
+    ].sort());
     expect(l.ok).toBe(false);
     expect(l.modelo).toBeNull();
     expect(l.resposta_hash).toBeNull();

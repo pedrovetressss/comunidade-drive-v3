@@ -1521,7 +1521,13 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     // do return. O lote de embedding nem rodou (defaults false/null/0),
     // as fotos do banco nem foram buscadas (contadores em 0) e não há
     // resposta (hash null, 0 chars). O erro é o da última tentativa.
-    logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaInfo.chars, base_chars: baseChars, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: 'relevancia', embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, modelo: null, tentativas: g.tentativas.length, ok: false, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: null, resposta_chars: 0, erro: (g.tentativas[g.tentativas.length - 1]?.erro ?? 'falha na geração').slice(0, 200) });
+    // try/catch próprio (Minor 2 da revisão Task 11): os await sha256Hex
+    // dentro do literal são avaliados como parte da expressão, então uma
+    // falha de hash (praticamente inalcançável) não lança de lp() — o log
+    // nunca quebra a geração, nem no sucesso nem no return null.
+    try {
+      logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaInfo.chars, base_chars: baseChars, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: 'relevancia', embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, modelo: null, tentativas: g.tentativas.length, ok: false, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: null, resposta_chars: 0, erro: (g.tentativas[g.tentativas.length - 1]?.erro ?? 'falha na geração').slice(0, 200) });
+    } catch { /* F9: log nunca quebra a geração */ }
     return null;
   }
   // A IA respondeu: agora sim esperar a mídia do banco (que já vinha
@@ -1679,7 +1685,13 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   // sha256Hex sobre os mesmos textos já guardados (promptTexto e
   // respostaTexto) — registrarPromptResposta calcula os dele internamente
   // e não os devolve; o custo é desprezível e o valor é idêntico.
-  logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaInfo.chars, base_chars: baseChars, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: fotosPor, embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, modelo: g.modelo, tentativas: g.tentativas.length, ok: true, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: respostaTexto != null ? await sha256Hex(respostaTexto) : null, resposta_chars: respostaTexto?.length ?? 0, erro: null });
+  // try/catch próprio (Minor 2 da revisão Task 11): os await sha256Hex
+  // dentro do literal são avaliados como parte da expressão, então uma
+  // falha de hash (praticamente inalcançável) não lança de lp() — o log
+  // nunca quebra a geração, nem no sucesso nem no return null.
+  try {
+    logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaInfo.chars, base_chars: baseChars, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: fotosPor, embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, modelo: g.modelo, tentativas: g.tentativas.length, ok: true, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: respostaTexto != null ? await sha256Hex(respostaTexto) : null, resposta_chars: respostaTexto?.length ?? 0, erro: null });
+  } catch { /* F9: log nunca quebra a geração */ }
   return { titulo: limpo(d.titulo, 80) || b.negocio, estilo: configEstilo.nome, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
 }
 
