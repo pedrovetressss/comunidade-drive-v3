@@ -76,17 +76,17 @@ export function linhaLogLP(evento: string, campos: Record<string, unknown>): str
   return JSON.stringify({ evento, ts: new Date().toISOString(), ...campos });
 }
 export function logLP(evento: string, campos: Record<string, unknown>): void {
-  console.log(linhaLogLP(evento, campos));
+  try { console.log(linhaLogLP(evento, campos)); } catch { /* log nunca quebra a geração */ }
 }
 export function logErroLP(fase: string, campos: Record<string, unknown>): void {
-  console.error(linhaLogLP('lp_erro', { nivel: 'erro', fase, ...campos }));
+  try { console.error(linhaLogLP('lp_erro', { nivel: 'erro', fase, ...campos })); } catch { /* log nunca quebra a geração */ }
 }
 export async function sha256Hex(s: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 export function cortarTextoLog(s: string): string {
-  return s.length <= LIMITE_TEXTO_LOG ? s : s.slice(0, LIMITE_TEXTO_LOG) + '...[cortado em 200000]';
+  return s.length <= LIMITE_TEXTO_LOG ? s : s.slice(0, LIMITE_TEXTO_LOG) + `...[cortado em ${LIMITE_TEXTO_LOG}]`;
 }
 
 const textos: Record<string, string> = {};

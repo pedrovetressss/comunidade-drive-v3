@@ -71,4 +71,24 @@ describe('função central de log (F9)', () => {
     expect(obj.fase).toBe('validando');
     expect(obj.erro).toBe('dados');
   });
+
+  it('logLP com campo circular não lança (log nunca quebra a geração)', () => {
+    const circular: Record<string, unknown> = {};
+    circular.self = circular;
+    const saidas: unknown[] = [];
+    const orig = console.log;
+    console.log = (...a: unknown[]) => { saidas.push(...a); };
+    try { expect(() => logLP('lp_geracao', { dados: circular })).not.toThrow(); } finally { console.log = orig; }
+    expect(saidas).toHaveLength(0);
+  });
+
+  it('logErroLP com campo circular não lança (log nunca quebra a geração)', () => {
+    const circular: Record<string, unknown> = {};
+    circular.self = circular;
+    const saidas: unknown[] = [];
+    const orig = console.error;
+    console.error = (...a: unknown[]) => { saidas.push(...a); };
+    try { expect(() => logErroLP('validando', { dados: circular })).not.toThrow(); } finally { console.error = orig; }
+    expect(saidas).toHaveLength(0);
+  });
 });
