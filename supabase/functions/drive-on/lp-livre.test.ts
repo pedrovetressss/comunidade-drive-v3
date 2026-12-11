@@ -27,7 +27,7 @@ function eloDb(): Record<string, unknown> {
   serve: (_h: unknown) => {},
 };
 
-const { higienizarCssLP, validarLP, injetarHeroPro, MODELOS } = await import('./index.ts');
+const { higienizarCssLP, validarLP, injetarHeroPro, MODELOS, ORDEM_ANON, ACOES_ANONIMO, usuarioAnonimo } = await import('./index.ts');
 
 const corpoValido = `<header class="topo"><span>Padaria Pão Dourado</span><a class="btn" href="{{WHATSAPP}}">Chamar</a></header>
 <section><div class="hero-foto"><img src="{{IMG_1}}" alt="Pães frescos"></div><h1>Pão fresco todo dia</h1></section>
@@ -290,5 +290,29 @@ describe('ordem dos modelos', () => {
     expect(MODELOS.posts).toEqual(ordemAntiga);
     expect(MODELOS.motion).toEqual(ordemAntiga);
     expect(MODELOS.carrossel).toEqual(ordemAntiga);
+  });
+});
+
+describe('geração anônima (sem cadastro)', () => {
+  it('só usa os modelos leves, nunca o 3.8 nem o 3.6', () => {
+    expect(ORDEM_ANON).toEqual(['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']);
+    expect(ORDEM_ANON).not.toContain('gemini-3.8-flash');
+    expect(ORDEM_ANON).not.toContain('gemini-3.6-flash');
+  });
+
+  it('tem reserva: nunca trava numa IA só', () => {
+    expect(ORDEM_ANON.length).toBeGreaterThan(1);
+  });
+
+  it('só os 3 geradores abrem para anônimo', () => {
+    expect(ACOES_ANONIMO).toEqual(['lp', 'carrossel', 'motion']);
+  });
+
+  it('reconhece o usuário anônimo pelo JWT', () => {
+    expect(usuarioAnonimo({ is_anonymous: true })).toBe(true);
+    expect(usuarioAnonimo({ app_metadata: { provider: 'anonymous' } })).toBe(true);
+    expect(usuarioAnonimo({ is_anonymous: false, app_metadata: { provider: 'email' } })).toBe(false);
+    expect(usuarioAnonimo({ id: 'x' })).toBe(false);
+    expect(usuarioAnonimo(null)).toBe(false);
   });
 });

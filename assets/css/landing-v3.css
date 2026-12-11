@@ -126,3 +126,57 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 .lp-cab-linha { margin-bottom: 28px; align-items: flex-start; }
 .lp-cab-linha .cab-estrelas { margin-top: -7px; }
 .lp-cab-linha .lp-linha { margin-bottom: 0; }
+
+/* Geradores na LP (sem cadastro): os 4 cards, o formulário, a moldura de iPhone e a oferta Pro */
+button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left; cursor: pointer; }
+.lp-ger-cta { display: block; margin-top: 6px; }
+.lp-ger-card[aria-pressed="true"] { outline: 3px solid var(--destaque); outline-offset: -3px; }
+#lp-gerador { margin-top: 28px; }
+#lp-gerador:empty { margin-top: 0; }
+.lp-form { display: grid; gap: 18px; text-align: left; }
+.lp-form header h3 { font-size: 1.375rem; }
+.lp-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.lp-campos .campo.inteiro { grid-column: 1 / -1; }
+.lp-form select { min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--borda-forte); background: var(--superficie); color: var(--texto); font: 500 .9375rem var(--drive-font-body); width: 100%; }
+.lp-form select:focus { outline: none; border-color: var(--destaque); box-shadow: 0 0 0 3px color-mix(in srgb, var(--destaque) 25%, transparent); }
+.lp-form input[type="number"] { min-height: 48px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--borda-forte); background: var(--superficie); color: var(--texto); font: 500 .9375rem var(--drive-font-body); width: 100%; }
+.lp-form input[type="number"]:focus { outline: none; border-color: var(--destaque); box-shadow: 0 0 0 3px color-mix(in srgb, var(--destaque) 25%, transparent); }
+.lp-espera { display: flex; gap: 10px; align-items: center; color: var(--texto-2); }
+.lp-pontos { display: inline-flex; gap: 4px; }
+.lp-pontos i { width: 8px; height: 8px; border-radius: 50%; background: var(--destaque); animation: lp-ponto 1.2s infinite; }
+.lp-pontos i:nth-child(2) { animation-delay: .2s; }
+.lp-pontos i:nth-child(3) { animation-delay: .4s; }
+@keyframes lp-ponto { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+/* Moldura de iPhone: a prévia do app (.ia-previa.celular) dentro de um aparelho */
+.lp-fone { max-width: 390px; margin: 24px auto; background: #0b0b10; border-radius: 44px; padding: 12px; border: 1px solid var(--borda-forte); box-shadow: 0 30px 60px -30px rgba(10, 0, 25, .6); }
+.lp-fone-notch { width: 110px; height: 26px; margin: 0 auto 10px; border-radius: 999px; background: #000; border: 1px solid rgba(255, 255, 255, .08); }
+.lp-fone-tela { border-radius: 34px; overflow: hidden; background: #fff; }
+.lp-fone-tela iframe { display: block; width: 100%; height: 700px; border: 0; background: #fff; }
+.lp-fone-tela iframe[style*="aspect-ratio"] { height: auto; }
+.lp-resultado { display: grid; gap: 8px; margin-top: 18px; text-align: left; }
+.lp-resultado-cab h3 { font-size: 1.375rem; }
+.lp-resultado-acoes { margin-top: 8px; }
+.lp-limite { display: grid; gap: 10px; margin-top: 18px; text-align: left; justify-items: start; }
+/* Carrossel dentro do telefone: os slides passam de lado, nas cores da paleta gerada */
+.lp-car-faixa { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: #000; }
+.lp-car-slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 5; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; justify-content: center; text-align: center; }
+.lp-car-slide b { font-size: 1.5rem; line-height: 1.15; }
+.lp-car-slide p { font-size: 1rem; line-height: 1.5; }
+.lp-car-foto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; display: block; }
+.lp-car-cta { display: inline-block; align-self: center; color: #111; font-weight: 700; border-radius: 999px; padding: 8px 18px; }
+.lp-car-slide small { opacity: .7; font-size: .8125rem; }
+.car-legenda h3 { font-size: 1.125rem; margin-bottom: 6px; }
+/* Oferta retangular do Pro, com os dados reais de data/planos.json */
+.lp-oferta { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; padding: 24px; margin-top: 24px; text-align: left; }
+.lp-oferta h3 { font-size: 1.125rem; line-height: 1.35; margin: 4px 0 10px; }
+.lp-oferta-preco { font-size: 1.25rem; margin-bottom: 12px; }
+.lp-oferta-preco small { font-size: .875rem; color: var(--texto-2); }
+.lp-oferta ul { list-style: none; padding: 0; display: grid; gap: 8px; margin: 0 0 12px; }
+.lp-oferta ul li { display: flex; gap: 8px; align-items: flex-start; }
+.lp-oferta-acoes { display: grid; gap: 8px; align-content: start; }
+.lp-oferta-acoes .fraco { margin: 0; }
+@media (max-width: 700px) {
+  .lp-campos { grid-template-columns: 1fr; }
+  .lp-oferta { grid-template-columns: 1fr; }
+  .lp-fone-tela iframe { height: 620px; }
+}

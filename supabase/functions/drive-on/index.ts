@@ -6,6 +6,10 @@
 // O pg_cron também chama a função, com o segredo CARROSSEL_MANHA_SEGREDO, para o rascunho de carrossel de toda manhã.
 // Regras do servidor:
 // - exige sessão (visitante também) e confere mensagens e cotas de geração no banco antes de chamar a IA;
+// - anônimo (login anônimo do Supabase, sem cadastro): só os 3 geradores (lp, carrossel, motion), com a MESMA
+//   cota do grátis (1/dia por tipo, conferida no RPC ia_consumir_v3) e SÓ os modelos leves (ORDEM_ANON) —
+//   nunca o 3.8 nem o 3.6 Flash, que têm só 20/dia no nível grátis. O chat, os posts, o clone e o lp-assets
+//   continuam exigindo conta. O logado não muda nada: mesma ordem de modelos, mesma cota.
 // - 1 chamada ao Gemini por pedido. Só se a chamada cair entra o fallback (Parte 3D): 6 s sem nenhum pedaço da resposta,
 //   ou um erro que volta na hora (429, 503, 500, rede), e o próximo modelo da lista é chamado na hora (a pessoa não reenvia nada);
 //   o modelo que caiu descansa 60 s, para a próxima pessoa não pagar a mesma espera;
@@ -31,6 +35,17 @@ const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SE
 const ORDEM = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'];
 const ORDEM_LP = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite'];
 export const MODELOS: Record<string, string[]> = { chat: ORDEM, lp: ORDEM_LP, posts: ORDEM, motion: ORDEM, carrossel: ORDEM };
+// Anônimo (sem cadastro): SÓ os modelos leves — o 3.5 Flash Lite primeiro e o 3.1 Flash Lite de reserva.
+// Nunca o 3.6 nem o 3.8 Flash (20/dia cada no nível grátis): um visitante não pode esgotar a cota do dia.
+// Tem reserva de propósito: nunca travar numa IA só.
+export const ORDEM_ANON = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+// O que o anônimo pode gerar (o resto — chat, posts, clone, lp-assets — pede conta grátis).
+export const ACOES_ANONIMO = ['lp', 'carrossel', 'motion'];
+// O JWT anônimo carrega is_anonymous=true (e provider 'anonymous' no app_metadata).
+export function usuarioAnonimo(u: unknown): boolean {
+  const x = u as { is_anonymous?: unknown; app_metadata?: { provider?: unknown } } | null | undefined;
+  return x?.is_anonymous === true || x?.app_metadata?.provider === 'anonymous';
+}
 // US$ por 1 milhão de tokens (entrada, saída com raciocínio, entrada em cache), tabela do Google AI Studio de 07/12/2026
 const PRECO: Record<string, [number, number, number]> = {
   'gemini-3.1-flash-lite': [0.25, 1.5, 0.025],
@@ -113,11 +128,10 @@ async function chamarModelo(modelo: string, corpo: unknown, esperaPrimeiro: numb
 // DECISÃO: ele vai para o fim, não some, para que a pessoa ainda tenha resposta quando só ele estiver de pé.
 // Teste (só administrador): `falharN` força a queda dos N primeiros da lista configurada, sem pôr ninguém em descanso.
 const descanso = new Map<string, number>();
-function fila(tipo: string) {
+function fila(ordem: string[]) {
   const agora = Date.now();
-  const lista = MODELOS[tipo];
   const livre = (m: string) => !((descanso.get(m) || 0) > agora);
-  return [...lista.filter(livre), ...lista.filter((m) => !livre(m))];
+  return [...ordem.filter(livre), ...ordem.filter((m) => !livre(m))];
 }
 // Rodadas (ajuste de 08/12, causa do "A IA está cheia agora"): no grátis, o 3.6 e o 3.8 ficam sem a cota do dia e o 3.1 dá 503
 // "high demand"; um soluço de 1 s do principal fazia a função desistir em 3 s. Agora, se a rodada inteira cair por erro passageiro
@@ -126,19 +140,21 @@ function fila(tipo: string) {
 const INSISTIR_MS: Record<string, number> = { chat: 25000, lp: 60000, posts: 60000, motion: 60000, carrossel: 60000 };
 const PAUSAS_MS = [1500, 3000, 5000, 5000, 5000, 5000];
 const DESCANSO_DIA_MS = 30 * 60000;
-async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unknown, falharN = 0) {
+async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unknown, falharN = 0, anon = false) {
   const inicio = Date.now(), prazo = inicio + PRAZO_TOTAL_MS, teto = inicio + (INSISTIR_MS[tipo] || 25000);
   const tentativas: Tentativa[] = [];
-  const forcados = new Set(MODELOS[tipo].slice(0, falharN));
+  // Anônimo: só os leves (ORDEM_ANON). Logado: a ordem do tipo, como antes.
+  const ordem = anon ? ORDEM_ANON : MODELOS[tipo];
+  const forcados = new Set(ordem.slice(0, falharN));
   const semCota = new Set<string>();
   for (let rodada = 0; rodada <= PAUSAS_MS.length; rodada++) {
     if (rodada > 0) {
       const pausa = PAUSAS_MS[rodada - 1];
       // só abre outra rodada se ainda há modelo que pode voltar e tempo para a pausa + o 1º pedaço
-      if (!MODELOS[tipo].some((m) => !semCota.has(m) && !forcados.has(m)) || Date.now() + pausa + ESPERA_PRIMEIRO_MS > teto) break;
+      if (!ordem.some((m) => !semCota.has(m) && !forcados.has(m)) || Date.now() + pausa + ESPERA_PRIMEIRO_MS > teto) break;
       await new Promise((ok) => setTimeout(ok, pausa));
     }
-    for (const modelo of fila(tipo)) {
+    for (const modelo of fila(ordem)) {
       if (semCota.has(modelo) || (rodada > 0 && forcados.has(modelo))) continue;
       if (Date.now() > prazo - 3000) break;
       const t0 = Date.now();
@@ -860,6 +876,8 @@ async function prepararBriefingLP(uid: string, briefing: Record<string, unknown>
   if (!ESTILOS_LP[estilo]) throw new Error('Escolha um estilo de página válido.');
   if (ESTILOS_PRO_LP.has(estilo)) {
     const { data: perfil, error } = await sb.from('profiles').select('plano,is_admin,pro_ate').eq('id', uid).single();
+    // Sem linha de perfil (anônimo, sem cadastro): não é Pro — e o estilo Pro não abre para ele.
+    if (error && error.code === 'PGRST116') throw new Error('Este estilo é Pro.');
     if (error || !perfil) throw new Error('Não foi possível conferir o acesso Pro agora. Tente de novo.');
     const proAte = Date.parse(String(perfil.pro_ate || ''));
     if (!perfil.is_admin && perfil.plano !== 'pro' && !(proAte > Date.now())) throw new Error('Este estilo é Pro.');
@@ -1222,7 +1240,7 @@ ${corpo}
 ${scriptCompleto}
 </body></html>`;
 }
-export async function lp(uid: string, briefing: Record<string, unknown>, falhar: number, progressoId: string | null = null) {
+export async function lp(uid: string, briefing: Record<string, unknown>, falhar: number, progressoId: string | null = null, anon = false) {
   const progresso = (etapa: EtapaProgressoLP) => registrarProgressoLP(uid, progressoId, etapa);
   await progresso('preparando');
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
@@ -1296,7 +1314,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     },
   };
   await progresso('escrevendo');
-  const g = await gerar('lp', corpo, (t) => validarLP(t, { link, contato, fotosUsuario: fotosUsuario.length }), falhar);
+  const g = await gerar('lp', corpo, (t) => validarLP(t, { link, contato, fotosUsuario: fotosUsuario.length }), falhar, anon);
   if (!g.valor) { await progresso('erro'); await registrar(uid, 'lp', g); return null; }
   // A IA respondeu: agora sim esperar a mídia do banco (que já vinha
   // baixando em paralelo) e conferir a mídia do efeito com o briefing
@@ -1714,7 +1732,7 @@ function svgSeguro(svg: unknown) {
   });
   return ok || /<(rect|circle|path|ellipse|polygon)/.test(limpo) ? limpo.replace(/<svg(?![^>]*xmlns=)/, '<svg xmlns="http://www.w3.org/2000/svg"') : '';
 }
-async function carrossel(uid: string, briefing: Record<string, unknown>, falhar: number) {
+async function carrossel(uid: string, briefing: Record<string, unknown>, falhar: number, anon = false) {
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
   const moderno = typeof briefing?.briefing === 'string';
   const b = moderno
@@ -1775,7 +1793,7 @@ async function carrossel(uid: string, briefing: Record<string, unknown>, falhar:
       arte: { prompt: limpo(d.arte?.prompt, 400), busca: limpo(d.arte?.busca, 60) || b.negocio.split(/[,.-]/)[0], foto_usuario: Number(d.arte.foto_usuario) },
       svg: svgSeguro(d.arte?.svg),
     };
-  }, falhar);
+  }, falhar, anon);
   if (!g.valor) { await registrar(uid, 'carrossel', g); return null; }
   const v = g.valor as Record<string, unknown> & { arte: { prompt: string; busca: string; foto_usuario: number }; svg: string; slides: { foto_usuario: number }[] };
   // Com foto da pessoa ('minha'), a capa usa a foto dela. Sem ela: foto pronta do banco de imagens; se o banco não achar
@@ -1881,7 +1899,7 @@ function ajustarTempos(cenas: { inicio: number; fim: number; frase: number }[], 
   const k = dur / soma(d); let t = 0;
   cenas.forEach((c, i) => { c.inicio = Math.round(t * 100) / 100; t += d[i] * k; c.fim = i === n - 1 ? dur : Math.round(t * 100) / 100; });
 }
-async function motion(uid: string, briefing: Record<string, unknown>, falhar: number) {
+async function motion(uid: string, briefing: Record<string, unknown>, falhar: number, anon = false) {
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
   const moderno = typeof briefing?.briefing === 'string';
   const b = moderno
@@ -1964,7 +1982,7 @@ async function motion(uid: string, briefing: Record<string, unknown>, falhar: nu
     miolo.forEach((c) => { c.inicio = Math.round((c.inicio + abre) * 100) / 100; c.fim = Math.round((c.fim + abre) * 100) / 100; });
     const ult = cenas[cenas.length - 1]; ult.inicio = miolo[miolo.length - 1].fim; ult.fim = duracao;
     return { titulo: limpo(d.titulo, 60) || b.negocio.slice(0, 60), frases, cta: ctaFinal, paleta: paletaSegura({ ...(d.paleta || {}), ...(paletaEscolhida || {}) }), cenas, motivos };
-  }, falhar);
+  }, falhar, anon);
   if (!g.valor) { await registrar(uid, 'motion', g); return null; }
   const v = g.valor as { titulo: string; frases: string[]; cta: string; paleta: Record<string, string>; cenas: Record<string, unknown>[]; motivos: string[] };
   const textos = [...v.frases, v.cta];
@@ -2001,6 +2019,8 @@ Deno.serve(async (req) => {
   const { data: u } = jwt ? await sb.auth.getUser(jwt) : { data: { user: null } };
   const uid = u?.user?.id;
   if (!uid) return json(401, { erro: 'Sessão expirada. Entre de novo.' });
+  // Login anônimo do Supabase (sem cadastro): usuário real, JWT com is_anonymous=true.
+  const anon = usuarioAnonimo(u?.user);
   let corpo: Record<string, unknown>;
   try { corpo = await req.json(); } catch { return json(400, { erro: 'Pedido inválido.' }); }
   const acao = String(corpo.acao || '');
@@ -2008,6 +2028,9 @@ Deno.serve(async (req) => {
   // válido, a geração continua igual e o app mostra o texto fixo de antes.
   const progressoId = acao === 'lp' && progressoIdValido(corpo.progresso_id) ? String(corpo.progresso_id) : null;
   if (!['chat', 'lp', 'lp-assets', 'clone-site', 'posts', 'motion', 'carrossel'].includes(acao)) return json(400, { erro: 'Ação inválida.' });
+  // Anônimo: só os 3 geradores, com a cota do grátis (1/dia por tipo, conferida no RPC abaixo) e só os modelos
+  // leves (a trava está em gerar()). Chat, posts, clone e lp-assets pedem conta grátis.
+  if (anon && !ACOES_ANONIMO.includes(acao)) return json(403, { erro: 'Crie uma conta grátis para usar o chat e os posts.' });
   if (acao === 'lp-assets') {
     const b = corpo.briefing && typeof corpo.briefing === 'object' && !Array.isArray(corpo.briefing)
       ? corpo.briefing as Record<string, unknown> : {};
@@ -2068,10 +2091,10 @@ Deno.serve(async (req) => {
     if (acao === 'chat') {
       if (!uso) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
       r = await chat(uid, msg, uso, falhar);
-    } else if (acao === 'lp') r = await lp(uid, briefingLP!, falhar, progressoId);
+    } else if (acao === 'lp') r = await lp(uid, briefingLP!, falhar, progressoId, anon);
     else if (acao === 'clone-site') r = await clonarSite(uid, corpo.briefing as Record<string, unknown>, falhar);
-    else if (acao === 'motion') r = await motion(uid, corpo.briefing as Record<string, unknown>, falhar);
-    else if (acao === 'carrossel') r = await carrossel(uid, corpo.briefing as Record<string, unknown>, falhar);
+    else if (acao === 'motion') r = await motion(uid, corpo.briefing as Record<string, unknown>, falhar, anon);
+    else if (acao === 'carrossel') r = await carrossel(uid, corpo.briefing as Record<string, unknown>, falhar, anon);
     else r = await posts(uid, corpo.briefing as Record<string, unknown>, falhar);
     if (!r) {
       await registrarProgressoLP(uid, progressoId, 'erro');
