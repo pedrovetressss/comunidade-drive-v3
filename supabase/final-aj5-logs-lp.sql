@@ -2,9 +2,9 @@
 -- O que cria: 3 colunas novas em ia_chamadas_v3 (estilo, fotos_por, progresso_id),
 -- 1 coluna nova em ia_progresso_v3 (erro) e a tabela ia_prompt_resposta_v3
 -- (prompt e resposta de cada geração de LP, 1 linha por chamada).
--- Por que: instrumentação da geração de LP — F1 (estilo usado), F3 (origem das
--- fotos: embedding ou relevância), F4 (ligar chamada ao progresso da tela),
--- F5 (erro visível no progresso), F6/F8 (prompt e resposta guardados para
+-- Por que: instrumentação da geração de LP — F1 (estilo usado), F5 (origem das
+-- fotos: embedding ou relevância), F8 (ligar chamada ao progresso da tela),
+-- F6 (erro visível no progresso), F3/F4 (prompt e resposta guardados para
 -- depurar o que a IA recebeu e devolveu). Nada muda no comportamento: nenhum
 -- prompt, modelo, temperatura, validador, molde, receita, paleta ou clone é
 -- alterado por esta migration.
