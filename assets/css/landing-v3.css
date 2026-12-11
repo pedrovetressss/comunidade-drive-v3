@@ -127,8 +127,35 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 
 /* Geradores na LP (sem cadastro): os 4 cards, o formulário, a moldura de iPhone e a oferta Pro */
 button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left; cursor: pointer; }
-.lp-ger-cta { display: block; margin-top: 6px; }
 .lp-ger-card[aria-pressed="true"] { outline: 3px solid var(--destaque); outline-offset: -3px; }
+/* Os 4 cards de geração copiam o design dos cards do Início do app
+   (assets/css/telas/inicio.css; a base .ini-b-card, o corpo, o título, o texto
+   e o pé já vêm de v3.min.css). Aqui vão só as regras que vivem no inicio.css:
+   a cor de cada card (--k), a capa 16/10 com o degradê que se funde no card,
+   o hover e o alinhamento em grade — com os mesmos valores exatos. */
+#lp-dentro .ini-b-card.k-jarvis { --k: #c8f53c; }
+#lp-dentro .ini-b-card.k-pagina { --k: #8b5cf6; }
+#lp-dentro .ini-b-card.k-carrossel { --k: #f0a23a; }
+#lp-dentro .ini-b-card.k-video { --k: #b4ff4a; }
+#lp-dentro .ini-b-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--k) 70%, var(--borda)); box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--k) 60%, transparent); text-decoration: none; }
+#lp-dentro .ini-b-capa { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--superficie); }
+#lp-dentro .ini-b-capa::after { content: ''; position: absolute; inset: auto 0 -1px; height: 45%; background: linear-gradient(transparent, var(--superficie)); pointer-events: none; }
+#lp-dentro .ini-b-card:hover .ini-b-capa img { transform: scale(1.04); }
+/* a borda de baixo da arte some em transparente: no hover o Chrome desenhava ali 1px escuro, sob a 1a linha do titulo */
+#lp-dentro .ini-b-capa { -webkit-mask-image: linear-gradient(#000 calc(100% - 6px), transparent); mask-image: linear-gradient(#000 calc(100% - 6px), transparent); }
+#lp-dentro .ini-b-pe .btn .ic { margin-left: 4px; }
+/* Os 4 cards dividem as mesmas linhas: título, texto e botão alinhados entre eles, qualquer que seja o tamanho do título */
+@media (min-width: 701px) {
+  #lp-dentro .ini-b-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  #lp-dentro .ini-b-corpo, #lp-dentro .ini-b-txt { display: contents; }
+  #lp-dentro .ini-b-txt h2 { position: relative; margin-top: -28px; padding: 4px 24px 0; }
+  #lp-dentro .ini-b-txt p { margin-top: 10px; padding: 0 24px; }
+  #lp-dentro .ini-b-pe { margin-top: 0; padding: 20px 24px 24px; flex-direction: column; align-items: flex-start; gap: 12px; align-self: start; }
+}
+@media (max-width: 700px) {
+  #lp-dentro .ini-b-card { border-radius: 20px; }
+  #lp-dentro .ini-b-corpo { padding: 4px 20px 22px; }
+}
 #lp-gerador { margin-top: 28px; }
 #lp-gerador:empty { margin-top: 0; }
 .lp-form { display: grid; gap: 18px; text-align: left; }
