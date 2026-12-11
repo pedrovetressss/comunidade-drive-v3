@@ -36,12 +36,14 @@ async function montar() {
     { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
       capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', cta: 'Criar meu JARVIS' },
   ];
-  const cardGer = (k) => `<span class="midia">${img(k.capa, k.capa640, '')}</span>
-    <span class="item-corpo"><h3>${esc(k.titulo)}</h3><p>${esc(k.texto)}</p>
-    <span class="lp-ger-cta"><span class="btn acao pequeno">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span>`;
+  // A mesma marcação dos cards do Início do app (assets/js/telas/inicio.js): capa,
+  // corpo, título h2, texto e o botão no pé — o desenho vem das mesmas classes.
+  const cardGer = (k) => `<span class="ini-b-capa">${img(k.capa, k.capa640, '')}</span>
+    <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
+    <span class="ini-b-pe"><span class="btn acao pequeno">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span>`;
   $('#lp-dentro').innerHTML = cartoes.map((k) => (k.id === 'jarvis'
-    ? `<a class="card item lp-bloco jarvis lp-ger-card" href="app/#/jornada/jarvis"${dest('#/jornada/jarvis/1')}>${cardGer(k)}</a>`
-    : `<button type="button" class="card item lp-bloco lp-ger-card" data-gerador="${k.id}" aria-pressed="false">${cardGer(k)}</button>`)).join('');
+    ? `<a class="ini-b-card k-${k.id} lp-ger-card" href="app/#/jornada/jarvis"${dest('#/jornada/jarvis/1')}>${cardGer(k)}</a>`
+    : `<button type="button" class="ini-b-card k-${k.id} lp-ger-card" data-gerador="${k.id}" aria-pressed="false">${cardGer(k)}</button>`)).join('');
   PLANOS = pla;
 
   // "O que tem dentro" já mostra Jarvis, página, carrosséis e vídeo: esses 4 + grupo-de-ofertas (que fica só em Negócios com IA) saem de "Uma jornada para cada objetivo" para não repetir o card na LP.
