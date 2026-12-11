@@ -1264,7 +1264,13 @@ ${scriptCompleto}
 </body></html>`;
 }
 export async function lp(uid: string, briefing: Record<string, unknown>, falhar: number, progressoId: string | null = null, anon = false) {
-  const progresso = (etapa: EtapaProgressoLP) => registrarProgressoLP(uid, progressoId, etapa);
+  const t0LP = Date.now();
+  const etapasMs: Record<string, number> = {};
+  const progresso = (etapa: EtapaProgressoLP) => {
+    etapasMs[etapa] = Date.now() - t0LP;
+    logLP('lp_etapa', { progresso_id: progressoId, etapa, ms_desde_inicio: etapasMs[etapa] });
+    return registrarProgressoLP(uid, progressoId, etapa);
+  };
   await progresso('preparando');
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
   const moderno = typeof briefing?.briefing === 'string';

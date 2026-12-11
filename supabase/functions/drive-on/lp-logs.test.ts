@@ -21,9 +21,13 @@ function eloDb(): Record<string, unknown> {
       ({ SUPABASE_URL: 'https://x.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'k', GEMINI_API_KEY: 'chave-teste', MAGNIFIC_API_KEY: 'm' } as Record<string, string>)[k] ?? '',
   },
   serve: (_h: unknown) => {},
+  // lp() lê lp-livre.md e a receita do estilo via texto(): o conteúdo não
+  // importa aqui (só vira prompt), então o stub devolve um texto fixo —
+  // mesmo padrão de lp-fase4.test.ts.
+  readTextFile: (_p: unknown) => Promise.resolve('# base lp-livre'),
 };
 
-const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG } = await import('./index.ts');
+const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp } = await import('./index.ts');
 
 describe('função central de log (F9)', () => {
   it('linhaLogLP põe evento e ts primeiro e serializa em 1 linha', () => {
@@ -90,5 +94,44 @@ describe('função central de log (F9)', () => {
     console.error = (...a: unknown[]) => { saidas.push(...a); };
     try { expect(() => logErroLP('validando', { dados: circular })).not.toThrow(); } finally { console.error = orig; }
     expect(saidas).toHaveLength(0);
+  });
+});
+
+describe('carimbo de tempo por etapa (F7)', () => {
+  const fetchOriginal = globalThis.fetch;
+
+  it('progresso() registra o carimbo de cada etapa sem quebrar sem progresso_id', async () => {
+    // Provedor devolve 429 de cota do dia para todos os modelos: a
+    // geração falha rápido (cada modelo cai em semCota e não há 2ª
+    // rodada), mas 'preparando'/'escrevendo'/'erro' já passaram pelo
+    // progresso() antes do retorno — é o que o teste prova.
+    globalThis.fetch = (async () =>
+      new Response(JSON.stringify({ error: { message: 'Quota exceeded for quota metric PerDay' } }), { status: 429 })) as typeof fetch;
+    const linhas: unknown[] = [];
+    const orig = console.log;
+    console.log = (...a: unknown[]) => { linhas.push(...a); };
+    try {
+      const r = await lp('uid-teste', {
+        briefing: 'Padaria Pão Dourado em Goiânia. Vendo pão francês e bolo caseiro a partir de R$ 12 para famílias do bairro. Diferencial: forno a lenha.',
+        whatsapp: '(62) 99999-1234',
+        tom: 'Direto e simples',
+        estilo: 'apple',
+      }, 0, null);
+      expect(r).toBeNull();
+    } finally {
+      console.log = orig;
+      globalThis.fetch = fetchOriginal;
+    }
+    const etapas = linhas
+      .map((l) => { try { return JSON.parse(String(l)); } catch { return null; } })
+      .filter((o): o is Record<string, unknown> => Boolean(o) && o.evento === 'lp_etapa');
+    expect(etapas.map((o) => o.etapa)).toEqual(['preparando', 'escrevendo', 'erro']);
+    for (const o of etapas) {
+      expect(o.progresso_id).toBeNull();
+      expect(typeof o.ms_desde_inicio).toBe('number');
+      expect(o.ms_desde_inicio as number).toBeGreaterThanOrEqual(0);
+    }
+    expect(etapas[1].ms_desde_inicio as number).toBeGreaterThanOrEqual(etapas[0].ms_desde_inicio as number);
+    expect(etapas[2].ms_desde_inicio as number).toBeGreaterThanOrEqual(etapas[1].ms_desde_inicio as number);
   });
 });
