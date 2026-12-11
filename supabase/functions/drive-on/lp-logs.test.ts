@@ -4,13 +4,27 @@
 // para importar as funções puras, nada aqui chama a geração de verdade.
 import { describe, expect, it, mock } from 'bun:test';
 
+// Estado do mock do Supabase, controlado pelos testes de registrar():
+// `ultimoInsert` guarda o objeto do último insert; `falharInsert` faz o
+// insert lançar (banco fora) para provar que registrar() nunca lança.
+let ultimoInsert: Record<string, unknown> | null = null;
+let falharInsert = false;
+
 mock.module('npm:@supabase/supabase-js@2', () => ({
   createClient: () => ({ from: () => eloDb(), rpc: async () => ({ data: null, error: null }) }),
 }));
-function eloDb(): Record<string, unknown> {
-  const p = Promise.resolve({ data: null, error: null });
+type EloEstado = { inseriu?: unknown };
+function eloDb(est: EloEstado = {}): Record<string, unknown> {
+  // A cadeia que passou por insert resolve .single() com { id: 42 } (o id
+  // que o banco devolveria); as demais cadeias resolvem { data: null }.
+  const p = Promise.resolve(est.inseriu ? { data: { id: 42 }, error: null } : { data: null, error: null });
   const o: Record<string, unknown> = {};
-  for (const m of ['select', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'order', 'limit', 'single', 'maybeSingle', 'upsert', 'insert', 'delete', 'update']) o[m] = () => eloDb();
+  for (const m of ['select', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'order', 'limit', 'single', 'maybeSingle', 'upsert', 'delete', 'update']) o[m] = () => eloDb(est);
+  o.insert = (obj: unknown) => {
+    if (falharInsert) throw new Error('banco fora');
+    ultimoInsert = obj as Record<string, unknown>;
+    return eloDb({ ...est, inseriu: obj });
+  };
   o.then = p.then.bind(p);
   o.catch = p.catch.bind(p);
   return o;
@@ -29,7 +43,12 @@ function eloDb(): Record<string, unknown> {
   readTextFile: (p: unknown) => Promise.resolve(String(p).endsWith('lp-livre.md') ? '# base lp-livre' : 'r'.repeat(2000)),
 };
 
-const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp, receitaEstilo } = await import('./index.ts');
+// O `?logs` força uma instância própria do index.ts neste arquivo: o
+// Bun compartilha o cache de módulos entre os arquivos de teste e o mock
+// do Supabase do primeiro arquivo carregado venceria (mesmo padrão de
+// lp-fase4.test.ts, que usa `?fase4`). Sem ele, registrar() aqui usaria o
+// mock genérico de outro arquivo e nunca devolveria o id.
+const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp, receitaEstilo, registrar } = await import('./index.ts?logs');
 
 describe('função central de log (F9)', () => {
   it('linhaLogLP põe evento e ts primeiro e serializa em 1 linha', () => {
@@ -146,5 +165,51 @@ describe('receita do estilo carregada ou não (F2)', () => {
     expect(r.chars).toBeGreaterThan(1000);
     const ausente = await receitaEstilo('estilo-que-nao-existe');
     expect(ausente).toEqual({ texto: '', arquivo: null, achou: false, chars: 0 });
+  });
+});
+
+describe('registrar() devolve id e grava estilo, fotos_por, progresso_id (F1/F5/F8)', () => {
+  // `g` falso no formato de gerar(): só os campos que registrar() lê.
+  const gFalso = () => ({
+    valor: { titulo: 'x' }, modelo: 'gemini-3.5-flash-lite',
+    uso: { promptTokenCount: 100, candidatesTokenCount: 50, thoughtsTokenCount: 0, cachedContentTokenCount: 10 },
+    tentativas: [{ modelo: 'gemini-3.5-flash-lite', ok: true, ms: 100 }], ms: 123,
+  });
+  const uuid = '11111111-2222-3333-4444-555555555555';
+
+  it('registrar grava estilo, fotos_por e progresso_id e devolve o id', async () => {
+    ultimoInsert = null;
+    const id = await registrar('uid-teste', 'lp', gFalso(), 2, { estilo: 'apple', fotosPor: 'embedding', progressoId: uuid });
+    expect(id).toBe(42);
+    expect(ultimoInsert?.tipo).toBe('lp');
+    expect(ultimoInsert?.imagens).toBe(2);
+    expect(ultimoInsert?.estilo).toBe('apple');
+    expect(ultimoInsert?.fotos_por).toBe('embedding');
+    expect(ultimoInsert?.progresso_id).toBe(uuid);
+  });
+
+  it('registrar com o banco fora devolve null e não lança (Review Focus 2)', async () => {
+    falharInsert = true;
+    try {
+      await expect(registrar('uid-teste', 'lp', gFalso(), 0, { estilo: 'apple', fotosPor: 'relevancia', progressoId: uuid })).resolves.toBeNull();
+    } finally { falharInsert = false; }
+  });
+
+  it('registrar sem progresso_id grava progresso_id null (Review Focus 4)', async () => {
+    ultimoInsert = null;
+    const id = await registrar('uid-teste', 'lp', gFalso(), 0, { estilo: 'apple', fotosPor: 'relevancia' });
+    expect(id).toBe(42);
+    expect(ultimoInsert?.progresso_id).toBeNull();
+    expect(ultimoInsert?.estilo).toBe('apple');
+    expect(ultimoInsert?.fotos_por).toBe('relevancia');
+  });
+
+  it('registrar sem extra grava as 3 colunas novas como null (outros tipos continuam iguais)', async () => {
+    ultimoInsert = null;
+    const id = await registrar('uid-teste', 'chat', gFalso());
+    expect(id).toBe(42);
+    expect(ultimoInsert?.estilo).toBeNull();
+    expect(ultimoInsert?.fotos_por).toBeNull();
+    expect(ultimoInsert?.progresso_id).toBeNull();
   });
 });

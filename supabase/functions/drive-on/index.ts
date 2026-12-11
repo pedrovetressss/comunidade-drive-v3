@@ -212,12 +212,25 @@ function custo(modelo: string | null, u: Uso) {
   const saida = (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0);
   return (entrada * pi + cache * pc + saida * po) / 1e6;
 }
-async function registrar(uid: string, tipo: string, g: Awaited<ReturnType<typeof gerar>>, imagens = 0) {
-  await sb.from('ia_chamadas_v3').insert({
-    user_id: uid, tipo, modelo: g.modelo, tentativas: g.tentativas, ok: Boolean(g.valor), ms: g.ms, imagens,
-    tokens_in: g.uso.promptTokenCount ?? null, tokens_out: (g.uso.candidatesTokenCount || 0) + (g.uso.thoughtsTokenCount || 0),
-    tokens_cache: g.uso.cachedContentTokenCount ?? 0, custo_usd: custo(g.modelo, g.uso),
-  });
+// Grava a chamada em ia_chamadas_v3 e devolve o id da linha (ou null em
+// qualquer erro). O registro nunca quebra a geração: qualquer erro aqui é
+// engolido, mesmo padrão de registrarProgressoLP. As colunas novas da
+// Task 1 (estilo, fotos_por, progresso_id — F1/F5/F8) só chegam via
+// `extra`, que só os call sites de LP passam; nos outros tipos ficam null.
+// Atenção: as colunas novas ainda não existem no banco ao vivo (a
+// migration da Task 1 só é aplicada na Task 12); até lá, o insert com elas
+// falha e registrar() devolve null sem quebrar a geração.
+export async function registrar(uid: string, tipo: string, g: Awaited<ReturnType<typeof gerar>>, imagens = 0, extra?: { estilo?: string; fotosPor?: 'embedding' | 'relevancia'; progressoId?: string | null }): Promise<number | null> {
+  try {
+    const { data, error } = await sb.from('ia_chamadas_v3').insert({
+      user_id: uid, tipo, modelo: g.modelo, tentativas: g.tentativas, ok: Boolean(g.valor), ms: g.ms, imagens,
+      tokens_in: g.uso.promptTokenCount ?? null, tokens_out: (g.uso.candidatesTokenCount || 0) + (g.uso.thoughtsTokenCount || 0),
+      tokens_cache: g.uso.cachedContentTokenCount ?? 0, custo_usd: custo(g.modelo, g.uso),
+      estilo: extra?.estilo ?? null, fotos_por: extra?.fotosPor ?? null, progresso_id: extra?.progressoId ?? null,
+    }).select('id').single();
+    if (error || !data) return null;
+    return (data as { id: number }).id ?? null;
+  } catch { /* registro nunca quebra a geração */ return null; }
 }
 
 // ---------- Progresso da geração de LP (Fase 4, item 12) ----------
@@ -1353,7 +1366,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   };
   await progresso('escrevendo');
   const g = await gerar('lp', corpo, (t) => validarLP(t, { link, contato, fotosUsuario: fotosUsuario.length }), falhar, anon);
-  if (!g.valor) { await progresso('erro'); await registrar(uid, 'lp', g); return null; }
+  if (!g.valor) { await progresso('erro'); await registrar(uid, 'lp', g, 0, { estilo, fotosPor: 'relevancia', progressoId }); return null; }
   // A IA respondeu: agora sim esperar a mídia do banco (que já vinha
   // baixando em paralelo) e conferir a mídia do efeito com o briefing
   // resolvido — upload ou banco, tanto faz a partir daqui.
@@ -1481,7 +1494,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((n) => n.replace(/\./g, '').split(',')[0]));
   html = html.split(/(<style[\s\S]*?<\/style>)/i).map((parte, i) => (i % 2 ? parte : parte.replace(/>([^<]+)</g, (_, t) => `>${semInvencao(t, numeros)}<`))).join('');
   const ok = fotos.filter(Boolean);
-  await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length);
+  await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length, { estilo, fotosPor, progressoId });
   await progresso('pronto');
   return { titulo: limpo(d.titulo, 80) || b.negocio, estilo: configEstilo.nome, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
 }
