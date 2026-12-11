@@ -1,9 +1,9 @@
 // Tela de vitória da missão (parte 3.3, planta 1.3 prêmios): o resultado que a pessoa fez (o print ou o link dela)
 // e um card para compartilhar, gerado no navegador. Nada é enviado ao servidor.
-import { esc, ic, modal, primeiroNome } from '../ui.js?v=202612110725';
-import * as C from '../conta.js?v=202612110725';
-import * as D from '../dados.js?v=202612110725';
-import { cssDaTela } from '../ui.js?v=202612110725';
+import { esc, ic, modal, primeiroNome } from '../ui.js?v=202612110733';
+import * as C from '../conta.js?v=202612110733';
+import * as D from '../dados.js?v=202612110733';
+import { cssDaTela } from '../ui.js?v=202612110733';
 await cssDaTela(import.meta.url);
 
 const COR = { fundo: '#1b0039', card: '#26004F', sol: '#dfff3f', lilas: '#C9A8FF', branco: '#ffffff' };

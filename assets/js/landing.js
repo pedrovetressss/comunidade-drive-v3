@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612110725';
-import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612110725';
-import { sb } from './supabase.js?v=202612110725';
-import * as D from './dados.js?v=202612110725';
+import { MARCA } from './marca.js?v=202612110733';
+import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612110733';
+import { sb } from './supabase.js?v=202612110733';
+import * as D from './dados.js?v=202612110733';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -120,7 +120,7 @@ const ESTILOS_LP = [
 ];
 const GER = {
   pagina: { acao: 'lp', nome: 'página', titulo: 'Monte sua página de vendas',
-    sub: 'Conte do seu negócio e receba a página pronta, com fotos, botão de WhatsApp e o passo a passo para pôr no ar.',
+    sub: 'Conte do seu negócio e receba a página pronta, com fotos e botão de contato.',
     esperando: 'Escrevendo os textos, montando a página e buscando as fotos… Pode levar até 3 minutos.',
     botao: 'Criar minha página' },
   carrossel: { acao: 'carrossel', nome: 'carrossel', titulo: 'Crie seu carrossel com IA',
@@ -312,7 +312,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612110725');
+          const MO = await import('./motion.js?v=202612110733');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch { /* sem a prévia animada, o cartão e a oferta continuam */ }

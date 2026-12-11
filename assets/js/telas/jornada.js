@@ -1,10 +1,10 @@
 // Jornada: a lista, a página da jornada (com as ilhas) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612110725';
-import * as C from '../conta.js?v=202612110725';
-import * as D from '../dados.js?v=202612110725';
-import * as F from './forbia.js?v=202612110725';
-import { cssDaTela } from '../ui.js?v=202612110725';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612110733';
+import * as C from '../conta.js?v=202612110733';
+import * as D from '../dados.js?v=202612110733';
+import * as F from './forbia.js?v=202612110733';
+import { cssDaTela } from '../ui.js?v=202612110733';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -70,7 +70,7 @@ export async function lista() {
   const faixaZero = zero && destaque !== zero && feitasDe(zero) < totalDe(zero) ? `<a class="card faixa-zero" href="#/jornada/claude-do-zero">${ic('footprints', 'g')}
       <span><b>Nunca usou IA? Comece pelo ${esc(zero.titulo)}</b><small>${totalDe(zero)} missões.</small></span>${ic('chevron-right')}</a>` : '';
   const fe = eng && feitasDe(eng);
-  const temporada = await (await import('./temporada.js?v=202612110725')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612110733')).blocoTemporada();
   return {
     titulo: 'Jornada',
     html: `<header class="cab"><h1>Jornada</h1><p>Cada missão termina com o resultado pronto.</p></header>
@@ -109,7 +109,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612110725').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612110733').then((m) => m.mostrarBau(b.dataset.bau));
 });
 export function desenhoIlhas(j) {
   const N = j.ilhas.length;
