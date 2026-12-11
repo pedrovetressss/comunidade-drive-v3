@@ -66,6 +66,29 @@ const CORS = {
 };
 const json = (status: number, obj: unknown) => new Response(JSON.stringify(obj), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 
+// ---------- Log de aplicação da LP (F9) ----------
+// Canal único de log estruturado: 1 linha JSON por evento, só metadados —
+// nunca o texto do briefing nem base64 de foto (a foto fica no Supabase do
+// usuário, não no log). Funções puras, sem Supabase e sem rede; o deploy
+// envia só index.ts, então tudo novo vive aqui.
+export const LIMITE_TEXTO_LOG = 200000; // teto de caracteres de texto guardado em log/tabela
+export function linhaLogLP(evento: string, campos: Record<string, unknown>): string {
+  return JSON.stringify({ evento, ts: new Date().toISOString(), ...campos });
+}
+export function logLP(evento: string, campos: Record<string, unknown>): void {
+  try { console.log(linhaLogLP(evento, campos)); } catch { /* log nunca quebra a geração */ }
+}
+export function logErroLP(fase: string, campos: Record<string, unknown>): void {
+  try { console.error(linhaLogLP('lp_erro', { nivel: 'erro', fase, ...campos })); } catch { /* log nunca quebra a geração */ }
+}
+export async function sha256Hex(s: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+export function cortarTextoLog(s: string): string {
+  return s.length <= LIMITE_TEXTO_LOG ? s : s.slice(0, LIMITE_TEXTO_LOG) + `...[cortado em ${LIMITE_TEXTO_LOG}]`;
+}
+
 const textos: Record<string, string> = {};
 async function texto(nome: string) {
   if (!textos[nome]) textos[nome] = await Deno.readTextFile(new URL(`./${nome}`, import.meta.url));
@@ -74,7 +97,7 @@ async function texto(nome: string) {
 
 // ---------- Gemini: 1 chamada em streaming (o 1º pedaço é o "resultado" que a janela espera) ----------
 type Uso = { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number; cachedContentTokenCount?: number };
-type Tentativa = { modelo: string; ok: boolean; ms: number; pb?: number; erro?: string };
+type Tentativa = { modelo: string; ok: boolean; ms: number; pb?: number; erro?: string; status_http?: number; erro_detalhe?: string };
 
 async function chamarModelo(modelo: string, corpo: unknown, esperaPrimeiro: number, prazo: number, falhar: boolean, marca: { pb?: number }) {
   if (falhar) throw new Error('falha forçada (teste do fallback)');
@@ -88,11 +111,23 @@ async function chamarModelo(modelo: string, corpo: unknown, esperaPrimeiro: numb
       method: 'POST', signal: ctrl.signal,
       headers: { 'x-goog-api-key': GEMINI, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo),
     });
-    if (!r.ok || !r.body) {
-      // 429 da cota do DIA (nível grátis: "PerDay") não volta em segundos; o de minuto e o 503 voltam (Ajuste de 08/12)
-      const corpoErro = r.status === 429 ? await r.text().catch(() => '') : '';
-      throw new Error(/PerDay/i.test(corpoErro) ? 'HTTP 429 cota do dia' : `HTTP ${r.status}`);
+    if (!r.ok) {
+      // F11: o corpo do erro passa a ser lido para qualquer HTTP, não só
+      // 429 — até 200 caracteres, sem lançar se a leitura falhar. O
+      // regex PerDay só decide o texto de `erro` quando o status é 429
+      // (fix revisão Task 10, I1: um 503 com PerDay no corpo não pode
+      // virar 'HTTP 429 cota do dia'); o corpo só vira `erro_detalhe`
+      // (é o corpo da resposta de erro do provedor, nunca o prompt
+      // enviado, e não tem base64 de foto).
+      const corpoErro = await r.text().catch(() => '');
+      const erroHttp = new Error(r.status === 429 && /PerDay/i.test(corpoErro) ? 'HTTP 429 cota do dia' : `HTTP ${r.status}`) as Error & { status_http?: number; erro_detalhe?: string };
+      erroHttp.status_http = r.status;
+      // Fix revisão Task 10, M1: corpo vazio (ou leitura falhada) não
+      // ganha o campo — "sem trecho" é campo ausente, não string vazia.
+      if (corpoErro) erroHttp.erro_detalhe = corpoErro.slice(0, 200);
+      throw erroHttp;
     }
+    if (!r.body) throw new Error(`HTTP ${r.status}`);
     const leitor = r.body.pipeThrough(new TextDecoderStream()).getReader();
     let buf = '', saida = '', uso: Uso = {}, fim = '';
     for (;;) {
@@ -116,7 +151,19 @@ async function chamarModelo(modelo: string, corpo: unknown, esperaPrimeiro: numb
     if (fim && fim !== 'STOP') throw new Error(`cortado: ${fim}`);
     return { texto: saida, uso };
   } catch (e) {
-    throw new Error(ctrl.signal.aborted ? `abortado: ${ctrl.signal.reason}` : String((e as Error)?.message || e));
+    const erro = new Error(ctrl.signal.aborted ? `abortado: ${ctrl.signal.reason}` : String((e as Error)?.message || e)) as Error & { status_http?: number; erro_detalhe?: string };
+    // F11: o catch reembrulha o erro — sem copiar, o status_http e o
+    // erro_detalhe anexados acima se perderiam antes de chegar a gerar().
+    const origem = e as { status_http?: number; erro_detalhe?: string };
+    // Fix revisão Task 10, M2: se o aborto disparou durante a leitura
+    // do corpo, a mensagem final é a de aborto — os campos do HTTP
+    // (status/detalhe) não valem para ela e não são copiados.
+    // M1: erro_detalhe vazio também não é copiado.
+    if (!ctrl.signal.aborted) {
+      if (typeof origem?.status_http === 'number') erro.status_http = origem.status_http;
+      if (origem?.erro_detalhe) erro.erro_detalhe = origem.erro_detalhe;
+    }
+    throw erro;
   } finally { clearTimeout(t1); clearTimeout(t2); }
 }
 
@@ -140,7 +187,10 @@ function fila(ordem: string[]) {
 const INSISTIR_MS: Record<string, number> = { chat: 25000, lp: 60000, posts: 60000, motion: 60000, carrossel: 60000 };
 const PAUSAS_MS = [1500, 3000, 5000, 5000, 5000, 5000];
 const DESCANSO_DIA_MS = 30 * 60000;
-async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unknown, falharN = 0, anon = false) {
+export async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unknown, falharN = 0, anon = false): Promise<
+  | { valor: unknown; modelo: string; uso: Uso; tentativas: Tentativa[]; ms: number; cru: string }
+  | { valor: null; modelo: null; uso: Uso; tentativas: Tentativa[]; ms: number }
+> {
   const inicio = Date.now(), prazo = inicio + PRAZO_TOTAL_MS, teto = inicio + (INSISTIR_MS[tipo] || 25000);
   const tentativas: Tentativa[] = [];
   // Anônimo: só os leves (ORDEM_ANON). Logado: a ordem do tipo, como antes.
@@ -169,10 +219,20 @@ async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unkno
         }
         tentativas.push({ modelo, ok: true, ms: Date.now() - t0, pb: marca.pb });
         descanso.delete(modelo); // respondeu: volta para o lugar dele na fila
-        return { valor, modelo, uso: r.uso, tentativas, ms: Date.now() - inicio };
+        // F4: `cru` é o texto da IA antes de validar() — é ele que vai para
+        // ia_prompt_resposta_v3, não o valor validado.
+        return { valor, modelo, uso: r.uso, tentativas, ms: Date.now() - inicio, cru: r.texto };
       } catch (e) {
         const erro = String((e as Error).message).slice(0, 160);
-        tentativas.push({ modelo, ok: false, ms: Date.now() - t0, pb: marca.pb, erro: rodada ? `r${rodada + 1}: ${erro}` : erro });
+        // F11: copia o HTTP e o trecho do corpo do erro do provedor para
+        // a tentativa; o texto de `erro` e o corte de 160 não mudam.
+        const tentativa: Tentativa = { modelo, ok: false, ms: Date.now() - t0, pb: marca.pb, erro: rodada ? `r${rodada + 1}: ${erro}` : erro };
+        const origem = e as { status_http?: number; erro_detalhe?: string };
+        if (typeof origem?.status_http === 'number') tentativa.status_http = origem.status_http;
+        // Fix revisão Task 10, M1: erro_detalhe vazio não é copiado —
+        // "sem trecho" é campo ausente, não string vazia.
+        if (origem?.erro_detalhe) tentativa.erro_detalhe = origem.erro_detalhe;
+        tentativas.push(tentativa);
         if (/cota do dia/.test(erro)) { semCota.add(modelo); descanso.set(modelo, Date.now() + DESCANSO_DIA_MS); }
         else if (/HTTP 429|HTTP 503|UNAVAILABLE|RESOURCE_EXHAUSTED|sem resposta/.test(erro)) descanso.set(modelo, Date.now() + DESCANSO_MS);
       }
@@ -189,12 +249,84 @@ function custo(modelo: string | null, u: Uso) {
   const saida = (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0);
   return (entrada * pi + cache * pc + saida * po) / 1e6;
 }
-async function registrar(uid: string, tipo: string, g: Awaited<ReturnType<typeof gerar>>, imagens = 0) {
-  await sb.from('ia_chamadas_v3').insert({
-    user_id: uid, tipo, modelo: g.modelo, tentativas: g.tentativas, ok: Boolean(g.valor), ms: g.ms, imagens,
-    tokens_in: g.uso.promptTokenCount ?? null, tokens_out: (g.uso.candidatesTokenCount || 0) + (g.uso.thoughtsTokenCount || 0),
-    tokens_cache: g.uso.cachedContentTokenCount ?? 0, custo_usd: custo(g.modelo, g.uso),
-  });
+// Grava a chamada em ia_chamadas_v3 e devolve o id da linha (ou null em
+// qualquer erro). O registro nunca quebra a geração: qualquer erro aqui é
+// engolido, mesmo padrão de registrarProgressoLP. As colunas novas da
+// Task 1 (estilo, fotos_por, progresso_id — F1/F5/F8) só chegam via
+// `extra`, que só os call sites de LP passam; nos outros tipos ficam null.
+// Atenção: as colunas novas ainda não existem no banco ao vivo (a
+// migration da Task 1 só é aplicada na Task 12); até lá, o insert com elas
+// falha e registrar() devolve null sem quebrar a geração.
+export async function registrar(uid: string, tipo: string, g: Awaited<ReturnType<typeof gerar>>, imagens = 0, extra?: { estilo?: string; fotosPor?: 'embedding' | 'relevancia'; progressoId?: string | null }): Promise<number | null> {
+  try {
+    const { data, error } = await sb.from('ia_chamadas_v3').insert({
+      user_id: uid, tipo, modelo: g.modelo, tentativas: g.tentativas, ok: Boolean(g.valor), ms: g.ms, imagens,
+      tokens_in: g.uso.promptTokenCount ?? null, tokens_out: (g.uso.candidatesTokenCount || 0) + (g.uso.thoughtsTokenCount || 0),
+      tokens_cache: g.uso.cachedContentTokenCount ?? 0, custo_usd: custo(g.modelo, g.uso),
+      estilo: extra?.estilo ?? null, fotos_por: extra?.fotosPor ?? null, progresso_id: extra?.progressoId ?? null,
+    }).select('id').single();
+    if (error || !data) return null;
+    return (data as { id: number }).id ?? null;
+  } catch { /* registro nunca quebra a geração */ return null; }
+}
+
+// ---------- Prompt e resposta crua da LP (F3/F4) ----------
+// textoPromptSemFotos extrai o sistema e o texto do usuário do corpo
+// montado em lp(), trocando cada parte de foto por um marcador — o base64
+// nunca entra em log nem na tabela nova. Aceita `inlineData` (formato do
+// teste) e `inline_data` (formato real de partesComFotos). As fotos são
+// numeradas na ordem em que aparecem (0, 1, 2), como os ids de
+// fotosDoBriefing; X é o tamanho do base64 em caracteres.
+export function textoPromptSemFotos(corpo: unknown): { sistema: string; usuario: string } {
+  const c = (corpo ?? {}) as Record<string, unknown>;
+  const sistema = String((((c.systemInstruction as Record<string, unknown> | undefined)?.parts as { text?: unknown }[] | undefined)?.[0]?.text) ?? '');
+  const contents = Array.isArray(c.contents) ? (c.contents as Record<string, unknown>[]) : [];
+  const usuarioContents = contents.filter((x) => x?.role === 'user');
+  const partes = (usuarioContents.length ? usuarioContents : contents)
+    .flatMap((x) => (Array.isArray(x?.parts) ? (x.parts as unknown[]) : []));
+  let foto = 0;
+  const usuario = partes.map((p) => {
+    const parte = (p ?? {}) as Record<string, unknown>;
+    if (typeof parte.text === 'string') return parte.text;
+    const inline = (parte.inlineData ?? parte.inline_data) as Record<string, unknown> | undefined;
+    const data = typeof inline?.data === 'string' ? inline.data : null;
+    if (data !== null) return `[foto_usuario ${foto++}: base64 omitida, ${data.length} bytes]`;
+    return '';
+  }).filter(Boolean).join('\n');
+  return { sistema, usuario };
+}
+
+// Grava prompt e resposta de uma geração em ia_prompt_resposta_v3 (1 linha
+// por chamada, ligada por chamada_id). Os hashes são calculados AQUI, sobre
+// o texto que vai ser inserido, para hash e texto nunca divergirem
+// (Review Focus 3). O registro nunca quebra a geração: qualquer erro é
+// engolido, mesmo padrão de registrarProgressoLP. Sem chamadaId não há
+// linha a ligar — sai sem inserir e sem lançar.
+// Atenção: a tabela ia_prompt_resposta_v3 ainda não existe no banco ao
+// vivo (a migration da Task 1 só é aplicada na Task 12); até lá, o insert
+// falha e é engolido sem quebrar a geração.
+export async function registrarPromptResposta(chamadaId: number | null, campos: {
+  user_id: string; progressoId?: string | null; estilo?: string;
+  promptTexto: string; promptSistemaChars: number; promptUsuarioChars: number;
+  respostaTexto?: string | null; modelo?: string | null;
+}): Promise<void> {
+  if (!chamadaId) return;
+  try {
+    const promptTexto = campos.promptTexto;
+    const respostaTexto = campos.respostaTexto ?? null;
+    const [promptHash, respostaHash] = await Promise.all([
+      sha256Hex(promptTexto),
+      respostaTexto != null ? sha256Hex(respostaTexto) : Promise.resolve(null as string | null),
+    ]);
+    await sb.from('ia_prompt_resposta_v3').insert({
+      chamada_id: chamadaId, user_id: campos.user_id, progresso_id: campos.progressoId ?? null,
+      estilo: campos.estilo ?? null, prompt_hash: promptHash,
+      prompt_sistema_chars: campos.promptSistemaChars, prompt_usuario_chars: campos.promptUsuarioChars,
+      prompt_texto: promptTexto, resposta_hash: respostaHash,
+      resposta_chars: respostaTexto != null ? respostaTexto.length : 0,
+      resposta_texto: respostaTexto, modelo: campos.modelo ?? null,
+    });
+  } catch { /* registro nunca quebra a geração */ }
 }
 
 // ---------- Progresso da geração de LP (Fase 4, item 12) ----------
@@ -212,10 +344,17 @@ export type EtapaProgressoLP = typeof ETAPAS_PROGRESSO_LP[number];
 export function progressoIdValido(v: unknown): v is string {
   return typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 }
-async function registrarProgressoLP(uid: string, id: string | null, etapa: EtapaProgressoLP): Promise<void> {
+export async function registrarProgressoLP(uid: string, id: string | null, etapa: EtapaProgressoLP, erro?: string): Promise<void> {
   if (!id || !progressoIdValido(id)) return;
   try {
-    await sb.from('ia_progresso_v3').upsert({ id, user_id: uid, etapa }, { onConflict: 'id' });
+    // A coluna `erro` é criada pela migration final-aj5 (Task 1) e só é
+    // aplicada no banco ao vivo na Task 12: até lá o upsert com `erro`
+    // falha e é engolido aqui, sem quebrar a geração — mesmo padrão das
+    // Tasks 5 e 6 (coluna inexistente). O console.error do handler já
+    // registra o motivo desde agora.
+    const obj: Record<string, unknown> = { id, user_id: uid, etapa };
+    if (etapa === 'erro' && erro) obj.erro = erro.slice(0, 200);
+    await sb.from('ia_progresso_v3').upsert(obj, { onConflict: 'id' });
     if (etapa === 'pronto' || etapa === 'erro') {
       // Limpeza: no fim da geração, apaga os registros deste usuário com mais
       // de 1 dia, para a tabela não crescer sem fim. Só o registro atual fica.
@@ -415,56 +554,70 @@ function textoCandidata(it: Record<string, unknown>): string {
   return partes.join(' ').slice(0, 500);
 }
 // Igual à busca do buscarFoto, mas devolve a lista em ordem de relevância,
-// sem embaralhar, para o embedding escolher por sentido.
-export async function buscarCandidatas(termo: string, deitada: boolean, usados: Set<number>): Promise<CandidataFoto[]> {
+// sem embaralhar, para o embedding escolher por sentido. `info` (F10) é
+// opcional e só coleta o motivo da falha: 'ok' | 'http_<status>' |
+// 'sem_dados' | 'rede' — nunca muda a lista devolvida.
+export async function buscarCandidatas(termo: string, deitada: boolean, usados: Set<number>, info?: { motivo?: string; ms?: number; status?: number | null }): Promise<CandidataFoto[]> {
+  const inicio = Date.now();
+  const fim = (lista: CandidataFoto[], motivo: string, status: number | null) => {
+    if (info) { info.motivo = motivo; info.status = status; info.ms = Date.now() - inicio; }
+    return lista;
+  };
   try {
     const q = new URLSearchParams({ term: termo, limit: '12', order: 'relevance', 'filters[content_type][photo]': '1', 'filters[license][freemium]': '1' });
     if (deitada) q.set('filters[orientation][landscape]', '1');
     const r = await fetch(`https://api.magnific.com/v1/resources?${q}`, { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } });
-    if (!r.ok) return [];
+    if (!r.ok) return fim([], `http_${r.status}`, r.status);
     const d = await r.json().catch(() => null);
-    if (!d || !Array.isArray(d.data)) return [];
-    return (d.data as Record<string, unknown>[]).filter((it) => {
+    if (!d || !Array.isArray(d.data)) return fim([], 'sem_dados', r.status);
+    return fim((d.data as Record<string, unknown>[]).filter((it) => {
       const u = (it?.image as Record<string, unknown> | undefined)?.source as Record<string, unknown> | undefined;
       return typeof u?.url === 'string' && u.url && !usados.has(it.id as number);
     }).map((it) => {
       const u = ((it.image as Record<string, unknown>).source as Record<string, unknown>).url as string;
       return { id: it.id as number, caminho: new URL(u).pathname, titulo: String(it.title || ''), texto: textoCandidata(it) };
-    });
+    }), 'ok', r.status);
   } catch {
-    return [];
+    return fim([], 'rede', null);
   }
 }
 // Uma só chamada em lote para transformar textos em vetores. Em qualquer
-// falha devolve null e nunca lança erro — a geração continua por relevância.
-export async function embedsEmLote(textos: string[]): Promise<number[][] | null> {
+// falha devolve { vetores: null, motivo, ms } e nunca lança erro — a
+// geração continua por relevância. `motivo` diz por que falhou, para o
+// log da geração (F5): 'sem_chave' | 'sem_textos' | 'http_<status>' |
+// 'resposta_invalida' | 'timeout_10s' | 'rede'. `ms` é o tempo da chamada.
+export async function embedsEmLote(textos: string[]): Promise<{ vetores: number[][] | null; motivo: string | null; ms: number }> {
+  const inicio = Date.now();
+  const fim = (vetores: number[][] | null, motivo: string | null) => ({ vetores, motivo, ms: Date.now() - inicio });
+  if (!GEMINI) return fim(null, 'sem_chave');
+  if (!textos.length) return fim(null, 'sem_textos');
+  const controle = new AbortController();
+  const tempo = setTimeout(() => controle.abort(), 10000);
   try {
-    if (!GEMINI || !textos.length) return null;
-    const controle = new AbortController();
-    const tempo = setTimeout(() => controle.abort(), 10000);
-    try {
-      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:batchEmbedContents', {
-        method: 'POST',
-        headers: { 'x-goog-api-key': GEMINI, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ requests: textos.map((text) => ({ model: 'models/text-embedding-004', content: { parts: [{ text }] } })) }),
-        signal: controle.signal,
-      });
-      if (!r.ok) return null;
-      const d = await r.json().catch(() => null);
-      const vetores = d?.embeddings;
-      if (!Array.isArray(vetores) || vetores.length !== textos.length) return null;
-      const saida: number[][] = [];
-      for (const e of vetores) {
-        const v = (e as Record<string, unknown>)?.values;
-        if (!Array.isArray(v) || !v.every((n) => typeof n === 'number')) return null;
-        saida.push(v as number[]);
-      }
-      return saida;
-    } finally {
-      clearTimeout(tempo);
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:batchEmbedContents', {
+      method: 'POST',
+      headers: { 'x-goog-api-key': GEMINI, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ requests: textos.map((text) => ({ model: 'models/text-embedding-004', content: { parts: [{ text }] } })) }),
+      signal: controle.signal,
+    });
+    if (!r.ok) return fim(null, `http_${r.status}`);
+    const d = await r.json().catch(() => null);
+    const vetores = d?.embeddings;
+    if (!Array.isArray(vetores) || vetores.length !== textos.length) return fim(null, 'resposta_invalida');
+    const saida: number[][] = [];
+    for (const e of vetores) {
+      const v = (e as Record<string, unknown>)?.values;
+      if (!Array.isArray(v) || !v.every((n) => typeof n === 'number')) return fim(null, 'resposta_invalida');
+      saida.push(v as number[]);
     }
+    return fim(saida, null);
   } catch {
-    return null;
+    // O abort do timer de 10 s rejeita o fetch: distinguir do erro de rede
+    // pelo sinal abortado (o fetch pode lançar AbortError por outros
+    // motivos, mas aqui só o nosso timer aborta o sinal).
+    return fim(null, controle.signal.aborted ? 'timeout_10s' : 'rede');
+  } finally {
+    clearTimeout(tempo);
   }
 }
 export function cosseno(a: number[], b: number[]): number {
@@ -501,11 +654,18 @@ export function escolherFotosPorSentido(
     return melhor;
   });
 }
-async function linkSemMarca(id: number) {
+// Link de download sem marca d'água da foto do banco. `info` (F10) é
+// opcional e só coleta o motivo do null: 'ok' | 'http_<status>' |
+// 'sem_url' | 'rede' — nunca muda o valor devolvido. Exportada só para
+// teste, como buscarCandidatas/receitaEstilo/embedsEmLote.
+export async function linkSemMarca(id: number, info?: { motivo?: string; status?: number | null }) {
   const r = await fetch(`https://api.magnific.com/v1/resources/${id}/download?image_size=medium`, { headers: { 'x-magnific-api-key': MAGNIFIC } }).catch(() => null);
-  if (!r?.ok) return null;
+  if (!r) { if (info) { info.motivo = 'rede'; info.status = null; } return null; }
+  if (!r.ok) { if (info) { info.motivo = `http_${r.status}`; info.status = r.status; } return null; }
   const d = await r.json().catch(() => null);
-  return (d?.data?.url as string | undefined) || null;
+  const url = (d?.data?.url as string | undefined) || null;
+  if (info) { info.motivo = url ? 'ok' : 'sem_url'; info.status = r.status; }
+  return url;
 }
 async function buscarVideo(termo: string) {
   const q = new URLSearchParams({ term: termo, page: '1', order: 'relevance' });
@@ -832,10 +992,13 @@ const RECEITAS_LP: Record<string, string> = {
   'scroll-film': 'lp-scroll-film.md',
   'laptop-zoom': 'lp-laptop-zoom.md',
 };
-async function receitaEstilo(estilo: string): Promise<string> {
-  const arquivo = RECEITAS_LP[estilo];
-  if (!arquivo) return '';
-  try { return await texto(arquivo); } catch { return ''; }
+export async function receitaEstilo(estilo: string): Promise<{ texto: string; arquivo: string | null; achou: boolean; chars: number }> {
+  const arquivo = RECEITAS_LP[estilo] ?? null;
+  if (!arquivo) return { texto: '', arquivo: null, achou: false, chars: 0 };
+  try {
+    const textoReceita = await texto(arquivo);
+    return { texto: textoReceita, arquivo, achou: true, chars: textoReceita.length };
+  } catch { return { texto: '', arquivo, achou: false, chars: 0 }; }
 }
 function idsPacoteBanco(valor: unknown, campos: string[]) {
   if (valor == null) return null;
@@ -1241,7 +1404,19 @@ ${scriptCompleto}
 </body></html>`;
 }
 export async function lp(uid: string, briefing: Record<string, unknown>, falhar: number, progressoId: string | null = null, anon = false) {
-  const progresso = (etapa: EtapaProgressoLP) => registrarProgressoLP(uid, progressoId, etapa);
+  const t0LP = Date.now();
+  const etapasMs: Record<string, number> = {};
+  // F9 (Task 11, ruling M1 da Task 3): 'validando' é emitido pelo handler,
+  // antes de lp() — lp() nunca vê esse instante. Semeia-se 0: t0LP é
+  // criado na entrada de lp(), imediatamente após o validando do handler
+  // (só a leitura do briefing acontece entre os dois), então 0 é o valor
+  // honesto de "início da geração" — e o importante é a chave existir.
+  etapasMs['validando'] = 0;
+  const progresso = (etapa: EtapaProgressoLP) => {
+    etapasMs[etapa] = Date.now() - t0LP;
+    logLP('lp_etapa', { progresso_id: progressoId, etapa, ms_desde_inicio: etapasMs[etapa] });
+    return registrarProgressoLP(uid, progressoId, etapa);
+  };
   await progresso('preparando');
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
   const moderno = typeof briefing?.briefing === 'string';
@@ -1283,13 +1458,30 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   // depois do retorno seria uma rejeição não tratada no Deno.
   const midiaBanco = prepararMidiaBancoLP(briefing);
   midiaBanco.catch(() => {});
-  const [sistemaBase, promptHibrido] = await Promise.all([texto('lp-livre.md'), receitaEstilo(estilo)]);
+  const [sistemaBase, receitaInfo] = await Promise.all([texto('lp-livre.md'), receitaEstilo(estilo)]);
+  // F1/F2 — coleta para a linha F9 (Task 11): só metadados, nunca o texto
+  // do briefing nem base64 de foto. `estilo` (após o fallback para
+  // 'apple'), `efeito` e `fotosUsuario.length` já são variáveis locais de
+  // lp().
+  const baseChars = sistemaBase.length;
+  // F5 — coleta para a linha F9 (Task 11): resultado do lote de embedding
+  // (ok/motivo/ms). Valores iniciais para o caminho de falha da IA, onde
+  // o lote nem chega a rodar: ok false, motivo null, ms 0.
+  let embeddingOk = false;
+  let embeddingMotivo: string | null = null;
+  let embeddingMs = 0;
+  // F10 — contadores para a linha F9 (Task 11): falhas silenciosas de
+  // foto do banco. Só coleta; nada aqui muda a LP devolvida.
+  let candidatasTotal = 0;
+  let espacosSemCandidata = 0;
+  let linksNulos = 0;
+  let downloadsFalhados = 0;
   // A IA precisa saber qual é o contato desta página: sem essa linha ela
   // usaria {{WHATSAPP}} mesmo sem WhatsApp no briefing.
   const instrucaoContato = link ? '' : contato
     ? `\n\nContato desta página: ${contato}. Use esse contato em todos os botões de contato (href="${linkDoContato(contato)}") e não use WhatsApp nem {{WHATSAPP}}.`
     : '\n\nEsta página não tem contato: não inclua botão, link ou texto de contato (nada de WhatsApp, e-mail ou telefone).';
-  const sistema = `${sistemaBase}${promptHibrido ? `\n\n## Receita obrigatória deste estilo híbrido\n${promptHibrido}` : ''}${instrucaoContato}`;
+  const sistema = `${sistemaBase}${receitaInfo.texto ? `\n\n## Receita obrigatória deste estilo híbrido\n${receitaInfo.texto}` : ''}${instrucaoContato}`;
   const corpo = {
     systemInstruction: { parts: [{ text: sistema }] },
     contents: [{ role: 'user', parts: partesComFotos(`${briefingTexto({ ...dados, fotos: fotosUsuario.length ? fotosUsuario.map((f) => f.id).join(', ') : 'nenhuma' }, { ...rotulos, fotos: 'Fotos anexadas, com índices para escolha' })}\nEm cada item de imagens, foto_usuario deve ser o índice da foto anexada que combina com aquela seção, ou -1. Não repita uma foto. Gere a página.`, fotosUsuario) }],
@@ -1313,9 +1505,30 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
       },
     },
   };
+  // F3/F4 — prompt guardado sem as fotos, pronto para registrarPromptResposta.
+  // `sistema` já existe como variável local de lp() (a instrução montada
+  // acima), por isso os nomes aqui são sistemaPrompt/usuarioPrompt.
+  const { sistema: sistemaPrompt, usuario: usuarioPrompt } = textoPromptSemFotos(corpo);
+  const promptTexto = cortarTextoLog(`${sistemaPrompt}\n---\n${usuarioPrompt}`);
   await progresso('escrevendo');
   const g = await gerar('lp', corpo, (t) => validarLP(t, { link, contato, fotosUsuario: fotosUsuario.length }), falhar, anon);
-  if (!g.valor) { await progresso('erro'); await registrar(uid, 'lp', g); return null; }
+  if (!g.valor) {
+    await progresso('erro');
+    const chamadaId = await registrar(uid, 'lp', g, 0, { estilo, fotosPor: 'relevancia', progressoId });
+    await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto: null, modelo: g.modelo });
+    // F9 — linha única por geração (falha): depois de registrar(), antes
+    // do return. O lote de embedding nem rodou (defaults false/null/0),
+    // as fotos do banco nem foram buscadas (contadores em 0) e não há
+    // resposta (hash null, 0 chars). O erro é o da última tentativa.
+    // try/catch próprio (Minor 2 da revisão Task 11): os await sha256Hex
+    // dentro do literal são avaliados como parte da expressão, então uma
+    // falha de hash (praticamente inalcançável) não lança de lp() — o log
+    // nunca quebra a geração, nem no sucesso nem no return null.
+    try {
+      logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaInfo.chars, base_chars: baseChars, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: 'relevancia', embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, modelo: null, tentativas: g.tentativas.length, ok: false, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: null, resposta_chars: 0, erro: (g.tentativas[g.tentativas.length - 1]?.erro ?? 'falha na geração').slice(0, 200) });
+    } catch { /* F9: log nunca quebra a geração */ }
+    return null;
+  }
   // A IA respondeu: agora sim esperar a mídia do banco (que já vinha
   // baixando em paralelo) e conferir a mídia do efeito com o briefing
   // resolvido — upload ou banco, tanto faz a partir daqui.
@@ -1349,13 +1562,25 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   const espacos = d.imagens.slice(0, 5);
   const espacosBanco = espacos.map((im, i) => ({ im, i })).filter(({ im }) => !(im.foto_usuario >= 0 && im.foto_usuario < fotosUsuario.length));
   const candidatasPorEspaco = await Promise.all(espacosBanco.map(async ({ im, i }) => {
-    const lista = await buscarCandidatas(im.busca, i === 0, usados);
+    // F10: um `info` novo por chamada; os motivos ficam com o chamador
+    // (aqui só contam: total de candidatas e espaços sem nada nas 2
+    // tentativas) e a lista devolvida é a mesma de antes.
+    const infoBusca: { motivo?: string; ms?: number; status?: number | null } = {};
+    const lista = await buscarCandidatas(im.busca, i === 0, usados, infoBusca);
+    candidatasTotal += lista.length;
     if (lista.length) return lista;
-    return await buscarCandidatas(b.negocio.split(/[,.-]/)[0], true, usados);
+    const infoReserva: { motivo?: string; ms?: number; status?: number | null } = {};
+    const reserva = await buscarCandidatas(b.negocio.split(/[,.-]/)[0], true, usados, infoReserva);
+    candidatasTotal += reserva.length;
+    if (!reserva.length) espacosSemCandidata++;
+    return reserva;
   }));
   const textosEspacos = espacosBanco.map(({ im }) => `${im.busca}. ${im.alt}`);
   const textosCandidatas = candidatasPorEspaco.flatMap((lista, k) => lista.map((c) => c.texto || espacosBanco[k].im.busca));
-  const vetores = await embedsEmLote([...textosEspacos, ...textosCandidatas]);
+  const { vetores, motivo: embeddingMotivoLote, ms: embeddingMsLote } = await embedsEmLote([...textosEspacos, ...textosCandidatas]);
+  embeddingOk = vetores !== null;
+  embeddingMotivo = embeddingMotivoLote;
+  embeddingMs = embeddingMsLote;
   let fotosPor: 'embedding' | 'relevancia' = 'relevancia';
   let escolhidas: (CandidataFoto | null)[] = espacosBanco.map(() => null);
   if (vetores && vetores.length === textosEspacos.length + textosCandidatas.length) {
@@ -1393,13 +1618,16 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     const achou = escolhidaPorEspaco.get(i) ?? null;
     if (!achou) return null;
     // Ajustes 3 · Parte 4: a foto vem do download da API (sem marca d'água), em tamanho médio (~1.200 px), e não da prévia do banco
-    const url = await linkSemMarca(achou.id);
-    if (!url) return null;
+    // F10: url null conta em linksNulos; download com !r.ok ou catch
+    // conta em downloadsFalhados — só coleta, o retorno é o mesmo.
+    const infoLink: { motivo?: string; status?: number | null } = {};
+    const url = await linkSemMarca(achou.id, infoLink);
+    if (!url) { linksNulos++; return null; }
     try {
-      const r = await fetch(url); if (!r.ok) return null;
+      const r = await fetch(url); if (!r.ok) { downloadsFalhados++; return null; }
       const bytes = new Uint8Array(await r.arrayBuffer());
       return { id: im.id, url, arquivo: `imagens/foto-${im.id}.jpg`, b64: b64(bytes), kb: Math.round(bytes.length / 1024) };
-    } catch { return null; }
+    } catch { downloadsFalhados++; return null; }
   }));
   d.html = await htmlPronto;
   const fotos = await fotosProntas;
@@ -1443,8 +1671,26 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((n) => n.replace(/\./g, '').split(',')[0]));
   html = html.split(/(<style[\s\S]*?<\/style>)/i).map((parte, i) => (i % 2 ? parte : parte.replace(/>([^<]+)</g, (_, t) => `>${semInvencao(t, numeros)}<`))).join('');
   const ok = fotos.filter(Boolean);
-  await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length);
+  // F3/F4 — resposta crua cortada, capturada num local para reutilizar
+  // aqui (resposta_chars/resposta_hash da linha F9) sem calcular 2 vezes.
+  // É o texto pós-corte (200.000), como o plano — dívida M-1 da Task 6.
+  const respostaTexto = 'cru' in g ? cortarTextoLog(g.cru) : null;
+  const chamadaId = await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length, { estilo, fotosPor, progressoId });
+  await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto, modelo: g.modelo });
   await progresso('pronto');
+  // F9 — linha única por geração (sucesso): depois de registrar() e
+  // registrarPromptResposta, após progresso('pronto') (para etapas_ms
+  // incluir 'pronto') e antes do return. Os hashes são recalculados com
+  // sha256Hex sobre os mesmos textos já guardados (promptTexto e
+  // respostaTexto) — registrarPromptResposta calcula os dele internamente
+  // e não os devolve; o custo é desprezível e o valor é idêntico.
+  // try/catch próprio (Minor 2 da revisão Task 11): os await sha256Hex
+  // dentro do literal são avaliados como parte da expressão, então uma
+  // falha de hash (praticamente inalcançável) não lança de lp() — o log
+  // nunca quebra a geração, nem no sucesso nem no return null.
+  try {
+    logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaInfo.chars, base_chars: baseChars, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: fotosPor, embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, modelo: g.modelo, tentativas: g.tentativas.length, ok: true, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: respostaTexto != null ? await sha256Hex(respostaTexto) : null, resposta_chars: respostaTexto?.length ?? 0, erro: null });
+  } catch { /* F9: log nunca quebra a geração */ }
   return { titulo: limpo(d.titulo, 80) || b.negocio, estilo: configEstilo.nome, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
 }
 
@@ -1678,7 +1924,7 @@ export async function fotosCarrossel(
   if (!candidatasPorEspaco.some((lista) => lista.length)) return antigo();
   const textosEspacos = espacos.map((e) => e.texto);
   const textosCandidatas = candidatasPorEspaco.flatMap((lista, k) => lista.map((c) => c.texto || espacos[k].busca));
-  const vetores = await embedsEmLote([...textosEspacos, ...textosCandidatas]);
+  const { vetores } = await embedsEmLote([...textosEspacos, ...textosCandidatas]);
   if (!vetores || vetores.length !== textosEspacos.length + textosCandidatas.length) return antigo();
   let pos = textosEspacos.length;
   const porEspaco = candidatasPorEspaco.map((candidatas) => {
@@ -2053,8 +2299,10 @@ Deno.serve(async (req) => {
       await registrarProgressoLP(uid, progressoId, 'validando');
       briefingLP = await prepararBriefingLP(uid, corpo.briefing as Record<string, unknown>);
     } catch (e) {
-      await registrarProgressoLP(uid, progressoId, 'erro');
-      return json(200, { ok: false, motivo: 'dados', erro: String((e as Error).message || e).slice(0, 200) });
+      const msg = String((e as Error).message || e).slice(0, 200);
+      logErroLP('validando', { progresso_id: progressoId, erro: msg });
+      await registrarProgressoLP(uid, progressoId, 'erro', msg);
+      return json(200, { ok: false, motivo: 'dados', erro: msg });
     }
   }
   if (acao === 'clone-site') {
@@ -2104,9 +2352,11 @@ Deno.serve(async (req) => {
     }
     return json(200, { ok: true, ...(uso ? { uso } : {}), ...r, ms_funcao: Date.now() - t0 });
   } catch (e) {
-    await registrarProgressoLP(uid, progressoId, 'erro');
+    const msg = String((e as Error).message || e).slice(0, 200);
+    logErroLP('lp', { progresso_id: progressoId, erro: msg });
+    await registrarProgressoLP(uid, progressoId, 'erro', msg);
     const volta = tipoLimite ? await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: -1 }) : null;
     const usoFinal = volta?.data || uso;
-    return json(200, { ok: false, motivo: 'dados', ...(usoFinal ? { uso: usoFinal } : {}), erro: String((e as Error).message || e).slice(0, 200) });
+    return json(200, { ok: false, motivo: 'dados', ...(usoFinal ? { uso: usoFinal } : {}), erro: msg });
   }
 });

@@ -139,8 +139,10 @@ describe('embeds em lote', () => {
       return resposta({ embeddings: [{ values: [1, 0] }, { values: [0, 1] }, { values: [1, 1] }] });
     };
     try {
-      const vetores = await embedsEmLote(['bolo festa', 'Bolo de aniversário', 'Salão']);
-      expect(vetores).toEqual([[1, 0], [0, 1], [1, 1]]);
+      const r = await embedsEmLote(['bolo festa', 'Bolo de aniversário', 'Salão']);
+      expect(r.vetores).toEqual([[1, 0], [0, 1], [1, 1]]);
+      expect(r.motivo).toBeNull();
+      expect(typeof r.ms).toBe('number');
       expect(chamadas).toHaveLength(1);
       expect(chamadas[0].url).toBe('https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:batchEmbedContents');
       expect(chamadas[0].corpo).toEqual({ requests: [
@@ -153,33 +155,74 @@ describe('embeds em lote', () => {
     }
   });
 
-  it('fallback: devolve null quando o lote falha (ordem de relevância vale)', async () => {
+  it('embedsEmLote devolve motivo http_429 quando o provedor dá 429', async () => {
     const original = globalThis.fetch;
     globalThis.fetch = async () => resposta({ error: { message: 'cota' } }, 429);
     try {
-      expect(await embedsEmLote(['bolo festa'])).toBeNull();
+      const r = await embedsEmLote(['bolo festa']);
+      expect(r).toEqual({ vetores: null, motivo: 'http_429', ms: expect.any(Number) });
     } finally {
       globalThis.fetch = original;
     }
   });
 
-  it('fallback: devolve null quando a resposta vem com contagem errada', async () => {
+  it('fallback: devolve motivo http_429 quando o lote falha (ordem de relevância vale)', async () => {
+    const original = globalThis.fetch;
+    globalThis.fetch = async () => resposta({ error: { message: 'cota' } }, 429);
+    try {
+      expect(await embedsEmLote(['bolo festa'])).toEqual({ vetores: null, motivo: 'http_429', ms: expect.any(Number) });
+    } finally {
+      globalThis.fetch = original;
+    }
+  });
+
+  it('fallback: devolve motivo resposta_invalida quando a resposta vem com contagem errada', async () => {
     const original = globalThis.fetch;
     globalThis.fetch = async () => resposta({ embeddings: [{ values: [1, 0] }] });
     try {
-      expect(await embedsEmLote(['a', 'b'])).toBeNull();
+      expect(await embedsEmLote(['a', 'b'])).toEqual({ vetores: null, motivo: 'resposta_invalida', ms: expect.any(Number) });
     } finally {
       globalThis.fetch = original;
     }
   });
 
-  it('fallback: devolve null quando a chamada lança erro', async () => {
+  it('fallback: devolve motivo rede quando a chamada lança erro', async () => {
     const original = globalThis.fetch;
     globalThis.fetch = async () => { throw new Error('rede caiu'); };
     try {
-      expect(await embedsEmLote(['bolo festa'])).toBeNull();
+      expect(await embedsEmLote(['bolo festa'])).toEqual({ vetores: null, motivo: 'rede', ms: expect.any(Number) });
     } finally {
       globalThis.fetch = original;
     }
   });
+
+  it('embedsEmLote com lista vazia devolve motivo sem_textos sem chamar a rede', async () => {
+    const original = globalThis.fetch;
+    let chamadas = 0;
+    globalThis.fetch = async () => { chamadas++; return resposta({}); };
+    try {
+      const r = await embedsEmLote([]);
+      expect(r).toEqual({ vetores: null, motivo: 'sem_textos', ms: expect.any(Number) });
+      expect(chamadas).toBe(0);
+    } finally {
+      globalThis.fetch = original;
+    }
+  });
+
+  it('embedsEmLote devolve motivo timeout_10s quando o provedor não responde em 10 s', async () => {
+    const original = globalThis.fetch;
+    // fetch que nunca resolve por conta própria: só rejeita quando o
+    // AbortController da função aborta o sinal (10 s depois).
+    globalThis.fetch = (_input, init) => new Promise((_resolve, reject) => {
+      (init as RequestInit).signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')));
+    });
+    try {
+      const r = await embedsEmLote(['bolo festa']);
+      expect(r.vetores).toBeNull();
+      expect(r.motivo).toBe('timeout_10s');
+      expect(r.ms).toBeGreaterThanOrEqual(9000);
+    } finally {
+      globalThis.fetch = original;
+    }
+  }, 15000);
 });
