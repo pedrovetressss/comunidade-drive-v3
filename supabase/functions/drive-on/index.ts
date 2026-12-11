@@ -978,8 +978,16 @@ async function conferirPacoteBanco(resolvido: Record<string, unknown>, estilo: '
       ? 'Envie as três camadas da paisagem. O banco não garante um conjunto alinhado e com transparência.'
       : 'Envie as imagens base e revelada. O banco não garante um par alinhado do mesmo objeto.');
   }
+  // O teto de 6 MB é o total que vai para a IA: fotos + pôster + vídeo +
+  // camadas do banco. Antes da Fase 4 o prepararBriefingLP somava tudo
+  // junto; aqui o pôster e o vídeo já foram validados lá, mas as camadas
+  // só existem depois do download — sem somá-los aqui, fotos 2 MB +
+  // pôster 1 MB + vídeo 2,5 MB + camadas 2 MB passavam nas duas checagens.
+  const poster = decodificarMidia(resolvido.poster_usuario, 'imagem', 1 * 1024 * 1024, 'Pôster');
+  const video = decodificarMidia(resolvido.video_usuario, 'video', 2.5 * 1024 * 1024, 'Vídeo');
   const total = fotosDoBriefing(resolvido.fotos_usuario).reduce((n, f) => n + f.data.length, 0)
-    + arquivos.reduce((n, a) => n + (a?.data.length || 0), 0);
+    + arquivos.reduce((n, a) => n + (a?.data.length || 0), 0)
+    + (poster?.data.length || 0) + (video?.data.length || 0);
   if (total > 6 * 1024 * 1024) throw new Error('Os arquivos passam de 6 MB juntos. Reduza ou remova algum antes de criar a página.');
   if (estilo === 'parallax') {
     const meio = arquivos[1] as { data: string; mime: string; bytes: Uint8Array };
@@ -1252,7 +1260,11 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   // começa a baixar agora, em paralelo com a IA — ela só depende do briefing.
   // A receita do estilo e o arquivo base também são lidos juntos, em vez de
   // um depois do outro.
+  // O `.catch` aqui é o guarda da Promise: se a IA falhar (`!g.valor`), o
+  // `lp()` retorna sem esperar a mídia — sem ele, uma rejeição da mídia
+  // depois do retorno seria uma rejeição não tratada no Deno.
   const midiaBanco = prepararMidiaBancoLP(briefing);
+  midiaBanco.catch(() => {});
   const [sistemaBase, promptHibrido] = await Promise.all([texto('lp-livre.md'), receitaEstilo(estilo)]);
   // A IA precisa saber qual é o contato desta página: sem essa linha ela
   // usaria {{WHATSAPP}} mesmo sem WhatsApp no briefing.

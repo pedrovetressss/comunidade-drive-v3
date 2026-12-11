@@ -299,7 +299,7 @@ const GER = {
   pagina: {
     acao: 'lp', chave: 'ia-lp', titulo: 'Monte sua página de vendas',
     sub: 'Conte do seu negócio e receba a página pronta, com fotos, botão de contato e o passo a passo para pôr no ar.', midia: true,
-    botao: 'Criar minha página', esperando: 'Escrevendo os textos, montando a página e buscando as fotos…', leva: 'Pode levar até 2 minutos.',
+    botao: 'Criar minha página', esperando: 'Escrevendo os textos, montando a página e buscando as fotos…', leva: 'Pode levar até 3 minutos.',
     campos: [
       { id: 'briefing', rotulo: 'Briefing da página', tipo: 'area', inteiro: true, ex: 'Ex.: [negócio e cidade]. Vendo [oferta e preço] para [público]. Meu diferencial é [fato real]. Quero destacar [benefício] e levar a pessoa a [ação]. Prova real, se houver: [dado].', max: 1200 },
       { id: 'estilo', rotulo: 'Estilo visual da página', grupos: ESTILOS_LP_GRUPOS },
