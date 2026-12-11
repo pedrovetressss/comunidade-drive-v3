@@ -97,7 +97,7 @@ async function texto(nome: string) {
 
 // ---------- Gemini: 1 chamada em streaming (o 1º pedaço é o "resultado" que a janela espera) ----------
 type Uso = { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number; cachedContentTokenCount?: number };
-type Tentativa = { modelo: string; ok: boolean; ms: number; pb?: number; erro?: string };
+type Tentativa = { modelo: string; ok: boolean; ms: number; pb?: number; erro?: string; status_http?: number; erro_detalhe?: string };
 
 async function chamarModelo(modelo: string, corpo: unknown, esperaPrimeiro: number, prazo: number, falhar: boolean, marca: { pb?: number }) {
   if (falhar) throw new Error('falha forçada (teste do fallback)');
@@ -111,11 +111,19 @@ async function chamarModelo(modelo: string, corpo: unknown, esperaPrimeiro: numb
       method: 'POST', signal: ctrl.signal,
       headers: { 'x-goog-api-key': GEMINI, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo),
     });
-    if (!r.ok || !r.body) {
-      // 429 da cota do DIA (nível grátis: "PerDay") não volta em segundos; o de minuto e o 503 voltam (Ajuste de 08/12)
-      const corpoErro = r.status === 429 ? await r.text().catch(() => '') : '';
-      throw new Error(/PerDay/i.test(corpoErro) ? 'HTTP 429 cota do dia' : `HTTP ${r.status}`);
+    if (!r.ok) {
+      // F11: o corpo do erro passa a ser lido para qualquer HTTP, não só
+      // 429 — até 200 caracteres, sem lançar se a leitura falhar. O
+      // regex PerDay continua decidindo o texto de `erro`; o corpo só
+      // vira `erro_detalhe` (é o corpo da resposta de erro do provedor,
+      // nunca o prompt enviado, e não tem base64 de foto).
+      const corpoErro = await r.text().catch(() => '');
+      const erroHttp = new Error(/PerDay/i.test(corpoErro) ? 'HTTP 429 cota do dia' : `HTTP ${r.status}`) as Error & { status_http?: number; erro_detalhe?: string };
+      erroHttp.status_http = r.status;
+      erroHttp.erro_detalhe = corpoErro.slice(0, 200);
+      throw erroHttp;
     }
+    if (!r.body) throw new Error(`HTTP ${r.status}`);
     const leitor = r.body.pipeThrough(new TextDecoderStream()).getReader();
     let buf = '', saida = '', uso: Uso = {}, fim = '';
     for (;;) {
@@ -139,7 +147,13 @@ async function chamarModelo(modelo: string, corpo: unknown, esperaPrimeiro: numb
     if (fim && fim !== 'STOP') throw new Error(`cortado: ${fim}`);
     return { texto: saida, uso };
   } catch (e) {
-    throw new Error(ctrl.signal.aborted ? `abortado: ${ctrl.signal.reason}` : String((e as Error)?.message || e));
+    const erro = new Error(ctrl.signal.aborted ? `abortado: ${ctrl.signal.reason}` : String((e as Error)?.message || e)) as Error & { status_http?: number; erro_detalhe?: string };
+    // F11: o catch reembrulha o erro — sem copiar, o status_http e o
+    // erro_detalhe anexados acima se perderiam antes de chegar a gerar().
+    const origem = e as { status_http?: number; erro_detalhe?: string };
+    if (typeof origem?.status_http === 'number') erro.status_http = origem.status_http;
+    if (typeof origem?.erro_detalhe === 'string') erro.erro_detalhe = origem.erro_detalhe;
+    throw erro;
   } finally { clearTimeout(t1); clearTimeout(t2); }
 }
 
@@ -163,7 +177,7 @@ function fila(ordem: string[]) {
 const INSISTIR_MS: Record<string, number> = { chat: 25000, lp: 60000, posts: 60000, motion: 60000, carrossel: 60000 };
 const PAUSAS_MS = [1500, 3000, 5000, 5000, 5000, 5000];
 const DESCANSO_DIA_MS = 30 * 60000;
-async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unknown, falharN = 0, anon = false): Promise<
+export async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unknown, falharN = 0, anon = false): Promise<
   | { valor: unknown; modelo: string; uso: Uso; tentativas: Tentativa[]; ms: number; cru: string }
   | { valor: null; modelo: null; uso: Uso; tentativas: Tentativa[]; ms: number }
 > {
@@ -200,7 +214,13 @@ async function gerar(tipo: string, corpo: unknown, validar: (t: string) => unkno
         return { valor, modelo, uso: r.uso, tentativas, ms: Date.now() - inicio, cru: r.texto };
       } catch (e) {
         const erro = String((e as Error).message).slice(0, 160);
-        tentativas.push({ modelo, ok: false, ms: Date.now() - t0, pb: marca.pb, erro: rodada ? `r${rodada + 1}: ${erro}` : erro });
+        // F11: copia o HTTP e o trecho do corpo do erro do provedor para
+        // a tentativa; o texto de `erro` e o corte de 160 não mudam.
+        const tentativa: Tentativa = { modelo, ok: false, ms: Date.now() - t0, pb: marca.pb, erro: rodada ? `r${rodada + 1}: ${erro}` : erro };
+        const origem = e as { status_http?: number; erro_detalhe?: string };
+        if (typeof origem?.status_http === 'number') tentativa.status_http = origem.status_http;
+        if (typeof origem?.erro_detalhe === 'string') tentativa.erro_detalhe = origem.erro_detalhe;
+        tentativas.push(tentativa);
         if (/cota do dia/.test(erro)) { semCota.add(modelo); descanso.set(modelo, Date.now() + DESCANSO_DIA_MS); }
         else if (/HTTP 429|HTTP 503|UNAVAILABLE|RESOURCE_EXHAUSTED|sem resposta/.test(erro)) descanso.set(modelo, Date.now() + DESCANSO_MS);
       }

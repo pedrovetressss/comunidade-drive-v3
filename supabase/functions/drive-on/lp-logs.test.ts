@@ -67,7 +67,7 @@ function eloDb(est: EloEstado = {}): Record<string, unknown> {
 // do Supabase do primeiro arquivo carregado venceria (mesmo padrão de
 // lp-fase4.test.ts, que usa `?fase4`). Sem ele, registrar() aqui usaria o
 // mock genérico de outro arquivo e nunca devolveria o id.
-const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp, receitaEstilo, registrar, textoPromptSemFotos, registrarPromptResposta, registrarProgressoLP, buscarCandidatas, linkSemMarca } = await import('./index.ts?logs');
+const { linhaLogLP, logLP, logErroLP, sha256Hex, cortarTextoLog, LIMITE_TEXTO_LOG, lp, gerar, receitaEstilo, registrar, textoPromptSemFotos, registrarPromptResposta, registrarProgressoLP, buscarCandidatas, linkSemMarca } = await import('./index.ts?logs');
 
 describe('função central de log (F9)', () => {
   it('linhaLogLP põe evento e ts primeiro e serializa em 1 linha', () => {
@@ -637,6 +637,71 @@ describe('motivo de falha de foto do banco (F10)', () => {
       expect(r).not.toBeNull();
       expect(r?.modelo).toBe('gemini-3.8-flash');
       expect(r?.imagens).toEqual([]);
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+  });
+});
+
+describe('detalhe do erro por tentativa (F11)', () => {
+  const fetchOriginal = globalThis.fetch;
+  // SSE de sucesso no formato que chamarModelo lê: 1 linha data: com o
+  // texto da resposta dentro de parts.
+  const sseSucesso = (texto: string) =>
+    `data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: texto }] }, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 200 } })}${'\n'}`;
+  const validar = (t: string) => JSON.parse(t);
+
+  it('gerar com 429 do provedor registra status_http 429 e erro_detalhe com o corpo', async () => {
+    // 429 com corpo PerDay nos 2 primeiros modelos da ordem de LP, depois
+    // sucesso no 3º. O texto de `erro` não muda ('HTTP 429 cota do dia');
+    // o detalhe novo é status_http + o trecho do corpo.
+    let chamadas = 0;
+    globalThis.fetch = (async () => {
+      chamadas++;
+      if (chamadas <= 2) {
+        return new Response(JSON.stringify({ error: { message: 'Quota exceeded for quota metric PerDay: Gemini API free tier' } }), { status: 429 });
+      }
+      return new Response(sseSucesso(JSON.stringify({ ok: true })), { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+    }) as typeof fetch;
+    try {
+      const g = await gerar('lp', {}, validar);
+      expect(g.valor).toEqual({ ok: true });
+      expect(g.tentativas).toHaveLength(3);
+      expect(g.tentativas[0].modelo).toBe('gemini-3.8-flash');
+      expect(g.tentativas[0].ok).toBe(false);
+      expect(g.tentativas[0].erro).toBe('HTTP 429 cota do dia');
+      expect(g.tentativas[0].status_http).toBe(429);
+      expect(g.tentativas[0].erro_detalhe).toContain('PerDay');
+      expect(g.tentativas[1].modelo).toBe('gemini-3.5-flash-lite');
+      expect(g.tentativas[1].status_http).toBe(429);
+      expect(g.tentativas[1].erro_detalhe).toContain('PerDay');
+      // A tentativa vencedora não ganha status_http nem erro_detalhe.
+      expect(g.tentativas[2].ok).toBe(true);
+      expect(g.tentativas[2].status_http).toBeUndefined();
+      expect(g.tentativas[2].erro_detalhe).toBeUndefined();
+    } finally {
+      globalThis.fetch = fetchOriginal;
+    }
+  });
+
+  it('gerar com 503 registra status_http 503 e erro_detalhe cortado a 200 caracteres', async () => {
+    // Prova que o corpo do erro passa a ser lido para qualquer HTTP, não
+    // só para 429 — e que o trecho é cortado a 200 caracteres.
+    let chamadas = 0;
+    const corpoLongo = `erro do provedor: ${'x'.repeat(300)}`;
+    globalThis.fetch = (async () => {
+      chamadas++;
+      if (chamadas === 1) return new Response(corpoLongo, { status: 503 });
+      return new Response(sseSucesso(JSON.stringify({ ok: true })), { status: 200, headers: { 'Content-Type': 'text/event-stream' } });
+    }) as typeof fetch;
+    try {
+      const g = await gerar('lp', {}, validar);
+      expect(g.valor).toEqual({ ok: true });
+      expect(g.tentativas).toHaveLength(2);
+      expect(g.tentativas[0].erro).toBe('HTTP 503');
+      expect(g.tentativas[0].status_http).toBe(503);
+      expect(g.tentativas[0].erro_detalhe).toBe(corpoLongo.slice(0, 200));
+      expect(g.tentativas[0].erro_detalhe?.length).toBe(200);
     } finally {
       globalThis.fetch = fetchOriginal;
     }
