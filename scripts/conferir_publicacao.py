@@ -7,9 +7,11 @@ Sai com código 1 e nomeia o problema se algo estiver fora do lugar:
   - data/*.json válido;
   - sitemap.xml × páginas públicas no repo;
   - .gitignore cobrindo segredo (*.key, *.pem, .env, secrets.json, segredo, token);
-  - uma versão ?v=AAAAMMDDHHMM só na landing, no app e nos módulos, com a
-    constante VERSAO de assets/js/app.js na mesma versão (divergência é
-    CSS/JS velho servido do cache, e constante velha aquece módulo errado).
+  - uma versão ?v=AAAAMMDDHHMM só na landing, no app, nos módulos e nas
+    páginas públicas (termos, privacidade, jornada/**), com a constante
+    VERSAO de assets/js/app.js na mesma versão (divergência é CSS/JS velho
+    servido do cache, e o cache de um apaga o do outro — item 12);
+  - resumo leve da landing igual às fontes (item 29).
 """
 import json
 import re
@@ -52,6 +54,9 @@ def conferir_deploy() -> list[str]:
         alcancados.add(arquivo)
         fonte = (FUNCAO / arquivo).read_text(encoding="utf-8")
         fila += re.findall(r"from\s+'\./([^']+)'", fonte)
+        # Import dinâmico por estilo (formatos da LP, item 65) também entra
+        # na lista de deploy: sem ele, o estilo escolhido quebra no ar.
+        fila += re.findall(r"import\('\./([^']+)'\)", fonte)
         alcancados.update(re.findall(r"texto\('([^']+)'\)", fonte))
         receitas = re.search(r"RECEITAS_LP[^=]*=\s*\{([\s\S]*?)\};", fonte)
         if receitas:
@@ -77,6 +82,10 @@ def main() -> int:
                                capture_output=True, text=True)
     if resultado.returncode:
         problemas.append(resultado.stdout.strip() or "sitemap fora de sincronia")
+    resumo = subprocess.run([sys.executable, str(RAIZ / "scripts/build_resumo_landing.py"), "--conferir"],
+                            capture_output=True, text=True)
+    if resumo.returncode:
+        problemas.append(resumo.stdout.strip() or "resumo da landing fora de sincronia")
     gitignore = (RAIZ / ".gitignore").read_text(encoding="utf-8")
     for padrao in ("*.key", "*.pem", ".env", "secrets.json", "*segredo*", "*token*.txt", "*token*.json"):
         if padrao not in gitignore:
@@ -86,7 +95,7 @@ def main() -> int:
         for problema in problemas:
             print(f"  - {problema}")
         return 1
-    print("conferir_publicacao: tudo certo (deploy, dados, sitemap, .gitignore e versão única)")
+    print("conferir_publicacao: tudo certo (deploy, dados, sitemap, resumo da landing, .gitignore e versão única)")
     return 0
 
 

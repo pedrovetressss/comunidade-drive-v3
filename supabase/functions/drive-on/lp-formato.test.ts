@@ -1,15 +1,16 @@
 // Formatos premium de LP: a IA escreve só os textos dos espaços
 // [data-texto]; o HTML final nasce do formato aprovado embutido em
-// formatos-lp.ts. Estes testes cobrem a parte pura (espaços, validação do
+// formato-<estilo>.ts. Estes testes cobrem a parte pura (espaços, validação do
 // JSON de textos e montagem), sem chamar IA nem banco.
 import { describe, expect, it } from 'bun:test';
-import { FORMATOS_LP } from './formatos-lp.ts';
+import { carregarFormato } from './formatos-lp.ts';
 import {
   ESTILOS_FORMATO,
   avisoMidiaParcial,
   contarCandidatasUnicas,
   espacosFoto,
   espacosTexto,
+  garantirFormato,
   instrucaoTextosFormato,
   montarFormatoLP,
   receitaTextual,
@@ -20,13 +21,16 @@ import {
   validarTextosFormato,
 } from './lp-formato.ts';
 
+// Item 65: cada formato carrega sozinho; o teste carrega os 6 antes.
+for (const estilo of ESTILOS_FORMATO) await garantirFormato(estilo);
+
 const textosCompletos = (estilo: string) =>
   Object.fromEntries(espacosTexto(estilo).map((e) => [e.nome, `Texto de ${e.nome}`.slice(0, e.limite)]));
 
 describe('formatos embutidos', () => {
-  it('são os 6 aprovados: LP apple grátis + 3 Pro, cardápio grátis e perfil expert Pro', () => {
+  it('são os 6 aprovados: LP apple grátis + 3 Pro, cardápio grátis e perfil expert Pro', async () => {
     expect(ESTILOS_FORMATO).toEqual(['apple', 'xray', 'follow-mouse', 'parallax', 'cardapio', 'perfil-expert']);
-    for (const estilo of ESTILOS_FORMATO) expect(FORMATOS_LP[estilo]).toContain('data-texto=');
+    for (const estilo of ESTILOS_FORMATO) expect(await carregarFormato(estilo)).toContain('data-texto=');
   });
 
   it('espaços de texto: 45 no apple e 47 nos Pro (instagram-arroba é do servidor)', () => {

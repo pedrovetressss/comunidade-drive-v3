@@ -10,13 +10,14 @@ Uso:
 O que ele faz, na ordem:
   1. Regenera cada assets/css/**/*.min.css a partir do .css ao lado
      (o site carrega o minificado; edite sempre o .css normal).
-  2. Troca TODAS as versões ?v=AAAAMMDDHHMM de index.html, app/index.html e
-     assets/js pela versão nova, qualquer que seja o ano ou a idade de cada
-     uma (tokens/v3 da landing incluídos: versão esquecida ali é CSS velho
-     no cache), e também a constante VERSAO de assets/js/app.js, que o
+  2. Troca TODAS as versões ?v=AAAAMMDDHHMM de index.html, app/index.html,
+     termos.html, privacidade.html, jornada/** e assets/js pela versão nova,
+     qualquer que seja o ano ou a idade de cada uma (tokens/v3 da landing e
+     das páginas públicas incluídos: versão esquecida ali é CSS velho no
+     cache, e versão divergente faz o cache de JSON de um apagar o do outro
+     — item 12), e também a constante VERSAO de assets/js/app.js, que o
      adiantar() usa para aquecer os módulos: constante velha aquece módulo
-     que nenhuma rota pede. Versão curta de mídia (?v=3) e páginas públicas
-     antigas (jornada/**) não são tocadas aqui.
+     que nenhuma rota pede. Versão curta de mídia (?v=3) não é tocada aqui.
 
 Minificação conservadora: tira comentários e espaços repetidos e os espaços
 ao redor de { } ; — nunca mexe dentro de texto entre aspas nem de url(),
@@ -47,7 +48,9 @@ def minificar(css: str) -> str:
 
 
 def arquivos_versao():
-    arquivos = [RAIZ / "index.html", RAIZ / "app/index.html"]
+    arquivos = [RAIZ / "index.html", RAIZ / "app/index.html",
+                RAIZ / "termos.html", RAIZ / "privacidade.html"]
+    arquivos += sorted((RAIZ / "jornada").rglob("*.html"))
     arquivos += sorted((RAIZ / "assets/js").rglob("*.js"))
     return [a for a in arquivos if a.exists()]
 
@@ -65,7 +68,7 @@ def versoes_atuais() -> list[str]:
         versoes.update(PADRAO_VERSAO.findall(texto))
         versoes.update(m.group(2) for m in PADRAO_CONSTANTE_VERSAO.finditer(texto))
     if not versoes:
-        raise SystemExit("Nenhum ?v=AAAAMMDDHHMM encontrado em index.html, app/index.html e assets/js")
+        raise SystemExit("Nenhum ?v=AAAAMMDDHHMM encontrado nos HTML e em assets/js")
     return sorted(versoes)
 
 

@@ -1,0 +1,397 @@
+{
+ "estrelas_total": 8673241,
+ "geradores": {
+  "carrosseis": {
+   "titulo": "Carrosséis automáticos com IA"
+  },
+  "video": {
+   "capa": "assets/midia/capas/guias/motion-com-ia-vocabulario-arte.webp"
+  }
+ },
+ "jornadas": [
+  {
+   "id": "openbot",
+   "titulo": "Monte sua equipe de IA que trabalha por você",
+   "subtitulo": "Monte no OpenBot uma equipe de bots que fazem tarefas por você, com sua aprovação, e rodam sozinhos todo dia.",
+   "capa": "assets/midia/capas/jornadas/openbot.webp",
+   "missoes": 11
+  },
+  {
+   "id": "venda-sites-locais",
+   "titulo": "Venda sites para negócios locais",
+   "subtitulo": "Ache no Google Maps os negócios da sua cidade sem site, mande uma prévia pronta com o nome de cada um pelo WhatsApp e receba no Pix.",
+   "capa": "assets/midia/capas/jornadas/primeiro-dinheiro.webp",
+   "missoes": 11
+  },
+  {
+   "id": "atendimento-whatsapp",
+   "titulo": "Coloque uma IA pra atender seus clientes e marcar reuniões",
+   "subtitulo": "Ela responde no WhatsApp, cobra no Pix, marca o horário e organiza cada cliente na etapa certa da venda, com o ZapFlow, grátis e no seu computador.",
+   "capa": "assets/midia/capas/jornadas/atendimento-automatico.webp",
+   "missoes": 7
+  },
+  {
+   "id": "anuncios-com-ia",
+   "titulo": "Crie e analise seus anúncios com IA",
+   "subtitulo": "Conecte o Claude à sua conta da Meta para ler e ajustar campanhas, e crie anúncios estáticos e vídeos de pessoa falando com IA.",
+   "capa": "assets/midia/capas/jornadas/anuncios-com-ia.webp",
+   "missoes": 9
+  },
+  {
+   "id": "crie-seu-app",
+   "titulo": "Crie seu app de celular",
+   "subtitulo": "Crie um app de celular com IA, sem programar, e publique no Google Play e na App Store",
+   "capa": "assets/midia/capas/jornadas/seu-software.webp",
+   "missoes": 8
+  },
+  {
+   "id": "crie-seu-jogo",
+   "titulo": "Crie seu jogo",
+   "subtitulo": "Crie um jogo de navegador com IA, teste com um robô e mande o link para qualquer pessoa jogar no celular ou no computador.",
+   "capa": "assets/midia/capas/jornadas/crie-seu-jogo.webp",
+   "missoes": 4
+  },
+  {
+   "id": "claude-do-zero",
+   "titulo": "Aprenda a usar o Claude, do zero ao avançado",
+   "subtitulo": "Comece usando o Claude numa tarefa do seu trabalho e termine com ele criando, testando e revisando projetos para você.",
+   "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
+   "missoes": 13
+  }
+ ],
+ "curso": {
+  "titulo": "Vire engenheiro de IA",
+  "subtitulo": "Aprenda a criar assistentes e agentes de IA que funcionam de verdade",
+  "linha": "23 missões em 7 ilhas. A ilha 1 é grátis; as outras abrem no Pro ou como prêmio quando você faz as missões.",
+  "capa": "assets/midia/capas/jornadas/engenharia-de-ia.webp",
+  "ilhas": [
+   {
+    "titulo": "Fundamentos",
+    "pro": false
+   },
+   {
+    "titulo": "Busca em documentos",
+    "pro": true
+   },
+   {
+    "titulo": "Agentes",
+    "pro": true
+   },
+   {
+    "titulo": "Avaliação e segurança",
+    "pro": true
+   },
+   {
+    "titulo": "Produção",
+    "pro": true
+   },
+   {
+    "titulo": "Especialização",
+    "pro": true
+   },
+   {
+    "titulo": "Entrevista",
+    "pro": true
+   }
+  ]
+ },
+ "projetos": [
+  {
+   "slug": "scroll-video",
+   "titulo": "Faça a página em que o vídeo avança com a rolagem",
+   "linha": "O vídeo do imóvel anda conforme a pessoa rola. Venda para imobiliárias.",
+   "capa": "assets/midia/projetos/scroll-video/capa.webp",
+   "capa_640": "assets/midia/projetos/scroll-video/capa-640.webp",
+   "video": {
+    "src": "assets/midia/video/scrollvideo-landing-rolagem.mp4",
+    "poster": "assets/midia/video/scrollvideo-landing-rolagem-poster.webp",
+    "legenda": "A página rolando: o vídeo anda junto"
+   }
+  },
+  {
+   "slug": "chicote",
+   "titulo": "Página que vende no celular",
+   "linha": "Página rápida com botão de WhatsApp à vista. Venda para pequenos negócios.",
+   "capa": "assets/midia/projetos/chicote/capa.webp",
+   "capa_640": "assets/midia/projetos/chicote/capa-640.webp",
+   "video": {
+    "src": "assets/midia/video/chicote-pagina-celular.mp4",
+    "poster": "assets/midia/video/chicote-pagina-celular-poster.webp",
+    "legenda": "A página que o Chicote gerou, no celular"
+   }
+  },
+  {
+   "slug": "painel",
+   "titulo": "TV da recepção que chama clientes",
+   "linha": "Fotos, avisos e chamada por voz na TV. Use na sua recepção ou venda para clínicas.",
+   "capa": "assets/midia/projetos/painel/capa.webp",
+   "capa_640": "assets/midia/projetos/painel/capa-640.webp",
+   "video": null
+  },
+  {
+   "slug": "pulse",
+   "titulo": "Sistema completo para clínica",
+   "linha": "Agenda com Pix, prontuário e WhatsApp com IA. Venda para consultórios.",
+   "capa": "assets/midia/projetos/pulse/capa.webp",
+   "capa_640": "assets/midia/projetos/pulse/capa-640.webp",
+   "video": null
+  },
+  {
+   "slug": "garimpo",
+   "titulo": "Ache negócios sem site no Google",
+   "linha": "Acha negócios sem site, manda uma prévia pronta pelo WhatsApp e cobra no Pix.",
+   "capa": "assets/midia/projetos/garimpo/capa.webp",
+   "capa_640": "assets/midia/projetos/garimpo/capa-640.webp",
+   "video": null
+  },
+  {
+   "slug": "pega-oferta",
+   "titulo": "Grupo de ofertas no automático",
+   "linha": "Garimpa ofertas, põe seu link e posta nos grupos. Você ganha comissão.",
+   "capa": "assets/midia/projetos/pega-oferta/capa.webp",
+   "capa_640": "assets/midia/projetos/pega-oferta/capa-640.webp",
+   "video": null
+  }
+ ],
+ "negocios": [
+  {
+   "id": "site-negocio-local",
+   "nome": "Site para negócio local",
+   "linha": "Faça o site do negócio com IA e botão de WhatsApp. Cobre R$ 500 a R$ 3.000.",
+   "capa": "assets/midia/capas/negocios/site-negocio-local.webp"
+  },
+  {
+   "id": "atendente-whatsapp",
+   "nome": "Atendente de WhatsApp com IA",
+   "linha": "Ligue uma IA que atende e marca horário no WhatsApp. R$ 89 a R$ 199 por mês.",
+   "capa": "assets/midia/capas/negocios/atendente-whatsapp.webp"
+  },
+  {
+   "id": "sistema-clinica",
+   "nome": "Sistema para clínica",
+   "linha": "Instale agenda com Pix, lembrete no WhatsApp e TV que chama o paciente.",
+   "capa": "assets/midia/capas/negocios/sistema-clinica.webp"
+  },
+  {
+   "id": "grupo-de-ofertas",
+   "nome": "Ganhe comissão com um grupo de ofertas",
+   "linha": "Um robô garimpa ofertas, põe seu link e posta no grupo. Você ganha por venda.",
+   "capa": "assets/midia/capas/negocios/grupo-de-ofertas.webp"
+  }
+ ],
+ "niveis": [
+  {
+   "n": 1,
+   "nome": "Aprendiz",
+   "frase": "Você está começando a usar IA nas suas tarefas.",
+   "capa": "assets/midia/capas/niveis/nivel-1.webp"
+  },
+  {
+   "n": 2,
+   "nome": "Praticante",
+   "frase": "A IA já faz parte do seu trabalho toda semana.",
+   "capa": "assets/midia/capas/niveis/nivel-2.webp"
+  },
+  {
+   "n": 3,
+   "nome": "Profissional",
+   "frase": "Uma tarefa sua roda sozinha com IA.",
+   "capa": "assets/midia/capas/niveis/nivel-3.webp"
+  },
+  {
+   "n": 4,
+   "nome": "Especialista",
+   "frase": "Outras pessoas usam um sistema de IA que você fez.",
+   "capa": "assets/midia/capas/niveis/nivel-4.webp"
+  },
+  {
+   "n": 5,
+   "nome": "Referência",
+   "frase": "Outras pessoas aprendem com você ou pagam pelo que você faz com IA.",
+   "capa": "assets/midia/capas/niveis/nivel-5.webp"
+  }
+ ],
+ "casos": [],
+ "planos": {
+  "versao": 3,
+  "titulo": "Planos",
+  "linha": "Comece grátis. No Pro, abra todos os conteúdos e use mais a DRIVE AI.",
+  "capa": {
+   "src": "assets/midia/capas/telas/planos.webp",
+   "src_640": "assets/midia/capas/telas/planos-640.webp",
+   "legenda": "Jornadas, projetos e Negócios com IA: tudo isso abre no Pro."
+  },
+  "o_que_conta_no_limite": "Conteúdos gratuitos abrem sem limite diário. No grátis, cada gerador de página, carrossel e animação permite 1 geração por dia; bônus de sequência e temporada liberam extras. Posts não têm limite diário.",
+  "free": {
+   "nome": "Free",
+   "preco": "R$ 0",
+   "periodo": "sem cartão",
+   "resumo": "Sem prazo para acabar.",
+   "itens": [
+    "A ilha 1 de todas as 13 jornadas, sem limite",
+    "Conteúdos e projetos não Pro, sem limite diário",
+    "Biblioteca com 144 ferramentas",
+    "12 maneiras de ganhar dinheiro com IA",
+    "DRIVE AI: 5 mensagens e 1 geração diária de cada tipo (página, carrossel e animação); Posts sem limite diário",
+    "5 perguntas que montam o seu plano",
+    "Níveis por missões concluídas, do Aprendiz ao Referência",
+    "Engenharia de IA: a ilha 1 grátis"
+   ],
+   "botao": "Criar conta grátis"
+  },
+  "pro": {
+   "nome": "Pro",
+   "resumo": "Todas as ilhas e conteúdos Pro, mais 100 mensagens e até 10 gerações diárias na DRIVE AI.",
+   "itens": [
+    {
+     "titulo": "Todas as ilhas, projetos e conteúdos, sem limite",
+     "texto": ""
+    },
+    {
+     "titulo": "DRIVE AI: 100 mensagens e até 10 gerações diárias de página, carrossel e animação. Posts sem limite.",
+     "texto": ""
+    },
+    {
+     "titulo": "A Engenharia de IA inteira aberta",
+     "texto": ""
+    },
+    {
+     "titulo": "PDF de missões, projetos e conteúdos",
+     "texto": ""
+    },
+    {
+     "titulo": "Certificados de nível e de Engenharia de IA",
+     "texto": "Receba um certificado com seu nome a cada nível que sobe e ao terminar a Engenharia de IA."
+    },
+    {
+     "titulo": "Todos os 87 prompts num arquivo só",
+     "texto": ""
+    },
+    {
+     "titulo": "Selo Pro no perfil",
+     "texto": ""
+    }
+   ],
+   "garantia": "7 dias de garantia. Se não for para você, peça o reembolso em até 7 dias depois da compra e o valor volta inteiro.",
+   "opcoes": [
+    {
+     "id": "mensal",
+     "nome": "Mensal",
+     "preco": "R$ 47,90",
+     "periodo": "por mês",
+     "nota": "Você paga R$ 47,90 todo mês, no cartão ou no Pix. Cancele quando quiser.",
+     "checkout": "https://pay.cakto.com.br/iu75r45_1424472",
+     "botao": "Assinar o mensal"
+    },
+    {
+     "id": "anual",
+     "nome": "Anual",
+     "preco": "R$ 297,90",
+     "periodo": "por ano",
+     "nota": "Você paga R$ 297,90 uma vez por ano (R$ 24,83 por mês), no Pix ou cartão em até 12x na Cakto.",
+     "destaque": true,
+     "selo": "Economiza R$ 276",
+     "checkout": "https://pay.cakto.com.br/ikzz97x",
+     "botao": "Assinar o anual"
+    }
+   ],
+   "iguais": "Os 2 planos liberam o mesmo. Muda só o jeito de pagar."
+  },
+  "comparativo": [
+   [
+    "Jornadas, projetos, Biblioteca e Negócios com IA",
+    "Dá para ver tudo",
+    "Dá para ver tudo"
+   ],
+   [
+    "Ilha 1 de cada jornada",
+    "Sem limite",
+    "Sem limite"
+   ],
+   [
+    "As outras ilhas e os conteúdos Pro",
+    "Não",
+    "Sim"
+   ],
+   [
+    "Projetos e conteúdos",
+    "Sem limite em conteúdos não Pro",
+    "Sem limite"
+   ],
+   [
+    "DRIVE AI (mensagens e gerações por dia)",
+    "5 mensagens; 1 por tipo; Posts sem limite",
+    "100 mensagens; até 10 gerações"
+   ],
+   [
+    "5 perguntas e seu plano",
+    "Sim",
+    "Sim"
+   ],
+   [
+    "Níveis por missões concluídas",
+    "Sim",
+    "Sim"
+   ],
+   [
+    "Engenharia de IA",
+    "Ilha 1",
+    "Todas as 7 ilhas"
+   ],
+   [
+    "PDF de missões, projetos e conteúdos",
+    "Não",
+    "Sim"
+   ],
+   [
+    "Certificados de nível e de Engenharia de IA",
+    "Não",
+    "Sim"
+   ],
+   [
+    "Pacote com os 87 prompts",
+    "Não",
+    "Sim"
+   ],
+   [
+    "Selo Pro",
+    "Não",
+    "Sim"
+   ]
+  ],
+  "perguntas": [
+   {
+    "p": "O que acontece depois que eu pago?",
+    "r": "A Cakto confirma o pagamento e o seu Pro liga sozinho no e-mail que você usou na compra, em poucos minutos. Use o mesmo e-mail da sua conta na Comunidade DRIVE."
+   },
+   {
+    "p": "Comprei com outro e-mail. E agora?",
+    "r": "Fale com o suporte no WhatsApp com o e-mail da compra e o da conta. A gente junta os dois."
+   },
+   {
+    "p": "Como cancelo o mensal ou o anual?",
+    "r": "Pelo link no e-mail da Cakto ou pelo suporte no WhatsApp. O Pro desliga quando a Cakto confirma o cancelamento, e a cobrança seguinte não acontece."
+   },
+   {
+    "p": "O nível sobe mais rápido no Pro?",
+    "r": "Não. O nível sobe com missões concluídas, igual para todo mundo."
+   }
+  ],
+  "suporte": {
+   "texto": "Dúvida sobre pagamento ou acesso? Fale com o suporte.",
+   "whatsapp": "https://wa.me/5561993384308"
+  },
+  "bem_vindo_pro": {
+   "titulo": "Seu Pro está ligado",
+   "texto": "O limite do dia saiu. Agora você pode baixar os PDFs, emitir o Certificado de nível e o do curso de Engenharia de IA e baixar o pacote de prompts.",
+   "esperando": "Estamos confirmando o seu pagamento com a Cakto. Isso costuma levar menos de 1 minuto. Esta tela atualiza sozinha.",
+   "nao_chegou": "Passou de 10 minutos? Confira se a conta usa o mesmo e-mail da compra ou fale com o suporte.",
+   "botao": "Voltar para o meu plano",
+   "capa": {
+    "src": "assets/midia/capas/telas/bem-vindo-pro.webp",
+    "src_640": "assets/midia/capas/telas/bem-vindo-pro-640.webp"
+   }
+  },
+  "a_partir": "R$ 24,83"
+ }
+}

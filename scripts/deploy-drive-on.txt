@@ -21,6 +21,12 @@ lp-media.ts
 lp-stock.ts
 lp-formato.ts
 formatos-lp.ts
+formato-apple.ts
+formato-xray.ts
+formato-follow-mouse.ts
+formato-parallax.ts
+formato-cardapio.ts
+formato-perfil-expert.ts
 persona.md
 posts-anuncios.md
 motion.md

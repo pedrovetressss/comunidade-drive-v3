@@ -28,9 +28,16 @@ export const normalizarBusca = (s) => String(s ?? '')
 
 export const textoDeBusca = (partes) => normalizarBusca(partes.flat(Infinity).filter(Boolean).join(' '));
 
+// Item 64: pedaço de palavra não casa mais — "ia" achava "mídia" e "c#"
+// (que vira "c") achava qualquer palavra com c. Agora cada palavra da
+// consulta precisa ser a palavra inteira do texto ou o começo dela
+// (prefixo de 3+ letras, para quem ainda está digitando: "autom" acha
+// "automação"). Acento, plural e nome real seguem como antes, porque a
+// normalização e a raiz são as mesmas dos dois lados.
 export function combinaBusca(texto, consulta) {
+  const palavrasTexto = texto.split(' ').filter(Boolean);
   const palavras = normalizarBusca(consulta).split(' ').filter(Boolean);
-  return palavras.every((p) => texto.includes(p));
+  return palavras.every((p) => palavrasTexto.some((t) => t === p || (p.length >= 3 && t.startsWith(p))));
 }
 
 // Biblioteca: nome curto do card, nome real do repositório, slug, o que é, categoria e

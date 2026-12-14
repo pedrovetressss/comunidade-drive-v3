@@ -164,15 +164,30 @@ assert.ok(!/openWindow\(url\)/.test(sw) || sw.includes('startsWith'), 'clique ac
     for (const dir of ['scripts', 'app', 'assets/js', 'data', 'jornada', 'supabase/functions/drive-on']) {
       mkdirSync(join(tmp, dir), { recursive: true });
     }
-    for (const nome of ['versao.py', 'conferir_publicacao.py', 'build_publicas.py']) {
+    for (const nome of ['versao.py', 'conferir_publicacao.py', 'build_publicas.py', 'build_resumo_landing.py']) {
       copyFileSync(new URL(`../scripts/${nome}`, import.meta.url), join(tmp, 'scripts', nome));
     }
     writeFileSync(join(tmp, '.gitignore'), gitignore);
     writeFileSync(join(tmp, 'scripts/deploy-drive-on.txt'), 'index.ts\n');
     writeFileSync(join(tmp, 'supabase/functions/drive-on/index.ts'), '// mínimo\n');
     writeFileSync(join(tmp, 'data/minimo.json'), '{}\n');
+    // Fontes mínimas do resumo da landing (item 29), para a conferência
+    // de publicação rodar inteira na cópia.
+    const jornadaMinima = (id, extra = {}) => ({ id, titulo: id, subtitulo: 's', linha: 'l', capa: 'c.webp', ilhas: [{ titulo: 'Ilha', pro: false, missoes: [{}] }], ...extra });
+    writeFileSync(join(tmp, 'data/jornadas.json'), JSON.stringify({ jornadas: [
+      jornadaMinima('carrosseis'), jornadaMinima('video-e-motion'),
+      jornadaMinima('curso-x', { curso: true }), jornadaMinima('normal'),
+    ] }));
+    writeFileSync(join(tmp, 'data/projetos.json'), JSON.stringify({ itens: [] }));
+    writeFileSync(join(tmp, 'data/negocios.json'), JSON.stringify({ modelos: [] }));
+    writeFileSync(join(tmp, 'data/niveis.json'), JSON.stringify({ niveis: [] }));
+    writeFileSync(join(tmp, 'data/casos.json'), JSON.stringify({ casos: [] }));
+    writeFileSync(join(tmp, 'data/biblioteca.json'), JSON.stringify({ itens: [{ estrelas: 5 }] }));
+    writeFileSync(join(tmp, 'data/planos.json'), JSON.stringify({ linha: 'planos' }));
+    execFileSync('python3', ['scripts/build_resumo_landing.py'], { cwd: tmp, encoding: 'utf8' });
     writeFileSync(join(tmp, 'sitemap.xml'),
-      '<urlset><url><loc>https://pedrovetressss.github.io/comunidade-drive-v3/</loc></url></urlset>\n');
+      '<urlset><url><loc>https://pedrovetressss.github.io/comunidade-drive-v3/</loc></url>'
+      + '<url><loc>https://pedrovetressss.github.io/comunidade-drive-v3/jornada/</loc></url></urlset>\n');
     writeFileSync(join(tmp, 'index.html'),
       '<link href="assets/css/tokens.min.css?v=202612110300">'
       + '<link href="assets/css/v3.min.css?v=202612110300">'
@@ -182,6 +197,11 @@ assert.ok(!/openWindow\(url\)/.test(sw) || sw.includes('startsWith'), 'clique ac
     writeFileSync(join(tmp, 'assets/js/x.js'), "import './y.js?v=202501010000';\n");
     writeFileSync(join(tmp, 'assets/js/app.js'),
       "const VERSAO = '202612142000';\nimport './y.js?v=202612142000';\n");
+    // Páginas públicas na versão velha (item 12): termos, privacidade e
+    // jornada/** também entram na troca e na conferência.
+    writeFileSync(join(tmp, 'termos.html'), '<link href="assets/css/tokens.min.css?v=202612110027">\n');
+    writeFileSync(join(tmp, 'privacidade.html'), '<link href="assets/css/tokens.min.css?v=202612110027">\n');
+    writeFileSync(join(tmp, 'jornada/index.html'), '<link href="../assets/css/v3.min.css?v=202612110027">\n');
 
     const divergente = spawnSync('python3', ['scripts/conferir_publicacao.py'], { cwd: tmp, encoding: 'utf8' });
     assert.equal(divergente.status, 1, 'conferir_publicacao aceitou versões divergentes');
@@ -196,6 +216,10 @@ assert.ok(!/openWindow\(url\)/.test(sw) || sw.includes('startsWith'), 'clique ac
     assert.ok(readFileSync(join(tmp, 'assets/js/x.js'), 'utf8').includes('?v=202801020304'), 'versão antiga de módulo não trocou');
     assert.ok(readFileSync(join(tmp, 'assets/js/app.js'), 'utf8').includes("const VERSAO = '202801020304'"),
       'constante VERSAO não trocou junto com os ?v=');
+    for (const pagina of ['termos.html', 'privacidade.html', 'jornada/index.html']) {
+      assert.ok(readFileSync(join(tmp, pagina), 'utf8').includes('?v=202801020304'),
+        `${pagina} ficou na versão velha`);
+    }
 
     const certo = spawnSync('python3', ['scripts/conferir_publicacao.py'], { cwd: tmp, encoding: 'utf8' });
     assert.equal(certo.status, 0, `conferir_publicacao reprovou cópia certa:\n${certo.stdout}${certo.stderr}`);

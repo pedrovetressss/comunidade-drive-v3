@@ -2,11 +2,11 @@
 // O nível não fica mais no topo (pedido do Pedro, 14/12): continua na tela Você e no menu.
 // As notificações saem do estado do membro (nível, badges, sequência, conteúdos do dia, próximo passo)
 // e de data/novidades.json. O que já foi lido e o que está ligado ficam guardados neste aparelho, por conta.
-import { esc, ic, $$ } from './ui.js?v=202612142100';
-import * as C from './conta.js?v=202612142100';
-import * as D from './dados.js?v=202612142100';
-import { linhaNivel } from './telas/nivel.js?v=202612142100';
-import { proximaMissao } from './telas/forbia.js?v=202612142100';
+import { esc, ic, $$ } from './ui.js?v=202612142200';
+import * as C from './conta.js?v=202612142200';
+import * as D from './dados.js?v=202612142200';
+import { linhaNivel } from './telas/nivel.js?v=202612142200';
+import { proximaMissao } from './telas/forbia.js?v=202612142200';
 
 // ---------- Tipos e preferências ----------
 export const TIPOS = [
@@ -112,9 +112,28 @@ function jogoHTML() {
       <span class="jogo-barra" aria-hidden="true"><i style="width:${pct}%"></i></span>
       <small>${alvo ? `${feitas} de ${alvo} missões para a medalha` : `${feitas} missões feitas`}</small></span></a>`;
 }
+// Item 71: o shell tem dois cabeçalhos (celular e desktop, um escondido
+// pelo CSS no ponto de corte de 900px), mas o topo só monta na caixa
+// visível — montar nas duas duplicava o trabalho e o painel. Ao cruzar o
+// ponto de corte (girar o aparelho, redimensionar), o HTML já pronto muda
+// de caixa sem gerar as notificações de novo.
+const mqTopoMovel = matchMedia('(max-width: 900px)');
+const caixaVisivel = () => $$('[data-topo-acoes]')
+  .find((c) => Boolean(c.closest('.topo-movel')) === mqTopoMovel.matches) || null;
+function montarTopoNaCaixaVisivel(html) {
+  const visivel = caixaVisivel();
+  $$('[data-topo-acoes]').forEach((c) => { if (c !== visivel) c.innerHTML = ''; });
+  if (!visivel) return;
+  const aberto = visivel.querySelector('.topo-painel:not([hidden])')?.dataset.vista;
+  visivel.innerHTML = html;
+  if (aberto) abrir(visivel, aberto);
+}
+mqTopoMovel.addEventListener?.('change', () => {
+  if (ultimoTopoHTML) montarTopoNaCaixaVisivel(ultimoTopoHTML);
+});
 export async function atualizarTopo() {
   const caixas = $$('[data-topo-acoes]');
-  if (!caixas.length || !C.E.perfil) { caixas.forEach((c) => { c.innerHTML = ''; }); return; }
+  if (!caixas.length || !C.E.perfil) { caixas.forEach((c) => { c.innerHTML = ''; }); ultimoTopoHTML = ''; return; }
   const g = ++geracao;
   const { itens } = await gerar();
   if (g !== geracao) return;
@@ -123,13 +142,14 @@ export async function atualizarTopo() {
   // Não reescreve o cabeçalho se nada mudou: reescrever a cada vez fazia o sino e o chip
   // do jogo sumirem e reaparecerem depois da tela, dando salto no topo.
   const novoHTML = `${jogoHTML()}${sinoHTML(novas)}<div class="topo-painel" hidden></div>`;
-  if (novoHTML === ultimoTopoHTML) return;
+  if (novoHTML === ultimoTopoHTML) {
+    // Mesmo conteúdo, mas a caixa visível pode ter trocado de lado.
+    const visivel = caixaVisivel();
+    if (visivel && !visivel.innerHTML) montarTopoNaCaixaVisivel(novoHTML);
+    return;
+  }
   ultimoTopoHTML = novoHTML;
-  caixas.forEach((c) => {
-    const aberto = c.querySelector('.topo-painel:not([hidden])')?.dataset.vista;
-    c.innerHTML = novoHTML;
-    if (aberto) abrir(c, aberto);
-  });
+  montarTopoNaCaixaVisivel(novoHTML);
 }
 function fechar(exceto) {
   $$('[data-topo-acoes]').forEach((c) => {
@@ -144,7 +164,7 @@ async function abrir(c, vista) {
   p.className = 'topo-painel painel-notif';
   p.innerHTML = vista === 'config' ? configHTML() : listaHTML(ultima);
   p.hidden = false;
-  if (vista === 'config') import('./push.js?v=202612142100').then(async (P) => {
+  if (vista === 'config') import('./push.js?v=202612142200').then(async (P) => {
     const x = p.querySelector('[data-push]');
     if (!x) return;
     try { x.checked = await P.ligado(); } catch (erro) {
@@ -202,7 +222,7 @@ export async function alternarPush(caixa) {
   caixa.disabled = true;
   let motivo = '';
   try {
-    const P = await import('./push.js?v=202612142100');
+    const P = await import('./push.js?v=202612142200');
     motivo = desejado ? await P.ligar() : (await P.desligar(), '');
   } catch (e) {
     console.error('Não deu para alternar o aviso das 21h:', e);

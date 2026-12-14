@@ -1,7 +1,7 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612142100';
-import { raiz } from './marca.js?v=202612142100';
-export { enderecoSeguro } from './endereco.js?v=202612142100';
+import { ICONES } from './icones.js?v=202612142200';
+import { raiz } from './marca.js?v=202612142200';
+export { enderecoSeguro } from './endereco.js?v=202612142200';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);
@@ -23,7 +23,7 @@ export function selo(texto, classe = '') {
   const id = `selo-arco-${++nSelo}`;
   const t = esc(`${texto} · `.toUpperCase());
   const arco = (c) => `<text class="${c}"><textPath href="#${id}" textLength="213" lengthAdjust="spacing">${t}</textPath></text>`;
-  return `<span class="selo ${classe}" aria-hidden="true"><img src="${src('assets/midia/certificado/selo-240.webp')}" srcset="${src('assets/midia/certificado/selo-240.webp')} 240w, ${src('assets/midia/certificado/selo.webp')} 640w" sizes="(max-width: 700px) 120px, 220px" alt="" decoding="async">
+  return `<span class="selo ${classe}" aria-hidden="true"><img src="${src('assets/midia/certificado/selo-240.webp')}" srcset="${src('assets/midia/certificado/selo-240.webp')} 240w, ${src('assets/midia/certificado/selo.webp')} 640w" sizes="(max-width: 700px) 120px, 220px" width="640" height="640" alt="" decoding="async">
     <svg viewBox="0 0 100 100"><defs><path id="${id}" d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"/></defs>${arco('selo-luz')}${arco('selo-tinta')}</svg></span>`;
 }
 
@@ -36,7 +36,10 @@ export function selo(texto, classe = '') {
 export function img(p, p640, alt = '', { eager = false, sizes = eager ? '(max-width: 900px) 100vw, 960px' : '(max-width: 900px) 100vw, 400px' } = {}) {
   if (!p) return '';
   const set = p640 && p640 !== p ? ` srcset="${src(p640)} 640w, ${src(p)} 1600w" sizes="${sizes}"` : '';
-  return `<img src="${src(p640 || p)}"${set} alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  // Item 71: dimensões 16:9 (a proporção das capas) para o navegador
+  // reservar o espaço antes de a imagem chegar; o desenho continua o do
+  // CSS (caixa com aspect-ratio + object-fit), sem mudar o visual.
+  return `<img src="${src(p640 || p)}"${set} width="1600" height="900" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 // A versão de 640 px de um arquivo "x.webp" é "x-640.webp" (convenção das Partes 2 a 2C)
 export const v640 = (p) => (p && /\.webp$/.test(p) && !/-640\.webp$/.test(p) ? p.replace(/\.webp$/, '-640.webp') : p);

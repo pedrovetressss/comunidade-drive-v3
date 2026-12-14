@@ -4,13 +4,26 @@
 // todos: a IA escreve só os textos dos espaços [data-texto], a partir do
 // briefing e da receita daquele estilo quando ela existe; estrutura, CSS,
 // ordem das seções e efeito não mudam. O servidor monta o HTML final a
-// partir do formato aprovado (formatos-lp.ts, gerado de
+// partir do formato aprovado (formato-<estilo>.ts, gerado de
 // gerar-formatos-lp.mjs), preenche cores, links de WhatsApp/Instagram e
 // fotos. O botão de WhatsApp já nasce no formato — ninguém mais caça
 // botão em HTML gerado. Grupo opcional sem fato no briefing sai inteiro:
 // item, categoria, oferta, destaque, prova, depoimento, passo e FAQ não
 // são inventados para preencher buraco.
-import { FORMATOS_LP } from './formatos-lp.ts';
+import { carregarFormato } from './formatos-lp.ts';
+
+// Item 65: o HTML de cada estilo só entra na memória quando aquele estilo
+// é o escolhido. Antes, importar este módulo carregava os 6 formatos
+// (444 KB) em toda partida da função, inclusive chat/posts/motion/clone.
+// Quem usa as funções síncronas abaixo (espaços, validação, montagem)
+// chama garantirFormato(estilo) antes — a ação da LP faz isso ao começar.
+const formatosCarregados = new Map<string, string>();
+export async function garantirFormato(estilo: string): Promise<void> {
+  if (!formatosCarregados.has(estilo)) {
+    formatosCarregados.set(estilo, await carregarFormato(estilo));
+  }
+}
+const formatoCarregado = (estilo: string): string => formatosCarregados.get(estilo) || '';
 
 export const ESTILOS_FORMATO = ['apple', 'xray', 'follow-mouse', 'parallax', 'cardapio', 'perfil-expert'] as const;
 // Tipo de cada formato na biblioteca: o servidor devolve junto da geração
@@ -48,7 +61,7 @@ const cacheEspacos = new Map<string, EspacoTexto[]>();
 export function espacosTexto(estilo: string): EspacoTexto[] {
   const achou = cacheEspacos.get(estilo);
   if (achou) return achou;
-  const html = (FORMATOS_LP[estilo] || '').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+  const html = formatoCarregado(estilo).replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
   const vistos = new Set<string>();
   const espacos: EspacoTexto[] = [];
   for (const m of html.matchAll(/data-texto="([^"]+)"[^>]*>([^<]*)</g)) {
@@ -65,7 +78,7 @@ export function espacosTexto(estilo: string): EspacoTexto[] {
 // efeito: hero-base/hero-revelada, hero-fundo/meio/frente). O herói do
 // follow-mouse é vídeo ([data-video]), não foto.
 export function espacosFoto(estilo: string): string[] {
-  const html = (FORMATOS_LP[estilo] || '').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+  const html = formatoCarregado(estilo).replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
   const corpo = html.slice(html.indexOf('<body'));
   return [...new Set([...corpo.matchAll(/data-foto="([^"]+)"/g)].map((m) => m[1]))];
 }
@@ -424,7 +437,7 @@ function removerBlocos(html: string, atributo: string, valor: string): string {
 // Link sem destino não fica na página: botão de WhatsApp/Instagram só
 // existe se o usuário configurou o contato.
 export function montarFormatoLP(estilo: string, m: MontagemFormato): string {
-  let html = FORMATOS_LP[estilo];
+  let html = formatoCarregado(estilo);
   if (!html) throw new Error('Escolha um estilo de página válido.');
   // O comentário de cabeçalho do arquivo aprovado descreve o exemplo de
   // teste; não vai para a página do usuário.

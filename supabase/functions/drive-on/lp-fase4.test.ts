@@ -3,7 +3,10 @@
 // Supabase mocado — só para importar as funções puras e a geração; nada aqui
 // chama a IA nem o banco de verdade: o fetch é mocado com atrasos controlados.
 import { describe, expect, it, mock } from 'bun:test';
-import { espacosTexto } from './lp-formato.ts';
+import { espacosTexto, garantirFormato } from './lp-formato.ts';
+
+// Item 65: o formato do estilo carrega antes de ler os espaços dele.
+await garantirFormato('xray');
 import { deflateSync } from 'node:zlib';
 
 // O handler do Deno.serve não é exportado: o Deno mocado captura ele aqui
