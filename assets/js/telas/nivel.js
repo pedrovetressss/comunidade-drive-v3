@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA, logoImg } from '../marca.js?v=202612141040';
-import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612141040';
-import * as C from '../conta.js?v=202612141040';
-import * as D from '../dados.js?v=202612141040';
-import * as F from './forbia.js?v=202612141040';
-import { cssDaTela } from '../ui.js?v=202612141040';
+import { MARCA, logoImg } from '../marca.js?v=202612141230';
+import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612141230';
+import * as C from '../conta.js?v=202612141230';
+import * as D from '../dados.js?v=202612141230';
+import * as F from './forbia.js?v=202612141230';
+import { cssDaTela } from '../ui.js?v=202612141230';
 await cssDaTela(import.meta.url);
 
 export async function linhaNivel() {
@@ -22,12 +22,52 @@ export async function linhaNivel() {
   return { niv, n, atual, prox, total, faltam, txt, feitos: Math.min(total, alvo) - base, alvoN: alvo - base };
 }
 
+// ---------- Nível em destaque visual (componente reutilizável) ----------
+// Selo com a arte do nível que já existe no app + número grande, barra e contagem curta:
+// o visual substitui a frase corrida que explicava o progresso em cada tela.
+// Tamanhos: 'g' (tela Seu nível), 'm' (cards de Você/Conquistas), 'p' (Perfil).
+// Com href vira link; sem href é só apresentação. A conta continua a de linhaNivel().
+export function seloNivelHTML(nivel, classe = '') {
+  // nv-arte-N: enquadramento da arte no círculo, um por nível (o personagem muda de lado
+  // em cada arte; com um corte só ele saía da foto). Posições no v3.css.
+  return `<span class="nivel-selo nv-arte-${nivel.n} ${classe}" aria-hidden="true">${img(nivel.capa, v640(nivel.capa), '')}<b class="nivel-selo-n">${nivel.n}</b></span>`;
+}
+const faltamTxt = (L) => !L.prox ? 'nível mais alto'
+  : L.faltam ? `faltam <b class="nv-num">${L.faltam}</b> ${L.faltam === 1 ? 'missão' : 'missões'} para <b>${esc(L.prox.nome)}</b>`
+  : `a próxima missão confirma <b>${esc(L.prox.nome)}</b>`;
+export function nivelVisualHTML(L, { tamanho = 'm', href = '', titulo = false } = {}) {
+  const pct = L.prox ? (L.alvoN ? Math.round((L.feitos / L.alvoN) * 100) : 0) : 100;
+  const nome = titulo ? `<h1 class="nivel-nome">${esc(L.atual.nome)}</h1>` : `<span class="nivel-nome">${esc(L.atual.nome)}</span>`;
+  const corpo = `${seloNivelHTML(L.atual)}
+    <span class="nivel-corpo">
+      <span class="nivel-rot">Nível ${L.n} de 5${C.E.verComo ? ' · simulação do admin' : ''}</span>
+      ${nome}
+      <span class="barra nivel-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${L.prox ? L.alvoN : 1}" aria-valuenow="${L.prox ? L.feitos : 1}" aria-label="${esc(L.txt)}"><i style="width:${pct}%"></i></span>
+      <span class="nivel-pe"><b class="nv-num">${L.total}</b> ${L.total === 1 ? 'missão concluída' : 'missões concluídas'}<span class="nivel-ponto" aria-hidden="true">·</span>${faltamTxt(L)}</span>
+    </span>${href ? ic('chevron-right') : ''}`;
+  return href
+    ? `<a class="nivel-visual nv-${tamanho}" href="${href}" aria-label="Seu nível: ${L.n}, ${esc(L.atual.nome)}. ${esc(L.txt)}">${corpo}</a>`
+    : `<div class="nivel-visual nv-${tamanho}">${corpo}</div>`;
+}
+// Chip do topo: o mesmo selo, pequeno, levando à tela Seu nível
+export function nivelChipHTML(L) {
+  return `<a class="nivel-chip" href="#/nivel" title="Seu nível" aria-label="Nível ${L.n}, ${esc(L.atual.nome)}. ${esc(L.txt)} Ver seu nível">
+    ${seloNivelHTML(L.atual, 'nv-chip-selo')}
+    <span class="nivel-chip-txt"><b>${esc(L.atual.nome)}</b><small>Nível ${L.n} de 5${L.prox && L.faltam ? ` · faltam ${L.faltam}` : ''}</small></span></a>`;
+}
+// Escada compacta dos 5 títulos (Como funciona): número, nome e limiar, sem frase corrida
+export function escadaMiniHTML(L) {
+  return `<ol class="escada-mini" aria-label="Seu título no perfil sobe com 4, 7, 12 e 20 missões concluídas">${L.niv.niveis.map((x) => `<li class="${x.n === L.atual.n ? 'atual' : ''} ${x.n < L.atual.n ? 'feito' : ''}">
+      <span class="escada-mini-n">${x.n}</span><b>${esc(x.nome)}</b>
+      <small>${x.missoes_acumuladas ? `${x.missoes_acumuladas} missões` : 'ao entrar'}</small></li>`).join('')}</ol>`;
+}
+
 // Os 5 títulos (parte 3.3): o nível é só título, pelo número de missões concluídas
 function escada(L) {
   const { niv, atual } = L;
   return `<section class="secao">
     <h2>Os 5 títulos</h2><div class="escada">${niv.niveis.map((x) => `<div class="card degrau ${x.n === atual.n ? 'atual' : ''} ${x.n > atual.n + 1 ? 'longe' : ''}">
-        <div class="midia">${img(x.capa, v640(x.capa), '')}</div>${x.n === atual.n ? '<span class="etiqueta-voce">Você está aqui</span>' : ''}<b>${esc(x.nome)}</b>
+        <div class="midia nv-arte-${x.n}">${img(x.capa, v640(x.capa), '')}<b class="degrau-n" aria-hidden="true">${x.n}</b></div>${x.n === atual.n ? '<span class="etiqueta-voce">Você está aqui</span>' : ''}<b>${esc(x.nome)}</b>
         <small class="fraco">${x.missoes_acumuladas ? `${x.missoes_acumuladas} missões` : 'Ao entrar'}</small></div>`).join('')}</div></section>`;
 }
 // As medalhas que a pessoa já tem (a lista completa fica em Conquistas)
@@ -44,13 +84,11 @@ export async function nivel() {
   const { niv, atual, prox } = L;
   return {
     titulo: 'Seu nível',
-    html: `<section class="nivel-topo">
-        <div class="midia chanfro">${img(atual.capa, v640(atual.capa), `Nível ${atual.n}: ${atual.nome}`, { eager: true })}</div>
-        <div style="display:grid;gap:10px"><span class="rotulo">Nível ${atual.n} de 5${C.E.verComo ? ' · simulação do admin' : ''}</span><h1>${esc(atual.nome)}</h1>
-          <p class="mudo" style="font-size:1.0625rem">${esc(atual.frase)}</p>
-          <p><b>${L.total} ${L.total === 1 ? 'missão concluída' : 'missões concluídas'}</b> · ${esc(L.txt)}</p>${prox ? F.barra(L.feitos, L.alvoN) : ''}
-          ${niv.intro ? `<p class="fraco">${esc(niv.intro)}</p>` : ''}
-          <p class="nivel-certs">${C.pro() ? `<a href="#/certificado">${ic('award', 'p')} Certificado de nível</a><a href="#/certificado/engenharia">${ic('award', 'p')} Certificado de Engenharia de IA</a>` : `<a href="#/planos">${ic('lock', 'p')} Certificados no Pro</a>`}</p></div></section>
+    html: `<section class="card pad nivel-topo">
+        ${nivelVisualHTML(L, { tamanho: 'g', titulo: true })}
+        <p class="mudo nivel-frase">${esc(atual.frase)}</p>
+        ${niv.intro ? `<p class="fraco">${esc(niv.intro)}</p>` : ''}
+        <p class="nivel-certs">${C.pro() ? `<a href="#/certificado">${ic('award', 'p')} Certificado de nível</a><a href="#/certificado/engenharia">${ic('award', 'p')} Certificado de Engenharia de IA</a>` : `<a href="#/planos">${ic('lock', 'p')} Certificados no Pro</a>`}</p></section>
       ${await medalhas()}
       ${escada(L)}`,
   };

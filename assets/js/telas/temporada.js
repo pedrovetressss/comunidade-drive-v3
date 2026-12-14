@@ -1,12 +1,12 @@
 // Temporada (parte 3.3, lote 6; planta 1.3): a jornada do mês, com o assunto de IA do momento, e a barra de prêmios grátis e Pro.
 // Também os prêmios da sequência (3, 7 e 30 dias). O servidor confere e entrega cada prêmio (schema-v3-temporada.sql);
 // a tela só mostra quanto falta e o botão de resgatar.
-import { esc, ic, img, toast } from '../ui.js?v=202612141040';
-import * as C from '../conta.js?v=202612141040';
-import * as D from '../dados.js?v=202612141040';
-import * as F from './forbia.js?v=202612141040';
-import { render, marcarTopoSujo } from '../app.js?v=202612141040';
-import { cssDaTela } from '../ui.js?v=202612141040';
+import { esc, ic, img, toast } from '../ui.js?v=202612141230';
+import * as C from '../conta.js?v=202612141230';
+import * as D from '../dados.js?v=202612141230';
+import * as F from './forbia.js?v=202612141230';
+import { render, marcarTopoSujo } from '../app.js?v=202612141230';
+import { cssDaTela } from '../ui.js?v=202612141230';
 await cssDaTela(import.meta.url);
 
 const hojeBR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
@@ -44,13 +44,13 @@ function botao(premio, rotulo, extra = '') {
   return `<button class="btn pequeno" data-premio="${esc(premio)}"${extra}>${esc(rotulo)}</button>`;
 }
 
-// O passe da temporada: a capa com o número e a contagem, a barra de missões em segmentos e as duas trilhas de
+// O passe da temporada: a capa com o número, a barra de missões em segmentos (sem contagem escrita) e as duas trilhas de
 // prêmios (grátis e Pro) em blocos, cada um ganho, o próximo ou trancado. Os prêmios e o resgate são os mesmos de sempre.
 const premioBloco = ({ estado, icone, titulo, texto, meta, acao, prog }) => `<li class="passe-premio ${estado}">
     <span class="pp-meta">${meta}</span>
     <span class="pp-ic">${ic(estado === 'ganho' ? 'check' : estado === 'trancado' ? 'lock' : icone)}</span>
     <b>${esc(titulo)}</b><small>${texto}</small>${acao || ''}
-    ${prog ? `<span class="pp-prog"><span class="pp-barra"><i style="width:${Math.min(100, Math.round((prog[0] / prog[1]) * 100))}%"></i></span><small>${Math.min(prog[0], prog[1])}/${prog[1]}</small></span>` : ''}</li>`;
+    ${prog ? `<span class="pp-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${prog[1]}" aria-valuenow="${Math.min(prog[0], prog[1])}" aria-label="${Math.min(prog[0], prog[1])} de ${prog[1]}"><span class="pp-barra"><i style="width:${Math.min(100, Math.round((prog[0] / prog[1]) * 100))}%"></i></span></span>` : ''}</li>`;
 
 export async function blocoTemporada() {
   const t = await temporadaAtual();
@@ -64,12 +64,12 @@ export async function blocoTemporada() {
   // o próximo prêmio grátis ainda não ganho fica aceso ("o próximo")
   const fases = [
     { ok: p.feitas >= g.ia.meta, icone: 'sparkles', titulo: g.ia.titulo, meta: `${g.ia.meta} missões`, prog: [p.feitas, g.ia.meta],
-      texto: p.feitas >= g.ia.meta ? `${esc(g.ia.texto)} · já vale hoje` : `${esc(g.ia.texto)} · ${falta(g.ia.meta - p.feitas, 'missão', 'missões')}` },
+      texto: p.feitas >= g.ia.meta ? `${esc(g.ia.texto)} · já vale hoje` : esc(g.ia.texto) },
     { ok: p.ilhaOk, icone: 'zap', titulo: g.pro.titulo, meta: 'ilha grátis', prog: [p.feitasGratis, p.nGratis],
-      texto: `ao conquistar a ilha ${esc(p.ilhasGratis)}${p.ilhaOk ? '' : ` · ${falta(p.nGratis - p.feitasGratis, 'missão', 'missões')}`}`,
+      texto: `ao conquistar a ilha ${esc(p.ilhasGratis)}`,
       acao: p.ilhaOk ? botao(`pro:temporada:${t.id}`, 'Resgatar') : '' },
     { ok: p.feitas >= g.bau.meta, icone: 'gift', titulo: g.bau.titulo, meta: `${g.bau.meta} missões`, prog: [p.feitas, g.bau.meta],
-      texto: p.feitas >= g.bau.meta ? esc(g.bau.texto) : `${esc(g.bau.texto)} · ${falta(g.bau.meta - p.feitas, 'missão', 'missões')}`,
+      texto: esc(g.bau.texto),
       acao: p.feitas >= g.bau.meta ? botao(`bau:temporada:${t.id}`, 'Abrir o baú', ` data-jornada="${esc(j.id)}"`) : '' },
   ];
   const prox = fases.findIndex((f) => !f.ok);
@@ -94,7 +94,7 @@ export async function blocoTemporada() {
         <div class="passe-topo"><span class="passe-selo">${ic('trophy', 'p')}Temporada ${t.n} · ${esc(mes)}</span>
           <span class="passe-tempo">${ic('timer', 'p')}${dias === 1 ? 'Último dia' : `Faltam ${dias} dias`}</span></div>
         <h2>${esc(t.titulo)}</h2><p>${esc(j.subtitulo)}</p>
-        <div class="passe-nivel"><span><b>${p.feitas}</b>/${p.ms.length} missões</span><span class="passe-segs" aria-hidden="true">${segs}</span></div>
+        <div class="passe-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="${p.ms.length}" aria-valuenow="${p.feitas}" aria-label="${p.feitas} de ${p.ms.length} missões da temporada"><span class="passe-segs" aria-hidden="true">${segs}</span></div>
         <div class="acoes"><a class="btn acao" href="#/jornada/${j.id}">${p.feitas ? 'Continuar' : 'Começar'}${ic('arrow-right')}</a></div>
       </div></div>
     <div class="passe-trilhas">${gratis}${pro}</div></section>`;
@@ -118,7 +118,7 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   const premio = b.dataset.premio;
   if (premio.startsWith('bau:')) {
-    const B = await import('./bau.js?v=202612141040');
+    const B = await import('./bau.js?v=202612141230');
     const jornada = b.dataset.jornada || (await F.proximaMissao())?.jornada?.id;
     B.mostrarBauPremio(premio, premio.includes('temporada') ? 'Prêmio da temporada' : 'Prêmio da sequência · 7 dias', jornada);
     return;

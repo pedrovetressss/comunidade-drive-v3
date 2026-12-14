@@ -9,6 +9,17 @@
 .ilha a:hover .ilha-img, .ilha a:focus-visible .ilha-img { filter: brightness(1.15); }
 .voce-pino::after { content: ''; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); border: 6px solid transparent; border-top: 7px solid var(--drive-sol); }
 .ilha.atual .ilha-status { color: var(--destaque); font-weight: 700; }
+/* Progresso da ilha em pontos, um por missão: cheio = feita. Sem contagem escrita
+   (grupo/jornada/ilha com número empilhado confundia); a conta fica no aria-label. */
+.ilha-pontos { display: inline-flex; gap: 5px; align-items: center; padding: 3px 0; }
+.ilha-pontos i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--texto-3); box-sizing: border-box; }
+.ilha-pontos i.ok { background: var(--destaque); border-color: var(--destaque); }
+.ilha.atual .ilha-pontos i, .season-jornada .ilha.acesa .ilha-pontos i { border-color: var(--destaque); }
+/* Card da jornada em Negócios: um ponto por ilha (cheio = conquistada, anel = em andamento) */
+.card-ilhas > span[aria-hidden] { display: inline-flex; gap: 5px; align-items: center; }
+.card-ilhas i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--texto-3); box-sizing: border-box; }
+.card-ilhas i.ok { background: var(--destaque); border-color: var(--destaque); }
+.card-ilhas i.meio { border-color: var(--destaque); box-shadow: inset 0 0 0 2px var(--superficie); background: var(--destaque); }
 .ilha.trancada .ilha-txt b { color: var(--texto-3); }
 @media (prefers-reduced-motion: reduce) {
   .ilha-img { animation: none; }
@@ -116,7 +127,6 @@
   background: color-mix(in srgb, var(--drive-roxo) 26%, transparent);
   border: 1px solid color-mix(in srgb, var(--drive-roxo) 55%, transparent); }
 .season-grupo-cab h2 { font-size: 1.625rem; }
-.season-grupo-cab .fraco { margin-left: auto; }
 .season-jornada { margin-top: 28px; }
 .season-jornada-cab { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 16px;
   border: 1px solid var(--borda); background: var(--superficie); color: inherit; text-decoration: none; }
@@ -141,16 +151,13 @@
 .season-jornada .ilha.acesa .ilha-img.redonda img { border-color: var(--destaque); }
 @media (max-width: 560px) {
   .season-grupo-cab h2 { font-size: 1.375rem; }
-  .season-grupo-cab .fraco { margin-left: 52px; flex-basis: 100%; }
-  /* Meta embaixo do título, alinhada com ele: ao lado, ela roubava a largura e o título
-     quebrava em 5 linhas a 320px. A capa ocupa as duas linhas, centrada. */
-  .season-jornada-cab { display: grid; grid-template-columns: 56px minmax(0, 1fr);
-    grid-template-areas: 'capa txt' 'capa meta'; column-gap: 12px; row-gap: 8px; padding: 12px; }
-  .season-jornada-capa { grid-area: capa; align-self: center; width: 56px; height: 56px; border-radius: 12px; }
-  .season-jornada-txt { grid-area: txt; }
+  /* Sem contagem na meta, ela é só a seta (e o selo no ápice): fica na linha do título,
+     sem roubar largura dele. */
+  .season-jornada-cab { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto;
+    column-gap: 12px; padding: 12px; }
+  .season-jornada-capa { align-self: center; width: 56px; height: 56px; border-radius: 12px; }
   .season-jornada-txt h3 { font-size: 1.0625rem; }
-  .season-jornada-meta { grid-area: meta; display: flex; align-items: center; justify-content: space-between;
-    gap: 8px; margin-left: 0; font-size: .8125rem; text-align: left; }
+  .season-jornada-meta { margin-left: 0; font-size: .8125rem; }
 }
 /* ---------- Ápice da Season: o Topo (Engenharia de IA) monumental (pedido do Pedro, 14/12) ----------
    Só apresentação: gamificação, dados, desbloqueio, links, estados e certificado seguem os
@@ -177,8 +184,7 @@
 .season-jornada-apice .season-jornada-txt small { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .season-jornada-apice .season-jornada-txt h3 { font: 800 1.625rem/1.12 var(--drive-font-display); letter-spacing: -.015em; }
 .season-jornada-apice .season-jornada-txt small { font-size: 1rem; }
-.season-jornada-apice .season-jornada-meta { color: var(--texto-2); font-size: .9375rem; min-width: 190px; }
-.season-jornada-apice .season-jornada-meta .barra { width: 100%; }
+.season-jornada-apice .season-jornada-meta { color: var(--texto-2); font-size: .9375rem; }
 /* Caminho mais espaçado, para as ilhas maiores respirarem sem encostar uma na outra nem no certificado */
 .season-jornada-apice .jornada-ilhas.caminho-rolavel .ilhas-3d { height: calc(var(--n) * 246px); margin-bottom: 84px; }
 /* As ilhas crescem de escala até a última, bem maior: a subida fica visível no desenho */
@@ -229,8 +235,7 @@
   .season-grupo-apice { padding-top: 40px; }
   .season-grupo-apice .season-grupo-n { width: 46px; height: 46px; font-size: 1.1875rem; }
   .season-grupo-apice .season-grupo-cab h2 { font-size: 1.875rem; }
-  .season-grupo-apice .season-grupo-cab .fraco { margin-left: 62px; }
-  .season-jornada-apice .season-jornada-cab { grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; padding: 16px; }
+  .season-jornada-apice .season-jornada-cab { grid-template-columns: 72px minmax(0, 1fr) auto; column-gap: 14px; padding: 16px; }
   .season-jornada-apice .season-jornada-capa { width: 72px; height: 72px; border-radius: 14px; }
   .season-jornada-apice .season-jornada-txt h3 { font-size: 1.3125rem; }
   .season-jornada-apice .season-jornada-txt small { font-size: .9375rem; }
@@ -238,8 +243,6 @@
   .season-jornada-apice .ilha:nth-child(6) { --escala: 1.2; }
   .season-jornada-apice .ilha:nth-child(7) { --escala: 1.62; left: 37%; }
   .season-jornada-apice .ilha:nth-child(7).esq .ilha-txt { left: 33cqw; width: 34cqw; }
-  .season-jornada-apice .season-jornada-meta { min-width: 0; }
-  .season-jornada-apice .season-jornada-meta .barra { display: none; }
   .season-jornada-apice .ilha:nth-child(7) .ilha-txt b { font-size: 1.125rem; }
   .season-jornada-apice .linha-cert { padding: 16px; font-size: 1rem; }
   .season-jornada-apice .linha-cert .selo-linha { width: 72px; }

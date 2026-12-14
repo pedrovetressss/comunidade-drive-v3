@@ -1,8 +1,4 @@
 /* Estilo só da tela nivel (assets/js/telas/nivel.js carrega este arquivo antes de desenhar). O que é comum fica no v3.css. */
-@media (max-width: 900px) {
-  .nivel-topo { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .nivel-topo .midia { max-width: 320px; }
-}
 /* ---------- Certificados (Método DRIVE e Mapa de Engenharia de IA) ---------- */
 .conteudo.largo-cert { max-width: 1060px; }
 .cert-acoes { margin-bottom: 16px; align-items: center; }
