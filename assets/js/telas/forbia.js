@@ -141,26 +141,39 @@ export function montarIndice(raizEl, sinal) {
 const negadoPro = new Set();
 export async function abrirDireto(tipo, ref, { pro = false } = {}) {
   if (C.pro()) return '';
+  // Atalhos de quem já tem direito ao conteúdo, antes de qualquer trava ou
+  // conferência: quem já concluiu e quem liberou pelo baú entra direto,
+  // mesmo se o servidor falhar ou se um veredito antigo ficou no cache.
+  if (C.feito(tipo, ref)) return '';
+  if (C.liberado(tipo, ref)) return '';
   if (pro) { bateuLimite(tipo, ref); return 'pro'; }
-  if (tipo === 'missao' || C.feito(tipo, ref)) return '';
+  if (tipo === 'missao') return '';
   const chave = `${tipo}:${ref}`;
   if (negadoPro.has(chave)) return 'pro';
-  const hash = location.hash;
-  // Conteúdo grátis: o servidor não trava a abertura (registrar_acesso_v3 só registra o acesso do dia;
-  // o limite diário não se aplica a conteúdo grátis — ver supabase/final-sinais.sql). O registro roda em
-  // segundo plano, depois que a página já apareceu: antes, a página esperava 2 RPCs em série
-  // (registrar_acesso_v3 e acessos_hoje_v3, dentro de C.abrir) antes de mostrar qualquer coisa.
-  // Se o servidor negar (motivo 'pro'), o veredito fica guardado e a tela é redesenhada: na remontagem
-  // abrirDireto devolve 'pro' do cache e os chamadores montam fechado (F.porta('pro'), sem passos nem
-  // prompt — conteudos.js e jornada.js). Só redesenha se a pessoa ainda estiver neste conteúdo.
-  C.abrir(tipo, ref).then((r) => {
-    if (!r || r.permitido) return;
-    bateuLimite(tipo, ref);
-    if (r.motivo !== 'pro') return;
-    negadoPro.add(chave);
-    if (location.hash === hash) render();
-  }).catch((erro) => { console.warn('Não deu para conferir o acesso com o servidor; o conteúdo segue aberto.', erro); });
-  return '';
+  // Decisão do Pedro (item 50): conteúdo fecha quando o servidor falhar.
+  // Antes, o conteúdo aparecia e a conferência rodava em segundo plano; se
+  // o servidor não respondia, ficava aberto (fail-open) — inclusive conteúdo
+  // que o catálogo do servidor marca como Pro mesmo com a flag da tela
+  // dizendo grátis. Agora o veredito do servidor vem antes de mostrar: Pro
+  // negado fecha como Pro, falha de conferência fecha com tentar de novo
+  // (porta('erro')). Quem é Pro, quem já concluiu, quem liberou pelo baú e
+  // missão de ilha aberta não esperam conferência nenhuma, como antes.
+  try {
+    // Tempo limite da conferência: servidor pendurado não segura a tela
+    // para sempre — passado o prazo, fecha com tentar de novo, igual a erro.
+    const r = await Promise.race([
+      C.abrir(tipo, ref),
+      new Promise((_, rejeitar) => setTimeout(() => rejeitar(new Error('A conferência de acesso demorou demais.')), 10000)),
+    ]);
+    if (r?.permitido) return '';
+    // Métrica bateu_limite só para bloqueio Pro de verdade: erro de
+    // conferência não é a pessoa batendo no limite.
+    if (r?.motivo === 'pro') { bateuLimite(tipo, ref); negadoPro.add(chave); return 'pro'; }
+    return 'erro';
+  } catch (erro) {
+    console.warn('Não deu para conferir o acesso com o servidor; o conteúdo fica fechado até tentar de novo.', erro);
+    return 'erro';
+  }
 }
 // Só explica um bloqueio real; não exibe aviso preventivo de acesso diário.
 export function avisoLimite(estado = '') {
@@ -176,6 +189,9 @@ function bateuLimite(tipo, ref) {
   import('../uso.js?v=202612142200').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
 }
 export function porta(estado) {
+  if (estado === 'erro') return `<div class="card porta">${ic('triangle-alert', 'g')}<h3>Não deu para conferir o seu acesso agora</h3>
+      <p class="mudo">Confira a conexão e tente de novo. O conteúdo abre assim que o servidor responder.</p>
+      <div class="acoes"><button class="btn acao" onclick="location.reload()">${ic('refresh-cw')}Tentar de novo</button></div></div>`;
   return estado === 'pro'
     ? `<div class="card porta">${ic('lock', 'g')}<h3>Este conteúdo abre no Pro</h3>
       <p class="mudo">No Pro, abre agora, com todas as ilhas, projetos e conteúdos sem limite.</p>
