@@ -320,3 +320,87 @@
   .passe-linha.gratis .passe-rot.com-arte { min-height: 76px; }
   .passe-premio { padding: 26px 12px 12px; }
 }
+
+/* Card do Em alta no mobile reorganizado (14/12): menos caixas disputando,
+   hierarquia numa coluna só. Selos viram uma linha de texto (sem pílula),
+   o método sai da caixa dentro da caixa e vira linha com filete, as artes
+   de banner das trilhas viram miniatura ao lado do título e cada recompensa
+   vira linha de lista com o ícone à esquerda — sem card, sem selo em caixa
+   alta flutuando, sem linha do tempo. Lima só na ação e no progresso.
+   Mesmos textos, dados, período, recompensas e resgate; desktop intocado. */
+@media (max-width: 720px) {
+  .passe { gap: 18px; }
+  .passe-hero { border-radius: 24px; background: #160338; box-shadow: none; }
+  .passe-fundo { height: 106px; }
+  .passe-fundo img { object-position: 70% 28%; }
+  .passe-hero::before { inset: 0 0 auto; height: 106px;
+    background: linear-gradient(0deg, #160338 0%, rgba(22,3,56,.25) 45%, transparent 75%); }
+  .passe-corpo { padding: 114px 20px 18px; gap: 0; min-width: 0; }
+  .passe-topo { flex-direction: column; align-items: flex-start; gap: 3px; margin-bottom: 13px; }
+  .passe-selo { padding: 0; background: none; color: var(--drive-sol); font-size: .84rem; letter-spacing: .01em; text-transform: none; white-space: nowrap; }
+  .passe-tempo { padding: 0; background: none; border: 0; backdrop-filter: none; color: rgba(255,255,255,.62);
+    font-size: .72rem; font-weight: 500; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+  .passe-tempo svg { display: none; }
+  .passe-corpo h2 { margin: 0; font-size: 2rem; line-height: 1.02; }
+  .passe-corpo > p { margin-top: 9px; color: var(--drive-texto-sobre-noite); font-size: .94rem; line-height: 1.52; }
+  .passe-metodo { margin-top: 15px; padding: 14px 0 0; border: 0; border-top: 1px solid rgba(201,168,255,.24);
+    border-radius: 0; background: none; backdrop-filter: none;
+    grid-template-columns: 54px minmax(0,1fr); gap: 13px; align-items: start; }
+  .passe-metodo-arte { height: 54px; min-height: 0; border-radius: 12px; }
+  .passe-metodo-txt { gap: 3px; align-content: start; }
+  .passe-metodo-rot { color: var(--drive-lilas); font-size: .78rem; letter-spacing: 0; text-transform: none; }
+  .passe-metodo-rot svg { display: none; }
+  .passe-metodo b { font-size: 1.05rem; line-height: 1.22; }
+  .passe-metodo small { color: rgba(255,255,255,.72); font-size: .85rem; line-height: 1.45; }
+  .passe-metodo .pp-tranca { margin-top: 3px; color: rgba(255,255,255,.78); font-size: .82rem; font-weight: 600; }
+  .passe-metodo .btn { margin-top: 6px; }
+  .passe-progresso { margin-top: 15px; gap: 7px; font-size: .85rem; }
+  .passe-segs i { height: 5px; }
+  .passe-segs i.ok { box-shadow: none; }
+  .passe-corpo .acoes { margin-top: 14px; }
+  .passe-corpo .acoes .btn { min-height: 52px; }
+
+  .passe-trilha-cab h3 { font-size: 1.25rem; }
+  .passe-trilhas { gap: 12px; }
+  .passe-linha, .passe-linha.gratis { padding: 16px; gap: 6px; border-radius: 20px; }
+  .passe-linha.pro { box-shadow: none; }
+  .passe-rot.com-arte, .passe-linha.pro .passe-rot.com-arte, .passe-linha.gratis .passe-rot.com-arte {
+    display: grid; grid-template-columns: minmax(0,1fr) 52px; align-items: center; gap: 12px;
+    min-height: 0; padding: 0; overflow: visible; background: none; box-shadow: none; isolation: auto; }
+  .passe-rot.com-arte::after { content: none; }
+  .passe-rot.com-arte img { position: static; order: 2; width: 52px; height: 52px; border-radius: 12px; filter: none; z-index: auto; object-position: 32% 32%; }
+  .passe-rot.com-arte > span { order: 1; min-width: 0; }
+  .passe-rot.com-arte b, .passe-linha.gratis .passe-rot.com-arte b { font-size: 1.12rem; color: var(--texto); }
+  .passe-linha.pro .passe-rot.com-arte b { color: var(--texto); }
+  .passe-rot.com-arte small { color: var(--texto-2); font-size: .84rem; }
+  .passe-rot.com-arte .passe-cta { order: 3; grid-column: 1 / -1; width: 100%; min-height: 48px; margin-top: 6px; justify-content: center; }
+
+  .passe-linha ol { gap: 0; }
+  .passe-linha.gratis ol::before { content: none; }
+  .passe-premio, .passe-linha.gratis .passe-premio {
+    display: grid; grid-template-columns: 34px minmax(0,1fr); column-gap: 12px; row-gap: 2px;
+    align-items: start; margin: 0; padding: 14px 2px; border: 0; border-radius: 0; background: none; box-shadow: none; min-height: 0; }
+  .passe-linha.gratis .passe-premio::before { content: none; }
+  .passe-linha.gratis .passe-premio + .passe-premio { border-top: 1px solid var(--borda); }
+  .pp-ic { position: static; grid-column: 1; grid-row: 1 / span 5; width: 34px; height: 34px;
+    background: none; color: var(--link); }
+  .pp-meta { position: static; grid-column: 2; font-size: .76rem; font-weight: 700; letter-spacing: 0;
+    text-transform: none; color: var(--texto-3); }
+  .passe-premio b, .passe-linha.gratis .passe-premio b { grid-column: 2; padding-right: 0; font-size: .98rem; line-height: 1.25; }
+  .passe-premio small { grid-column: 2; font-size: .86rem; line-height: 1.45; color: var(--texto-2); }
+  .pp-lista { margin-top: 6px; line-height: 1.5; }
+  .passe-premio .btn, .passe-premio .premio-feito { grid-column: 2; justify-self: start; margin-top: 8px; }
+  .pp-prog { grid-column: 2; margin-top: 9px; padding-top: 0; }
+  .pp-barra { display: block; height: 5px; }
+  .passe-premio.proximo { border: 0; box-shadow: none; }
+  .passe-premio.proximo .pp-ic { background: none; color: var(--destaque); animation: none; }
+  .passe-premio.proximo .pp-meta { color: var(--destaque); }
+  .passe-premio.ganho { border: 0; background: none; }
+  .passe-premio.ganho .pp-ic { background: none; color: var(--ok); }
+  .passe-linha.pro .passe-premio.trancado { border: 0; }
+  .passe-linha.pro .passe-premio.trancado .pp-ic { background: none; color: var(--link); }
+  .passe-premio.com-arte-premio { grid-template-columns: 44px minmax(0,1fr); }
+  .passe-premio.com-arte-premio .pp-ic { display: none; }
+  .pp-arte-premio { position: static; grid-column: 1; grid-row: 1 / span 5; width: 44px; height: 44px; border-radius: 10px; }
+  .passe-premio.com-arte-premio b, .passe-premio.com-arte-premio small { padding-right: 0; }
+}
