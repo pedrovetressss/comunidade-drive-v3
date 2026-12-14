@@ -1,10 +1,11 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612141400';
-import * as C from '../conta.js?v=202612141400';
-import * as D from '../dados.js?v=202612141400';
-import * as F from './forbia.js?v=202612141400';
-import { cssDaTela } from '../ui.js?v=202612141400';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612141400';
+import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612141430';
+import * as C from '../conta.js?v=202612141430';
+import * as D from '../dados.js?v=202612141430';
+import * as F from './forbia.js?v=202612141430';
+import { cssDaTela } from '../ui.js?v=202612141430';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612141430';
+import { abasNegocios } from './abas-negocios.js?v=202612141430';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
@@ -89,7 +90,8 @@ export async function projetos() {
   const p = await D.projetos();
   return {
     titulo: p.titulo,
-    html: `<header class="card largo explicacao"><div class="midia">${img('assets/midia/capas/telas/projetos-prontos.webp', 'assets/midia/capas/telas/projetos-prontos-640.webp', 'Robô Drive montando um sistema pronto', { eager: true })}</div>
+    html: `${abasNegocios('projetos')}
+      <header class="card largo explicacao"><div class="midia">${img('assets/midia/capas/telas/projetos-prontos.webp', 'assets/midia/capas/telas/projetos-prontos-640.webp', 'Robô Drive montando um sistema pronto', { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(p.titulo)}</h1><p class="subtitulo">${esc(p.linha)}</p></div></header>
       <div class="grade">${p.itens.map((x) => `<div>${F.card({
         href: `#/projetos/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.linha,
@@ -240,7 +242,8 @@ export async function biblioteca() {
   }));
   return {
     titulo: b.titulo,
-    html: `<header class="card largo explicacao"><div class="midia">${img('assets/midia/capas/telas/biblioteca.webp', 'assets/midia/capas/telas/biblioteca-640.webp', 'Robô Drive diante de prateleiras de ferramentas de IA', { eager: true })}</div>
+    html: `${abasNegocios('biblioteca')}
+      <header class="card largo explicacao"><div class="midia">${img('assets/midia/capas/telas/biblioteca.webp', 'assets/midia/capas/telas/biblioteca-640.webp', 'Robô Drive diante de prateleiras de ferramentas de IA', { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(b.titulo)}</h1><p class="subtitulo">${esc(b.linha.replace('{n}', b.itens.length))}</p></div></header>
       <label class="busca">${ic('search')}<span class="sr">Buscar</span><input type="search" id="busca" placeholder="Buscar pelo nome ou pelo que faz"></label>
       <div class="cab-linha">${filtrosHTML('Categoria', cats, (f) => (f === 'Todos' ? b.itens.length : b.categorias[f] || 0))}
