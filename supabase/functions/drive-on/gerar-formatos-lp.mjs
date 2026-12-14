@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const origem = resolve(process.argv[2] || join(aqui, '../../../../formatos-lp'));
-const ESTILOS = ['apple', 'xray', 'follow-mouse', 'parallax'];
+const ESTILOS = ['apple', 'xray', 'follow-mouse', 'parallax', 'cardapio', 'perfil-expert'];
 
 const partes = [];
 const hashes = [];
@@ -28,8 +28,9 @@ for (const estilo of ESTILOS) {
 }
 
 const modulo = `// GERADO por gerar-formatos-lp.mjs — não editar na mão.
-// Formatos premium de LP aprovados pelo Pedro (Apple grátis; xray,
-// follow-mouse e parallax Pro, cada um com o efeito-identidade embutido).
+// Formatos premium aprovados pelo Pedro (LP Apple grátis; xray,
+// follow-mouse e parallax Pro com o efeito-identidade embutido;
+// cardápio grátis com GSAP+Motion; perfil de expert Pro).
 // Cópia fiel dos arquivos de origem:
 ${hashes.join('\n')}
 // Para atualizar: aprovar o formato novo e rodar o gerador de novo.

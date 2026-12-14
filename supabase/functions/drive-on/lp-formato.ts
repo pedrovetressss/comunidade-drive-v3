@@ -1,14 +1,22 @@
-// Formatos premium de LP (decisão do Pedro): Apple grátis; xray,
-// follow-mouse e parallax Pro, cada um com o efeito-identidade embutido no
-// HTML pronto. A IA escreve só os textos dos espaços [data-texto], a partir
-// do briefing e da receita daquele estilo; estrutura, CSS, ordem das seções
-// e efeito não mudam. O servidor monta o HTML final a partir do formato
-// aprovado (formatos-lp.ts, gerado de gerar-formatos-lp.mjs), preenche
-// cores, links de WhatsApp/Instagram e fotos. O botão de WhatsApp já nasce
-// no formato — ninguém mais caça botão em HTML gerado.
+// Formatos premium (decisão do Pedro): LP Apple grátis; xray,
+// follow-mouse e parallax Pro, cada um com o efeito-identidade embutido;
+// cardápio grátis com GSAP+Motion; perfil de expert Pro. HTML pronto em
+// todos: a IA escreve só os textos dos espaços [data-texto], a partir do
+// briefing e da receita daquele estilo quando ela existe; estrutura, CSS,
+// ordem das seções e efeito não mudam. O servidor monta o HTML final a
+// partir do formato aprovado (formatos-lp.ts, gerado de
+// gerar-formatos-lp.mjs), preenche cores, links de WhatsApp/Instagram e
+// fotos. O botão de WhatsApp já nasce no formato — ninguém mais caça
+// botão em HTML gerado. Grupo opcional sem fato no briefing sai inteiro:
+// item, categoria, oferta, destaque, prova, depoimento, passo e FAQ não
+// são inventados para preencher buraco.
 import { FORMATOS_LP } from './formatos-lp.ts';
 
-export const ESTILOS_FORMATO = ['apple', 'xray', 'follow-mouse', 'parallax'] as const;
+export const ESTILOS_FORMATO = ['apple', 'xray', 'follow-mouse', 'parallax', 'cardapio', 'perfil-expert'] as const;
+// Tipo de cada formato na biblioteca: o servidor devolve junto da geração
+// para o front nomear a entrega (página, cardápio ou perfil) sem adivinhar.
+export const tipoDoFormato = (estilo: string): string =>
+  estilo === 'cardapio' ? 'cardapio' : estilo === 'perfil-expert' ? 'perfil-pessoal' : 'landing-page';
 export type EstiloFormato = typeof ESTILOS_FORMATO[number];
 export const ehEstiloFormato = (v: unknown): v is EstiloFormato =>
   typeof v === 'string' && (ESTILOS_FORMATO as readonly string[]).includes(v);
@@ -22,6 +30,9 @@ const esc = (t: string) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&a
 function limiteTexto(nome: string, exemplo: string): number {
   const base = Math.ceil(exemplo.trim().length * 1.7);
   if (nome === 'garantia-valor') return Math.max(24, base);
+  if (nome.endsWith('-preco')) return Math.max(24, base);
+  if (nome === 'destaque-selo') return Math.max(32, base);
+  if (nome === 'credencial' || nome === 'depoimento-autor' || nome === 'depoimento-cargo') return Math.min(90, Math.max(48, base));
   if (nome.endsWith('-valor')) return Math.max(18, base);
   if (nome.endsWith('-eyebrow')) return Math.max(28, base);
   if (nome.endsWith('-titulo') || nome === 'marca') return Math.min(90, Math.max(48, base));
@@ -37,7 +48,7 @@ const cacheEspacos = new Map<string, EspacoTexto[]>();
 export function espacosTexto(estilo: string): EspacoTexto[] {
   const achou = cacheEspacos.get(estilo);
   if (achou) return achou;
-  const html = FORMATOS_LP[estilo] || '';
+  const html = (FORMATOS_LP[estilo] || '').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
   const vistos = new Set<string>();
   const espacos: EspacoTexto[] = [];
   for (const m of html.matchAll(/data-texto="([^"]+)"[^>]*>([^<]*)</g)) {
@@ -54,15 +65,63 @@ export function espacosTexto(estilo: string): EspacoTexto[] {
 // efeito: hero-base/hero-revelada, hero-fundo/meio/frente). O herói do
 // follow-mouse é vídeo ([data-video]), não foto.
 export function espacosFoto(estilo: string): string[] {
-  const html = FORMATOS_LP[estilo] || '';
+  const html = (FORMATOS_LP[estilo] || '').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
   const corpo = html.slice(html.indexOf('<body'));
   return [...new Set([...corpo.matchAll(/data-foto="([^"]+)"/g)].map((m) => m[1]))];
 }
 
-// O par da garantia é opcional: briefing sem garantia não pode ganhar uma
-// inventada, então a IA omite os dois espaços e a seção sai da página.
-// Um só dos dois é erro (valor sem explicação, ou explicação sem valor).
+// Grupos opcionais: fato que o briefing não traz não pode ser inventado,
+// então a IA omite o grupo inteiro e o bloco sai da página na montagem
+// (data-opcional com o mesmo nome do grupo). Grupo pela metade é erro:
+// título sem texto, ou texto sem título, rejeita nomeando o que falta.
+// A garantia da LP é o grupo original; cardápio e perfil seguem a mesma
+// regra para item, categoria, oferta, destaque, prova e depoimento.
 export const ESPACOS_GARANTIA = ['garantia-valor', 'garantia-texto'] as const;
+const GRUPOS_OPCIONAIS: Record<string, Record<string, string[]>> = {
+  apple: { garantia: [...ESPACOS_GARANTIA] },
+  xray: { garantia: [...ESPACOS_GARANTIA] },
+  'follow-mouse': { garantia: [...ESPACOS_GARANTIA] },
+  parallax: { garantia: [...ESPACOS_GARANTIA] },
+  cardapio: {
+    'fato-1': ['fato-1-valor', 'fato-1-rotulo'],
+    'fato-2': ['fato-2-valor', 'fato-2-rotulo'],
+    'fato-3': ['fato-3-valor', 'fato-3-rotulo'],
+    destaque: ['destaque-titulo', 'destaque-texto'],
+    'item-1-2': ['item-1-2-titulo', 'item-1-2-texto'],
+    'item-1-3': ['item-1-3-titulo', 'item-1-3-texto'],
+    'categoria-2': ['categoria-2-titulo', 'categoria-2-texto', 'item-2-1-titulo', 'item-2-1-texto'],
+    'item-2-2': ['item-2-2-titulo', 'item-2-2-texto'],
+    'item-2-3': ['item-2-3-titulo', 'item-2-3-texto'],
+    'categoria-3': ['categoria-3-titulo', 'categoria-3-texto', 'item-3-1-titulo', 'item-3-1-texto'],
+    'item-3-2': ['item-3-2-titulo', 'item-3-2-texto'],
+    'item-3-3': ['item-3-3-titulo', 'item-3-3-texto'],
+    oferta: ['oferta-titulo', 'oferta-texto'],
+    'passo-2': ['passo-2-titulo', 'passo-2-texto'],
+    'passo-3': ['passo-3-titulo', 'passo-3-texto'],
+    'faq-2': ['faq-2-pergunta', 'faq-2-resposta'],
+    'faq-3': ['faq-3-pergunta', 'faq-3-resposta'],
+  },
+  'perfil-expert': {
+    'prova-1': ['prova-1-valor', 'prova-1-rotulo'],
+    'prova-2': ['prova-2-valor', 'prova-2-rotulo'],
+    'prova-3': ['prova-3-valor', 'prova-3-rotulo'],
+    'oferta-item-2': ['oferta-item-2-titulo', 'oferta-item-2-texto'],
+    'oferta-item-3': ['oferta-item-3-titulo', 'oferta-item-3-texto'],
+    'passo-2': ['passo-2-titulo', 'passo-2-texto'],
+    'passo-3': ['passo-3-titulo', 'passo-3-texto'],
+    depoimento: ['depoimento-texto', 'depoimento-autor'],
+    'faq-2': ['faq-2-pergunta', 'faq-2-resposta'],
+    'faq-3': ['faq-3-pergunta', 'faq-3-resposta'],
+  },
+};
+// Espaços opcionais sozinhos: preço, selo, credencial e cargo só existem
+// se o briefing trouxer; ausentes, o elemento sai sem derrubar o bloco.
+const ESPACOS_OPCIONAIS_SOLO = (estilo: string, nome: string): boolean =>
+  (estilo === 'cardapio' && (nome.endsWith('-preco') || nome === 'destaque-selo' || nome === 'oferta-eyebrow'))
+  || (estilo === 'perfil-expert' && (nome === 'credencial' || nome === 'depoimento-cargo'));
+const ehOpcional = (estilo: string, nome: string): boolean =>
+  ESPACOS_OPCIONAIS_SOLO(estilo, nome)
+  || Object.values(GRUPOS_OPCIONAIS[estilo] || {}).some((grupo) => grupo.includes(nome));
 
 // Validação nova da geração: JSON dos espaços, texto não vazio e dentro do
 // limite de cada espaço. Reparo local seguro antes de rejeitar: HTML é
@@ -80,17 +139,42 @@ export function validarTextosFormato(texto: string, estilo: string): Record<stri
     : '';
   const textos: Record<string, string> = {};
   const erros: string[] = [];
-  const garantiaPresente = ESPACOS_GARANTIA.filter((nome) => limpo(nome));
-  if (garantiaPresente.length === 1) {
-    const faltando = ESPACOS_GARANTIA.find((nome) => !limpo(nome))!;
-    erros.push(`texto faltando ou vazio: ${faltando} (garantia vem em par ou não vem)`);
+  const grupos = GRUPOS_OPCIONAIS[estilo] || {};
+  const grupoAusente = new Set<string>();
+  for (const [grupo, campos] of Object.entries(grupos)) {
+    const presentes = campos.filter((nome) => limpo(nome));
+    if (presentes.length === 0) { grupoAusente.add(grupo); continue; }
+    if (presentes.length < campos.length) {
+      for (const faltando of campos.filter((nome) => !limpo(nome))) {
+        erros.push(`texto faltando ou vazio: ${faltando} (${grupo} vem inteiro ou não vem)`);
+      }
+    }
   }
+  const DEPENDENCIAS: Record<string, string[]> = {
+    'item-1-3': ['item-1-2'],
+    'categoria-3': ['categoria-2'],
+    'item-2-2': ['categoria-2'], 'item-2-3': ['categoria-2', 'item-2-2'],
+    'item-3-2': ['categoria-3'], 'item-3-3': ['categoria-3', 'item-3-2'],
+    'prova-3': ['prova-2'], 'oferta-item-3': ['oferta-item-2'],
+    'passo-3': ['passo-2'], 'faq-3': ['faq-2'],
+  };
+  for (const [grupo, pais] of Object.entries(DEPENDENCIAS)) {
+    if (!grupos[grupo] || grupoAusente.has(grupo)) continue;
+    for (const pai of pais) {
+      if (grupos[pai] && grupoAusente.has(pai)) {
+        erros.push(`texto faltando ou vazio: ${grupos[pai][0]} (${grupo} exige ${pai} antes)`);
+      }
+    }
+  }
+  const campoDeGrupoAusente = (nome: string) =>
+    Object.entries(grupos).some(([grupo, campos]) => grupoAusente.has(grupo) && campos.includes(nome));
   for (const { nome, limite } of espacosTexto(estilo)) {
-    if ((ESPACOS_GARANTIA as readonly string[]).includes(nome) && garantiaPresente.length === 0) continue;
+    if (campoDeGrupoAusente(nome)) continue;
+    if (ESPACOS_OPCIONAIS_SOLO(estilo, nome) && !limpo(nome)) continue;
     let valor = limpo(nome);
     if (!valor) { erros.push(`texto faltando ou vazio: ${nome}`); continue; }
     if (valor.length > limite) {
-      const critico = nome === 'marca' || /-(titulo|pergunta|valor)$/.test(nome);
+      const critico = nome === 'marca' || nome === 'destaque-selo' || nome === 'credencial' || /-(titulo|pergunta|valor|preco|autor|cargo)$/.test(nome);
       if (critico) { erros.push(`texto acima do limite (${limite}): ${nome}`); continue; }
       const corte = valor.slice(0, limite - 1);
       const espaco = corte.lastIndexOf(' ');
@@ -102,14 +186,14 @@ export function validarTextosFormato(texto: string, estilo: string): Record<stri
   return textos;
 }
 
-// Schema da resposta: um objeto só com os espaços daquele estilo. O par da
-// garantia fica fora do `required` — omitir é a resposta certa quando o
-// briefing não traz garantia.
+// Schema da resposta: um objeto só com os espaços daquele estilo. Grupos
+// e espaços opcionais ficam fora do `required` — omitir é a resposta
+// certa quando o briefing não traz o fato.
 export function schemaTextosFormato(estilo: string) {
   const espacos = espacosTexto(estilo);
   return {
     type: 'object',
-    required: espacos.map((e) => e.nome).filter((nome) => !(ESPACOS_GARANTIA as readonly string[]).includes(nome)),
+    required: espacos.map((e) => e.nome).filter((nome) => !ehOpcional(estilo, nome)),
     properties: Object.fromEntries(espacos.map((e) => [e.nome, { type: 'string', maxLength: e.limite }])),
   };
 }
@@ -135,13 +219,31 @@ export function receitaTextual(receita: string): string {
 // briefing, lista de espaços com limite e as travas contra fato inventado.
 export function instrucaoTextosFormato(estilo: string, receita: string, briefing: string): string {
   const lista = espacosTexto(estilo).map((e) => `- ${e.nome} (máx. ${e.limite} caracteres)`).join('\n');
+  const tipo = tipoDoFormato(estilo);
+  const nomePagina = tipo === 'cardapio' ? 'um cardápio que já existe pronto'
+    : tipo === 'perfil-pessoal' ? 'uma página de perfil de expert que já existe pronta'
+    : 'uma página de vendas que já existe pronta';
+  const regrasFormato = estilo === 'cardapio' ? [
+    '- Este é um cardápio: item, descrição e preço só entram se estiverem no briefing, do jeito que estão lá. Item sem preço no briefing fica sem o espaço de preço — omita o campo, nunca estime valor.',
+    '- Preencha só os itens que o briefing traz, na ordem dele: até 3 categorias com até 3 itens cada. Categoria ou item que o briefing não traz é omitido inteiro do JSON (título, texto e preço), nunca inventado para completar a grade.',
+    '- Destaque e oferta/combo só existem se o briefing trouxer item de destaque, mais pedido ou oferta: sem isso, omita destaque-titulo, destaque-texto, destaque-preco, destaque-selo e os espaços oferta-*. Selo só com fato do briefing (ex.: mais pedido).',
+    '- Fatos da faixa (fato-1/2/3) são informações práticas do briefing: área de entrega, retirada, dias de oferta, forma de pedir. Sem fato, omita o par inteiro.',
+    '- Descrição de item vende o prato com os ingredientes e o preparo que o briefing diz, sem repetir o título e sem prometer tamanho, peso ou acompanhamento que não está lá.',
+  ] : estilo === 'perfil-expert' ? [
+    '- Este é o perfil de um expert: autoridade só com fato do briefing. Prova (prova-1/2/3), credencial e depoimento só entram se estiverem no briefing; sem eles, omita os espaços — nunca invente número, formação, registro, instituição, resultado nem fala de cliente.',
+    '- Depoimento é citação literal do briefing, com o autor de lá. Sem depoimento no briefing, omita depoimento-texto, depoimento-autor e depoimento-cargo.',
+    '- Método tem até 3 passos: preencha só os passos que o briefing sustenta e omita passo-2/passo-3 inteiros quando não houver. O mesmo vale para oferta-item-2/3 e faq-2/3.',
+    '- A promessa descreve o trabalho e para quem ele é, sem promessa de resultado que o briefing não faz.',
+  ] : [
+    '- Garantia só existe se o briefing traz garantia: nesse caso preencha garantia-valor e garantia-texto com o que está lá. Sem garantia no briefing, omita os dois espaços do JSON — a seção sai da página em vez de inventar uma.',
+  ];
   return [
-    'Você escreve só os textos de uma página de vendas que já existe pronta.',
+    `Você escreve só os textos de ${nomePagina}.`,
     'A estrutura, o visual e o efeito da página são fixos: sua única tarefa é preencher cada espaço de texto abaixo, em português brasileiro, a partir do briefing.',
     '',
     'Regras que não podem ser quebradas:',
     '- Não invente fato, preço, prazo, garantia, número, prova, depoimento nem avaliação. Preço e prova só entram se estiverem no briefing, do jeito que estão lá.',
-    '- Garantia só existe se o briefing traz garantia: nesse caso preencha garantia-valor e garantia-texto com o que está lá. Sem garantia no briefing, omita os dois espaços do JSON — a seção sai da página em vez de inventar uma.',
+    ...regrasFormato,
     '- Se o briefing não traz um dado que outro espaço pede (ex.: prazo), escreva uma frase verdadeira e genérica sobre o trabalho, sem número nem promessa nova.',
     '- Cada texto respeita o limite de caracteres do espaço, mirando bem abaixo dele. Título é curto e direto; texto corrido é uma ou duas frases.',
     '- Sem HTML, sem emoji, sem caixa alta gritada, sem repetir a mesma frase em espaços diferentes.',
@@ -151,7 +253,7 @@ export function instrucaoTextosFormato(estilo: string, receita: string, briefing
     receita ? `## Receita deste estilo (só ela vale para esta página)\n${receitaTextual(receita)}\n` : '',
     `## Briefing\n${briefing}`,
     '',
-    '## Espaços de texto para preencher (responda um JSON com exatamente estas chaves)',
+    '## Espaços de texto para preencher (responda um JSON com exatamente estas chaves; omita os opcionais sem fato no briefing)',
     lista,
   ].filter((linha) => linha !== '').join('\n');
 }
@@ -208,19 +310,31 @@ export function semNumeroInventado(texto: string, briefing: string): string {
     `R\\$\\s?(\\d[\\d.]*(?:,\\d+)?)` +
     `|\\b(${NUMERO})(?:\\s?%|\\s+por\\s+cento\\b)` +
     `|\\b(\\d[\\d.]*(?:,\\d+)?)\\s?(mil\\s+)?(${UNIDADES_QUANTIDADE})\\b` +
-    `|\\b(${NUMERO_EXTENSO})\\s+(mil\\s+)?(${UNIDADES_QUANTIDADE})\\b`,
+    `|\\b(${NUMERO_EXTENSO})\\s+(mil\\s+)?(${UNIDADES_QUANTIDADE})\\b` +
+    // Preço sem R$ ("34,90" no espaço de preço do cardápio) também é preço.
+    `|\\b(\\d{1,3}(?:\\.\\d{3})*,\\d{2})\\b`,
     'gi',
   );
+  // Preço casa o valor inteiro, com centavos, em qualquer forma que a
+  // pessoa escreve: "R$ 29,90", "29,90" e "29 reais" (29,00) são chaves
+  // distintas por centavo — 29,99 não se apoia em 29,90 do briefing.
+  const chavePreco = (n: string) => {
+    const bruto = NUMEROS_POR_EXTENSO[n.toLowerCase()] || n.replace(/\./g, '').replace(',', '.');
+    return `${Number(bruto).toFixed(2)}|r$`;
+  };
   const chaveOutro = (m: RegExpMatchArray) => {
-    if (m[1]) return `${numeroDe(m[1])}|r$`;
+    if (m[1]) return chavePreco(m[1]);
     if (m[2]) return `${numeroDe(m[2])}|%`;
+    if (m[9]) return chavePreco(m[9]);
+    const unidadeBruta = (m[5] || m[8]).toLowerCase();
+    if (unidadeBruta === 'reais') return chavePreco(m[3] || m[6]);
     const valor = Number(numeroDe(m[3] || m[6])) * (m[4] || m[7] ? 1000 : 1);
-    const unidade = (m[5] || m[8]).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/s$/, '');
+    const unidade = unidadeBruta.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/s$/, '');
     return `${valor}|${unidade}`;
   };
   const outrosBriefing = new Set([...briefing.matchAll(reOutros)].map(chaveOutro));
   return semPrazoInventado.replace(reOutros, (m, ...grupos: unknown[]) => {
-    const casamento = [m, ...grupos.slice(0, 8)] as unknown as RegExpMatchArray;
+    const casamento = [m, ...grupos.slice(0, 9)] as unknown as RegExpMatchArray;
     return outrosBriefing.has(chaveOutro(casamento)) ? m : '[preencha: número real]';
   });
 }
@@ -230,7 +344,9 @@ export function semNumeroInventado(texto: string, briefing: string): string {
 // buscas idênticas com o título do herói.
 export function termoBuscaFoto(negocio: string, nome: string, textos: Record<string, string>): string {
   const titulo = nome === 'hero' ? textos['hero-titulo'] : textos[`${nome}-titulo`] || textos['hero-titulo'];
-  const ambiente = nome === 'hero' || nome === 'final' ? '' : nome;
+  // Ambiente de LP (cozinha/quarto/sala) ajuda a busca; nome técnico de
+  // espaço do cardápio/perfil (item-1-1, destaque, metodo) só polui.
+  const ambiente = ['cozinha', 'quarto', 'sala'].includes(nome) ? nome : '';
   return `${negocio} ${ambiente} ${titulo || ''}`.replace(/\s+/g, ' ').trim().slice(0, 120);
 }
 
@@ -276,6 +392,33 @@ export type MontagemFormato = {
   descricao: string;
 };
 
+// Remove todo bloco com o atributo dado (data-opcional="grupo" ou
+// data-texto="nome"), casando a tag de fechamento com contagem da mesma
+// tag — bloco aninhado com a mesma tag não corta a remoção no meio.
+function removerBlocos(html: string, atributo: string, valor: string): string {
+  const re = new RegExp(`<([a-z0-9]+)\\b[^>]*\\b${atributo}="${valor}"[^>]*>`, 'gi');
+  let saida = '';
+  let pos = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(html)) !== null) {
+    if (m.index < pos) continue;
+    const tag = m[1].toLowerCase();
+    const reTag = new RegExp(`<(/?)${tag}\\b[^>]*?(/?)>`, 'gi');
+    reTag.lastIndex = m.index + m[0].length;
+    let profundidade = 1;
+    let fim = html.length;
+    let t: RegExpExecArray | null;
+    while ((t = reTag.exec(html)) !== null) {
+      if (t[1] === '/') { profundidade--; if (profundidade === 0) { fim = t.index + t[0].length; break; } }
+      else if (t[2] !== '/') profundidade++;
+    }
+    saida += html.slice(pos, m.index);
+    pos = fim;
+    re.lastIndex = fim;
+  }
+  return saida + html.slice(pos);
+}
+
 // Monta o HTML final: formato aprovado + textos da IA + configuração do
 // usuário (cores, WhatsApp com mensagem pronta, Instagram) + fotos.
 // Link sem destino não fica na página: botão de WhatsApp/Instagram só
@@ -294,8 +437,19 @@ export function montarFormatoLP(estilo: string, m: MontagemFormato): string {
   // a IA escreve num espaço continua valendo.
   html = html.replace(/<p>Exemplo de teste:[^<]*<\/p>/g, '');
   html = html.replaceAll('Orçamento em 2 horas', 'Pedir orçamento');
-  // Sem garantia nos textos (briefing sem garantia), a seção sai inteira
-  // em vez de entregar o "5 anos" do exemplo.
+  // Grupo opcional sem fato nos textos sai inteiro (seção, chip e cartão
+  // com o mesmo data-opcional), em vez de entregar o exemplo. Espaço
+  // opcional sozinho ausente (preço, selo, credencial, cargo) remove só
+  // o elemento. A garantia da LP segue o mesmo caminho.
+  const grupos = GRUPOS_OPCIONAIS[estilo] || {};
+  for (const [grupo, campos] of Object.entries(grupos)) {
+    if (!campos.some((nome) => m.textos[nome])) html = removerBlocos(html, 'data-opcional', grupo);
+  }
+  if (estilo === 'cardapio' || estilo === 'perfil-expert') {
+    for (const { nome } of espacosTexto(estilo)) {
+      if (ESPACOS_OPCIONAIS_SOLO(estilo, nome) && !m.textos[nome]) html = removerBlocos(html, 'data-texto', nome);
+    }
+  }
   if (!m.textos['garantia-valor']) {
     html = html.replace(/<section class="garantia"[^>]*>[\s\S]*?<\/section>/i, '');
   }
@@ -331,7 +485,7 @@ export function montarFormatoLP(estilo: string, m: MontagemFormato): string {
   // faixa vazia grudada no rodapé da tela) e o rodapé não fica com o
   // separador "·" solto entre links que não existem.
   if (!m.whatsapp && !m.instagram) {
-    html = html.replace(/<div class="barra-fixa">[\s\S]*?<\/div>/i, '');
+    html = html.replace(/<(div|nav)\b[^>]*class="barra-fixa"[^>]*>[\s\S]*?<\/\1>/i, '');
   }
   html = html
     .replace(/<br>\s*·\s*(?=<a\b)/g, '<br>')
