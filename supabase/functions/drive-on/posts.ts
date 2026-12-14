@@ -8,7 +8,7 @@ import { briefingTexto, lerBriefing, norm, semInvencao } from './briefing.ts';
 // ---- Posts e anúncios ----
 const ANGULOS = ['dor', 'desejo', 'prova', 'objeção', 'oferta'];
 
-export async function posts(uid: string, briefing: Record<string, unknown>, falhar: number) {
+export async function posts(uid: string, briefing: Record<string, unknown>, falhar: number, prazoFinal?: number) {
   const moderno = typeof briefing?.briefing === 'string';
   const b = moderno
     ? lerBriefing(briefing, [['briefing', 1200, true], ['rede', 60, true], ['tom', 80, true]])
@@ -48,8 +48,8 @@ export async function posts(uid: string, briefing: Record<string, unknown>, falh
       ganchos: gs.slice(0, 10).map((x: Record<string, string>) => ({ formato: fix(x.formato), gancho: fix(x.gancho), primeira_frase: fix(x.primeira_frase) })),
       anuncios: porAngulo.map((a) => ({ angulo: a.angulo, titulo: fix(a.titulo), texto: fix(a.texto), cta: fix(a.cta || 'Chamar no WhatsApp') })),
     };
-  }, falhar);
-  await registrar(uid, 'posts', g);
+  }, falhar, false, prazoFinal ? prazoFinal - 2000 : undefined);
+  await registrar(uid, 'posts', g, 0, { prazoFinal });
   if (!g.valor) return null;
   return { ...(g.valor as object), modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
 }

@@ -3,9 +3,17 @@
 import { sb, texto } from './base.ts';
 import { gerar } from './modelos.ts';
 import { registrar } from './logs.ts';
+import { comPrazo, tempoRestanteMs } from './briefing.ts';
 
 export const MAX_MSG = 2000;             // caracteres por mensagem do chat
 const TETO_HISTORICO = 12000;     // ~3.000 tokens de conversa anterior (4 caracteres por token)
+// Revisão do PR #57 (achado 5): o teto de 25 s do chat conta desde a
+// entrada da função (sessão, corpo, cota e perfil entram na conta), não
+// desde o início do gerar() — quem espera é a pessoa, desde o clique.
+export const TETO_CHAT_MS = 25000;
+export function prazoChat(t0: number, prazoFinal: number): number {
+  return Math.min(prazoFinal, t0 + TETO_CHAT_MS);
+}
 
 // ---------- Perfil de quem conversa (nível, quiz e etapas feitas) ----------
 const NIVEIS = ['Aprendiz', 'Praticante', 'Profissional', 'Especialista', 'Referência'];
@@ -16,10 +24,11 @@ const QUIZ: Record<string, [string, Record<string, string>]> = {
   p4: ['Última vez com IA', { nao_usei: 'não usou, não sabia por onde começar', generica: 'resposta genérica, refez na mão', travou: 'travou num erro e parou', sem_retorno: 'funcionou, mas não virou dinheiro nem tempo' }],
   p5: ['Tempo por semana', { pouco: 'até 30 min', medio: '1 a 2 horas', muito: '3 horas ou mais' }],
 };
-async function perfilTexto(uid: string, pro: boolean) {
+async function perfilTexto(uid: string, pro: boolean, prazoFinal?: number) {
+  const ms = Math.max(1, tempoRestanteMs(10000, prazoFinal));
   const [{ data: p }, { data: feitos }] = await Promise.all([
-    sb.from('profiles').select('nome,nivel,plano,visitante,quiz_v3,is_admin').eq('id', uid).single(),
-    sb.from('progresso_v3').select('tipo,ref,feito_em').eq('user_id', uid).order('feito_em', { ascending: false }).limit(200),
+    comPrazo(sb.from('profiles').select('nome,nivel,plano,visitante,quiz_v3,is_admin').eq('id', uid).single(), ms, 'perfil do chat'),
+    comPrazo(sb.from('progresso_v3').select('tipo,ref,feito_em').eq('user_id', uid).order('feito_em', { ascending: false }).limit(200), ms, 'progresso do chat'),
   ]);
   const q = (p?.quiz_v3 || {}) as Record<string, unknown>;
   const linhas = [
@@ -41,10 +50,11 @@ async function perfilTexto(uid: string, pro: boolean) {
 }
 
 // ---------- Ações ----------
-export async function chat(uid: string, msg: string, uso: Record<string, unknown>, falhar: number) {
+export async function chat(uid: string, msg: string, uso: Record<string, unknown>, falhar: number, prazoFinal?: number) {
   const [persona, perfil, { data: hist }] = await Promise.all([
-    texto('persona.md'), perfilTexto(uid, Boolean(uso.pro)),
-    sb.from('chat_v3').select('papel,texto').eq('user_id', uid).order('criado_em', { ascending: false }).order('id', { ascending: false }).limit(20),
+    texto('persona.md'), perfilTexto(uid, Boolean(uso.pro), prazoFinal),
+    comPrazo(sb.from('chat_v3').select('papel,texto').eq('user_id', uid).order('criado_em', { ascending: false }).order('id', { ascending: false }).limit(20),
+      Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'histórico do chat'),
   ]);
   // últimas mensagens, até o teto de ~3.000 tokens, na ordem certa
   const anteriores: { role: string; parts: { text: string }[] }[] = [];
@@ -59,12 +69,13 @@ export async function chat(uid: string, msg: string, uso: Record<string, unknown
     contents: [...anteriores, { role: 'user', parts: [{ text: msg }] }],
     generationConfig: { temperature: 0.8, maxOutputTokens: 1500, thinkingConfig: { thinkingLevel: 'low' } },
   };
-  const g = await gerar('chat', corpo, (t) => t.trim(), falhar);
-  if (!g.valor) { await registrar(uid, 'chat', g); return null; }
+  const g = await gerar('chat', corpo, (t) => t.trim(), falhar, false, prazoFinal ? prazoFinal - 2000 : undefined);
+  if (!g.valor) { await registrar(uid, 'chat', g, 0, { prazoFinal }); return null; }
   // Parte 3D: o registro e as 2 mensagens vão juntos (1 ida ao banco a menos antes da resposta); a ordem sai do id
   const [, { data: salvos }] = await Promise.all([
-    registrar(uid, 'chat', g),
-    sb.from('chat_v3').insert([{ user_id: uid, papel: 'user', texto: msg }, { user_id: uid, papel: 'model', texto: String(g.valor).slice(0, 20000), modelo: g.modelo }]).select('id'),
+    registrar(uid, 'chat', g, 0, { prazoFinal }),
+    comPrazo(sb.from('chat_v3').insert([{ user_id: uid, papel: 'user', texto: msg }, { user_id: uid, papel: 'model', texto: String(g.valor).slice(0, 20000), modelo: g.modelo }]).select('id'),
+      Math.max(1, tempoRestanteMs(5000, prazoFinal)), 'salvar conversa').catch(() => ({ data: null })),
   ]);
   return { resposta: g.valor, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, id: salvos?.[1]?.id };
 }

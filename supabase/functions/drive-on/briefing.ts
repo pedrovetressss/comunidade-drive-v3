@@ -1,6 +1,9 @@
 // Briefing e utilitários compartilhados entre os geradores: leitura e limpeza dos campos, paleta,
-// fotos do usuário, links de contato, escape de atributo, ícones e a trava contra número inventado.
-// Não importa de nenhum módulo do projeto.
+// fotos do usuário, links de contato, escape de atributo, ícones, a trava contra número inventado
+// e os utilitários de prazo/rede do Pacote B (orçamento de tempo, download único, corpo com limite).
+// Não importa de nenhum módulo do projeto — por isso os utilitários de rede moram aqui: qualquer
+// módulo (inclusive lp-stock.ts, que não importa base.ts) pode usá-los sem ciclo e sem arquivo novo
+// fora da lista de deploy.
 
 // Briefing: só texto, cada campo com teto. Nada do navegador vira instrução (vai entre <briefing> como dado).
 export function limpo(v: unknown, max: number) { return String(v ?? '').replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, max); }
@@ -129,4 +132,150 @@ export function paletaSegura(p: PaletaUsuario | Record<string, unknown>) {
     }
   }
   return r;
+}
+
+// ---------- Prazo e rede (Pacote B, itens 8, 9, 10, 22 e 23) ----------
+// Orçamento único da função: a plataforma mata em 150 s; o trabalho para
+// aos 135 s desde a entrada, sobrando 15 s para devolver a cota, gravar o
+// progresso em erro e responder — em vez de a cota sumir com a função morta.
+export const ORCAMENTO_FUNCAO_MS = 135000;
+// Teto do corpo do pedido: a LP aceita até 6 MB de arquivos (base64 ≈ 8 MB
+// de texto) mais o briefing; 10 MB cobre o maior pedido legítimo e barra o
+// resto antes de entrar inteiro na memória.
+export const LIMITE_CORPO_BYTES = 10 * 1024 * 1024;
+
+// Quanto tempo uma etapa pode gastar: o menor entre o teto dela e o que
+// resta do orçamento único (prazoFinal é um instante em ms, Date.now()).
+export function tempoRestanteMs(tetoMs: number, prazoFinal?: number): number {
+  if (!prazoFinal) return tetoMs;
+  return Math.min(tetoMs, prazoFinal - Date.now());
+}
+export function erroDePrazo(e: unknown): boolean {
+  return /^(prazo|abortado: prazo)/.test(String((e as Error)?.message || e));
+}
+// Espera uma promessa com prazo: se estourar, rejeita com erro de prazo.
+// A operação de fundo pode continuar (não dá para cancelar uma chamada ao
+// banco já enviada), mas quem espera não fica preso nela.
+export async function comPrazo<T>(promessa: PromiseLike<T>, ms: number, rotulo: string): Promise<T> {
+  if (ms <= 0) throw new Error(`prazo: ${rotulo}`);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      Promise.resolve(promessa),
+      new Promise<never>((_ok, rejeita) => { timer = setTimeout(() => rejeita(new Error(`prazo: ${rotulo}`)), ms); }),
+    ]);
+  } finally { clearTimeout(timer); }
+}
+// fetch com prazo cobrindo também a leitura do corpo: `usar` recebe a
+// resposta e lê o que precisa dentro do mesmo relógio. Sem isso, um corpo
+// que trava depois dos cabeçalhos segurava a geração do mesmo jeito.
+export async function fetchComPrazo<T>(
+  url: string,
+  init: RequestInit,
+  opcoes: { tetoMs: number; prazoFinal?: number; rotulo: string },
+  usar: (r: Response) => Promise<T>,
+): Promise<T> {
+  const ms = tempoRestanteMs(opcoes.tetoMs, opcoes.prazoFinal);
+  if (ms <= 0) throw new Error(`prazo: ${opcoes.rotulo}`);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort('prazo'), ms);
+  try {
+    const r = await fetch(url, { ...init, signal: ctrl.signal });
+    return await usar(r);
+  } catch (e) {
+    if (ctrl.signal.aborted) throw new Error(`prazo: ${opcoes.rotulo}`);
+    throw e;
+  } finally { clearTimeout(timer); }
+}
+// Download único de arquivo do banco de imagens (item 10): só https (no
+// endereço pedido e no endereço final, depois de redirecionar), com prazo e
+// teto de bytes conferido durante a leitura — arquivo gigante é cortado no
+// meio, sem entrar inteiro na memória. Erros: 'download sem https',
+// 'download grande demais', 'download HTTP <status>' (com status_http) e
+// erro de prazo; quem chama decide a mensagem da tela.
+export async function baixarBytes(
+  url: string,
+  opcoes: { limiteBytes: number; tetoMs?: number; prazoFinal?: number },
+): Promise<Uint8Array> {
+  let endereco: URL;
+  try { endereco = new URL(url); } catch { throw new Error('download sem https'); }
+  if (endereco.protocol !== 'https:') throw new Error('download sem https');
+  return fetchComPrazo(url, {}, { tetoMs: opcoes.tetoMs ?? 15000, prazoFinal: opcoes.prazoFinal, rotulo: 'download' }, async (r) => {
+    if (r.url && new URL(r.url).protocol !== 'https:') throw new Error('download sem https');
+    if (!r.ok) {
+      const erro = new Error(`download HTTP ${r.status}`) as Error & { status_http?: number };
+      erro.status_http = r.status;
+      throw erro;
+    }
+    const declarado = Number(r.headers.get('content-length'));
+    if (Number.isFinite(declarado) && declarado > opcoes.limiteBytes) throw new Error('download grande demais');
+    if (!r.body) {
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      if (bytes.length > opcoes.limiteBytes) throw new Error('download grande demais');
+      return bytes;
+    }
+    const leitor = r.body.getReader();
+    const partes: Uint8Array[] = [];
+    let total = 0;
+    for (;;) {
+      const { value, done } = await leitor.read();
+      if (done) break;
+      total += value.length;
+      if (total > opcoes.limiteBytes) {
+        await leitor.cancel().catch(() => {});
+        throw new Error('download grande demais');
+      }
+      partes.push(value);
+    }
+    const bytes = new Uint8Array(total);
+    let pos = 0;
+    for (const parte of partes) { bytes.set(parte, pos); pos += parte.length; }
+    return bytes;
+  });
+}
+// Leitura do corpo do pedido com limite de tamanho (item 23): lê em pedaços
+// e recusa assim que passar do limite, sem montar o JSON gigante na memória.
+// Corpo grande lança erro com `corpoGrande: true`; JSON inválido lança o
+// erro de leitura de sempre, para o handler responder como antes.
+// Revisão do PR #57 (achado 4): a leitura também corre dentro do prazo
+// restante do orçamento (prazoFinal) — corpo que trava no meio do envio não
+// segura a função além do orçamento; estourado o prazo, a leitura é
+// cancelada e lança erro de prazo para o handler responder 408.
+export async function lerCorpoJson(req: Request, limiteBytes: number, prazoFinal?: number): Promise<Record<string, unknown>> {
+  const grande = () => {
+    const erro = new Error('corpo grande demais') as Error & { corpoGrande?: boolean };
+    erro.corpoGrande = true;
+    return erro;
+  };
+  const declarado = Number(req.headers.get('content-length'));
+  if (Number.isFinite(declarado) && declarado > limiteBytes) throw grande();
+  if (!req.body) throw new Error('pedido sem corpo');
+  const leitor = req.body.getReader();
+  const partes: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    let pedaco: ReadableStreamReadResult<Uint8Array>;
+    try {
+      pedaco = prazoFinal
+        ? await comPrazo(leitor.read(), prazoFinal - Date.now(), 'leitura do corpo')
+        : await leitor.read();
+    } catch (e) {
+      if (erroDePrazo(e)) await leitor.cancel().catch(() => {});
+      throw e;
+    }
+    const { value, done } = pedaco;
+    if (done) break;
+    total += value.length;
+    if (total > limiteBytes) {
+      await leitor.cancel().catch(() => {});
+      throw grande();
+    }
+    partes.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let pos = 0;
+  for (const parte of partes) { bytes.set(parte, pos); pos += parte.length; }
+  const dados = JSON.parse(new TextDecoder().decode(bytes)) as unknown;
+  if (!dados || typeof dados !== 'object' || Array.isArray(dados)) throw new Error('pedido inválido');
+  return dados as Record<string, unknown>;
 }

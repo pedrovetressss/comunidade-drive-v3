@@ -40,7 +40,7 @@ function ajustarTempos(cenas: { inicio: number; fim: number; frase: number }[], 
   const k = dur / soma(d); let t = 0;
   cenas.forEach((c, i) => { c.inicio = Math.round(t * 100) / 100; t += d[i] * k; c.fim = i === n - 1 ? dur : Math.round(t * 100) / 100; });
 }
-export async function motion(uid: string, briefing: Record<string, unknown>, falhar: number, anon = false) {
+export async function motion(uid: string, briefing: Record<string, unknown>, falhar: number, anon = false, prazoFinal?: number) {
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
   const moderno = typeof briefing?.briefing === 'string';
   const b = moderno
@@ -123,8 +123,8 @@ export async function motion(uid: string, briefing: Record<string, unknown>, fal
     miolo.forEach((c) => { c.inicio = Math.round((c.inicio + abre) * 100) / 100; c.fim = Math.round((c.fim + abre) * 100) / 100; });
     const ult = cenas[cenas.length - 1]; ult.inicio = miolo[miolo.length - 1].fim; ult.fim = duracao;
     return { titulo: limpo(d.titulo, 60) || b.negocio.slice(0, 60), frases, cta: ctaFinal, paleta: paletaSegura({ ...(d.paleta || {}), ...(paletaEscolhida || {}) }), cenas, motivos };
-  }, falhar, anon);
-  if (!g.valor) { await registrar(uid, 'motion', g); return null; }
+  }, falhar, anon, prazoFinal ? prazoFinal - 3000 : undefined);
+  if (!g.valor) { await registrar(uid, 'motion', g, 0, { prazoFinal }); return null; }
   const v = g.valor as { titulo: string; frases: string[]; cta: string; paleta: Record<string, string>; cenas: Record<string, unknown>[]; motivos: string[] };
   const textos = [...v.frases, v.cta];
   // Até 2 cenas ganham foto do banco (a IA escolhe quais); a cena "produto" usa a foto da pessoa quando ela enviou
@@ -136,10 +136,10 @@ export async function motion(uid: string, briefing: Record<string, unknown>, fal
     if (comFoto.includes(c) || !podeFoto(c)) continue;
     c.foto = `editorial photo, ${textos[Number(c.frase)] || ''}, ${b.negocio}, natural light, vertical, no text, no letters, no logo`; comFoto.push(c);
   }
-  const fotos = await Promise.all(comFoto.map((c) => arteBanco(textos[Number(c.frase)] || b.negocio)));
+  const fotos = await Promise.all(comFoto.map((c) => arteBanco(textos[Number(c.frase)] || b.negocio, prazoFinal ? prazoFinal - 5000 : undefined)));
   comFoto.forEach((c, k) => { if (fotos[k]) c.imagem = fotos[k]; });
   for (const c of v.cenas) delete c.foto;
-  await registrar(uid, 'motion', g, fotos.filter(Boolean).length);
+  await registrar(uid, 'motion', g, fotos.filter(Boolean).length, { prazoFinal });
   return { titulo: v.titulo, formato, w, h, fps: 30, duracao, estilo, paleta: v.paleta, textos, cenas: v.cenas, trocadas: v.motivos, biblioteca: true,
     modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
 }

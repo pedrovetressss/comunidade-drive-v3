@@ -1,7 +1,8 @@
-// Registros da geração: log estruturado da LP, prompt/resposta, progresso e a linha de chamada
-// em ia_chamadas_v3. Importa de base.ts e modelos.ts.
+// Registros da geração: log estruturado da LP, prompt/resposta, progresso, a linha de chamada
+// em ia_chamadas_v3 e a devolução de cota conferida. Importa de base.ts, modelos.ts e briefing.ts.
 import { sb } from './base.ts';
 import { custo, gerar } from './modelos.ts';
+import { comPrazo, tempoRestanteMs } from './briefing.ts';
 
 // ---------- Log de aplicação da LP (F9) ----------
 // Canal único de log estruturado: 1 linha JSON por evento, só metadados —
@@ -33,17 +34,48 @@ export function cortarTextoLog(s: string): string {
 // Atenção: as colunas novas ainda não existem no banco ao vivo (a
 // migration da Task 1 só é aplicada na Task 12); até lá, o insert com elas
 // falha e registrar() devolve null sem quebrar a geração.
-export async function registrar(uid: string, tipo: string, g: Awaited<ReturnType<typeof gerar>>, imagens = 0, extra?: { estilo?: string; fotosPor?: 'embedding' | 'relevancia'; progressoId?: string | null }): Promise<number | null> {
+export async function registrar(uid: string, tipo: string, g: Awaited<ReturnType<typeof gerar>>, imagens = 0, extra?: { estilo?: string; fotosPor?: 'embedding' | 'relevancia'; progressoId?: string | null; custoExtraUsd?: number; tokensExtraIn?: number; prazoFinal?: number }): Promise<number | null> {
   try {
-    const { data, error } = await sb.from('ia_chamadas_v3').insert({
+    // Item 26: custo_usd é a soma de todas as tentativas (g.custoUsd, que já
+    // inclui as que falharam) mais o custo extra fora do gerar() — o
+    // embedding da escolha de fotos. tokens_in soma os tokens de entrada de
+    // todas as tentativas mais os do embedding. Sem uso nenhum, tokens_in
+    // continua null, como antes.
+    const tokensIn = (g.uso.promptTokenCount || 0) + (extra?.tokensExtraIn || 0);
+    const insert = sb.from('ia_chamadas_v3').insert({
       user_id: uid, tipo, modelo: g.modelo, tentativas: g.tentativas, ok: Boolean(g.valor), ms: g.ms, imagens,
-      tokens_in: g.uso.promptTokenCount ?? null, tokens_out: (g.uso.candidatesTokenCount || 0) + (g.uso.thoughtsTokenCount || 0),
-      tokens_cache: g.uso.cachedContentTokenCount ?? 0, custo_usd: custo(g.modelo, g.uso),
+      tokens_in: tokensIn || null, tokens_out: (g.uso.candidatesTokenCount || 0) + (g.uso.thoughtsTokenCount || 0),
+      tokens_cache: g.uso.cachedContentTokenCount ?? 0,
+      custo_usd: (g.custoUsd ?? custo(g.modelo, g.uso)) + (extra?.custoExtraUsd || 0),
       estilo: extra?.estilo ?? null, fotos_por: extra?.fotosPor ?? null, progresso_id: extra?.progressoId ?? null,
     }).select('id').single();
+    // Item 9: registro travado não segura a resposta além do orçamento.
+    const { data, error } = await comPrazo(insert, Math.max(1, tempoRestanteMs(5000, extra?.prazoFinal)), 'registro da chamada');
     if (error || !data) return null;
     return (data as { id: number }).id ?? null;
   } catch { /* registro nunca quebra a geração */ return null; }
+}
+
+// Item 24: devolução de cota conferida. Antes, o resultado do RPC era
+// ignorado: se a devolução falhasse, a pessoa perdia a cota do dia em
+// silêncio. Agora o erro (ou o timeout) vira log estruturado com usuário e
+// tipo, para dar para investigar e corrigir na mão. Uma tentativa só, sem
+// repetir: se a resposta se perdeu depois de o banco aplicar, repetir
+// devolveria a cota duas vezes. Devolve o uso atualizado, ou null.
+export async function devolverCota(uid: string, tipo: string, prazoFinal?: number): Promise<Record<string, unknown> | null> {
+  try {
+    const { data, error } = await comPrazo(
+      sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipo, p_delta: -1 }),
+      Math.max(1, tempoRestanteMs(5000, prazoFinal)), 'devolução de cota');
+    if (error || !data) {
+      try { console.error(linhaLogLP('cota_devolucao_falhou', { nivel: 'erro', user_id: uid, tipo, erro: String(error?.message || 'sem resposta do banco').slice(0, 200) })); } catch { /* log nunca quebra */ }
+      return null;
+    }
+    return data as Record<string, unknown>;
+  } catch (e) {
+    try { console.error(linhaLogLP('cota_devolucao_falhou', { nivel: 'erro', user_id: uid, tipo, erro: String((e as Error).message || e).slice(0, 200) })); } catch { /* log nunca quebra */ }
+    return null;
+  }
 }
 
 // ---------- Prompt e resposta crua da LP (F3/F4) ----------
@@ -84,7 +116,7 @@ export function textoPromptSemFotos(corpo: unknown): { sistema: string; usuario:
 export async function registrarPromptResposta(chamadaId: number | null, campos: {
   user_id: string; progressoId?: string | null; estilo?: string;
   promptTexto: string; promptSistemaChars: number; promptUsuarioChars: number;
-  respostaTexto?: string | null; modelo?: string | null;
+  respostaTexto?: string | null; modelo?: string | null; prazoFinal?: number;
 }): Promise<void> {
   if (!chamadaId) return;
   try {
@@ -94,14 +126,14 @@ export async function registrarPromptResposta(chamadaId: number | null, campos: 
       sha256Hex(promptTexto),
       respostaTexto != null ? sha256Hex(respostaTexto) : Promise.resolve(null as string | null),
     ]);
-    await sb.from('ia_prompt_resposta_v3').insert({
+    await comPrazo(sb.from('ia_prompt_resposta_v3').insert({
       chamada_id: chamadaId, user_id: campos.user_id, progresso_id: campos.progressoId ?? null,
       estilo: campos.estilo ?? null, prompt_hash: promptHash,
       prompt_sistema_chars: campos.promptSistemaChars, prompt_usuario_chars: campos.promptUsuarioChars,
       prompt_texto: promptTexto, resposta_hash: respostaHash,
       resposta_chars: respostaTexto != null ? respostaTexto.length : 0,
       resposta_texto: respostaTexto, modelo: campos.modelo ?? null,
-    });
+    }), Math.max(1, tempoRestanteMs(5000, campos.prazoFinal)), 'registro de prompt');
   } catch { /* registro nunca quebra a geração */ }
 }
 
@@ -120,7 +152,7 @@ export type EtapaProgressoLP = typeof ETAPAS_PROGRESSO_LP[number];
 export function progressoIdValido(v: unknown): v is string {
   return typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 }
-export async function registrarProgressoLP(uid: string, id: string | null, etapa: EtapaProgressoLP, erro?: string): Promise<void> {
+export async function registrarProgressoLP(uid: string, id: string | null, etapa: EtapaProgressoLP, erro?: string, prazoFinal?: number): Promise<void> {
   if (!id || !progressoIdValido(id)) return;
   try {
     // A coluna `erro` é criada pela migration final-aj5 (Task 1) e só é
@@ -130,11 +162,33 @@ export async function registrarProgressoLP(uid: string, id: string | null, etapa
     // registra o motivo desde agora.
     const obj: Record<string, unknown> = { id, user_id: uid, etapa };
     if (etapa === 'erro' && erro) obj.erro = erro.slice(0, 200);
-    await sb.from('ia_progresso_v3').upsert(obj, { onConflict: 'id' });
+    // Item 9: progresso travado no banco não segura a geração; o prazo é o
+    // menor entre 5 s e o que resta do orçamento (na finalização, o handler
+    // passa o prazo com a reserva, para o 'erro' ainda ser gravado).
+    const ms = Math.max(1, tempoRestanteMs(5000, prazoFinal));
+    const limite = Date.now() + ms;
+    const restanteMs = () => Math.max(1, limite - Date.now());
+    // Revisão do PR #57 (achado 6): 'erro' é estado final. Quando o handler
+    // estoura o orçamento, ele grava 'erro', devolve a cota e responde — mas
+    // o trabalho de fundo continua e, ao terminar, gravaria 'pronto' por
+    // cima, fazendo a tela mostrar sucesso de uma geração já encerrada em
+    // erro. Antes de gravar qualquer etapa que não seja 'erro', confere a
+    // etapa atual: se já é 'erro' (ou 'pronto', para etapa intermediária
+    // atrasada), não grava nada. Se a conferência estoura o prazo, também
+    // nada é gravado. Resta uma janela pequena entre conferir e gravar
+    // (fechá-la de vez pediria uma escrita condicional no banco); o caminho
+    // comum do estouro fica barrado. 'erro' sempre grava, por cima de tudo.
+    if (etapa !== 'erro') {
+      const { data: atual } = await comPrazo(
+        sb.from('ia_progresso_v3').select('etapa').eq('id', id).maybeSingle(), restanteMs(), 'progresso');
+      const etapaAtual = (atual as { etapa?: string } | null)?.etapa;
+      if (etapaAtual === 'erro' || (etapaAtual === 'pronto' && etapa !== 'pronto')) return;
+    }
+    await comPrazo(sb.from('ia_progresso_v3').upsert(obj, { onConflict: 'id' }), restanteMs(), 'progresso');
     if (etapa === 'pronto' || etapa === 'erro') {
       // Limpeza: no fim da geração, apaga os registros deste usuário com mais
       // de 1 dia, para a tabela não crescer sem fim. Só o registro atual fica.
-      await sb.from('ia_progresso_v3').delete().eq('user_id', uid).lt('atualizado_em', new Date(Date.now() - 24 * 3600 * 1000).toISOString()).neq('id', id);
+      await comPrazo(sb.from('ia_progresso_v3').delete().eq('user_id', uid).lt('atualizado_em', new Date(Date.now() - 24 * 3600 * 1000).toISOString()).neq('id', id), restanteMs(), 'limpeza de progresso');
     }
   } catch { /* progresso nunca quebra a geração */ }
 }

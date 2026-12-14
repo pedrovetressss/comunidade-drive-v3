@@ -3,7 +3,7 @@
 import { MAGNIFIC, sb, texto } from './base.ts';
 import { gerar } from './modelos.ts';
 import { cortarTextoLog, logErroLP, logLP, registrar, registrarProgressoLP, registrarPromptResposta, sha256Hex, textoPromptSemFotos, type EtapaProgressoLP } from './logs.ts';
-import { fotosDoBriefing, instagramLink, lerBriefing, limpo, nomeNegocio, paletaDoBriefing, whatsappLink } from './briefing.ts';
+import { baixarBytes, comPrazo, fotosDoBriefing, instagramLink, lerBriefing, limpo, nomeNegocio, paletaDoBriefing, tempoRestanteMs, whatsappLink } from './briefing.ts';
 import { b64, buscarCandidatas, buscarVideo, embedsEmLote, escolherFotosPorSentido, linkSemMarca, type CandidataFoto } from './midia.ts';
 import { decodificarMidia, dimensoesImagem, pngTemTransparencia } from './lp-media.ts';
 import { baixarPNGDoBancoLP } from './lp-stock.ts';
@@ -55,7 +55,7 @@ function idsPacoteBanco(valor: unknown, campos: string[]) {
   return ids;
 }
 
-async function resolverPacoteBanco(briefing: Record<string, unknown>, estilo: string) {
+async function resolverPacoteBanco(briefing: Record<string, unknown>, estilo: string, prazoFinal?: number) {
   const campos = estilo === 'parallax' ? ['fundo', 'meio', 'frente'] : ['base', 'revelacao'];
   const chave = estilo === 'parallax' ? 'parallax_banco' : 'xray_banco';
   const chaveUpload = estilo === 'parallax' ? 'parallax_usuario' : 'xray_usuario';
@@ -67,7 +67,7 @@ async function resolverPacoteBanco(briefing: Record<string, unknown>, estilo: st
   if (Object.values(uploads).some((item) => typeof item === 'string' && item.startsWith('data:image/'))) {
     throw new Error('Use o conjunto completo do banco ou envie os arquivos do efeito; não misture os dois.');
   }
-  const arquivos = await Promise.all(ids.map((id) => baixarPNGDoBancoLP(id, MAGNIFIC)));
+  const arquivos = await Promise.all(ids.map((id) => baixarPNGDoBancoLP(id, MAGNIFIC, prazoFinal)));
   if (new Set(arquivos.map((arquivo) => arquivo.serie.replace(/\/$/, ''))).size !== 1) {
     throw new Error('As imagens escolhidas não pertencem à mesma série do banco.');
   }
@@ -75,12 +75,13 @@ async function resolverPacoteBanco(briefing: Record<string, unknown>, estilo: st
   return { ...briefing, [chaveUpload]: midias, [chave]: null };
 }
 
-export async function prepararBriefingLP(uid: string, briefing: Record<string, unknown>) {
+export async function prepararBriefingLP(uid: string, briefing: Record<string, unknown>, prazoFinal?: number) {
   if (!briefing || typeof briefing !== 'object' || Array.isArray(briefing)) throw new Error('Revise os dados da página.');
   const estilo = briefing.estilo === undefined ? 'apple' : String(briefing.estilo);
   if (!ehEstiloFormato(estilo)) throw new Error('Escolha um dos formatos: Apple e cardápio (grátis) ou um dos Pro.');
   if (ESTILOS_PRO_LP.has(estilo)) {
-    const { data: perfil, error } = await sb.from('profiles').select('plano,is_admin,pro_ate').eq('id', uid).single();
+    const { data: perfil, error } = await comPrazo(sb.from('profiles').select('plano,is_admin,pro_ate').eq('id', uid).single(),
+      Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'conferência Pro').catch(() => ({ data: null, error: { code: 'prazo' } }));
     // Sem linha de perfil (anônimo, sem cadastro): não é Pro — e o estilo Pro não abre para ele.
     if (error && error.code === 'PGRST116') throw new Error('Este estilo é Pro.');
     if (error || !perfil) throw new Error('Não foi possível conferir o acesso Pro agora. Tente de novo.');
@@ -166,20 +167,20 @@ export async function prepararBriefingLP(uid: string, briefing: Record<string, u
 // à IA, não o limite do usuário. As conferências locais (transparência,
 // tamanho, total de 6 MB) são as mesmas de prepararBriefingLP, aplicadas
 // aqui às camadas que vieram do banco.
-export async function prepararMidiaBancoLP(briefing: Record<string, unknown>): Promise<Record<string, unknown>> {
+export async function prepararMidiaBancoLP(briefing: Record<string, unknown>, prazoFinal?: number): Promise<Record<string, unknown>> {
   const estilo = String(briefing.estilo || 'apple');
   if (estilo === 'parallax' || estilo === 'xray') {
     const campos = estilo === 'parallax' ? ['fundo', 'meio', 'frente'] : ['base', 'revelacao'];
     const chave = estilo === 'parallax' ? 'parallax_banco' : 'xray_banco';
     if (!idsPacoteBanco(briefing[chave], campos)) return briefing;
-    const resolvido = await resolverPacoteBanco(briefing, estilo);
+    const resolvido = await resolverPacoteBanco(briefing, estilo, prazoFinal);
     await conferirPacoteBanco(resolvido, estilo);
     return resolvido;
   }
   if (estilo === 'follow-mouse' && !briefing.video_usuario) {
     const termo = limpo([briefing.briefing, briefing.oferta, briefing.negocio].filter(Boolean).join(' '), 300);
     if (!termo) throw new Error('Descreva no briefing o vídeo que a página deve buscar no banco.');
-    const encontrado = await buscarVideo(termo);
+    const encontrado = await buscarVideo(termo, prazoFinal);
     if (!encontrado) throw new Error('O banco conectado não encontrou um vídeo compatível. Envie um vídeo MP4 ou WebM para usar este estilo.');
     return { ...briefing, video_usuario: encontrado.video, poster_usuario: null };
   }
@@ -226,7 +227,7 @@ async function conferirPacoteBanco(resolvido: Record<string, unknown>, estilo: '
     }
   }
 }
-export async function lp(uid: string, briefing: Record<string, unknown>, falhar: number, progressoId: string | null = null, anon = false) {
+export async function lp(uid: string, briefing: Record<string, unknown>, falhar: number, progressoId: string | null = null, anon = false, prazoFinal?: number) {
   const t0LP = Date.now();
   const etapasMs: Record<string, number> = {};
   // F9: 'validando' é emitido pelo handler, antes de lp() — semeia 0, o
@@ -235,7 +236,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   const progresso = (etapa: EtapaProgressoLP) => {
     etapasMs[etapa] = Date.now() - t0LP;
     logLP('lp_etapa', { progresso_id: progressoId, etapa, ms_desde_inicio: etapasMs[etapa] });
-    return registrarProgressoLP(uid, progressoId, etapa);
+    return registrarProgressoLP(uid, progressoId, etapa, undefined, prazoFinal);
   };
   await progresso('preparando');
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
@@ -271,8 +272,11 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   // paralelo com a IA. Se falhar, a geração degrada com honestidade (foto
   // derivada / herói estático) em vez de quebrar a página — o erro fica no
   // log, não na tela de quem só quer a página pronta.
+  // Item 9: as fotos e a mídia do banco trabalham até 8 s antes do fim do
+  // orçamento; a reserva é para montar a página, registrar e responder.
+  const prazoFotos = prazoFinal ? prazoFinal - 8000 : undefined;
   let midiaBancoErro: string | null = null;
-  const midiaBanco = prepararMidiaBancoLP(briefing).catch((e) => {
+  const midiaBanco = prepararMidiaBancoLP(briefing, prazoFotos).catch((e) => {
     midiaBancoErro = String((e as Error).message || e).slice(0, 200);
     logErroLP('midia_banco', { progresso_id: progressoId, estilo, erro: midiaBancoErro });
     return briefing;
@@ -282,6 +286,8 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   let embeddingOk = false;
   let embeddingMotivo: string | null = null;
   let embeddingMs = 0;
+  let custoEmbeddingUsd = 0;
+  let tokensEmbedding = 0;
   let candidatasTotal = 0;
   let espacosSemCandidata = 0;
   let linksNulos = 0;
@@ -305,11 +311,11 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   const { sistema: sistemaPrompt, usuario: usuarioPrompt } = textoPromptSemFotos(corpo);
   const promptTexto = cortarTextoLog(`${sistemaPrompt}\n---\n${usuarioPrompt}`);
   await progresso('escrevendo');
-  const g = await gerar('lp', corpo, (t) => validarTextosFormato(t, estilo), falhar, anon);
+  const g = await gerar('lp', corpo, (t) => validarTextosFormato(t, estilo), falhar, anon, prazoFinal ? prazoFinal - 3000 : undefined);
   if (!g.valor) {
     await progresso('erro');
-    const chamadaId = await registrar(uid, 'lp', g, 0, { estilo, fotosPor: 'relevancia', progressoId });
-    await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto: null, modelo: g.modelo });
+    const chamadaId = await registrar(uid, 'lp', g, 0, { estilo, fotosPor: 'relevancia', progressoId, prazoFinal });
+    await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto: null, modelo: g.modelo, prazoFinal });
     try {
       logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaCharsEnviada, base_chars: baseChars, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: 'relevancia', embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, modelo: null, tentativas: g.tentativas.length, ok: false, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: null, resposta_chars: 0, degradacao: null, erro: (g.tentativas[g.tentativas.length - 1]?.erro ?? 'falha na geração').slice(0, 200) });
     } catch { /* F9: log nunca quebra a geração */ }
@@ -320,7 +326,12 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   // meses, anos) e quantidade só ficam se o mesmo número com a mesma
   // unidade está no briefing; o resto vira [preencha: …] no texto.
   const textos = Object.fromEntries(Object.entries(textosBrutos).map(([k, v]) => [k, semNumeroInventado(v, briefingTextoIA)]));
-  const briefingMidia = await midiaBanco;
+  const briefingMidia = prazoFotos
+    ? await comPrazo(midiaBanco, Math.max(1, prazoFotos - Date.now()), 'mídia do banco').catch(() => {
+        if (!midiaBancoErro) midiaBancoErro = 'prazo: mídia do banco';
+        return briefing;
+      })
+    : await midiaBanco;
   const dataImagem = (v: unknown) => /^data:image\/(?:jpeg|png|webp);base64,/i.test(String(v || '')) ? String(v) : '';
   const videoUsuario = /^data:video\/(?:mp4|webm);base64,/i.test(String(briefingMidia?.video_usuario || '')) ? String(briefingMidia.video_usuario) : '';
   const posterUsuario = dataImagem(briefingMidia?.poster_usuario);
@@ -347,17 +358,20 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   const usados = new Set<number>();
   const candidatasPorEspaco = await Promise.all(espacosBanco.map(async (nome) => {
     const infoBusca: { motivo?: string; ms?: number; status?: number | null } = {};
-    const lista = await buscarCandidatas(termoBuscaFoto(b.negocio, nome, textos), nome === 'hero' || nome === 'final', usados, infoBusca);
+    const lista = await buscarCandidatas(termoBuscaFoto(b.negocio, nome, textos), nome === 'hero' || nome === 'final', usados, infoBusca, prazoFotos);
     if (!lista.length) espacosSemCandidata++;
     return lista;
   }));
   candidatasTotal = contarCandidatasUnicas(candidatasPorEspaco);
   const textosEspacos = espacosBanco.map((nome) => `${textos[`${nome}-titulo`] || textos['hero-titulo'] || ''}. ${textos[`${nome}-texto`] || textos['hero-lead'] || ''}`);
   const textosCandidatas = candidatasPorEspaco.flatMap((lista, k) => lista.map((c) => c.texto || termoBuscaFoto(b.negocio, espacosBanco[k], textos)));
-  const { vetores, motivo: embeddingMotivoLote, ms: embeddingMsLote } = await embedsEmLote([...textosEspacos, ...textosCandidatas]);
+  const lote = await embedsEmLote([...textosEspacos, ...textosCandidatas], prazoFotos);
+  const vetores = lote.vetores;
   embeddingOk = vetores !== null;
-  embeddingMotivo = embeddingMotivoLote;
-  embeddingMs = embeddingMsLote;
+  embeddingMotivo = lote.motivo;
+  embeddingMs = lote.ms;
+  custoEmbeddingUsd = lote.custoUsd;
+  tokensEmbedding = lote.custoUsd > 0 ? lote.tokensEstimados : 0;
   let fotosPor: 'embedding' | 'relevancia' = 'relevancia';
   let escolhidas: (CandidataFoto | null)[] = espacosBanco.map(() => null);
   if (vetores && vetores.length === textosEspacos.length + textosCandidatas.length) {
@@ -391,11 +405,10 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     const achou = escolhidaPorEspaco.get(nome) ?? null;
     if (!achou) return null;
     const infoLink: { motivo?: string; status?: number | null } = {};
-    const linkFoto = await linkSemMarca(achou.id, infoLink);
+    const linkFoto = await linkSemMarca(achou.id, infoLink, prazoFotos);
     if (!linkFoto) { linksNulos++; return null; }
     try {
-      const r = await fetch(linkFoto); if (!r.ok) { downloadsFalhados++; return null; }
-      const bytes = new Uint8Array(await r.arrayBuffer());
+      const bytes = await baixarBytes(linkFoto, { limiteBytes: 3 * 1024 * 1024, prazoFinal: prazoFotos });
       return { id: i + 1, espaco: nome, url, arquivo: url, b64: b64(bytes), kb: Math.round(bytes.length / 1024) };
     } catch { downloadsFalhados++; return null; }
   }));
@@ -442,8 +455,8 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   });
   const ok = fotos.filter(Boolean);
   const respostaTexto = 'cru' in g ? cortarTextoLog(g.cru) : null;
-  const chamadaId = await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length, { estilo, fotosPor, progressoId });
-  await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto, modelo: g.modelo });
+  const chamadaId = await registrar(uid, 'lp', g, ok.filter((f) => !f?.minha).length, { estilo, fotosPor, progressoId, custoExtraUsd: custoEmbeddingUsd, tokensExtraIn: tokensEmbedding, prazoFinal });
+  await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto, modelo: g.modelo, prazoFinal });
   await progresso('pronto');
   try {
     logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaCharsEnviada, base_chars: baseChars, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: fotosPor, embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, modelo: g.modelo, tentativas: g.tentativas.length, ok: true, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: respostaTexto != null ? await sha256Hex(respostaTexto) : null, resposta_chars: respostaTexto?.length ?? 0, erro: null, degradacao });

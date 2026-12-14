@@ -1,14 +1,25 @@
 // Mídia do banco (Magnific): busca de foto e vídeo, candidatas, embeddings e escolha de foto por
-// sentido, arte da capa e utilitários de bytes/HTML. Importa de base.ts.
+// sentido, arte da capa e utilitários de bytes/HTML. Importa de base.ts, lp-media.ts e briefing.ts
+// (prazo e download único do Pacote B).
 import { GEMINI, MAGNIFIC } from './base.ts';
 import { decodificarMidia } from './lp-media.ts';
+import { baixarBytes, erroDePrazo, fetchComPrazo, tempoRestanteMs } from './briefing.ts';
 
-export async function buscarFoto(termo: string, deitada: boolean, usados: Set<number>) {
+// Item 22: nenhuma chamada ao Magnific espera mais que 8 s (e nunca passa do
+// orçamento único da função). Busca travada não segura mais a geração.
+const PRAZO_MAGNIFIC_MS = 8000;
+// Item 10: foto do banco acima de 3 MB não entra (o tamanho "medium" fica
+// bem abaixo disso); o teto é conferido durante o download.
+const LIMITE_FOTO_BYTES = 3 * 1024 * 1024;
+
+export async function buscarFoto(termo: string, deitada: boolean, usados: Set<number>, prazoFinal?: number) {
   const q = new URLSearchParams({ term: termo, limit: '12', order: 'relevance', 'filters[content_type][photo]': '1', 'filters[license][freemium]': '1' });
   if (deitada) q.set('filters[orientation][landscape]', '1');
-  const r = await fetch(`https://api.magnific.com/v1/resources?${q}`, { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } });
-  if (!r.ok) return null;
-  const d = await r.json();
+  const d = await fetchComPrazo(`https://api.magnific.com/v1/resources?${q}`,
+    { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } },
+    { tetoMs: PRAZO_MAGNIFIC_MS, prazoFinal, rotulo: 'busca de foto' },
+    async (r) => (r.ok ? await r.json() : null));
+  if (!d) return null;
   const candidatas = (d.data || []).filter((it: Record<string, unknown>) => {
     const u = (it?.image as Record<string, unknown> | undefined)?.source as Record<string, unknown> | undefined;
     return typeof u?.url === 'string' && u.url && !usados.has(it.id as number);
@@ -48,7 +59,7 @@ function textoCandidata(it: Record<string, unknown>): string {
 // sem embaralhar, para o embedding escolher por sentido. `info` (F10) é
 // opcional e só coleta o motivo da falha: 'ok' | 'http_<status>' |
 // 'sem_dados' | 'rede' — nunca muda a lista devolvida.
-export async function buscarCandidatas(termo: string, deitada: boolean, usados: Set<number>, info?: { motivo?: string; ms?: number; status?: number | null }): Promise<CandidataFoto[]> {
+export async function buscarCandidatas(termo: string, deitada: boolean, usados: Set<number>, info?: { motivo?: string; ms?: number; status?: number | null }, prazoFinal?: number): Promise<CandidataFoto[]> {
   const inicio = Date.now();
   const fim = (lista: CandidataFoto[], motivo: string, status: number | null) => {
     if (info) { info.motivo = motivo; info.status = status; info.ms = Date.now() - inicio; }
@@ -57,58 +68,71 @@ export async function buscarCandidatas(termo: string, deitada: boolean, usados: 
   try {
     const q = new URLSearchParams({ term: termo, limit: '12', order: 'relevance', 'filters[content_type][photo]': '1', 'filters[license][freemium]': '1' });
     if (deitada) q.set('filters[orientation][landscape]', '1');
-    const r = await fetch(`https://api.magnific.com/v1/resources?${q}`, { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } });
-    if (!r.ok) return fim([], `http_${r.status}`, r.status);
-    const d = await r.json().catch(() => null);
-    if (!d || !Array.isArray(d.data)) return fim([], 'sem_dados', r.status);
+    const { status, d } = await fetchComPrazo(`https://api.magnific.com/v1/resources?${q}`,
+      { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } },
+      { tetoMs: PRAZO_MAGNIFIC_MS, prazoFinal, rotulo: 'busca de candidatas' },
+      async (r) => ({ status: r.status, d: r.ok ? await r.json().catch(() => null) : null }));
+    if (status < 200 || status >= 300) return fim([], `http_${status}`, status);
+    if (!d || !Array.isArray(d.data)) return fim([], 'sem_dados', status);
     return fim((d.data as Record<string, unknown>[]).filter((it) => {
       const u = (it?.image as Record<string, unknown> | undefined)?.source as Record<string, unknown> | undefined;
       return typeof u?.url === 'string' && u.url && !usados.has(it.id as number);
     }).map((it) => {
       const u = ((it.image as Record<string, unknown>).source as Record<string, unknown>).url as string;
       return { id: it.id as number, caminho: new URL(u).pathname, titulo: String(it.title || ''), texto: textoCandidata(it) };
-    }), 'ok', r.status);
-  } catch {
-    return fim([], 'rede', null);
+    }), 'ok', status);
+  } catch (e) {
+    return fim([], erroDePrazo(e) ? 'timeout' : 'rede', null);
   }
 }
 // Uma só chamada em lote para transformar textos em vetores. Em qualquer
 // falha devolve { vetores: null, motivo, ms } e nunca lança erro — a
 // geração continua por relevância. `motivo` diz por que falhou, para o
 // log da geração (F5): 'sem_chave' | 'sem_textos' | 'http_<status>' |
-// 'resposta_invalida' | 'timeout_10s' | 'rede'. `ms` é o tempo da chamada.
-export async function embedsEmLote(textos: string[]): Promise<{ vetores: number[][] | null; motivo: string | null; ms: number }> {
+// 'resposta_invalida' | 'timeout_10s' | 'timeout_prazo' | 'rede'. `ms` é o
+// tempo da chamada. Item 26: devolve também `tokensEstimados` e `custoUsd`
+// — a resposta do provedor não traz a contagem de tokens, então os tokens
+// são estimados pelo tamanho dos textos (≈4 caracteres por token, a mesma
+// conta do teto de histórico do chat) e o custo usa o preço do
+// text-embedding-004 (US$ 0,025 por 1 milhão de tokens). Só entra custo
+// quando o provedor respondeu 200; erro/timeout fica em zero (se o pedido
+// chegou a ser cobrado num timeout, não há como saber daqui).
+const PRECO_EMBEDDING_POR_MILHAO = 0.025;
+export async function embedsEmLote(textos: string[], prazoFinal?: number): Promise<{ vetores: number[][] | null; motivo: string | null; ms: number; tokensEstimados: number; custoUsd: number }> {
   const inicio = Date.now();
-  const fim = (vetores: number[][] | null, motivo: string | null) => ({ vetores, motivo, ms: Date.now() - inicio });
+  const tokensEstimados = Math.ceil(textos.reduce((n, t) => n + t.length, 0) / 4);
+  const fim = (vetores: number[][] | null, motivo: string | null, cobrado = false) => ({
+    vetores, motivo, ms: Date.now() - inicio, tokensEstimados,
+    custoUsd: cobrado ? (tokensEstimados * PRECO_EMBEDDING_POR_MILHAO) / 1e6 : 0,
+  });
   if (!GEMINI) return fim(null, 'sem_chave');
   if (!textos.length) return fim(null, 'sem_textos');
-  const controle = new AbortController();
-  const tempo = setTimeout(() => controle.abort(), 10000);
+  const tetoMs = tempoRestanteMs(10000, prazoFinal);
+  if (tetoMs <= 0) return fim(null, 'timeout_prazo');
   try {
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:batchEmbedContents', {
+    return await fetchComPrazo('https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:batchEmbedContents', {
       method: 'POST',
       headers: { 'x-goog-api-key': GEMINI, 'Content-Type': 'application/json' },
       body: JSON.stringify({ requests: textos.map((text) => ({ model: 'models/text-embedding-004', content: { parts: [{ text }] } })) }),
-      signal: controle.signal,
+    }, { tetoMs: 10000, prazoFinal, rotulo: 'embedding' }, async (r) => {
+      if (!r.ok) return fim(null, `http_${r.status}`);
+      const d = await r.json().catch(() => null);
+      const vetores = d?.embeddings;
+      if (!Array.isArray(vetores) || vetores.length !== textos.length) return fim(null, 'resposta_invalida', true);
+      const saida: number[][] = [];
+      for (const e of vetores) {
+        const v = (e as Record<string, unknown>)?.values;
+        if (!Array.isArray(v) || !v.every((n) => typeof n === 'number')) return fim(null, 'resposta_invalida', true);
+        saida.push(v as number[]);
+      }
+      return fim(saida, null, true);
     });
-    if (!r.ok) return fim(null, `http_${r.status}`);
-    const d = await r.json().catch(() => null);
-    const vetores = d?.embeddings;
-    if (!Array.isArray(vetores) || vetores.length !== textos.length) return fim(null, 'resposta_invalida');
-    const saida: number[][] = [];
-    for (const e of vetores) {
-      const v = (e as Record<string, unknown>)?.values;
-      if (!Array.isArray(v) || !v.every((n) => typeof n === 'number')) return fim(null, 'resposta_invalida');
-      saida.push(v as number[]);
-    }
-    return fim(saida, null);
-  } catch {
-    // O abort do timer de 10 s rejeita o fetch: distinguir do erro de rede
-    // pelo sinal abortado (o fetch pode lançar AbortError por outros
-    // motivos, mas aqui só o nosso timer aborta o sinal).
-    return fim(null, controle.signal.aborted ? 'timeout_10s' : 'rede');
-  } finally {
-    clearTimeout(tempo);
+  } catch (e) {
+    // O aborto do relógio vira erro de prazo: distinguir do erro de rede.
+    // Se o teto que cortou foi o orçamento da função (menor que 10 s), o
+    // motivo diz isso; os 10 s de sempre continuam 'timeout_10s'.
+    if (erroDePrazo(e)) return fim(null, tetoMs < 10000 ? 'timeout_prazo' : 'timeout_10s');
+    return fim(null, 'rede');
   }
 }
 export function cosseno(a: number[], b: number[]): number {
@@ -149,40 +173,59 @@ export function escolherFotosPorSentido(
 // opcional e só coleta o motivo do null: 'ok' | 'http_<status>' |
 // 'sem_url' | 'rede' — nunca muda o valor devolvido. Exportada só para
 // teste, como buscarCandidatas/receitaEstilo/embedsEmLote.
-export async function linkSemMarca(id: number, info?: { motivo?: string; status?: number | null }) {
-  const r = await fetch(`https://api.magnific.com/v1/resources/${id}/download?image_size=medium`, { headers: { 'x-magnific-api-key': MAGNIFIC } }).catch(() => null);
-  if (!r) { if (info) { info.motivo = 'rede'; info.status = null; } return null; }
-  if (!r.ok) { if (info) { info.motivo = `http_${r.status}`; info.status = r.status; } return null; }
-  const d = await r.json().catch(() => null);
-  const url = (d?.data?.url as string | undefined) || null;
-  if (info) { info.motivo = url ? 'ok' : 'sem_url'; info.status = r.status; }
-  return url;
+export async function linkSemMarca(id: number, info?: { motivo?: string; status?: number | null }, prazoFinal?: number) {
+  try {
+    return await fetchComPrazo(`https://api.magnific.com/v1/resources/${id}/download?image_size=medium`,
+      { headers: { 'x-magnific-api-key': MAGNIFIC } },
+      { tetoMs: PRAZO_MAGNIFIC_MS, prazoFinal, rotulo: 'link da foto' },
+      async (r) => {
+        if (!r.ok) { if (info) { info.motivo = `http_${r.status}`; info.status = r.status; } return null; }
+        const d = await r.json().catch(() => null);
+        const url = (d?.data?.url as string | undefined) || null;
+        if (info) { info.motivo = url ? 'ok' : 'sem_url'; info.status = r.status; }
+        return url;
+      });
+  } catch (e) {
+    if (info) { info.motivo = erroDePrazo(e) ? 'timeout' : 'rede'; info.status = null; }
+    return null;
+  }
 }
-export async function buscarVideo(termo: string) {
+export async function buscarVideo(termo: string, prazoFinal?: number) {
   const q = new URLSearchParams({ term: termo, page: '1', order: 'relevance' });
   q.append('filters[aspect_ratio]', '16:9');
   q.append('filters[license][free]', 'true');
   q.append('filters[resolution][720]', 'true');
   q.append('filters[duration][from]', '1');
   q.append('filters[duration][to]', '8');
-  const r = await fetch(`https://api.magnific.com/v1/videos?${q}`, { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } });
-  if (!r.ok) throw new Error(`A busca de vídeos no banco falhou (HTTP ${r.status}).`);
-  const d = await r.json();
-  const video = (d.data || []).find((item: Record<string, unknown>) => item.active !== false && item.premium !== 1);
+  const cabecalhos = { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } };
+  const busca = await fetchComPrazo(`https://api.magnific.com/v1/videos?${q}`, cabecalhos,
+    { tetoMs: PRAZO_MAGNIFIC_MS, prazoFinal, rotulo: 'busca de vídeo' },
+    async (r) => ({ status: r.status, d: r.ok ? await r.json() : null }));
+  if (!busca.d) throw new Error(`A busca de vídeos no banco falhou (HTTP ${busca.status}).`);
+  const video = (busca.d.data || []).find((item: Record<string, unknown>) => item.active !== false && item.premium !== 1);
   if (!video) return null;
   const id = Number(video.best_asset_for_ai || video.id);
   if (!Number.isInteger(id) || id < 1) return null;
-  const download = await fetch(`https://api.magnific.com/v1/videos/${id}/download`, { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } });
-  if (!download.ok) throw new Error(`O vídeo do banco não pôde ser baixado (HTTP ${download.status}).`);
-  const respostaDownload = await download.json();
+  const download = await fetchComPrazo(`https://api.magnific.com/v1/videos/${id}/download`, cabecalhos,
+    { tetoMs: PRAZO_MAGNIFIC_MS, prazoFinal, rotulo: 'link do vídeo' },
+    async (r) => ({ status: r.status, d: r.ok ? await r.json() : null }));
+  if (!download.d) throw new Error(`O vídeo do banco não pôde ser baixado (HTTP ${download.status}).`);
+  const respostaDownload = download.d;
   const nomeArquivo = String(respostaDownload?.data?.filename || '');
   if (!/\.mp4$/i.test(nomeArquivo)) throw new Error('O vídeo encontrado no banco não está em MP4.');
   const link = respostaDownload?.data?.url;
   if (typeof link !== 'string' || new URL(link).protocol !== 'https:') throw new Error('O banco não devolveu um link seguro para o vídeo.');
-  const arquivo = await fetch(link);
-  if (!arquivo.ok) throw new Error(`O arquivo de vídeo do banco não pôde ser lido (HTTP ${arquivo.status}).`);
-  const bytes = new Uint8Array(await arquivo.arrayBuffer());
-  if (!bytes.length || bytes.length > 2.5 * 1024 * 1024) throw new Error('O vídeo encontrado no banco passa do limite de 2,5 MB.');
+  // Item 10: download único com prazo e teto de 2,5 MB durante a leitura.
+  let bytes: Uint8Array;
+  try {
+    bytes = await baixarBytes(link, { limiteBytes: 2.5 * 1024 * 1024, prazoFinal });
+  } catch (e) {
+    const status = (e as { status_http?: number }).status_http;
+    if (status) throw new Error(`O arquivo de vídeo do banco não pôde ser lido (HTTP ${status}).`);
+    if (/grande demais/.test(String((e as Error).message))) throw new Error('O vídeo encontrado no banco passa do limite de 2,5 MB.');
+    throw e;
+  }
+  if (!bytes.length) throw new Error('O vídeo encontrado no banco passa do limite de 2,5 MB.');
   const videoValidado = decodificarMidia(`data:video/mp4;base64,${b64(bytes)}`, 'video', 2.5 * 1024 * 1024, 'Vídeo do banco');
   if (!videoValidado) throw new Error('O banco não devolveu um vídeo válido.');
   return {
@@ -199,12 +242,12 @@ function sanear(html: string) {
     .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');
 }
 
-export async function arteBanco(busca: string) {
-  const achou = await buscarFoto(busca, false, new Set()).catch(() => null);
-  const url = achou && (await linkSemMarca(achou.id));
+export async function arteBanco(busca: string, prazoFinal?: number) {
+  const achou = await buscarFoto(busca, false, new Set(), prazoFinal).catch(() => null);
+  const url = achou && (await linkSemMarca(achou.id, undefined, prazoFinal));
   if (!url) return null;
   try {
-    const r = await fetch(url); if (!r.ok) return null;
-    return { b64: b64(new Uint8Array(await r.arrayBuffer())), tipo: 'image/jpeg', fonte: 'banco' };
+    const bytes = await baixarBytes(url, { limiteBytes: LIMITE_FOTO_BYTES, prazoFinal });
+    return { b64: b64(bytes), tipo: 'image/jpeg', fonte: 'banco' };
   } catch { return null; }
 }
