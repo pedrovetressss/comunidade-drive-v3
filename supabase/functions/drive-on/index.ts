@@ -29,7 +29,8 @@
 // Este index.ts só roteia: sessão, cotas e a chamada da ação. Os re-exports abaixo mantêm os nomes
 // que os testes importam de './index.ts'.
 import { ACOES_ANONIMO, CORS, json, MAGNIFIC, sb, usuarioAnonimo } from './base.ts';
-import { logErroLP, progressoIdValido, registrarProgressoLP } from './logs.ts';
+import { devolverCota, logErroLP, progressoIdValido, registrarProgressoLP } from './logs.ts';
+import { comPrazo, erroDePrazo, lerCorpoJson, LIMITE_CORPO_BYTES, ORCAMENTO_FUNCAO_MS, tempoRestanteMs } from './briefing.ts';
 import { chat, MAX_MSG } from './chat.ts';
 import { lp, prepararBriefingLP } from './lp.ts';
 import { clonarSite } from './clone.ts';
@@ -39,31 +40,58 @@ import { motion } from './motion.ts';
 import { buscarPacotesBancoLP } from './lp-stock.ts';
 export { ACOES_ANONIMO, usuarioAnonimo } from './base.ts';
 export { gerar, MODELOS, ORDEM_ANON } from './modelos.ts';
-export { cortarTextoLog, ETAPAS_PROGRESSO_LP, linhaLogLP, LIMITE_TEXTO_LOG, logErroLP, logLP, progressoIdValido, registrar, registrarProgressoLP, registrarPromptResposta, sha256Hex, textoPromptSemFotos, type EtapaProgressoLP } from './logs.ts';
+export { cortarTextoLog, devolverCota, ETAPAS_PROGRESSO_LP, linhaLogLP, LIMITE_TEXTO_LOG, logErroLP, logLP, progressoIdValido, registrar, registrarProgressoLP, registrarPromptResposta, sha256Hex, textoPromptSemFotos, type EtapaProgressoLP } from './logs.ts';
+export { baixarBytes, lerCorpoJson, LIMITE_CORPO_BYTES, ORCAMENTO_FUNCAO_MS } from './briefing.ts';
 export { buscarCandidatas, cosseno, embedsEmLote, escolherFotosPorSentido, linkSemMarca } from './midia.ts';
 export { lp, prepararMidiaBancoLP, receitaEstilo } from './lp.ts';
 export { fotosCarrossel } from './carrossel.ts';
 
 // ---------- Entrada ----------
-Deno.serve(async (req) => {
+// Item 9: orçamento único de tempo desde a entrada da função. O trabalho
+// (validação, cota, IA, fotos, registros) para em ORCAMENTO_FUNCAO_MS
+// (135 s); os 15 s restantes até o teto da plataforma (150 s) são a reserva
+// para devolver a cota, gravar o progresso em erro e responder. Antes, o
+// prazo de 140 s começava dentro de gerar() e o que vinha antes/depois
+// podia estourar os 150 s com a cota consumida e o progresso parado.
+// `atender` é exportado para o teste provar o estouro com orçamento curto;
+// em produção, o Deno.serve chama sem o segundo argumento.
+export async function atender(req: Request, orcamentoMs: number = ORCAMENTO_FUNCAO_MS): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json(405, { erro: 'Use POST.' });
   const t0 = Date.now(); // ms_funcao: tempo dentro da função, da entrada à resposta (Parte 3D)
+  const prazoFinal = t0 + orcamentoMs;
+  const prazoFinalizacao = t0 + orcamentoMs + 10000; // reserva: devolução + progresso + resposta
+  const restante = (tetoMs: number) => Math.max(1, tempoRestanteMs(tetoMs, prazoFinal));
   // Rascunho da manhã: só o pg_cron, com o segredo do Vault (o mesmo valor do secret CARROSSEL_MANHA_SEGREDO)
   const segredo = Deno.env.get('CARROSSEL_MANHA_SEGREDO') ?? '';
   if (segredo && req.headers.get('x-drive-cron') === segredo) {
-    const c = await req.json().catch(() => ({}));
+    let c: Record<string, unknown>;
+    try { c = await lerCorpoJson(req, 64 * 1024); } catch (e) {
+      if ((e as { corpoGrande?: boolean }).corpoGrande) return json(413, { erro: 'Pedido grande demais.' });
+      c = {};
+    }
     if (c?.acao !== 'carrossel-manha' || !c?.uid || !Number.isInteger(c?.id)) return json(400, { erro: 'Pedido inválido.' });
-    return carrosselManha(String(c.uid), c.id);
+    return carrosselManha(String(c.uid), c.id as number, prazoFinal);
   }
   const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
-  const { data: u } = jwt ? await sb.auth.getUser(jwt) : { data: { user: null } };
+  let u: { user: { id: string } | null } | null = null;
+  try {
+    const r = jwt ? await comPrazo(sb.auth.getUser(jwt), restante(10000), 'sessão') : { data: { user: null } };
+    u = r.data as { user: { id: string } | null };
+  } catch {
+    return json(500, { erro: 'Não foi possível conferir a sessão agora. Tente de novo.' });
+  }
   const uid = u?.user?.id;
   if (!uid) return json(401, { erro: 'Sessão expirada. Entre de novo.' });
   // Login anônimo do Supabase (sem cadastro): usuário real, JWT com is_anonymous=true.
   const anon = usuarioAnonimo(u?.user);
+  // Item 23: corpo com limite de tamanho, lido em pedaços — pedido gigante
+  // é recusado antes de entrar inteiro na memória.
   let corpo: Record<string, unknown>;
-  try { corpo = await req.json(); } catch { return json(400, { erro: 'Pedido inválido.' }); }
+  try { corpo = await lerCorpoJson(req, LIMITE_CORPO_BYTES); } catch (e) {
+    if ((e as { corpoGrande?: boolean }).corpoGrande) return json(413, { erro: 'Pedido grande demais. Reduza os arquivos e tente de novo.' });
+    return json(400, { erro: 'Pedido inválido.' });
+  }
   const acao = String(corpo.acao || '');
   // Fase 4: id da geração para o progresso na tela (só a LP usa). Sem id
   // válido, a geração continua igual e o app mostra o texto fixo de antes.
@@ -77,12 +105,13 @@ Deno.serve(async (req) => {
       ? corpo.briefing as Record<string, unknown> : {};
     const estilo = String(b.estilo || '');
     if (estilo !== 'parallax' && estilo !== 'xray') return json(400, { erro: 'Escolha Paisagem em Camadas ou Raio-X para buscar mídia.' });
-    const { data: perfil, error } = await sb.from('profiles').select('plano,is_admin,pro_ate').eq('id', uid).single();
+    const { data: perfil, error } = await comPrazo(sb.from('profiles').select('plano,is_admin,pro_ate').eq('id', uid).single(), restante(10000), 'conferência Pro')
+      .catch(() => ({ data: null, error: { message: 'prazo' } }));
     if (error || !perfil) return json(500, { erro: 'Não foi possível conferir o acesso Pro agora. Tente de novo.' });
     const proAte = Date.parse(String(perfil.pro_ate || ''));
     if (!perfil.is_admin && perfil.plano !== 'pro' && !(proAte > Date.now())) return json(403, { erro: 'Este estilo é Pro.' });
     try {
-      const pacotes = await buscarPacotesBancoLP(String(b.termo || ''), estilo, MAGNIFIC);
+      const pacotes = await buscarPacotesBancoLP(String(b.termo || ''), estilo, MAGNIFIC, prazoFinal);
       return json(200, { ok: true, pacotes });
     } catch (e) {
       return json(200, { ok: false, erro: String((e as Error).message || e).slice(0, 200) });
@@ -91,24 +120,26 @@ Deno.serve(async (req) => {
   let briefingLP: Record<string, unknown> | null = null;
   if (acao === 'lp') {
     try {
-      await registrarProgressoLP(uid, progressoId, 'validando');
-      briefingLP = await prepararBriefingLP(uid, corpo.briefing as Record<string, unknown>);
+      await registrarProgressoLP(uid, progressoId, 'validando', undefined, prazoFinal);
+      briefingLP = await prepararBriefingLP(uid, corpo.briefing as Record<string, unknown>, prazoFinal);
     } catch (e) {
       const msg = String((e as Error).message || e).slice(0, 200);
       logErroLP('validando', { progresso_id: progressoId, erro: msg });
-      await registrarProgressoLP(uid, progressoId, 'erro', msg);
+      await registrarProgressoLP(uid, progressoId, 'erro', msg, prazoFinalizacao);
       return json(200, { ok: false, motivo: 'dados', erro: msg });
     }
   }
   if (acao === 'clone-site') {
-    const { data: perfil } = await sb.from('profiles').select('is_admin').eq('id', uid).single();
+    const { data: perfil } = await comPrazo(sb.from('profiles').select('is_admin').eq('id', uid).single(), restante(10000), 'conferência de administrador')
+      .catch(() => ({ data: null }));
     if (!perfil?.is_admin) return json(403, { erro: 'Clonar Site está disponível apenas na conta de administrador.' });
   }
 
   // Teste do fallback: só a conta de administrador pode forçar a queda do principal (true ou 1) ou dos N primeiros (2, 3)
   let falhar = 0;
   if (corpo.forcar_falha) {
-    const { data: p } = await sb.from('profiles').select('is_admin').eq('id', uid).single();
+    const { data: p } = await comPrazo(sb.from('profiles').select('is_admin').eq('id', uid).single(), restante(10000), 'conferência de administrador')
+      .catch(() => ({ data: null }));
     if (p?.is_admin) falhar = corpo.forcar_falha === true ? 1 : Math.min(3, Math.max(0, Math.round(Number(corpo.forcar_falha)) || 0));
   }
 
@@ -121,37 +152,54 @@ Deno.serve(async (req) => {
   }
   let uso: Record<string, unknown> | null = null;
   if (tipoLimite) {
-    const { data, error } = await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: 1 });
-    if (error) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
-    if (!data) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
-    uso = data;
-    if (!uso) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
+    let consumiu: { data: Record<string, unknown> | null; error: unknown };
+    try {
+      consumiu = await comPrazo(sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: 1 }), restante(15000), 'conferência de limite');
+    } catch {
+      // A conferência travou: se o banco chegou a consumir, a devolução
+      // conferida (item 24) corrige; o episódio fica registrado em log.
+      logErroLP('cota', { evento_cota: 'cota_conferencia_timeout', user_id: uid, tipo: tipoLimite });
+      await devolverCota(uid, tipoLimite, prazoFinalizacao);
+      return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
+    }
+    if (consumiu.error || !consumiu.data) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
+    uso = consumiu.data;
     if (!uso.permitido) return json(200, { ok: false, motivo: 'limite', uso });
   }
 
   try {
-    let r: Record<string, unknown> | null;
-    if (acao === 'chat') {
-      if (!uso) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
-      r = await chat(uid, msg, uso, falhar);
-    } else if (acao === 'lp') r = await lp(uid, briefingLP!, falhar, progressoId, anon);
-    else if (acao === 'clone-site') r = await clonarSite(uid, corpo.briefing as Record<string, unknown>, falhar);
-    else if (acao === 'motion') r = await motion(uid, corpo.briefing as Record<string, unknown>, falhar, anon);
-    else if (acao === 'carrossel') r = await carrossel(uid, corpo.briefing as Record<string, unknown>, falhar, anon);
-    else r = await posts(uid, corpo.briefing as Record<string, unknown>, falhar);
+    const executar = async (): Promise<Record<string, unknown> | null> => {
+      if (acao === 'chat') {
+        if (!uso) return null;
+        return chat(uid, msg, uso, falhar, prazoFinal);
+      }
+      if (acao === 'lp') return lp(uid, briefingLP!, falhar, progressoId, anon, prazoFinal);
+      if (acao === 'clone-site') return clonarSite(uid, corpo.briefing as Record<string, unknown>, falhar, prazoFinal);
+      if (acao === 'motion') return motion(uid, corpo.briefing as Record<string, unknown>, falhar, anon, prazoFinal);
+      if (acao === 'carrossel') return carrossel(uid, corpo.briefing as Record<string, unknown>, falhar, anon, prazoFinal);
+      return posts(uid, corpo.briefing as Record<string, unknown>, falhar, prazoFinal);
+    };
+    // A ação inteira corre contra o orçamento: se algo travar fora dos
+    // relógios internos (uma chamada ao banco, por exemplo), o handler ainda
+    // responde, devolve a cota e fecha o progresso em erro dentro da reserva.
+    const r = await comPrazo(executar(), Math.max(1, prazoFinal - Date.now()), 'geração');
     if (!r) {
-      await registrarProgressoLP(uid, progressoId, 'erro');
-      const volta = tipoLimite ? await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: -1 }) : null;
-      const usoFinal = volta?.data || uso;
+      await registrarProgressoLP(uid, progressoId, 'erro', undefined, prazoFinalizacao);
+      const usoFinal = (tipoLimite ? await devolverCota(uid, tipoLimite, prazoFinalizacao) : null) || uso;
       return json(200, { ok: false, motivo: 'fora', ...(usoFinal ? { uso: usoFinal } : {}), erro: 'A IA está cheia agora. Não contou no seu limite.', ms_funcao: Date.now() - t0 });
     }
     return json(200, { ok: true, ...(uso ? { uso } : {}), ...r, ms_funcao: Date.now() - t0 });
   } catch (e) {
-    const msg = String((e as Error).message || e).slice(0, 200);
-    logErroLP('lp', { progresso_id: progressoId, erro: msg });
-    await registrarProgressoLP(uid, progressoId, 'erro', msg);
-    const volta = tipoLimite ? await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: -1 }) : null;
-    const usoFinal = volta?.data || uso;
-    return json(200, { ok: false, motivo: 'dados', ...(usoFinal ? { uso: usoFinal } : {}), erro: msg });
+    const msgErro = String((e as Error).message || e).slice(0, 200);
+    logErroLP('lp', { progresso_id: progressoId, erro: msgErro });
+    await registrarProgressoLP(uid, progressoId, 'erro', msgErro, prazoFinalizacao);
+    const usoFinal = (tipoLimite ? await devolverCota(uid, tipoLimite, prazoFinalizacao) : null) || uso;
+    // Estouro do orçamento: mesma resposta de "IA cheia, não contou" — a
+    // cota já foi devolvida acima e o progresso já fechou em erro.
+    if (erroDePrazo(e)) {
+      return json(200, { ok: false, motivo: 'fora', ...(usoFinal ? { uso: usoFinal } : {}), erro: 'A IA está cheia agora. Não contou no seu limite.', ms_funcao: Date.now() - t0 });
+    }
+    return json(200, { ok: false, motivo: 'dados', ...(usoFinal ? { uso: usoFinal } : {}), erro: msgErro });
   }
-});
+}
+Deno.serve((req) => atender(req));

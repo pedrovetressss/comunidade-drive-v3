@@ -160,7 +160,7 @@ describe('embeds em lote', () => {
     globalThis.fetch = async () => resposta({ error: { message: 'cota' } }, 429);
     try {
       const r = await embedsEmLote(['bolo festa']);
-      expect(r).toEqual({ vetores: null, motivo: 'http_429', ms: expect.any(Number) });
+      expect(r).toEqual({ vetores: null, motivo: 'http_429', ms: expect.any(Number), tokensEstimados: 3, custoUsd: 0 });
     } finally {
       globalThis.fetch = original;
     }
@@ -170,7 +170,7 @@ describe('embeds em lote', () => {
     const original = globalThis.fetch;
     globalThis.fetch = async () => resposta({ error: { message: 'cota' } }, 429);
     try {
-      expect(await embedsEmLote(['bolo festa'])).toEqual({ vetores: null, motivo: 'http_429', ms: expect.any(Number) });
+      expect(await embedsEmLote(['bolo festa'])).toEqual({ vetores: null, motivo: 'http_429', ms: expect.any(Number), tokensEstimados: 3, custoUsd: 0 });
     } finally {
       globalThis.fetch = original;
     }
@@ -180,7 +180,7 @@ describe('embeds em lote', () => {
     const original = globalThis.fetch;
     globalThis.fetch = async () => resposta({ embeddings: [{ values: [1, 0] }] });
     try {
-      expect(await embedsEmLote(['a', 'b'])).toEqual({ vetores: null, motivo: 'resposta_invalida', ms: expect.any(Number) });
+      expect(await embedsEmLote(['a', 'b'])).toEqual({ vetores: null, motivo: 'resposta_invalida', ms: expect.any(Number), tokensEstimados: 1, custoUsd: expect.any(Number) });
     } finally {
       globalThis.fetch = original;
     }
@@ -190,7 +190,7 @@ describe('embeds em lote', () => {
     const original = globalThis.fetch;
     globalThis.fetch = async () => { throw new Error('rede caiu'); };
     try {
-      expect(await embedsEmLote(['bolo festa'])).toEqual({ vetores: null, motivo: 'rede', ms: expect.any(Number) });
+      expect(await embedsEmLote(['bolo festa'])).toEqual({ vetores: null, motivo: 'rede', ms: expect.any(Number), tokensEstimados: 3, custoUsd: 0 });
     } finally {
       globalThis.fetch = original;
     }
@@ -202,7 +202,7 @@ describe('embeds em lote', () => {
     globalThis.fetch = async () => { chamadas++; return resposta({}); };
     try {
       const r = await embedsEmLote([]);
-      expect(r).toEqual({ vetores: null, motivo: 'sem_textos', ms: expect.any(Number) });
+      expect(r).toEqual({ vetores: null, motivo: 'sem_textos', ms: expect.any(Number), tokensEstimados: 0, custoUsd: 0 });
       expect(chamadas).toBe(0);
     } finally {
       globalThis.fetch = original;

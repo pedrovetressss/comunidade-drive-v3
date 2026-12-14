@@ -2,8 +2,8 @@
 // Importa de base.ts, modelos.ts, logs.ts, briefing.ts e midia.ts.
 import { json, sb, texto } from './base.ts';
 import { gerar } from './modelos.ts';
-import { registrar } from './logs.ts';
-import { briefingTexto, contraste, fotosDoBriefing, ICONES_CAR, lerBriefing, limpo, nomeNegocio, norm, paletaDoBriefing, paletaSegura, partesComFotos, semInvencao, type PaletaUsuario } from './briefing.ts';
+import { devolverCota, registrar } from './logs.ts';
+import { baixarBytes, briefingTexto, comPrazo, contraste, fotosDoBriefing, ICONES_CAR, lerBriefing, limpo, nomeNegocio, norm, paletaDoBriefing, paletaSegura, partesComFotos, semInvencao, tempoRestanteMs, type PaletaUsuario } from './briefing.ts';
 import { arteBanco, b64, buscarCandidatas, embedsEmLote, escolherFotosPorSentido, linkSemMarca } from './midia.ts';
 
 // ---- Carrossel (parte 3.5): o método da fábrica de conteúdo (@s4yonnara): pauta → estratégia → escrita → design → aprovação ----
@@ -32,14 +32,19 @@ function textoEspacoCarrossel(s: { busca: string; titulo: string; texto: string 
 export async function fotosCarrossel(
   capaBusca: string | null,
   slides: { busca: string; titulo: string; texto: string }[],
-): Promise<{ arte: { b64: string; tipo: string; fonte: string } | null; fotos: ({ b64: string; tipo: string; fonte: string } | null)[]; fotosPor: 'embedding' | 'relevancia' }> {
+  prazoFinal?: number,
+): Promise<{ arte: { b64: string; tipo: string; fonte: string } | null; fotos: ({ b64: string; tipo: string; fonte: string } | null)[]; fotosPor: 'embedding' | 'relevancia'; custoEmbeddingUsd: number; tokensEmbedding: number }> {
+  // Item 26: o custo do embedding volta junto para entrar no registro da
+  // geração, mesmo quando o caminho antigo assume depois do lote.
+  let custoEmbeddingUsd = 0;
+  let tokensEmbedding = 0;
   // Caminho antigo, sem alteração: um arteBanco por espaço, em paralelo.
   const antigo = async () => {
     const [arte, ...fotos] = await Promise.all([
-      capaBusca === null ? null : arteBanco(capaBusca),
-      ...slides.map(async (s) => (s.busca || s.titulo ? await arteBanco(String(s.busca || s.titulo)) : null)),
+      capaBusca === null ? null : arteBanco(capaBusca, prazoFinal),
+      ...slides.map(async (s) => (s.busca || s.titulo ? await arteBanco(String(s.busca || s.titulo), prazoFinal) : null)),
     ]);
-    return { arte, fotos, fotosPor: 'relevancia' as const };
+    return { arte, fotos, fotosPor: 'relevancia' as const, custoEmbeddingUsd, tokensEmbedding };
   };
   const espacos: { busca: string; texto: string; capa: boolean; slide: number }[] = [];
   if (capaBusca) espacos.push({ busca: capaBusca, texto: capaBusca, capa: true, slide: -1 });
@@ -50,11 +55,14 @@ export async function fotosCarrossel(
   });
   if (!espacos.length) return antigo();
   const usados = new Set<number>();
-  const candidatasPorEspaco = await Promise.all(espacos.map((e) => buscarCandidatas(e.busca, false, usados)));
+  const candidatasPorEspaco = await Promise.all(espacos.map((e) => buscarCandidatas(e.busca, false, usados, undefined, prazoFinal)));
   if (!candidatasPorEspaco.some((lista) => lista.length)) return antigo();
   const textosEspacos = espacos.map((e) => e.texto);
   const textosCandidatas = candidatasPorEspaco.flatMap((lista, k) => lista.map((c) => c.texto || espacos[k].busca));
-  const { vetores } = await embedsEmLote([...textosEspacos, ...textosCandidatas]);
+  const lote = await embedsEmLote([...textosEspacos, ...textosCandidatas], prazoFinal);
+  custoEmbeddingUsd = lote.custoUsd;
+  tokensEmbedding = lote.custoUsd > 0 ? lote.tokensEstimados : 0;
+  const vetores = lote.vetores;
   if (!vetores || vetores.length !== textosEspacos.length + textosCandidatas.length) return antigo();
   let pos = textosEspacos.length;
   const porEspaco = candidatasPorEspaco.map((candidatas) => {
@@ -75,11 +83,11 @@ export async function fotosCarrossel(
   // Baixar só as escolhidas, em paralelo — mesmo formato de retorno de hoje.
   const baixadas = await Promise.all(escolhidas.map(async (c) => {
     if (!c) return null;
-    const url = await linkSemMarca(c.id);
+    const url = await linkSemMarca(c.id, undefined, prazoFinal);
     if (!url) return null;
     try {
-      const r = await fetch(url); if (!r.ok) return null;
-      return { b64: b64(new Uint8Array(await r.arrayBuffer())), tipo: 'image/jpeg', fonte: 'banco' };
+      const bytes = await baixarBytes(url, { limiteBytes: 3 * 1024 * 1024, prazoFinal });
+      return { b64: b64(bytes), tipo: 'image/jpeg', fonte: 'banco' };
     } catch { return null; }
   }));
   let arte: { b64: string; tipo: string; fonte: string } | null = null;
@@ -88,7 +96,7 @@ export async function fotosCarrossel(
     const e = espacos[k];
     if (e.capa) arte = f; else fotos[e.slide] = f;
   });
-  return { arte, fotos, fotosPor: 'embedding' };
+  return { arte, fotos, fotosPor: 'embedding', custoEmbeddingUsd, tokensEmbedding };
 }
 // A ilustração em SVG que o Gemini escreve: só formas e gradientes (sem texto, imagem, link, script ou evento)
 const SVG_TAGS = new Set(['svg', 'g', 'defs', 'rect', 'circle', 'ellipse', 'path', 'polygon', 'polyline', 'line', 'linearGradient', 'radialGradient', 'stop']);
@@ -108,7 +116,7 @@ function svgSeguro(svg: unknown) {
   });
   return ok || /<(rect|circle|path|ellipse|polygon)/.test(limpo) ? limpo.replace(/<svg(?![^>]*xmlns=)/, '<svg xmlns="http://www.w3.org/2000/svg"') : '';
 }
-export async function carrossel(uid: string, briefing: Record<string, unknown>, falhar: number, anon = false) {
+export async function carrossel(uid: string, briefing: Record<string, unknown>, falhar: number, anon = false, prazoFinal?: number) {
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
   const moderno = typeof briefing?.briefing === 'string';
   const b = moderno
@@ -169,8 +177,8 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
       arte: { prompt: limpo(d.arte?.prompt, 400), busca: limpo(d.arte?.busca, 60) || b.negocio.split(/[,.-]/)[0], foto_usuario: Number(d.arte.foto_usuario) },
       svg: svgSeguro(d.arte?.svg),
     };
-  }, falhar, anon);
-  if (!g.valor) { await registrar(uid, 'carrossel', g); return null; }
+  }, falhar, anon, prazoFinal ? prazoFinal - 3000 : undefined);
+  if (!g.valor) { await registrar(uid, 'carrossel', g, 0, { prazoFinal }); return null; }
   const v = g.valor as Record<string, unknown> & { arte: { prompt: string; busca: string; foto_usuario: number }; svg: string; slides: { foto_usuario: number }[] };
   // Com foto da pessoa ('minha'), a capa usa a foto dela. Sem ela: foto pronta do banco de imagens; se o banco não achar
   // nada, a ilustração em SVG que o Gemini desenhou (grátis, já veio na resposta)
@@ -185,30 +193,39 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
   }
   // Fotos do banco da capa e dos slides: embedding opção 1 (mesmo mecanismo
   // da LP); se o lote falhar, fotosCarrossel volta ao caminho antigo.
-  const { arte, fotos, fotosPor } = await fotosCarrossel(
+  const { arte, fotos, fotosPor, custoEmbeddingUsd, tokensEmbedding } = await fotosCarrossel(
     v.arte.foto_usuario >= 0 ? null : v.arte.busca,
     slidesFoto.map((s) => ({ busca: String(s.busca || ''), titulo: String(s.titulo || ''), texto: String(s.texto || '') })),
+    prazoFinal ? prazoFinal - 5000 : undefined,
   );
   slidesFoto.forEach((s, k) => { if (fotos[k]) s.imagem = fotos[k]; });
   for (const s of v.slides as Record<string, unknown>[]) { delete s.foto; delete s.busca; }
-  await registrar(uid, 'carrossel', g, (arte ? 1 : 0) + fotos.filter(Boolean).length);
+  await registrar(uid, 'carrossel', g, (arte ? 1 : 0) + fotos.filter(Boolean).length, { custoExtraUsd: custoEmbeddingUsd, tokensExtraIn: tokensEmbedding, prazoFinal });
   return { ...v, objetivo, formato, imagem: arte, foto_usuario: v.arte.foto_usuario, paleta: paletaCarrossel(paleta), modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
 }
 
 // Toda manhã com aprovação (parte 3.5): o pg_cron chama a função com o segredo, 1 pessoa por chamada; o rascunho espera o "Aprovar"
-export async function carrosselManha(uid: string, id: number) {
-  const { data: m } = await sb.from('carrossel_manha_v3').select('briefing, ativo').eq('user_id', uid).single();
-  const falha = async (erro: string) => { await sb.from('carrossel_rascunho_v3').update({ status: 'falhou', erro: erro.slice(0, 200) }).eq('id', id); return json(200, { ok: false, erro }); };
+export async function carrosselManha(uid: string, id: number, prazoFinal?: number) {
+  const { data: m } = await comPrazo(sb.from('carrossel_manha_v3').select('briefing, ativo').eq('user_id', uid).single(),
+    Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'rascunho da manhã').catch(() => ({ data: null }));
+  const falha = async (erro: string) => {
+    await comPrazo(sb.from('carrossel_rascunho_v3').update({ status: 'falhou', erro: erro.slice(0, 200) }).eq('id', id),
+      Math.max(1, tempoRestanteMs(5000, prazoFinal)), 'gravar falha do rascunho').catch(() => null);
+    return json(200, { ok: false, erro });
+  };
   if (!m?.ativo) return falha('desligado');
-  const { data: uso } = await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao_carrossel', p_delta: 1 });
+  const { data: uso } = await comPrazo(sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao_carrossel', p_delta: 1 }),
+    Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'cota do rascunho').catch(() => ({ data: null }));
   if (!uso?.permitido) return falha('limite do dia');
   try {
-    const r = await carrossel(uid, m.briefing as Record<string, unknown>, 0);
-    if (!r) { await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao_carrossel', p_delta: -1 }); return falha('IA cheia'); }
-    await sb.from('carrossel_rascunho_v3').update({ status: 'rascunho', resultado: r }).eq('id', id);
+    const r = await carrossel(uid, m.briefing as Record<string, unknown>, 0, false, prazoFinal);
+    // Item 24: devolução conferida e registrada em log se falhar.
+    if (!r) { await devolverCota(uid, 'geracao_carrossel', prazoFinal); return falha('IA cheia'); }
+    await comPrazo(sb.from('carrossel_rascunho_v3').update({ status: 'rascunho', resultado: r }).eq('id', id),
+      Math.max(1, tempoRestanteMs(5000, prazoFinal)), 'gravar rascunho');
     return json(200, { ok: true });
   } catch (e) {
-    await sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao_carrossel', p_delta: -1 });
+    await devolverCota(uid, 'geracao_carrossel', prazoFinal);
     return falha(String((e as Error).message || e));
   }
 }
