@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612110733';
-import { sb } from '../supabase.js?v=202612110733';
-import { md } from '../markdown.js?v=202612110733';
-import * as C from '../conta.js?v=202612110733';
-import { esfera } from '../esfera.js?v=202612110733';
-import { voltarSimples } from './forbia.js?v=202612110733';
-import { ICONES } from '../icones.js?v=202612110733';
-import { cssDaTela } from '../ui.js?v=202612110733';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612140502';
+import { sb } from '../supabase.js?v=202612140502';
+import { md } from '../markdown.js?v=202612140502';
+import * as C from '../conta.js?v=202612140502';
+import { esfera } from '../esfera.js?v=202612140502';
+import { voltarSimples } from './forbia.js?v=202612140502';
+import { ICONES } from '../icones.js?v=202612140502';
+import { cssDaTela } from '../ui.js?v=202612140502';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612110733'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612140502'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -42,7 +42,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612110733').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612140502').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -215,39 +215,16 @@ function montarChat(el, usoInicial) {
 // Geradores: um briefing principal e controles visuais ou de formato
 // =====================================================================================
 const ESTILOS_LP_UI = {
-  apple: 'Fotos de produto em destaque, áreas limpas, tipografia grande e poucos elementos na tela.',
-  resend: 'Fundo preto, linhas finas, brilho discreto e títulos editoriais de alto contraste.',
-  netlify: 'Visual de SaaS escuro, blocos organizados, gradientes e chamadas claras.',
-  anthropic: 'Editorial quente, fundo creme, serifas elegantes e leitura confortável.',
-  openai: 'Preto e branco, tipografia forte, grid preciso e contraste direto.',
-  lovable: 'Startup vibrante, cores vivas, cards arredondados e ritmo dinâmico.',
-  supabase: 'Tech minimalista escuro, verde esmeralda, bordas discretas e conteúdo técnico.',
-  mastercard: 'Editorial corporativo em creme, formas circulares, pílulas e arcos de destaque.',
-  shopify: 'Comércio cinematográfico: produto e fotos grandes, oferta clara e botões marcantes.',
-  airbnb: 'Marketplace acolhedor, fotos grandes, cards leves e cantos suaves.',
-  gemini: 'App de IA luminoso, cores suaves, gradientes e componentes arredondados.',
-  'agent-wave': 'IA futurista escura, ondas abstratas, brilho controlado e sensação de profundidade.',
-  'facet-glass': 'Vidro translúcido, reflexos leves e superfícies com desfoque, sem reduzir legibilidade.',
-  playstation: 'Lançamento gamer em blocos escuros e claros, azul de ação e imagens impactantes.',
-  vasari: 'Portfólio retrô em preto, etiquetas de arquivo e tipografia inspirada em VHS.',
-  matrix: 'Fundo escuro com detalhes verdes e caracteres em movimento, mantendo texto e botões legíveis.',
-  'cinematic-3d': 'Hero cinematográfico com camadas e profundidade 3D sutil, sem depender de modelo externo.',
-  'follow-mouse': 'O cursor avança e volta um vídeo curto enviado por você; sem o vídeo, este estilo não gera.',
-  tunnel: 'Cards em perspectiva de túnel 3D, com navegação e conteúdo da página preservados.',
-  xray: 'Uma lanterna revela outra imagem alinhada do mesmo objeto; escolha duas imagens da mesma série no banco ou envie o par.',
-  axon: 'Pontos e partículas orbitam a marca e o destaque principal, sem cobrir o conteúdo.',
-  'moss-island': 'Imagem principal flutua em uma cena 3D suave, com foco no objeto ou produto.',
-  parallax: 'Três camadas transparentes da mesma série se movem em velocidades diferentes; escolha o conjunto no banco ou envie as três.',
-  mashhad: 'Imagem do produto ganha profundidade e aproximação conforme a pessoa rola a página.',
-  'scroll-transition': 'Seções entram em cena com transições suaves conforme aparecem na tela.',
-  'scroll-film': 'A imagem principal se aproxima e as seções entram em ritmo cinematográfico, sem vídeo externo.',
-  'laptop-zoom': 'A imagem principal se aproxima como uma câmera mergulhando na tela de um notebook.',
+  apple: 'Grátis. Galeria limpa de produto: foto protagonista, título grande e um único destaque de cor.',
+  xray: 'Pro. Uma lanterna revela outra imagem alinhada do mesmo objeto; sem o par alinhado, o efeito nasce da sua foto.',
+  'follow-mouse': 'Pro. O cursor avança e volta o seu vídeo curto; sem vídeo enviado, o herói fica na foto.',
+  parallax: 'Pro. Três camadas da mesma cena se movem em velocidades diferentes; sem o conjunto alinhado, as camadas nascem da sua foto.',
 };
 const ESTILOS_PRO_LP = new Set(['follow-mouse', 'parallax', 'xray']);
 const DICAS_MIDIA_LP = {
-  'follow-mouse': `<p><b>Envie o vídeo:</b> este estilo só gera com um vídeo MP4 ou WebM enviado por você — o banco não devolve vídeo compatível. Descreva no briefing o personagem, para onde ele se move e onde deve sobrar espaço. Ex.: “robô azul vira o rosto da esquerda para a direita; fica à direita, com fundo simples e espaço vazio à esquerda”.</p><p><b>Para criar no ChatGPT:</b> peça uma imagem horizontal 16:9 com esse enquadramento. Depois, use-a como referência para um vídeo curto, sem áudio, em que o personagem vira da esquerda para a direita. O pôster é tirado automaticamente do primeiro quadro do vídeo enviado.</p>`,
-  parallax: `<p><b>Para buscar no banco:</b> escreva no briefing a paisagem e o que deve ficar ao fundo, no meio e na frente. Ex.: “montanhas ao fundo, colina no meio e trilheiro no primeiro plano”. Depois, use <b>Buscar conjunto no banco</b> e escolha as três camadas da mesma série.</p><p><b>Se criar no ChatGPT:</b> peça três PNGs separados, com a mesma câmera, luz e enquadramento: fundo completo, camada do meio isolada e primeiro plano isolado.</p>`,
-  xray: `<p><b>Para buscar no banco:</b> escreva no briefing o objeto e o que a lanterna deve revelar. Ex.: “câmera fotográfica preta; por dentro, lentes e engrenagens”. Depois, use <b>Buscar conjunto no banco</b> e confira as duas imagens da mesma série.</p><p><b>Se criar no ChatGPT:</b> peça primeiro a imagem base. Depois, edite essa mesma imagem: “mantenha o enquadramento, a posição, o tamanho e a luz; altere somente o interior para mostrar [o que quer revelar]”.</p>`,
+  'follow-mouse': `<p><b>Envie o vídeo:</b> MP4 ou WebM curto, sem áudio — o mouse controla o tempo dele. Sem vídeo, a página gera com a foto no herói, sem o efeito. Descreva no briefing o personagem e para onde ele se move.</p>`,
+  parallax: `<p><b>Conjunto alinhado (opcional):</b> escolha as três camadas da mesma série no banco ou envie fundo, meio e frente com transparência. Sem o conjunto, as camadas nascem da sua foto, como na prova do formato.</p>`,
+  xray: `<p><b>Par alinhado (opcional):</b> escolha as duas imagens da mesma série no banco ou envie base e revelada do mesmo objeto. Sem o par, a lanterna revela a sua foto em cor cheia sobre a versão escura dela.</p>`,
 };
 function dicaMidiaLP(estilo) {
   const dica = DICAS_MIDIA_LP[estilo];
@@ -259,41 +236,19 @@ function atualizarDicaMidiaLP(form, estilo) {
   bloco.innerHTML = dicaMidiaLP(estilo);
   bloco.hidden = !bloco.innerHTML;
 }
-const EFEITOS_LP_UI = {
-  nenhum: 'Nenhum',
-  reveal: 'Entrada ao rolar',
-  tilt: 'Inclinação 3D',
-  parallax: 'Parallax ao rolar',
-  zoom: 'Zoom ao rolar',
-  float: 'Objeto flutuante',
-  matrix: 'Código Matrix',
-  tunnel: 'Perspectiva de túnel',
-  particles: 'Partículas orbitais',
-};
 const ESTILOS_LP_GRUPOS = [
-  { nome: 'Estilos de página', opcoes: [
-    ['apple', 'Minimalista Premium · Apple'], ['resend', 'Dark Premium · Resend'], ['netlify', 'SaaS Moderno · Netlify'],
-    ['anthropic', 'Editorial Elegante · Anthropic'], ['openai', 'Editorial Preto e Branco · OpenAI'],
-    ['lovable', 'Startup Criativa · Lovable'], ['supabase', 'Tech Minimalista · Supabase'],
-    ['mastercard', 'Corporativo Premium · Mastercard'], ['shopify', 'E-commerce Premium · Shopify'],
-    ['airbnb', 'Marketplace Moderno · Airbnb'], ['gemini', 'App de IA · Gemini'],
-    ['agent-wave', 'IA Futurista · Agent Wave'], ['facet-glass', 'Vidro 3D Premium · Facet Glass'],
-    ['playstation', 'Lançamento Gamer · PlayStation'], ['vasari', 'Portfólio Retrô VHS · Vasari'],
-  ] },
-  { nome: 'Estilos de página com efeitos visuais', opcoes: [
-    ['matrix', 'Efeito Matrix · Glyph Landing'], ['cinematic-3d', 'Experiência 3D · Cinematic Website'],
-    ['follow-mouse', 'Follow the Mouse · Pixel Perfect · Pro'], ['tunnel', 'Galeria em Túnel 3D · Codrops'],
-    ['xray', 'Lanterna de Raio-X · Pixel Perfect · Pro'], ['axon', 'Logo em Partículas · AXON'],
-    ['moss-island', 'Objeto 3D Flutuante · Moss Island'], ['parallax', 'Paisagem em Camadas 3D · Pixel Perfect · Pro'],
-    ['mashhad', 'Produto 3D ao Rolar · Mashhad'], ['scroll-transition', 'Transição ao Rolar · Codrops'],
-    ['scroll-film', 'Vídeo ao Rolar · Scroll Film Studio'], ['laptop-zoom', 'Zoom no Notebook · Laptop Portfolio'],
+  { nome: 'Formato grátis', opcoes: [['apple', 'Minimalista Premium · Apple · grátis']] },
+  { nome: 'Formatos Pro (efeito embutido)', opcoes: [
+    ['xray', 'Lanterna de Raio-X · Pro'],
+    ['follow-mouse', 'Follow the Mouse · Pro'],
+    ['parallax', 'Paisagem em Camadas 3D · Pro'],
   ] },
 ];
 const estiloAntigoLP = (v) => {
   const s = String(v || '');
   if (ESTILOS_LP_UI[s]) return s;
   const porNome = ESTILOS_LP_GRUPOS.flatMap((g) => g.opcoes).find(([, label]) => s.includes(label.split(' · ')[0]));
-  return porNome ? porNome[0] : s || 'apple';
+  return porNome ? porNome[0] : 'apple';
 };
 const GER = {
   pagina: {
@@ -302,13 +257,8 @@ const GER = {
     botao: 'Criar minha página', esperando: 'Escrevendo os textos, montando a página e buscando as fotos…', leva: 'Pode levar até 3 minutos.',
     campos: [
       { id: 'briefing', rotulo: 'Briefing da página', tipo: 'area', inteiro: true, ex: 'Ex.: [negócio e cidade]. Vendo [oferta e preço] para [público]. Meu diferencial é [fato real]. Quero destacar [benefício] e levar a pessoa a [ação]. Prova real, se houver: [dado].', max: 1200 },
-      { id: 'estilo', rotulo: 'Estilo visual da página', grupos: ESTILOS_LP_GRUPOS },
-      { id: 'efeito', rotulo: 'Efeito opcional', escolha: [['nenhum', 'Nenhum'], ['reveal', 'Entrada ao rolar'], ['tilt', 'Inclinação 3D'], ['parallax', 'Parallax ao rolar'], ['zoom', 'Zoom ao rolar'], ['float', 'Objeto flutuante'], ['particles', 'Partículas orbitais'], ['matrix', 'Código Matrix'], ['tunnel', 'Perspectiva de túnel']] },
-      { id: 'mouse_sensibilidade', rotulo: 'Sensibilidade do mouse', ex: '0.8', exemplo: '0.8', tipo: 'numero', min: 0.2, max: 2 },
-      { id: 'parallax_intensidade', rotulo: 'Intensidade do parallax', ex: '22', exemplo: '22', tipo: 'numero', min: 10, max: 60 },
-      { id: 'xray_raio', rotulo: 'Raio da máscara', ex: '125', exemplo: '125', tipo: 'numero', min: 60, max: 220 },
-      { id: 'xray_modo', rotulo: 'Modo da lanterna', escolha: [['mouse', 'Mouse'], ['touch', 'Toque'], ['ambos', 'Mouse e toque']] },
-      { id: 'paleta', rotulo: 'Cores da página', tipo: 'paleta', padrao: 'personalizada' },
+      { id: 'estilo', rotulo: 'Formato da página', grupos: ESTILOS_LP_GRUPOS },
+      { id: 'paleta', rotulo: 'Cores da página', tipo: 'paleta', padrao: 'estilo' },
       { id: 'whatsapp', rotulo: 'WhatsApp', ex: 'Número com DDD', max: 30, tipo: 'tel', opcional: true },
       { id: 'instagram', rotulo: 'Instagram', ex: '@seuperfil ou instagram.com/seuperfil', max: 120, opcional: true },
       { id: 'tom', rotulo: 'Tom dos textos', max: 80, opcoes: ['Direto e simples', 'Profissional e confiante', 'Acolhedor', 'Sofisticado e calmo', 'Urgente e direto', 'Calmo e explicativo'] },
@@ -374,7 +324,7 @@ const GER = {
 const ETAPAS_LP = {
   validando: 'Conferindo seus dados e o limite do dia…',
   preparando: 'Preparando o estilo e suas fotos…',
-  escrevendo: 'A IA está escrevendo os textos e a estrutura…',
+  escrevendo: 'A IA está escrevendo os textos…',
   fotos: 'Buscando as fotos que combinam com a página…',
   montando: 'Montando a página com as fotos…',
 };
@@ -388,10 +338,25 @@ const PALETAS_UI = {
   'azul-laranja': { nome: 'Azul e laranja', fundo: '#0f1f33', fundo2: '#1a2f4a', texto: '#f2f6fb', suave: '#9db1c7', principal: '#2563eb', destaque: '#f97316' },
 };
 const CORES_PALETA = {
-  pagina: [['fundo', 'Fundo'], ['fundo2', 'Fundo alternativo'], ['texto', 'Texto'], ['suave', 'Texto secundário'], ['principal', 'Cor principal'], ['destaque', 'Destaque']],
+  pagina: [['principal', 'Cor principal'], ['destaque', 'Cor clara']],
   carrossel: [['fundo', 'Fundo'], ['fundo2', 'Fundo alternativo'], ['texto', 'Texto'], ['suave', 'Texto secundário'], ['destaque', 'Destaque']],
   motion: [['fundo', 'Fundo'], ['fundo2', 'Fundo alternativo'], ['texto', 'Texto'], ['destaque', 'Destaque']],
 };
+
+// Biblioteca por tipo de formato: landing page é o tipo com formatos
+// prontos hoje (Apple grátis + 3 Pro). Cardápio e perfil pessoal estão
+// registrados como próximos tipos, sem formato pronto ainda — aparecem
+// como "em breve", sem gerar nada improvisado.
+const TIPOS_FORMATO = [
+  { id: 'landing-page', nome: 'Landing page', pronto: true },
+  { id: 'cardapio', nome: 'Cardápio', pronto: false },
+  { id: 'perfil-pessoal', nome: 'Perfil pessoal', pronto: false },
+];
+function bibliotecaFormatosHTML() {
+  return `<nav class="ia-tipos-formato" aria-label="Tipo de formato">${TIPOS_FORMATO.map((t) => t.pronto
+    ? `<span class="ia-tipo-formato ativo" aria-current="true">${esc(t.nome)}</span>`
+    : `<span class="ia-tipo-formato" aria-disabled="true">${esc(t.nome)} <small>em breve</small></span>`).join('')}</nav>`;
+}
 
 export const pagina = () => gerador('pagina');
 export const posts = () => gerador('posts');
@@ -575,17 +540,17 @@ function midiaHTML(qual = 'pagina', estilo = '') {
         <div class="ia-midia-linha">${(m.imagens || []).map((u, i) => `<span class="ia-midia-foto"><img src="${u}" alt="Foto ${i + 1}"><button class="btn pequeno fantasma" type="button" data-tirar="${i}" aria-label="Tirar a foto ${i + 1}">${ic('x')}</button></span>`).join('')}
           ${(m.imagens || []).length < 3 ? `<label class="btn pequeno">${ic('image')}Enviar foto<input type="file" accept="image/png,image/jpeg,image/webp" data-midia="foto" multiple hidden></label>` : ''}</div>
       </div>
-      ${mouse ? `<div class="campo" data-midia-mouse><span class="ia-midia-rot">Vídeo para controlar com o mouse <span class="fraco">(obrigatório)</span></span>
+      ${mouse ? `<div class="campo" data-midia-mouse><span class="ia-midia-rot">Vídeo para controlar com o mouse <span class="fraco">(opcional, é o efeito)</span></span>
         <div class="ia-midia-linha">${m.video ? `<video src="${m.video}" muted playsinline preload="metadata" style="max-width:180px"></video><button class="btn pequeno fantasma" type="button" data-tirar="video">Tirar</button>` : ''}
           <label class="btn pequeno">${ic('play')}${m.video ? 'Trocar vídeo' : 'Enviar vídeo'}<input type="file" accept="video/mp4,video/webm" data-midia="video" hidden></label></div>
-        <small>MP4 ou WebM, até 2,5 MB. Este estilo só gera com o vídeo enviado — o banco não devolve vídeo compatível. O pôster vem do primeiro quadro do vídeo enviado.</small></div>` : ''}
-      ${parallax ? `<div class="campo inteiro" data-midia-parallax><span class="ia-midia-rot">Camadas da paisagem <span class="fraco">(obrigatório)</span></span>
+        <small>MP4 ou WebM, até 2,5 MB. Sem vídeo, a página gera com a foto no herói. O pôster vem do primeiro quadro do vídeo enviado.</small></div>` : ''}
+      ${parallax ? `<div class="campo inteiro" data-midia-parallax><span class="ia-midia-rot">Camadas da paisagem <span class="fraco">(opcional, conjunto alinhado)</span></span>
         ${pacotesBancoHTML('parallax')}
         ${uploadImagem('Fundo', m.parallax.fundo, 'parallax-fundo', m.parallaxBank?.fundo)}
         ${uploadImagem('Camada do meio', m.parallax.meio, 'parallax-meio', m.parallaxBank?.meio)}
         ${uploadImagem('Primeiro plano', m.parallax.frente, 'parallax-frente', m.parallaxBank?.frente)}
         <small>Use um conjunto do banco ou envie as três imagens. As camadas do meio e da frente precisam de transparência real.</small></div>` : ''}
-      ${xray ? `<div class="campo inteiro" data-midia-xray><span class="ia-midia-rot">Imagens da lanterna <span class="fraco">(obrigatório)</span></span>
+      ${xray ? `<div class="campo inteiro" data-midia-xray><span class="ia-midia-rot">Imagens da lanterna <span class="fraco">(opcional, par alinhado)</span></span>
         ${pacotesBancoHTML('xray')}
         ${uploadImagem('Imagem base', m.xray.base, 'xray-base', m.xrayBank?.base)}
         ${uploadImagem('Imagem revelada', m.xray.revelacao, 'xray-revelacao', m.xrayBank?.revelacao)}
@@ -761,7 +726,7 @@ async function gerador(qual) {
         return `<option value="${esc(val)}"${val === atual ? ' selected' : ''}${bloqueado ? ' disabled' : ''}>${esc(rot)}</option>`;
       }).join('')}${g.nome ? '</optgroup>' : ''}`).join('');
       const desconhecida = f.id === 'estilo' && !existe ? `<option value="${esc(atual)}" selected disabled>Estilo salvo não reconhecido: ${esc(atual)}</option>` : '';
-      return `<div class="campo" ${f.id === 'mouse_sensibilidade' ? 'data-estilo-campo="follow-mouse"' : f.id === 'parallax_intensidade' ? 'data-estilo-campo="parallax"' : f.id === 'xray_raio' || f.id === 'xray_modo' ? 'data-estilo-campo="xray"' : ''}${f.id === 'efeito' ? ' data-efeito-campo' : ''}><label for="b-${f.id}">${esc(f.rotulo)}</label><select id="b-${f.id}" name="${f.id}">${desconhecida}${select}</select>${f.id === 'estilo' ? `<small class="fraco" data-estilo-ajuda>${esc(ESTILOS_LP_UI[atual] || '')}</small>` : ''}</div>`;
+      return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><select id="b-${f.id}" name="${f.id}">${desconhecida}${select}</select>${f.id === 'estilo' ? `<small class="fraco" data-estilo-ajuda>${esc(ESTILOS_LP_UI[atual] || '')}</small>` : ''}</div>`;
     }
     if (f.tipo === 'paleta') {
       const salvaPaleta = parsePaleta(salvo[f.id]);
@@ -787,8 +752,7 @@ async function gerador(qual) {
     const rotuloAcessivel = `${f.rotulo}${f.opcional ? ' (opcional)' : ''}`;
     const placeholder = `${rotuloAcessivel} · ${f.ex || ''}`;
     if (f.tipo === 'area') return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label class="sr" for="b-${f.id}">${esc(rotuloAcessivel)}</label><textarea class="frases" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" rows="4" placeholder="${esc(placeholder)}" ${f.opcional ? '' : 'required'}>${v}</textarea></div>`;
-    const estiloCampo = f.id === 'mouse_sensibilidade' ? 'follow-mouse' : f.id === 'parallax_intensidade' ? 'parallax' : f.id === 'xray_raio' ? 'xray' : '';
-    if (f.tipo === 'numero') return `<div class="campo"${estiloCampo ? ` data-estilo-campo="${estiloCampo}"` : ''}><label for="b-${f.id}">${esc(f.rotulo)}</label><input type="number" id="b-${f.id}" name="${f.id}" min="${f.min}" max="${f.max}" step="${f.id === 'mouse_sensibilidade' ? '0.1' : '1'}" inputmode="numeric" value="${v || f.exemplo}" placeholder="${esc(f.ex)}" required>${f.ajuda ? `<small class="fraco">${esc(f.ajuda)}</small>` : ''}</div>`;
+    if (f.tipo === 'numero') return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><input type="number" id="b-${f.id}" name="${f.id}" min="${f.min}" max="${f.max}" step="1" inputmode="numeric" value="${v || f.exemplo}" placeholder="${esc(f.ex)}" required>${f.ajuda ? `<small class="fraco">${esc(f.ajuda)}</small>` : ''}</div>`;
     const entrada = `<input type="text" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" value="${v}" placeholder="${esc(placeholder)}" aria-label="${esc(rotuloAcessivel)}" ${f.opcional ? '' : 'required'} ${f.tipo === 'tel' ? 'inputmode="tel" autocomplete="tel"' : ''}>`;
     return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label class="sr" for="b-${f.id}">${esc(rotuloAcessivel)}</label>${entrada}</div>`;
   };
@@ -796,7 +760,7 @@ async function gerador(qual) {
     titulo: G.titulo,
     classe: 'estreito ia-tela',
     html: `${voltarSimples('#/ia')}
-      <header class="cab"><h1>${esc(G.titulo)}</h1><p>${esc(G.sub)}</p>${qual === 'pagina' && C.admin() ? '<p class="fraco">Já tem um site pronto? <a href="#/ia/clonar-site">Clone ele aqui</a>.</p>' : ''}</header>
+      <header class="cab"><h1>${esc(G.titulo)}</h1><p>${esc(G.sub)}</p>${qual === 'pagina' ? bibliotecaFormatosHTML() : ''}${qual === 'pagina' && C.admin() ? '<p class="fraco">Já tem um site pronto? <a href="#/ia/clonar-site">Clone ele aqui</a>.</p>' : ''}</header>
       <form class="card pad ia-briefing" data-gerador="${qual}" novalidate>
         <div class="ia-campos">${G.campos.map(campo).join('')}</div>
         ${qual === 'pagina' ? '<aside class="ia-midia-dica" data-estilo-dica hidden></aside>' : ''}
@@ -861,13 +825,7 @@ function montarGerador(el, qual) {
   const G = GER[qual];
   const form = el.querySelector('[data-gerador]');
   const saida = el.querySelector('.ia-resultado');
-  if (qual === 'pagina') {
-    const estiloAtual = form.elements.estilo?.value;
-    form.querySelectorAll('[data-estilo-campo]').forEach((bloco) => { bloco.hidden = bloco.dataset.estiloCampo !== estiloAtual; });
-    const efeitoCampo = form.querySelector('[data-efeito-campo]');
-    if (efeitoCampo) efeitoCampo.hidden = ESTILOS_PRO_LP.has(estiloAtual);
-    atualizarDicaMidiaLP(form, estiloAtual);
-  }
+  if (qual === 'pagina') atualizarDicaMidiaLP(form, form.elements.estilo?.value);
   let atual = C.lembrado(`${G.chave}-resultado`);
   if (atual) ligarResultado(saida, qual, atual);
   form.addEventListener('input', (e) => {
@@ -881,9 +839,6 @@ function montarGerador(el, qual) {
       const ajuda = form.querySelector('[data-estilo-ajuda]');
       if (ajuda) ajuda.textContent = ESTILOS_LP_UI[e.target.value] || '';
       atualizarDicaMidiaLP(form, e.target.value);
-      form.querySelectorAll('[data-estilo-campo]').forEach((bloco) => { bloco.hidden = bloco.dataset.estiloCampo !== e.target.value; });
-      const efeitoCampo = form.querySelector('[data-efeito-campo]');
-      if (efeitoCampo) efeitoCampo.hidden = ESTILOS_PRO_LP.has(e.target.value);
       const midiaBloco = form.querySelector('[data-midia-bloco]');
       if (midiaBloco) midiaBloco.outerHTML = midiaHTML(qual, e.target.value);
     }
@@ -900,7 +855,7 @@ function montarGerador(el, qual) {
     const briefing = Object.fromEntries(G.campos.map((f) => [f.id, f.tipo === 'paleta' ? parsePaleta(form.elements[f.id].value) : form.elements[f.id].value.trim()]));
     const numeroInvalido = G.campos.find((f) => f.tipo === 'numero' && (
       !Number.isFinite(Number(briefing[f.id]))
-      || (f.id !== 'mouse_sensibilidade' && !Number.isInteger(Number(briefing[f.id])))
+      || !Number.isInteger(Number(briefing[f.id]))
       || Number(briefing[f.id]) < f.min
       || Number(briefing[f.id]) > f.max
     ));
@@ -922,40 +877,19 @@ function montarGerador(el, qual) {
       form.elements.estilo.focus();
       return;
     }
-    const ativaEstilo = (f) => f.id === 'mouse_sensibilidade' ? briefing.estilo === 'follow-mouse'
-      : f.id === 'parallax_intensidade' ? briefing.estilo === 'parallax'
-      : f.id === 'xray_raio' || f.id === 'xray_modo' ? briefing.estilo === 'xray'
-      : true;
-    const falta = G.campos.find((f) => ativaEstilo(f) && f.tipo !== 'paleta' && f.tipo !== 'numero' && !f.opcional && briefing[f.id].length < 2);
+    const falta = G.campos.find((f) => f.tipo !== 'paleta' && f.tipo !== 'numero' && !f.opcional && briefing[f.id].length < 2);
     if (falta) {
       form.elements[falta.id].focus(); toast(`Preencha "${esc(falta.rotulo)}".`, 'info'); return;
     }
-    // Estilos Pro de LP só geram com a mídia do efeito: o banco não garante vídeo compatível
-    // (follow-mouse) nem conjunto alinhado com transparência (parallax/xray). Travar aqui, antes
-    // de chamar o servidor, para o usuário não descobrir só depois de clicar em gerar.
-    if (qual === 'pagina' && ESTILOS_PRO_LP.has(briefing.estilo)) {
-      const midiaAtual = midia();
-      const rolarAte = (seletor) => form.querySelector(seletor)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      if (briefing.estilo === 'follow-mouse' && !midiaAtual.video) {
-        toast('Este estilo precisa de um vídeo MP4 ou WebM enviado. Envie o vídeo antes de gerar.', 'info');
-        rolarAte('[data-midia-mouse]'); return;
-      }
-      if (briefing.estilo === 'parallax') {
-        const pronto = (midiaAtual.parallax.fundo && midiaAtual.parallax.meio && midiaAtual.parallax.frente)
-          || (midiaAtual.parallaxBank?.fundo && midiaAtual.parallaxBank?.meio && midiaAtual.parallaxBank?.frente);
-        if (!pronto) {
-          toast('Este estilo precisa das três camadas: envie as três imagens ou escolha um conjunto completo no banco antes de gerar.', 'info');
-          rolarAte('[data-midia-parallax]'); return;
-        }
-      }
-      if (briefing.estilo === 'xray') {
-        const pronto = (midiaAtual.xray.base && midiaAtual.xray.revelacao)
-          || (midiaAtual.xrayBank?.base && midiaAtual.xrayBank?.revelacao);
-        if (!pronto) {
-          toast('Este estilo precisa das duas imagens: envie a base e a revelada ou escolha um conjunto completo no banco antes de gerar.', 'info');
-          rolarAte('[data-midia-xray]'); return;
-        }
-      }
+    // Formato Pro sem a mídia alinhada não trava mais: o servidor deriva o
+    // efeito da foto enviada (ou do banco) e registra a degradação. Mídia
+    // parcial avisa aqui, antes de gerar, e de novo no resultado.
+    if (qual === 'pagina') {
+      const mAviso = midia();
+      const parcial = (briefing.estilo === 'xray' && !mAviso.xrayBank && Boolean(mAviso.xray.base) !== Boolean(mAviso.xray.revelacao))
+        || (briefing.estilo === 'parallax' && !mAviso.parallaxBank
+          && [mAviso.parallax.fundo, mAviso.parallax.meio, mAviso.parallax.frente].filter(Boolean).length % 3 !== 0);
+      if (parcial) toast('Mídia do efeito incompleta: a página gera mesmo assim, com o efeito nascendo da sua foto. Complete o conjunto para o efeito cheio.', 'info');
     }
     C.lembrar(`${G.chave}-briefing`, briefing);
     const m = midia();
@@ -1055,13 +989,14 @@ const PASSOS_GITHUB = [
 ];
 function resultadoLP(r) {
   const temZap = String(r.html || '').includes('wa.me');
-  return `<section class="card pad ia-lp">
+  return `${r.clone ? '' : noticiaEntregaLP(r)}<section class="card pad ia-lp">
       <div class="ia-lp-cab"><div><span class="rotulo">${r.clone ? 'Site clonado' : 'Página pronta'}</span><h2>${esc(r.titulo)}</h2>
         <p class="fraco">${esc(r.estilo || 'Estilo personalizado')} · ${midia().imagens?.length ? 'Suas fotos' : `${r.imagens?.length || 0} fotos escolhidas pela IA`}${r.clone ? '' : (temZap ? ' · botão de WhatsApp ligado ao seu número' : '')}</p></div>
         <div class="acoes"><button class="btn acao" data-baixar="zip">${ic('download')}Baixar ZIP</button><button class="btn" data-baixar="html">${ic('file-text')}Baixar HTML</button></div></div>
       <div class="ia-previa-abas" role="group" aria-label="Tamanho da prévia"><button class="btn pequeno" aria-pressed="true" data-previa="celular">Celular</button><button class="btn pequeno" aria-pressed="false" data-previa="computador">Computador</button></div>
       <div class="ia-previa celular"><iframe title="Prévia da página gerada" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe></div>
       ${r.avisoLeitura ? `<p class="fraco">${esc(r.avisoLeitura)}</p>` : ''}
+      ${r.avisoMidia ? `<p class="fraco">${esc(r.avisoMidia)}</p>` : ''}
       ${String(r.html || '').includes('[preencha') ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> você não contou nas respostas: troque por um dado real antes de publicar.</p>' : ''}
       <p class="fraco">O ZIP leva o <code>index.html</code> e a pasta <code>imagens</code>. O HTML sozinho já leva as fotos dentro dele.</p>
       <div class="ia-publicar">
@@ -1069,6 +1004,23 @@ function resultadoLP(r) {
         <div><h3>${ic('github', 'p')} Grátis no GitHub Pages</h3><ol class="passos-num">${PASSOS_GITHUB.map((p) => `<li><span>${p}</span></li>`).join('')}</ol></div>
       </div>
     </section>`;
+}
+
+// Entrega em notícia estilo Apple: parabeniza o dono da página de vendas
+// antes da prévia e do download, como um lançamento.
+function noticiaEntregaLP(r) {
+  const hoje = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  // A notícia só afirma o que a página realmente tem: foto e botão de
+  // contato entram na frase apenas quando existem na página gerada.
+  const temFotos = Boolean(r.imagens?.length || midia().imagens?.length);
+  const temContato = /wa\.me|instagram\.com/.test(String(r.html || ''));
+  const detalhes = ['seus textos', ...(temFotos ? ['as fotos'] : []), ...(temContato ? ['o botão de contato ligado'] : [])];
+  const lista = detalhes.length > 1 ? `${detalhes.slice(0, -1).join(', ')} e ${detalhes[detalhes.length - 1]}` : detalhes[0];
+  return `<article class="card pad ia-noticia">
+      <p class="ia-noticia-eyebrow">Notícia · ${esc(hoje)}</p>
+      <h2>Parabéns, ${esc(r.titulo)}: sua página de vendas está pronta</h2>
+      <p class="ia-noticia-lead">A partir de hoje, quem chegar até você encontra uma página completa — com ${lista}. É só baixar, publicar e compartilhar o link.</p>
+    </article>`;
 }
 
 // ---------- Resultado: posts e anúncios ----------
@@ -1507,7 +1459,14 @@ function baixar(blob, nome) {
 // Fotos escolhidas pela IA ocupam os espaços associados; o logo entra no topo da página.
 function comLogo(html, logo) {
   if (!logo) return html;
-  // Página do molde: o logo entra no lugar do nome, no topo
+  // Formato premium pronto: o logo entra no lugar do nome dentro da marca
+  // da navegação (a primeira ocorrência; a do rodapé mantém o nome), sem
+  // duplicar a marca nem quebrar a barra do topo.
+  if (/<div class="marca" data-texto="marca">[^<]*<\/div>/.test(html)) {
+    return html.replace(/<div class="marca" data-texto="marca">([^<]*)<\/div>/,
+      (_, nome) => `<div class="marca" data-texto="marca"><img class="marca-logo" src="${logo}" alt="${nome}" style="height:36px;width:auto;max-width:160px;object-fit:contain;display:block"></div>`);
+  }
+  // Página do molde antigo: o logo entra no lugar do nome, no topo
   if (/<span class="marca">[^<]*<\/span>/.test(html)) return html.replace(/<span class="marca">([^<]*)<\/span>/, (_, nome) => `<img class="marca-logo" src="${logo}" alt="${nome}">`);
   const tag = `<img src="${logo}" alt="Logo" style="height:48px;width:auto;max-width:180px;object-fit:contain;display:block;margin:12px auto">`;
   return /<header[^>]*>/i.test(html) ? html.replace(/<header[^>]*>/i, (m) => m + tag) : html.replace(/<body[^>]*>/i, (m) => m + tag);

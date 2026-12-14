@@ -3,6 +3,7 @@
 // e o cliente do Supabase mocado — mesmo padrão de lp-livre.test.ts; só
 // para importar as funções puras, nada aqui chama a geração de verdade.
 import { describe, expect, it, mock } from 'bun:test';
+import { espacosTexto } from './lp-formato.ts';
 
 // Estado do mock do Supabase, controlado pelos testes de registrar():
 // `ultimoInsert` guarda o objeto do último insert; `insertsPorTabela`
@@ -331,21 +332,9 @@ describe('lp() grava prompt e resposta crua em ia_prompt_resposta_v3 (F3/F4)', (
   const fetchOriginal = globalThis.fetch;
 
   // Saída da IA válida (mesmo corpo do lp-fase4.test.ts).
-  const corpoValido = `<header class="topo"><span>Padaria Pão Dourado</span><a class="btn" href="{{WHATSAPP}}">Chamar</a></header>
-<section><div class="hero-foto"><img src="{{IMG_1}}" alt="Pães frescos"></div><h1>Pão fresco todo dia</h1></section>
-<footer>Padaria Pão Dourado · São Paulo</footer>`;
-  const saidaIA = JSON.stringify({
-    titulo: 'Padaria Pão Dourado',
-    descricao: 'Pão fresco todo dia em São Paulo.',
-    cores: { principal: '#7c2d12', destaque: '#f59e0b', fundo: 'claro' },
-    imagens: [
-      { id: 1, busca: 'pão fresco padaria', alt: 'Pães frescos', foto_usuario: -1 },
-      { id: 2, busca: 'bolo caseiro', alt: 'Bolo caseiro', foto_usuario: -1 },
-      { id: 3, busca: 'café da manhã', alt: 'Café da manhã', foto_usuario: -1 },
-    ],
-    corpo: corpoValido,
-    css: '.hero-foto img{border-radius:var(--r)}',
-  });
+  const textosIA = Object.fromEntries(espacosTexto('xray').map((e) => [e.nome,
+    (e.nome === 'marca' ? 'Padaria Pão Dourado' : `Texto de ${e.nome}`).slice(0, e.limite)]));
+  const saidaIA = JSON.stringify(textosIA);
 
   // Gemini devolve a LP válida; Magnific devolve candidatas; o embedding
   // dá 400 e cai para relevância (embedsEmLote devolve motivo http_400).
@@ -399,8 +388,8 @@ describe('lp() grava prompt e resposta crua em ia_prompt_resposta_v3 (F3/F4)', (
     // O prompt guardado nunca contém o base64 da foto do usuário.
     expect(String(pr!.obj.prompt_texto).includes('data:image')).toBe(false);
     expect(String(pr!.obj.prompt_texto).includes('A'.repeat(100))).toBe(false);
-    expect(String(pr!.obj.prompt_texto).includes('base64 omitida')).toBe(true);
-    expect(String(pr!.obj.prompt_texto).includes('[foto_usuario 0: base64 omitida, 100 bytes]')).toBe(true);
+    // A chamada é só de textos: a foto do usuário nem entra no pedido.
+    expect(String(pr!.obj.prompt_texto).includes('base64')).toBe(false);
     // Hash calculado sobre o texto guardado, na mesma função.
     expect(pr!.obj.prompt_hash).toBe(await sha256Hex(String(pr!.obj.prompt_texto)));
     expect(pr!.obj.prompt_sistema_chars).toBeGreaterThan(0);
@@ -425,7 +414,7 @@ describe('lp() grava prompt e resposta crua em ia_prompt_resposta_v3 (F3/F4)', (
     const pr = insertsPorTabela.find((i) => i.tabela === 'ia_prompt_resposta_v3');
     expect(pr).toBeDefined();
     expect(pr!.obj.chamada_id).toBe(42);
-    expect(String(pr!.obj.prompt_texto).includes('base64 omitida')).toBe(true);
+    expect(String(pr!.obj.prompt_texto).includes('base64')).toBe(false);
     expect(pr!.obj.resposta_texto).toBeNull();
     expect(pr!.obj.resposta_hash).toBeNull();
     expect(pr!.obj.resposta_chars).toBe(0);
@@ -605,18 +594,9 @@ describe('motivo de falha de foto do banco (F10)', () => {
     // Gemini devolve LP válida; Magnific dá 503 em tudo; o embedding dá
     // 400 e cai para relevância. A geração continua: as fotos do banco
     // somem do HTML e a LP volta normalmente (contadores F10 só coletam).
-    const saidaIA = JSON.stringify({
-      titulo: 'Padaria Pão Dourado',
-      descricao: 'Pão fresco todo dia em São Paulo.',
-      cores: { principal: '#7c2d12', destaque: '#f59e0b', fundo: 'claro' },
-      imagens: [
-        { id: 1, busca: 'pão fresco padaria', alt: 'Pães frescos', foto_usuario: -1 },
-        { id: 2, busca: 'bolo caseiro', alt: 'Bolo caseiro', foto_usuario: -1 },
-        { id: 3, busca: 'café da manhã', alt: 'Café da manhã', foto_usuario: -1 },
-      ],
-      corpo: '<header class="topo"><span>Padaria Pão Dourado</span><a class="btn" href="{{WHATSAPP}}">Chamar</a></header>\n<section><div class="hero-foto"><img src="{{IMG_1}}" alt="Pães frescos"></div><h1>Pão fresco todo dia</h1></section>\n<footer>Padaria Pão Dourado · São Paulo</footer>',
-      css: '',
-    });
+    const textosIA = Object.fromEntries(espacosTexto('xray').map((e) => [e.nome,
+      (e.nome === 'marca' ? 'Padaria Pão Dourado' : `Texto de ${e.nome}`).slice(0, e.limite)]));
+    const saidaIA = JSON.stringify(textosIA);
     globalThis.fetch = (async (url: unknown) => {
       const u = String(url);
       if (u.includes('streamGenerateContent')) {
@@ -738,21 +718,9 @@ describe('linha única por geração (F9)', () => {
   const fetchOriginal = globalThis.fetch;
   const hex64 = /^[0-9a-f]{64}$/;
 
-  const corpoValido = `<header class="topo"><span>Padaria Pão Dourado</span><a class="btn" href="{{WHATSAPP}}">Chamar</a></header>
-<section><div class="hero-foto"><img src="{{IMG_1}}" alt="Pães frescos"></div><h1>Pão fresco todo dia</h1></section>
-<footer>Padaria Pão Dourado · São Paulo</footer>`;
-  const saidaIA = JSON.stringify({
-    titulo: 'Padaria Pão Dourado',
-    descricao: 'Pão fresco todo dia em São Paulo.',
-    cores: { principal: '#7c2d12', destaque: '#f59e0b', fundo: 'claro' },
-    imagens: [
-      { id: 1, busca: 'pão fresco padaria', alt: 'Pães frescos', foto_usuario: -1 },
-      { id: 2, busca: 'bolo caseiro', alt: 'Bolo caseiro', foto_usuario: -1 },
-      { id: 3, busca: 'café da manhã', alt: 'Café da manhã', foto_usuario: -1 },
-    ],
-    corpo: corpoValido,
-    css: '.hero-foto img{border-radius:var(--r)}',
-  });
+  const textosIA = Object.fromEntries(espacosTexto('xray').map((e) => [e.nome,
+    (e.nome === 'marca' ? 'Padaria Pão Dourado' : `Texto de ${e.nome}`).slice(0, e.limite)]));
+  const saidaIA = JSON.stringify(textosIA);
 
   // Mesmo mock de sucesso do bloco F3/F4: Gemini devolve a LP válida,
   // Magnific devolve candidatas, o embedding dá 400 e cai para relevância.
@@ -814,7 +782,7 @@ describe('linha única por geração (F9)', () => {
     // Chaves exatamente do formato F9 (além de evento/ts, postos por
     // linhaLogLP): nenhuma a mais, nenhuma a menos.
     expect(Object.keys(l).sort()).toEqual([
-      'anon', 'base_chars', 'candidatas_total', 'downloads_falhados', 'efeito',
+      'anon', 'base_chars', 'candidatas_total', 'degradacao', 'downloads_falhados', 'efeito',
       'embedding_motivo', 'embedding_ms', 'embedding_ok', 'erro', 'espacos_sem_candidata',
       'estilo', 'etapas_ms', 'evento', 'fotos_por', 'fotos_usuario', 'links_nulos',
       'modelo', 'ms_gerar', 'ms_total', 'ok', 'progresso_id', 'prompt_hash',
@@ -826,12 +794,13 @@ describe('linha única por geração (F9)', () => {
     expect(l.user_id).toBe('uid-teste');
     expect(l.anon).toBe(false);
     expect(l.estilo).toBe('apple');
-    expect(l.efeito).toBe('nenhum');
+    expect(l.efeito).toBe('apple'); // o efeito é a identidade do formato
+    expect(l.degradacao).toBeNull();
     expect(l.fotos_usuario).toBe(1);
     expect(l.receita_arquivo).toBe('lp-apple.md');
     expect(l.receita_achou).toBe(true);
     expect(l.receita_chars).toBe(2000);
-    expect(l.base_chars).toBe('# base lp-livre'.length);
+    expect(l.base_chars).toBe(0); // sem arquivo base: a instrução é a do formato
     expect(String(l.prompt_hash)).toMatch(hex64);
     expect(l.prompt_sistema_chars).toBeGreaterThan(0);
     expect(l.prompt_usuario_chars).toBeGreaterThan(0);
@@ -839,7 +808,7 @@ describe('linha única por geração (F9)', () => {
     expect(l.embedding_ok).toBe(false);
     expect(l.embedding_motivo).toBe('http_400');
     expect(typeof l.embedding_ms).toBe('number');
-    expect(l.candidatas_total).toBe(9);
+    expect(l.candidatas_total).toBe(3); // únicas entre os espaços, sem contar a mesma foto por espaço
     expect(l.espacos_sem_candidata).toBe(0);
     expect(l.links_nulos).toBe(0);
     expect(l.downloads_falhados).toBe(0);
@@ -914,7 +883,7 @@ describe('linha única por geração (F9)', () => {
     // Mesmo conjunto exato de chaves do teste de sucesso (Minor 4 da
     // revisão Task 11): nenhuma a mais, nenhuma a menos — nem só na falha.
     expect(Object.keys(l).sort()).toEqual([
-      'anon', 'base_chars', 'candidatas_total', 'downloads_falhados', 'efeito',
+      'anon', 'base_chars', 'candidatas_total', 'degradacao', 'downloads_falhados', 'efeito',
       'embedding_motivo', 'embedding_ms', 'embedding_ok', 'erro', 'espacos_sem_candidata',
       'estilo', 'etapas_ms', 'evento', 'fotos_por', 'fotos_usuario', 'links_nulos',
       'modelo', 'ms_gerar', 'ms_total', 'ok', 'progresso_id', 'prompt_hash',

@@ -1,10 +1,10 @@
 // Cartões SINAL VERMELHO, AMARELO e VERDE (Workflow final, Etapa 2.3).
 // Quem decide a cor, a variante e a oferta é o servidor (sinal_v3, a partir do uso real da conta); o link e o
 // preço especial chegam só por ele. Aqui o cartão é montado com os textos de ofertas.json e os números reais.
-import { esc, ic, modal, toast, $ } from './ui.js?v=202612110733';
-import * as C from './conta.js?v=202612110733';
-import * as D from './dados.js?v=202612110733';
-import { evento, enviar } from './uso.js?v=202612110733';
+import { esc, ic, modal, toast, $ } from './ui.js?v=202612140502';
+import * as C from './conta.js?v=202612140502';
+import * as D from './dados.js?v=202612140502';
+import { evento, enviar } from './uso.js?v=202612140502';
 
 const SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz|bem-vindo-pro)/;
 let ocupado = false;
@@ -32,7 +32,7 @@ export async function mostrarSinal(momento = 'entrada') {
     await enviar();
     const [s, cfg, planos] = await Promise.all([C.sinal(momento), D.ofertas(), D.planos()]);
     if (!s?.mostrar) return;
-    const [{ linhaNivel }, F] = await Promise.all([import('./telas/nivel.js?v=202612110733'), import('./telas/forbia.js?v=202612110733')]);
+    const [{ linhaNivel }, F] = await Promise.all([import('./telas/nivel.js?v=202612140502'), import('./telas/forbia.js?v=202612140502')]);
     const [L, prox] = await Promise.all([linhaNivel(), F.proximaMissao()]);
     await semModal();
     if (C.pro() || SEM_SHELL.test(location.hash)) return;
@@ -142,7 +142,7 @@ function abrirCartao(s, cfg, L, prox, barra) {
         const r = await C.resgatarSinal(o.id, s.variante);
         fechar();
         toast(preencher(cfg.oferta.resgatado, { quando: quando(r.pro_ate) }), 'key-round', 6000);
-        const App = await import('./app.js?v=202612110733');
+        const App = await import('./app.js?v=202612140502');
         App.marcarTopoSujo();
         App.render();
       } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }

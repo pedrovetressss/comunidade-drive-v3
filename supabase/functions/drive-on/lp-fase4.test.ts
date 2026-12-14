@@ -3,6 +3,7 @@
 // Supabase mocado — só para importar as funções puras e a geração; nada aqui
 // chama a IA nem o banco de verdade: o fetch é mocado com atrasos controlados.
 import { describe, expect, it, mock } from 'bun:test';
+import { espacosTexto } from './lp-formato.ts';
 import { deflateSync } from 'node:zlib';
 
 // O handler do Deno.serve não é exportado: o Deno mocado captura ele aqui
@@ -142,21 +143,9 @@ function briefingPesadoPacote(estilo: 'parallax' | 'xray') {
 const dormir = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 
 // --- Saída da IA válida (mesmo corpo do lp-livre.test.ts) ---
-const corpoValido = `<header class="topo"><span>Padaria Pão Dourado</span><a class="btn" href="{{WHATSAPP}}">Chamar</a></header>
-<section><div class="hero-foto"><img src="{{IMG_1}}" alt="Pães frescos"></div><h1>Pão fresco todo dia</h1></section>
-<footer>Padaria Pão Dourado · São Paulo</footer>`;
-const saidaIA = JSON.stringify({
-  titulo: 'Padaria Pão Dourado',
-  descricao: 'Pão fresco todo dia em São Paulo.',
-  cores: { principal: '#7c2d12', destaque: '#f59e0b', fundo: 'claro' },
-  imagens: [
-    { id: 1, busca: 'pão fresco padaria', alt: 'Pães frescos', foto_usuario: -1 },
-    { id: 2, busca: 'bolo caseiro', alt: 'Bolo caseiro', foto_usuario: -1 },
-    { id: 3, busca: 'café da manhã', alt: 'Café da manhã', foto_usuario: -1 },
-  ],
-  corpo: corpoValido,
-  css: '.hero-foto img{border-radius:var(--r)}',
-});
+const textosIA = Object.fromEntries(espacosTexto('xray').map((e) => [e.nome,
+  (e.nome === 'marca' ? 'Padaria Pão Dourado' : `Texto de ${e.nome}`).slice(0, e.limite)]));
+const saidaIA = JSON.stringify(textosIA);
 
 describe('progresso da LP', () => {
   it('as etapas têm ordem fixa e o erro é terminal, fora da contagem', () => {
@@ -315,7 +304,7 @@ describe('lp() com progresso e mídia em paralelo', () => {
     }
     if (u.includes('/v1/resources?')) {
       return new Response(JSON.stringify({
-        data: [11, 12, 13].map((id) => ({ id, title: `Foto ${id}`, tags: ['padaria'], image: { source: { url: `https://img.exemplo/foto-${id}.jpg` } } })),
+        data: [11, 12, 13, 14].map((id) => ({ id, title: `Foto ${id}`, tags: ['padaria'], image: { source: { url: `https://img.exemplo/foto-${id}.jpg` } } })),
       }), { status: 200 });
     }
     if (u.includes('/download?image_size=medium')) {
@@ -344,7 +333,7 @@ describe('lp() com progresso e mídia em paralelo', () => {
       expect(r.titulo).toBe('Padaria Pão Dourado');
       expect(r.modelo).toBe('gemini-3.8-flash');
       expect(r.fotosPor).toBe('relevancia');
-      expect(r.imagens.length).toBe(3);
+      expect(r.imagens.length).toBe(4); // cozinha, quarto, sala e final do formato
       expect(String(r.html)).toContain('wa.me');
       expect(String(r.html)).toContain('<video');
       // As etapas reais, na ordem do fluxo — sem 'validando', que é do handler.
@@ -415,7 +404,7 @@ describe('lp() com progresso e mídia em paralelo', () => {
       }
       if (u.includes('/v1/resources?')) {
         return new Response(JSON.stringify({
-          data: [31, 32, 33].map((id) => ({ id, title: `Foto ${id}`, tags: ['padaria'], image: { source: { url: `https://img.exemplo/foto-${id}.jpg` } } })),
+          data: [31, 32, 33, 34].map((id) => ({ id, title: `Foto ${id}`, tags: ['padaria'], image: { source: { url: `https://img.exemplo/foto-${id}.jpg` } } })),
         }), { status: 200 });
       }
       if (u.includes('/v1/resources/') || u.includes('/cdn.exemplo/camada-')) {
@@ -483,22 +472,10 @@ describe('lp() com progresso e mídia em paralelo', () => {
     }
   });
 
-  // montarLP × downloads: o único passo assíncrono do montarLP é o hash
-  // SHA-256 do script, então o teste atrasa o digest (200 ms) e os
-  // downloads das fotos (120 ms) e mede a sobreposição dos dois — o mesmo
-  // padrão do teste do vídeo. Sem o paralelo, os downloads só começariam
-  // depois do digest.
-  it('montarLP × downloads: montar o HTML e baixar as fotos correm em paralelo', async () => {
-    const digestOriginal = crypto.subtle.digest.bind(crypto.subtle);
-    const tDigest: { tipo: string; t: number }[] = [];
+  // Downloads das fotos do banco correm juntos, não um depois do outro:
+  // os 4 espaços do formato começam antes de o primeiro download terminar.
+  it('downloads das fotos do banco correm em paralelo', async () => {
     const tFoto: { tipo: string; t: number }[] = [];
-    (crypto.subtle as unknown as { digest: typeof crypto.subtle.digest }).digest = (async (...args: Parameters<typeof crypto.subtle.digest>) => {
-      tDigest.push({ tipo: 'digest-inicio', t: Date.now() });
-      await dormir(200);
-      const r = await digestOriginal(...args);
-      tDigest.push({ tipo: 'digest-fim', t: Date.now() });
-      return r;
-    }) as typeof crypto.subtle.digest;
     globalThis.fetch = (async (url: unknown) => {
       const u = String(url);
       if (u.startsWith('https://cdn.exemplo/foto-')) {
@@ -516,26 +493,16 @@ describe('lp() com progresso e mídia em paralelo', () => {
         whatsapp: '(62) 99999-1234',
         tom: 'Direto e simples',
         estilo: 'apple',
-        // O digest só existe quando a página tem script: sem efeito, o
-        // montarLP não chama crypto.subtle.digest e não há o que medir.
-        efeito: 'reveal',
       };
       const r = await lp('uid-teste', briefing, 0, null);
       expect(r).not.toBeNull();
-      expect(r.imagens.length).toBe(3);
-      expect(String(r.html)).toContain('cdn.exemplo/foto-');
-      const t = (lista: { tipo: string; t: number }[], tipo: string) => lista.find((e) => e.tipo === tipo)!.t;
-      // Os downloads começaram antes do montarLP terminar, e o montarLP
-      // começou antes dos downloads terminarem.
-      expect(t(tFoto, 'foto-inicio')).toBeLessThan(t(tDigest, 'digest-fim'));
-      expect(t(tDigest, 'digest-inicio')).toBeLessThan(t(tFoto, 'foto-fim'));
-      // E os 3 downloads correm juntos, não um depois do outro.
+      expect(r.imagens.length).toBe(4);
+      expect(String(r.html)).toContain('imagens/foto-hero.jpg');
       const inicios = tFoto.filter((e) => e.tipo === 'foto-inicio').map((e) => e.t);
       const primeiroFim = Math.min(...tFoto.filter((e) => e.tipo === 'foto-fim').map((e) => e.t));
-      expect(inicios.length).toBe(3);
+      expect(inicios.length).toBe(4);
       expect(Math.max(...inicios)).toBeLessThan(primeiroFim);
     } finally {
-      (crypto.subtle as unknown as { digest: typeof crypto.subtle.digest }).digest = digestOriginal;
       globalThis.fetch = fetchOriginal;
     }
   });
