@@ -16,6 +16,7 @@ import {
   schemaTextosFormato,
   semNumeroInventado,
   termoBuscaFoto,
+  tipoDoFormato,
   validarTextosFormato,
 } from './lp-formato.ts';
 
@@ -23,8 +24,8 @@ const textosCompletos = (estilo: string) =>
   Object.fromEntries(espacosTexto(estilo).map((e) => [e.nome, `Texto de ${e.nome}`.slice(0, e.limite)]));
 
 describe('formatos embutidos', () => {
-  it('são os 4 aprovados: apple grátis e os 3 Pro', () => {
-    expect(ESTILOS_FORMATO).toEqual(['apple', 'xray', 'follow-mouse', 'parallax']);
+  it('são os 6 aprovados: LP apple grátis + 3 Pro, cardápio grátis e perfil expert Pro', () => {
+    expect(ESTILOS_FORMATO).toEqual(['apple', 'xray', 'follow-mouse', 'parallax', 'cardapio', 'perfil-expert']);
     for (const estilo of ESTILOS_FORMATO) expect(FORMATOS_LP[estilo]).toContain('data-texto=');
   });
 
@@ -166,7 +167,7 @@ describe('montarFormatoLP', () => {
   });
 
   it('nos 4 formatos não sobra rodapé de teste, prazo fixo nem garantia do exemplo', () => {
-    for (const estilo of ESTILOS_FORMATO) {
+    for (const estilo of ['apple', 'xray', 'follow-mouse', 'parallax']) {
       const textos = { ...textosCompletos(estilo), 'garantia-valor': '7 anos', 'garantia-texto': 'de garantia escrita no contrato.' };
       const html = montarFormatoLP(estilo, {
         textos,
@@ -389,5 +390,120 @@ describe('aviso de mídia parcial do efeito', () => {
     expect(avisoMidiaParcial('follow-mouse', { video: '' })).toContain('sem o efeito');
     expect(avisoMidiaParcial('xray', { xray: { base: 'a', revelacao: 'b' } })).toBe('');
     expect(avisoMidiaParcial('apple', {})).toBe('');
+  });
+});
+
+describe('cardápio e perfil expert', () => {
+  it('tipo de cada formato sai do servidor, sem o front adivinhar', () => {
+    expect(tipoDoFormato('apple')).toBe('landing-page');
+    expect(tipoDoFormato('cardapio')).toBe('cardapio');
+    expect(tipoDoFormato('perfil-expert')).toBe('perfil-pessoal');
+  });
+
+  it('espaços e fotos dos dois formatos novos', () => {
+    expect(espacosTexto('cardapio')).toHaveLength(67);
+    expect(espacosFoto('cardapio')).toEqual(['hero', 'destaque', 'item-1-1', 'item-2-1', 'item-3-1', 'item-1-2', 'item-1-3', 'item-2-2', 'item-2-3', 'item-3-2', 'item-3-3']);
+    expect(espacosTexto('perfil-expert')).toHaveLength(45);
+    expect(espacosFoto('perfil-expert')).toEqual(['hero', 'metodo', 'final']);
+  });
+
+  it('cardápio mínimo: sem destaque, sem categorias 2/3, sem oferta e sem preço não inventa nada', () => {
+    const base = textosCompletos('cardapio');
+    const minimo = { ...base };
+    for (const nome of Object.keys(minimo)) {
+      if (/^(fato-|destaque-|categoria-[23]-|item-[23]-|item-1-[23]-|oferta-)/.test(nome) || nome.endsWith('-preco')) delete minimo[nome];
+    }
+    const textos = validarTextosFormato(JSON.stringify(minimo), 'cardapio');
+    expect(textos['item-1-1-titulo']).toBeTruthy();
+    expect(textos['item-1-1-preco']).toBeUndefined();
+    const html = montarFormatoLP('cardapio', {
+      textos, whatsapp: 'https://wa.me/5562999991234', instagram: '', instagramArroba: '',
+      corUsuario: '', corUsuarioClara: '', fotos: { hero: 'imagens/hero.jpg', 'item-1-1': 'imagens/item.jpg' },
+      titulo: 'Loja', descricao: 'Desc',
+    });
+    expect(html).not.toContain('Brasa');
+    expect(html).not.toContain('R$ 34,90');
+    expect(html).not.toContain('data-opcional="destaque"');
+    expect(html).not.toContain('data-opcional="categoria-2"');
+    expect(html).not.toContain('data-opcional="oferta"');
+    expect(html).toContain('Texto de item-1-1-titulo');
+  });
+
+  it('grupo opcional pela metade rejeita nomeando o campo que falta', () => {
+    const base = textosCompletos('cardapio');
+    const parcial = { ...base };
+    delete parcial['categoria-2-texto'];
+    expect(() => validarTextosFormato(JSON.stringify(parcial), 'cardapio')).toThrow('categoria-2-texto');
+    const parcialExpert = { ...textosCompletos('perfil-expert') };
+    delete parcialExpert['depoimento-autor'];
+    expect(() => validarTextosFormato(JSON.stringify(parcialExpert), 'perfil-expert')).toThrow('depoimento-autor');
+  });
+
+  it('perfil mínimo: sem prova, credencial, depoimento, passo 2/3 e FAQ 2/3 fecha sem buraco', () => {
+    const base = textosCompletos('perfil-expert');
+    const minimo = { ...base };
+    for (const nome of Object.keys(minimo)) {
+      if (/^(prova-|depoimento-|oferta-item-[23]-|passo-[23]-|faq-[23]-)/.test(nome) || nome === 'credencial') delete minimo[nome];
+    }
+    const textos = validarTextosFormato(JSON.stringify(minimo), 'perfil-expert');
+    const html = montarFormatoLP('perfil-expert', {
+      textos, whatsapp: 'https://wa.me/5562999991234', instagram: 'https://www.instagram.com/ana/', instagramArroba: '@ana',
+      corUsuario: '', corUsuarioClara: '', fotos: { hero: 'imagens/hero.jpg' },
+      titulo: 'Ana', descricao: 'Desc',
+    });
+    expect(html).not.toContain('Marina Costa');
+    expect(html).not.toContain('Cliente de teste');
+    expect(html).not.toContain('data-opcional="depoimento"');
+    expect(html).not.toContain('data-opcional="passo-2"');
+    expect(html).toContain('@ana');
+  });
+
+  it('schema não exige opcionais e instrução traz as travas de cada formato', () => {
+    const schemaCardapio = schemaTextosFormato('cardapio') as { required: string[] };
+    expect(schemaCardapio.required).toContain('item-1-1-titulo');
+    expect(schemaCardapio.required).not.toContain('item-1-1-preco');
+    expect(schemaCardapio.required).not.toContain('categoria-2-titulo');
+    const instrucaoCardapio = instrucaoTextosFormato('cardapio', '', 'Briefing do restaurante');
+    expect(instrucaoCardapio.toLowerCase()).toContain('cardápio');
+    expect(instrucaoCardapio.toLowerCase()).toContain('preço');
+    const instrucaoExpert = instrucaoTextosFormato('perfil-expert', '', 'Briefing da expert');
+    expect(instrucaoExpert.toLowerCase()).toContain('depoimento');
+    expect(instrucaoExpert.toLowerCase()).toContain('autoridade');
+  });
+
+  it('busca de foto do item usa o título do item, sem o nome técnico do espaço', () => {
+    const termo = termoBuscaFoto('Brasa', 'item-1-1', { 'item-1-1-titulo': 'Smash duplo', 'hero-titulo': 'Fome' });
+    expect(termo).toContain('Smash duplo');
+    expect(termo).not.toContain('item-1-1');
+  });
+});
+
+describe('guarda de preço do cardápio', () => {
+  it('aceita as formas que a pessoa escreve e rejeita centavo trocado', () => {
+    expect(semNumeroInventado('R$ 29,90', 'Smash por 29,90')).toBe('R$ 29,90');
+    expect(semNumeroInventado('R$ 29,00', 'Smash por 29 reais')).toBe('R$ 29,00');
+    expect(semNumeroInventado('34,90', 'Smash da casa')).toContain('[preencha');
+    expect(semNumeroInventado('R$ 29,99', 'Smash por R$ 29,90')).toContain('[preencha');
+    expect(semNumeroInventado('R$ 29,90', 'Smash por R$ 29,90')).toBe('R$ 29,90');
+  });
+
+  it('sem contato, a barra fixa nav dos formatos novos sai inteira', () => {
+    for (const estilo of ['cardapio', 'perfil-expert']) {
+      const html = montarFormatoLP(estilo, {
+        textos: textosCompletos(estilo), whatsapp: '', instagram: '', instagramArroba: '',
+        corUsuario: '', corUsuarioClara: '', fotos: {}, titulo: 'Loja', descricao: 'Desc',
+      });
+      expect(html).not.toContain('class="barra-fixa"');
+    }
+  });
+
+  it('item de categoria ausente e salto de categoria rejeitam', () => {
+    const base = textosCompletos('cardapio');
+    const orfao = { ...base };
+    for (const nome of Object.keys(orfao)) if (/^categoria-2-|^item-2-1-/.test(nome)) delete orfao[nome];
+    expect(() => validarTextosFormato(JSON.stringify(orfao), 'cardapio')).toThrow('categoria-2');
+    const salto = { ...base };
+    for (const nome of Object.keys(salto)) if (/^categoria-2-|^item-2-/.test(nome)) delete salto[nome];
+    expect(() => validarTextosFormato(JSON.stringify(salto), 'cardapio')).toThrow('categoria-2');
   });
 });

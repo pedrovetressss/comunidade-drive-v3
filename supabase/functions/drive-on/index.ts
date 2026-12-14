@@ -18,7 +18,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { decodificarMidia, dimensoesImagem, pngTemTransparencia } from './lp-media.ts';
 import { baixarPNGDoBancoLP, buscarPacotesBancoLP } from './lp-stock.ts';
-import { avisoMidiaParcial, contarCandidatasUnicas, ehEstiloFormato, espacosFoto, instrucaoTextosFormato, montarFormatoLP, receitaTextual, schemaTextosFormato, semNumeroInventado, termoBuscaFoto, validarTextosFormato, type EstiloFormato } from './lp-formato.ts';
+import { avisoMidiaParcial, contarCandidatasUnicas, ehEstiloFormato, espacosFoto, instrucaoTextosFormato, montarFormatoLP, receitaTextual, schemaTextosFormato, semNumeroInventado, termoBuscaFoto, tipoDoFormato, validarTextosFormato, type EstiloFormato } from './lp-formato.ts';
 
 const GEMINI = Deno.env.get('GEMINI_API_KEY') ?? '';
 const MAGNIFIC = Deno.env.get('MAGNIFIC_API_KEY') ?? Deno.env.get('FREEPIK_API_KEY') ?? '';
@@ -478,10 +478,12 @@ function partesComFotos(texto: string, fotos: FotoUsuario[]): ParteGemini[] {
 }
 
 // ---- Página de vendas ----
-function whatsappLink(numero: string, oferta: string) {
+function whatsappLink(numero: string, oferta: string, tipo = 'landing-page') {
   let d = numero.replace(/\D/g, '');
   if (d.length === 10 || d.length === 11) d = '55' + d;
   if (d.length < 12 || d.length > 13) throw new Error('Confira o WhatsApp: use DDD e número, como (62) 99999-1234.');
+  if (tipo === 'cardapio') return `https://wa.me/${d}?text=${encodeURIComponent('Olá! Vi o cardápio e quero fazer um pedido.')}`;
+  if (tipo === 'perfil-pessoal') return `https://wa.me/${d}?text=${encodeURIComponent('Olá! Vi seu perfil e quero saber mais.')}`;
   const assunto = oferta ? ` sobre ${oferta.split(/[.,;]/)[0].slice(0, 80)}` : '';
   const msg = `Olá! Vi a página e quero saber mais${assunto}.`;
   return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`;
@@ -927,9 +929,11 @@ const ESTILOS_LP: Record<string, EstiloLP> = {
   apple: estiloLP('Minimalista Premium · Apple', 'Galeria de produto: muito espaço, título grande e leve, foto protagonista, um único destaque de cor, sem sombras decorativas.', ['#ffffff', '#f5f5f7', '#1d1d1f', '#6e6e73', '#ffffff', '#e0e0e0'], '8px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'gallery', [], 'none'),
   'follow-mouse': estiloLP('Follow the Mouse · Pixel Perfect', 'Vídeo real de um personagem controlado pelo deslocamento horizontal do cursor, sem autoplay; começa no meio e fica estático no toque e com movimento reduzido.', ['#0b0d12', '#141820', '#f5f6f8', '#aeb3be', '#11151c', 'rgba(255,255,255,.12)'], '14px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'cinematic'),
   xray: estiloLP('Lanterna de Raio-X · Pixel Perfect', 'Duas imagens distintas e alinhadas: uma base e uma revelação real sobreposta por uma máscara radial suave, controlada por mouse ou toque.', ['#10131a', '#191e28', '#f7f8fb', '#b4bac5', '#151a22', 'rgba(255,255,255,.12)'], '16px', 'Inter,system-ui,sans-serif', 'cinematic'),
+  cardapio: estiloLP('Cardápio · Motion e GSAP', 'Cardápio premium pronto: foto protagonista, destaque do mais pedido, categorias com preço legível e pedido por item no WhatsApp, com GSAP e Motion embutidos.', ['#fff8ec', '#f7ead2', '#2a1503', '#7a5a3a', '#ffffff', '#e8d5b5'], '18px', 'Georgia,serif', 'cardapio'),
+  'perfil-expert': estiloLP('Perfil de Expert · Pro', 'Perfil pessoal premium pronto: foto protagonista, autoridade só com fato do briefing, oferta, método em caderno de trabalho e chamada para WhatsApp/Instagram.', ['#faf7ff', '#f1eaff', '#24103d', '#6b5a8a', '#ffffff', '#ddd0f5'], '18px', 'Georgia,serif', 'perfil'),
   parallax: estiloLP('Paisagem em Camadas 3D · Pixel Perfect', 'Camadas separadas e alinhadas em fundo, meio e frente, com transparência preservada e parallax amortecido; texto e CTA ficam imóveis e legíveis.', ['#10191a', '#182526', '#f5f8f5', '#b1c0b9', '#172221', 'rgba(255,255,255,.12)'], '18px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'cinematic', ['reveal']),
 };
-const ESTILOS_PRO_LP = new Set(['follow-mouse', 'parallax', 'xray']);
+const ESTILOS_PRO_LP = new Set(['follow-mouse', 'parallax', 'xray', 'perfil-expert']);
 // Receita de cada estilo (Fase 2): só o arquivo do estilo escolhido entra no
 // contexto da IA, nunca os outros. Arquivo ausente no deploy = sem receita
 // (a instrução do formato segue sem receita), sem quebrar a geração.
@@ -983,7 +987,7 @@ async function resolverPacoteBanco(briefing: Record<string, unknown>, estilo: st
 async function prepararBriefingLP(uid: string, briefing: Record<string, unknown>) {
   if (!briefing || typeof briefing !== 'object' || Array.isArray(briefing)) throw new Error('Revise os dados da página.');
   const estilo = briefing.estilo === undefined ? 'apple' : String(briefing.estilo);
-  if (!ehEstiloFormato(estilo)) throw new Error('Escolha um dos formatos de página: Apple (grátis) ou um dos Pro.');
+  if (!ehEstiloFormato(estilo)) throw new Error('Escolha um dos formatos: Apple e cardápio (grátis) ou um dos Pro.');
   if (ESTILOS_PRO_LP.has(estilo)) {
     const { data: perfil, error } = await sb.from('profiles').select('plano,is_admin,pro_ate').eq('id', uid).single();
     // Sem linha de perfil (anônimo, sem cadastro): não é Pro — e o estilo Pro não abre para ele.
@@ -1145,14 +1149,19 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   await progresso('preparando');
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
   const moderno = typeof briefing?.briefing === 'string';
-  const b = moderno
-    ? { ...lerBriefing(briefing, [['briefing', 1200, true], ['whatsapp', 30, false], ['instagram', 120, false], ['tom', 80, true]]), negocio: nomeNegocio(briefing, 160) }
-    : lerBriefing(briefing, [['negocio', 160, true], ['oferta', 240, true], ['publico', 240, true], ['diferencial', 240, true], ['prova', 300, false], ['whatsapp', 30, false], ['tom', 80, true]]);
-  // Formato premium pronto (decisão do Pedro): Apple grátis; xray,
-  // follow-mouse e parallax Pro com o efeito-identidade embutido. Estilo
-  // fora dos 4 não gera mais — prepararBriefingLP já barra no handler;
-  // aqui o fallback é o Apple, nunca um estilo removido da oferta.
+  // Formato premium pronto (decisão do Pedro): LP Apple grátis; xray,
+  // follow-mouse e parallax Pro com o efeito-identidade embutido;
+  // cardápio grátis; perfil de expert Pro. Estilo fora dos 6 não gera
+  // mais — prepararBriefingLP já barra no handler; aqui o fallback é o
+  // Apple, nunca um estilo removido da oferta.
   const estilo: EstiloFormato = ehEstiloFormato(briefing?.estilo) ? briefing.estilo : 'apple';
+  const tipoFormato = tipoDoFormato(estilo);
+  // Cardápio precisa listar itens e preços; perfil, oferta e método:
+  // briefing maior que o da LP, sem afrouxar os outros geradores.
+  const maxBriefing = estilo === 'cardapio' ? 3000 : estilo === 'perfil-expert' ? 2000 : 1200;
+  const b = moderno
+    ? { ...lerBriefing(briefing, [['briefing', maxBriefing, true], ['whatsapp', 30, false], ['instagram', 120, false], ['tom', 80, true]]), negocio: nomeNegocio(briefing, 160) }
+    : lerBriefing(briefing, [['negocio', 160, true], ['oferta', 240, true], ['publico', 240, true], ['diferencial', 240, true], ['prova', 300, false], ['whatsapp', 30, false], ['tom', 80, true]]);
   const efeito = estilo; // o efeito é a identidade do formato, não um seletor solto
   const configEstilo = ESTILOS_LP[estilo];
   const paleta = paletaDoBriefing(briefing?.paleta);
@@ -1161,7 +1170,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   // as cores que nascem no formato.
   const corUsuario = paleta?.principal || '';
   const corUsuarioClara = paleta?.destaque || '';
-  const link = b.whatsapp ? whatsappLink(b.whatsapp, moderno ? b.briefing : b.oferta || '') : '';
+  const link = b.whatsapp ? whatsappLink(b.whatsapp, moderno ? b.briefing : b.oferta || '', tipoFormato) : '';
   const instagram = moderno ? instagramLink(b.instagram) : '';
   const instagramArroba = instagram ? `@${instagram.replace(/\/$/, '').split('/').pop()}` : '';
   const briefingTextoIA = moderno
@@ -1198,7 +1207,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     systemInstruction: { parts: [{ text: sistema }] },
     contents: [{ role: 'user', parts: [{ text: 'Preencha os espaços de texto da página a partir do briefing. Responda só o JSON.' }] }],
     generationConfig: {
-      temperature: 0.7, maxOutputTokens: 4000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
+      temperature: 0.7, maxOutputTokens: estilo === 'cardapio' ? 7000 : estilo === 'perfil-expert' ? 5500 : 4000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
       responseJsonSchema: schemaTextosFormato(estilo),
     },
   };
@@ -1232,7 +1241,11 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   // Fotos dos espaços [data-foto]: foto do usuário primeiro (na ordem dos
   // espaços do formato, herói antes), Magnific + embedding por sentido nos
   // demais. A mídia do efeito (par/camadas/vídeo) entra separada abaixo.
-  const espacos = espacosFoto(estilo).filter((nome) => !nome.startsWith('hero-'));
+  // Só espaço com conteúdo busca foto: item/categoria omitido do cardápio
+  // não gasta busca nem download, e foto do usuário entra nos espaços
+  // que existem na página.
+  const espacos = espacosFoto(estilo).filter((nome) => !nome.startsWith('hero-'))
+    .filter((nome) => estilo !== 'cardapio' || nome === 'hero' || Boolean(textos[`${nome}-titulo`]));
   const fotoDoUsuario = new Map<string, number>();
   espacos.forEach((nome, i) => { if (i < fotosUsuario.length) fotoDoUsuario.set(nome, i); });
   const espacosBanco = espacos.filter((nome) => !fotoDoUsuario.has(nome));
@@ -1352,7 +1365,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     video: videoUsuario,
     midiaBancoErro,
   });
-  return { titulo, estilo: configEstilo.nome, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor, avisoMidia };
+  return { titulo, estilo: configEstilo.nome, formato: estilo, tipo_formato: tipoFormato, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor, avisoMidia };
 }
 
 function sanearClone(html: string) {

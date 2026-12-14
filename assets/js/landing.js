@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612140502';
-import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612140502';
-import { sb } from './supabase.js?v=202612140502';
-import * as D from './dados.js?v=202612140502';
+import { MARCA } from './marca.js?v=202612140534';
+import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612140534';
+import { sb } from './supabase.js?v=202612140534';
+import * as D from './dados.js?v=202612140534';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -107,12 +107,19 @@ async function montar() {
 // sessão anônima na hora de gerar, com a cota do grátis (1/dia por tipo). Nada de mídia enviada aqui.
 let PLANOS = null;
 let ULTIMO_HTML = null;
-// Formato de página grátis: Minimalista Premium (Apple). Os formatos Pro
-// (Lanterna de Raio-X, Follow the Mouse e Paisagem em Camadas) vivem no
-// app, para quem é Pro — aqui fora só entra o grátis.
+let ULTIMO_NOME_HTML = 'minha-pagina.html';
+// Formatos grátis: Minimalista Premium (Apple) e Cardápio Premium. Os
+// formatos Pro (Lanterna de Raio-X, Follow the Mouse, Paisagem em
+// Camadas e Perfil de Expert) vivem no app, para quem é Pro — aqui fora
+// só entra o grátis.
 const ESTILOS_LP = [
   ['apple', 'Minimalista Premium · Apple · grátis'],
+  ['cardapio', 'Cardápio Premium · Motion e GSAP · grátis'],
 ];
+const BRIEFING_POR_ESTILO = {
+  apple: { rotulo: 'Briefing da página', max: 1200, exemplo: 'Ex.: [negócio e cidade]. Vendo [oferta e preço] para [público]. Meu diferencial é [fato real]. Quero destacar [benefício] e levar a pessoa a [ação]. Prova real, se houver: [dado].', titulo: 'Monte sua página de vendas', sub: 'Conte do seu negócio e receba a página pronta, com fotos e botão de contato.', botao: 'Criar minha página' },
+  cardapio: { rotulo: 'Briefing do cardápio', max: 3000, exemplo: 'Ex.: [restaurante/lanchonete e cidade]. [Prato] com [ingredientes] por R$ [preço]; é o mais pedido. [Outro prato] por R$ [preço]. Combo [itens] por R$ [preço] de [dias]. Entrega em [bairros]; retirada no balcão. Pedidos pelo WhatsApp.', titulo: 'Monte seu cardápio', sub: 'Liste os pratos com preço e receba o cardápio pronto para vender, com pedido por item no WhatsApp.', botao: 'Criar meu cardápio' },
+};
 const GER = {
   pagina: { acao: 'lp', nome: 'página', titulo: 'Monte sua página de vendas',
     sub: 'Conte do seu negócio e receba a página pronta, com fotos e botão de contato.',
@@ -157,10 +164,10 @@ function formGerador(tipo) {
       ${campoSelect('cta', 'Chamada final', [['Use a chamada do briefing', 'A que descrevi no briefing'], ['Chame no WhatsApp', 'Chame no WhatsApp'], ['Peça agora', 'Peça agora'], ['Agende seu horário', 'Agende seu horário'], ['Saiba mais', 'Saiba mais'], ['Siga o perfil', 'Siga o perfil']], 'Use a chamada do briefing')}
       ${campoSelect('tom', 'Tom', [['Direto e simples', 'Direto e simples'], ['Profissional e confiante', 'Profissional e confiante'], ['Acolhedor', 'Acolhedor'], ['Engraçado e provocador', 'Engraçado e provocador']], 'Direto e simples')}`;
   return `<form class="card pad lp-form" data-gerador="${tipo}" novalidate>
-    <header><h3>${esc(G.titulo)}</h3><p class="mudo">${esc(G.sub)}</p></header>
+    <header><h3 data-lp-titulo>${esc(G.titulo)}</h3><p class="mudo" data-lp-sub>${esc(G.sub)}</p></header>
     <div class="lp-campos">${campos}</div>
     <p class="fraco">Grátis e sem cadastro: 1 geração por dia de cada tipo. O contato só entra na página se você escrever — nada é forçado.</p>
-    <div class="acoes"><button class="btn acao" type="submit">${esc(G.botao)}</button></div>
+    <div class="acoes"><button class="btn acao" type="submit" data-lp-botao>${esc(G.botao)}</button></div>
     <div class="lp-status" role="status"></div>
   </form>`;
 }
@@ -218,17 +225,19 @@ const acoesConta = (baixar) => `<div class="acoes lp-resultado-acoes">${baixar |
   <a class="btn" href="app/#/cadastro">Criar conta grátis para guardar</a></div>`;
 function resultadoLP(r) {
   ULTIMO_HTML = htmlComFotosLP(r);
+  ULTIMO_NOME_HTML = r.tipo_formato === 'cardapio' ? 'meu-cardapio.html' : 'minha-pagina.html';
   const hoje = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
   const temFotos = Boolean(r.imagens?.length);
   const temContato = /wa\.me|instagram\.com/.test(String(r.html || ''));
   const detalhes = ['seus textos', ...(temFotos ? ['as fotos'] : []), ...(temContato ? ['o botão de contato ligado'] : [])];
   const lista = detalhes.length > 1 ? `${detalhes.slice(0, -1).join(', ')} e ${detalhes[detalhes.length - 1]}` : detalhes[0];
+  const ehCardapio = r.tipo_formato === 'cardapio';
   return `<article class="card pad lp-noticia">
     <p class="lp-noticia-eyebrow">Notícia · ${esc(hoje)}</p>
-    <h3>Parabéns, ${esc(r.titulo)}: sua página de vendas está pronta</h3>
-    <p class="fraco">A partir de hoje, quem chegar até você encontra uma página completa — com ${lista}. É só baixar, publicar e compartilhar o link.</p>
+    <h3>Parabéns, ${esc(r.titulo)}: ${ehCardapio ? 'seu cardápio está pronto' : 'sua página de vendas está pronta'}</h3>
+    <p class="fraco">${ehCardapio ? `A partir de hoje, quem chegar até você encontra o cardápio completo${temContato ? ' e pede direto no WhatsApp' : ''}` : 'A partir de hoje, quem chegar até você encontra uma página completa'} — com ${lista}. É só baixar, publicar e compartilhar o link.</p>
   </article><section class="card pad lp-resultado">
-    ${cabResultado('Página pronta', r.titulo, `${esc(r.estilo || 'Estilo personalizado')} · ${r.imagens?.length || 0} fotos escolhidas pela IA`)}
+    ${cabResultado(ehCardapio ? 'Cardápio pronto' : 'Página pronta', r.titulo, `${esc(r.estilo || 'Estilo personalizado')} · ${r.imagens?.length || 0} fotos escolhidas pela IA`)}
     ${fone('<iframe title="Prévia da página gerada" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>')}
     ${String(r.html || '').includes('[preencha') ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> você não contou nas respostas: troque por um dado real antes de publicar.</p>' : ''}
     ${r.avisoMidia ? `<p class="fraco">${esc(r.avisoMidia)}</p>` : ''}
@@ -268,9 +277,10 @@ function resultadoCarrossel(r) {
     ${acoesConta(`<button class="btn acao" type="button" data-copiar-legenda="${esc(legenda)}">${ic('copy')}Copiar legenda</button>`)}
     ${ofertaProHTML()}</section>`;
 }
-function limiteHTML(tipo) {
+function limiteHTML(tipo, estilo) {
   const G = GER[tipo];
-  return `<div class="card pad lp-limite">${ic('lock', 'g')}<h3>Sua geração grátis de ${G.nome} de hoje já foi</h3>
+  const nome = tipo === 'pagina' && estilo === 'cardapio' ? 'cardápio' : G.nome;
+  return `<div class="card pad lp-limite">${ic('lock', 'g')}<h3>Sua geração grátis de ${nome} de hoje já foi</h3>
     <p class="mudo">Volta amanhã, ou agora com o Pro: 100 mensagens e até 10 gerações por dia de páginas, carrosséis e animações.</p>
     <div class="acoes"><a class="btn acao" href="app/#/cadastro">Criar conta grátis</a></div>
     ${ofertaProHTML()}</div>`;
@@ -289,6 +299,24 @@ $('#lp-dentro').addEventListener('click', (e) => {
   caixa.scrollIntoView({ block: 'start', behavior: 'smooth' });
   caixa.querySelector('textarea')?.focus({ preventScroll: true });
 });
+$('#lp-gerador').addEventListener('change', (e) => {
+  const select = e.target.closest('select[name="estilo"]');
+  const form = e.target.closest('form[data-gerador="pagina"]');
+  if (!select || !form) return;
+  const config = BRIEFING_POR_ESTILO[select.value];
+  if (!config) return;
+  const briefing = form.elements.briefing;
+  briefing.maxLength = config.max;
+  briefing.placeholder = config.exemplo;
+  const rotulo = form.querySelector('label[for="lp-briefing"]');
+  if (rotulo) rotulo.textContent = config.rotulo;
+  const titulo = form.querySelector('[data-lp-titulo]');
+  if (titulo) titulo.textContent = config.titulo;
+  const sub = form.querySelector('[data-lp-sub]');
+  if (sub) sub.textContent = config.sub;
+  const botao = form.querySelector('[data-lp-botao]');
+  if (botao) botao.textContent = config.botao;
+});
 $('#lp-gerador').addEventListener('submit', async (e) => {
   const form = e.target.closest('form[data-gerador]');
   if (!form) return;
@@ -300,6 +328,12 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
   const briefing = {};
   for (const [k, v] of new FormData(form).entries()) { const s = String(v).trim(); if (s) briefing[k] = s; }
   if (!briefing.briefing || briefing.briefing.length < 2) { form.querySelector('textarea')?.focus(); return; }
+  const maxBriefing = tipo === 'pagina' ? (BRIEFING_POR_ESTILO[briefing.estilo]?.max || 1200) : 1200;
+  if (briefing.briefing.length > maxBriefing) {
+    form.querySelector('textarea')?.focus();
+    form.querySelector('.lp-status').innerHTML = `<p class="fraco">O briefing aceita até ${maxBriefing} caracteres neste formato. Corte um pouco para nada se perder.</p>`;
+    return;
+  }
   const statusEl = form.querySelector('.lp-status');
   bt.disabled = true;
   statusEl.innerHTML = `<p class="lp-espera" role="status"><span class="lp-pontos" aria-hidden="true"><i></i><i></i><i></i></span> ${esc(G.esperando)}</p>`;
@@ -317,14 +351,14 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612140502');
+          const MO = await import('./motion.js?v=202612140534');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch { /* sem a prévia animada, o cartão e a oferta continuam */ }
       }
       sec.scrollIntoView({ block: 'start', behavior: 'smooth' });
     } else if (r.motivo === 'limite') {
-      statusEl.innerHTML = limiteHTML(tipo);
+      statusEl.innerHTML = limiteHTML(tipo, briefing.estilo);
       statusEl.scrollIntoView({ block: 'start', behavior: 'smooth' });
     } else {
       statusEl.innerHTML = `<div class="card pad erro-ia"><p>${esc(r.erro || 'Não deu certo agora.')}</p>
@@ -340,7 +374,7 @@ $('#lp-gerador').addEventListener('click', (e) => {
   const baixar = e.target.closest('[data-baixar-html]');
   if (baixar && ULTIMO_HTML) {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([ULTIMO_HTML], { type: 'text/html' })); a.download = 'minha-pagina.html';
+    a.href = URL.createObjectURL(new Blob([ULTIMO_HTML], { type: 'text/html' })); a.download = ULTIMO_NOME_HTML;
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     return;

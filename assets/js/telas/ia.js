@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612140502';
-import { sb } from '../supabase.js?v=202612140502';
-import { md } from '../markdown.js?v=202612140502';
-import * as C from '../conta.js?v=202612140502';
-import { esfera } from '../esfera.js?v=202612140502';
-import { voltarSimples } from './forbia.js?v=202612140502';
-import { ICONES } from '../icones.js?v=202612140502';
-import { cssDaTela } from '../ui.js?v=202612140502';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612140534';
+import { sb } from '../supabase.js?v=202612140534';
+import { md } from '../markdown.js?v=202612140534';
+import * as C from '../conta.js?v=202612140534';
+import { esfera } from '../esfera.js?v=202612140534';
+import { voltarSimples } from './forbia.js?v=202612140534';
+import { ICONES } from '../icones.js?v=202612140534';
+import { cssDaTela } from '../ui.js?v=202612140534';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612140502'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612140534'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -42,7 +42,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612140502').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612140534').then((m) => m.mostrarSinal('limite')), 600);
 }
 
 // =====================================================================================
@@ -216,12 +216,16 @@ function montarChat(el, usoInicial) {
 // =====================================================================================
 const ESTILOS_LP_UI = {
   apple: 'Grátis. Galeria limpa de produto: foto protagonista, título grande e um único destaque de cor.',
+  cardapio: 'Grátis. Cardápio premium com movimento: foto protagonista, destaque do mais pedido, categorias com preço legível e pedido por item no WhatsApp.',
+  'perfil-expert': 'Pro. Perfil pessoal de expert: foto protagonista, autoridade só com fato do seu briefing, oferta, método e chamada para WhatsApp e Instagram.',
   xray: 'Pro. Uma lanterna revela outra imagem alinhada do mesmo objeto; sem o par alinhado, o efeito nasce da sua foto.',
   'follow-mouse': 'Pro. O cursor avança e volta o seu vídeo curto; sem vídeo enviado, o herói fica na foto.',
   parallax: 'Pro. Três camadas da mesma cena se movem em velocidades diferentes; sem o conjunto alinhado, as camadas nascem da sua foto.',
 };
-const ESTILOS_PRO_LP = new Set(['follow-mouse', 'parallax', 'xray']);
+const ESTILOS_PRO_LP = new Set(['follow-mouse', 'parallax', 'xray', 'perfil-expert']);
 const DICAS_MIDIA_LP = {
+  cardapio: `<p><b>Liste os itens com preço:</b> nome do prato, ingredientes e valor, um por linha se puder. Item sem preço no briefing entra sem preço — nada é estimado. Envie fotos dos pratos: elas entram primeiro; o restante vem do banco.</p>`,
+  'perfil-expert': `<p><b>Envie a sua foto:</b> a primeira foto vira a foto principal do perfil. Conte só provas reais (anos, clientes, formação, depoimento): o que não estiver no briefing não entra na página.</p>`,
   'follow-mouse': `<p><b>Envie o vídeo:</b> MP4 ou WebM curto, sem áudio — o mouse controla o tempo dele. Sem vídeo, a página gera com a foto no herói, sem o efeito. Descreva no briefing o personagem e para onde ele se move.</p>`,
   parallax: `<p><b>Conjunto alinhado (opcional):</b> escolha as três camadas da mesma série no banco ou envie fundo, meio e frente com transparência. Sem o conjunto, as camadas nascem da sua foto, como na prova do formato.</p>`,
   xray: `<p><b>Par alinhado (opcional):</b> escolha as duas imagens da mesma série no banco ou envie base e revelada do mesmo objeto. Sem o par, a lanterna revela a sua foto em cor cheia sobre a versão escura dela.</p>`,
@@ -244,10 +248,45 @@ const ESTILOS_LP_GRUPOS = [
     ['parallax', 'Paisagem em Camadas 3D · Pro'],
   ] },
 ];
+// Biblioteca por tipo: cada tipo tem formato pronto, briefing próprio e
+// notícia de entrega com o nome certo. Cardápio grátis (isca de negócio
+// local), perfil de expert Pro — mesmo padrão da LP.
+const FORMATOS_POR_TIPO = {
+  'landing-page': {
+    titulo: 'Monte sua página de vendas',
+    sub: 'Conte do seu negócio e receba a página pronta, com fotos, botão de contato e o passo a passo para pôr no ar.',
+    botao: 'Criar minha página', esperando: 'Escrevendo os textos, montando a página e buscando as fotos…',
+    rotuloBriefing: 'Briefing da página', maxBriefing: 1200,
+    exemploBriefing: 'Ex.: [negócio e cidade]. Vendo [oferta e preço] para [público]. Meu diferencial é [fato real]. Quero destacar [benefício] e levar a pessoa a [ação]. Prova real, se houver: [dado].',
+    rotuloEstilo: 'Formato da página', grupos: ESTILOS_LP_GRUPOS, padrao: 'apple',
+  },
+  cardapio: {
+    titulo: 'Monte seu cardápio',
+    sub: 'Liste os pratos com preço e receba o cardápio pronto para vender, com pedido por item no WhatsApp e o passo a passo para pôr no ar.',
+    botao: 'Criar meu cardápio', esperando: 'Escrevendo os textos, montando o cardápio e buscando as fotos dos pratos…',
+    rotuloBriefing: 'Briefing do cardápio', maxBriefing: 3000,
+    exemploBriefing: 'Ex.: [restaurante/lanchonete e cidade]. [Prato] com [ingredientes] por R$ [preço]; é o mais pedido. [Outro prato] por R$ [preço]. Combo [itens] por R$ [preço] de [dias]. Entrega em [bairros]; retirada no balcão. Pedidos pelo WhatsApp.',
+    rotuloEstilo: 'Formato do cardápio',
+    grupos: [{ nome: 'Formato grátis', opcoes: [['cardapio', 'Cardápio Premium · Motion e GSAP · grátis']] }],
+    padrao: 'cardapio',
+  },
+  'perfil-pessoal': {
+    titulo: 'Monte seu perfil de expert',
+    sub: 'Conte quem você é, o que oferece e o seu método, e receba a página de expert pronta, com chamada para WhatsApp e Instagram.',
+    botao: 'Criar meu perfil', esperando: 'Escrevendo os textos, montando seu perfil e buscando as fotos…',
+    rotuloBriefing: 'Briefing do perfil', maxBriefing: 2000,
+    exemploBriefing: 'Ex.: [seu nome], [especialidade] para [público], em [cidade/atendimento online]. Ajudo a [resultado do trabalho] com [método em etapas]. Experiência real: [anos, clientes, formação]. Oferta: [o que a pessoa contrata]. Depoimento real, se houver: [frase e autor].',
+    rotuloEstilo: 'Formato do perfil',
+    grupos: [{ nome: 'Formato Pro', opcoes: [['perfil-expert', 'Perfil de Expert · Pro']] }],
+    padrao: 'perfil-expert',
+  },
+};
+const tipoDoEstiloUI = (estilo) => estilo === 'cardapio' ? 'cardapio' : estilo === 'perfil-expert' ? 'perfil-pessoal' : 'landing-page';
 const estiloAntigoLP = (v) => {
   const s = String(v || '');
   if (ESTILOS_LP_UI[s]) return s;
-  const porNome = ESTILOS_LP_GRUPOS.flatMap((g) => g.opcoes).find(([, label]) => s.includes(label.split(' · ')[0]));
+  const porNome = Object.values(FORMATOS_POR_TIPO).flatMap((t) => t.grupos.flatMap((g) => g.opcoes))
+    .find(([, label]) => s.includes(label.split(' · ')[0]));
   return porNome ? porNome[0] : 'apple';
 };
 const GER = {
@@ -343,19 +382,17 @@ const CORES_PALETA = {
   motion: [['fundo', 'Fundo'], ['fundo2', 'Fundo alternativo'], ['texto', 'Texto'], ['destaque', 'Destaque']],
 };
 
-// Biblioteca por tipo de formato: landing page é o tipo com formatos
-// prontos hoje (Apple grátis + 3 Pro). Cardápio e perfil pessoal estão
-// registrados como próximos tipos, sem formato pronto ainda — aparecem
-// como "em breve", sem gerar nada improvisado.
+// Biblioteca por tipo de formato: landing page, cardápio e perfil
+// pessoal, cada um com formato pronto. As abas trocam formato, briefing
+// e notícia sem perder o texto digitado.
 const TIPOS_FORMATO = [
-  { id: 'landing-page', nome: 'Landing page', pronto: true },
-  { id: 'cardapio', nome: 'Cardápio', pronto: false },
-  { id: 'perfil-pessoal', nome: 'Perfil pessoal', pronto: false },
+  { id: 'landing-page', nome: 'Landing page' },
+  { id: 'cardapio', nome: 'Cardápio' },
+  { id: 'perfil-pessoal', nome: 'Perfil pessoal' },
 ];
-function bibliotecaFormatosHTML() {
-  return `<nav class="ia-tipos-formato" aria-label="Tipo de formato">${TIPOS_FORMATO.map((t) => t.pronto
-    ? `<span class="ia-tipo-formato ativo" aria-current="true">${esc(t.nome)}</span>`
-    : `<span class="ia-tipo-formato" aria-disabled="true">${esc(t.nome)} <small>em breve</small></span>`).join('')}</nav>`;
+function bibliotecaFormatosHTML(tipoAtivo = 'landing-page') {
+  return `<nav class="ia-tipos-formato" aria-label="Tipo de formato">${TIPOS_FORMATO.map((t) =>
+    `<button type="button" class="ia-tipo-formato${t.id === tipoAtivo ? ' ativo' : ''}" data-tipo-formato="${t.id}" aria-pressed="${t.id === tipoAtivo}">${esc(t.nome)}</button>`).join('')}</nav>`;
 }
 
 export const pagina = () => gerador('pagina');
@@ -713,7 +750,11 @@ async function gerador(qual) {
   const salvoOriginal = C.lembrado(`${G.chave}-briefing`) || {};
   const salvo = migrarBriefing(qual, salvoOriginal.briefing ? salvoOriginal : { ...(C.lembrado('ia-negocio') || {}), ...salvoOriginal });
   const ultimo = C.lembrado(`${G.chave}-resultado`);
+  const tipoSalvo = qual === 'pagina' ? tipoDoEstiloUI(estiloAntigoLP(salvo.estilo)) : null;
+  const configTipo = tipoSalvo ? FORMATOS_POR_TIPO[tipoSalvo] : null;
   const campo = (f) => {
+    if (qual === 'pagina' && f.id === 'briefing') f = { ...f, rotulo: configTipo.rotuloBriefing, ex: configTipo.exemploBriefing, max: configTipo.maxBriefing };
+    if (qual === 'pagina' && f.id === 'estilo') f = { ...f, rotulo: configTipo.rotuloEstilo, grupos: configTipo.grupos };
     const salvoCampo = f.id === 'estilo' ? estiloAntigoLP(salvo[f.id]) : salvo[f.id];
     const v = esc(salvoCampo || '');
     if (f.escolha || f.grupos || f.opcoes) {
@@ -751,21 +792,21 @@ async function gerador(qual) {
     }
     const rotuloAcessivel = `${f.rotulo}${f.opcional ? ' (opcional)' : ''}`;
     const placeholder = `${rotuloAcessivel} · ${f.ex || ''}`;
-    if (f.tipo === 'area') return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label class="sr" for="b-${f.id}">${esc(rotuloAcessivel)}</label><textarea class="frases" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" rows="4" placeholder="${esc(placeholder)}" ${f.opcional ? '' : 'required'}>${v}</textarea></div>`;
+    if (f.tipo === 'area') return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label class="sr" for="b-${f.id}"${f.id === 'briefing' ? ' data-briefing-rotulo' : ''}>${esc(rotuloAcessivel)}</label><textarea class="frases" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" rows="4" placeholder="${esc(placeholder)}" ${f.opcional ? '' : 'required'}>${v}</textarea></div>`;
     if (f.tipo === 'numero') return `<div class="campo"><label for="b-${f.id}">${esc(f.rotulo)}</label><input type="number" id="b-${f.id}" name="${f.id}" min="${f.min}" max="${f.max}" step="1" inputmode="numeric" value="${v || f.exemplo}" placeholder="${esc(f.ex)}" required>${f.ajuda ? `<small class="fraco">${esc(f.ajuda)}</small>` : ''}</div>`;
     const entrada = `<input type="text" id="b-${f.id}" name="${f.id}" maxlength="${f.max}" value="${v}" placeholder="${esc(placeholder)}" aria-label="${esc(rotuloAcessivel)}" ${f.opcional ? '' : 'required'} ${f.tipo === 'tel' ? 'inputmode="tel" autocomplete="tel"' : ''}>`;
     return `<div class="campo${f.inteiro ? ' inteiro' : ''}"><label class="sr" for="b-${f.id}">${esc(rotuloAcessivel)}</label>${entrada}</div>`;
   };
   return {
-    titulo: G.titulo,
+    titulo: configTipo ? configTipo.titulo : G.titulo,
     classe: 'estreito ia-tela',
     html: `${voltarSimples('#/ia')}
-      <header class="cab"><h1>${esc(G.titulo)}</h1><p>${esc(G.sub)}</p>${qual === 'pagina' ? bibliotecaFormatosHTML() : ''}${qual === 'pagina' && C.admin() ? '<p class="fraco">Já tem um site pronto? <a href="#/ia/clonar-site">Clone ele aqui</a>.</p>' : ''}</header>
-      <form class="card pad ia-briefing" data-gerador="${qual}" novalidate>
+      <header class="cab"><h1 data-gerador-titulo>${esc(configTipo ? configTipo.titulo : G.titulo)}</h1><p data-gerador-sub>${esc(configTipo ? configTipo.sub : G.sub)}</p>${qual === 'pagina' ? bibliotecaFormatosHTML(tipoSalvo) : ''}${qual === 'pagina' && C.admin() ? `<p class="fraco" data-clone-link${tipoSalvo === 'landing-page' ? '' : ' hidden'}>Já tem um site pronto? <a href="#/ia/clonar-site">Clone ele aqui</a>.</p>` : ''}</header>
+      <form class="card pad ia-briefing" data-gerador="${qual}"${tipoSalvo ? ` data-tipo-formato="${tipoSalvo}"` : ''} novalidate>
         <div class="ia-campos">${G.campos.map(campo).join('')}</div>
         ${qual === 'pagina' ? '<aside class="ia-midia-dica" data-estilo-dica hidden></aside>' : ''}
-        ${G.midia ? midiaHTML(qual, salvo.estilo || 'apple') : ''}
-        <div class="acoes"><button class="btn acao" type="submit">${ic('sparkles')}${esc(G.botao)}</button></div>
+        ${G.midia ? midiaHTML(qual, qual === 'pagina' ? estiloAntigoLP(salvo.estilo) : salvo.estilo || 'apple') : ''}
+        <div class="acoes"><button class="btn acao" type="submit">${ic('sparkles')}<span data-gerador-botao>${esc(configTipo ? configTipo.botao : G.botao)}</span></button></div>
       </form>
       <div class="ia-resultado" aria-live="polite">${ultimo ? resultado(qual, ultimo) : ''}</div>
       ${qual === 'carrossel' ? '<div class="ia-manha" data-manha></div>' : ''}`,
@@ -826,6 +867,50 @@ function montarGerador(el, qual) {
   const form = el.querySelector('[data-gerador]');
   const saida = el.querySelector('.ia-resultado');
   if (qual === 'pagina') atualizarDicaMidiaLP(form, form.elements.estilo?.value);
+  // Abas da biblioteca por tipo: trocam formato, briefing e textos da tela
+  // sem perder o que já foi digitado nos campos.
+  if (qual === 'pagina') {
+    el.addEventListener('click', (e) => {
+      const aba = e.target.closest('[data-tipo-formato]');
+      if (!aba || aba.dataset.tipoFormato === form.dataset.tipoFormato) return;
+      const tipo = aba.dataset.tipoFormato;
+      const config = FORMATOS_POR_TIPO[tipo];
+      form.dataset.tipoFormato = tipo;
+      el.querySelectorAll('[data-tipo-formato]').forEach((b) => {
+        const ativo = b.dataset.tipoFormato === tipo;
+        b.classList.toggle('ativo', ativo);
+        b.setAttribute('aria-pressed', String(ativo));
+      });
+      const titulo = el.querySelector('[data-gerador-titulo]');
+      if (titulo) titulo.textContent = config.titulo;
+      const sub = el.querySelector('[data-gerador-sub]');
+      if (sub) sub.textContent = config.sub;
+      const clone = el.querySelector('[data-clone-link]');
+      if (clone) clone.hidden = tipo !== 'landing-page';
+      const botao = form.querySelector('[data-gerador-botao]');
+      if (botao) botao.textContent = config.botao;
+      const briefing = form.elements.briefing;
+      briefing.maxLength = config.maxBriefing;
+      briefing.placeholder = `${config.rotuloBriefing} · ${config.exemploBriefing}`;
+      const rotulo = form.querySelector('[data-briefing-rotulo]');
+      if (rotulo) rotulo.textContent = config.rotuloBriefing;
+      const select = form.elements.estilo;
+      const rotuloEstilo = form.querySelector('label[for="b-estilo"]');
+      if (rotuloEstilo) rotuloEstilo.textContent = config.rotuloEstilo;
+      select.innerHTML = config.grupos.map((g) => `${g.nome ? `<optgroup label="${esc(g.nome)}">` : ''}${g.opcoes.map(([val, rot]) => {
+        const bloqueado = ESTILOS_PRO_LP.has(val) && !C.pro();
+        return `<option value="${esc(val)}"${val === config.padrao ? ' selected' : ''}${bloqueado ? ' disabled' : ''}>${esc(rot)}</option>`;
+      }).join('')}${g.nome ? '</optgroup>' : ''}`).join('');
+      const lembrado = (form.dataset.estilosPorTipo ? JSON.parse(form.dataset.estilosPorTipo) : {})[tipo];
+      const estiloTipo = config.grupos.some((g) => g.opcoes.some(([val]) => val === lembrado)) ? lembrado : config.padrao;
+      select.value = estiloTipo;
+      const ajuda = form.querySelector('[data-estilo-ajuda]');
+      if (ajuda) ajuda.textContent = ESTILOS_LP_UI[estiloTipo] || '';
+      atualizarDicaMidiaLP(form, estiloTipo);
+      const midiaBloco = form.querySelector('[data-midia-bloco]');
+      if (midiaBloco) midiaBloco.outerHTML = midiaHTML(qual, estiloTipo);
+    });
+  }
   let atual = C.lembrado(`${G.chave}-resultado`);
   if (atual) ligarResultado(saida, qual, atual);
   form.addEventListener('input', (e) => {
@@ -836,6 +921,11 @@ function montarGerador(el, qual) {
   });
   form.addEventListener('change', (e) => {
     if (e.target.name === 'estilo') {
+      if (qual === 'pagina') {
+        const mapa = form.dataset.estilosPorTipo ? JSON.parse(form.dataset.estilosPorTipo) : {};
+        mapa[form.dataset.tipoFormato || 'landing-page'] = e.target.value;
+        form.dataset.estilosPorTipo = JSON.stringify(mapa);
+      }
       const ajuda = form.querySelector('[data-estilo-ajuda]');
       if (ajuda) ajuda.textContent = ESTILOS_LP_UI[e.target.value] || '';
       atualizarDicaMidiaLP(form, e.target.value);
@@ -877,6 +967,14 @@ function montarGerador(el, qual) {
       form.elements.estilo.focus();
       return;
     }
+    if (qual === 'pagina') {
+      const config = FORMATOS_POR_TIPO[form.dataset.tipoFormato || 'landing-page'];
+      if (briefing.briefing.length > config.maxBriefing) {
+        form.elements.briefing.focus();
+        toast(`O briefing deste formato aceita até ${config.maxBriefing} caracteres. Corte um pouco para nada se perder.`, 'info');
+        return;
+      }
+    }
     const falta = G.campos.find((f) => f.tipo !== 'paleta' && f.tipo !== 'numero' && !f.opcional && briefing[f.id].length < 2);
     if (falta) {
       form.elements[falta.id].focus(); toast(`Preencha "${esc(falta.rotulo)}".`, 'info'); return;
@@ -891,6 +989,7 @@ function montarGerador(el, qual) {
           && [mAviso.parallax.fundo, mAviso.parallax.meio, mAviso.parallax.frente].filter(Boolean).length % 3 !== 0);
       if (parcial) toast('Mídia do efeito incompleta: a página gera mesmo assim, com o efeito nascendo da sua foto. Complete o conjunto para o efeito cheio.', 'info');
     }
+    if (qual === 'pagina') briefing.tipo_formato = form.dataset.tipoFormato || tipoDoEstiloUI(briefing.estilo);
     C.lembrar(`${G.chave}-briefing`, briefing);
     const m = midia();
     briefing.fotos_usuario = m.imagens || [];
@@ -924,11 +1023,12 @@ function montarGerador(el, qual) {
     // não dá para o servidor avisar pela mesma chamada). Os outros geradores
     // continuam com o texto fixo de antes. Sem a tabela aplicada, ou sem
     // randomUUID, a consulta falha em silêncio e fica o texto fixo.
+    const esperando = qual === 'pagina' ? (FORMATOS_POR_TIPO[form.dataset.tipoFormato]?.esperando || G.esperando) : G.esperando;
     const mostraProgresso = qual === 'pagina' && typeof crypto?.randomUUID === 'function';
     const progressoId = mostraProgresso ? crypto.randomUUID() : null;
     saida.innerHTML = mostraProgresso
-      ? `<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b data-progresso-etapa>${esc(G.esperando)}</b></p><p class="fraco" data-progresso-passo>Começando…</p><p class="fraco">${esc(G.leva || 'Leva de 15 a 60 segundos.')} Não feche esta tela.</p></div>`
-      : `<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b>${esc(G.esperando)}</b></p><p class="fraco">${esc(G.leva || 'Leva de 15 a 60 segundos.')} Não feche esta tela.</p></div>`;
+      ? `<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b data-progresso-etapa>${esc(esperando)}</b></p><p class="fraco" data-progresso-passo>Começando…</p><p class="fraco">${esc(G.leva || 'Leva de 15 a 60 segundos.')} Não feche esta tela.</p></div>`
+      : `<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b>${esc(esperando)}</b></p><p class="fraco">${esc(G.leva || 'Leva de 15 a 60 segundos.')} Não feche esta tela.</p></div>`;
     const core = esfera(saida.querySelector('.ia-esfera')); core.estado('pensando');
     saida.scrollIntoView({ block: 'start', behavior: 'smooth' });
     let vigiaProgresso = null;
@@ -987,10 +1087,11 @@ const PASSOS_GITHUB = [
   'Vá em <b>Settings › Pages</b>, escolha <b>Branch: main</b> e a pasta <b>/ (root)</b>, e clique em <b>Save</b>.',
   'Em 1 ou 2 minutos o link aparece no topo da mesma tela: <code>seu-usuario.github.io/nome-do-repositorio</code>.',
 ];
+const ROTULO_ENTREGA = { 'landing-page': 'Página pronta', cardapio: 'Cardápio pronto', 'perfil-pessoal': 'Perfil pronto' };
 function resultadoLP(r) {
   const temZap = String(r.html || '').includes('wa.me');
   return `${r.clone ? '' : noticiaEntregaLP(r)}<section class="card pad ia-lp">
-      <div class="ia-lp-cab"><div><span class="rotulo">${r.clone ? 'Site clonado' : 'Página pronta'}</span><h2>${esc(r.titulo)}</h2>
+      <div class="ia-lp-cab"><div><span class="rotulo">${r.clone ? 'Site clonado' : (ROTULO_ENTREGA[r.tipo_formato] || 'Página pronta')}</span><h2>${esc(r.titulo)}</h2>
         <p class="fraco">${esc(r.estilo || 'Estilo personalizado')} · ${midia().imagens?.length ? 'Suas fotos' : `${r.imagens?.length || 0} fotos escolhidas pela IA`}${r.clone ? '' : (temZap ? ' · botão de WhatsApp ligado ao seu número' : '')}</p></div>
         <div class="acoes"><button class="btn acao" data-baixar="zip">${ic('download')}Baixar ZIP</button><button class="btn" data-baixar="html">${ic('file-text')}Baixar HTML</button></div></div>
       <div class="ia-previa-abas" role="group" aria-label="Tamanho da prévia"><button class="btn pequeno" aria-pressed="true" data-previa="celular">Celular</button><button class="btn pequeno" aria-pressed="false" data-previa="computador">Computador</button></div>
@@ -1016,10 +1117,16 @@ function noticiaEntregaLP(r) {
   const temContato = /wa\.me|instagram\.com/.test(String(r.html || ''));
   const detalhes = ['seus textos', ...(temFotos ? ['as fotos'] : []), ...(temContato ? ['o botão de contato ligado'] : [])];
   const lista = detalhes.length > 1 ? `${detalhes.slice(0, -1).join(', ')} e ${detalhes[detalhes.length - 1]}` : detalhes[0];
+  const nomeEntrega = { cardapio: 'seu cardápio está pronto', 'perfil-pessoal': 'seu perfil de expert está pronto' }[r.tipo_formato] || 'sua página de vendas está pronta';
+  const abertura = r.tipo_formato === 'cardapio'
+    ? `A partir de hoje, quem chegar até você encontra o cardápio completo${temContato ? ' e pede direto no WhatsApp' : ''}`
+    : r.tipo_formato === 'perfil-pessoal'
+      ? 'A partir de hoje, quem chegar até você encontra seu perfil completo, com seu método e o caminho para chamar'
+      : 'A partir de hoje, quem chegar até você encontra uma página completa';
   return `<article class="card pad ia-noticia">
       <p class="ia-noticia-eyebrow">Notícia · ${esc(hoje)}</p>
-      <h2>Parabéns, ${esc(r.titulo)}: sua página de vendas está pronta</h2>
-      <p class="ia-noticia-lead">A partir de hoje, quem chegar até você encontra uma página completa — com ${lista}. É só baixar, publicar e compartilhar o link.</p>
+      <h2>Parabéns, ${esc(r.titulo)}: ${nomeEntrega}</h2>
+      <p class="ia-noticia-lead">${abertura} — com ${lista}. É só baixar, publicar e compartilhar o link.</p>
     </article>`;
 }
 
