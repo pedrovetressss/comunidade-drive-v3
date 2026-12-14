@@ -404,3 +404,53 @@
   .pp-arte-premio { position: static; grid-column: 1; grid-row: 1 / span 5; width: 44px; height: 44px; border-radius: 10px; }
   .passe-premio.com-arte-premio b, .passe-premio.com-arte-premio small { padding-right: 0; }
 }
+
+/* Card do Em alta no mobile pelo mapa (14/12, depois da cobrança do Pedro):
+   hierarquia única, um caminho de leitura. Capa de verdade no topo (assunto
+   visível, sem faixa vazia), uma linha de meta, um título, um subtítulo,
+   recompensa final numa linha só, progresso com a legenda colada nos
+   segmentos e o botão fechando. Saem da tela mobile: mês, período e
+   contagem (fica "Faltam poucos dias", regra que ele aprovou na LP), o
+   parágrafo do método e o "Abre no Pro" solto — o Pro já está no rótulo e
+   no bloco abaixo. Desktop intocado; dados, período e resgate iguais. */
+.passe-faltam-curto { display: none; }
+@media (max-width: 720px) {
+  .passe-fundo { height: 168px; }
+  .passe-fundo img { object-position: 74% 32%; }
+  .passe-hero::before { height: 168px;
+    background: linear-gradient(0deg, #160338 0%, rgba(22,3,56,.12) 38%, transparent 70%); }
+  .passe-corpo { padding: 182px 20px 20px; }
+  .passe-topo { flex-direction: row; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .passe-mes, .passe-periodo, .passe-faltam { display: none; }
+  .passe-faltam-curto { display: inline; }
+  .passe-tempo { font-size: .84rem; font-weight: 600; color: rgba(255,255,255,.72); }
+  .passe-tempo::before { content: '·'; margin-right: 8px; color: rgba(255,255,255,.4); }
+  .passe-metodo { margin-top: 16px; padding-top: 16px; align-items: center; }
+  .passe-metodo small, .passe-metodo .pp-tranca { display: none; }
+  .passe-metodo b { font-size: 1rem; }
+  .passe-progresso { margin-top: 16px; }
+  .passe-corpo .acoes { margin-top: 16px; }
+}
+
+/* Ajustes da checagem independente olhando o print como usuário: a
+   repetição título/subtítulo/segundo título era a reclamação central e
+   continuava viva. No mobile o subtítulo sai (a lista de fases abaixo já
+   diz o que se aprende), a recompensa final vira uma frase só sem
+   miniatura repetida nem negrito de título, a capa amplia para o assunto
+   preencher o quadro sem vazio à esquerda e o prazo volta a ser o real. */
+@media (max-width: 720px) {
+  .passe-fundo { overflow: hidden; }
+  .passe-fundo img { transform: scale(1.5) translateX(-13%); transform-origin: 78% 38%; }
+  .passe-corpo > p { display: none; }
+  .passe-mes, .passe-periodo, .passe-faltam-curto { display: none; }
+  .passe-faltam { display: inline; }
+  .passe-topo { gap: 0; }
+  .passe-tempo::before { margin: 0 7px; }
+  .passe-metodo { grid-template-columns: minmax(0,1fr); }
+  .passe-metodo-arte { display: none; }
+  .passe-metodo-txt { display: block; }
+  .passe-metodo-rot { display: inline; }
+  .passe-metodo-rot::after { content: ' — '; }
+  .passe-metodo b { display: inline; font-size: .94rem; font-weight: 600; line-height: 1.45; }
+  .passe-progresso small { display: none; }
+}

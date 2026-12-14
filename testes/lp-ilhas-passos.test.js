@@ -125,7 +125,11 @@ describe('LP Season, projetos e espera', () => {
     expect(landing).toContain('Recompensa final');
     expect(temporada).toContain('Recompensa final · Pro');
     expect(temporada).toContain('Próximo marco');
-    expect(temporada).toContain('Trilha de recompensas');
+    // Card do Em alta pelo mapa: sem chamar de trilha também no app, meta
+    // numa linha só no mobile e recompensa final sem parágrafo competindo.
+    expect(temporada).not.toContain('Trilha de recompensas');
+    expect(temporada).toContain('<h3>Recompensas</h3>');
+    expect(temporada).toContain('passe-faltam');
     // Ilhas menores que as de antes (230/168), traço curvado mantido.
     expect(css).toContain('width: 188px; height: 188px');
     expect(css).toContain('width: 128px; height: 128px');
