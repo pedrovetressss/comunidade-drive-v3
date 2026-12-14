@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612110733';
-import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612110733';
-import { sb } from './supabase.js?v=202612110733';
-import * as D from './dados.js?v=202612110733';
+import { MARCA } from './marca.js?v=202612140502';
+import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612140502';
+import { sb } from './supabase.js?v=202612140502';
+import * as D from './dados.js?v=202612140502';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -107,16 +107,11 @@ async function montar() {
 // sessão anônima na hora de gerar, com a cota do grátis (1/dia por tipo). Nada de mídia enviada aqui.
 let PLANOS = null;
 let ULTIMO_HTML = null;
-// Estilos de página grátis, com os nomes do servidor (drive-on): os 3 Pro (follow-mouse, parallax, xray) ficam fora.
+// Formato de página grátis: Minimalista Premium (Apple). Os formatos Pro
+// (Lanterna de Raio-X, Follow the Mouse e Paisagem em Camadas) vivem no
+// app, para quem é Pro — aqui fora só entra o grátis.
 const ESTILOS_LP = [
-  ['apple', 'Minimalista Premium · Apple'], ['resend', 'Dark Premium · Resend'], ['netlify', 'SaaS Moderno · Netlify'],
-  ['anthropic', 'Editorial Elegante · Anthropic'], ['openai', 'Editorial Preto e Branco · OpenAI'], ['lovable', 'Startup Criativa · Lovable'],
-  ['supabase', 'Tech Minimalista · Supabase'], ['mastercard', 'Corporativo Premium · Mastercard'], ['shopify', 'E-commerce Premium · Shopify'],
-  ['airbnb', 'Marketplace Moderno · Airbnb'], ['gemini', 'App de IA · Gemini'], ['agent-wave', 'IA Futurista · Agent Wave'],
-  ['facet-glass', 'Vidro 3D Premium · Facet Glass'], ['playstation', 'Lançamento Gamer · PlayStation'], ['vasari', 'Portfólio Retrô VHS · Vasari'],
-  ['matrix', 'Efeito Matrix · Glyph Landing'], ['cinematic-3d', 'Experiência 3D · Cinematic Website'], ['tunnel', 'Galeria em Túnel 3D · Codrops'],
-  ['axon', 'Logo em Partículas · AXON'], ['moss-island', 'Objeto 3D Flutuante · Moss Island'], ['mashhad', 'Produto 3D ao Rolar · Mashhad'],
-  ['scroll-transition', 'Transição ao Rolar · Codrops'], ['scroll-film', 'Vídeo ao Rolar · Scroll Film Studio'], ['laptop-zoom', 'Zoom no Notebook · Laptop Portfolio'],
+  ['apple', 'Minimalista Premium · Apple · grátis'],
 ];
 const GER = {
   pagina: { acao: 'lp', nome: 'página', titulo: 'Monte sua página de vendas',
@@ -144,7 +139,7 @@ function formGerador(tipo) {
   const G = GER[tipo];
   const campos = tipo === 'pagina' ? `
       ${campoArea('briefing', 'Briefing da página', 'Ex.: [negócio e cidade]. Vendo [oferta e preço] para [público]. Meu diferencial é [fato real]. Quero destacar [benefício] e levar a pessoa a [ação]. Prova real, se houver: [dado].', 1200)}
-      ${campoSelect('estilo', 'Estilo visual da página', ESTILOS_LP, 'apple')}
+      ${campoSelect('estilo', 'Formato da página', ESTILOS_LP, 'apple')}
       ${campoSelect('tom', 'Tom dos textos', [['Direto e simples', 'Direto e simples'], ['Profissional e confiante', 'Profissional e confiante'], ['Acolhedor', 'Acolhedor'], ['Sofisticado e calmo', 'Sofisticado e calmo'], ['Urgente e direto', 'Urgente e direto'], ['Calmo e explicativo', 'Calmo e explicativo']], 'Direto e simples')}
       ${campoTexto('whatsapp', 'WhatsApp', 'Número com DDD', 30, 'tel')}
       ${campoTexto('instagram', 'Instagram', '@seuperfil ou instagram.com/seuperfil', 120)}`
@@ -223,10 +218,20 @@ const acoesConta = (baixar) => `<div class="acoes lp-resultado-acoes">${baixar |
   <a class="btn" href="app/#/cadastro">Criar conta grátis para guardar</a></div>`;
 function resultadoLP(r) {
   ULTIMO_HTML = htmlComFotosLP(r);
-  return `<section class="card pad lp-resultado">
+  const hoje = new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const temFotos = Boolean(r.imagens?.length);
+  const temContato = /wa\.me|instagram\.com/.test(String(r.html || ''));
+  const detalhes = ['seus textos', ...(temFotos ? ['as fotos'] : []), ...(temContato ? ['o botão de contato ligado'] : [])];
+  const lista = detalhes.length > 1 ? `${detalhes.slice(0, -1).join(', ')} e ${detalhes[detalhes.length - 1]}` : detalhes[0];
+  return `<article class="card pad lp-noticia">
+    <p class="lp-noticia-eyebrow">Notícia · ${esc(hoje)}</p>
+    <h3>Parabéns, ${esc(r.titulo)}: sua página de vendas está pronta</h3>
+    <p class="fraco">A partir de hoje, quem chegar até você encontra uma página completa — com ${lista}. É só baixar, publicar e compartilhar o link.</p>
+  </article><section class="card pad lp-resultado">
     ${cabResultado('Página pronta', r.titulo, `${esc(r.estilo || 'Estilo personalizado')} · ${r.imagens?.length || 0} fotos escolhidas pela IA`)}
     ${fone('<iframe title="Prévia da página gerada" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>')}
     ${String(r.html || '').includes('[preencha') ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> você não contou nas respostas: troque por um dado real antes de publicar.</p>' : ''}
+    ${r.avisoMidia ? `<p class="fraco">${esc(r.avisoMidia)}</p>` : ''}
     ${acoesConta(`<button class="btn acao" type="button" data-baixar-html>${ic('download')}Baixar HTML</button>`)}
     ${ofertaProHTML()}</section>`;
 }
@@ -312,7 +317,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612110733');
+          const MO = await import('./motion.js?v=202612140502');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch { /* sem a prévia animada, o cartão e a oferta continuam */ }

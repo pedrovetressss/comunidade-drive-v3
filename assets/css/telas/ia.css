@@ -160,3 +160,13 @@
 @media (max-width: 520px) {
   .ia-paleta-mapa { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Biblioteca por tipo de formato + entrega em notícia estilo Apple */
+.ia-tipos-formato { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ia-tipo-formato { padding: 8px 14px; border: 1px solid var(--borda-forte); border-radius: 999px; color: var(--texto-2); font-size: 14px; }
+.ia-tipo-formato.ativo { background: var(--ativo-fundo); border-color: var(--destaque); color: var(--texto); font-weight: 600; }
+.ia-tipo-formato small { opacity: .75; }
+.ia-noticia { display: grid; gap: 10px; text-align: center; padding-block: 36px; }
+.ia-noticia-eyebrow { color: var(--texto-2); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.ia-noticia h2 { font-size: clamp(28px, 5vw, 44px); line-height: 1.12; letter-spacing: -.02em; max-width: 22ch; margin-inline: auto; }
+.ia-noticia-lead { color: var(--texto-2); font-size: 17px; line-height: 1.55; max-width: 58ch; margin-inline: auto; }

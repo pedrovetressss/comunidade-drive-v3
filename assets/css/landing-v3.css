@@ -213,3 +213,9 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp-oferta { grid-template-columns: 1fr; }
   .lp-fone-tela iframe { height: 620px; }
 }
+
+/* Entrega em notícia estilo Apple (gerador de página da landing) */
+.lp-noticia { display: grid; gap: 10px; text-align: center; padding-block: 36px; margin-bottom: 16px; }
+.lp-noticia-eyebrow { opacity: .7; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.lp-noticia h3 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.12; letter-spacing: -.02em; max-width: 24ch; margin-inline: auto; }
+.lp-noticia .fraco { max-width: 58ch; margin-inline: auto; }
