@@ -1,8 +1,8 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, $$, cssDaTela } from '../ui.js?v=202612140947';
-import * as D from '../dados.js?v=202612140947';
-import * as F from './forbia.js?v=202612140947';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612140947';
+import { esc, ic, img, v640, $$, cssDaTela } from '../ui.js?v=202612140948';
+import * as D from '../dados.js?v=202612140948';
+import * as F from './forbia.js?v=202612140948';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612140948';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
@@ -18,7 +18,7 @@ export async function lista() {
   const modelos = [...r.modelos].sort((a, b) => a.ordem - b.ordem);
   return {
     titulo: r.titulo,
-    html: `<header class="card largo" style="margin-bottom:24px"><div class="midia">${img(r.capa.src, r.capa.src_640, 'Negócios com IA', { eager: true })}</div>
+    html: `<header class="card largo explicacao"><div class="midia">${img(r.capa.src, r.capa.src_640, 'Negócios com IA', { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(r.titulo)}</h1><p class="subtitulo">${esc(r.intro)}</p></div></header>
       <div class="filtros" role="group" aria-label="Filtrar por tipo">${r.filtros.map((f, k) =>
         `<button type="button" class="filtro" data-filtro="${f.id}" aria-pressed="${k === 0}" ${contar(f.id) ? '' : 'disabled'}>${esc(f.nome)} <span class="fraco">${contar(f.id)}</span></button>`).join('')}</div>

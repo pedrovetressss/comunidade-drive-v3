@@ -221,6 +221,13 @@ hr { border: 0; border-top: 1px solid var(--borda); margin: 32px 0; }
 .largo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; overflow: hidden; }
 .largo .midia { border-radius: 0; height: 100%; aspect-ratio: auto; min-height: 260px; }
 .largo-corpo { padding: 28px; display: grid; gap: 12px; align-content: center; }
+/* Card de explicação das seções de Negócios: compacto, para a lista começar logo abaixo do topo */
+.largo.explicacao { grid-template-columns: minmax(260px, 300px) minmax(0, 1fr); margin-bottom: 24px; }
+.largo.explicacao .midia { min-height: 0; aspect-ratio: 16 / 9; }
+.largo.explicacao .midia > img { object-position: 50% 50%; }
+.largo.explicacao .largo-corpo { padding: 24px 28px; gap: 8px; }
+.largo.explicacao h1 { font-size: clamp(1.75rem, 1.35rem + 1vw, 2.25rem); }
+.largo.explicacao .subtitulo { max-width: 58ch; }
 .rotulo { font-size: .8125rem; font-weight: 700; color: var(--texto-3); }
 /* ---------- Barra de progresso ---------- */
 .barra { height: 8px; border-radius: 99px; background: var(--apagado); overflow: hidden; }
@@ -588,6 +595,11 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .largo { grid-template-columns: minmax(0, 1fr); }
   .largo .midia { aspect-ratio: 16 / 9; min-height: 0; }
   .largo-corpo { padding: 20px; }
+  .largo.explicacao { grid-template-columns: 132px minmax(0, 1fr); margin-bottom: 20px; }
+  .largo.explicacao .midia { aspect-ratio: auto; height: 100%; }
+  .largo.explicacao .largo-corpo { padding: 18px; gap: 6px; }
+  .largo.explicacao h1 { font-size: 1.5rem; line-height: 1.08; }
+  .largo.explicacao .subtitulo { font-size: .9375rem; line-height: 1.45; }
   .demo { grid-template-columns: minmax(0, 1fr); }
   .escada { grid-template-columns: repeat(5, minmax(200px, 1fr)); overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
   .escada .degrau { scroll-snap-align: start; }
@@ -599,6 +611,9 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 }
 @media (max-width: 520px) {
   .card.pad, .insight, .plano { padding: 18px; }
+  .largo.explicacao { grid-template-columns: 112px minmax(0, 1fr); }
+  .largo.explicacao .largo-corpo { padding: 16px; }
+  .largo.explicacao h1 { font-size: 1.375rem; }
 }
 /* ---------- Impressão (PDF de guia, missão, projeto e certificado) ---------- */
 @media print {
