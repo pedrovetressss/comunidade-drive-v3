@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612141439';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612141439';
-import { sb } from './supabase.js?v=202612141439';
-import * as D from './dados.js?v=202612141439';
+import { MARCA } from './marca.js?v=202612141511';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612141511';
+import { sb } from './supabase.js?v=202612141511';
+import * as D from './dados.js?v=202612141511';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -78,27 +78,29 @@ const SECOES = {
     const iconePremio = { ia: 'sparkles', pro: 'zap', bau: 'gift' };
     // Traço curvado do app (jornada.css: .trilha), em duas versões porque o
     // caminho muda de direção: deitado no desktop, em pé no celular.
+    // Nomes aprovados pelo Pedro: uma palavra forte por ilha, ligada à
+    // jornada real e à recompensa, sem clima gamer e sem etiqueta de Pro
+    // tentando vender na seção. Só apresentação da LP; dado do app igual.
+    const nomesIlhas = ['Começar', 'Evoluir', 'Conquistar'];
     const traco = `<svg class="lp-traco larga" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M90 92 C 300 210, 410 26, 500 116 S 720 214, 910 92"/></svg>
       <svg class="lp-traco estreita" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true"><path d="M96 84 C 250 170, 110 300, 252 392 S 130 540, 96 596"/></svg>`;
     $('#lp-jornadas').innerHTML = `<article class="lp-season">
       <header class="lp-season-cab">
         <p class="lp-season-selos"><span class="lp-season-selo">${ic('trophy', 'p')}Season ${season.n} · ${esc(mes)}</span>
         <span class="lp-season-tempo">${esc(periodo)} · ${dias === 1 ? 'último dia' : `faltam ${dias} dias`}</span></p>
-        <h3>${esc(season.titulo)}</h3>
-        <p class="lp-season-sub">${esc(j.subtitulo)}</p>
       </header>
       <div class="lp-caminho">${traco}
       <ol class="lp-season-trilha">${j.ilhas.map((i, k) => `<li class="${k % 2 ? 'baixa' : 'alta'}"><a class="lp-ilha${k === 0 ? ' acesa' : ''}${i.pro ? ' pro' : ''}" href="app/#/cadastro"${dest(`#/jornada/${j.id}/${i.inicio}`)}>
         <span class="lp-ilha-arte">${img(i.capa, v640(i.capa), '')}</span>
-        <span class="lp-ilha-txt"><small>Ilha ${k + 1} · ${i.pro ? 'Pro' : 'grátis'}</small><b>${esc(i.titulo)}</b></span></a></li>`).join('')}</ol></div>
-      <div class="lp-season-trilha-premios"><h4>Trilha de prêmios</h4>
+        <span class="lp-ilha-txt"><small>Ilha ${k + 1}</small><b>${esc(nomesIlhas[k] || i.titulo)}</b></span></a></li>`).join('')}</ol></div>
+      <div class="lp-season-premios-bloco"><h4>Prêmios</h4>
       <ol class="lp-season-premios">${season.premios.map((x) => `<li>
         <span class="lp-premio-marco">${ic(iconePremio[x.id] || 'gift', 'p')}${esc(marco[x.id] ? marco[x.id](x) : '')}</span>
         <b>${esc(x.titulo)}</b><small>${esc(x.texto)}</small></li>`).join('')}</ol></div>
       <div class="lp-season-pe">
         <a class="lp-season-metodo" href="app/#/cadastro"${dest('#/temporada/metodo')}>
           ${img('assets/midia/temporada/metodo.webp', 'assets/midia/temporada/metodo-640.webp', '')}
-          <span><small>${ic('lock-open', 'p')}Prêmio final · Pro</small><b>${esc(season.metodo.titulo)}</b><span>${esc(season.metodo.linha)}</span></span>${ic('arrow-right', 'p')}</a>
+          <span><small>${ic('lock-open', 'p')}Prêmio final</small><b>${esc(season.metodo.titulo)}</b><span>${esc(season.metodo.linha)}</span></span>${ic('arrow-right', 'p')}</a>
         <a class="btn acao lp-pilula grande" href="app/#/cadastro"${dest(`#/jornada/${j.id}/1`)}>Começar</a>
       </div>
     </article>${lista}`;
@@ -111,7 +113,7 @@ const SECOES = {
     // Depois é instalar com um prompt e usar ou vender. Sem selo solto.
     const escolhas = resumo.projetos.map((x) => `<a class="lp-escolha" href="app/#/cadastro"${dest(`#/projetos/${x.slug}`)}>
         <span class="lp-escolha-midia">${img(x.capa, x.capa_640, '')}</span>
-        <span class="lp-escolha-txt"><b>${esc(x.titulo)}</b><small>${esc(x.linha)}</small></span>${ic('arrow-right', 'p')}</a>`).join('');
+        <span class="lp-escolha-txt"><b>${esc(x.titulo)}</b></span>${ic('arrow-right', 'p')}</a>`).join('');
     // Seções leves (pedido do Pedro, 14/12): o passo 1 não repete o título
     // numa linha embaixo — os projetos logo abaixo já dizem a escolha.
     const passos = [
@@ -466,7 +468,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612141439');
+          const MO = await import('./motion.js?v=202612141511');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
