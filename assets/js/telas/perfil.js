@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612141330';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612141330';
-import * as C from '../conta.js?v=202612141330';
-import * as D from '../dados.js?v=202612141330';
-import { render } from '../app.js?v=202612141330';
-import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612141330';
+import { MARCA } from '../marca.js?v=202612141340';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612141340';
+import * as C from '../conta.js?v=202612141340';
+import * as D from '../dados.js?v=202612141340';
+import { render } from '../app.js?v=202612141340';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612141340';
 import './planos.js'; // botão do pacote de prompts
 await cssDaTela(import.meta.url);
 
@@ -43,9 +43,9 @@ export async function perfil() {
         ${C.pro() ? `<p>${C.admin() ? 'Administrador: tudo liberado.' : `<span class="selo-pro">PRO</span> Seu Pro está ligado.`}</p>
           <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de nível</a></div>`
         : `<p>Free · a ilha 1 de cada jornada sem limite; conteúdos gratuitos e projetos não Pro sem limite diário.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
-      <section class="secao card pad" style="display:grid;gap:10px"><h2>Seu plano de estudo</h2>
-        <p class="mudo">${p.onboarding_ok ? 'Você já respondeu as 5 perguntas. Refaça se o seu objetivo mudou.' : 'Responda as 5 perguntas para ter o seu plano.'}</p>
-        <div class="acoes"><a class="btn" href="#/quiz${p.onboarding_ok ? '/refazer' : ''}">${ic('repeat')}${p.onboarding_ok ? 'Refazer as 5 perguntas' : 'Responder as 5 perguntas'}</a></div></section>
+      ${p.onboarding_ok ? '' : `<section class="secao card pad" style="display:grid;gap:10px"><h2>Seu plano de estudo</h2>
+        <p class="mudo">Responda as 5 perguntas para ter o seu plano.</p>
+        <div class="acoes"><a class="btn" href="#/quiz">${ic('repeat')}Responder as 5 perguntas</a></div></section>`}
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Ajuda</h2>
         <div class="acoes"><a class="btn fantasma" href="${MARCA.whatsapp}" target="_blank" rel="noopener">${ic('message-circle')}Suporte no WhatsApp</a></div></section>
       <section class="secao"><button class="btn fantasma" id="sair">${ic('log-out')}Sair da conta</button></section>`,
@@ -84,10 +84,9 @@ export async function perfil() {
 }
 
 // Aba "Você": organização aprovada pelo Pedro (14/12) — perfil, plano, progresso (Seu nível),
-// conquistas, certificados e configurações, nessa hierarquia. Só reorganiza cards e destaque:
-// cada texto é o atual, palavra por palavra, e nenhum destino some (Salvos fica no bloco do
-// nível; Criadores, Segurança, Tema, plano de estudo, Como funciona, Ajuda, Créditos e Sair
-// ficam na lista final).
+// conquistas, certificados e configurações, nessa hierarquia, com cards compactos e menos opções.
+// Créditos saiu da lista e mora no rodapé do app (a rota #/creditos continua); o plano de estudo
+// só aparece para quem ainda não respondeu as 5 perguntas. Nenhum outro destino some.
 export async function voce() {
   const L = await linhaNivel();
   const p = C.E.perfil || {};
@@ -110,7 +109,7 @@ export async function voce() {
         <section class="card pad voce-card voce-progresso">
           <a class="voce-bloco-link" href="#/nivel"><span class="voce-txt"><b>Seu nível</b><small>Os 5 títulos, suas medalhas e o certificado</small></span>${ic('chevron-right')}</a>
           ${nivelVisualHTML(L, { tamanho: 'm' })}
-          ${linha('#/salvos', 'bookmark', 'Salvos', 'O que você guardar com o marcador no canto dos cards aparece aqui.')}
+          ${linha('#/salvos', 'bookmark', 'Salvos', 'O que você guardou nos cards')}
         </section>
         <div class="voce-dupla">
           <a class="card pad voce-card voce-mini" href="#/conquistas">${ic('trophy', 'g')}<span class="voce-txt"><b>Conquistas</b><small>Medalhas e dias seguidos</small></span></a>
@@ -120,12 +119,11 @@ export async function voce() {
         </div>
         <section class="card voce-config" aria-label="Perfil">
           ${linha('#/criadores', 'lock', 'Criadores', 'Em breve')}
-          ${linha('#/perfil', 'key-round', 'Segurança', 'Troque a senha quando quiser. A nova vale no próximo login.')}
+          ${linha('#/perfil', 'key-round', 'Segurança', 'Trocar a senha')}
           <div class="voce-linha voce-tema">${ic('palette')}<span><b>Tema</b><small>Fica salvo neste navegador.</small></span>${temasHTML()}</div>
-          ${linha(`#/quiz${p.onboarding_ok ? '/refazer' : ''}`, 'repeat', 'Seu plano de estudo', p.onboarding_ok ? 'Você já respondeu as 5 perguntas. Refaça se o seu objetivo mudou.' : 'Responda as 5 perguntas para ter o seu plano.')}
+          ${p.onboarding_ok ? '' : linha('#/quiz', 'repeat', 'Seu plano de estudo', 'Responda as 5 perguntas para ter o seu plano.')}
           ${linha('#/como-funciona', 'circle-help', 'Como funciona', '')}
           ${linha(MARCA.whatsapp, 'message-circle', 'Ajuda', 'Suporte no WhatsApp', 'target="_blank" rel="noopener"')}
-          ${linha('#/creditos', 'info', 'Créditos', '')}
           <button class="voce-linha voce-sair" id="sair">${ic('log-out')}<span><b>Sair da conta</b></span></button>
         </section>
       </div>`,
