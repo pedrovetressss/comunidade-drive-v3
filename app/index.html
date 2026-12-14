@@ -31,16 +31,17 @@
   <link rel="modulepreload" href="../assets/js/telas/entrada.js?v=202612141720">
 </head>
 <body>
-  <div class="carregando" role="status" style="justify-content:center"><span class="giro"></span>Carregando</div>
+  <div class="carregando" id="drive-carregando-abertura" role="status" style="justify-content:center"><span class="giro"></span>Carregando</div>
   <noscript><p style="padding:24px">A área do membro precisa de JavaScript ligado.</p></noscript>
   <script>
     // Rede de segurança da abertura: se o módulo principal nem carregar (ex.: a biblioteca
     // de login fora do ar) ou a abertura travar, troca o "Carregando" eterno pela tela de
-    // erro com tentar de novo. Só age enquanto a tela inicial de carregamento está no ar;
+    // erro com tentar de novo. Só age enquanto a tela inicial de carregamento está no ar
+    // (o id próprio dela; outras telas, como o quiz, reusam a classe .carregando);
     // depois que o app abre, quem trata erro é ele.
     (function () {
       function falha() {
-        if (!document.querySelector('.carregando')) return;
+        if (!document.getElementById('drive-carregando-abertura')) return;
         document.body.innerHTML = '<div class="card vazio" id="drive-falha-abertura" style="margin:24px"><h2>Não carregou</h2>' +
           '<p>Algo falhou ao abrir. Confira a conexão e tente de novo.</p>' +
           '<button class="btn" onclick="location.reload()">Tentar de novo</button></div>';
