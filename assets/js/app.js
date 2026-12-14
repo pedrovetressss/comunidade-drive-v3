@@ -1,6 +1,6 @@
 // Área do membro da v3: shell, rotas e travas (login, primeiro acesso).
 import { MARCA, marcaHTML } from './marca.js?v=202612141830';
-import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, src, primeiroNome } from './ui.js?v=202612141830';
+import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, src, primeiroNome, retentarCssQueFalhou } from './ui.js?v=202612141830';
 import * as C from './conta.js?v=202612141830';
 import * as D from './dados.js?v=202612141830';
 import { evento } from './uso.js?v=202612141830';
@@ -281,6 +281,9 @@ document.addEventListener('click', (e) => {
 let renderId = 0;
 export async function render() {
   const id = ++renderId;
+  // Estilo de tela que falhou antes (ex.: no pré-carregamento) tenta de novo
+  // a cada montagem, sem travar a tela: se a rede voltou, ele entra sozinho.
+  retentarCssQueFalhou();
   let hash = location.hash || '#/inicio';
   document.getElementById('pagina-impressa')?.remove(); // folha A4 deitada só enquanto um certificado está aberto
   if (recuperando && C.logado()) { hash = '#/nova-senha'; }

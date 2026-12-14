@@ -72,12 +72,14 @@ const SECOES = {
     }).join('');
   } },
   // O selo das estrelas é uma seção à parte: a Biblioteca fora do ar não
-  // pode derrubar os projetos, nem o contrário.
-  estrelas: { alvo: '#lp-estrelas', montar: async () => {
+  // pode derrubar os projetos, nem o contrário. Se falhar, o selo continua
+  // escondido — cartão de erro dentro do selo não faz sentido (revisão do
+  // PR #58); a falha fica registrada no console, em montarSecao.
+  estrelas: { alvo: '#lp-estrelas', silenciosa: true, montar: async () => {
     const bib = await D.biblioteca();
     const est = $('#lp-estrelas');
     if (est) { est.innerHTML = `${ic('star', 'p')}<span>Juntos, <b>+${Math.floor(bib.itens.reduce((t, x) => t + (x.estrelas || 0), 0) / 1e6)} milhões</b> de estrelas no GitHub</span>`; est.hidden = false; }
-  }, aoFalhar: () => { const est = $('#lp-estrelas'); if (est) est.hidden = false; } },
+  }, aoFalhar: () => { const est = $('#lp-estrelas'); if (est && !est.textContent.trim()) est.hidden = true; } },
   negocios: { alvo: '#lp-negocios', montar: async () => {
     const neg = await D.negocios();
     $('#lp-negocios').innerHTML = [...neg.modelos].sort((a, b) => a.ordem - b.ordem).slice(0, 4).map((x) => card({ capa: x.capa, titulo: x.nome, linha: x.linha,
@@ -97,15 +99,17 @@ const SECOES = {
     $('#lp-niveis').innerHTML = niv.niveis.map((x) => `<div class="card degrau"><div class="midia">${img(x.capa, v640(x.capa), `Nível ${x.n}: ${x.nome}`)}</div>
       <b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small></div>`).join('');
   } },
-  casos: { alvo: '#lp-casos', montar: async () => {
+  casos: { alvo: '#lp-casos', silenciosa: true, montar: async () => {
     const cas = await D.casos();
     // Vazio é o estado esperado até existir caso real com autorização:
-    // a seção continua escondida; só a falha de carregamento aparece.
+    // a seção continua escondida. Se o arquivo falhar, continua escondida
+    // também — abrir a seção só para mostrar erro não ajuda quem visita
+    // (revisão do PR #58); a falha fica registrada no console.
     $('#casos').hidden = !cas.casos.length;
     if (cas.casos.length) {
       $('#lp-casos').innerHTML = cas.casos.map((c) => `<article class="card pad"><h3>${esc(c.titulo || '')}</h3><p>${esc(c.resultado || '')}</p></article>`).join('');
     }
-  }, aoFalhar: () => { $('#casos').hidden = false; } },
+  }, aoFalhar: () => { if (!$('#lp-casos').textContent.trim()) $('#casos').hidden = true; } },
   planos: { alvo: '#lp-planos', montar: async () => {
     const extras = [
       { p: 'Preciso saber programar?', r: 'Não. As jornadas usam o Claude, o ChatGPT ou o Gemini no plano grátis, e a Engenharia de IA começa do básico.' },
@@ -143,7 +147,11 @@ async function montarSecao(nome) {
     console.error(`Não carregou a seção ${nome} da landing:`, erro);
     secoesFalhadas.add(nome);
     const alvo = $(secao.alvo);
-    if (alvo) alvo.innerHTML = erroSecaoHTML(nome);
+    // Seção silenciosa (selo de estrelas, casos reais) não recebe cartão de
+    // erro: ela só fica escondida, com a falha registrada acima. Ela entra
+    // em secoesFalhadas mesmo assim, para tentar junto quando outra seção
+    // que falhou pelo mesmo motivo conseguir voltar.
+    if (alvo && !secao.silenciosa) alvo.innerHTML = erroSecaoHTML(nome);
     secao.aoFalhar?.();
     return false;
   }

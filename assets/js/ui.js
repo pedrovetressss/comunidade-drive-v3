@@ -120,18 +120,41 @@ export const data = (iso) => (iso ? new Date(iso).toLocaleDateString('pt-BR', { 
 export const primeiroNome = (n) => String(n || '').trim().split(/\s+/)[0] || 'Você';
 
 // CSS só de uma tela (assets/css/telas/<tela>.min.css): a tela espera ele chegar antes de desenhar, então nunca aparece sem estilo.
-// Carrega uma vez só; se falhar, a tela abre mesmo assim (o comum está no v3.css)
-// e o pedido sai do mapa, para a próxima visita tentar de novo (item 54:
-// antes, uma falha de rede deixava a tela sem o estilo dela para sempre).
+// Carrega uma vez só; se falhar, a tela abre mesmo assim (o comum está no v3.css).
+// A recuperação mora aqui, não no chamador: quem chama é o topo do módulo da
+// tela, que só roda na primeira importação — e o pré-carregamento importa
+// antes da visita. Então a falha tenta de novo aqui dentro, após uma pausa
+// curta; se falhar de novo, o endereço fica guardado e a montagem de cada
+// tela (render do app.js) chama retentarCssQueFalhou(), que pede outra vez
+// sem recarregar a página. (Revisão do PR #58: só sair do mapa não bastava,
+// porque ninguém chamava de novo no fluxo real.)
 const cssCarregando = new Map();
+const cssQueFalhou = new Set();
+const PAUSA_CSS_MS = 500;
+const pedirCss = (href) => new Promise((resolve) => {
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href;
+  l.onload = () => resolve(true);
+  l.onerror = () => { l.remove(); resolve(false); };
+  document.head.append(l);
+});
+function carregarCss(href) {
+  if (!cssCarregando.has(href)) cssCarregando.set(href, (async () => {
+    if (await pedirCss(href)) { cssQueFalhou.delete(href); return; }
+    await new Promise((r) => setTimeout(r, PAUSA_CSS_MS));
+    if (await pedirCss(href)) { cssQueFalhou.delete(href); return; }
+    console.warn(`Não carregou o estilo da tela: ${href}`);
+    cssCarregando.delete(href);
+    cssQueFalhou.add(href);
+  })());
+  return cssCarregando.get(href);
+}
 export function cssDaTela(urlDoModulo) {
   const u = new URL(urlDoModulo);
   const href = new URL(`../../css/telas/${u.pathname.split('/').pop().replace(/\.js$/, '')}.min.css${u.search}`, u).href;
-  if (!cssCarregando.has(href)) cssCarregando.set(href, new Promise((ok) => {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href;
-    l.onload = () => ok();
-    l.onerror = () => { console.warn(`Não carregou o estilo da tela: ${href}`); cssCarregando.delete(href); l.remove(); ok(); };
-    document.head.append(l);
-  }));
-  return cssCarregando.get(href);
+  return carregarCss(href);
+}
+// Nova tentativa do estilo que falhou, chamada na montagem de cada tela:
+// se a rede voltou, o estilo entra na tela já aberta, sem recarregar.
+export function retentarCssQueFalhou() {
+  return Promise.all([...cssQueFalhou].map((href) => carregarCss(href)));
 }
