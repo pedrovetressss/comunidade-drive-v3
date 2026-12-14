@@ -234,17 +234,15 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-season-selo { display: inline-flex; align-items: center; gap: 7px; font-size: .875rem; font-weight: 800;
   padding: 7px 14px; border-radius: 999px; background: var(--lima, #dfff3f); color: #1b0039; }
 .lp-season-tempo { color: var(--texto-2); font-size: .9375rem; font-weight: 700; }
-.lp-season-cab h3 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); line-height: 1.05; letter-spacing: -.02em; margin-bottom: 8px; }
-.lp-season-sub { color: var(--texto-2); font-size: 1rem; line-height: 1.5; max-width: 52ch; }
-.lp-caminho { position: relative; margin-top: 2px; }
+.lp-caminho { position: relative; margin-top: 22px; }
 .lp-traco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .lp-traco path { fill: none; stroke: color-mix(in srgb, var(--lima, #dfff3f) 55%, transparent);
   stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .lp-traco.estreita { display: none; }
 .lp-season-trilha { list-style: none; padding: 0; margin: 0; display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; position: relative; }
-.lp-season-trilha li.baixa { margin-top: 34px; }
-.lp-ilha { display: grid; justify-items: center; text-align: center; gap: 6px; text-decoration: none; color: inherit; }
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; position: relative; }
+.lp-season-trilha li.baixa { margin-top: 48px; }
+.lp-ilha { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 8px 4px; text-decoration: none; color: inherit; }
 .lp-ilha-arte { display: grid; place-items: center; position: relative; }
 .lp-ilha.acesa .lp-ilha-arte::before { content: ''; position: absolute; inset: 16% 12%; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(223, 255, 63, .34), transparent); filter: blur(14px); }
@@ -252,23 +250,23 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   filter: drop-shadow(0 26px 28px rgba(5, 0, 20, .65)); transition: transform .25s; }
 .lp-ilha.pro .lp-ilha-arte img { filter: grayscale(.45) brightness(.82) drop-shadow(0 26px 28px rgba(5, 0, 20, .65)); }
 .lp-ilha:hover .lp-ilha-arte img, .lp-ilha:focus-visible .lp-ilha-arte img { transform: translateY(-6px); }
-.lp-ilha-txt { display: grid; gap: 2px; justify-items: center; }
+.lp-ilha-txt { display: grid; gap: 5px; justify-items: center; }
 .lp-ilha-txt small { color: var(--lima, #dfff3f); font-size: .8125rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
 .lp-ilha.pro .lp-ilha-txt small { color: var(--texto-3); }
-.lp-ilha-txt b { font-size: 1.125rem; line-height: 1.25; }
+.lp-ilha-txt b { font-size: 1.375rem; letter-spacing: -.01em; line-height: 1.25; }
 /* Prêmios fora do caminho, como no app: bloco próprio com título, para a
    leitura não misturar ilha com recompensa. O prêmio final fecha depois. */
-.lp-season-trilha-premios { margin-top: 26px; padding: 18px 20px; border: 1px solid var(--borda);
+.lp-season-premios-bloco { margin-top: 34px; padding: 22px 24px; border: 1px solid var(--borda);
   border-radius: 18px; background: color-mix(in srgb, var(--texto) 4%, transparent); }
-.lp-season-trilha-premios h4 { font-size: 1.0625rem; margin-bottom: 14px; }
+.lp-season-premios-bloco h4 { font-size: 1.0625rem; margin-bottom: 18px; }
 .lp-season-premios { list-style: none; padding: 0; margin: 0; display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.lp-season-premios li { display: grid; gap: 4px; align-content: start; }
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.lp-season-premios li { display: grid; gap: 6px; align-content: start; }
 .lp-premio-marco { display: inline-flex; align-items: center; gap: 7px; color: var(--lima, #dfff3f);
   font-size: .8125rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
 .lp-season-premios b { font-size: 1.0625rem; line-height: 1.3; }
 .lp-season-premios small { color: var(--texto-2); font-size: .9375rem; line-height: 1.45; }
-.lp-season-pe { display: flex; align-items: center; gap: 24px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--borda); }
+.lp-season-pe { display: flex; align-items: center; gap: 28px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--borda); }
 .lp-season-metodo { display: flex; align-items: center; gap: 18px; flex: 1; min-width: 0; text-decoration: none; color: inherit; }
 .lp-season-metodo img { width: 116px; height: 72px; object-fit: cover; border-radius: 16px; flex: none;
   box-shadow: 0 20px 36px -18px rgba(5, 0, 20, .8); }
@@ -306,7 +304,7 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-passo-corpo > b { display: block; font-size: 1.375rem; line-height: 1.2; margin-bottom: 6px; }
 .lp-passo-corpo > p { color: var(--texto-2); font-size: 1rem; line-height: 1.55; max-width: 58ch; }
 .lp-escolhas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 36px; margin-top: 14px; }
-.lp-escolha { display: flex; align-items: center; gap: 14px; padding: 11px 4px;
+.lp-escolha { display: flex; align-items: center; gap: 16px; padding: 15px 4px;
   border-top: 1px solid var(--borda); text-decoration: none; color: inherit; }
 .lp-escolha-midia { width: 92px; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; flex: none; display: block;
   box-shadow: 0 16px 30px -16px rgba(5, 0, 20, .8); }
@@ -314,7 +312,6 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-escolha:hover .lp-escolha-midia img { transform: scale(1.05); }
 .lp-escolha-txt { display: grid; gap: 3px; flex: 1; min-width: 0; }
 .lp-escolha-txt b { font-size: 1.0625rem; line-height: 1.3; }
-.lp-escolha-txt small { color: var(--texto-2); font-size: .9375rem; line-height: 1.45; }
 .lp-escolha > .ic { color: var(--texto-3); flex: none; }
 .lp-escolha:hover > .ic { color: var(--lima, #dfff3f); }
 
@@ -325,14 +322,15 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp-season-selos { gap: 6px 12px; }
   .lp-traco.larga { display: none; }
   .lp-traco.estreita { display: block; }
-  .lp-season-trilha { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .lp-season-trilha li { width: 78%; }
+  .lp-caminho { margin-top: 18px; }
+  .lp-season-trilha { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .lp-season-trilha li { width: 76%; }
   .lp-season-trilha li.baixa { margin: 0 0 0 auto; }
   .lp-ilha-arte img { width: 128px; height: 128px; }
-  .lp-season-trilha-premios { margin-top: 20px; padding: 16px; }
-  .lp-season-premios { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .lp-season-premios-bloco { margin-top: 28px; padding: 20px 18px; }
+  .lp-season-premios { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   /* prêmio em linha: o marco à esquerda, o que ganha e a explicação à direita */
-  .lp-season-premios li { grid-template-columns: 86px minmax(0, 1fr); column-gap: 14px; }
+  .lp-season-premios li { grid-template-columns: 78px minmax(0, 1fr); column-gap: 16px; row-gap: 3px; }
   .lp-premio-marco { grid-row: span 2; align-items: flex-start; margin-bottom: 0; padding-top: 2px; }
   .lp-season-pe { flex-direction: column; align-items: stretch; gap: 16px; }
   .lp-season-pe .btn { justify-content: center; }
@@ -351,8 +349,7 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp-passo-corpo { padding-top: 3px; }
   .lp-passo-corpo > b { font-size: 1.1875rem; }
   .lp-escolhas { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 10px; }
-  .lp-escolha { gap: 12px; padding: 10px 2px; }
+  .lp-escolha { gap: 14px; padding: 14px 2px; }
   .lp-escolha-midia { width: 68px; }
   .lp-escolha-txt b { font-size: 1rem; }
-  .lp-escolha-txt small { font-size: .875rem; line-height: 1.4; }
 }

@@ -39,9 +39,10 @@ describe('LP Season, projetos e espera', () => {
   });
 
   test('projetos: uma sequência só, projetos dentro do passo 1, sem cards depois', () => {
-    // Sem subtítulo: a seção se entende pelos passos (Pedro vendo os prints).
-    expect(landing).not.toContain('São sistemas prontos');
-    expect(index).not.toContain('lp-projetos-linha');
+    // Subtítulo da seção de volta (o que sai é o subtítulo dos cards
+    // internos, correção do Pedro vendo os prints).
+    expect(index).toContain('São sistemas prontos: você instala com um prompt, usa no seu negócio ou vende para empresas e pequenos negócios.');
+    expect(landing).not.toContain('<small>${esc(x.linha)}</small>');
     // Todos os projetos da vitrine entram como escolha do passo 1, na ordem dela.
     expect(landing).toContain('resumo.projetos.map((x) => `<a class="lp-escolha"');
     expect(landing).not.toContain('lp-projeto"');
@@ -115,14 +116,13 @@ describe('LP Season, projetos e espera', () => {
     // O passo 1 não repete o título; a trilha do app não repete as etiquetas.
     expect(landing).not.toContain('Escolha o que você quer entregar:');
     expect(temporada).not.toContain('sem moeda, sem sorteio');
-    // Prêmio final, próximo marco e destinos: os mesmos.
-    expect(landing).not.toContain('São sistemas prontos');
     // Mapa da LP organizado como no app: caminho das ilhas sem contagem
-    // repetida e prêmios em bloco próprio, com o título da trilha do app.
+    // repetida e prêmios em bloco próprio, sem chamar de trilha na LP.
     expect(landing).not.toContain('${i.missoes} missões');
-    expect(landing).toContain('lp-season-trilha-premios');
-    expect(landing).toContain('<h4>Trilha de prêmios</h4>');
-    expect(landing).toContain('Prêmio final · Pro');
+    expect(landing).toContain('lp-season-premios-bloco');
+    expect(landing).toContain('<h4>Prêmios</h4>');
+    expect(landing).not.toContain('Trilha de prêmios');
+    expect(landing).toContain('Prêmio final');
     expect(temporada).toContain('Prêmio final · Pro');
     expect(temporada).toContain('Próximo marco');
     expect(temporada).toContain('Trilha de prêmios');
@@ -130,5 +130,22 @@ describe('LP Season, projetos e espera', () => {
     expect(css).toContain('width: 188px; height: 188px');
     expect(css).toContain('width: 128px; height: 128px');
     expect(landing).toContain('lp-traco estreita');
+  });
+});
+
+describe('LP ilhas com nome aprovado e espaçamento (pedido do Pedro)', () => {
+  test('sem título nem subtítulo de vídeos animados na seção', () => {
+    expect(landing).not.toContain('<h3>${esc(season.titulo)}</h3>');
+    expect(landing).not.toContain('lp-season-sub');
+    expect(landing).not.toContain('esc(j.subtitulo)');
+  });
+  test('ilhas Começar, Evoluir, Conquistar, sem mini card de Pro vendendo', () => {
+    expect(landing).toContain("['Começar', 'Evoluir', 'Conquistar']");
+    expect(landing).not.toContain("i.pro ? 'Pro' : 'grátis'");
+    expect(landing).not.toContain('Prêmio final · Pro');
+  });
+  test('espaçamento das ilhas e itens com respiro', () => {
+    expect(css).toMatch(/\.lp-caminho \{[^}]*margin-top: (1[6-9]|2[0-9])px/);
+    expect(css).toMatch(/\.lp-season-trilha \{[^}]*gap: (2[4-9]|3[0-9])px/);
   });
 });
