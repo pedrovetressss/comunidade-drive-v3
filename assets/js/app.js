@@ -23,11 +23,7 @@ const MENU = [
   // Negócios é a área (pedido do Pedro, 14/12): Negócios com IA é a primeira aba e
   // Jornadas, Projetos prontos, Aprenda em 1 min e Biblioteca têm aba própria.
   { grupo: 'negócios', itens: [
-    { id: 'negocios', rota: '#/negocios', nome: 'Negócios com IA', icone: 'wallet' },
-    { id: 'negocios-jornadas', rota: '#/negocios/jornadas', nome: 'Jornadas', icone: 'trophy' },
-    { id: 'projetos', rota: '#/projetos', nome: 'Projetos prontos', icone: 'package' },
-    { id: '1-minuto', rota: '#/1-minuto', nome: 'Aprenda em 1 min', icone: 'timer' },
-    { id: 'biblioteca', rota: '#/biblioteca', nome: 'Biblioteca', icone: 'library' },
+    { id: 'negocios', rota: '#/negocios', nome: 'Negócios', icone: 'briefcase' },
   ] },
   { grupo: 'você', itens: [
     { id: 'salvos', rota: '#/salvos', nome: 'Salvos', icone: 'bookmark' },
@@ -41,7 +37,7 @@ const ABAS = [
   { id: 'inicio', rota: '#/inicio', nome: 'Início', icone: 'house' },
   { id: 'ia', rota: '#/ia', nome: 'IA', icone: 'brain' },
   { id: 'jornada', rota: '#/jornada', nome: 'Season', icone: 'trophy' },
-  { id: 'negocios', rota: '#/negocios', nome: 'Negócios', icone: 'briefcase', tambem: ['negocios-jornadas', 'projetos', '1-minuto', 'biblioteca', 'guias'] },
+  { id: 'negocios', rota: '#/negocios', nome: 'Negócios', icone: 'briefcase', tambem: ['projetos', '1-minuto', 'biblioteca', 'guias'] },
   { id: 'voce', rota: '#/voce', nome: 'Você', icone: 'user', tambem: ['salvos', 'nivel', 'conquistas', 'planos', 'perfil', 'certificado', 'como-funciona', 'criadores'] },
 ];
 
@@ -111,7 +107,7 @@ let recuperando = new URLSearchParams(location.search).has('recuperar');
 function secaoAtiva(hash) {
   const secao = (hash.match(/^#\/([\w-]+)/) || [])[1] || 'inicio';
   if (secao === 'season') return 'jornada'; // apelido da Season: acende o mesmo item do menu
-  if (hash === '#/negocios/jornadas') return 'negocios-jornadas'; // aba Jornadas acende o item dela no lateral
+  if (['projetos', '1-minuto', 'biblioteca', 'guias'].includes(secao)) return 'negocios'; // abas da área acendem o botão Negócios
   if (/^#\/ia\/(?:pagina|posts|motion|carrossel|clonar-site)$/.test(hash)) {
     const origem = (telaAtual && telaAtual.match(/^#\/([\w-]+)/) || [])[1];
     return origem === 'inicio' ? 'inicio' : 'ia';
@@ -318,7 +314,7 @@ export async function render() {
     main.className = `conteudo ${t.classe || ''}`;
     if (telaAtual !== hash) { telaAnterior = telaAtual; telaAtual = hash; }
     // Termos, privacidade e suporte só no perfil
-    main.innerHTML = subnavMovel(hash) + t.html + (/^#\/(perfil|voce)\b/.test(hash) ? rodape() : '');
+    main.innerHTML = t.html + (/^#\/(perfil|voce)\b/.test(hash) ? rodape() : '');
     document.title = `${t.titulo ? `${t.titulo} · ` : ''}${MARCA.nome}`;
     // Uma rolagem só: voltar devolve a posição salva, qualquer outra troca vai para o topo.
     window.scrollTo(0, voltando && rolagem.get(hash) ? rolagem.get(hash) : 0);
@@ -335,15 +331,6 @@ export async function render() {
     main.innerHTML = `<div class="card vazio">${ic('triangle-alert', 'g')}<h2>Não carregou</h2><p>${esc(erro.message)}</p>
       <button class="btn" onclick="location.reload()">${ic('refresh-cw')}Tentar de novo</button></div>`;
   }
-}
-// No celular, as telas de lista de um grupo do menu ganham os atalhos do grupo (a barra de baixo só tem 5 abas)
-function subnavMovel(hash) {
-  // Na área Negócios as abas da própria tela são a navegação única (Pedro, 14/12):
-  // a fileira de chips repetia os mesmos destinos e cortava no celular.
-  const grupo = MENU.find((g) => g.grupo && g.grupo !== 'você' && g.itens.some((i) => i.rota === hash));
-  if (grupo?.grupo === 'negócios') return '';
-  if (!grupo || grupo.itens.length < 2) return '';
-  return `<nav class="subnav-movel" aria-label="${esc(grupo.grupo)}">${grupo.itens.map((i) => `<a href="${i.rota}"${i.rota === hash ? ' aria-current="page"' : ''}>${esc(i.nome)}</a>`).join('')}</nav>`;
 }
 const naoAchou = () => `<div class="card vazio">${ic('compass', 'g')}<h2>Essa página não existe</h2><p>O link pode ter mudado.</p><a class="btn" href="#/inicio">Voltar ao início</a></div>`;
 

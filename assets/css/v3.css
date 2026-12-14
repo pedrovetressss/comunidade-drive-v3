@@ -732,15 +732,6 @@ a.nivel-visual > .ic { color: var(--texto-3); }
 .topo-movel .marca-link b { white-space: nowrap; }
 .topo-movel .saldo { text-align: right; }
 .btn.largo { display: flex; grid-template-columns: none; overflow: visible; gap: 8px; }
-/* Celular: atalhos do grupo do menu no topo das telas de lista (Mapas · Aprenda; Projetos · Guias · Biblioteca · Renda) */
-.subnav-movel { display: none; }
-@media (max-width: 900px) {
-  /* degradê na borda direita: sinaliza que a fileira de seções arrasta para o lado */
-  .subnav-movel { display: flex; gap: 8px; overflow-x: auto; margin: -4px 0 20px; padding: 0 28px 4px 0; scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-  .subnav-movel a { flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--borda); color: var(--texto-2); text-decoration: none; font-weight: 500; font-size: .9375rem; }
-  .subnav-movel a[aria-current="page"] { color: var(--texto); background: var(--superficie-2); border-color: var(--borda-forte); font-weight: 700; }
-}
 .filtro-lista { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; max-width: min(100%, 460px); color: var(--texto-2); font-weight: 500; }
 .filtro-lista select { flex: 1 1 auto; min-width: 0; max-width: 100%; text-overflow: ellipsis; min-height: 42px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--borda-forte); background: var(--superficie); color: var(--texto); font: 500 .9375rem var(--drive-font-body); }
 .arquivo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -1184,9 +1175,9 @@ body.pub { min-height: 100vh; background: var(--fundo); color: var(--texto); }
 
 /* Abas da área Negócios (Pedro, 14/12): um nível só de navegação, cinco abas sempre
    visíveis sem arrastar, ativa óbvia em lima e alvo de toque confortável no celular. */
-.abas-negocios { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 6px;
+.abas-negocios { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 6px;
   margin: 0 0 24px; border: 1px solid var(--borda); border-radius: 18px; background: var(--superficie); }
-.abas-negocios a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+.abas-negocios a { min-width: 0; overflow-wrap: break-word; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
   min-height: 58px; padding: 8px 6px; border-radius: 13px; color: var(--texto-2); text-decoration: none;
   font: 700 .8125rem/1.2 var(--drive-font-body); text-align: center; }
 .abas-negocios a:hover { background: var(--superficie-2); color: var(--texto); text-decoration: none; }
