@@ -19,6 +19,9 @@
 .cq-folga { display: inline-flex; opacity: .3; font-style: normal; }
 .cq-folga.on { opacity: 1; color: var(--destaque); }
 .cq-regra { margin-top: 12px; }
+/* Chips da regra da folga: frase completa do dado, um chip por frase; raio menor para a quebra de linha ficar limpa no celular */
+.cq-regra > span { border-radius: 16px; line-height: 1.35; text-align: left; max-width: 100%; }
+.cq-regra > span .ic { flex: none; }
 .cq-nivel { padding: 20px 24px; }
 @media (max-width: 700px) { .cq-nivel { padding: 18px; } .cq-regra { justify-content: center; } }
 .cq-seq .seq-push { display: flex; gap: 12px; align-items: center; margin-top: 14px; }
