@@ -1,10 +1,10 @@
 // Jornada: a lista, a página da jornada (com as ilhas) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612140534';
-import * as C from '../conta.js?v=202612140534';
-import * as D from '../dados.js?v=202612140534';
-import * as F from './forbia.js?v=202612140534';
-import { cssDaTela } from '../ui.js?v=202612140534';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612140915';
+import * as C from '../conta.js?v=202612140915';
+import * as D from '../dados.js?v=202612140915';
+import * as F from './forbia.js?v=202612140915';
+import { cssDaTela } from '../ui.js?v=202612140915';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -70,7 +70,7 @@ export async function lista() {
   const faixaZero = zero && destaque !== zero && feitasDe(zero) < totalDe(zero) ? `<a class="card faixa-zero" href="#/jornada/claude-do-zero">${ic('footprints', 'g')}
       <span><b>Nunca usou IA? Comece pelo ${esc(zero.titulo)}</b><small>${totalDe(zero)} missões.</small></span>${ic('chevron-right')}</a>` : '';
   const fe = eng && feitasDe(eng);
-  const temporada = await (await import('./temporada.js?v=202612140534')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612140915')).blocoTemporada();
   return {
     titulo: 'Jornada',
     html: `<header class="cab"><h1>Jornada</h1><p>Cada missão termina com o resultado pronto.</p></header>
@@ -109,7 +109,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612140534').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612140915').then((m) => m.mostrarBau(b.dataset.bau));
 });
 export function desenhoIlhas(j) {
   const N = j.ilhas.length;
@@ -119,17 +119,21 @@ export function desenhoIlhas(j) {
   if (atual < 0) atual = Math.max(0, est.map((i) => i.ab).lastIndexOf(true));
   return mapaIlhas(est.map((i, k) => {
     const e = k === atual ? 'atual' : i.feitas === i.missoes.length ? 'feita' : i.ab ? 'aberta' : 'trancada';
-    const status = e === 'feita' ? `${ic('check', 'p')}Conquistada` : e === 'trancada' ? `${ic('lock', 'p')}Pro`
+    // Ilha trancada: apagada, com cadeado e botão premium discreto (pedido do Pedro, 14/12)
+    const status = e === 'feita' ? `${ic('check', 'p')}Conquistada`
+      : e === 'trancada' ? '<span class="btn-premium-ilha">Pro</span>'
       : `${i.feitas} de ${i.missoes.length} missões`;
     const alvo = i.missoes.find((x) => !C.feito('missao', x.id)) || i.missoes[0];
     // A ilha usa a arte própria (Engenharia: a arte recortada de cada ilha); sem arte, a capa da jornada em círculo
     return { e, status, titulo: i.titulo, href: hrefMissao(j, alvo), capa: i.capa, capaRedonda: i.capa ? null : j.capa };
-  }), atual, `As ilhas de ${j.titulo}`, 'Ilha');
+  }), atual, `As ilhas de ${j.titulo}`, 'Ilha', { rolavel: true });
 }
 
 // O mapa de ilhas (o mesmo da Jornada) para qualquer sequência: missões, etapas de um projeto, blocos de um negócio.
 // itens: { e: 'atual'|'feita'|'aberta'|'trancada', status (html), titulo, href, capa, capaRedonda }
-export function mapaIlhas(itens, atual, rotulo, nomeDaIlha = 'Ilha') {
+// rolavel: dentro de uma jornada o mapa vira caminho vertical até o final, com as ilhas aparecendo
+// conforme a pessoa rola (ligarRevelacao). Só apresentação: estados, links e gamificação não mudam.
+export function mapaIlhas(itens, atual, rotulo, nomeDaIlha = 'Ilha', { rolavel = false } = {}) {
   const N = itens.length;
   if (!N) return '';
   // Mais de 4 ilhas: a primeira e a última se afastam da borda, para o nome não sair cortado
@@ -142,21 +146,42 @@ export function mapaIlhas(itens, atual, rotulo, nomeDaIlha = 'Ilha') {
     const { e, status } = i;
     const [x, y] = LARGO[k], [mx, my] = ESTREITO[k];
     const arte = i.capa ? `<span class="ilha-img">${img(i.capa, v640(i.capa), '')}` : `<span class="ilha-img redonda">${img(i.capaRedonda, v640(i.capaRedonda), '')}`;
-    return `<li class="ilha ${e} ${k % 2 ? 'baixa' : 'alta'} ${k % 2 ? 'dir' : 'esq'}" style="--x:${x / 10}%;--y:${(y / 540) * 100}%;--mx:${(mx / 360) * 100}%;--my:${(my / (N * 200)) * 100}%;--atraso:${(k * 0.7) % 3}s">
+    return `<li class="ilha ${e} ${k % 2 ? 'baixa' : 'alta'} ${k % 2 ? 'dir' : 'esq'}"${rolavel ? ' data-revelar' : ''} style="--x:${x / 10}%;--y:${(y / 540) * 100}%;--mx:${(mx / 360) * 100}%;--my:${(my / (N * 200)) * 100}%;--ordem:${k};--atraso:${(k * 0.7) % 3}s">
       <a href="${i.href}" aria-label="${nomeDaIlha} ${k + 1}: ${esc(i.titulo)}. ${e === 'atual' ? 'Você está aqui. ' : ''}${status.replace(/<[^>]+>/g, '')}">
         ${arte}${e === 'atual' ? `<span class="voce-pino" aria-hidden="true">${inicial}</span>` : ''}${e === 'trancada' ? `<span class="ilha-cadeado">${ic('lock')}</span>` : ''}${e === 'feita' ? `<span class="ilha-ok" aria-hidden="true">${ic('check')}</span>` : ''}</span>
         <span class="ilha-txt">${e === 'atual' ? '<span class="etiqueta-voce">Você está aqui</span>' : `<small>${nomeDaIlha} ${k + 1}</small>`}
           <b>${esc(i.titulo)}</b><small class="ilha-status">${status}</small></span>
       </a></li>`;
   }).join('');
-  return `<section class="secao jornada-ilhas">
-    <div class="ilhas-3d${N === 1 ? ' uma' : ''}${muitas ? ' muitas' : ''}" style="--h:${N * 200}">
+  return `<section class="secao jornada-ilhas${rolavel ? ' caminho-rolavel' : ''}">
+    <div class="ilhas-3d${N === 1 ? ' uma' : ''}${muitas ? ' muitas' : ''}" style="--h:${N * 200};--n:${N}">
       <svg class="trilha larga" viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true">
         ${N > 1 ? `<path class="trilha-base" d="${trilha(LARGO, N - 1)}"/>${atual ? `<path class="trilha-feita" d="${trilha(LARGO, atual)}"/>` : ''}` : ''}</svg>
       <svg class="trilha estreita" viewBox="0 0 360 ${N * 200}" preserveAspectRatio="none" aria-hidden="true">
         ${N > 1 ? `<path class="trilha-base" d="${trilha(ESTREITO, N - 1, true)}"/>${atual ? `<path class="trilha-feita" d="${trilha(ESTREITO, atual, true)}"/>` : ''}` : ''}</svg>
       <ol class="ilhas" aria-label="${esc(rotulo)}">${lis}</ol>
     </div></section>`;
+}
+
+// Revelação do caminho rolável: cada ilha aparece com Motion quando entra na tela.
+// Sem IntersectionObserver ou com movimento reduzido, todas aparecem de uma vez —
+// o estado inicial escondido só existe depois que esta função prepara o caminho,
+// então sem JavaScript (ou se algo falhar) nenhuma ilha fica invisível.
+export function ligarRevelacao(el) {
+  const caminho = el.querySelector('.caminho-rolavel');
+  if (!caminho) return;
+  const ilhas = [...caminho.querySelectorAll('[data-revelar]')];
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    ilhas.forEach((i) => i.classList.add('visivel'));
+    return;
+  }
+  caminho.classList.add('preparada');
+  const io = new IntersectionObserver((itens) => itens.forEach((it) => {
+    if (!it.isIntersecting) return;
+    it.target.classList.add('visivel');
+    io.unobserve(it.target);
+  }), { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+  ilhas.forEach((i) => io.observe(i));
 }
 
 // Etapas de projeto e de negócio: o que a pessoa concluiu fica neste aparelho. Não conta missão, sequência nem medalha
@@ -246,6 +271,7 @@ export async function pagina(id) {
       ${extras ? F.recolhe('Mais sobre esta jornada', extras) : ''}
       ${j.credito ? `<p class="fb-aviso">${esc(j.credito)}.</p>` : F.aviso()}
     </div></div>`,
+    montar: (el) => ligarRevelacao(el),
   };
 }
 

@@ -71,3 +71,32 @@
 .salvavel-linha > .salvar:hover { transform: translateY(-50%) scale(1.08); }
 .salvavel-linha > .salvar[aria-pressed="true"] { background: var(--acao); color: var(--acao-texto); }
 .faixa-zero:hover { border-color: var(--borda-forte); text-decoration: none; }
+/* Caminho rolável da jornada (pedido do Pedro, 14/12): as ilhas viram um caminho vertical
+   até o final em qualquer largura, aparecendo conforme a pessoa rola. Só apresentação. */
+.jornada-ilhas.caminho-rolavel .ilhas-3d { aspect-ratio: auto; height: calc(var(--n) * 200px); max-width: 780px; margin-inline: auto; }
+.jornada-ilhas.caminho-rolavel .trilha.larga { display: none; }
+.jornada-ilhas.caminho-rolavel .trilha.estreita { display: block; }
+.jornada-ilhas.caminho-rolavel .ilha { left: var(--mx); top: var(--my); }
+@container (min-width: 560px) {
+  /* seletores reforçados: as regras antigas de 560–700px (mapa lado a lado) não podem vencer o caminho */
+  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilha .ilha-img:not(.redonda) { width: 200px; }
+  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilha .ilha-img.redonda { width: 168px; }
+  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilha a::before { width: 190px; height: 170px; }
+  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilhas .ilha .ilha-txt { top: 0; bottom: auto; width: 250px; transform: translateY(-50%); }
+  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilhas .ilha:has(.ilha-img:not(.redonda)) .ilha-txt { top: 0; }
+  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilhas .ilha.esq .ilha-txt { left: 118px; right: auto; justify-items: start; text-align: left; }
+  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilhas .ilha.dir .ilha-txt { left: auto; right: 118px; justify-items: end; text-align: right; }
+}
+/* Revelação com Motion: o estado escondido só existe com .preparada (posto pelo JS ao montar) */
+.caminho-rolavel.preparada .ilha { opacity: 0; translate: 0 30px; transition: opacity .65s ease, translate .65s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(min(var(--ordem), 3) * 60ms); }
+.caminho-rolavel.preparada .ilha.visivel { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .caminho-rolavel.preparada .ilha { opacity: 1; translate: none; transition: none; }
+}
+/* Botão premium discreto da ilha trancada: só contorno dourado fino, sem brilho nem preenchimento —
+   o cadeado já está sobre a ilha, então o botão não repete o ícone */
+.btn-premium-ilha { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 99px;
+  font: 800 .625rem/1 var(--drive-font-body); letter-spacing: .14em; text-transform: uppercase;
+  color: #d9b45c; border: 1px solid color-mix(in srgb, #d9b45c 55%, transparent);
+  background: color-mix(in srgb, #d9b45c 8%, transparent); }
+.ilha.trancada a:hover .btn-premium-ilha, .ilha.trancada a:focus-visible .btn-premium-ilha { background: color-mix(in srgb, #d9b45c 18%, transparent); }
