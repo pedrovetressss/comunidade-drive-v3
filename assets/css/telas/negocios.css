@@ -1,0 +1,9 @@
+/* Estilo só da tela Negócios com IA (assets/js/telas/negocios.js carrega este arquivo antes de desenhar). */
+/* Seções que moram em Negócios: projetos, Aprenda em 1 min e biblioteca */
+.secao-negocio { display: flex; gap: 16px; align-items: flex-start; text-decoration: none; color: inherit; height: 100%; }
+.secao-negocio:hover { border-color: var(--borda-forte); text-decoration: none; }
+.secao-negocio-ic { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px;
+  background: color-mix(in srgb, var(--drive-roxo) 22%, transparent); color: var(--destaque); }
+.secao-negocio-txt { display: grid; gap: 4px; }
+.secao-negocio-txt b { font-size: 1.0625rem; }
+.secao-negocio-txt small { color: var(--texto-2); line-height: 1.45; }

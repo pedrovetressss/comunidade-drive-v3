@@ -1,11 +1,18 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, $$ } from '../ui.js?v=202612140534';
-import * as D from '../dados.js?v=202612140534';
-import * as F from './forbia.js?v=202612140534';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612140534';
+import { esc, ic, img, v640, $$, cssDaTela } from '../ui.js?v=202612140915';
+import * as D from '../dados.js?v=202612140915';
+import * as F from './forbia.js?v=202612140915';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612140915';
+await cssDaTela(import.meta.url);
 
 export async function lista() {
-  const r = await D.negocios();
+  // Projetos, Aprenda em 1 min e biblioteca moram aqui, organizados como seções (pedido do Pedro, 14/12)
+  const [r, pro, apr, bib] = await Promise.all([D.negocios(), D.projetos(), D.aprenda(), D.biblioteca()]);
+  const secoes = [
+    { href: '#/projetos', icone: 'package', titulo: pro.titulo, linha: pro.linha, meta: `${pro.itens.length} projetos prontos` },
+    { href: '#/1-minuto', icone: 'timer', titulo: apr.titulo, linha: apr.frase, meta: `${apr.cards.length} cards rápidos` },
+    { href: '#/biblioteca', icone: 'library', titulo: bib.titulo, linha: bib.linha.replace('{n}', bib.itens.length), meta: `${bib.itens.length} ferramentas` },
+  ];
   const contar = (id) => (id === 'todos' ? r.modelos.length : r.modelos.filter((m) => m.tipos.includes(id)).length);
   const modelos = [...r.modelos].sort((a, b) => a.ordem - b.ordem);
   return {
@@ -15,7 +22,12 @@ export async function lista() {
       <div class="filtros" role="group" aria-label="Filtrar por tipo">${r.filtros.map((f, k) =>
         `<button type="button" class="filtro" data-filtro="${f.id}" aria-pressed="${k === 0}" ${contar(f.id) ? '' : 'disabled'}>${esc(f.nome)} <span class="fraco">${contar(f.id)}</span></button>`).join('')}</div>
       <div class="grade">${modelos.map((m) => `<div data-tipos="${m.tipos.join(' ')}">${F.card({
-        href: `#/negocios/${m.id}`, capa: m.capa, capa640: v640(m.capa), titulo: m.nome, linha: m.linha, pe: 'Ver', salvar: { tipo: 'negocio', ref: m.id } })}</div>`).join('')}</div>`,
+        href: `#/negocios/${m.id}`, capa: m.capa, capa640: v640(m.capa), titulo: m.nome, linha: m.linha, pe: 'Ver', salvar: { tipo: 'negocio', ref: m.id } })}</div>`).join('')}</div>
+      <section class="secao secoes-negocios"><h2>Para pôr em prática</h2>
+        <div class="grade">${secoes.map((s) => `<a class="card pad secao-negocio" href="${s.href}">
+          <span class="secao-negocio-ic">${ic(s.icone, 'g')}</span>
+          <span class="secao-negocio-txt"><b>${esc(s.titulo)}</b><small>${esc(s.linha)}</small>
+          <span class="item-pe">${esc(s.meta)} ${ic('arrow-right', 'p')}</span></span></a>`).join('')}</div></section>`,
     montar: (el) => el.addEventListener('click', (e) => {
       const f = e.target.closest('[data-filtro]');
       if (!f) return;
