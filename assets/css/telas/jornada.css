@@ -103,3 +103,6 @@
   color: #d9b45c; border: 1px solid color-mix(in srgb, #d9b45c 55%, transparent);
   background: color-mix(in srgb, #d9b45c 8%, transparent); }
 .ilha.trancada a:hover .btn-premium-ilha, .ilha.trancada a:focus-visible .btn-premium-ilha { background: color-mix(in srgb, #d9b45c 18%, transparent); }
+/* tema claro: dourado mais fechado para o botão Pro manter contraste sobre o fundo gelo */
+[data-tema="claro"] .btn-premium-ilha { color: #8a6414; border-color: color-mix(in srgb, #8a6414 55%, transparent); background: color-mix(in srgb, #8a6414 8%, transparent); }
+[data-tema="claro"] .ilha.trancada a:hover .btn-premium-ilha, [data-tema="claro"] .ilha.trancada a:focus-visible .btn-premium-ilha { background: color-mix(in srgb, #8a6414 18%, transparent); }
