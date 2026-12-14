@@ -1,10 +1,10 @@
 // Jornada: a lista, a página da jornada (com as ilhas) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612140925';
-import * as C from '../conta.js?v=202612140925';
-import * as D from '../dados.js?v=202612140925';
-import * as F from './forbia.js?v=202612140925';
-import { cssDaTela } from '../ui.js?v=202612140925';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612140947';
+import * as C from '../conta.js?v=202612140947';
+import * as D from '../dados.js?v=202612140947';
+import * as F from './forbia.js?v=202612140947';
+import { cssDaTela } from '../ui.js?v=202612140947';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -70,7 +70,7 @@ export async function lista() {
   const faixaZero = zero && destaque !== zero && feitasDe(zero) < totalDe(zero) ? `<a class="card faixa-zero" href="#/jornada/claude-do-zero">${ic('footprints', 'g')}
       <span><b>Nunca usou IA? Comece pelo ${esc(zero.titulo)}</b><small>${totalDe(zero)} missões.</small></span>${ic('chevron-right')}</a>` : '';
   const fe = eng && feitasDe(eng);
-  const temporada = await (await import('./temporada.js?v=202612140925')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612140947')).blocoTemporada();
   return {
     titulo: 'Jornada',
     html: `<header class="cab"><h1>Jornada</h1><p>Cada missão termina com o resultado pronto.</p></header>
@@ -109,7 +109,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612140925').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612140947').then((m) => m.mostrarBau(b.dataset.bau));
 });
 export function desenhoIlhas(j) {
   const N = j.ilhas.length;
@@ -164,26 +164,52 @@ export function mapaIlhas(itens, atual, rotulo, nomeDaIlha = 'Ilha', { rolavel =
 }
 
 // Revelação do caminho rolável: cada ilha aparece com Motion quando entra na tela.
-// Sem IntersectionObserver ou com movimento reduzido, todas aparecem de uma vez —
-// o estado inicial escondido só existe depois que esta função prepara o caminho,
-// então sem JavaScript (ou se algo falhar) nenhuma ilha fica invisível.
+// A ilha nunca depende da animação para existir: visível por padrão, e o estado
+// escondido (.preparada) só entra junto da checagem que revela quem já está na tela.
+// A checagem é manual (posição da arte da ilha), sem IntersectionObserver: a ilha
+// é um ponto de tamanho zero no mapa e o observer com alvo zero não dispara em
+// todo navegador — no Safari do iPhone nenhuma ilha aparecia. Com movimento
+// reduzido, todas aparecem de uma vez.
 export function ligarRevelacao(el) {
   const caminho = el.querySelector('.caminho-rolavel');
   if (!caminho) return;
   const ilhas = [...caminho.querySelectorAll('[data-revelar]')];
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     ilhas.forEach((i) => i.classList.add('visivel'));
     return;
   }
   caminho.classList.add('preparada');
   // quem navega por teclado nunca pousa o foco numa ilha ainda invisível
   caminho.addEventListener('focusin', (e) => e.target.closest('[data-revelar]')?.classList.add('visivel'));
-  const io = new IntersectionObserver((itens) => itens.forEach((it) => {
-    if (!it.isIntersecting) return;
-    it.target.classList.add('visivel');
-    io.unobserve(it.target);
-  }), { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
-  ilhas.forEach((i) => io.observe(i));
+  let pendentes = ilhas.filter((i) => !i.classList.contains('visivel'));
+  const revelarNaTela = () => {
+    if (!caminho.isConnected) { // saiu da jornada: solta os listeners em vez de vazar
+      removeEventListener('scroll', agendar);
+      removeEventListener('resize', agendar);
+      return;
+    }
+    const limite = innerHeight * 0.92;
+    pendentes = pendentes.filter((i) => {
+      const arte = i.querySelector('.ilha-img') || i;
+      const r = arte.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= limite) return true;
+      i.classList.add('visivel');
+      return false;
+    });
+    if (!pendentes.length) {
+      removeEventListener('scroll', agendar);
+      removeEventListener('resize', agendar);
+    }
+  };
+  let agendado = false;
+  const agendar = () => {
+    if (agendado) return;
+    agendado = true;
+    requestAnimationFrame(() => { agendado = false; revelarNaTela(); });
+  };
+  addEventListener('scroll', agendar, { passive: true });
+  addEventListener('resize', agendar);
+  revelarNaTela();
 }
 
 // Etapas de projeto e de negócio: o que a pessoa concluiu fica neste aparelho. Não conta missão, sequência nem medalha
