@@ -139,8 +139,8 @@ describe('LP ilhas com nome aprovado e espaçamento (pedido do Pedro)', () => {
     expect(landing).not.toContain('lp-season-sub');
     expect(landing).not.toContain('esc(j.subtitulo)');
   });
-  test('ilhas Começar, Evoluir, Conquistar, sem mini card de Pro vendendo', () => {
-    expect(landing).toContain("['Começar', 'Evoluir', 'Conquistar']");
+  test('ilhas Começar, Evoluir, Desenvolver habilidades, sem mini card de Pro vendendo', () => {
+    expect(landing).toContain("['Começar', 'Evoluir', 'Desenvolver habilidades']");
     expect(landing).not.toContain("i.pro ? 'Pro' : 'grátis'");
     expect(landing).not.toContain('Prêmio final · Pro');
   });
