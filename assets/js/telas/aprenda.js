@@ -1,9 +1,9 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card: Ruim × Bom, "por que funciona" e, de lado, os bastidores da IA.
 // Desktop: 2 cards por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612140947';
-import * as D from '../dados.js?v=202612140947';
-import { estrelas, botaoSalvar } from './forbia.js?v=202612140947';
-import { cssDaTela } from '../ui.js?v=202612140947';
+import { esc, ic, img, $$ } from '../ui.js?v=202612140948';
+import * as D from '../dados.js?v=202612140948';
+import { estrelas, botaoSalvar } from './forbia.js?v=202612140948';
+import { cssDaTela } from '../ui.js?v=202612140948';
 await cssDaTela(import.meta.url);
 
 // Cada insight é um card no visual de post (roxo-noite, Bricolage, "Bom" em amarelo-sol), montado em HTML.
@@ -103,7 +103,7 @@ export async function aprenda(foco) {
   const contagem = (f) => (f === 'Todos' ? dicas.length : dicas.filter((c) => c.nivel === f).length);
   return {
     titulo: a.titulo,
-    html: `<header class="cab largo card" style="margin-bottom:24px">
+    html: `<header class="largo card explicacao">
         <div class="midia">${img(a.midia_topo.src, a.midia_topo.src_640, a.midia_topo.legenda, { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(a.titulo)}</h1><p class="subtitulo">${esc(a.frase)}${a.linha ? ` ${esc(a.linha)}` : ''}</p></div></header>
       <div class="filtros-linha"><div class="filtros" role="group" aria-label="Filtrar">${['Todos'].map((f, k) =>
