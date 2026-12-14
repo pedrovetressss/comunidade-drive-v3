@@ -22,17 +22,26 @@ export const nadaHTML = () => `<div class="card vazio" id="nada" hidden>${ic('se
 export const paginasHTML = () => `<nav class="paginas" id="paginas" aria-label="Páginas"></nav>`;
 
 export function ligarLista(el, { campo = 'grupo', porPagina = 0, lista = null } = {}) {
+  // o <main> persiste entre telas: sem abortar, o listener da tela anterior continua
+  // ouvindo e grava o filtro dela na chave da outra (Biblioteca abrindo vazia)
+  el._listaAbort?.abort();
+  const ctrl = new AbortController(); el._listaAbort = ctrl;
+  const sinal = { signal: ctrl.signal };
   const busca = $('#busca', el);
   const grade = $('.grade', el);
   // filtro, página e busca ficam guardados nesta aba: ao voltar de um conteúdo, a lista está como a pessoa deixou
-  const chave = `drive-filtro:${location.hash}`;
+  const hash = location.hash;
+  const chave = `drive-filtro:${hash}`;
   let salvo = {}; try { salvo = JSON.parse(sessionStorage.getItem(chave) || '{}'); } catch { /* sem armazenamento */ }
   let atual = salvo.atual || 'Todos';
+  // filtro salvo que não existe nesta tela (estado poluído ou categoria renomeada) volta para Todos
+  const opcoes = new Set(['Todos', ...$$('[data-filtro]', el).map((x) => x.dataset.filtro),
+    ...$$('[data-filtro-lista] option', el).map((x) => x.value)]);
+  if (!opcoes.has(atual)) atual = 'Todos';
   let pag = salvo.pag || 1;
   if (busca && salvo.q) busca.value = salvo.q;
   const aplicar = (manterPag) => {
     if (manterPag !== true) pag = 1;
-    try { sessionStorage.setItem(chave, JSON.stringify({ atual, pag, q: busca?.value || '' })); } catch { /* sem armazenamento */ }
     const q = busca?.value || '';
     let vis = 0;
     if (lista) {
@@ -59,25 +68,29 @@ export function ligarLista(el, { campo = 'grupo', porPagina = 0, lista = null } 
       nav.hidden = total < 2;
       nav.innerHTML = Array.from({ length: total }, (_, k) => `<button type="button" class="pag" data-pag="${k + 1}"${k + 1 === pag ? ' aria-current="page"' : ''}>${k + 1}</button>`).join('');
     }
+    try { sessionStorage.setItem(chave, JSON.stringify({ atual, pag, q: busca?.value || '' })); } catch { /* sem armazenamento */ }
   };
   if (porPagina) el.addEventListener('click', (e) => {
+    if (location.hash !== hash) return;
     const b = e.target.closest('[data-pag]');
     if (!b) return;
     pag = Number(b.dataset.pag); aplicar(true);
     ($('.busca', el) || el).scrollIntoView({ block: 'start', behavior: 'smooth' });
-  });
+  }, sinal);
   el.addEventListener('click', (e) => {
+    if (location.hash !== hash) return;
     const f = e.target.closest('[data-filtro]');
     if (!f) return;
     atual = f.dataset.filtro;
     $$('[data-filtro]', el).forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
     aplicar();
-  });
+  }, sinal);
   el.addEventListener('change', (e) => {
+    if (location.hash !== hash) return;
     if (!e.target.matches('[data-filtro-lista]')) return;
     atual = e.target.value; aplicar();
-  });
-  busca?.addEventListener('input', aplicar);
+  }, sinal);
+  busca?.addEventListener('input', aplicar, sinal);
   if (atual !== 'Todos') {
     $$('[data-filtro]', el).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filtro === atual)));
     const l = $('[data-filtro-lista]', el); if (l) l.value = atual;
