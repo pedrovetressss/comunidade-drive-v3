@@ -105,6 +105,9 @@ hr { border: 0; border-top: 1px solid var(--borda); margin: 32px 0; }
 :focus-visible { outline: var(--drive-foco); outline-offset: var(--drive-foco-offset); border-radius: 6px; }
 [data-tema="claro"] :focus-visible { outline-color: var(--drive-roxo); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* O atalho "Pular para o conteúdo" aparece quando recebe foco pelo teclado */
+.pular:focus, .pular:focus-visible { position: fixed; top: 12px; left: 12px; z-index: 100; width: max-content; height: auto; clip: auto; overflow: visible;
+  padding: 10px 16px; border-radius: 12px; background: var(--superficie); color: var(--texto); border: 1px solid var(--borda-forte); font-weight: 700; }
 .mudo { color: var(--texto-2); }
 .fraco { color: var(--texto-3); font-size: .875rem; }
 .ic { width: 20px; height: 20px; flex: none; stroke-width: 1.75; vertical-align: middle; }

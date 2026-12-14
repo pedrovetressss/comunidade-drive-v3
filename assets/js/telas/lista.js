@@ -1,8 +1,8 @@
 // Lista com busca, filtros e grade paginada: o padrão da Biblioteca, usado também nos
 // modelos de Negócios com IA. Quem chama monta os cards como texto pronto ({ grupo, texto,
 // html }) e o ligarLista desenha só a página atual na grade.
-import { esc, ic, $, $$ } from '../ui.js?v=202612141610';
-import { combinaBusca, normalizarBusca } from '../busca.js?v=202612141610';
+import { esc, ic, $, $$ } from '../ui.js?v=202612141720';
+import { combinaBusca, normalizarBusca } from '../busca.js?v=202612141720';
 
 export const buscaHTML = () => `<label class="busca">${ic('search')}<span class="sr">Buscar</span><input type="search" id="busca" placeholder="Buscar pelo nome ou pelo que faz"></label>`;
 

@@ -1,10 +1,10 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612141610';
-import * as D from '../dados.js?v=202612141610';
-import * as F from './forbia.js?v=202612141610';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141610';
-import { abasNegocios } from './abas-negocios.js?v=202612141610';
-import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612141610';
+import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612141720';
+import * as D from '../dados.js?v=202612141720';
+import * as F from './forbia.js?v=202612141720';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141720';
+import { abasNegocios } from './abas-negocios.js?v=202612141720';
+import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612141720';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
@@ -44,11 +44,14 @@ export async function lista() {
 export async function jornadas() {
   const jor = await D.jornadas();
   const destaque = jornadaDestaque(jor.jornadas);
+  // Quem terminou o Do zero e não tem jornada em andamento não tem destaque (null):
+  // a capa do cabeçalho cai para a do Do zero (ou a primeira), em vez de quebrar a aba.
+  const capa = destaque?.capa || jor.jornadas.find((x) => x.id === 'claude-do-zero')?.capa || jor.jornadas[0]?.capa;
   return {
     titulo: 'Jornadas',
     html: `${abasNegocios('jornadas')}
       <section class="secao jornadas-negocios" aria-label="Jornadas">
-      <header class="card largo explicacao"><div class="midia">${img(destaque.capa, v640(destaque.capa), 'Jornadas', { eager: true })}</div>
+      <header class="card largo explicacao"><div class="midia">${capa ? img(capa, v640(capa), 'Jornadas', { eager: true }) : ''}</div>
         <div class="largo-corpo"><h1>Jornadas</h1><p class="subtitulo">As jornadas completas, na mesma ordem do mapa da Season. Toque numa para ver as ilhas e as missões dela.</p></div></header>
       ${jornadasAgrupadas(jor.jornadas).map((g) => `<h2 class="grupo-jornadas">${esc(g.nome)}</h2>
         <div class="grade">${g.jornadas.map((x) => cardJornada(x, x === destaque ? (x.id === 'claude-do-zero' ? 'Primeiro passo' : 'Sua jornada') : '', 3)).join('')}</div>`).join('')}
