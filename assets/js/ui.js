@@ -1,6 +1,6 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612141720';
-import { raiz } from './marca.js?v=202612141720';
+import { ICONES } from './icones.js?v=202612141830';
+import { raiz } from './marca.js?v=202612141830';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);
@@ -58,20 +58,29 @@ export function toast(html, icone = 'circle-check', ms = 4200) {
   setTimeout(() => t.remove(), ms);
 }
 
+// Copiar de verdade: devolve true só se o texto entrou na área de
+// transferência. Antes, "Copiado" aparecia mesmo quando as duas vias
+// falhavam (item 54) — a pessoa colava outra coisa achando que era o prompt.
 export async function copiar(texto, botao) {
+  let ok = false;
   try {
     await navigator.clipboard.writeText(texto);
+    ok = true;
   } catch {
     const ta = document.createElement('textarea');
     ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    document.body.append(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
   }
+  if (!ok) console.warn('Não deu para copiar para a área de transferência.');
   if (botao) {
     const antes = botao.innerHTML;
-    botao.classList.add('copiado');
-    botao.innerHTML = `${ic('check')} Copiado`;
+    botao.classList.toggle('copiado', ok);
+    botao.innerHTML = ok ? `${ic('check')} Copiado` : `${ic('triangle-alert')} Não copiou`;
     setTimeout(() => { botao.classList.remove('copiado'); botao.innerHTML = antes; }, 1800);
   }
+  return ok;
 }
 
 // Modal simples (nível novo, Pro ligado)
@@ -112,12 +121,40 @@ export const primeiroNome = (n) => String(n || '').trim().split(/\s+/)[0] || 'Vo
 
 // CSS só de uma tela (assets/css/telas/<tela>.min.css): a tela espera ele chegar antes de desenhar, então nunca aparece sem estilo.
 // Carrega uma vez só; se falhar, a tela abre mesmo assim (o comum está no v3.css).
+// A recuperação mora aqui, não no chamador: quem chama é o topo do módulo da
+// tela, que só roda na primeira importação — e o pré-carregamento importa
+// antes da visita. Então a falha tenta de novo aqui dentro, após uma pausa
+// curta; se falhar de novo, o endereço fica guardado e a montagem de cada
+// tela (render do app.js) chama retentarCssQueFalhou(), que pede outra vez
+// sem recarregar a página. (Revisão do PR #58: só sair do mapa não bastava,
+// porque ninguém chamava de novo no fluxo real.)
 const cssCarregando = new Map();
+const cssQueFalhou = new Set();
+const PAUSA_CSS_MS = 500;
+const pedirCss = (href) => new Promise((resolve) => {
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href;
+  l.onload = () => resolve(true);
+  l.onerror = () => { l.remove(); resolve(false); };
+  document.head.append(l);
+});
+function carregarCss(href) {
+  if (!cssCarregando.has(href)) cssCarregando.set(href, (async () => {
+    if (await pedirCss(href)) { cssQueFalhou.delete(href); return; }
+    await new Promise((r) => setTimeout(r, PAUSA_CSS_MS));
+    if (await pedirCss(href)) { cssQueFalhou.delete(href); return; }
+    console.warn(`Não carregou o estilo da tela: ${href}`);
+    cssCarregando.delete(href);
+    cssQueFalhou.add(href);
+  })());
+  return cssCarregando.get(href);
+}
 export function cssDaTela(urlDoModulo) {
   const u = new URL(urlDoModulo);
   const href = new URL(`../../css/telas/${u.pathname.split('/').pop().replace(/\.js$/, '')}.min.css${u.search}`, u).href;
-  if (!cssCarregando.has(href)) cssCarregando.set(href, new Promise((ok) => {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = l.onerror = () => ok(); document.head.append(l);
-  }));
-  return cssCarregando.get(href);
+  return carregarCss(href);
+}
+// Nova tentativa do estilo que falhou, chamada na montagem de cada tela:
+// se a rede voltou, o estilo entra na tela já aberta, sem recarregar.
+export function retentarCssQueFalhou() {
+  return Promise.all([...cssQueFalhou].map((href) => carregarCss(href)));
 }

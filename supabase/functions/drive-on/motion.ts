@@ -3,7 +3,7 @@
 import { texto } from './base.ts';
 import { gerar } from './modelos.ts';
 import { registrar } from './logs.ts';
-import { briefingTexto, fotosDoBriefing, ICONES_CAR, lerBriefing, limpo, nomeNegocio, paletaDoBriefing, paletaSegura, partesComFotos, semInvencao } from './briefing.ts';
+import { briefingTexto, erroParaPessoa, fotosDoBriefing, ICONES_CAR, lerBriefing, limpo, nomeNegocio, paletaDoBriefing, paletaSegura, partesComFotos, semInvencao } from './briefing.ts';
 import { arteBanco } from './midia.ts';
 
 // ---- Animação em motion (Parte 3C) ----
@@ -49,8 +49,8 @@ export async function motion(uid: string, briefing: Record<string, unknown>, fal
   const negocioSeparado = moderno && limpo(briefing.negocio, 200);
   const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((n) => n.replace(/\./g, '').split(',')[0]));
   const linhasFrases = String(briefing?.frases ?? '').split(/\r?\n/).map((f) => f.trim()).filter(Boolean);
-  if (linhasFrases.length > 5) throw new Error('Use no máximo 5 frases exatas.');
-  if (linhasFrases.some((f) => f.length > 80 || limpo(f, 80).length < 2)) throw new Error('Cada frase exata deve ter de 2 a 80 caracteres.');
+  if (linhasFrases.length > 5) throw erroParaPessoa('Use no máximo 5 frases exatas.');
+  if (linhasFrases.some((f) => f.length > 80 || limpo(f, 80).length < 2)) throw erroParaPessoa('Cada frase exata deve ter de 2 a 80 caracteres.');
   const frasesManuais = linhasFrases.map((f) => limpo(f, 80));
   const formato = FORMATOS[String(briefing?.formato)] ? String(briefing?.formato) : '9:16';
   const [w, h, rotFormato] = FORMATOS[formato];

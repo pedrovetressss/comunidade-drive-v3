@@ -3,7 +3,7 @@
 import { MAGNIFIC, sb, texto } from './base.ts';
 import { gerar } from './modelos.ts';
 import { cortarTextoLog, logErroLP, logLP, registrar, registrarProgressoLP, registrarPromptResposta, sha256Hex, textoPromptSemFotos, type EtapaProgressoLP } from './logs.ts';
-import { baixarBytes, comPrazo, fotosDoBriefing, instagramLink, lerBriefing, limpo, nomeNegocio, paletaDoBriefing, tempoRestanteMs, whatsappLink } from './briefing.ts';
+import { baixarBytes, comPrazo, erroParaPessoa, fotosDoBriefing, instagramLink, lerBriefing, limpo, nomeNegocio, paletaDoBriefing, tempoRestanteMs, whatsappLink } from './briefing.ts';
 import { b64, buscarCandidatas, buscarVideo, embedsEmLote, escolherFotosPorSentido, linkSemMarca, type CandidataFoto } from './midia.ts';
 import { decodificarMidia, dimensoesImagem, pngTemTransparencia } from './lp-media.ts';
 import { baixarPNGDoBancoLP } from './lp-stock.ts';
@@ -44,14 +44,14 @@ export async function receitaEstilo(estilo: string): Promise<{ texto: string; ar
 }
 function idsPacoteBanco(valor: unknown, campos: string[]) {
   if (valor == null) return null;
-  if (typeof valor !== 'object' || Array.isArray(valor)) throw new Error('Escolha um conjunto de mídia válido no banco.');
+  if (typeof valor !== 'object' || Array.isArray(valor)) throw erroParaPessoa('Escolha um conjunto de mídia válido no banco.');
   const pacote = valor as Record<string, unknown>;
   const ids = campos.map((campo) => {
     const id = Number(pacote[campo]);
-    if (!Number.isSafeInteger(id) || id < 1) throw new Error('Escolha todos os arquivos do conjunto no banco.');
+    if (!Number.isSafeInteger(id) || id < 1) throw erroParaPessoa('Escolha todos os arquivos do conjunto no banco.');
     return id;
   });
-  if (new Set(ids).size !== ids.length) throw new Error('Escolha arquivos diferentes para cada parte do efeito.');
+  if (new Set(ids).size !== ids.length) throw erroParaPessoa('Escolha arquivos diferentes para cada parte do efeito.');
   return ids;
 }
 
@@ -65,28 +65,28 @@ async function resolverPacoteBanco(briefing: Record<string, unknown>, estilo: st
     ? briefing[chaveUpload] as Record<string, unknown>
     : {};
   if (Object.values(uploads).some((item) => typeof item === 'string' && item.startsWith('data:image/'))) {
-    throw new Error('Use o conjunto completo do banco ou envie os arquivos do efeito; não misture os dois.');
+    throw erroParaPessoa('Use o conjunto completo do banco ou envie os arquivos do efeito; não misture os dois.');
   }
   const arquivos = await Promise.all(ids.map((id) => baixarPNGDoBancoLP(id, MAGNIFIC, prazoFinal)));
   if (new Set(arquivos.map((arquivo) => arquivo.serie.replace(/\/$/, ''))).size !== 1) {
-    throw new Error('As imagens escolhidas não pertencem à mesma série do banco.');
+    throw erroParaPessoa('As imagens escolhidas não pertencem à mesma série do banco.');
   }
   const midias = Object.fromEntries(campos.map((campo, i) => [campo, `data:image/png;base64,${b64(arquivos[i].bytes)}`]));
   return { ...briefing, [chaveUpload]: midias, [chave]: null };
 }
 
 export async function prepararBriefingLP(uid: string, briefing: Record<string, unknown>, prazoFinal?: number) {
-  if (!briefing || typeof briefing !== 'object' || Array.isArray(briefing)) throw new Error('Revise os dados da página.');
+  if (!briefing || typeof briefing !== 'object' || Array.isArray(briefing)) throw erroParaPessoa('Revise os dados da página.');
   const estilo = briefing.estilo === undefined ? 'apple' : String(briefing.estilo);
-  if (!ehEstiloFormato(estilo)) throw new Error('Escolha um dos formatos: Apple e cardápio (grátis) ou um dos Pro.');
+  if (!ehEstiloFormato(estilo)) throw erroParaPessoa('Escolha um dos formatos: Apple e cardápio (grátis) ou um dos Pro.');
   if (ESTILOS_PRO_LP.has(estilo)) {
     const { data: perfil, error } = await comPrazo(sb.from('profiles').select('plano,is_admin,pro_ate').eq('id', uid).single(),
       Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'conferência Pro').catch(() => ({ data: null, error: { code: 'prazo' } }));
     // Sem linha de perfil (anônimo, sem cadastro): não é Pro — e o estilo Pro não abre para ele.
-    if (error && error.code === 'PGRST116') throw new Error('Este estilo é Pro.');
-    if (error || !perfil) throw new Error('Não foi possível conferir o acesso Pro agora. Tente de novo.');
+    if (error && error.code === 'PGRST116') throw erroParaPessoa('Este estilo é Pro.');
+    if (error || !perfil) throw erroParaPessoa('Não foi possível conferir o acesso Pro agora. Tente de novo.');
     const proAte = Date.parse(String(perfil.pro_ate || ''));
-    if (!perfil.is_admin && perfil.plano !== 'pro' && !(proAte > Date.now())) throw new Error('Este estilo é Pro.');
+    if (!perfil.is_admin && perfil.plano !== 'pro' && !(proAte > Date.now())) throw erroParaPessoa('Este estilo é Pro.');
   }
 
   // Fase 4: o download do conjunto do banco (parallax/xray) e a busca do vídeo
@@ -104,7 +104,7 @@ export async function prepararBriefingLP(uid: string, briefing: Record<string, u
       ? briefing[chaveUpload] as Record<string, unknown>
       : {};
     if (banco && Object.values(uploads).some((item) => typeof item === 'string' && item.startsWith('data:image/'))) {
-      throw new Error('Use o conjunto completo do banco ou envie os arquivos do efeito; não misture os dois.');
+      throw erroParaPessoa('Use o conjunto completo do banco ou envie os arquivos do efeito; não misture os dois.');
     }
   }
   const fotos = fotosDoBriefing(briefing.fotos_usuario);
@@ -124,11 +124,11 @@ export async function prepararBriefingLP(uid: string, briefing: Record<string, u
   }
   const video = decodificarMidia(briefing.video_usuario, 'video', 2.5 * 1024 * 1024, 'Vídeo');
   if (video) total += video.data.length;
-  if (total > 6 * 1024 * 1024) throw new Error('Os arquivos passam de 6 MB juntos. Reduza ou remova algum antes de criar a página.');
+  if (total > 6 * 1024 * 1024) throw erroParaPessoa('Os arquivos passam de 6 MB juntos. Reduza ou remova algum antes de criar a página.');
   // Fase 4: a busca do vídeo no banco (follow-mouse sem vídeo enviado) roda em
   // paralelo com a IA em `prepararMidiaBancoLP`. Se o banco não achar vídeo,
   // o erro aparece depois da IA — a cota do dia é devolvida pelo handler.
-  if (briefing.poster_usuario && !video) throw new Error('Envie o vídeo correspondente ao pôster.');
+  if (briefing.poster_usuario && !video) throw erroParaPessoa('Envie o vídeo correspondente ao pôster.');
   // Par/camadas enviados são conferidos quando existem (mesmo enquadramento,
   // transparência); a ausência não barra mais a geração — lp() deriva o
   // efeito da mesma foto e registra a degradação, como na prova aprovada.
@@ -136,21 +136,21 @@ export async function prepararBriefingLP(uid: string, briefing: Record<string, u
     const fundo = lidas.get('parallax_fundo'), meio = lidas.get('parallax_meio'), frente = lidas.get('parallax_frente');
     if (fundo && meio && frente) {
       if (meio.mime !== 'image/png' || frente.mime !== 'image/png' || !await pngTemTransparencia(meio.bytes) || !await pngTemTransparencia(frente.bytes)) {
-        throw new Error('As camadas do meio e da frente precisam ser PNG com transparência real.');
+        throw erroParaPessoa('As camadas do meio e da frente precisam ser PNG com transparência real.');
       }
       const tamanhos = [fundo, meio, frente].map((arquivo) => dimensoesImagem(arquivo.bytes, arquivo.mime));
       if (tamanhos.some((t) => !t) || tamanhos.some((t) => t![0] !== tamanhos[0]![0] || t![1] !== tamanhos[0]![1])) {
-        throw new Error('As três camadas precisam ter o mesmo tamanho e enquadramento.');
+        throw erroParaPessoa('As três camadas precisam ter o mesmo tamanho e enquadramento.');
       }
     }
   }
   if (estilo === 'xray' && !idsPacoteBanco(briefing.xray_banco, ['base', 'revelacao'])) {
     const base = lidas.get('xray_base'), revelacao = lidas.get('xray_revelacao');
     if (base && revelacao) {
-      if (base.data === revelacao.data) throw new Error('A imagem revelada precisa ser diferente da imagem base.');
+      if (base.data === revelacao.data) throw erroParaPessoa('A imagem revelada precisa ser diferente da imagem base.');
       const tamanhoBase = dimensoesImagem(base.bytes, base.mime), tamanhoRevelacao = dimensoesImagem(revelacao.bytes, revelacao.mime);
       if (!tamanhoBase || !tamanhoRevelacao || tamanhoBase[0] !== tamanhoRevelacao[0] || tamanhoBase[1] !== tamanhoRevelacao[1]) {
-        throw new Error('As duas imagens do Raio-X precisam ter o mesmo tamanho e enquadramento.');
+        throw erroParaPessoa('As duas imagens do Raio-X precisam ter o mesmo tamanho e enquadramento.');
       }
     }
   }
@@ -179,9 +179,9 @@ export async function prepararMidiaBancoLP(briefing: Record<string, unknown>, pr
   }
   if (estilo === 'follow-mouse' && !briefing.video_usuario) {
     const termo = limpo([briefing.briefing, briefing.oferta, briefing.negocio].filter(Boolean).join(' '), 300);
-    if (!termo) throw new Error('Descreva no briefing o vídeo que a página deve buscar no banco.');
+    if (!termo) throw erroParaPessoa('Descreva no briefing o vídeo que a página deve buscar no banco.');
     const encontrado = await buscarVideo(termo, prazoFinal);
-    if (!encontrado) throw new Error('O banco conectado não encontrou um vídeo compatível. Envie um vídeo MP4 ou WebM para usar este estilo.');
+    if (!encontrado) throw erroParaPessoa('O banco conectado não encontrou um vídeo compatível. Envie um vídeo MP4 ou WebM para usar este estilo.');
     return { ...briefing, video_usuario: encontrado.video, poster_usuario: null };
   }
   return briefing;
@@ -193,7 +193,7 @@ async function conferirPacoteBanco(resolvido: Record<string, unknown>, estilo: '
   const camadas = resolvido[chave] as Record<string, unknown> | undefined;
   const arquivos = campos.map((campo) => decodificarMidia(camadas?.[campo], 'imagem', 3 * 1024 * 1024, `Camada ${campo}`));
   if (arquivos.some((a) => !a)) {
-    throw new Error(estilo === 'parallax'
+    throw erroParaPessoa(estilo === 'parallax'
       ? 'Envie as três camadas da paisagem. O banco não garante um conjunto alinhado e com transparência.'
       : 'Envie as imagens base e revelada. O banco não garante um par alinhado do mesmo objeto.');
   }
@@ -207,23 +207,23 @@ async function conferirPacoteBanco(resolvido: Record<string, unknown>, estilo: '
   const total = fotosDoBriefing(resolvido.fotos_usuario).reduce((n, f) => n + f.data.length, 0)
     + arquivos.reduce((n, a) => n + (a?.data.length || 0), 0)
     + (poster?.data.length || 0) + (video?.data.length || 0);
-  if (total > 6 * 1024 * 1024) throw new Error('Os arquivos passam de 6 MB juntos. Reduza ou remova algum antes de criar a página.');
+  if (total > 6 * 1024 * 1024) throw erroParaPessoa('Os arquivos passam de 6 MB juntos. Reduza ou remova algum antes de criar a página.');
   if (estilo === 'parallax') {
     const meio = arquivos[1] as { data: string; mime: string; bytes: Uint8Array };
     const frente = arquivos[2] as { data: string; mime: string; bytes: Uint8Array };
     if (meio.mime !== 'image/png' || frente.mime !== 'image/png' || !await pngTemTransparencia(meio.bytes) || !await pngTemTransparencia(frente.bytes)) {
-      throw new Error('As camadas do meio e da frente precisam ser PNG com transparência real.');
+      throw erroParaPessoa('As camadas do meio e da frente precisam ser PNG com transparência real.');
     }
     const tamanhos = arquivos.map((a) => dimensoesImagem(a!.bytes, a!.mime));
     if (tamanhos.some((t) => !t) || tamanhos.some((t) => t![0] !== tamanhos[0]![0] || t![1] !== tamanhos[0]![1])) {
-      throw new Error('As três camadas precisam ter o mesmo tamanho e enquadramento.');
+      throw erroParaPessoa('As três camadas precisam ter o mesmo tamanho e enquadramento.');
     }
   } else {
     const [base, revelacao] = arquivos as { data: string; mime: string; bytes: Uint8Array }[];
-    if (base.data === revelacao.data) throw new Error('A imagem revelada precisa ser diferente da imagem base.');
+    if (base.data === revelacao.data) throw erroParaPessoa('A imagem revelada precisa ser diferente da imagem base.');
     const tamanhoBase = dimensoesImagem(base.bytes, base.mime), tamanhoRevelacao = dimensoesImagem(revelacao.bytes, revelacao.mime);
     if (!tamanhoBase || !tamanhoRevelacao || tamanhoBase[0] !== tamanhoRevelacao[0] || tamanhoBase[1] !== tamanhoRevelacao[1]) {
-      throw new Error('As duas imagens do Raio-X precisam ter o mesmo tamanho e enquadramento.');
+      throw erroParaPessoa('As duas imagens do Raio-X precisam ter o mesmo tamanho e enquadramento.');
     }
   }
 }

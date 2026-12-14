@@ -2,7 +2,7 @@
 // Pacote B: chamadas ao Magnific com prazo de 8 s (item 22) e download do
 // PNG pelo download único com teto e https (item 10), sempre dentro do
 // orçamento único da função (item 9).
-import { baixarBytes, erroDePrazo, fetchComPrazo } from './briefing.ts';
+import { baixarBytes, erroDePrazo, erroParaPessoa, fetchComPrazo } from './briefing.ts';
 
 type Recurso = Record<string, unknown>;
 
@@ -49,14 +49,14 @@ async function jsonMagnific(url: string, chave: string, prazoFinal?: number): Pr
         return dados as Recurso;
       });
   } catch (e) {
-    if (erroDePrazo(e)) throw new Error('A busca de mídia no banco demorou demais. Tente de novo.');
+    if (erroDePrazo(e)) throw erroParaPessoa('A busca de mídia no banco demorou demais. Tente de novo.');
     throw e;
   }
 }
 
 export async function buscarPacotesBancoLP(termo: string, estilo: 'parallax' | 'xray', chave: string, prazoFinal?: number): Promise<PacoteBancoLP[]> {
   const busca = termo.trim().slice(0, 180);
-  if (busca.length < 3) throw new Error('Escreva no briefing o que a página deve mostrar para buscar no banco.');
+  if (busca.length < 3) throw erroParaPessoa('Escreva no briefing o que a página deve mostrar para buscar no banco.');
   if (!chave) throw new Error('A busca de mídia no banco não está configurada.');
 
   const tipos = estilo === 'parallax' ? ['vector'] : ['photo', 'vector'];
@@ -122,7 +122,7 @@ export async function buscarPacotesBancoLP(termo: string, estilo: 'parallax' | '
 }
 
 export async function baixarPNGDoBancoLP(id: number, chave: string, prazoFinal?: number): Promise<{ bytes: Uint8Array; serie: string }> {
-  if (!Number.isSafeInteger(id) || id < 1) throw new Error('Escolha uma imagem válida do banco.');
+  if (!Number.isSafeInteger(id) || id < 1) throw erroParaPessoa('Escolha uma imagem válida do banco.');
   if (!chave) throw new Error('A busca de mídia no banco não está configurada.');
   const detalhe = await jsonMagnific(`${API}/${id}`, chave, prazoFinal);
   const dados = detalhe.data && typeof detalhe.data === 'object' ? detalhe.data as Recurso : {};
@@ -132,7 +132,7 @@ export async function baixarPNGDoBancoLP(id: number, chave: string, prazoFinal?:
   const serie = relacionados.same_series && typeof relacionados.same_series === 'object'
     ? relacionados.same_series as Recurso
     : {};
-  if (typeof serie.url !== 'string' || !serie.url) throw new Error('As imagens escolhidas não pertencem a um conjunto relacionado.');
+  if (typeof serie.url !== 'string' || !serie.url) throw erroParaPessoa('As imagens escolhidas não pertencem a um conjunto relacionado.');
   if (!formatos(dados).has('png')) throw new Error('A imagem escolhida não tem versão PNG no banco.');
 
   const download = await jsonMagnific(`${API}/${id}/download/png`, chave, prazoFinal);
@@ -146,10 +146,10 @@ export async function baixarPNGDoBancoLP(id: number, chave: string, prazoFinal?:
   } catch (e) {
     const status = (e as { status_http?: number }).status_http;
     if (status) throw new Error(`A imagem do banco não pôde ser baixada (HTTP ${status}).`);
-    if (/grande demais/.test(String((e as Error).message))) throw new Error('A imagem escolhida no banco passa do limite de 3 MB.');
-    if (erroDePrazo(e)) throw new Error('A imagem do banco demorou demais para baixar. Tente de novo.');
+    if (/grande demais/.test(String((e as Error).message))) throw erroParaPessoa('A imagem escolhida no banco passa do limite de 3 MB.');
+    if (erroDePrazo(e)) throw erroParaPessoa('A imagem do banco demorou demais para baixar. Tente de novo.');
     throw e;
   }
-  if (!bytes.length) throw new Error('A imagem escolhida no banco passa do limite de 3 MB.');
+  if (!bytes.length) throw erroParaPessoa('A imagem escolhida no banco passa do limite de 3 MB.');
   return { bytes, serie: serie.url };
 }

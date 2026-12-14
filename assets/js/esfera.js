@@ -4,7 +4,7 @@
 // - fica só a bolinha: sem voz, sem microfone e sem áudio; o "volume" virou um pulso pelo estado (repouso, pensando, respondendo);
 // - mede o próprio quadro em vez da janela inteira, e a cor dos pontos é a do texto do tema (branca no Drive e no Escuro);
 // - pausa fora de vista e com a aba escondida; com prefers-reduced-motion, desenha 1 quadro e fica parada.
-export function esfera(tela) {
+export function esfera(tela, sinal) {
   const ctx = tela.getContext('2d');
   let W = 0, H = 0, cor = '255,255,255';
   const parada = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,6 +92,9 @@ export function esfera(tela) {
   const aba = () => (document.hidden ? desligar() : ligar());
   document.addEventListener('visibilitychange', aba);
   function parar() { desligar(); io.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', aba); }
+  // Item 15: sair da tela desliga observers e ouvinte mesmo com a esfera
+  // pausada (antes só o laço de desenho percebia a saída).
+  sinal?.addEventListener('abort', parar, { once: true });
   if (parada) quadro(t0); else ligar();
 
   return {

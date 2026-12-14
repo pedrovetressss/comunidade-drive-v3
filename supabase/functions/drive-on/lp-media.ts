@@ -1,16 +1,18 @@
+import { erroParaPessoa } from './briefing.ts';
+
 export function decodificarMidia(v: unknown, tipo: 'imagem' | 'video', limite: number, rotulo: string) {
   if (v == null || v === '') return null;
-  if (typeof v !== 'string') throw new Error(`${rotulo}: arquivo inválido.`);
+  if (typeof v !== 'string') throw erroParaPessoa(`${rotulo}: arquivo inválido.`);
   const m = tipo === 'video'
     ? /^data:(video\/(?:mp4|webm));base64,([A-Za-z0-9+/]+={0,2})$/i.exec(v)
     : /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/i.exec(v);
   if (!m || m[2].length % 4 !== 0 || m[2].length > Math.ceil(limite / 3) * 4 + 4) {
-    throw new Error(`${rotulo}: formato ou tamanho inválido.`);
+    throw erroParaPessoa(`${rotulo}: formato ou tamanho inválido.`);
   }
   let bytes: Uint8Array;
   try { bytes = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0)); }
-  catch { throw new Error(`${rotulo}: arquivo inválido.`); }
-  if (!bytes.length || bytes.length > limite) throw new Error(`${rotulo}: o arquivo passa do limite permitido.`);
+  catch { throw erroParaPessoa(`${rotulo}: arquivo inválido.`); }
+  if (!bytes.length || bytes.length > limite) throw erroParaPessoa(`${rotulo}: o arquivo passa do limite permitido.`);
   const mime = m[1].toLowerCase();
   const assina = tipo === 'video'
     ? mime === 'video/mp4'
@@ -21,7 +23,7 @@ export function decodificarMidia(v: unknown, tipo: 'imagem' | 'video', limite: n
       : mime === 'image/jpeg'
         ? bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
         : String.fromCharCode(...bytes.slice(0, 4)) === 'RIFF' && String.fromCharCode(...bytes.slice(8, 12)) === 'WEBP';
-  if (!assina) throw new Error(`${rotulo}: o conteúdo não corresponde ao formato informado.`);
+  if (!assina) throw erroParaPessoa(`${rotulo}: o conteúdo não corresponde ao formato informado.`);
   return { data: v, mime, bytes };
 }
 

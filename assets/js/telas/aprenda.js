@@ -1,10 +1,10 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card: Ruim × Bom, "por que funciona" e, de lado, os bastidores da IA.
 // Desktop: 2 cards por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612141720';
-import * as D from '../dados.js?v=202612141720';
-import { estrelas, botaoSalvar } from './forbia.js?v=202612141720';
-import { cssDaTela } from '../ui.js?v=202612141720';
-import { abasNegocios } from './abas-negocios.js?v=202612141720';
+import { esc, ic, img, $$ } from '../ui.js?v=202612141830';
+import * as D from '../dados.js?v=202612141830';
+import { estrelas, botaoSalvar } from './forbia.js?v=202612141830';
+import { cssDaTela } from '../ui.js?v=202612141830';
+import { abasNegocios } from './abas-negocios.js?v=202612141830';
 await cssDaTela(import.meta.url);
 
 // Cada insight é um card no visual de post (roxo-noite, Bricolage, "Bom" em amarelo-sol), montado em HTML.
@@ -47,7 +47,7 @@ export function cardInsight(c, n = 1, total = 1) {
 }
 
 // Liga a troca horizontal dos cards: abas, arrastar com o mouse e a passagem automática (uma vez por card)
-function montarTrilhos(el) {
+function montarTrilhos(el, sinal) {
   const ir = (t, i) => t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' });
   const marcar = (t) => {
     const i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
@@ -87,7 +87,13 @@ function montarTrilhos(el) {
     const t = b.closest('.insight-post').querySelector('.post-trilho');
     t._mexeu = true; clearTimeout(t._auto);
     ir(t, Number(b.dataset.tela));
-  });
+  }, { signal: sinal });
+  // Item 15: ao sair da tela, o observer desconecta e os relógios param —
+  // antes ele seguia observando cards que já tinham saído do documento.
+  sinal?.addEventListener('abort', () => {
+    io?.disconnect();
+    $$('.post-trilho', el).forEach((t) => clearTimeout(t._auto));
+  }, { once: true });
 }
 
 // O insight do dia muda a cada dia, igual para todo mundo
@@ -112,14 +118,14 @@ export async function aprenda(foco) {
         `<button type="button" class="filtro" data-filtro="${esc(f)}" aria-pressed="${k === 0}" ${contagem(f) ? '' : 'disabled'}>Dicas <span class="fraco">${contagem(f)}</span></button>`).join('')}</div>
         ${termos ? `<button type="button" class="filtro filtro-termos" data-filtro="termos" aria-pressed="false">${ic('cpu', 'p')}Termos de IA e programação <span class="fraco">${termos}</span></button>` : ''}</div>
       <div class="insights">${a.cards.map((c, i) => `<div data-nivel="${esc(c.nivel)}"${c.base ? ' data-base hidden' : ''}>${cardInsight(c, i + 1, a.cards.length)}</div>`).join('')}</div>`,
-    montar: (el) => {
+    montar: (el, sinal) => {
       el.addEventListener('click', (e) => {
         const f = e.target.closest('[data-filtro]');
         if (!f) return;
         $$('[data-filtro]', el).forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
         $$('[data-nivel]', el).forEach((x) => { const v = f.dataset.filtro; x.hidden = v === 'termos' ? !('base' in x.dataset) : 'base' in x.dataset || (v !== 'Todos' && x.dataset.nivel !== v); });
-      });
-      montarTrilhos(el);
+      }, { signal: sinal });
+      montarTrilhos(el, sinal);
       if (foco && document.getElementById(`i-${foco}`)?.closest('[data-base]')) el.querySelector('[data-filtro="termos"]')?.click();
       if (foco) document.getElementById(`i-${foco}`)?.scrollIntoView({ block: 'start' });
     },

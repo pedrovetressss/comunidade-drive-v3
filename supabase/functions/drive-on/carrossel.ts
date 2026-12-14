@@ -3,7 +3,7 @@
 import { json, sb, texto } from './base.ts';
 import { gerar } from './modelos.ts';
 import { devolverCota, logErroLP, registrar } from './logs.ts';
-import { baixarBytes, briefingTexto, comPrazo, contraste, fotosDoBriefing, ICONES_CAR, lerBriefing, limpo, nomeNegocio, norm, paletaDoBriefing, paletaSegura, partesComFotos, semInvencao, tempoRestanteMs, type PaletaUsuario } from './briefing.ts';
+import { baixarBytes, briefingTexto, comPrazo, contraste, mensagemParaPessoa, fotosDoBriefing, ICONES_CAR, lerBriefing, limpo, nomeNegocio, norm, paletaDoBriefing, paletaSegura, partesComFotos, semInvencao, tempoRestanteMs, type PaletaUsuario } from './briefing.ts';
 import { arteBanco, b64, buscarCandidatas, embedsEmLote, escolherFotosPorSentido, linkSemMarca } from './midia.ts';
 
 // ---- Carrossel (parte 3.5): o método da fábrica de conteúdo (@s4yonnara): pauta → estratégia → escrita → design → aprovação ----
@@ -245,7 +245,9 @@ export async function carrosselManha(uid: string, id: number, prazoFinal?: numbe
     return json(200, { ok: true });
   } catch (e) {
     await devolverCota(uid, 'geracao_carrossel', prazoFim);
-    return falha(String((e as Error).message || e));
+    // Item 28: detalhe no log; a falha gravada leva a mensagem da pessoa.
+    logErroLP('carrossel_manha', { rascunho_id: id, erro: String((e as Error).message || e).slice(0, 200) });
+    return falha(mensagemParaPessoa(e));
   }
 }
 

@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612141720';
-import { sb } from '../supabase.js?v=202612141720';
-import { md } from '../markdown.js?v=202612141720';
-import * as C from '../conta.js?v=202612141720';
-import { esfera } from '../esfera.js?v=202612141720';
-import { voltarSimples } from './forbia.js?v=202612141720';
-import { ICONES } from '../icones.js?v=202612141720';
-import { cssDaTela } from '../ui.js?v=202612141720';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612141830';
+import { sb } from '../supabase.js?v=202612141830';
+import { md } from '../markdown.js?v=202612141830';
+import * as C from '../conta.js?v=202612141830';
+import { esfera } from '../esfera.js?v=202612141830';
+import { voltarSimples } from './forbia.js?v=202612141830';
+import { ICONES } from '../icones.js?v=202612141830';
+import { cssDaTela } from '../ui.js?v=202612141830';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612141720'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612141830'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -26,7 +26,11 @@ async function chamar(corpo) {
   }
   return data;
 }
-const usoHoje = async () => { const { data } = await sb.rpc('ia_uso_hoje_v3'); return data; };
+const usoHoje = async () => {
+  const { data, error } = await sb.rpc('ia_uso_hoje_v3');
+  if (error) throw error;
+  return data;
+};
 
 // Bateu no limite: o caminho para o Pro (o evento bateu_limite já foi gravado no servidor, e alimenta os sinais)
 function limiteHTML(uso, tipo) {
@@ -42,7 +46,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612141720').then((m) => m.mostrarSinal('limite')), 600);
+  setTimeout(() => import('../sinal.js?v=202612141830').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
 }
 
 // =====================================================================================
@@ -59,7 +63,10 @@ const CRIAR = [['#/ia/pagina', 'app-window', 'Página'], ['#/ia/carrossel', 'lay
 
 // A conversa só dura enquanto a pessoa está nesta tela (Pedro, 08/12: "quando o usuario sair a conversa limpa"):
 // ao abrir, apaga o que sobrou (fechou a aba no meio); ao trocar de tela, apaga na hora. O RLS só deixa apagar as próprias linhas.
-const limparConversa = () => sb.from('chat_v3').delete().gte('id', 0).then(() => {}, () => {});
+const limparConversa = () => sb.from('chat_v3').delete().gte('id', 0).then(
+  ({ error }) => { if (error) console.warn('Não deu para limpar a conversa anterior.', error); },
+  (erro) => console.warn('Não deu para limpar a conversa anterior.', erro),
+);
 let vigiaSaida = false;
 export function chat() {
   if (!vigiaSaida) {
@@ -86,7 +93,7 @@ export function chat() {
         <div class="ia-sugestoes" aria-label="Sugestões para começar">${SUGESTOES.map(([r, t]) => `<button type="button" data-sugestao="${esc(t)}">${esc(r)}</button>`).join('')}</div>
         <div class="ia-entrada">${formHTML(uso)}</div>
       </section>`,
-    montar: (el) => montarChat(el, uso),
+    montar: (el, sinal) => montarChat(el, uso, sinal),
   };
 }
 function formHTML(uso) {
@@ -102,9 +109,9 @@ function formHTML(uso) {
 // Aviso curto quando a IA não respondeu (Parte 3D): a pessoa não vê o fallback, só o "Tentar de novo" se tudo cair
 const erroChat = (msg, texto) => `<div class="ia-msg ela erro-ia"><p>${esc(msg)}</p><button class="btn fantasma" type="button" data-tentar="${esc(texto)}">${ic('refresh-cw')}Tentar de novo</button></div>`;
 const erroGerador = (msg) => `<div class="card pad erro-ia">${ic('triangle-alert', 'g')}<p>${esc(msg)}</p><button class="btn fantasma" type="button" data-tentar>${ic('refresh-cw')}Tentar de novo</button></div>`;
-function montarChat(el, usoInicial) {
+function montarChat(el, usoInicial, sinal) {
   const raiz = el.querySelector('[data-ia]');
-  const core = esfera(raiz.querySelector('.ia-esfera'));
+  const core = esfera(raiz.querySelector('.ia-esfera'), sinal);
   const lista = raiz.querySelector('.ia-msgs');
   const rolar = () => lista.lastElementChild?.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   if (lista.children.length) setTimeout(() => lista.lastElementChild.scrollIntoView({ block: 'end' }), 50);
@@ -171,7 +178,13 @@ function montarChat(el, usoInicial) {
   // antiga e lê o uso, e só então troca a área de digitar pelo aviso de limite, se
   // acabou — sem travar a entrada. Se a pessoa já digitou algo, não mexe no texto.
   if (usoInicial == null) {
-    Promise.all([limparConversa(), usoHoje().catch(() => null)]).then(([, uso]) => {
+    Promise.all([limparConversa(), usoHoje().catch((erro) => {
+      // Item 54: sem conferir o uso, a tela não finge que está tudo certo —
+      // avisa uma vez; o limite continua conferido no servidor ao enviar.
+      console.error('Não deu para conferir o uso da IA:', erro);
+      if (raiz.isConnected) toast('Não deu para conferir o seu uso da IA agora. O limite continua valendo ao enviar.', 'info');
+      return null;
+    })]).then(([, uso]) => {
       if (!raiz.isConnected || !uso) return;
       const entrada = raiz.querySelector('.ia-entrada');
       if (!entrada) return;
@@ -183,7 +196,7 @@ function montarChat(el, usoInicial) {
       const t2 = entrada.querySelector('textarea');
       if (t2 && digitado) t2.value = digitado;
       if (resta <= 0 && !uso.pro) semLimite('chat');
-    }).catch(() => {});
+    }).catch((erro) => console.error('Não deu para preparar o chat:', erro));
   } else {
     limparConversa();
   }
@@ -421,7 +434,7 @@ export async function clonarSite() {
         <div class="acoes"><button class="btn acao" type="submit">${ic('copy')}Clonar site</button></div>
       </form>
       <div class="ia-resultado" aria-live="polite">${ultimo ? resultadoLP(ultimo) : ''}</div>`,
-    montar: (el) => montarClonador(el, ultimo),
+    montar: (el, sinal) => montarClonador(el, ultimo, sinal),
   };
 }
 
@@ -810,13 +823,13 @@ async function gerador(qual) {
       </form>
       <div class="ia-resultado" aria-live="polite">${ultimo ? resultado(qual, ultimo) : ''}</div>
       ${qual === 'carrossel' ? '<div class="ia-manha" data-manha></div>' : ''}`,
-    montar: (el) => montarGerador(el, qual),
+    montar: (el, sinal) => montarGerador(el, qual, sinal),
   };
 }
 
 const resultado = (qual, r) => (qual === 'pagina' ? resultadoLP(r) : qual === 'motion' ? resultadoMotion(r) : qual === 'carrossel' ? resultadoCarrossel(r) : resultadoPosts(r));
 
-function montarClonador(el, ultimo) {
+function montarClonador(el, ultimo, sinal) {
   const form = el.querySelector('[data-clonador]');
   const saida = el.querySelector('.ia-resultado');
   let atual = ultimo;
@@ -839,7 +852,7 @@ function montarClonador(el, ultimo) {
     };
     const bt = form.querySelector('[type=submit]'); bt.disabled = true;
     saida.innerHTML = '<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b>Lendo a referência e montando o site…</b></p><p class="fraco">Pode levar até 60 segundos. Não feche esta tela.</p></div>';
-    const core = esfera(saida.querySelector('.ia-esfera')); core.estado('pensando');
+    const core = esfera(saida.querySelector('.ia-esfera'), sinal); core.estado('pensando');
     saida.scrollIntoView({ block: 'start', behavior: 'smooth' });
     try {
       const r = await chamar({ acao: 'clone-site', briefing: dados });
@@ -862,7 +875,7 @@ function montarClonador(el, ultimo) {
   saida.addEventListener('click', (e) => { if (e.target.closest('.erro-ia [data-tentar]')) form.requestSubmit(); });
 }
 
-function montarGerador(el, qual) {
+function montarGerador(el, qual, sinal) {
   const G = GER[qual];
   const form = el.querySelector('[data-gerador]');
   const saida = el.querySelector('.ia-resultado');
@@ -909,7 +922,7 @@ function montarGerador(el, qual) {
       atualizarDicaMidiaLP(form, estiloTipo);
       const midiaBloco = form.querySelector('[data-midia-bloco]');
       if (midiaBloco) midiaBloco.outerHTML = midiaHTML(qual, estiloTipo);
-    });
+    }, { signal: sinal });
   }
   let atual = C.lembrado(`${G.chave}-resultado`);
   if (atual) ligarResultado(saida, qual, atual);
@@ -1029,14 +1042,16 @@ function montarGerador(el, qual) {
     saida.innerHTML = mostraProgresso
       ? `<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b data-progresso-etapa>${esc(esperando)}</b></p><p class="fraco" data-progresso-passo>Começando…</p><p class="fraco">${esc(G.leva || 'Leva de 15 a 60 segundos.')} Não feche esta tela.</p></div>`
       : `<div class="card pad ia-gerando"><canvas class="ia-esfera" aria-hidden="true"></canvas><p><b>${esc(esperando)}</b></p><p class="fraco">${esc(G.leva || 'Leva de 15 a 60 segundos.')} Não feche esta tela.</p></div>`;
-    const core = esfera(saida.querySelector('.ia-esfera')); core.estado('pensando');
+    const core = esfera(saida.querySelector('.ia-esfera'), sinal); core.estado('pensando');
     saida.scrollIntoView({ block: 'start', behavior: 'smooth' });
     let vigiaProgresso = null;
     if (progressoId) {
       const inicio = Date.now();
+      let progressoAvisado = false;
       const consultarProgresso = async () => {
         try {
-          const { data } = await sb.from('ia_progresso_v3').select('etapa').eq('id', progressoId).maybeSingle();
+          const { data, error } = await sb.from('ia_progresso_v3').select('etapa').eq('id', progressoId).maybeSingle();
+          if (error) throw error;
           const etapa = data?.etapa;
           if (!ETAPAS_LP[etapa]) return;
           const etapaEl = saida.querySelector('[data-progresso-etapa]');
@@ -1044,7 +1059,11 @@ function montarGerador(el, qual) {
           etapaEl.textContent = ETAPAS_LP[etapa];
           const passoEl = saida.querySelector('[data-progresso-passo]');
           if (passoEl) passoEl.textContent = `Etapa ${ORDEM_ETAPAS_LP.indexOf(etapa) + 1} de ${ORDEM_ETAPAS_LP.length} · ${Math.round((Date.now() - inicio) / 1000)} s`;
-        } catch { /* sem a tabela de progresso, fica o texto fixo de antes */ }
+        } catch (erro) {
+          // Sem a tabela de progresso, fica o texto fixo de antes — registrado
+          // uma vez só, sem repetir a cada consulta de 2 s (item 54).
+          if (!progressoAvisado) { progressoAvisado = true; console.warn('Não deu para acompanhar o progresso da geração.', erro); }
+        }
       };
       consultarProgresso();
       vigiaProgresso = setInterval(consultarProgresso, 2000);
@@ -1500,7 +1519,8 @@ async function manha(el, form) {
     sb.from('carrossel_manha_v3').select('ativo, briefing').maybeSingle(),
     sb.from('carrossel_rascunho_v3').select('id, status, resultado, dia').order('dia', { ascending: false }).limit(1).maybeSingle(),
   ]);
-  if (e1 || e2 || !caixa.isConnected) return; // tabelas ainda não estão no ar: o bloco não aparece
+  if (e1 || e2) { console.warn('Não deu para carregar o carrossel da manhã.', e1 || e2); return; } // tabelas ainda não estão no ar: o bloco não aparece
+  if (!caixa.isConnected) return;
   const pro = C.pro();
   const hoje = rasc && rasc.status === 'rascunho' && rasc.resultado ? rasc : null;
   caixa.innerHTML = `${hoje ? `<div class="ia-resultado-manha">${resultadoCarrossel(hoje.resultado, hoje.id)}</div>` : ''}
@@ -1522,7 +1542,7 @@ async function manha(el, form) {
     const briefing = Object.fromEntries(GER.carrossel.campos.map((f) => [f.id, f.tipo === 'paleta' ? parsePaleta(form.elements[f.id].value) : form.elements[f.id].value.trim()]));
     if (liga && briefing.briefing.length < 2) { toast('Preencha o briefing primeiro.', 'info'); form.elements.briefing.focus(); return; }
     const { error } = await sb.rpc('carrossel_manha_salvar_v3', { p_briefing: briefing, p_ativo: Boolean(liga) });
-    if (error) { toast(esc(error.message), 'erro'); return; }
+    if (error) { console.error('Não deu para salvar o carrossel da manhã:', error); toast('Não deu para salvar agora. Tente de novo.', 'erro'); return; }
     toast(liga ? 'Pronto: amanhã às 7h tem rascunho novo aqui.' : 'Desligado.', 'ok');
     manha(el, form);
   };

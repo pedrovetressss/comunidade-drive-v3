@@ -1,10 +1,10 @@
 // As 5 perguntas do primeiro acesso (ARQUITETURA 3.4). Uma por tela, com voltar, "Pular por agora"
 // e a linha "Isso muda". O resultado sai dos dados (níveis, jornadas, projetos, guias, negócios, insights).
-import { MARCA, marcaHTML } from '../marca.js?v=202612141720';
-import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612141720';
-import * as C from '../conta.js?v=202612141720';
-import * as D from '../dados.js?v=202612141720';
-import { cssDaTela } from '../ui.js?v=202612141720';
+import { MARCA, marcaHTML } from '../marca.js?v=202612141830';
+import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612141830';
+import * as C from '../conta.js?v=202612141830';
+import * as D from '../dados.js?v=202612141830';
+import { cssDaTela } from '../ui.js?v=202612141830';
 await cssDaTela(import.meta.url);
 
 // Monta o plano a partir das respostas (a mesma conta do servidor para o nível)
@@ -103,15 +103,22 @@ export async function tela(hash, { aoTerminar }) {
   }
   async function resultado() {
     raizEl.innerHTML = `${topo()}<div class="carregando"><span class="giro"></span>Montando o seu plano</div>`;
-    const pl = await plano(r);
+    // Item 17: montar o plano fora do try travava a tela nessa frase se
+    // qualquer dado falhasse. Agora o erro tem saída: tentar de novo ou pular.
+    let pl;
     try {
+      pl = await plano(r);
       await C.salvarQuiz({ ...r, jornada: pl.jornada?.id, primeiro_passo: pl.passo && { href: pl.passo.href, titulo: pl.passo.titulo, tipo: pl.passo.tipo },
         indicacao: pl.indicacao && { href: pl.indicacao.href, titulo: pl.indicacao.titulo, texto: pl.indicacao.texto }, ritmo: pl.ritmo });
       C.lembrar('quiz-depois', null);
     } catch (erro) {
-      raizEl.innerHTML = `${topo()}<div class="card vazio">${ic('triangle-alert', 'g')}<h2>Não consegui salvar</h2><p>${esc(erro.message)}</p>
-        <button class="btn" id="denovo">${ic('refresh-cw')}Tentar de novo</button></div>`;
+      console.error(erro);
+      raizEl.innerHTML = `${topo()}<div class="card vazio" role="alert">${ic('triangle-alert', 'g')}<h2>Não consegui montar o seu plano</h2>
+        <p>Algo falhou agora. Confira a conexão e tente de novo — as suas respostas continuam aqui.</p>
+        <div class="acoes"><button class="btn" id="denovo">${ic('refresh-cw')}Tentar de novo</button>
+        <button class="btn fantasma" id="pular">Pular por agora</button></div></div>`;
       $('#denovo').onclick = resultado;
+      $('#pular').onclick = pular;
       return;
     }
     const R = q.resultado;

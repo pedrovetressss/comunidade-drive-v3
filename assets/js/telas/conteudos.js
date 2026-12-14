@@ -1,13 +1,13 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640 } from '../ui.js?v=202612141720';
-import * as C from '../conta.js?v=202612141720';
-import * as D from '../dados.js?v=202612141720';
-import * as F from './forbia.js?v=202612141720';
-import { cssDaTela } from '../ui.js?v=202612141720';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612141720';
-import { abasNegocios } from './abas-negocios.js?v=202612141720';
-import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612141720';
-import { textoBiblioteca } from '../busca.js?v=202612141720';
+import { esc, ic, img, video, v640 } from '../ui.js?v=202612141830';
+import * as C from '../conta.js?v=202612141830';
+import * as D from '../dados.js?v=202612141830';
+import * as F from './forbia.js?v=202612141830';
+import { cssDaTela } from '../ui.js?v=202612141830';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612141830';
+import { abasNegocios } from './abas-negocios.js?v=202612141830';
+import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612141830';
+import { textoBiblioteca } from '../busca.js?v=202612141830';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
@@ -98,7 +98,7 @@ export async function projetoEtapa(slug, n) {
         ant: ant && { href: `${mapa}/${ant.n}`, rotulo: `Etapa ${k}` }, seg: seg && { href: `${mapa}/${seg.n}`, rotulo: `Etapa ${k + 2}` } })}
       ${primeira ? '' : F.aviso()}
     </div></div>`,
-    montar: (el) => ligarEtapas(el),
+    montar: (el, sinal) => ligarEtapas(el, sinal),
   };
 }
 
@@ -151,7 +151,7 @@ export async function guia(slug) {
       ${depois || rel ? F.bloco('depois', `<div class="texto-md">${depois}</div>${rel}`) : ''}
       ${F.aviso()}
     </div>${F.indice()}</div>`,
-    montar: (el) => F.montarIndice(el),
+    montar: (el, sinal) => F.montarIndice(el, sinal),
   };
 }
 
@@ -211,6 +211,6 @@ export async function ferramenta(slug) {
       ${F.bloco('precisa', `<dl class="precisa">${[['Linguagem', f.linguagem], ['Atualizado', f.ultima_atualizacao], ['No GitHub', f.estrelas ? `${n(f.estrelas)} estrelas` : '']].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`, 'Detalhes')}
       ${F.linksFinais(botoes.filter(F.ehGithub))}
     </div>${F.indice()}</div>`,
-    montar: (el) => F.montarIndice(el),
+    montar: (el, sinal) => F.montarIndice(el, sinal),
   };
 }

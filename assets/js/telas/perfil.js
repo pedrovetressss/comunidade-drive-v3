@@ -1,11 +1,11 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612141720';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612141720';
-import * as C from '../conta.js?v=202612141720';
-import * as D from '../dados.js?v=202612141720';
-import { render } from '../app.js?v=202612141720';
-import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612141720';
-import './planos.js?v=202612141720'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
+import { MARCA } from '../marca.js?v=202612141830';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612141830';
+import * as C from '../conta.js?v=202612141830';
+import * as D from '../dados.js?v=202612141830';
+import { render } from '../app.js?v=202612141830';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612141830';
+import './planos.js?v=202612141830'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
 await cssDaTela(import.meta.url);
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -49,14 +49,20 @@ export async function perfil() {
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Ajuda</h2>
         <div class="acoes"><a class="btn fantasma" href="${MARCA.whatsapp}" target="_blank" rel="noopener">${ic('message-circle')}Suporte no WhatsApp</a></div></section>
       <section class="secao"><button class="btn fantasma" id="sair">${ic('log-out')}Sair da conta</button></section>`,
-    montar: (el) => {
+    montar: (el, sinal) => {
+      // Item 14: o ouvinte morre ao sair da tela; sem isso acumulava no
+      // <main> persistente e o olho ligava e desligava junto na revisita.
       el.addEventListener('click', (e) => {
         const b = e.target.closest('[data-mostrar]');
         if (!b) return;
         const inp = $(`#${b.dataset.mostrar}`, el); const ver = inp.type === 'password';
         inp.type = ver ? 'text' : 'password'; b.innerHTML = ic(ver ? 'eye-off' : 'eye');
-      });
-      $('#sair', el).onclick = async () => { await C.sair(); location.hash = '#/entrar'; };
+        b.setAttribute('aria-label', ver ? 'Esconder a senha' : 'Mostrar a senha');
+      }, { signal: sinal });
+      $('#sair', el).onclick = async () => {
+        try { await C.sair(); location.hash = '#/entrar'; }
+        catch (erro) { toast(esc(erro.message), 'triangle-alert'); }
+      };
       const form = (id, fn) => $(id, el)?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const f = e.target; const msg = $('.erro', f); const bt = $('button[type=submit]', f);
@@ -127,7 +133,10 @@ export async function voce() {
           <button class="voce-linha voce-sair" id="sair">${ic('log-out')}<span><b>Sair da conta</b></span></button>
         </section>
       </div>`,
-    montar: (el) => { $('#sair', el).onclick = async () => { await C.sair(); location.hash = '#/entrar'; }; },
+    montar: (el) => { $('#sair', el).onclick = async () => {
+      try { await C.sair(); location.hash = '#/entrar'; }
+      catch (erro) { toast(esc(erro.message), 'triangle-alert'); }
+    }; },
   };
 }
 
