@@ -1,12 +1,12 @@
 // Temporada (parte 3.3, lote 6; planta 1.3): a jornada do mês, com o assunto de IA do momento, e a barra de prêmios grátis e Pro.
 // Também os prêmios da sequência (3, 7 e 30 dias). O servidor confere e entrega cada prêmio (schema-v3-temporada.sql);
 // a tela só mostra quanto falta e o botão de resgatar.
-import { esc, ic, img, toast } from '../ui.js?v=202612141412';
-import * as C from '../conta.js?v=202612141412';
-import * as D from '../dados.js?v=202612141412';
-import * as F from './forbia.js?v=202612141412';
-import { render, marcarTopoSujo } from '../app.js?v=202612141412';
-import { cssDaTela } from '../ui.js?v=202612141412';
+import { esc, ic, img, toast } from '../ui.js?v=202612141439';
+import * as C from '../conta.js?v=202612141439';
+import * as D from '../dados.js?v=202612141439';
+import * as F from './forbia.js?v=202612141439';
+import { render, marcarTopoSujo } from '../app.js?v=202612141439';
+import { cssDaTela } from '../ui.js?v=202612141439';
 await cssDaTela(import.meta.url);
 
 const hojeBR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
@@ -109,7 +109,7 @@ export async function blocoTemporada() {
           <div class="passe-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="${p.ms.length}" aria-valuenow="${p.feitas}" aria-label="Progresso da temporada"><span class="passe-segs" aria-hidden="true">${segs}</span></div></div>
         <div class="acoes"><a class="btn acao" href="#/jornada/${j.id}">${p.feitas ? 'Continuar' : 'Começar'}${ic('arrow-right')}</a></div>
       </div></div>
-    <div class="passe-trilha-cab"><h3>Trilha de prêmios</h3><p>Utilidade, acesso e método — sem moeda, sem sorteio.</p></div><div class="passe-trilhas">${pro}${gratis}</div></section>`;
+    <div class="passe-trilha-cab"><h3>Trilha de prêmios</h3></div><div class="passe-trilhas">${pro}${gratis}</div></section>`;
 }
 
 // Prêmios da sequência (conquistas.json): 3 dias vale enquanto durar; 7 e 30 dias, pelo melhor recorde, com resgate
@@ -130,7 +130,7 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   const premio = b.dataset.premio;
   if (premio.startsWith('bau:')) {
-    const B = await import('./bau.js?v=202612141412');
+    const B = await import('./bau.js?v=202612141439');
     const jornada = b.dataset.jornada || (await F.proximaMissao())?.jornada?.id;
     B.mostrarBauPremio(premio, premio.includes('temporada') ? 'Prêmio da temporada' : 'Prêmio da sequência · 7 dias', jornada);
     return;

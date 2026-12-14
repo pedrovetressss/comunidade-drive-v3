@@ -294,3 +294,29 @@
   .pp-arte-premio { width: 60px; height: 60px; top: 38px; }
   .passe-premio.com-arte-premio b, .passe-premio.com-arte-premio small { padding-right: 68px; }
 }
+
+/* Seções leves (pedido do Pedro, 14/12): o card da Season e a trilha com
+   menos altura e menos disputa de atenção. Nada sai de função: selos,
+   período, subtítulo inteiro, método com a explicação, próximo marco,
+   progresso, botão e todos os prêmios continuam — só descem de tamanho. */
+.passe-corpo { padding: 26px 30px; gap: 9px; }
+.passe-corpo h2 { font-size: clamp(2rem, 1.6rem + 1.7vw, 3rem); }
+.passe-metodo { grid-template-columns: 100px minmax(0,1fr); }
+.passe-metodo-arte { min-height: 88px; }
+.passe-linha.pro .passe-rot.com-arte { min-height: 196px; }
+@media (max-width: 720px) {
+  .passe-fundo { height: 148px; }
+  .passe-corpo { padding: 100px 18px 16px; gap: 10px; }
+  .passe-corpo h2 { font-size: 1.78rem; }
+  .passe-corpo > p { font-size: .93rem; line-height: 1.45; }
+  .passe-metodo { grid-template-columns: 64px minmax(0,1fr); gap: 11px; padding: 10px; }
+  .passe-metodo-arte { min-height: 0; }
+  .passe-metodo b { font-size: 1.02rem; }
+  .passe-metodo small { font-size: .82rem; line-height: 1.4; }
+  .passe-progresso { font-size: .82rem; }
+  .passe-corpo .acoes .btn { min-height: 50px; }
+  .passe-linha { padding: 10px; gap: 10px; }
+  .passe-linha.pro .passe-rot.com-arte { min-height: 118px; }
+  .passe-linha.gratis .passe-rot.com-arte { min-height: 76px; }
+  .passe-premio { padding: 26px 12px 12px; }
+}

@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612141412';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612141412';
-import { sb } from './supabase.js?v=202612141412';
-import * as D from './dados.js?v=202612141412';
+import { MARCA } from './marca.js?v=202612141439';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612141439';
+import { sb } from './supabase.js?v=202612141439';
+import * as D from './dados.js?v=202612141439';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -74,7 +74,7 @@ const SECOES = {
     const periodo = [season.inicio, season.fim].map((d) => new Date(`${d}T12:00:00`)
       .toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '')).join(' a ');
     const dias = Math.round((Date.parse(`${season.fim}T12:00:00`) - Date.parse(`${hoje}T12:00:00`)) / 86400000) + 1;
-    const marco = { ia: (x) => `${x.meta} missões`, pro: () => 'ilha grátis', bau: (x) => `${x.meta} missões` };
+    const marco = { ia: (x) => `${x.meta} missões`, pro: () => 'ilha 1', bau: (x) => `${x.meta} missões` };
     const iconePremio = { ia: 'sparkles', pro: 'zap', bau: 'gift' };
     // Traço curvado do app (jornada.css: .trilha), em duas versões porque o
     // caminho muda de direção: deitado no desktop, em pé no celular.
@@ -90,10 +90,11 @@ const SECOES = {
       <div class="lp-caminho">${traco}
       <ol class="lp-season-trilha">${j.ilhas.map((i, k) => `<li class="${k % 2 ? 'baixa' : 'alta'}"><a class="lp-ilha${k === 0 ? ' acesa' : ''}${i.pro ? ' pro' : ''}" href="app/#/cadastro"${dest(`#/jornada/${j.id}/${i.inicio}`)}>
         <span class="lp-ilha-arte">${img(i.capa, v640(i.capa), '')}</span>
-        <span class="lp-ilha-txt"><small>Ilha ${k + 1} · ${i.pro ? 'Pro' : 'grátis'}</small><b>${esc(i.titulo)}</b><span>${i.missoes} missões</span></span></a></li>`).join('')}</ol></div>
+        <span class="lp-ilha-txt"><small>Ilha ${k + 1} · ${i.pro ? 'Pro' : 'grátis'}</small><b>${esc(i.titulo)}</b></span></a></li>`).join('')}</ol></div>
+      <div class="lp-season-trilha-premios"><h4>Trilha de prêmios</h4>
       <ol class="lp-season-premios">${season.premios.map((x) => `<li>
         <span class="lp-premio-marco">${ic(iconePremio[x.id] || 'gift', 'p')}${esc(marco[x.id] ? marco[x.id](x) : '')}</span>
-        <b>${esc(x.titulo)}</b><small>${esc(x.texto)}</small></li>`).join('')}</ol>
+        <b>${esc(x.titulo)}</b><small>${esc(x.texto)}</small></li>`).join('')}</ol></div>
       <div class="lp-season-pe">
         <a class="lp-season-metodo" href="app/#/cadastro"${dest('#/temporada/metodo')}>
           ${img('assets/midia/temporada/metodo.webp', 'assets/midia/temporada/metodo-640.webp', '')}
@@ -108,18 +109,19 @@ const SECOES = {
     // de primeira leitura. Os projetos não são cards depois dos passos: eles
     // moram dentro do passo 1, porque na prática é ali que a pessoa escolhe.
     // Depois é instalar com um prompt e usar ou vender. Sem selo solto.
-    $('#lp-projetos-linha').textContent = 'São sistemas prontos: você instala com um prompt, usa no seu negócio ou vende para empresas e pequenos negócios.';
     const escolhas = resumo.projetos.map((x) => `<a class="lp-escolha" href="app/#/cadastro"${dest(`#/projetos/${x.slug}`)}>
         <span class="lp-escolha-midia">${img(x.capa, x.capa_640, '')}</span>
         <span class="lp-escolha-txt"><b>${esc(x.titulo)}</b><small>${esc(x.linha)}</small></span>${ic('arrow-right', 'p')}</a>`).join('');
+    // Seções leves (pedido do Pedro, 14/12): o passo 1 não repete o título
+    // numa linha embaixo — os projetos logo abaixo já dizem a escolha.
     const passos = [
-      ['Escolha pelo resultado', 'Escolha o que você quer entregar:', `<div class="lp-escolhas">${escolhas}</div>`],
+      ['Escolha pelo resultado', '', `<div class="lp-escolhas">${escolhas}</div>`],
       ['Instale com um prompt', 'Cole o prompt no Claude Code, Codex ou Cursor e ele monta tudo para você.', ''],
       ['Use ou venda', 'Confira com os passos do projeto, entregue funcionando e cobre pelo serviço.', ''],
     ];
     $('#lp-projetos').innerHTML = `<ol class="lp-passos">${passos.map(([t, l, extra], k) => `<li>
       <span class="lp-passo-n">${k + 1}</span>
-      <div class="lp-passo-corpo"><b>${esc(t)}</b><p>${esc(l)}</p>${extra}</div></li>`).join('')}</ol>`;
+      <div class="lp-passo-corpo"><b>${esc(t)}</b>${l ? `<p>${esc(l)}</p>` : ''}${extra}</div></li>`).join('')}</ol>`;
   } },
   negocios: { alvo: '#lp-negocios', montar: async () => {
     const resumo = await D.resumoLanding();
@@ -464,7 +466,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612141412');
+          const MO = await import('./motion.js?v=202612141439');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
