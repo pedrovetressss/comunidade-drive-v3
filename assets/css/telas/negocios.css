@@ -1,36 +1,6 @@
-/* Estilo só da tela Negócios com IA (assets/js/telas/negocios.js carrega este arquivo antes de desenhar). */
-/* Acesso rápido no topo (pedido do Pedro, 14/12): as opções atuais visíveis logo na abertura,
-   rolando até a seção na própria tela. A organização abaixo continua a mesma. Linha compacta
-   com ícone ao lado do texto e largura pelo conteúdo; se uma opção sumir, as outras se
-   rearranjam sem quebrar (flex, sem grade fixa de 5). */
-.acesso-rapido-negocios { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
-.acesso-rapido-negocios button { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 16px;
-  border: 1px solid var(--borda); border-radius: 999px; background: var(--superficie); color: var(--texto);
-  font: 700 .9375rem/1.25 var(--drive-font-body); cursor: pointer;
-  transition: border-color var(--drive-dur-rapida), background var(--drive-dur-rapida), transform var(--drive-dur-botao); }
-.acesso-rapido-negocios button:hover { border-color: var(--borda-forte); background: var(--superficie-2); }
-.acesso-rapido-negocios button:active { transform: translateY(1px); }
-.acesso-rapido-negocios .ic { width: 20px; height: 20px; color: var(--destaque); }
-/* Destinos do acesso rápido: param com respiro no topo ao rolar até eles */
-#negocios-modelos, #negocios-jornadas, #negocios-projetos, #negocios-aprenda, #negocios-biblioteca { scroll-margin-top: 20px; }
-@media (max-width: 900px) {
-  /* No celular as opções cabem em duas fileiras (3 + 2), todas visíveis sem arrastar para o lado;
-     com 4 opções, a última fileira estica sem deixar buraco */
-  .acesso-rapido-negocios { gap: 8px; margin-bottom: 24px; }
-  .acesso-rapido-negocios button { flex: 1 1 30%; justify-content: center; min-height: 52px; padding: 8px 6px;
-    border-radius: 14px; font-size: .8125rem; text-align: center; }
-  .acesso-rapido-negocios .ic { width: 20px; height: 20px; flex: none; }
-}
-/* Seções que moram em Negócios: projetos, Aprenda em 1 min e biblioteca */
-.secao-negocio { display: flex; gap: 16px; align-items: flex-start; text-decoration: none; color: inherit; height: 100%; }
-.secao-negocio:hover { border-color: var(--borda-forte); text-decoration: none; }
-.secao-negocio-ic { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px;
-  background: color-mix(in srgb, var(--drive-roxo) 22%, transparent); color: var(--destaque); }
-.secao-negocio-txt { display: grid; gap: 4px; }
-.secao-negocio-txt b { font-size: 1.0625rem; }
-.secao-negocio-txt small { color: var(--texto-2); line-height: 1.45; }
+/* Estilo só das abas Negócios com IA e Jornadas (negocios.js carrega este arquivo). */
 /* Cards das jornadas em Negócios: os mesmos grupos e a mesma ordem do mapa da Season */
-.jornadas-negocios > .mudo { margin-bottom: 4px; max-width: 760px; }
+.jornadas-negocios .cab { margin-bottom: 4px; }
 .jornadas-negocios .grupo-jornadas { margin: 30px 0 14px; font-size: 1.125rem; }
 .card-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 /* Selo Premium (o mesmo de jornada.css): o card da Engenharia em Negócios usa, então a regra
@@ -38,14 +8,11 @@
 .selo-premium { display: inline-block; font: 800 .6875rem/1 var(--drive-font-body); letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 6px;
   background: linear-gradient(135deg, #ffd66b, #f5a623); color: #2a1600; white-space: nowrap; }
 .selo-premium.pequeno { font-size: .625rem; padding: 3px 6px; }
-/* Título do card das jornadas é h4 (fica sob o grupo, h3): mesmo desenho do h3 dos outros cards */
-.jornadas-negocios .item h4 { font: 700 1.0625rem/1.3 var(--drive-font-body); letter-spacing: 0;
+/* Título do card das jornadas fica sob o grupo (h2) */
+.jornadas-negocios .item h3 { font: 700 1.0625rem/1.3 var(--drive-font-body); letter-spacing: 0;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2lh; }
 
-/* Navegação única da tela (Pedro, 14/12): o acesso rápido é o único nível de navegação;
-   a seção atual fica óbvia e os filtros são só filtro dos modelos, abaixo do título */
-.acesso-rapido-negocios button[aria-current] { border-color: var(--borda-forte); background: var(--superficie-2);
-  box-shadow: inset 0 0 0 1px var(--borda-forte); }
+/* Filtros são só filtro dos modelos, abaixo do título da primeira aba */
 .titulo-secao-negocios { margin: 0 0 14px; }
-#negocios-modelos .filtros { margin-bottom: 20px; }
-#negocios-modelos .filtro { min-height: 44px; padding: 8px 16px; }
+.titulo-secao-negocios + .filtros { margin-bottom: 20px; }
+.titulo-secao-negocios + .filtros .filtro { min-height: 44px; padding: 8px 16px; }
