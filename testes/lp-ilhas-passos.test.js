@@ -39,7 +39,9 @@ describe('LP Season, projetos e espera', () => {
   });
 
   test('projetos: uma sequência só, projetos dentro do passo 1, sem cards depois', () => {
-    expect(landing).toContain('São sistemas prontos: você instala com um prompt, usa no seu negócio ou vende para empresas e pequenos negócios.');
+    // Sem subtítulo: a seção se entende pelos passos (Pedro vendo os prints).
+    expect(landing).not.toContain('São sistemas prontos');
+    expect(index).not.toContain('lp-projetos-linha');
     // Todos os projetos da vitrine entram como escolha do passo 1, na ordem dela.
     expect(landing).toContain('resumo.projetos.map((x) => `<a class="lp-escolha"');
     expect(landing).not.toContain('lp-projeto"');
@@ -106,5 +108,27 @@ describe('LP Season, projetos e espera', () => {
 
   test('botão da Engenharia tem respiro depois da lista de ilhas', () => {
     expect(css).toMatch(/#curso \.acoes \{ margin-top: (2[0-9]|3[0-9])px/);
+  });
+
+  test('seções leves: repetição fora, o importante continua', () => {
+    const temporada = ler('assets/js/telas/temporada.js');
+    // O passo 1 não repete o título; a trilha do app não repete as etiquetas.
+    expect(landing).not.toContain('Escolha o que você quer entregar:');
+    expect(temporada).not.toContain('sem moeda, sem sorteio');
+    // Prêmio final, próximo marco e destinos: os mesmos.
+    expect(landing).not.toContain('São sistemas prontos');
+    // Mapa da LP organizado como no app: caminho das ilhas sem contagem
+    // repetida e prêmios em bloco próprio, com o título da trilha do app.
+    expect(landing).not.toContain('${i.missoes} missões');
+    expect(landing).toContain('lp-season-trilha-premios');
+    expect(landing).toContain('<h4>Trilha de prêmios</h4>');
+    expect(landing).toContain('Prêmio final · Pro');
+    expect(temporada).toContain('Prêmio final · Pro');
+    expect(temporada).toContain('Próximo marco');
+    expect(temporada).toContain('Trilha de prêmios');
+    // Ilhas menores que as de antes (230/168), traço curvado mantido.
+    expect(css).toContain('width: 188px; height: 188px');
+    expect(css).toContain('width: 128px; height: 128px');
+    expect(landing).toContain('lp-traco estreita');
   });
 });
