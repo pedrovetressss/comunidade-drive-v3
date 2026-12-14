@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612141350';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612141350';
-import * as C from '../conta.js?v=202612141350';
-import * as D from '../dados.js?v=202612141350';
-import { render } from '../app.js?v=202612141350';
-import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612141350';
+import { MARCA } from '../marca.js?v=202612141400';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612141400';
+import * as C from '../conta.js?v=202612141400';
+import * as D from '../dados.js?v=202612141400';
+import { render } from '../app.js?v=202612141400';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612141400';
 import './planos.js'; // botão do pacote de prompts
 await cssDaTela(import.meta.url);
 
