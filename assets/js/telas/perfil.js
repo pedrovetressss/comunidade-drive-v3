@@ -1,11 +1,12 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612141027';
-import { esc, ic, temasHTML, toast, primeiroNome, $ } from '../ui.js?v=202612141027';
-import * as C from '../conta.js?v=202612141027';
-import * as D from '../dados.js?v=202612141027';
-import { render } from '../app.js?v=202612141027';
-import { linhaNivel } from './nivel.js?v=202612141027';
+import { MARCA } from '../marca.js?v=202612141031';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612141031';
+import * as C from '../conta.js?v=202612141031';
+import * as D from '../dados.js?v=202612141031';
+import { render } from '../app.js?v=202612141031';
+import { linhaNivel } from './nivel.js?v=202612141031';
 import './planos.js'; // botão do pacote de prompts
+await cssDaTela(import.meta.url);
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
   <div class="senha-campo"><input type="password" id="${id}" autocomplete="new-password" minlength="8">
@@ -82,21 +83,55 @@ export async function perfil() {
   };
 }
 
-// Aba "Você" do celular: o que no desktop fica no grupo "você" e no rodapé do menu
+// Aba "Você": organização aprovada pelo Pedro (14/12) — perfil, plano, progresso (Seu nível),
+// conquistas, certificados e configurações, nessa hierarquia. Só reorganiza cards e destaque:
+// cada texto é o atual, palavra por palavra, e nenhum destino some (Salvos fica no bloco do
+// nível; Criadores, Segurança, Tema, plano de estudo, Como funciona, Ajuda, Créditos e Sair
+// ficam na lista final).
 export async function voce() {
   const L = await linhaNivel();
-  const nome = C.visitante() ? 'Visitante' : primeiroNome(C.E.perfil?.nome);
-  const item = (href, icone, t, s) => `<a class="card pad" href="${href}" style="display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-decoration:none;color:var(--texto)">${ic(icone, 'g')}<span><b>${t}</b><small class="fraco" style="display:block">${s}</small></span>${ic('chevron-right')}</a>`;
+  const p = C.E.perfil || {};
+  const vis = C.visitante();
+  const nome = vis ? 'Visitante' : primeiroNome(p.nome);
+  const inicial = esc(nome.trim()[0] || 'M').toUpperCase();
+  const pct = L.alvoN ? Math.round((L.feitos / L.alvoN) * 100) : 100;
+  const linha = (href, icone, t, sub, extra = '') => `<a class="voce-linha" href="${href}" ${extra}>${ic(icone)}<span><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</span>${ic('chevron-right')}</a>`;
   return {
     titulo: 'Você',
     html: `<header class="cab"><h1>${esc(nome)}</h1><p>Nível ${L.n} · ${esc(L.atual.nome)} · ${esc(L.txt)}</p></header>
-      <div style="display:grid;gap:10px">
-        ${item('#/criadores', 'lock', 'Criadores', 'Em breve')}
-        ${item('#/nivel', 'trending-up', 'Seu nível', 'Os 5 títulos, suas medalhas e o certificado')}
-        ${item('#/conquistas', 'trophy', 'Conquistas', 'Medalhas e dias seguidos')}
-        ${C.pro() ? '' : item('#/planos', 'credit-card', 'Planos', 'O que o Pro libera')}
-        ${item('#/perfil', 'user', 'Perfil', 'Dados, tema, senha e plano')}
+      <div class="voce-grade">
+        <a class="card pad voce-card voce-perfil" href="#/perfil">
+          <span class="voce-avatar" aria-hidden="true">${inicial}</span>
+          <span class="voce-txt"><b>Perfil</b><small>Dados, tema, senha e plano</small></span>${ic('chevron-right')}</a>
+        <section class="card pad voce-card voce-plano">
+          ${C.pro() ? `<h2>Plano</h2><p>${C.admin() ? 'Administrador: tudo liberado.' : '<span class="selo-pro">PRO</span> Seu Pro está ligado.'}</p>
+            <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/planos">${ic('credit-card')}Planos</a></div>`
+          : `<a class="voce-bloco-link" href="#/planos"><span class="voce-txt"><b>Planos</b><small>O que o Pro libera</small></span>${ic('chevron-right')}</a>`}
+        </section>
+        <section class="card pad voce-card voce-progresso">
+          <a class="voce-bloco-link" href="#/nivel"><span class="voce-txt"><b>Seu nível</b><small>Os 5 títulos, suas medalhas e o certificado</small></span>${ic('chevron-right')}</a>
+          <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${L.alvoN}" aria-valuenow="${L.feitos}" aria-label="${L.feitos} de ${L.alvoN}"><i style="width:${pct}%"></i></div>
+          <p class="mudo">${esc(L.txt)}</p>
+          ${linha('#/salvos', 'bookmark', 'Salvos', 'O que você guardar com o marcador no canto dos cards aparece aqui.')}
+        </section>
+        <div class="voce-dupla">
+          <a class="card pad voce-card voce-mini" href="#/conquistas">${ic('trophy', 'g')}<span class="voce-txt"><b>Conquistas</b><small>Medalhas e dias seguidos</small></span></a>
+          <section class="card pad voce-card voce-mini">${ic('award', 'g')}<span class="voce-txt"><b>Certificado</b>
+            ${C.pro() ? `<small><a href="#/certificado">Certificado de nível</a></small><small><a href="#/certificado/engenharia">Certificado de Engenharia de IA</a></small>`
+            : `<small><a href="#/planos">Certificados no Pro</a></small>`}</span></section>
+        </div>
+        <section class="card voce-config" aria-label="Perfil">
+          ${linha('#/criadores', 'lock', 'Criadores', 'Em breve')}
+          ${linha('#/perfil', 'key-round', 'Segurança', 'Troque a senha quando quiser. A nova vale no próximo login.')}
+          <div class="voce-linha voce-tema">${ic('palette')}<span><b>Tema</b><small>Fica salvo neste navegador.</small></span>${temasHTML()}</div>
+          ${linha(`#/quiz${p.onboarding_ok ? '/refazer' : ''}`, 'repeat', 'Seu plano de estudo', p.onboarding_ok ? 'Você já respondeu as 5 perguntas. Refaça se o seu objetivo mudou.' : 'Responda as 5 perguntas para ter o seu plano.')}
+          ${linha('#/como-funciona', 'circle-help', 'Como funciona', '')}
+          ${linha(MARCA.whatsapp, 'message-circle', 'Ajuda', 'Suporte no WhatsApp', 'target="_blank" rel="noopener"')}
+          ${linha('#/creditos', 'info', 'Créditos', '')}
+          <button class="voce-linha voce-sair" id="sair">${ic('log-out')}<span><b>Sair da conta</b></span></button>
+        </section>
       </div>`,
+    montar: (el) => { $('#sair', el).onclick = async () => { await C.sair(); location.hash = '#/entrar'; }; },
   };
 }
 

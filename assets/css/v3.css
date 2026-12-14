@@ -581,13 +581,14 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .topo-movel .saldo { padding: 0; text-align: right; }
   /* Menu inferior flutuante aprovado pelo Pedro (14/12): barra arredondada solta das bordas
      laterais e pílula na aba ativa, mantendo as cores atuais do menu (fundo var(--fundo),
-     ativo nas cores de sempre, sem a pílula lima preenchida da referência). Embaixo ela fica
-     rente à área segura do iPhone, sem faixa morta abaixo dos ícones além do safe-area. */
+     ativo nas cores de sempre, sem a pílula lima preenchida da referência). Embaixo, o respiro
+     da área segura do iPhone fica dentro da própria barra (como na referência v2): o fundo
+     cobre a faixa do safe-area e os rótulos param acima dela, sem faixa morta transparente. */
   .abas-movel {
     display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px;
-    position: fixed; left: 12px; right: 12px; bottom: env(safe-area-inset-bottom); z-index: 30;
+    position: fixed; left: 12px; right: 12px; bottom: 0; z-index: 30;
     background: var(--fundo); border: 1px solid var(--borda); border-radius: 26px;
-    padding: 4px; box-shadow: var(--sombra);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); box-shadow: var(--sombra);
   }
   .abas-movel a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 46px; padding: 5px 2px; text-decoration: none; color: var(--texto-3); font-size: .6875rem; line-height: 1.15; font-weight: 500; border-radius: 999px; transition: background var(--drive-dur-rapida), color var(--drive-dur-rapida); }
   .abas-movel a[aria-current="page"] { background: var(--ativo-fundo); color: var(--texto); font-weight: 700; }

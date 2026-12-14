@@ -1,8 +1,8 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, $$, cssDaTela } from '../ui.js?v=202612141027';
-import * as D from '../dados.js?v=202612141027';
-import * as F from './forbia.js?v=202612141027';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141027';
+import { esc, ic, img, v640, $$, cssDaTela } from '../ui.js?v=202612141031';
+import * as D from '../dados.js?v=202612141031';
+import * as F from './forbia.js?v=202612141031';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141031';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
@@ -28,9 +28,9 @@ export async function lista() {
   const acessoRapido = [
     { ir: 'negocios-modelos', icone: 'briefcase', nome: 'Modelos' },
     jor && { ir: 'negocios-jornadas', icone: 'trophy', nome: 'Jornadas' },
-    pro && { ir: 'negocios-projetos', icone: 'package', nome: 'Projetos prontos' },
-    apr && { ir: 'negocios-aprenda', icone: 'timer', nome: 'Aprenda em 1 min' },
-    bib && { ir: 'negocios-biblioteca', icone: 'library', nome: 'Biblioteca' },
+    pro && { ir: 'negocios-projetos', icone: 'package', nome: pro.titulo },
+    apr && { ir: 'negocios-aprenda', icone: 'timer', nome: apr.titulo },
+    bib && { ir: 'negocios-biblioteca', icone: 'library', nome: bib.titulo },
   ].filter(Boolean);
   const contar = (id) => (id === 'todos' ? r.modelos.length : r.modelos.filter((m) => m.tipos.includes(id)).length);
   const modelos = [...r.modelos].sort((a, b) => a.ordem - b.ordem);
@@ -38,9 +38,9 @@ export async function lista() {
     titulo: r.titulo,
     html: `<header class="card largo explicacao"><div class="midia">${img(r.capa.src, r.capa.src_640, 'Negócios com IA', { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(r.titulo)}</h1><p class="subtitulo">${esc(r.intro)}</p></div></header>
-      <nav class="acesso-rapido-negocios" aria-label="Acesso rápido em Negócios">${acessoRapido.map((a) =>
+      <nav class="acesso-rapido-negocios" aria-label="${esc(r.titulo)}">${acessoRapido.map((a) =>
         `<button type="button" data-ir="${a.ir}">${ic(a.icone)}<span>${esc(a.nome)}</span></button>`).join('')}</nav>
-      <section id="negocios-modelos" aria-label="Modelos de negócio">
+      <section id="negocios-modelos" aria-label="${esc(r.titulo)}">
       <div class="filtros" role="group" aria-label="Filtrar por tipo">${r.filtros.map((f, k) =>
         `<button type="button" class="filtro" data-filtro="${f.id}" aria-pressed="${k === 0}" ${contar(f.id) ? '' : 'disabled'}>${esc(f.nome)} <span class="fraco">${contar(f.id)}</span></button>`).join('')}</div>
       <div class="grade">${modelos.map((m) => `<div data-tipos="${m.tipos.join(' ')}">${F.card({
