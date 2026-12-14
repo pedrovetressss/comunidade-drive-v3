@@ -249,35 +249,35 @@
 .passe-linha.gratis ol::before { z-index: 0; }
 .passe-linha.gratis .passe-premio { z-index: 1; }
 
-/* Card da Season no mobile (14/12): organização única e legível.
-   Corrige as camadas anteriores que escondiam subtítulo, explicação do método e
-   segmentos de progresso, empilhavam selo/prazo e cortavam os nós da trilha.
-   Só apresentação: textos, dados, período, prêmios e resgate iguais. */
+/* Card da Season no mobile (correção profunda, 14/12): o desenho que o Pedro
+   aprovou, organizado nos espaços certos — arte respirando no topo com os
+   selos sobre ela, título e subtítulo inteiros (nada cortado com
+   reticências), método numa linha com arte própria, progresso e botão com
+   respiro entre um bloco e outro. Sem conteúdo novo: mesmos textos, dados,
+   período e prêmios. Substitui a camada da PR #69, que amontoava tudo. */
 @media (max-width: 720px) {
-  .passe { gap: 12px; }
-  .passe-hero { border-radius: 20px; }
-  .passe-fundo { inset: 0 0 auto; height: 108px; }
+  .passe { gap: 14px; }
+  .passe-hero { border-radius: 22px; }
+  .passe-fundo { inset: 0 0 auto; height: 172px; }
   .passe-fundo img { object-position: 74% 26%; }
-  .passe-hero::before { background: linear-gradient(0deg, rgba(16,3,36,.99) 0%, rgba(16,3,36,.97) 52%, rgba(16,3,36,.45) 80%, rgba(16,3,36,.08) 100%); }
-  .passe-corpo { padding: 66px 16px 14px; gap: 8px; }
-  .passe-topo { gap: 6px; }
-  .passe-selo, .passe-tempo { padding: 5px 9px; font-size: .64rem; letter-spacing: .03em; line-height: 1.25; }
-  .passe-corpo h2 { max-width: none; font-size: 1.56rem; line-height: 1.05; }
-  .passe-corpo > p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    font-size: .9rem; line-height: 1.45; }
-  .passe-metodo { grid-template-columns: 50px minmax(0,1fr); gap: 10px; padding: 8px; border-radius: 15px; align-items: center; }
-  .passe-metodo-arte { min-height: 50px; height: 100%; border-radius: 10px; }
-  .passe-metodo-txt { gap: 3px; }
-  .passe-metodo b { font-size: 1rem; line-height: 1.2; }
-  .passe-metodo small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    font-size: .8rem; line-height: 1.4; }
-  .passe-metodo .pp-tranca, .passe-metodo .btn { grid-column: 2; justify-self: start; margin-top: 2px; }
-  .passe-metodo .btn { width: auto; min-height: 38px; padding: 8px 13px; font-size: .84rem; }
-  .passe-progresso { gap: 7px; font-size: .82rem; line-height: 1.4; }
+  .passe-hero::before { background: linear-gradient(0deg, rgba(16,3,36,.99) 0%, rgba(16,3,36,.97) 46%, rgba(16,3,36,.38) 74%, rgba(16,3,36,.05) 100%); }
+  .passe-corpo { padding: 122px 18px 18px; gap: 13px; }
+  .passe-topo { gap: 7px; }
+  .passe-selo, .passe-tempo { padding: 6px 11px; font-size: .68rem; letter-spacing: .04em; line-height: 1.3; }
+  .passe-corpo h2 { max-width: none; font-size: 1.9rem; line-height: 1.04; margin-top: 2px; }
+  .passe-corpo > p { display: block; font-size: .95rem; line-height: 1.52; }
+  .passe-metodo { grid-template-columns: 76px minmax(0,1fr); gap: 13px; padding: 11px; border-radius: 16px; align-items: stretch; }
+  .passe-metodo-arte { min-height: 96px; height: 100%; border-radius: 11px; }
+  .passe-metodo-txt { gap: 4px; align-content: center; }
+  .passe-metodo b { font-size: 1.06rem; line-height: 1.22; }
+  .passe-metodo small { display: block; font-size: .84rem; line-height: 1.45; }
+  .passe-metodo .pp-tranca, .passe-metodo .btn { grid-column: 2; justify-self: start; margin-top: 4px; }
+  .passe-metodo .btn { width: auto; min-height: 40px; padding: 8px 14px; font-size: .86rem; }
+  .passe-progresso { gap: 8px; font-size: .84rem; line-height: 1.45; }
   .passe-segs { display: grid; }
   .passe-segs i { height: 6px; }
-  .passe-corpo .acoes { margin-top: 0; }
-  .passe-corpo .acoes .btn { width: 100%; min-height: 48px; justify-content: center; }
+  .passe-corpo .acoes { margin-top: 2px; }
+  .passe-corpo .acoes .btn { width: 100%; min-height: 52px; justify-content: center; }
   .passe-trilha-cab { gap: 3px; padding: 2px 2px 0; }
   .passe-trilha-cab h3 { font-size: 1.22rem; }
   .passe-trilha-cab p { font-size: .86rem; line-height: 1.4; }
