@@ -10,10 +10,11 @@ Uso:
 O que ele faz, na ordem:
   1. Regenera cada assets/css/**/*.min.css a partir do .css ao lado
      (o site carrega o minificado; edite sempre o .css normal).
-  2. Troca a versão atual do app/landing (?v=AAAAMMDDHHMM mais recente em
-     index.html, app/index.html e assets/js) pela versão nova, em todos os
-     arquivos que usam essa versão. Versões antigas de páginas públicas não
-     são tocadas aqui.
+  2. Troca TODAS as versões ?v=AAAAMMDDHHMM de index.html, app/index.html e
+     assets/js pela versão nova, qualquer que seja o ano ou a idade de cada
+     uma (tokens/v3 da landing incluídos: versão esquecida ali é CSS velho
+     no cache). Versão curta de mídia (?v=3) e páginas públicas antigas
+     (jornada/**) não são tocadas aqui.
 
 Minificação conservadora: tira comentários e espaços repetidos e os espaços
 ao redor de { } ; — nunca mexe dentro de texto entre aspas nem de url(),
@@ -49,13 +50,16 @@ def arquivos_versao():
     return [a for a in arquivos if a.exists()]
 
 
-def versao_atual() -> str:
-    versoes = []
+PADRAO_VERSAO = re.compile(r"\?v=(\d{12})\b")
+
+
+def versoes_atuais() -> list[str]:
+    versoes = set()
     for arquivo in arquivos_versao():
-        versoes += re.findall(r"\?v=(2026\d{8})", arquivo.read_text(encoding="utf-8"))
+        versoes.update(PADRAO_VERSAO.findall(arquivo.read_text(encoding="utf-8")))
     if not versoes:
-        raise SystemExit("Nenhum ?v= encontrado em index.html, app/index.html e assets/js")
-    return max(versoes)
+        raise SystemExit("Nenhum ?v=AAAAMMDDHHMM encontrado em index.html, app/index.html e assets/js")
+    return sorted(versoes)
 
 
 def main() -> int:
@@ -65,7 +69,7 @@ def main() -> int:
     nova = argumentos[0] if argumentos else datetime.now(ZoneInfo("America/Sao_Paulo")).strftime("%Y%m%d%H%M")
     if not re.fullmatch(r"\d{12}", nova):
         raise SystemExit(f"Versão inválida: {nova} (esperado AAAAMMDDHHMM)")
-    atual = versao_atual()
+    atuais = versoes_atuais()
 
     mudancas = []
     for css in ([] if so_versao else sorted((RAIZ / "assets/css").rglob("*.css"))):
@@ -79,16 +83,18 @@ def main() -> int:
                 destino.write_text(novo, encoding="utf-8")
 
     trocas = 0
-    if nova != atual:
-        for arquivo in arquivos_versao():
-            texto = arquivo.read_text(encoding="utf-8")
-            if f"?v={atual}" in texto:
-                trocas += texto.count(f"?v={atual}")
-                if not conferir:
-                    arquivo.write_text(texto.replace(f"?v={atual}", f"?v={nova}"), encoding="utf-8")
+    for arquivo in arquivos_versao():
+        texto = arquivo.read_text(encoding="utf-8")
+        novo_texto, quantas = PADRAO_VERSAO.subn(f"?v={nova}", texto)
+        # Só conta o que muda de verdade: ?v= já na versão nova fica como está.
+        mudaram = sum(1 for v in PADRAO_VERSAO.findall(texto) if v != nova)
+        if mudaram:
+            trocas += mudaram
+            if not conferir:
+                arquivo.write_text(novo_texto, encoding="utf-8")
 
     acao = "conferiria" if conferir else "feito"
-    print(f"versao.py ({acao}): ?v={atual} -> ?v={nova} em {trocas} lugares; "
+    print(f"versao.py ({acao}): ?v={', '.join(atuais)} -> ?v={nova} em {trocas} lugares; "
           f"{len(mudancas)} .min.css {'a regenerar' if conferir else 'regenerados'}"
           + (f": {', '.join(str(m) for m in mudancas)}" if mudancas else ""))
     return 0

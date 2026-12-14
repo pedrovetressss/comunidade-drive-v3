@@ -30,7 +30,7 @@
 // modelos importa base, logs importa base+modelos, midia importa base, e as ações importam dos anteriores.
 // Este index.ts só roteia: sessão, cotas e a chamada da ação. Os re-exports abaixo mantêm os nomes
 // que os testes importam de './index.ts'.
-import { ACOES_ANONIMO, comCorsDoPedido, corsPara, json, MAGNIFIC, sb, segredoConfere, usuarioAnonimo } from './base.ts';
+import { ACOES_ANONIMO, comCorsDoPedido, corsPara, json, MAGNIFIC, sb, SEGREDO_CRON, segredoConfere, usuarioAnonimo } from './base.ts';
 import { devolverCota, logErro, logErroLP, progressoIdValido, registrarProgressoLP } from './logs.ts';
 import { comPrazo, erroDePrazo, lerCorpoJson, LIMITE_CORPO_BYTES, mensagemParaPessoa, ORCAMENTO_FUNCAO_MS, tempoRestanteMs } from './briefing.ts';
 import { chat, MAX_MSG, prazoChat } from './chat.ts';
@@ -71,7 +71,7 @@ async function atenderInterno(req: Request, orcamentoMs: number): Promise<Respon
   const prazoFinalizacao = t0 + orcamentoMs + 10000; // reserva: devolução + progresso + resposta
   const restante = (tetoMs: number) => Math.max(1, tempoRestanteMs(tetoMs, prazoFinal));
   // Rascunho da manhã: só o pg_cron, com o segredo do Vault (o mesmo valor do secret CARROSSEL_MANHA_SEGREDO)
-  const segredo = Deno.env.get('CARROSSEL_MANHA_SEGREDO') ?? '';
+  const segredo = SEGREDO_CRON;
   // Item 60: segredo do cron comparado em tempo constante; o dono do
   // rascunho é conferido dentro de carrosselManha (item 25).
   if (segredoConfere(req.headers.get('x-drive-cron') ?? '', segredo)) {

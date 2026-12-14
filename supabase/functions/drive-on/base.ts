@@ -16,6 +16,10 @@ if (faltando.length) throw new Error(`Configuração ausente na função drive-o
 export const GEMINI = Deno.env.get('GEMINI_API_KEY') ?? '';
 export const MAGNIFIC = Deno.env.get('MAGNIFIC_API_KEY') ?? Deno.env.get('FREEPIK_API_KEY') ?? '';
 if (!MAGNIFIC) console.error(JSON.stringify({ evento: 'config_ausente', nivel: 'erro', chave: 'MAGNIFIC_API_KEY' }));
+// Sem o segredo do cron o rascunho da manhã nunca entra — e antes isso era
+// silencioso. Mesmo aviso nomeando a chave (nunca o valor).
+export const SEGREDO_CRON = Deno.env.get('CARROSSEL_MANHA_SEGREDO') ?? '';
+if (!SEGREDO_CRON) console.error(JSON.stringify({ evento: 'config_ausente', nivel: 'erro', chave: 'CARROSSEL_MANHA_SEGREDO' }));
 export const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 
 // Item 60: comparação de segredo em tempo constante. O `===` antigo parava

@@ -103,6 +103,8 @@ describe('item 53: saneamento do clone por lista branca', () => {
       + '<img src="{{IMG_1}}" alt="Foto" width="800"><a href="{{WHATSAPP}}" class="btn">Pedir</a>'
       + '<a href="https://exemplo.com.br/x">Site</a><a href="#precos">Preços</a></section></body></html>';
     const saida = sanear(html);
+    expect(saida.startsWith('<!DOCTYPE html>')).toBe(true);
+    expect(sanear('<!DoCtYpE html><html><body><p>oi</p></body></html>').startsWith('<!DOCTYPE html>')).toBe(true);
     expect(saida).toContain('<h1>Pão quente</h1>');
     expect(saida).toContain('src="{{IMG_1}}"');
     expect(saida).toContain('href="{{WHATSAPP}}"');
@@ -175,6 +177,21 @@ describe('item 60: segredo do cron, chave ausente, progresso alheio e CORS', () 
     expect(faltando(() => '')).toEqual(['SUPABASE_URL', 'SUPABASE_SERVICE_ROLE_KEY', 'GEMINI_API_KEY']);
     expect(faltando((k) => (k === 'GEMINI_API_KEY' ? '' : 'x'))).toEqual(['GEMINI_API_KEY']);
     expect(faltando(() => 'x')).toEqual([]);
+  });
+  it('segredo do cron ausente deixa aviso nomeando a chave', async () => {
+    const deno = (globalThis as unknown as { Deno: { env: { get: (k: string) => string } } }).Deno;
+    const getOriginal = deno.env.get;
+    const linhas: string[] = [];
+    const erroOriginal = console.error;
+    deno.env.get = (k: string) => (k === 'CARROSSEL_MANHA_SEGREDO' ? '' : getOriginal(k));
+    console.error = (...a: unknown[]) => { linhas.push(a.join(' ')); };
+    try { await import('./base.ts?sem-segredo-cron'); } finally {
+      deno.env.get = getOriginal;
+      console.error = erroOriginal;
+    }
+    const aviso = linhas.map((l) => { try { return JSON.parse(l); } catch { return null; } })
+      .find((e) => e?.evento === 'config_ausente' && e?.chave === 'CARROSSEL_MANHA_SEGREDO');
+    expect(aviso).toBeTruthy();
   });
   it('progresso com UUID de outra pessoa não sobrescreve', async () => {
     reiniciar();

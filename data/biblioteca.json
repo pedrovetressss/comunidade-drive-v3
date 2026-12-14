@@ -6730,7 +6730,7 @@
    "estrelas": 158523,
    "ultima_atualizacao": "2026-12-07",
    "arquivado": false,
-   "homepage": "graphify.com",
+   "homepage": "https://graphify.com",
    "topics": [
     "ai-agents",
     "antigravity",
@@ -6754,7 +6754,7 @@
    },
    "acao_2": {
     "rotulo": "Abrir o site",
-    "url": "graphify.com"
+    "url": "https://graphify.com"
    },
    "prompt_primeiro_uso": "Quero usar o Graphify-Labs/graphify (https://github.com/Graphify-Labs/graphify). O que ele é: transforme código, documentos e PDFs num mapa que o agente consulta sem abrir arquivo por arquivo. Como a comunidade usa: gastar menos do plano e achar respostas rápido numa pasta grande da empresa.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, carregue 3 documentos meus e me deixe perguntar algo que só eles respondem.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
    "passos": [
@@ -8357,7 +8357,7 @@
    "estrelas": 157199,
    "ultima_atualizacao": "2026-12-10",
    "arquivado": false,
-   "homepage": "http://www.langflow.org",
+   "homepage": "https://www.langflow.org",
    "topics": [
     "agents",
     "chatgpt",
@@ -8377,7 +8377,7 @@
    },
    "acao_2": {
     "rotulo": "Abrir o site",
-    "url": "http://www.langflow.org"
+    "url": "https://www.langflow.org"
    },
    "prompt_primeiro_uso": "Quero usar o langflow-ai/langflow (https://github.com/langflow-ai/langflow). O que ele é: monte fluxos de IA arrastando blocos na tela, sem escrever código: o pedido entra, a IA responde e o resultado sai pronto. Como a comunidade usa: criar um fluxo que lê os e-mails do dia e resume tudo numa mensagem só.\n1. Leia o README e me diga em 3 linhas o que ele faz e o que eu preciso ter (contas, chaves de API, custo, sistema).\n2. Instale e rode no meu computador, um passo por vez, me mostrando o que conferir em cada um.\n3. Depois, faça ele executar uma tarefa pequena e real do meu dia, como resumir os e-mails de hoje ou organizar uma pasta.\nAntes de criar conta paga, colar chave de API ou apagar qualquer arquivo, pare e me pergunte.",
    "passos": [

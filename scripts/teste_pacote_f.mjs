@@ -3,7 +3,10 @@
 // atualiza e só abre endereço próprio no clique.
 // Rode: node scripts/teste_pacote_f.mjs
 import assert from 'node:assert';
-import { readFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 // ---- Item 55: endereço seguro ----
 const { enderecoSeguro } = await import('../assets/js/endereco.js');
@@ -34,6 +37,29 @@ for (const [arquivo, trecho] of [
   ['assets/js/telas/planos.js', 'enderecoSeguro(p.suporte.whatsapp)'],
 ]) {
   assert.ok(readFileSync(new URL(`../${arquivo}`, import.meta.url), 'utf8').includes(trecho), `${arquivo} sem ${trecho}`);
+}
+
+// Nenhum endereço de dado pode virar '#': varre todos os data/*.json nos
+// campos que viram link na tela (revisão do PR #61: graphify.com sem https
+// e langflow em http caíam no '#').
+{
+  const campos = new Set(['url', 'href', 'link', 'homepage', 'repositorio', 'checkout', 'whatsapp']);
+  const ruins = [];
+  const andar = (valor, caminho, arquivo) => {
+    if (Array.isArray(valor)) { valor.forEach((v, i) => andar(v, `${caminho}[${i}]`, arquivo)); return; }
+    if (valor && typeof valor === 'object') {
+      for (const [k, v] of Object.entries(valor)) {
+        if (campos.has(k) && typeof v === 'string' && v.trim() && enderecoSeguro(v) === '#') {
+          ruins.push(`${arquivo} ${caminho}.${k} = ${v}`);
+        }
+        andar(v, `${caminho}.${k}`, arquivo);
+      }
+    }
+  };
+  for (const nome of readdirSync(new URL('../data/', import.meta.url)).filter((n) => n.endsWith('.json'))) {
+    andar(JSON.parse(readFileSync(new URL(`../data/${nome}`, import.meta.url), 'utf8')), '', nome);
+  }
+  assert.deepEqual(ruins, [], `endereços de dado virando '#':\n${ruins.join('\n')}`);
 }
 
 // ---- Item 56: modal com trava e retorno de foco (DOM mínimo simulado) ----
@@ -97,5 +123,80 @@ assert.ok(sw.includes('skipWaiting'), 'sw sem skipWaiting');
 assert.ok(sw.includes('clients.claim'), 'sw sem clients.claim');
 assert.ok(sw.includes('registration.scope'), 'sw sem conferir o próprio endereço');
 assert.ok(!/openWindow\(url\)/.test(sw) || sw.includes('startsWith'), 'clique aceita qualquer endereço');
+
+// ---- Publicação (revisão do PR #61): versão única, troca de todas as
+// versões ?v=AAAAMMDDHHMM sem fixar o ano e conferência que acusa divergência.
+{
+  const ler = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+  // Landing, app e módulos com uma versão só (tokens/v3 da landing incluídos).
+  const versoes = new Set();
+  const arquivos = ['index.html', 'app/index.html'];
+  const varrerJs = (dir) => {
+    for (const nome of readdirSync(new URL(`../${dir}`, import.meta.url), { withFileTypes: true })) {
+      if (nome.isDirectory()) varrerJs(`${dir}/${nome.name}`);
+      else if (nome.name.endsWith('.js')) arquivos.push(`${dir}/${nome.name}`);
+    }
+  };
+  varrerJs('assets/js');
+  for (const rel of arquivos) for (const m of ler(rel).matchAll(/\?v=(\d{12})\b/g)) versoes.add(m[1]);
+  assert.equal(versoes.size, 1, `versões divergentes na landing/app/módulos: ${[...versoes].join(', ')}`);
+  const versao = [...versoes][0];
+
+  // endereco.js entra no modulepreload do app, como os outros módulos do shell.
+  assert.ok(ler('app/index.html').includes(`modulepreload" href="../assets/js/endereco.js?v=${versao}"`),
+    'app/index.html sem modulepreload de endereco.js na versão atual');
+
+  // README sem promessa falsa nem arquivo que não existe; .gitignore cobre
+  // secrets.json, segredo e token sem pegar tokens.css.
+  const readme = ler('README.md');
+  assert.ok(!readme.includes('lp-clone-site.md'), 'README ainda cita lp-clone-site.md');
+  assert.ok(!readme.includes('clone novo publica'), 'README promete publicação só com o clone');
+  const gitignore = ler('.gitignore');
+  for (const padrao of ['secrets.json', '*segredo*', '*token*.txt', '*token*.json']) {
+    assert.ok(gitignore.split('\n').includes(padrao), `.gitignore sem ${padrao}`);
+  }
+
+  // versao.py + conferir_publicacao.py numa cópia mínima: versões de anos
+  // diferentes divergem, a conferência acusa, e a troca iguala todas.
+  const tmp = mkdtempSync(join(tmpdir(), 'pacote-f-'));
+  try {
+    for (const dir of ['scripts', 'app', 'assets/js', 'data', 'jornada', 'supabase/functions/drive-on']) {
+      mkdirSync(join(tmp, dir), { recursive: true });
+    }
+    for (const nome of ['versao.py', 'conferir_publicacao.py', 'build_publicas.py']) {
+      copyFileSync(new URL(`../scripts/${nome}`, import.meta.url), join(tmp, 'scripts', nome));
+    }
+    writeFileSync(join(tmp, '.gitignore'), gitignore);
+    writeFileSync(join(tmp, 'scripts/deploy-drive-on.txt'), 'index.ts\n');
+    writeFileSync(join(tmp, 'supabase/functions/drive-on/index.ts'), '// mínimo\n');
+    writeFileSync(join(tmp, 'data/minimo.json'), '{}\n');
+    writeFileSync(join(tmp, 'sitemap.xml'),
+      '<urlset><url><loc>https://pedrovetressss.github.io/comunidade-drive-v3/</loc></url></urlset>\n');
+    writeFileSync(join(tmp, 'index.html'),
+      '<link href="assets/css/tokens.min.css?v=202612110300">'
+      + '<link href="assets/css/v3.min.css?v=202612110300">'
+      + '<script src="assets/js/landing.js?v=202612142100"></script>'
+      + '<img src="assets/midia/landing.webp?v=3">\n');
+    writeFileSync(join(tmp, 'app/index.html'), '<script src="../assets/js/app.js?v=202712010000"></script>\n');
+    writeFileSync(join(tmp, 'assets/js/x.js'), "import './y.js?v=202501010000';\n");
+
+    const divergente = spawnSync('python3', ['scripts/conferir_publicacao.py'], { cwd: tmp, encoding: 'utf8' });
+    assert.equal(divergente.status, 1, 'conferir_publicacao aceitou versões divergentes');
+    assert.match(divergente.stdout, /vers/i, 'conferência não nomeou a divergência de versão');
+
+    execFileSync('python3', ['scripts/versao.py', '202801020304', '--so-versao'], { cwd: tmp, encoding: 'utf8' });
+    const indice = readFileSync(join(tmp, 'index.html'), 'utf8');
+    assert.ok(!indice.includes('202612110300') && !indice.includes('202612142100'), 'landing ficou com versão antiga');
+    assert.equal((indice.match(/\?v=202801020304\b/g) || []).length, 3, 'tokens/v3/landing não atualizaram juntos');
+    assert.ok(indice.includes('landing.webp?v=3'), 'versão curta de mídia foi mexida');
+    assert.ok(readFileSync(join(tmp, 'app/index.html'), 'utf8').includes('?v=202801020304'), 'versão de outro ano não trocou');
+    assert.ok(readFileSync(join(tmp, 'assets/js/x.js'), 'utf8').includes('?v=202801020304'), 'versão antiga de módulo não trocou');
+
+    const certo = spawnSync('python3', ['scripts/conferir_publicacao.py'], { cwd: tmp, encoding: 'utf8' });
+    assert.equal(certo.status, 0, `conferir_publicacao reprovou cópia certa:\n${certo.stdout}${certo.stderr}`);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
 
 console.log('teste_pacote_f: tudo certo (itens 55, 56 e 60)');

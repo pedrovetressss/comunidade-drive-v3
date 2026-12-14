@@ -6,7 +6,9 @@ Sai com código 1 e nomeia o problema se algo estiver fora do lugar:
   - lista de deploy da drive-on × imports e leituras do código;
   - data/*.json válido;
   - sitemap.xml × páginas públicas no repo;
-  - .gitignore cobrindo segredo (*.key, *.pem, .env).
+  - .gitignore cobrindo segredo (*.key, *.pem, .env, secrets.json, segredo, token);
+  - uma versão ?v=AAAAMMDDHHMM só na landing, no app e nos módulos
+    (divergência é CSS/JS velho servido do cache).
 """
 import json
 import re
@@ -16,6 +18,20 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 FUNCAO = RAIZ / "supabase/functions/drive-on"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from versao import PADRAO_VERSAO, arquivos_versao  # noqa: E402
+
+
+def conferir_versoes() -> list[str]:
+    por_versao: dict[str, list[str]] = {}
+    for arquivo in arquivos_versao():
+        for versao in PADRAO_VERSAO.findall(arquivo.read_text(encoding="utf-8")):
+            por_versao.setdefault(versao, []).append(str(arquivo.relative_to(RAIZ)))
+    if len(por_versao) <= 1:
+        return []
+    detalhe = "; ".join(f"?v={v} em {sorted(set(a))}" for v, a in sorted(por_versao.items()))
+    return [f"versões divergentes na landing/app/módulos: {detalhe} "
+            f"(rode python3 scripts/versao.py --so-versao)"]
 
 
 def conferir_deploy() -> list[str]:
@@ -44,7 +60,7 @@ def conferir_deploy() -> list[str]:
 
 
 def main() -> int:
-    problemas = conferir_deploy()
+    problemas = conferir_deploy() + conferir_versoes()
     for arquivo in sorted((RAIZ / "data").glob("*.json")):
         try:
             json.loads(arquivo.read_text(encoding="utf-8"))
@@ -55,7 +71,7 @@ def main() -> int:
     if resultado.returncode:
         problemas.append(resultado.stdout.strip() or "sitemap fora de sincronia")
     gitignore = (RAIZ / ".gitignore").read_text(encoding="utf-8")
-    for padrao in ("*.key", "*.pem", ".env"):
+    for padrao in ("*.key", "*.pem", ".env", "secrets.json", "*segredo*", "*token*.txt", "*token*.json"):
         if padrao not in gitignore:
             problemas.append(f".gitignore sem {padrao}")
     if problemas:
@@ -63,7 +79,7 @@ def main() -> int:
         for problema in problemas:
             print(f"  - {problema}")
         return 1
-    print("conferir_publicacao: tudo certo (deploy, dados, sitemap e .gitignore)")
+    print("conferir_publicacao: tudo certo (deploy, dados, sitemap, .gitignore e versão única)")
     return 0
 
 

@@ -278,7 +278,7 @@ export function sanearClone(html: string): string {
   let i = 0;
   let pulando: string | null = null; // tag perigosa aberta: some até fechar
   let titulo = false;
-  const tagRe = /<!--[\s\S]*?-->|<!doctype[^>]*>|<\/?[a-zA-Z](?:[^>\"']|\"[^\"]*\"|'[^']*')*>?/g;
+  const tagRe = /<!--[\s\S]*?-->|<!doctype[^>]*>|<\/?[a-zA-Z](?:[^>\"']|\"[^\"]*\"|'[^']*')*>?/gi;
   let m: RegExpExecArray | null;
   let ultimo = 0;
   const texto = (trecho: string) => {
