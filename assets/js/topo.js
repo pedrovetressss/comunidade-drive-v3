@@ -2,11 +2,11 @@
 // O nível não fica mais no topo (pedido do Pedro, 14/12): continua na tela Você e no menu.
 // As notificações saem do estado do membro (nível, badges, sequência, conteúdos do dia, próximo passo)
 // e de data/novidades.json. O que já foi lido e o que está ligado ficam guardados neste aparelho, por conta.
-import { esc, ic, $$ } from './ui.js?v=202612141500';
-import * as C from './conta.js?v=202612141500';
-import * as D from './dados.js?v=202612141500';
-import { linhaNivel } from './telas/nivel.js?v=202612141500';
-import { proximaMissao } from './telas/forbia.js?v=202612141500';
+import { esc, ic, $$ } from './ui.js?v=202612141610';
+import * as C from './conta.js?v=202612141610';
+import * as D from './dados.js?v=202612141610';
+import { linhaNivel } from './telas/nivel.js?v=202612141610';
+import { proximaMissao } from './telas/forbia.js?v=202612141610';
 
 // ---------- Tipos e preferências ----------
 export const TIPOS = [
@@ -144,7 +144,7 @@ async function abrir(c, vista) {
   p.className = 'topo-painel painel-notif';
   p.innerHTML = vista === 'config' ? configHTML() : listaHTML(ultima);
   p.hidden = false;
-  if (vista === 'config') import('./push.js?v=202612141500').then(async (P) => { const x = p.querySelector('[data-push]'); if (x) x.checked = await P.ligado(); });
+  if (vista === 'config') import('./push.js?v=202612141610').then(async (P) => { const x = p.querySelector('[data-push]'); if (x) x.checked = await P.ligado(); });
   c.querySelectorAll('[data-topo]').forEach((b) => b.setAttribute('aria-expanded', 'true'));
 }
 
@@ -181,7 +181,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); 
 
 // Aviso das 21h: liga ou desliga neste aparelho (o mesmo botão do sino e do cartão da sequência)
 export async function alternarPush(caixa) {
-  const P = await import('./push.js?v=202612141500');
+  const P = await import('./push.js?v=202612141610');
   const erro = caixa.closest('li, .seq')?.querySelector('[data-push-erro]');
   caixa.disabled = true;
   let motivo = '';
