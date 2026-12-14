@@ -136,7 +136,10 @@ export async function abrir(tipo, ref) {
   const r = await rpc('registrar_acesso_v3', { p_tipo: tipo, p_ref: ref });
   if (r?.permitido) evento('abriu', `${tipo}:${ref}`);
   else if (r?.motivo === 'pro') evento('bateu_limite', `${tipo}:${ref}`);
-  E.acessos = await rpc('acessos_hoje_v3');
+  // O veredito volta já (a tela espera por ele para abrir ou fechar); a
+  // lista de acessos do dia atualiza em segundo plano, sem segurar a tela.
+  rpc('acessos_hoje_v3').then((a) => { E.acessos = a; })
+    .catch((erro) => console.warn('Não deu para atualizar os acessos do dia.', erro));
   return r;
 }
 export async function abrirBau(ilha, escolhas) {
