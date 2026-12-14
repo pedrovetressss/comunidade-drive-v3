@@ -11,6 +11,7 @@ As regras do dono valem acima deste arquivo: `../08-revisao-v3/CORRECOES-DO-PEDR
 - `assets/css/`: os 3 temas. `v3.css` é o comum; o que é de uma tela só fica em `css/telas/<tela>.css`, que a própria tela carrega. `assets/midia/`: capas e vídeos.
 - `supabase/functions/drive-on`: a DRIVE AI. Roda no Gemini grátis (503 ou 429 é a cota, não erro do site); os prompts ficam na pasta e o deploy também envia `../lp-clone-site.md`.
   - O carrossel de toda manhã é o pg_cron chamando o drive-on: secret e Vault no topo de `schema-v3-carrossel.sql`.
+  - Modularizada por domínio (base, modelos, logs, briefing, midia, chat, lp, clone, posts, carrossel, motion); `index.ts` é só entrada, roteamento e re-exports. Testes da função: `cd supabase/functions/drive-on && bun test --isolate` (o `--isolate` é obrigatório: sem ele o mock do Supabase vaza entre arquivos de teste).
 - `supabase/functions/aviso-21h`: a notificação das 21h (deploy com `--no-verify-jwt`; secrets e Vault no topo de `schema-v3-aviso-21h.sql`).
 
 ## Dados

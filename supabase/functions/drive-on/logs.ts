@@ -1,0 +1,140 @@
+// Registros da geração: log estruturado da LP, prompt/resposta, progresso e a linha de chamada
+// em ia_chamadas_v3. Importa de base.ts e modelos.ts.
+import { sb } from './base.ts';
+import { custo, gerar } from './modelos.ts';
+
+// ---------- Log de aplicação da LP (F9) ----------
+// Canal único de log estruturado: 1 linha JSON por evento, só metadados —
+// nunca o texto do briefing nem base64 de foto (a foto fica no Supabase do
+// usuário, não no log). Funções puras, sem Supabase e sem rede.
+export const LIMITE_TEXTO_LOG = 200000; // teto de caracteres de texto guardado em log/tabela
+export function linhaLogLP(evento: string, campos: Record<string, unknown>): string {
+  return JSON.stringify({ evento, ts: new Date().toISOString(), ...campos });
+}
+export function logLP(evento: string, campos: Record<string, unknown>): void {
+  try { console.log(linhaLogLP(evento, campos)); } catch { /* log nunca quebra a geração */ }
+}
+export function logErroLP(fase: string, campos: Record<string, unknown>): void {
+  try { console.error(linhaLogLP('lp_erro', { nivel: 'erro', fase, ...campos })); } catch { /* log nunca quebra a geração */ }
+}
+export async function sha256Hex(s: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+export function cortarTextoLog(s: string): string {
+  return s.length <= LIMITE_TEXTO_LOG ? s : s.slice(0, LIMITE_TEXTO_LOG) + `...[cortado em ${LIMITE_TEXTO_LOG}]`;
+}
+
+// Grava a chamada em ia_chamadas_v3 e devolve o id da linha (ou null em
+// qualquer erro). O registro nunca quebra a geração: qualquer erro aqui é
+// engolido, mesmo padrão de registrarProgressoLP. As colunas novas da
+// Task 1 (estilo, fotos_por, progresso_id — F1/F5/F8) só chegam via
+// `extra`, que só os call sites de LP passam; nos outros tipos ficam null.
+// Atenção: as colunas novas ainda não existem no banco ao vivo (a
+// migration da Task 1 só é aplicada na Task 12); até lá, o insert com elas
+// falha e registrar() devolve null sem quebrar a geração.
+export async function registrar(uid: string, tipo: string, g: Awaited<ReturnType<typeof gerar>>, imagens = 0, extra?: { estilo?: string; fotosPor?: 'embedding' | 'relevancia'; progressoId?: string | null }): Promise<number | null> {
+  try {
+    const { data, error } = await sb.from('ia_chamadas_v3').insert({
+      user_id: uid, tipo, modelo: g.modelo, tentativas: g.tentativas, ok: Boolean(g.valor), ms: g.ms, imagens,
+      tokens_in: g.uso.promptTokenCount ?? null, tokens_out: (g.uso.candidatesTokenCount || 0) + (g.uso.thoughtsTokenCount || 0),
+      tokens_cache: g.uso.cachedContentTokenCount ?? 0, custo_usd: custo(g.modelo, g.uso),
+      estilo: extra?.estilo ?? null, fotos_por: extra?.fotosPor ?? null, progresso_id: extra?.progressoId ?? null,
+    }).select('id').single();
+    if (error || !data) return null;
+    return (data as { id: number }).id ?? null;
+  } catch { /* registro nunca quebra a geração */ return null; }
+}
+
+// ---------- Prompt e resposta crua da LP (F3/F4) ----------
+// textoPromptSemFotos extrai o sistema e o texto do usuário do corpo
+// montado em lp(), trocando cada parte de foto por um marcador — o base64
+// nunca entra em log nem na tabela nova. Aceita `inlineData` (formato do
+// teste) e `inline_data` (formato real de partesComFotos). As fotos são
+// numeradas na ordem em que aparecem (0, 1, 2), como os ids de
+// fotosDoBriefing; X é o tamanho do base64 em caracteres.
+export function textoPromptSemFotos(corpo: unknown): { sistema: string; usuario: string } {
+  const c = (corpo ?? {}) as Record<string, unknown>;
+  const sistema = String((((c.systemInstruction as Record<string, unknown> | undefined)?.parts as { text?: unknown }[] | undefined)?.[0]?.text) ?? '');
+  const contents = Array.isArray(c.contents) ? (c.contents as Record<string, unknown>[]) : [];
+  const usuarioContents = contents.filter((x) => x?.role === 'user');
+  const partes = (usuarioContents.length ? usuarioContents : contents)
+    .flatMap((x) => (Array.isArray(x?.parts) ? (x.parts as unknown[]) : []));
+  let foto = 0;
+  const usuario = partes.map((p) => {
+    const parte = (p ?? {}) as Record<string, unknown>;
+    if (typeof parte.text === 'string') return parte.text;
+    const inline = (parte.inlineData ?? parte.inline_data) as Record<string, unknown> | undefined;
+    const data = typeof inline?.data === 'string' ? inline.data : null;
+    if (data !== null) return `[foto_usuario ${foto++}: base64 omitida, ${data.length} bytes]`;
+    return '';
+  }).filter(Boolean).join('\n');
+  return { sistema, usuario };
+}
+
+// Grava prompt e resposta de uma geração em ia_prompt_resposta_v3 (1 linha
+// por chamada, ligada por chamada_id). Os hashes são calculados AQUI, sobre
+// o texto que vai ser inserido, para hash e texto nunca divergirem
+// (Review Focus 3). O registro nunca quebra a geração: qualquer erro é
+// engolido, mesmo padrão de registrarProgressoLP. Sem chamadaId não há
+// linha a ligar — sai sem inserir e sem lançar.
+// Atenção: a tabela ia_prompt_resposta_v3 ainda não existe no banco ao
+// vivo (a migration da Task 1 só é aplicada na Task 12); até lá, o insert
+// falha e é engolido sem quebrar a geração.
+export async function registrarPromptResposta(chamadaId: number | null, campos: {
+  user_id: string; progressoId?: string | null; estilo?: string;
+  promptTexto: string; promptSistemaChars: number; promptUsuarioChars: number;
+  respostaTexto?: string | null; modelo?: string | null;
+}): Promise<void> {
+  if (!chamadaId) return;
+  try {
+    const promptTexto = campos.promptTexto;
+    const respostaTexto = campos.respostaTexto ?? null;
+    const [promptHash, respostaHash] = await Promise.all([
+      sha256Hex(promptTexto),
+      respostaTexto != null ? sha256Hex(respostaTexto) : Promise.resolve(null as string | null),
+    ]);
+    await sb.from('ia_prompt_resposta_v3').insert({
+      chamada_id: chamadaId, user_id: campos.user_id, progresso_id: campos.progressoId ?? null,
+      estilo: campos.estilo ?? null, prompt_hash: promptHash,
+      prompt_sistema_chars: campos.promptSistemaChars, prompt_usuario_chars: campos.promptUsuarioChars,
+      prompt_texto: promptTexto, resposta_hash: respostaHash,
+      resposta_chars: respostaTexto != null ? respostaTexto.length : 0,
+      resposta_texto: respostaTexto, modelo: campos.modelo ?? null,
+    });
+  } catch { /* registro nunca quebra a geração */ }
+}
+
+// ---------- Progresso da geração de LP (Fase 4, item 12) ----------
+// O app chama a função com sb.functions.invoke, que devolve uma resposta só:
+// não dá para o servidor empurrar o avanço pela mesma chamada. O que funciona
+// com esta arquitetura é o servidor gravar o passo atual numa tabela e o app
+// consultar essa tabela enquanto espera. O id da geração vem do navegador
+// (crypto.randomUUID) e volta no corpo como `progresso_id`; o servidor só
+// grava quando o id é um UUID válido, e só na linha daquele usuário (o RLS
+// deixa o navegador ler só as suas). Sem a tabela aplicada, ou sem id, a
+// geração continua igual e o app mostra o texto fixo de antes.
+// O registro nunca quebra a geração: qualquer erro aqui é engolido.
+export const ETAPAS_PROGRESSO_LP = ['validando', 'preparando', 'escrevendo', 'fotos', 'montando', 'pronto', 'erro'] as const;
+export type EtapaProgressoLP = typeof ETAPAS_PROGRESSO_LP[number];
+export function progressoIdValido(v: unknown): v is string {
+  return typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+}
+export async function registrarProgressoLP(uid: string, id: string | null, etapa: EtapaProgressoLP, erro?: string): Promise<void> {
+  if (!id || !progressoIdValido(id)) return;
+  try {
+    // A coluna `erro` é criada pela migration final-aj5 (Task 1) e só é
+    // aplicada no banco ao vivo na Task 12: até lá o upsert com `erro`
+    // falha e é engolido aqui, sem quebrar a geração — mesmo padrão das
+    // Tasks 5 e 6 (coluna inexistente). O console.error do handler já
+    // registra o motivo desde agora.
+    const obj: Record<string, unknown> = { id, user_id: uid, etapa };
+    if (etapa === 'erro' && erro) obj.erro = erro.slice(0, 200);
+    await sb.from('ia_progresso_v3').upsert(obj, { onConflict: 'id' });
+    if (etapa === 'pronto' || etapa === 'erro') {
+      // Limpeza: no fim da geração, apaga os registros deste usuário com mais
+      // de 1 dia, para a tabela não crescer sem fim. Só o registro atual fica.
+      await sb.from('ia_progresso_v3').delete().eq('user_id', uid).lt('atualizado_em', new Date(Date.now() - 24 * 3600 * 1000).toISOString()).neq('id', id);
+    }
+  } catch { /* progresso nunca quebra a geração */ }
+}
