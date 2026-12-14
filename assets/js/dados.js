@@ -1,5 +1,5 @@
 // Carrega os JSON de site-v3/data uma vez só (as telas e a landing leem os mesmos arquivos).
-import { raiz } from './marca.js?v=202612141720';
+import { raiz } from './marca.js?v=202612141830';
 
 // A versão é a mesma do ?v= dos módulos: quando ela muda (deploy), o endereço do JSON muda e o
 // navegador baixa o novo; enquanto ela não muda, vale o cache HTTP do GitHub Pages (max-age=600 + ETag),
@@ -19,20 +19,35 @@ export function json(nome) {
         try {
           const c = await caches.open(CACHE_NOME);
           const hit = await c.match(url);
-          if (hit) return hit.json();
-        } catch { /* sem Cache API: segue para o fetch direto */ }
+          if (hit) {
+            try {
+              const guardado = await hit.json();
+              if (guardado && typeof guardado === 'object') return guardado;
+              throw new Error('cache vazio');
+            } catch (erro) {
+              // Item 20: cópia guardada corrompida não pode repetir o erro
+              // em toda visita — apaga a entrada e busca da rede agora.
+              console.warn(`Cache de ${nome}.json corrompido; buscando de novo.`, erro);
+              await c.delete(url).catch(() => {});
+            }
+          }
+        } catch (erro) { console.warn('Sem Cache API: segue para o fetch direto.', erro); }
       }
       const r = await fetch(url);
       if (!r.ok) throw new Error(`Não consegui carregar ${nome}.json (${r.status}).`);
+      const copia = r.clone();
+      const dados = await r.json(); // só guarda depois de conferir que abre
+      if (!dados || typeof dados !== 'object') throw new Error(`Não consegui carregar ${nome}.json.`);
       if ('caches' in window) {
         try {
           const c = await caches.open(CACHE_NOME);
-          c.put(url, r.clone()).catch(() => {});
+          c.put(url, copia).catch((erro) => console.warn(`Não deu para guardar ${nome}.json no cache.`, erro));
           // limpa os caches de deploys antigos, para não acumular 1,2 MB por versão
-          caches.keys().then((nomes) => nomes.forEach((n) => { if (n.startsWith('drive-dados-') && n !== CACHE_NOME) caches.delete(n); })).catch(() => {});
-        } catch { /* sem Cache API: o JSON já veio, só não fica guardado */ }
+          caches.keys().then((nomes) => nomes.forEach((n) => { if (n.startsWith('drive-dados-') && n !== CACHE_NOME) caches.delete(n); }))
+            .catch((erro) => console.warn('Não deu para limpar caches antigos.', erro));
+        } catch (erro) { console.warn('Sem Cache API: o JSON já veio, só não fica guardado.', erro); }
       }
-      return r.json();
+      return dados;
     })().catch((e) => { cache.delete(nome); throw e; }));
   }
   return cache.get(nome);

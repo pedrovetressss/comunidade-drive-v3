@@ -1,6 +1,6 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612141720';
-import { raiz } from './marca.js?v=202612141720';
+import { ICONES } from './icones.js?v=202612141830';
+import { raiz } from './marca.js?v=202612141830';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);
@@ -58,20 +58,29 @@ export function toast(html, icone = 'circle-check', ms = 4200) {
   setTimeout(() => t.remove(), ms);
 }
 
+// Copiar de verdade: devolve true só se o texto entrou na área de
+// transferência. Antes, "Copiado" aparecia mesmo quando as duas vias
+// falhavam (item 54) — a pessoa colava outra coisa achando que era o prompt.
 export async function copiar(texto, botao) {
+  let ok = false;
   try {
     await navigator.clipboard.writeText(texto);
+    ok = true;
   } catch {
     const ta = document.createElement('textarea');
     ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    document.body.append(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
   }
+  if (!ok) console.warn('Não deu para copiar para a área de transferência.');
   if (botao) {
     const antes = botao.innerHTML;
-    botao.classList.add('copiado');
-    botao.innerHTML = `${ic('check')} Copiado`;
+    botao.classList.toggle('copiado', ok);
+    botao.innerHTML = ok ? `${ic('check')} Copiado` : `${ic('triangle-alert')} Não copiou`;
     setTimeout(() => { botao.classList.remove('copiado'); botao.innerHTML = antes; }, 1800);
   }
+  return ok;
 }
 
 // Modal simples (nível novo, Pro ligado)
@@ -111,13 +120,18 @@ export const data = (iso) => (iso ? new Date(iso).toLocaleDateString('pt-BR', { 
 export const primeiroNome = (n) => String(n || '').trim().split(/\s+/)[0] || 'Você';
 
 // CSS só de uma tela (assets/css/telas/<tela>.min.css): a tela espera ele chegar antes de desenhar, então nunca aparece sem estilo.
-// Carrega uma vez só; se falhar, a tela abre mesmo assim (o comum está no v3.css).
+// Carrega uma vez só; se falhar, a tela abre mesmo assim (o comum está no v3.css)
+// e o pedido sai do mapa, para a próxima visita tentar de novo (item 54:
+// antes, uma falha de rede deixava a tela sem o estilo dela para sempre).
 const cssCarregando = new Map();
 export function cssDaTela(urlDoModulo) {
   const u = new URL(urlDoModulo);
   const href = new URL(`../../css/telas/${u.pathname.split('/').pop().replace(/\.js$/, '')}.min.css${u.search}`, u).href;
   if (!cssCarregando.has(href)) cssCarregando.set(href, new Promise((ok) => {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.onload = l.onerror = () => ok(); document.head.append(l);
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href;
+    l.onload = () => ok();
+    l.onerror = () => { console.warn(`Não carregou o estilo da tela: ${href}`); cssCarregando.delete(href); l.remove(); ok(); };
+    document.head.append(l);
   }));
   return cssCarregando.get(href);
 }

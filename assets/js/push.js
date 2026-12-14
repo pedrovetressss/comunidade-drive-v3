@@ -1,6 +1,6 @@
 // Aviso das 21h (parte 3.3): liga e desliga a notificação do navegador neste aparelho. O envio é do servidor (aviso-21h).
-import { sb } from './supabase.js?v=202612141720';
-import { VAPID_PUBLICA } from './config.js?v=202612141720';
+import { sb } from './supabase.js?v=202612141830';
+import { VAPID_PUBLICA } from './config.js?v=202612141830';
 
 export const suportado = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
@@ -27,13 +27,24 @@ export async function ligar() {
   const sub = (await r.pushManager.getSubscription()) || await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chave(VAPID_PUBLICA) });
   const j = sub.toJSON();
   const { error } = await sb.rpc('salvar_push_v3', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
-  return error ? 'Não deu para ligar agora. Tente de novo em instantes.' : '';
+  if (error) {
+    // Item 19: sem salvar no servidor, o aviso das 21h nunca chega — desfaz
+    // a inscrição do navegador para o estado mostrado (desligado) ser o real.
+    console.error('Não deu para salvar o aviso no servidor:', error);
+    await sub.unsubscribe().catch((e) => console.error('Não deu para desfazer a inscrição do aviso:', e));
+    return 'Não deu para ligar agora. Tente de novo em instantes.';
+  }
+  return '';
 }
 
 export async function desligar() {
   const r = await navigator.serviceWorker.getRegistration('./');
   const sub = await r?.pushManager.getSubscription();
   if (!sub) return;
-  await sb.rpc('apagar_push_v3', { p_endpoint: sub.endpoint });
+  // Desfaz no navegador primeiro: se o servidor falhar depois, o aviso já
+  // não chega (o endereço morreu) e o estado mostrado é o real. Se desfazer
+  // aqui falhar, o erro sobe e quem chamou volta a caixa para ligado.
   await sub.unsubscribe();
+  const { error } = await sb.rpc('apagar_push_v3', { p_endpoint: sub.endpoint });
+  if (error) console.error('Aviso desligado no navegador, mas o registro no servidor não apagou:', error);
 }

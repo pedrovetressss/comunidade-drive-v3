@@ -1,7 +1,7 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612141720';
-import { evento } from './uso.js?v=202612141720';
+import { sb } from './supabase.js?v=202612141830';
+import { evento } from './uso.js?v=202612141830';
 
 export const E = {
   usuario: null,
@@ -11,6 +11,7 @@ export const E = {
   acessos: { refs: [], liberados: [], baus: [] },
   verComo: null,           // admin: "ver como nível X"
   salvos: [],              // Ajustes 3 (1.4): { tipo, ref, titulo, href, criado_em }, o mais novo primeiro
+  salvosErro: false,       // a lista de salvos falhou ao carregar: a tela avisa em vez de dizer "nada salvo" (item 54)
 };
 
 function traduzir(erro) {
@@ -26,7 +27,11 @@ function traduzir(erro) {
     [/failed to fetch|network/i, 'Sem conexão com o servidor. Confira a internet e tente de novo.'],
   ];
   const achou = regras.find(([re]) => re.test(m));
-  return new Error(achou ? achou[1] : m.replace(/^.*?ERROR:\s*/, '') || 'Não deu certo. Tente de novo.');
+  if (achou) return new Error(achou[1]);
+  // Item 28: mensagem que não sabemos traduzir é detalhe interno — fica no
+  // registro, e para a tela vai a mensagem amigável.
+  console.error('Erro do servidor sem tradução:', m);
+  return new Error('Não deu certo agora. Tente de novo em instantes.');
 }
 
 // ---------- Login ----------
@@ -42,7 +47,10 @@ export async function cadastrar(nome, email, senha) {
   if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error('Este e-mail já tem conta. Entre ou recupere a senha.');
   return { confirmado: Boolean(data.session) };
 }
-export async function sair() { await sb.auth.signOut(); }
+export async function sair() {
+  const { error } = await sb.auth.signOut();
+  if (error) throw traduzir(error);
+}
 export async function esqueci(email) {
   const volta = new URL('./?recuperar=1', location.href.split('#')[0].split('?')[0]).href;
   const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: volta });
@@ -58,7 +66,8 @@ export async function criarContaDoVisitante(nome, email, senha) {
   if (p1.error) throw traduzir(p1.error);
   const p2 = await sb.auth.updateUser({ password: senha });
   if (p2.error) throw traduzir(p2.error);
-  await sb.from('profiles').update({ nome: nome.trim() }).eq('id', E.usuario.id);
+  const { error } = await sb.from('profiles').update({ nome: nome.trim() }).eq('id', E.usuario.id);
+  if (error) console.error('Conta criada, mas o nome não salvou no perfil:', error);
 }
 export async function salvarNome(nome) {
   const { error } = await sb.from('profiles').update({ nome: nome.trim().slice(0, 60) }).eq('id', E.usuario.id);
@@ -71,7 +80,7 @@ function ler({ data, error }, oque) { if (error) throw new Error(`Falha ao carre
 
 export async function carregar(usuario) {
   E.usuario = usuario || null;
-  if (!usuario) { Object.assign(E, { perfil: null, feitos: new Set(), badges: new Map(), salvos: [] }); return; }
+  if (!usuario) { Object.assign(E, { perfil: null, feitos: new Set(), badges: new Map(), salvos: [], salvosErro: false }); return; }
   const [perfil, feitos, badges, acessos, salvos] = await Promise.all([
     sb.from('profiles').select('*').eq('id', usuario.id).single(),
     sb.from('progresso_v3').select('tipo,ref,feito_em'),
@@ -83,7 +92,11 @@ export async function carregar(usuario) {
   E.feitos = new Set(ler(feitos, 'o progresso').map((f) => `${f.tipo}:${f.ref}`));
   E.badges = new Map(ler(badges, 'as badges').map((b) => [b.badge, b.ganho_em]));
   E.acessos = ler(acessos, 'os acessos do dia');
-  E.salvos = salvos.error ? [] : salvos.data; // sem a lista de salvos, o resto do app segue
+  // Sem a lista de salvos, o resto do app segue — mas a falha fica marcada
+  // e registrada, para a tela de Salvos não mentir "nada salvo" (item 54).
+  E.salvosErro = Boolean(salvos.error);
+  if (salvos.error) console.error('Não deu para carregar os salvos:', salvos.error);
+  E.salvos = salvos.error ? [] : salvos.data;
   try { const v = Number(localStorage.getItem('drive-ver-como')); E.verComo = E.perfil.is_admin && v >= 1 && v <= 5 ? v : null; } catch { E.verComo = null; }
 }
 export const recarregar = () => carregar(E.usuario);

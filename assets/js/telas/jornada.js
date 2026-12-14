@@ -1,10 +1,10 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612141720';
-import * as C from '../conta.js?v=202612141720';
-import * as D from '../dados.js?v=202612141720';
-import * as F from './forbia.js?v=202612141720';
-import { cssDaTela } from '../ui.js?v=202612141720';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612141830';
+import * as C from '../conta.js?v=202612141830';
+import * as D from '../dados.js?v=202612141830';
+import * as F from './forbia.js?v=202612141830';
+import { cssDaTela } from '../ui.js?v=202612141830';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -115,9 +115,9 @@ function cabecalhoDaJornada(j) {
 export async function lista() {
   const { jornadas: js } = await D.jornadas();
   const eng = js.find((x) => x.curso);
-  const temporada = await (await import('./temporada.js?v=202612141720')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612141830')).blocoTemporada();
   // Se niveis.json falhar, some só a linha do certificado: o mapa abre do mesmo jeito
-  const certificado = eng ? await linhaCertificado(eng).catch(() => '') : '';
+  const certificado = eng ? await linhaCertificado(eng).catch((erro) => { console.warn('Não deu para montar a linha do certificado.', erro); return ''; }) : '';
   const grupos = jornadasAgrupadas(js);
   // No mapa completo o pino "Você está aqui" é só da jornada em andamento/destaque;
   // nas outras a primeira ilha aberta fica acesa, sem pino nem etiqueta
@@ -130,7 +130,7 @@ export async function lista() {
       <div class="season-grupo-cab"><span class="season-grupo-n" aria-hidden="true">${k + 1}</span><h2>${esc(g.nome)}</h2></div>
       ${g.jornadas.map((j) => `<div class="season-jornada${j.id === 'engenharia-de-ia' ? ' season-jornada-apice' : ''}" data-jornada="${esc(j.id)}">${cabecalhoDaJornada(j)}${desenhoIlhas(j, { comPino: j === destaque })}${j.curso ? certificado : ''}</div>`).join('')}
     </section>`).join('')}`,
-    montar: (el) => ligarRevelacao(el),
+    montar: (el, sinal) => ligarRevelacao(el, sinal),
   };
 }
 
@@ -152,7 +152,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612141720').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612141830').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha o pino e a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
@@ -224,7 +224,7 @@ export function mapaIlhas(itens, atual, rotulo, nomeDaIlha = 'Ilha', { rolavel =
 // é um ponto de tamanho zero no mapa e o observer com alvo zero não dispara em
 // todo navegador — no Safari do iPhone nenhuma ilha aparecia. Com movimento
 // reduzido, todas aparecem de uma vez.
-export function ligarRevelacao(el) {
+export function ligarRevelacao(el, sinal) {
   // Na página da jornada é um caminho; na Season, um por jornada, todos no mesmo rolar:
   // um único par de listeners scroll/resize cuida de todos os caminhos da tela
   const caminhos = [...el.querySelectorAll('.caminho-rolavel')];
@@ -262,8 +262,9 @@ export function ligarRevelacao(el) {
     agendado = true;
     requestAnimationFrame(() => { agendado = false; revelarNaTela(); });
   };
-  addEventListener('scroll', agendar, { passive: true });
-  addEventListener('resize', agendar);
+  addEventListener('scroll', agendar, { passive: true, signal: sinal });
+  addEventListener('resize', agendar, { signal: sinal });
+  sinal?.addEventListener('abort', soltar, { once: true });
   revelarNaTela();
 }
 
@@ -309,13 +310,13 @@ export function navEtapas({ grupo, n, mapa, fechado, ant, seg }) {
     ${fechado ? '' : feita ? (seg ? `<a class="btn" href="${seg.href}">${esc(seg.rotulo)}${ic('arrow-right')}</a>` : `<a class="btn" href="${mapa}">${ic('map')}Ver as ilhas</a>`)
       : `<button type="button" class="btn acao" data-etapa="${esc(grupo)}" data-etapa-n="${esc(String(n))}" data-ir="${seg ? seg.href : mapa}">${ic('check')}Concluí esta etapa</button>`}</nav>`;
 }
-export function ligarEtapas(el) {
+export function ligarEtapas(el, sinal) {
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-etapa]');
     if (!b) return;
     marcarEtapa(b.dataset.etapa, b.dataset.etapaN);
     location.hash = b.dataset.ir;
-  });
+  }, { signal: sinal });
 }
 
 export async function pagina(id) {
@@ -354,7 +355,7 @@ export async function pagina(id) {
       ${extras ? F.recolhe('Mais sobre esta jornada', extras) : ''}
       ${j.credito ? `<p class="fb-aviso">${esc(j.credito)}.</p>` : F.aviso()}
     </div></div>`,
-    montar: (el) => ligarRevelacao(el),
+    montar: (el, sinal) => ligarRevelacao(el, sinal),
   };
 }
 
@@ -426,6 +427,6 @@ export async function missao(id, n) {
         ${ant ? `<a class="btn fantasma" href="${hrefMissao(j, ant)}">${ic('arrow-left')}Missão ${ant.numero}</a>` : '<span></span>'}
         ${!fechado ? '' : seg ? `<a class="btn fantasma" href="${hrefMissao(j, seg)}">Missão ${seg.numero}${ic('arrow-right')}</a>` : `<a class="btn fantasma" href="#/jornada/${j.id}">Voltar à jornada</a>`}</nav>
     </div>${F.indice()}</div>`,
-    montar: (el) => F.montarIndice(el),
+    montar: (el, sinal) => F.montarIndice(el, sinal),
   };
 }

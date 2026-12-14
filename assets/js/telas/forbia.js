@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612141720';
-import { md } from '../markdown.js?v=202612141720';
-import * as C from '../conta.js?v=202612141720';
-import * as D from '../dados.js?v=202612141720';
-import { celebrar, render } from '../app.js?v=202612141720';
-import { cssDaTela } from '../ui.js?v=202612141720';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612141830';
+import { md } from '../markdown.js?v=202612141830';
+import * as C from '../conta.js?v=202612141830';
+import * as D from '../dados.js?v=202612141830';
+import { celebrar, render } from '../app.js?v=202612141830';
+import { cssDaTela } from '../ui.js?v=202612141830';
 await cssDaTela(import.meta.url);
 
 let seq = 0;
@@ -121,7 +121,7 @@ export const aviso = (t = '') => (t ? `<p class="fb-aviso">${esc(t)}</p>` : '');
 
 // Índice "Nesse material": card logo depois da capa, com as seções da página em ordem
 export function indice() { return ''; }
-export function montarIndice(raizEl) {
+export function montarIndice(raizEl, sinal) {
   const secs = $$('.bloco[data-indice]', raizEl).filter((s) => s.dataset.indice);
   const movel = $('.indice-movel', raizEl);
   // a mídia da capa sobe para "Como funciona", como o vídeo da Forbia
@@ -133,7 +133,7 @@ export function montarIndice(raizEl) {
     if (!a) return;
     e.preventDefault();
     document.getElementById(a.dataset.ir)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+  }, { signal: sinal });
 }
 
 // ---------- Trava do Free (parte 3.1) ----------
@@ -162,7 +162,7 @@ export async function abrirDireto(tipo, ref, { pro = false } = {}) {
     if (r.motivo !== 'pro') return;
     negadoPro.add(chave);
     if (location.hash === hash) render();
-  }).catch(() => { /* sem rede: abre; o conteúdo já está na tela */ });
+  }).catch((erro) => { console.warn('Não deu para conferir o acesso com o servidor; o conteúdo segue aberto.', erro); });
   return '';
 }
 // Só explica um bloqueio real; não exibe aviso preventivo de acesso diário.
@@ -176,7 +176,7 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612141720').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612141830').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
 }
 export function porta(estado) {
   return estado === 'pro'
@@ -219,7 +219,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612141720').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612141830').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }

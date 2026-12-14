@@ -1,9 +1,9 @@
 // Login, cadastro, esqueci a senha e criar nova senha. Padrão Discord (item 1 do pedido):
 // a arte de fundo em tela cheia, escura e calma, e um card neutro por cima. Sem enfeite além disso.
-import { MARCA, raiz, logoImg } from '../marca.js?v=202612141720';
-import { esc, ic, $ } from '../ui.js?v=202612141720';
-import * as C from '../conta.js?v=202612141720';
-import { cssDaTela } from '../ui.js?v=202612141720';
+import { MARCA, raiz, logoImg } from '../marca.js?v=202612141830';
+import { esc, ic, $ } from '../ui.js?v=202612141830';
+import * as C from '../conta.js?v=202612141830';
+import { cssDaTela } from '../ui.js?v=202612141830';
 await cssDaTela(import.meta.url);
 
 const fundo = () => `<style>
@@ -61,7 +61,10 @@ export async function tela(hash, { aoTerminar }) {
       ? `<h1 id="t">Link vencido</h1><p class="sub">O link de troca de senha vale por pouco tempo. Peça outro.</p><a class="btn acao largo" href="#/esqueci">Pedir outro link</a>`
       : TELAS[qual]().replace('<h1>', '<h1 id="t">')}</section>
   </main>`;
-  document.body.addEventListener('click', (e) => {
+  // Item 14: o ouvinte mora na tela (que sai do documento ao trocar), não
+  // no <body> que persiste — antes acumulava a cada visita e o olho de
+  // mostrar a senha ligava e desligava junto, parecendo morto.
+  $('.tela-cheia').addEventListener('click', (e) => {
     const b = e.target.closest('[data-mostrar]');
     if (!b) return;
     const inp = $(`#${b.dataset.mostrar}`);

@@ -30,7 +30,7 @@
 // que os testes importam de './index.ts'.
 import { ACOES_ANONIMO, CORS, json, MAGNIFIC, sb, usuarioAnonimo } from './base.ts';
 import { devolverCota, logErroLP, progressoIdValido, registrarProgressoLP } from './logs.ts';
-import { comPrazo, erroDePrazo, lerCorpoJson, LIMITE_CORPO_BYTES, ORCAMENTO_FUNCAO_MS, tempoRestanteMs } from './briefing.ts';
+import { comPrazo, erroDePrazo, lerCorpoJson, LIMITE_CORPO_BYTES, mensagemParaPessoa, ORCAMENTO_FUNCAO_MS, tempoRestanteMs } from './briefing.ts';
 import { chat, MAX_MSG, prazoChat } from './chat.ts';
 import { lp, prepararBriefingLP } from './lp.ts';
 import { clonarSite } from './clone.ts';
@@ -41,7 +41,7 @@ import { buscarPacotesBancoLP } from './lp-stock.ts';
 export { ACOES_ANONIMO, usuarioAnonimo } from './base.ts';
 export { gerar, MODELOS, ORDEM_ANON } from './modelos.ts';
 export { cortarTextoLog, devolverCota, ETAPAS_PROGRESSO_LP, linhaLogLP, LIMITE_TEXTO_LOG, logErroLP, logLP, progressoIdValido, registrar, registrarProgressoLP, registrarPromptResposta, sha256Hex, textoPromptSemFotos, type EtapaProgressoLP } from './logs.ts';
-export { baixarBytes, lerCorpoJson, LIMITE_CORPO_BYTES, ORCAMENTO_FUNCAO_MS } from './briefing.ts';
+export { baixarBytes, erroParaPessoa, lerCorpoJson, LIMITE_CORPO_BYTES, mensagemParaPessoa, ORCAMENTO_FUNCAO_MS } from './briefing.ts';
 export { buscarCandidatas, cosseno, embedsEmLote, escolherFotosPorSentido, linkSemMarca } from './midia.ts';
 export { lp, prepararMidiaBancoLP, receitaEstilo } from './lp.ts';
 export { carrosselManha, fotosCarrossel } from './carrossel.ts';
@@ -121,7 +121,10 @@ export async function atender(req: Request, orcamentoMs: number = ORCAMENTO_FUNC
       const pacotes = await buscarPacotesBancoLP(String(b.termo || ''), estilo, MAGNIFIC, prazoFinal);
       return json(200, { ok: true, pacotes });
     } catch (e) {
-      return json(200, { ok: false, erro: String((e as Error).message || e).slice(0, 200) });
+      // Item 28: o detalhe interno fica no log; para a tela vai só a
+      // mensagem escrita para a pessoa (ou a genérica).
+      logErroLP('lp-assets', { estilo, erro: String((e as Error).message || e).slice(0, 200) });
+      return json(200, { ok: false, erro: mensagemParaPessoa(e, 'Não deu para buscar a mídia no banco agora. Tente de novo.') });
     }
   }
   let briefingLP: Record<string, unknown> | null = null;
@@ -130,8 +133,9 @@ export async function atender(req: Request, orcamentoMs: number = ORCAMENTO_FUNC
       await registrarProgressoLP(uid, progressoId, 'validando', undefined, prazoFinal);
       briefingLP = await prepararBriefingLP(uid, corpo.briefing as Record<string, unknown>, prazoFinal);
     } catch (e) {
-      const msg = String((e as Error).message || e).slice(0, 200);
-      logErroLP('validando', { progresso_id: progressoId, erro: msg });
+      const detalhe = String((e as Error).message || e).slice(0, 200);
+      const msg = mensagemParaPessoa(e, 'Revise os dados da página e tente de novo.');
+      logErroLP('validando', { progresso_id: progressoId, erro: detalhe });
       await registrarProgressoLP(uid, progressoId, 'erro', msg, prazoFinalizacao);
       return json(200, { ok: false, motivo: 'dados', erro: msg });
     }
@@ -203,16 +207,19 @@ export async function atender(req: Request, orcamentoMs: number = ORCAMENTO_FUNC
     }
     return json(200, { ok: true, ...(uso ? { uso } : {}), ...r, ms_funcao: Date.now() - t0 });
   } catch (e) {
-    const msgErro = String((e as Error).message || e).slice(0, 200);
-    logErroLP('lp', { progresso_id: progressoId, erro: msgErro });
-    await registrarProgressoLP(uid, progressoId, 'erro', msgErro, prazoFinalizacao);
+    // Item 28: detalhe interno só no log; progresso e resposta levam a
+    // mensagem escrita para a pessoa (ou a genérica).
+    const detalhe = String((e as Error).message || e).slice(0, 200);
+    const msgPessoa = mensagemParaPessoa(e);
+    logErroLP(acao, { progresso_id: progressoId, erro: detalhe });
+    await registrarProgressoLP(uid, progressoId, 'erro', msgPessoa, prazoFinalizacao);
     const usoFinal = (tipoLimite ? await devolverCota(uid, tipoLimite, prazoFinalizacao) : null) || uso;
     // Estouro do orçamento: mesma resposta de "IA cheia, não contou" — a
     // cota já foi devolvida acima e o progresso já fechou em erro.
     if (erroDePrazo(e)) {
       return json(200, { ok: false, motivo: 'fora', ...(usoFinal ? { uso: usoFinal } : {}), erro: 'A IA está cheia agora. Não contou no seu limite.', ms_funcao: Date.now() - t0 });
     }
-    return json(200, { ok: false, motivo: 'dados', ...(usoFinal ? { uso: usoFinal } : {}), erro: msgErro });
+    return json(200, { ok: false, motivo: 'dados', ...(usoFinal ? { uso: usoFinal } : {}), erro: msgPessoa });
   }
 }
 Deno.serve((req) => atender(req));

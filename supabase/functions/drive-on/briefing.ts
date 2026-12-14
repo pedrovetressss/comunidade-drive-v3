@@ -5,6 +5,15 @@
 // módulo (inclusive lp-stock.ts, que não importa base.ts) pode usá-los sem ciclo e sem arquivo novo
 // fora da lista de deploy.
 
+// Item 28: só mensagem marcada com erroParaPessoa chega à tela da pessoa.
+// Erro interno (formato, banco, modelo) vira mensagem amigável na resposta
+// do handler (index.ts) e o detalhe fica no log — nunca o contrário.
+export class ErroParaPessoa extends Error {}
+export const erroParaPessoa = (mensagem: string) => new ErroParaPessoa(mensagem);
+export function mensagemParaPessoa(erro: unknown, padrao = 'Não deu certo agora. Tente de novo em instantes.'): string {
+  return erro instanceof ErroParaPessoa ? erro.message : padrao;
+}
+
 // Briefing: só texto, cada campo com teto. Nada do navegador vira instrução (vai entre <briefing> como dado).
 export function limpo(v: unknown, max: number) { return String(v ?? '').replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, max); }
 export function nomeNegocio(b: Record<string, unknown>, max: number) {
@@ -16,7 +25,7 @@ export function lerBriefing(b: Record<string, unknown>, campos: [string, number,
   const out: Record<string, string> = {};
   for (const [k, max, obrig] of campos) {
     out[k] = limpo(b?.[k], max);
-    if (obrig && out[k].length < 2) throw new Error(`Preencha o campo "${k}".`);
+    if (obrig && out[k].length < 2) throw erroParaPessoa(`Preencha o campo "${k}".`);
   }
   return out;
 }
@@ -28,15 +37,15 @@ export type PaletaUsuario = { preset?: string; fundo?: string; fundo2?: string; 
 export function paletaDoBriefing(v: unknown): PaletaUsuario | null {
   if (v == null) return null;
   if (typeof v === 'string') {
-    try { v = JSON.parse(v); } catch { throw new Error('Revise o mapa de cores.'); }
+    try { v = JSON.parse(v); } catch { throw erroParaPessoa('Revise o mapa de cores.'); }
   }
-  if (typeof v !== 'object' || Array.isArray(v)) throw new Error('Revise o mapa de cores.');
+  if (typeof v !== 'object' || Array.isArray(v)) throw erroParaPessoa('Revise o mapa de cores.');
   const p = v as Record<string, unknown>, out: PaletaUsuario = {};
   const chaves = ['fundo', 'fundo2', 'texto', 'suave', 'principal', 'destaque'] as const;
   for (const k of chaves) {
     if (p[k] === undefined) continue;
     const c = String(p[k]);
-    if (!/^#[0-9a-f]{6}$/i.test(c)) throw new Error('Revise o mapa de cores.');
+    if (!/^#[0-9a-f]{6}$/i.test(c)) throw erroParaPessoa('Revise o mapa de cores.');
     out[k] = c.toLowerCase();
   }
   out.preset = typeof p.preset === 'string' ? p.preset : undefined;
@@ -44,10 +53,10 @@ export function paletaDoBriefing(v: unknown): PaletaUsuario | null {
 }
 export function fotosDoBriefing(v: unknown): FotoUsuario[] {
   if (v == null) return [];
-  if (!Array.isArray(v) || v.length > 3) throw new Error('Envie no máximo 3 fotos.');
+  if (!Array.isArray(v) || v.length > 3) throw erroParaPessoa('Envie no máximo 3 fotos.');
   return v.map((item, id) => {
     const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(item));
-    if (!m || m[2].length > 1200000) throw new Error(`A foto ${id + 1} não pôde ser lida. Tente uma imagem menor.`);
+    if (!m || m[2].length > 1200000) throw erroParaPessoa(`A foto ${id + 1} não pôde ser lida. Tente uma imagem menor.`);
     return { id, mime_type: m[1], data: m[2] };
   });
 }
@@ -62,7 +71,7 @@ export function partesComFotos(texto: string, fotos: FotoUsuario[]): ParteGemini
 export function whatsappLink(numero: string, oferta: string, tipo = 'landing-page') {
   let d = numero.replace(/\D/g, '');
   if (d.length === 10 || d.length === 11) d = '55' + d;
-  if (d.length < 12 || d.length > 13) throw new Error('Confira o WhatsApp: use DDD e número, como (62) 99999-1234.');
+  if (d.length < 12 || d.length > 13) throw erroParaPessoa('Confira o WhatsApp: use DDD e número, como (62) 99999-1234.');
   if (tipo === 'cardapio') return `https://wa.me/${d}?text=${encodeURIComponent('Olá! Vi o cardápio e quero fazer um pedido.')}`;
   if (tipo === 'perfil-pessoal') return `https://wa.me/${d}?text=${encodeURIComponent('Olá! Vi seu perfil e quero saber mais.')}`;
   const assunto = oferta ? ` sobre ${oferta.split(/[.,;]/)[0].slice(0, 80)}` : '';
@@ -91,7 +100,7 @@ export function instagramLink(perfil: string) {
     const partes = url.pathname.split('/').filter(Boolean);
     nome = partes.length === 1 ? partes[0] : '';
   }
-  if (!/^[a-zA-Z0-9._]{1,30}$/.test(nome)) throw new Error('Confira o Instagram: use @seuperfil ou instagram.com/seuperfil.');
+  if (!/^[a-zA-Z0-9._]{1,30}$/.test(nome)) throw erroParaPessoa('Confira o Instagram: use @seuperfil ou instagram.com/seuperfil.');
   return `https://www.instagram.com/${nome}/`;
 }
 

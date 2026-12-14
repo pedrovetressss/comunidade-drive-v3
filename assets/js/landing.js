@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612140534';
-import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612140534';
-import { sb } from './supabase.js?v=202612140534';
-import * as D from './dados.js?v=202612140534';
+import { MARCA } from './marca.js?v=202612141830';
+import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612141830';
+import { sb } from './supabase.js?v=202612141830';
+import * as D from './dados.js?v=202612141830';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -16,91 +16,154 @@ const card = ({ capa, capa640, titulo, linha, meta = '', rodape = 'Ver no app', 
   ${capa ? `<div class="midia">${img(capa, capa640 || v640(capa), '')}</div>` : ''}
   <div class="item-corpo"><h3>${esc(titulo)}</h3>${linha ? `<p>${esc(linha)}</p>` : ''}${meta}${pe(rodape)}</div></a>`;
 
-async function montar() {
-  // A logo já está no HTML (index.html), não é inserida por JS — o topo nunca fica vazio no mobile.
-  const [{ jornadas: js }, pro, bib, neg, niv, pla, cas] = await Promise.all([D.jornadas(), D.projetos(), D.biblioteca(), D.negocios(), D.niveis(), D.planos(), D.casos()]);
-  const eng = js.find((x) => x.curso);
-  const jornadas = js.filter((x) => !x.curso);
+// Item 11: cada seção monta sozinha, com os dados dela. Antes os 7 JSON
+// iam num Promise.all só: um arquivo fora do ar esvaziava a landing inteira
+// em silêncio. Agora a seção que falha mostra o erro nela mesma, com tentar
+// de novo, e as outras seguem de pé. Visual e textos das seções: os mesmos.
+const secoesFalhadas = new Set();
+const erroSecaoHTML = (nome) => `<div class="card vazio" role="alert">${ic('triangle-alert', 'g')}<h3>Não carregou esta parte</h3>
+  <p>Confira a conexão e tente de novo.</p>
+  <button class="btn" type="button" data-repetir-secao="${nome}">${ic('refresh-cw')}Tentar de novo</button></div>`;
 
+const SECOES = {
   // Os 4 cards de geração — o mesmo conteúdo e visual do Início do app (telas/inicio.js):
   // página, carrosséis e animação geram aqui mesmo, sem cadastro; o JARVIS abre no app.
-  const carrosselJ = js.find((x) => x.id === 'carrosseis');
-  const videoJ = js.find((x) => x.id === 'video-e-motion');
-  const cartoes = [
-    { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Diga como quer seu site e a IA monta em 30 segundos.',
-      capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', cta: 'Criar minha página' },
-    { id: 'carrossel', titulo: carrosselJ?.titulo || 'Carrosséis automáticos com IA', texto: 'Um time de IA que monta seus carrosséis virais, você só aprova.',
-      capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', cta: 'Montar meus carrosséis' },
-    { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'A IA monta um vídeo com seu logo pronto pra você postar.',
-      capa: videoJ?.capa, capa640: videoJ?.capa ? v640(videoJ.capa) : null, cta: 'Criar minha animação' },
-    { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
-      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', cta: 'Criar meu JARVIS' },
-  ];
-  // A mesma marcação dos cards do Início do app (assets/js/telas/inicio.js): capa,
-  // corpo, título h2, texto e o botão no pé — o desenho vem das mesmas classes.
-  const cardGer = (k) => `<span class="ini-b-capa">${img(k.capa, k.capa640, '')}</span>
-    <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
-    <span class="ini-b-pe"><span class="btn acao pequeno">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span>`;
-  $('#lp-dentro').innerHTML = cartoes.map((k) => (k.id === 'jarvis'
-    ? `<a class="ini-b-card k-${k.id} lp-ger-card" href="app/#/jornada/jarvis"${dest('#/jornada/jarvis/1')}>${cardGer(k)}</a>`
-    : `<button type="button" class="ini-b-card k-${k.id} lp-ger-card" data-gerador="${k.id}" aria-pressed="false">${cardGer(k)}</button>`)).join('');
-  PLANOS = pla;
+  dentro: { alvo: '#lp-dentro', montar: async () => {
+    const { jornadas: js } = await D.jornadas();
+    const carrosselJ = js.find((x) => x.id === 'carrosseis');
+    const videoJ = js.find((x) => x.id === 'video-e-motion');
+    const cartoes = [
+      { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Diga como quer seu site e a IA monta em 30 segundos.',
+        capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', cta: 'Criar minha página' },
+      { id: 'carrossel', titulo: carrosselJ?.titulo || 'Carrosséis automáticos com IA', texto: 'Um time de IA que monta seus carrosséis virais, você só aprova.',
+        capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', cta: 'Montar meus carrosséis' },
+      { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'A IA monta um vídeo com seu logo pronto pra você postar.',
+        capa: videoJ?.capa, capa640: videoJ?.capa ? v640(videoJ.capa) : null, cta: 'Criar minha animação' },
+      { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
+        capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', cta: 'Criar meu JARVIS' },
+    ];
+    // A mesma marcação dos cards do Início do app (assets/js/telas/inicio.js): capa,
+    // corpo, título h2, texto e o botão no pé — o desenho vem das mesmas classes.
+    const cardGer = (k) => `<span class="ini-b-capa">${img(k.capa, k.capa640, '')}</span>
+      <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
+      <span class="ini-b-pe"><span class="btn acao pequeno">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span>`;
+    $('#lp-dentro').innerHTML = cartoes.map((k) => (k.id === 'jarvis'
+      ? `<a class="ini-b-card k-${k.id} lp-ger-card" href="app/#/jornada/jarvis"${dest('#/jornada/jarvis/1')}>${cardGer(k)}</a>`
+      : `<button type="button" class="ini-b-card k-${k.id} lp-ger-card" data-gerador="${k.id}" aria-pressed="false">${cardGer(k)}</button>`)).join('');
+  } },
+  jornadas: { alvo: '#lp-jornadas', montar: async () => {
+    const { jornadas: js } = await D.jornadas();
+    // "O que tem dentro" já mostra Jarvis, página, carrosséis e vídeo: esses 4 + grupo-de-ofertas (que fica só em Negócios com IA) saem de "Uma jornada para cada objetivo" para não repetir o card na LP.
+    const foraDaJornada = ['jarvis', 'pagina-de-vendas', 'carrosseis', 'video-e-motion', 'grupo-de-ofertas'];
+    $('#lp-jornadas').innerHTML = js.filter((x) => !x.curso && !foraDaJornada.includes(x.id)).map((x) => card({ capa: x.capa, titulo: x.titulo, linha: x.subtitulo, destino: `#/jornada/${x.id}/1`,
+      meta: `<div class="meta"><span>${ic('list-checks')}${D.missoesDe(x).length} missões</span></div>`, rodape: 'Começar' })).join('');
+  } },
+  projetos: { alvo: '#lp-projetos', montar: async () => {
+    const pro = await D.projetos();
+    // Projetos com vídeo primeiro: o vídeo é do próprio repositório e mostra o projeto rodando
+    const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const comVideo = pro.itens.filter((x) => x.midia.some((mm) => mm.tipo === 'video'));
+    const lista = [...comVideo, ...pro.itens.filter((x) => !comVideo.includes(x) && x.midia.length)].slice(0, 6);
+    $('#lp-projetos').innerHTML = lista.map((x) => {
+      const v = x.midia.find((mm) => mm.tipo === 'video');
+      const midia = v ? `<div class="midia"><video src="${src(v.src)}" poster="${src(v.poster)}" muted loop playsinline ${calmo ? 'controls' : 'autoplay'} preload="metadata" aria-label="${esc(v.legenda || x.titulo)}"></video></div>`
+        : `<div class="midia">${img(x.capa, x.capa_640, '')}</div>`;
+      return `<a class="card item" href="app/#/cadastro"${dest(`#/projetos/${x.slug}`)}>${midia}<div class="item-corpo"><h3>${esc(x.titulo)}</h3><p>${esc(x.linha)}</p>${pe('Ver no app')}</div></a>`;
+    }).join('');
+  } },
+  // O selo das estrelas é uma seção à parte: a Biblioteca fora do ar não
+  // pode derrubar os projetos, nem o contrário.
+  estrelas: { alvo: '#lp-estrelas', montar: async () => {
+    const bib = await D.biblioteca();
+    const est = $('#lp-estrelas');
+    if (est) { est.innerHTML = `${ic('star', 'p')}<span>Juntos, <b>+${Math.floor(bib.itens.reduce((t, x) => t + (x.estrelas || 0), 0) / 1e6)} milhões</b> de estrelas no GitHub</span>`; est.hidden = false; }
+  }, aoFalhar: () => { const est = $('#lp-estrelas'); if (est) est.hidden = false; } },
+  negocios: { alvo: '#lp-negocios', montar: async () => {
+    const neg = await D.negocios();
+    $('#lp-negocios').innerHTML = [...neg.modelos].sort((a, b) => a.ordem - b.ordem).slice(0, 4).map((x) => card({ capa: x.capa, titulo: x.nome, linha: x.linha,
+      rodape: 'Ver', destino: `#/negocios/${x.id}` })).join('');
+  } },
+  curso: { alvo: '#lp-curso-arte', montar: async () => {
+    const { jornadas: js } = await D.jornadas();
+    const eng = js.find((x) => x.curso);
+    if (!eng) throw new Error('curso não encontrado nos dados');
+    $('#lp-curso-arte').innerHTML = img(eng.capa, v640(eng.capa), eng.titulo);
+    $('#lp-curso-linha').textContent = eng.subtitulo;
+    $('#lp-curso-intro').textContent = eng.linha;
+    $('#lp-ilhas').innerHTML = eng.ilhas.map((i) => `<li><b>${esc(i.titulo)}</b><span class="fraco">${i.pro ? ' · Pro' : ' · grátis'}</span></li>`).join('');
+  }, aoFalhar: () => { $('#lp-curso-linha').textContent = ''; $('#lp-curso-intro').textContent = ''; $('#lp-ilhas').innerHTML = ''; } },
+  niveis: { alvo: '#lp-niveis', montar: async () => {
+    const niv = await D.niveis();
+    $('#lp-niveis').innerHTML = niv.niveis.map((x) => `<div class="card degrau"><div class="midia">${img(x.capa, v640(x.capa), `Nível ${x.n}: ${x.nome}`)}</div>
+      <b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small></div>`).join('');
+  } },
+  casos: { alvo: '#lp-casos', montar: async () => {
+    const cas = await D.casos();
+    // Vazio é o estado esperado até existir caso real com autorização:
+    // a seção continua escondida; só a falha de carregamento aparece.
+    $('#casos').hidden = !cas.casos.length;
+    if (cas.casos.length) {
+      $('#lp-casos').innerHTML = cas.casos.map((c) => `<article class="card pad"><h3>${esc(c.titulo || '')}</h3><p>${esc(c.resultado || '')}</p></article>`).join('');
+    }
+  }, aoFalhar: () => { $('#casos').hidden = false; } },
+  planos: { alvo: '#lp-planos', montar: async () => {
+    const extras = [
+      { p: 'Preciso saber programar?', r: 'Não. As jornadas usam o Claude, o ChatGPT ou o Gemini no plano grátis, e a Engenharia de IA começa do básico.' },
+    ];
+    const perguntasHTML = (perguntas) => [...extras, ...perguntas].map((x) => `<details><summary>${esc(x.p)}${ic('chevron-down')}</summary><p>${esc(x.r)}</p></details>`).join('');
+    // A pergunta fixa aparece mesmo se planos.json falhar.
+    $('#lp-perguntas').innerHTML = perguntasHTML([]);
+    const pla = await D.planos();
+    PLANOS = pla;
+    $('#lp-planos-linha').textContent = pla.linha;
+    // Pedido do Pedro: só "Ou libere tudo no Pro", sem o preço (o link para #planos continua no index.html)
+    const o = pla.pro.opcoes;
+    $('#lp-planos').innerHTML = `<div class="card plano"><h3>${esc(pla.free.nome)}</h3><p class="preco">${esc(pla.free.preco)}<small>${esc(pla.free.periodo)}</small></p>
+        <ul>${pla.free.itens.map((x) => `<li>${ic('check', 'p')}<span>${esc(x)}</span></li>`).join('')}</ul>
+        <a class="btn acao largo" href="app/#/cadastro">${esc(pla.free.botao)}</a></div>
+      <div class="card plano"><h3>${esc(pla.pro.nome)}</h3><p class="mudo">${esc(pla.pro.resumo)}</p>
+        <ul>${pla.pro.itens.map((x) => `<li>${ic('check', 'p')}<span>${x.texto ? `<b>${esc(x.titulo)}.</b> ${esc(x.texto)}` : esc(x.titulo)}</span></li>`).join('')}</ul>
+        <div class="opcoes">${o.map((x) => `<div class="opcao ${x.destaque ? 'destaque' : ''}"><b>${esc(x.nome)}</b>${x.selo ? `<span class="selo-economia">${esc(x.selo)}</span>` : ''}
+          <p class="preco">${esc(x.preco)}<small>${esc(x.periodo)}</small></p><p class="nota">${esc(x.nota)}</p>
+          <a class="btn largo" href="${esc(x.checkout)}" target="_blank" rel="noopener" data-plano="${x.id}">${esc(x.botao)}${ic('external-link')}</a></div>`).join('')}</div>
+        <p class="fraco">${esc(pla.pro.iguais)} Use no checkout o mesmo e-mail da sua conta: assim o Pro ativa nela.</p>
+        <p>${ic('shield', 'p')} ${esc(pla.pro.garantia)}</p></div>`;
+    $('#lp-perguntas').innerHTML = perguntasHTML(pla.perguntas);
+  } },
+};
 
-  // "O que tem dentro" já mostra Jarvis, página, carrosséis e vídeo: esses 4 + grupo-de-ofertas (que fica só em Negócios com IA) saem de "Uma jornada para cada objetivo" para não repetir o card na LP.
-  const foraDaJornada = ['jarvis', 'pagina-de-vendas', 'carrosseis', 'video-e-motion', 'grupo-de-ofertas'];
-  $('#lp-jornadas').innerHTML = jornadas.filter((x) => !foraDaJornada.includes(x.id)).map((x) => card({ capa: x.capa, titulo: x.titulo, linha: x.subtitulo, destino: `#/jornada/${x.id}/1`,
-    meta: `<div class="meta"><span>${ic('list-checks')}${D.missoesDe(x).length} missões</span></div>`, rodape: 'Começar' })).join('');
-
-  // Projetos com vídeo primeiro: o vídeo é do próprio repositório e mostra o projeto rodando
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const comVideo = pro.itens.filter((x) => x.midia.some((mm) => mm.tipo === 'video'));
-  const lista = [...comVideo, ...pro.itens.filter((x) => !comVideo.includes(x) && x.midia.length)].slice(0, 6);
-  // o mesmo selo da Biblioteca: a soma das estrelas no GitHub das ferramentas
-  const est = $('#lp-estrelas');
-  if (est) { est.innerHTML = `${ic('star', 'p')}<span>Juntos, <b>+${Math.floor(bib.itens.reduce((t, x) => t + (x.estrelas || 0), 0) / 1e6)} milhões</b> de estrelas no GitHub</span>`; est.hidden = false; }
-  $('#lp-projetos').innerHTML = lista.map((x) => {
-    const v = x.midia.find((mm) => mm.tipo === 'video');
-    const midia = v ? `<div class="midia"><video src="${src(v.src)}" poster="${src(v.poster)}" muted loop playsinline ${calmo ? 'controls' : 'autoplay'} preload="metadata" aria-label="${esc(v.legenda || x.titulo)}"></video></div>`
-      : `<div class="midia">${img(x.capa, x.capa_640, '')}</div>`;
-    return `<a class="card item" href="app/#/cadastro"${dest(`#/projetos/${x.slug}`)}>${midia}<div class="item-corpo"><h3>${esc(x.titulo)}</h3><p>${esc(x.linha)}</p>${pe('Ver no app')}</div></a>`;
-  }).join('');
-
-  $('#lp-negocios').innerHTML = [...neg.modelos].sort((a, b) => a.ordem - b.ordem).slice(0, 4).map((x) => card({ capa: x.capa, titulo: x.nome, linha: x.linha,
-    rodape: 'Ver', destino: `#/negocios/${x.id}` })).join('');
-
-  $('#lp-curso-arte').innerHTML = img(eng.capa, v640(eng.capa), eng.titulo);
-  $('#lp-curso-linha').textContent = eng.subtitulo;
-  $('#lp-curso-intro').textContent = eng.linha;
-  $('#lp-ilhas').innerHTML = eng.ilhas.map((i) => `<li><b>${esc(i.titulo)}</b><span class="fraco">${i.pro ? ' · Pro' : ' · grátis'}</span></li>`).join('');
-
-  $('#lp-niveis').innerHTML = niv.niveis.map((x) => `<div class="card degrau"><div class="midia">${img(x.capa, v640(x.capa), `Nível ${x.n}: ${x.nome}`)}</div>
-    <b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small></div>`).join('');
-
-  if (cas.casos.length) {
-    $('#casos').hidden = false;
-    $('#lp-casos').innerHTML = cas.casos.map((c) => `<article class="card pad"><h3>${esc(c.titulo || '')}</h3><p>${esc(c.resultado || '')}</p></article>`).join('');
+async function montarSecao(nome) {
+  const secao = SECOES[nome];
+  if (!secao) return false;
+  try {
+    await secao.montar();
+    secoesFalhadas.delete(nome);
+    return true;
+  } catch (erro) {
+    console.error(`Não carregou a seção ${nome} da landing:`, erro);
+    secoesFalhadas.add(nome);
+    const alvo = $(secao.alvo);
+    if (alvo) alvo.innerHTML = erroSecaoHTML(nome);
+    secao.aoFalhar?.();
+    return false;
   }
-
-  $('#lp-planos-linha').textContent = pla.linha;
-  // Pedido do Pedro: só "Ou libere tudo no Pro", sem o preço (o link para #planos continua no index.html)
-  const o = pla.pro.opcoes;
-  $('#lp-planos').innerHTML = `<div class="card plano"><h3>${esc(pla.free.nome)}</h3><p class="preco">${esc(pla.free.preco)}<small>${esc(pla.free.periodo)}</small></p>
-      <ul>${pla.free.itens.map((x) => `<li>${ic('check', 'p')}<span>${esc(x)}</span></li>`).join('')}</ul>
-      <a class="btn acao largo" href="app/#/cadastro">${esc(pla.free.botao)}</a></div>
-    <div class="card plano"><h3>${esc(pla.pro.nome)}</h3><p class="mudo">${esc(pla.pro.resumo)}</p>
-      <ul>${pla.pro.itens.map((x) => `<li>${ic('check', 'p')}<span>${x.texto ? `<b>${esc(x.titulo)}.</b> ${esc(x.texto)}` : esc(x.titulo)}</span></li>`).join('')}</ul>
-      <div class="opcoes">${o.map((x) => `<div class="opcao ${x.destaque ? 'destaque' : ''}"><b>${esc(x.nome)}</b>${x.selo ? `<span class="selo-economia">${esc(x.selo)}</span>` : ''}
-        <p class="preco">${esc(x.preco)}<small>${esc(x.periodo)}</small></p><p class="nota">${esc(x.nota)}</p>
-        <a class="btn largo" href="${esc(x.checkout)}" target="_blank" rel="noopener" data-plano="${x.id}">${esc(x.botao)}${ic('external-link')}</a></div>`).join('')}</div>
-      <p class="fraco">${esc(pla.pro.iguais)} Use no checkout o mesmo e-mail da sua conta: assim o Pro ativa nela.</p>
-      <p>${ic('shield', 'p')} ${esc(pla.pro.garantia)}</p></div>`;
-
-  const extras = [
-    { p: 'Preciso saber programar?', r: 'Não. As jornadas usam o Claude, o ChatGPT ou o Gemini no plano grátis, e a Engenharia de IA começa do básico.' },
-  ];
-  $('#lp-perguntas').innerHTML = [...extras, ...pla.perguntas].map((x) => `<details><summary>${esc(x.p)}${ic('chevron-down')}</summary><p>${esc(x.r)}</p></details>`).join('');
-  document.title = `${MARCA.nome} · IA no seu trabalho e no seu negócio`;
 }
+
+async function montar() {
+  // A logo já está no HTML (index.html), não é inserida por JS — o topo nunca fica vazio no mobile.
+  document.title = `${MARCA.nome} · IA no seu trabalho e no seu negócio`;
+  await Promise.all(Object.keys(SECOES).map((nome) => montarSecao(nome)));
+}
+// Tentar de novo numa seção: se ela voltar, as outras que falharam pelo
+// mesmo motivo (ex.: jornadas.json) tentam junto, sem a pessoa caçar botão.
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-repetir-secao]');
+  if (!b || b.disabled) return;
+  b.disabled = true;
+  if (await montarSecao(b.dataset.repetirSecao)) {
+    await Promise.all([...secoesFalhadas].map((nome) => montarSecao(nome)));
+  }
+});
 // ---------- Geradores na LP (sem cadastro) ----------
 // O mesmo briefing do app (telas/ia.js), só com os campos essenciais. A geração usa o login anônimo do
 // Supabase: quem já tem sessão continua com ela (e com a cota de quem é logado); quem não tem ganha uma
@@ -351,10 +414,10 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612140534');
+          const MO = await import('./motion.js?v=202612141830');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
-        } catch { /* sem a prévia animada, o cartão e a oferta continuam */ }
+        } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
       }
       sec.scrollIntoView({ block: 'start', behavior: 'smooth' });
     } else if (r.motivo === 'limite') {
@@ -383,11 +446,11 @@ $('#lp-gerador').addEventListener('click', (e) => {
   if (leg) copiar(leg.dataset.copiarLegenda, leg);
 });
 
-montar().catch((e) => { console.error(e); });
+montar(); // cada seção trata o próprio erro (item 11)
 
 // Vídeo da LP: troca a capa pelo player só no clique (o arquivo de 24 MB não pesa no carregamento da página)
 document.querySelector('.lp-video-capa')?.addEventListener('click', (e) => {
   const v = document.createElement('video');
   Object.assign(v, { src: 'assets/midia/video/drive-2-0-16x9.mp4', controls: true, autoplay: true, playsInline: true, poster: 'assets/midia/video/drive-2-0-capa.webp' });
-  e.currentTarget.replaceWith(v); v.play().catch(() => {});
+  e.currentTarget.replaceWith(v); v.play().catch((erro) => console.warn('Não deu para tocar o vídeo da landing.', erro));
 });
