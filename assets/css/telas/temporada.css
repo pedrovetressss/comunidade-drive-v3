@@ -68,7 +68,7 @@
 .passe-linha.pro .passe-rot.com-arte { background: #12052a; color: #fff; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--destaque) 60%, transparent); }
 .passe-linha.pro .passe-rot.com-arte b { color: var(--destaque); }
 .passe-rot.com-arte .passe-cta { grid-column: auto; width: 100%; justify-content: center; }
-.passe-linha.pro ol { grid-template-columns: minmax(180px, .8fr) minmax(0, 1.6fr); }
+.passe-linha.pro ol { grid-template-columns: minmax(0, 1.6fr) minmax(180px, .8fr); }
 .passe-premio.destaque { padding: 0 0 16px; overflow: hidden; gap: 6px; }
 .passe-premio.destaque > :not(.pp-arte) { margin-left: 16px; margin-right: 16px; }
 .pp-arte { display: block; width: 100%; aspect-ratio: 16 / 7; overflow: hidden; margin-bottom: 8px; }
@@ -89,3 +89,29 @@
 .passe-premio.ganho .pp-barra i { background: var(--ok); }
 .passe-premio { align-content: stretch; display: flex; flex-direction: column; align-items: flex-start; }
 .passe-rot.com-arte .passe-cta { white-space: nowrap; font-size: .875rem; padding-left: 10px; padding-right: 10px; }
+
+/* Destaque só no Pro (pedido do Pedro, 14/12): o método do mês vende a temporada no hero e
+   abre o Passe Pro; a trilha grátis continua funcionando, menor e depois do Pro. */
+.passe-metodo { display: grid; gap: 4px; justify-items: start; padding: 14px 16px; border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--destaque) 65%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--destaque) 22%, rgba(18,4,38,.72)), rgba(18,4,38,.72));
+  backdrop-filter: blur(6px); }
+.passe-metodo-rot { display: inline-flex; align-items: center; gap: 6px; font-size: .6875rem; font-weight: 800;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--destaque); }
+.passe-metodo b { color: #fff; font-size: 1.25rem; line-height: 1.15; }
+.passe-metodo small { color: rgba(255,255,255,.82); font-size: .875rem; line-height: 1.45; }
+.passe-metodo .btn { margin-top: 8px; }
+.passe-linha.pro { box-shadow: 0 16px 40px -18px color-mix(in srgb, var(--destaque) 65%, transparent); }
+.passe-premio.destaque b { font-size: 1.25rem; }
+/* Trilha grátis secundária: arte e blocos menores, sem brilho — resgate e progresso iguais */
+.passe-linha.gratis { padding: 10px; gap: 10px; border-color: var(--borda); background: transparent; }
+.passe-linha.gratis .passe-rot.com-arte { min-height: 128px; padding: 10px; }
+.passe-linha.gratis .passe-rot.com-arte img { filter: saturate(.65) brightness(.8); }
+.passe-linha.gratis .passe-rot.com-arte b { font-size: 1rem; }
+.passe-linha.gratis .passe-premio { padding: 26px 12px 12px; }
+.passe-linha.gratis .passe-premio b { font-size: .875rem; }
+@media (max-width: 720px) {
+  .passe-metodo { padding: 12px 14px; }
+  .passe-metodo b { font-size: 1.125rem; }
+  .passe-linha.gratis .passe-rot.com-arte { min-height: 104px; }
+}
