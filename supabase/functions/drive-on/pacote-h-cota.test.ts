@@ -118,11 +118,24 @@ describe('item 72: cota por tipo (página, cardápio, perfil)', () => {
       expect(estado.rpc.map((x) => x.args.p_tipo)).toEqual([tipo]);
     }
   });
-  it('a migration separa os contadores e mantém grátis 1/tipo e Pro 10/tipo', () => {
+  it('a migration separa os contadores: grátis 1/tipo e Pro 10/dia no total', () => {
     const sql = readFileSync(join(import.meta.dir, '..', '..', 'final-aj6-cota-por-tipo.sql'), 'utf8');
     for (const coluna of ['geracoes_pagina', 'geracoes_cardapio', 'geracoes_perfil']) expect(sql).toContain(coluna);
-    expect(sql).toContain("v_lim_tipo := case when v_pro then 10 else 1 end");
-    expect(sql).toContain("'lim_geracoes_por_tipo'");
+    // Pro NÃO vira 10 por tipo (50/dia): o teto aprovado é 10/dia no total,
+    // somando página, cardápio, perfil, carrossel e animação.
+    expect(sql).toContain('v_lim_total := case when v_pro then 10 else 5 + v_bonus end');
+    expect(sql).toContain('when v_pro then geracoes < v_lim_total');
+    expect(sql).not.toContain('then 50');
+    expect(sql).not.toContain('lim_geracoes_por_tipo');
+    expect(sql).toContain("'lim_geracoes', case when v_pro then 10 else 5 + v_bonus end");
+    // Grátis: cada tipo para em 1, salvo o bônus como extra somado.
+    expect(sql).toContain('geracoes_pagina < 1 or');
+    expect(sql).toContain('geracoes_cardapio < 1 or');
+    expect(sql).toContain('geracoes_perfil < 1 or');
+    // A tela de limite do Pro mostra o teto total, não um teto por tipo.
+    const ia = readFileSync(join(import.meta.dir, '..', '..', '..', 'assets', 'js', 'telas', 'ia.js'), 'utf8');
+    expect(ia).toContain('as ${uso.lim_geracoes} gerações`');
+    expect(ia).not.toContain('lim_geracoes_por_tipo');
     // Função antiga no ar durante a publicação não quebra: tipo velho vira página.
     expect(sql).toContain("p_tipo in ('geracao_lp', 'geracao')");
   });

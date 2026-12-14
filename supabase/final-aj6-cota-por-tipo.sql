@@ -4,7 +4,9 @@
 -- contar separados (antes dividiam geracoes_lp); carrossel e animação já
 -- contavam separados. Grátis: 1/dia de cada tipo, mais os bônus de sequência
 -- e temporada como extras (a soma do que passar de 1 em cada tipo não passa
--- do bônus). Pro: 10/dia de cada tipo. Posts continuam sem cota.
+-- do bônus). Pro: continua 10/dia NO TOTAL (regra e copy aprovadas: "até 10
+-- gerações diárias"), somando todos os tipos — separar o contador não
+-- multiplica o teto. Posts continuam sem cota.
 -- geracoes_lp continua existindo como soma de página+cardápio+perfil, para
 -- quem lê o contador antigo não quebrar. Pode rodar de novo.
 begin;
@@ -25,7 +27,7 @@ create or replace function public.ia_consumir_v3(p_uid uuid, p_tipo text, p_delt
 language plpgsql security definer set search_path = '' as $$
 declare
   v_hoje date := public.hoje_br(); v_plano text; v_admin boolean; v_pro_ate timestamptz; v_pro boolean;
-  v_lim_msg int; v_lim_total int; v_lim_tipo int; v_bonus int;
+  v_lim_msg int; v_lim_total int; v_bonus int;
   v_msg int; v_ger int; v_lp int; v_pagina int; v_cardapio int; v_perfil int; v_carrossel int; v_motion int;
 begin
   if p_uid is null then raise exception 'Sessão expirada.'; end if;
@@ -37,8 +39,9 @@ begin
   v_pro := coalesce(v_plano = 'pro', false) or coalesce(v_admin, false) or coalesce(v_pro_ate > now(), false);
   v_bonus := case when v_pro then 0 else public.ia_bonus_v3(p_uid) end;
   v_lim_msg := case when v_pro then 100 else 5 end;
-  v_lim_tipo := case when v_pro then 10 else 1 end;
-  v_lim_total := case when v_pro then 50 else 5 + v_bonus end;
+  -- Pro: teto de 10/dia no total, como hoje. Grátis: 1/dia de cada um dos
+  -- 5 tipos, mais o bônus como extra (teto total 5 + bônus).
+  v_lim_total := case when v_pro then 10 else 5 + v_bonus end;
   insert into public.ia_uso_v3 (user_id, dia) values (p_uid, v_hoje) on conflict (user_id, dia) do nothing;
   if p_delta < 0 then
     update public.ia_uso_v3 set mensagens = greatest(0, mensagens + case when p_tipo = 'mensagem' then p_delta else 0 end),
@@ -56,11 +59,12 @@ begin
       'geracoes_lp', v_pagina + v_cardapio + v_perfil,
       'geracoes_pagina', v_pagina, 'geracoes_cardapio', v_cardapio, 'geracoes_perfil', v_perfil,
       'geracoes_carrossel', v_carrossel, 'geracoes_motion', v_motion,
-      'lim_mensagens', v_lim_msg, 'lim_geracoes', v_lim_total, 'lim_geracoes_por_tipo', v_lim_tipo);
+      'lim_mensagens', v_lim_msg, 'lim_geracoes', v_lim_total);
   end if;
   -- Excesso do grátis (quanto já passou de 1 em cada tipo) é calculado
   -- dentro do próprio update, na mesma linha: duas abas ao mesmo tempo não
-  -- passam do bônus. Sem bônus, cada tipo para em 1. No Pro, cada tipo em 10.
+  -- passam do bônus. Sem bônus, cada tipo para em 1. No Pro, vale só o teto
+  -- total de 10/dia somando os tipos, sem teto por tipo além dele.
   update public.ia_uso_v3 set mensagens = mensagens + case when p_tipo = 'mensagem' then 1 else 0 end,
     geracoes = geracoes + case when p_tipo <> 'mensagem' then 1 else 0 end,
     geracoes_pagina = geracoes_pagina + case when p_tipo = 'geracao_pagina' then 1 else 0 end,
@@ -71,12 +75,7 @@ begin
   where user_id = p_uid and dia = v_hoje
     and case
       when p_tipo = 'mensagem' then mensagens < v_lim_msg
-      when v_pro then geracoes < v_lim_total and case p_tipo
-        when 'geracao_pagina' then geracoes_pagina < 10
-        when 'geracao_cardapio' then geracoes_cardapio < 10
-        when 'geracao_perfil' then geracoes_perfil < 10
-        when 'geracao_carrossel' then geracoes_carrossel < 10
-        else geracoes_motion < 10 end
+      when v_pro then geracoes < v_lim_total
       else geracoes < v_lim_total and case p_tipo
         when 'geracao_pagina' then geracoes_pagina < 1 or (greatest(geracoes_pagina - 1, 0) + greatest(geracoes_cardapio - 1, 0) + greatest(geracoes_perfil - 1, 0) + greatest(geracoes_carrossel - 1, 0) + greatest(geracoes_motion - 1, 0)) < v_bonus
         when 'geracao_cardapio' then geracoes_cardapio < 1 or (greatest(geracoes_pagina - 1, 0) + greatest(geracoes_cardapio - 1, 0) + greatest(geracoes_perfil - 1, 0) + greatest(geracoes_carrossel - 1, 0) + greatest(geracoes_motion - 1, 0)) < v_bonus
@@ -95,14 +94,14 @@ begin
       'geracoes_lp', v_pagina + v_cardapio + v_perfil,
       'geracoes_pagina', v_pagina, 'geracoes_cardapio', v_cardapio, 'geracoes_perfil', v_perfil,
       'geracoes_carrossel', v_carrossel, 'geracoes_motion', v_motion,
-      'lim_mensagens', v_lim_msg, 'lim_geracoes', v_lim_total, 'lim_geracoes_por_tipo', v_lim_tipo);
+      'lim_mensagens', v_lim_msg, 'lim_geracoes', v_lim_total);
   end if;
   update public.ia_uso_v3 set geracoes_lp = v_pagina + v_cardapio + v_perfil where user_id = p_uid and dia = v_hoje;
   return jsonb_build_object('permitido', true, 'pro', v_pro, 'mensagens', v_msg, 'geracoes', v_ger,
     'geracoes_lp', v_pagina + v_cardapio + v_perfil,
     'geracoes_pagina', v_pagina, 'geracoes_cardapio', v_cardapio, 'geracoes_perfil', v_perfil,
     'geracoes_carrossel', v_carrossel, 'geracoes_motion', v_motion,
-    'lim_mensagens', v_lim_msg, 'lim_geracoes', v_lim_total, 'lim_geracoes_por_tipo', v_lim_tipo);
+    'lim_mensagens', v_lim_msg, 'lim_geracoes', v_lim_total);
 end $$;
 revoke execute on function public.ia_consumir_v3(uuid, text, int) from public, anon, authenticated;
 grant execute on function public.ia_consumir_v3(uuid, text, int) to service_role;
@@ -128,8 +127,7 @@ begin
     'geracoes_perfil', coalesce(v_perfil, 0),
     'geracoes_carrossel', coalesce(v_carrossel, 0), 'geracoes_motion', coalesce(v_motion, 0),
     'lim_mensagens', case when v_pro then 100 else 5 end,
-    'lim_geracoes', case when v_pro then 50 else 5 + v_bonus end,
-    'lim_geracoes_por_tipo', case when v_pro then 10 else 1 end);
+    'lim_geracoes', case when v_pro then 10 else 5 + v_bonus end);
 end $$;
 revoke execute on function public.ia_uso_hoje_v3() from public, anon;
 grant execute on function public.ia_uso_hoje_v3() to authenticated;

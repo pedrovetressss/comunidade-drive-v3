@@ -36,7 +36,7 @@ const usoHoje = async () => {
 function limiteHTML(uso, tipo) {
   const msg = tipo === 'mensagem';
   const gerador = { pagina: 'página', cardapio: 'cardápio', perfil: 'perfil', carrossel: 'carrossel', motion: 'animação' }[tipo] || 'geração';
-  if (uso?.pro) return `<div class="card porta ia-porta">${ic('clock', 'g')}<h3>Você usou ${msg ? `as ${uso.lim_mensagens} mensagens` : `as ${uso.lim_geracoes_por_tipo || uso.lim_geracoes} gerações de ${gerador}`} de hoje</h3>
+  if (uso?.pro) return `<div class="card porta ia-porta">${ic('clock', 'g')}<h3>Você usou ${msg ? `as ${uso.lim_mensagens} mensagens` : `as ${uso.lim_geracoes} gerações`} de hoje</h3>
     <p class="mudo">O limite volta amanhã, à meia-noite de Brasília.</p></div>`;
   return `<div class="card porta ia-porta">${ic('lock', 'g')}<h3>${msg ? `Suas ${uso?.lim_mensagens || 5} mensagens grátis de hoje acabaram` : `Sua geração grátis de ${gerador} de hoje já foi`}</h3>
     <p class="mudo">Volta amanhã, ou agora com o Pro: 100 mensagens e até 10 gerações por dia de páginas, carrosséis e animações.</p>
