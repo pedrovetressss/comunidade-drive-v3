@@ -1,7 +1,8 @@
-// LP jornadas/projetos/espera (pedido do Pedro, 14/12): a Season vigente em
-// destaque com as ilhas dela e os prêmios reais, as outras jornadas em lista
-// editorial sem despejar ilhas, projetos sem caixa de card com exemplos por
-// função, e o aviso de espera da geração do site em 30 segundos.
+// LP jornadas/projetos/espera (pedido do Pedro, 14/12): correção profunda —
+// a jornada como caminho de ilhas com traço curvado (desenho do app), Season
+// resolvida no fim do caminho com recompensas e prêmio final reais, outras
+// jornadas em índice curto, projetos dentro do passo 1 de uma sequência só,
+// e o aviso de espera da geração do site em 30 segundos.
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 
@@ -37,13 +38,19 @@ describe('LP Season, projetos e espera', () => {
     expect(css).not.toContain('.lp-jornada-cab');
   });
 
-  test('projetos: passos aprovados, exemplos por função e sem caixa de card', () => {
+  test('projetos: uma sequência só, projetos dentro do passo 1, sem cards depois', () => {
     expect(landing).toContain('São sistemas prontos: você instala com um prompt, usa no seu negócio ou vende para empresas e pequenos negócios.');
-    expect(landing).toContain("['chicote', 'painel', 'pulse']");
+    // Todos os projetos da vitrine entram como escolha do passo 1, na ordem dela.
+    expect(landing).toContain('resumo.projetos.map((x) => `<a class="lp-escolha"');
+    expect(landing).not.toContain('lp-projeto"');
+    expect(landing).not.toContain("['chicote', 'painel', 'pulse']");
+    expect(index).not.toContain('id="lp-passos"');
+    expect(index).not.toContain('lp-estrelas');
     expect(index).not.toContain('O Claude instala o sistema para você');
-    const regra = css.match(/\.lp-projeto \{[^}]*\}/)[0];
+    // Sem caixa de card na escolha e sem selo solto na seção.
+    const regra = css.match(/\.lp-escolha \{[^}]*\}/)[0];
     expect(regra).not.toContain('background');
-    expect(regra).not.toContain('border:');
+    expect(css).not.toContain('cab-estrelas');
   });
 
   test('espera da geração do site: 30 segundos, sem os 3 minutos', () => {
@@ -53,45 +60,22 @@ describe('LP Season, projetos e espera', () => {
     expect(ia).not.toContain('Pode levar até 3 minutos');
   });
 
-  test('revisão: nenhum texto cortado com reticências nas jornadas e nos projetos', () => {
-    const regraSub = css.match(/\.lp-jornada-txt small \{[^}]*\}/)[0];
-    expect(regraSub).not.toContain('line-clamp');
-    expect(regraSub).not.toContain('overflow: hidden');
-    // O ganho não aparece cortado no desktop nem escondido só no mobile:
-    // saiu da marcação e do CSS, a seção fica curta e limpa.
-    expect(landing).not.toContain('lp-projeto-ganho');
-    expect(css).not.toContain('lp-projeto-ganho');
-  });
-
-  test('revisão: arte da Season fraca e fora da zona de prêmios; método empilhado no mobile', () => {
-    const arte = css.match(/\.lp-season-arte \{[^}]*\}/)[0];
-    expect(arte).toContain('height: 62%');
-    expect(arte).toContain('opacity: .34');
-    expect(arte).toContain('mask-composite: intersect');
-    const mobile = css.slice(css.indexOf('@media (max-width: 700px)'));
-    expect(mobile).toMatch(/\.lp-season-arte \{[^}]*height: 380px; opacity: \.2;/);
-    expect(mobile).toMatch(/\.lp-season-metodo \{ flex-direction: column;/);
-    expect(mobile).toMatch(/\.lp-season-metodo img \{ width: 100%;[^}]*aspect-ratio: 16 \/ 9;/);
-    expect(mobile).toMatch(/\.lp-season-metodo > span \{ width: 100%; \}/);
-  });
-
-  test('revisão: exemplos existem no resumo e completam até três sem sorteio', () => {
-    const slugs = resumo.projetos.map((x) => x.slug);
-    for (const slug of ['chicote', 'painel', 'pulse']) expect(slugs).toContain(slug);
-    // A mesma conta do landing.js: escolhidos presentes + próximos da
-    // vitrine na ordem dela, até três — mesmo se um exemplo sumir.
-    const completar = (projetos) => {
-      const escolhidos = ['chicote', 'painel', 'pulse']
-        .map((slug) => projetos.find((x) => x.slug === slug)).filter(Boolean);
-      return [...escolhidos, ...projetos.filter((x) => !escolhidos.includes(x))].slice(0, 3)
-        .map((x) => x.slug);
-    };
-    expect(completar(resumo.projetos)).toEqual(['chicote', 'painel', 'pulse']);
-    expect(completar(resumo.projetos.filter((x) => x.slug !== 'painel')))
-      .toEqual(['chicote', 'pulse', 'scroll-video']);
-    expect(completar([])).toEqual([]);
-    expect(landing).toContain('...resumo.projetos.filter((x) => !escolhidos.includes(x))].slice(0, 3)');
-    expect(landing).not.toContain('Math.random');
+  test('revisão: ilha inteira com traço curvado, sem caixa em volta da Season', () => {
+    // Arte flutuante do app: contida, nunca recortada em círculo.
+    const arte = css.match(/\.lp-ilha-arte img \{[^}]*\}/)[0];
+    expect(arte).toContain('object-fit: contain');
+    expect(arte).not.toContain('border-radius: 50%');
+    // Traço curvado ligando as ilhas, deitado e em pé.
+    expect(landing).toContain('lp-traco larga');
+    expect(landing).toContain('lp-traco estreita');
+    expect(css).toMatch(/\.lp-traco path \{[^}]*stroke-dasharray/);
+    // Season sem caixa: nada de borda/fundo de card em volta do caminho.
+    const season = css.match(/\.lp-season \{[^}]*\}/)[0];
+    expect(season).not.toContain('border');
+    expect(season).not.toContain('background');
+    expect(landing).not.toContain('lp-season-arte');
+    // Outras jornadas: índice curto, sem subtítulo despejado.
+    expect(landing).not.toContain('esc(x.subtitulo)');
   });
 
   test('revisão: Season vigente sai da data e os destinos apontam para o conteúdo clicado', () => {

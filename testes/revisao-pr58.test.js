@@ -69,7 +69,7 @@ describe('revisão PR #58 · CSS de tela que falha', () => {
   });
 });
 
-describe('revisão PR #58 · landing sem cartão de erro no selo nem seção vazia aberta', () => {
+describe('revisão PR #58 · landing sem cartão de erro em seção silenciosa nem seção vazia aberta', () => {
   const bloco = (nome) => {
     const inicio = landing.indexOf(`\n  ${nome}: { alvo:`);
     const resto = landing.slice(inicio + 1);
@@ -77,18 +77,15 @@ describe('revisão PR #58 · landing sem cartão de erro no selo nem seção vaz
     return resto.slice(0, fim < 0 ? undefined : fim);
   };
 
-  test('estrelas e casos são seções silenciosas: sem cartão de erro dentro delas', () => {
-    expect(bloco('estrelas')).toContain('silenciosa: true');
+  test('casos é seção silenciosa: sem cartão de erro dentro dela', () => {
+    // O selo de estrelas saiu da seção de projetos na correção profunda
+    // (14/12): era o elemento solto que confundia a sequência.
+    expect(landing).not.toContain('estrelas: { alvo:');
     expect(bloco('casos')).toContain('silenciosa: true');
     // montarSecao só injeta o cartão nas seções que não são silenciosas
     expect(landing).toMatch(/if \(alvo && !secao\.silenciosa\) alvo\.innerHTML = erroSecaoHTML\(nome\)/);
     // a falha continua registrada no console
     expect(landing).toContain('console.error(`Não carregou a seção ${nome} da landing:`, erro)');
-  });
-
-  test('se biblioteca.json falhar, o selo de estrelas continua escondido', () => {
-    expect(bloco('estrelas')).not.toContain('est.hidden = false; } },');
-    expect(bloco('estrelas')).toMatch(/aoFalhar:[\s\S]*?hidden = true/);
   });
 
   test('se casos.json falhar, "Casos reais" continua escondida', () => {
