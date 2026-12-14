@@ -61,7 +61,7 @@
  },
  "certificado": {
   "titulo": "Certificado de progresso",
-  "texto": "Cada progresso mostra o que você já cria com IA. No Pro, vira certificado para mostrar ao cliente e cobrar mais pelo serviço.",
+  "texto": "Cada título mostra o que você já cria com IA. No Pro, vira certificado para mostrar ao cliente e cobrar mais pelo serviço.",
   "pro": true,
   "a_partir_do_nivel": 2,
   "engenharia": {
@@ -78,7 +78,7 @@
   }
  },
  "de_onde_vem": {
-  "titulo": "De onde vêm esses progressos",
+  "titulo": "De onde vêm esses títulos",
   "texto": "Empresas como Dropbox, CircleCI e Zapier descrevem a carreira pelo tamanho do impacto: primeiro o seu trabalho, depois um processo, depois outras pessoas. Usamos a mesma escada para o uso de IA. Não usamos pontos porque eles medem tempo de tela, não o que você consegue fazer."
  },
  "migracao_v2": [

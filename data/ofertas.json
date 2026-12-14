@@ -94,15 +94,15 @@
   "por_que": "Por quê",
   "pro24": {
    "a": "Você ganhou {horas} h de Pro",
-   "b": "Recompensa acessada: {horas} h de Pro"
+   "b": "Recompensa liberada: {horas} h de Pro"
   },
   "conta": {
    "a": "Você ganhou {horas} h de Pro",
-   "b": "Recompensa acessada: {horas} h de Pro"
+   "b": "Recompensa liberada: {horas} h de Pro"
   },
   "preco": {
    "a": "Você ganhou o Pro anual por {preco}",
-   "b": "Recompensa acessada: Pro anual por {preco}"
+   "b": "Recompensa liberada: Pro anual por {preco}"
   }
  },
  "motivos": {

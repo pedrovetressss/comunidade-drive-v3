@@ -152,7 +152,7 @@ export async function comoFunciona() {
       <section class="secao"><h2>Como ela ajuda</h2>
         <p class="mudo">Cada etapa termina com algo pronto para usar: uma página de vendas no ar, um assistente respondendo no WhatsApp, um mês de posts planejado.</p></section>
       <section class="secao"><h2>Como usar, em 3 passos</h2><ol style="display:grid;gap:10px;list-style:none;padding:0;margin-top:12px">
-        ${passo(1, 'Escolha uma jornada', 'O Em alta mostra o mapa com todas as fases e a sua próxima etapa. Nunca usou IA? Comece por "Aprenda a usar o Claude".')}
+        ${passo(1, 'Escolha uma jornada', 'A aba Em alta mostra o mapa com todas as fases e a sua próxima etapa. Nunca usou IA? Comece por "Aprenda a usar o Claude".')}
         ${passo(2, 'Siga o passo a passo', 'Copie o prompt pronto, cole na IA e confira o resultado.')}
         ${passo(3, 'Clique em "Deu certo"', 'A etapa fica marcada e conta para o seu progresso.')}</ol></section>
       <section class="secao"><h2>Fases, bônus e sequência</h2>

@@ -53,7 +53,7 @@ export function nivelVisualHTML(L, { tamanho = 'm', href = '', titulo = false } 
 export function nivelChipHTML(L) {
   return `<a class="nivel-chip" href="#/nivel" title="Seu progresso" aria-label="Progresso ${L.n}, ${esc(L.atual.nome)}. ${esc(L.txt)} Ver seu progresso">
     ${seloNivelHTML(L.atual, 'nv-chip-selo')}
-    <span class="nivel-chip-txt"><b>${esc(L.atual.nome)}</b><small>Nível ${L.n} de 5${L.prox && L.faltam ? ` · faltam ${L.faltam}` : ''}</small></span></a>`;
+    <span class="nivel-chip-txt"><b>${esc(L.atual.nome)}</b><small>Progresso ${L.n} de 5${L.prox && L.faltam ? ` · faltam ${L.faltam}` : ''}</small></span></a>`;
 }
 // Escada compacta dos 5 títulos (Como funciona): número, nome e limiar, sem frase corrida
 export function escadaMiniHTML(L) {

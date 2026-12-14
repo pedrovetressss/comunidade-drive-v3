@@ -52,7 +52,7 @@ export async function jornadas() {
     html: `${abasNegocios('jornadas')}
       <section class="secao jornadas-negocios" aria-label="Jornadas">
       <header class="card largo explicacao"><div class="midia">${capa ? img(capa, v640(capa), 'Jornadas', { eager: true }) : ''}</div>
-        <div class="largo-corpo"><h1>Jornadas</h1><p class="subtitulo">As jornadas completas, na mesma ordem do mapa do Em alta. Toque numa para ver as fases e as etapas dela.</p></div></header>
+        <div class="largo-corpo"><h1>Jornadas</h1><p class="subtitulo">As jornadas completas, na mesma ordem do mapa da aba Em alta. Toque numa para ver as fases e as etapas dela.</p></div></header>
       ${jornadasAgrupadas(jor.jornadas).map((g) => `<h2 class="grupo-jornadas">${esc(g.nome)}</h2>
         <div class="grade">${g.jornadas.map((x) => cardJornada(x, x === destaque ? (x.id === 'claude-do-zero' ? 'Primeiro passo' : 'Sua jornada') : '', 3)).join('')}</div>`).join('')}
     </section>`,
