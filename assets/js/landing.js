@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612141333';
-import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612141333';
-import { sb } from './supabase.js?v=202612141333';
-import * as D from './dados.js?v=202612141333';
+import { MARCA } from './marca.js?v=202612141350';
+import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612141350';
+import { sb } from './supabase.js?v=202612141350';
+import * as D from './dados.js?v=202612141350';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -53,18 +53,50 @@ const SECOES = {
       : `<button type="button" class="ini-b-card k-${k.id} lp-ger-card" data-gerador="${k.id}" aria-pressed="false">${cardGer(k)}</button>`)).join('');
   } },
   jornadas: { alvo: '#lp-jornadas', montar: async () => {
-    // A seleção (sem os cards de geração nem grupo-de-ofertas) e a contagem
-    // de missões já vêm prontas no resumo leve (item 29).
     const resumo = await D.resumoLanding();
-    // Pedido do Pedro: mostrar as ilhas reais de cada jornada, não só o
-    // card dela. Título e subtítulo são os mesmos textos dos dados.
-    $('#lp-jornadas').innerHTML = resumo.jornadas.map((x) => `<article class="lp-jornada">
-      <header class="lp-jornada-cab">${img(x.capa, v640(x.capa), '')}<div><h3>${esc(x.titulo)}</h3><p>${esc(x.subtitulo)}</p></div></header>
-      <ol class="lp-trilha">${x.ilhas.map((i) => `<li><a class="lp-ilha" href="app/#/cadastro"${dest(`#/jornada/${x.id}/${i.inicio}`)}>
+    // Pedido do Pedro: a jornada que a LP mostra em destaque é a da Season
+    // vigente — as ilhas dentro dela, na trilha, com tema, caminho e os
+    // prêmios reais da temporada (os mesmos dados do app). As outras
+    // jornadas seguem como escolha por objetivo, em lista editorial, sem
+    // despejar as ilhas de todas e sem card padronizado.
+    const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+    const season = (resumo.seasons || []).filter((x) => x.inicio <= hoje && hoje <= x.fim)
+      .sort((a, b) => b.inicio.localeCompare(a.inicio))[0];
+    const outras = resumo.jornadas.filter((x) => !season || x.id !== season.jornada.id);
+    const lista = `<ul class="lp-jornadas-lista">${outras.map((x) => `<li><a class="lp-jornada-linha" href="app/#/cadastro"${dest(`#/jornada/${x.id}/1`)}>
+      ${img(x.capa, v640(x.capa), '')}
+      <span class="lp-jornada-txt"><b>${esc(x.titulo)}</b><small>${esc(x.subtitulo)}</small></span>
+      <span class="lp-jornada-meta">${ic('list-checks', 'p')}${x.missoes} missões</span>${ic('arrow-right', 'p')}</a></li>`).join('')}</ul>`;
+    if (!season) { $('#lp-jornadas').innerHTML = lista; return; }
+    const j = season.jornada;
+    const mes = new Date(`${season.inicio}T12:00:00`).toLocaleDateString('pt-BR', { month: 'long' });
+    const periodo = [season.inicio, season.fim].map((d) => new Date(`${d}T12:00:00`)
+      .toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '')).join(' a ');
+    const dias = Math.round((Date.parse(`${season.fim}T12:00:00`) - Date.parse(`${hoje}T12:00:00`)) / 86400000) + 1;
+    const marco = { ia: (x) => `${x.meta} missões`, pro: () => 'ilha grátis', bau: (x) => `${x.meta} missões` };
+    const iconePremio = { ia: 'sparkles', pro: 'zap', bau: 'gift' };
+    $('#lp-jornadas').innerHTML = `<article class="lp-season">
+      <div class="lp-season-arte" aria-hidden="true">${img('assets/midia/temporada/temporada-arte.webp', 'assets/midia/temporada/temporada-arte-640.webp', '')}</div>
+      <header class="lp-season-cab">
+        <p class="lp-season-selos"><span class="lp-season-selo">${ic('trophy', 'p')}Season ${season.n} · ${esc(mes)}</span>
+        <span class="lp-season-tempo">${ic('timer', 'p')}${esc(periodo)} · ${dias === 1 ? 'último dia' : `faltam ${dias} dias`}</span></p>
+        <h3>${esc(season.titulo)}</h3>
+        <p class="lp-season-sub">${esc(j.subtitulo)}</p>
+      </header>
+      <ol class="lp-season-trilha">${j.ilhas.map((i, k) => `<li><a class="lp-ilha${k === 0 ? ' acesa' : ''}" href="app/#/cadastro"${dest(`#/jornada/${j.id}/${i.inicio}`)}>
         <span class="lp-ilha-arte">${img(i.capa, v640(i.capa), '')}</span>
-        <span class="lp-ilha-txt"><b>${esc(i.titulo)}</b><small>${i.missoes} ${i.missoes === 1 ? 'missão' : 'missões'}</small></span>
+        <span class="lp-ilha-txt"><b>${esc(i.titulo)}</b><small>${i.missoes} missões · ${i.pro ? 'Pro' : 'grátis'}</small></span>
         ${ic('arrow-right', 'p')}</a></li>`).join('')}</ol>
-    </article>`).join('');
+      <ol class="lp-season-premios">${season.premios.map((x) => `<li>
+        <span class="lp-premio-marco">${ic(iconePremio[x.id] || 'gift', 'p')}${esc(marco[x.id] ? marco[x.id](x) : '')}</span>
+        <b>${esc(x.titulo)}</b><small>${esc(x.texto)}</small></li>`).join('')}</ol>
+      <div class="lp-season-pe">
+        <a class="lp-season-metodo" href="app/#/cadastro"${dest('#/temporada/metodo')}>
+          ${img('assets/midia/temporada/metodo.webp', 'assets/midia/temporada/metodo-640.webp', '')}
+          <span><small>${ic('lock-open', 'p')}Prêmio final · Pro</small><b>${esc(season.metodo.titulo)}</b><span>${esc(season.metodo.linha)}</span></span>${ic('arrow-right', 'p')}</a>
+        <a class="btn acao lp-pilula grande" href="app/#/cadastro"${dest(`#/jornada/${j.id}/1`)}>Começar</a>
+      </div>
+    </article>${lista}`;
   } },
   projetos: { alvo: '#lp-projetos', montar: async () => {
     const resumo = await D.resumoLanding();
@@ -82,12 +114,21 @@ const SECOES = {
       ['Use ou venda', 'Confira com os passos do projeto, entregue funcionando e cobre pelo serviço.'],
     ];
     $('#lp-passos').innerHTML = passos.map(([t, l], k) => `<li><span class="lp-passo-n">${k + 1}</span><div><b>${esc(t)}</b><p>${esc(l)}</p></div></li>`).join('');
-    $('#lp-projetos').innerHTML = resumo.projetos.slice(0, 3).map((x) => {
+    // Exemplos com função na sequência, não os três primeiros da vitrine:
+    // resultado para vender a pequeno negócio, uso na recepção (usar ou
+    // vender) e sistema completo — a escalada do passo 1 ao passo 3.
+    // Se algum exemplo sair da vitrine, completa até três com os próximos
+    // da própria vitrine, na ordem dela — escolha fixa, sem sorteio.
+    const escolhidos = ['chicote', 'painel', 'pulse']
+      .map((slug) => resumo.projetos.find((x) => x.slug === slug)).filter(Boolean);
+    const exemplos = [...escolhidos,
+      ...resumo.projetos.filter((x) => !escolhidos.includes(x))].slice(0, 3);
+    $('#lp-projetos').innerHTML = exemplos.map((x) => {
       const v = x.video;
       const midia = v ? `<span class="lp-projeto-midia"><video src="${src(v.src)}" poster="${src(v.poster)}" muted loop playsinline ${calmo ? 'controls' : 'autoplay'} preload="metadata" aria-label="${esc(v.legenda || x.titulo)}"></video></span>`
         : `<span class="lp-projeto-midia">${img(x.capa, x.capa_640, '')}</span>`;
       return `<a class="lp-projeto" href="app/#/cadastro"${dest(`#/projetos/${x.slug}`)}>${midia}
-        <span class="lp-projeto-txt"><h3>${esc(x.titulo)}</h3><p>${esc(x.linha)}</p><p class="lp-projeto-ganho">${esc(x.ganho)}</p></span>${ic('arrow-right', 'p')}</a>`;
+        <span class="lp-projeto-txt"><h3>${esc(x.titulo)}</h3><p>${esc(x.linha)}</p>${pe('Ver no app')}</span></a>`;
     }).join('');
   } },
   // O selo das estrelas é uma seção à parte: a Biblioteca fora do ar não
@@ -216,7 +257,7 @@ const BRIEFING_POR_ESTILO = {
 const GER = {
   pagina: { acao: 'lp', nome: 'página', titulo: 'Monte sua página de vendas',
     sub: 'Conte do seu negócio e receba a página pronta, com fotos e botão de contato.',
-    esperando: 'Escrevendo os textos, montando a página e buscando as fotos… Pode levar até 3 minutos.',
+    esperando: 'Escrevendo os textos, montando a página e buscando as fotos… Seu site pronto em 30 segundos.',
     botao: 'Criar minha página' },
   carrossel: { acao: 'carrossel', nome: 'carrossel', titulo: 'Crie seu carrossel com IA',
     sub: 'Diga o assunto e receba o carrossel pronto para postar: capa com arte, slides e legenda.',
@@ -444,7 +485,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612141333');
+          const MO = await import('./motion.js?v=202612141350');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }

@@ -224,58 +224,128 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .pular:focus, .pular:focus-visible { position: fixed; top: 12px; left: 12px; z-index: 100; width: max-content; height: auto; clip: auto; overflow: visible;
   padding: 10px 16px; border-radius: 12px; background: var(--superficie); color: var(--texto); border: 1px solid var(--borda-forte); font-weight: 700; }
 
-/* Jornadas mostrando as ilhas reais (pedido do Pedro): ilha como ilha na
-   trilha, sem caixa de card — arte flutuando ligada pelo caminho tracejado,
-   como no mapa do app. */
-.lp-jornadas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 40px; }
-.lp-jornada-cab { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
-.lp-jornada-cab img { width: 64px; height: 64px; object-fit: cover; border-radius: 16px; flex: none; }
-.lp-jornada-cab h3 { font-size: 1.125rem; line-height: 1.25; margin-bottom: 4px; }
-.lp-jornada-cab p { color: var(--texto-2); font-size: .9375rem; line-height: 1.45; }
-.lp-trilha { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; position: relative; }
-.lp-trilha::before { content: ''; position: absolute; left: 35px; top: 36px; bottom: 36px; border-left: 3px dashed var(--borda-forte); }
-.lp-ilha { display: flex; align-items: center; gap: 16px; padding: 6px 8px 6px 0; text-decoration: none; color: inherit; position: relative; }
-.lp-ilha-arte { flex: none; width: 72px; display: grid; place-items: center; }
-.lp-ilha-arte img { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; display: block; box-shadow: 0 14px 28px -12px rgba(5, 0, 20, .65); transition: transform .2s; }
-.lp-ilha:hover .lp-ilha-arte img, .lp-ilha:focus-visible .lp-ilha-arte img { transform: translateY(-3px) scale(1.04); }
-.lp-ilha-txt { display: grid; gap: 2px; flex: 1; min-width: 0; }
-.lp-ilha-txt b { font-size: 1rem; line-height: 1.3; }
-.lp-ilha-txt small { color: var(--texto-3); font-size: .8125rem; }
-.lp-ilha > .ic { color: var(--texto-3); flex: none; }
+/* Jornadas: a Season vigente em destaque, com as ilhas dela na trilha
+   (ilha como ilha, sem caixa de card) e os prêmios reais da temporada;
+   as outras jornadas em lista editorial, sem despejar ilhas. */
+.lp-season { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px;
+  border: 1px solid color-mix(in srgb, var(--lima, #dfff3f) 35%, var(--borda));
+  background: linear-gradient(135deg, #2a0a5e 0%, #1b0039 55%, #120028 100%);
+  padding: 36px; margin-bottom: 12px; }
+.lp-season-arte { position: absolute; inset: 0 0 auto auto; width: min(480px, 46%); height: 62%; z-index: -1; opacity: .34;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%), linear-gradient(180deg, #000 45%, transparent 96%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 55%), linear-gradient(180deg, #000 45%, transparent 96%);
+  mask-composite: intersect; }
+.lp-season-arte img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lp-season-cab { max-width: 640px; }
+.lp-season-selos { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.lp-season-selo, .lp-season-tempo { display: inline-flex; align-items: center; gap: 7px; font-size: .875rem; font-weight: 700;
+  padding: 7px 14px; border-radius: 999px; }
+.lp-season-selo { background: var(--lima, #dfff3f); color: #1b0039; }
+.lp-season-tempo { border: 1px solid var(--borda-forte); color: var(--texto-2); }
+.lp-season-cab h3 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.08; letter-spacing: -.02em; margin-bottom: 10px; }
+.lp-season-sub { color: var(--texto-2); font-size: 1.0625rem; line-height: 1.55; max-width: 52ch; }
+.lp-season-trilha { list-style: none; padding: 0; margin: 34px 0 8px; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; position: relative; }
+.lp-season-trilha::before { content: ''; position: absolute; left: 12%; right: 12%; top: 52px;
+  border-top: 3px dashed color-mix(in srgb, var(--lima, #dfff3f) 45%, transparent); }
+.lp-ilha { display: grid; justify-items: center; text-align: center; gap: 12px; text-decoration: none; color: inherit; position: relative; }
+.lp-ilha-arte { display: grid; place-items: center; }
+.lp-ilha-arte img { width: 104px; height: 104px; object-fit: cover; border-radius: 50%; display: block;
+  box-shadow: 0 22px 36px -14px rgba(5, 0, 20, .8); transition: transform .2s; }
+.lp-ilha.acesa .lp-ilha-arte img { outline: 3px solid var(--lima, #dfff3f); outline-offset: 4px; }
+.lp-ilha:hover .lp-ilha-arte img, .lp-ilha:focus-visible .lp-ilha-arte img { transform: translateY(-4px) scale(1.04); }
+.lp-ilha-txt { display: grid; gap: 3px; }
+.lp-ilha-txt b { font-size: 1.0625rem; line-height: 1.3; }
+.lp-ilha-txt small { color: var(--texto-3); font-size: .875rem; }
+.lp-ilha > .ic { color: var(--texto-3); }
 .lp-ilha:hover > .ic { color: var(--lima, #dfff3f); }
+.lp-season-premios { list-style: none; padding: 24px 0 0; margin: 26px 0 0; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; border-top: 1px solid var(--borda); }
+.lp-season-premios li { display: grid; gap: 4px; align-content: start; }
+.lp-premio-marco { display: inline-flex; align-items: center; gap: 7px; color: var(--lima, #dfff3f);
+  font-size: .8125rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 4px; }
+.lp-season-premios b { font-size: 1.0625rem; line-height: 1.3; }
+.lp-season-premios small { color: var(--texto-2); font-size: .9375rem; line-height: 1.45; }
+.lp-season-pe { display: flex; align-items: center; gap: 28px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--borda); }
+.lp-season-metodo { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 0; text-decoration: none; color: inherit; }
+.lp-season-metodo img { width: 72px; height: 72px; object-fit: cover; border-radius: 16px; flex: none; }
+.lp-season-metodo > span { display: grid; gap: 3px; min-width: 0; }
+.lp-season-metodo small { display: inline-flex; align-items: center; gap: 6px; color: var(--lima, #dfff3f);
+  font-size: .8125rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.lp-season-metodo b { font-size: 1.125rem; line-height: 1.3; }
+.lp-season-metodo > span > span { color: var(--texto-2); font-size: .9375rem; line-height: 1.45; }
+.lp-season-metodo > .ic { color: var(--texto-3); flex: none; }
+.lp-season-metodo:hover > .ic { color: var(--lima, #dfff3f); }
+.lp-season-pe .btn { flex: none; }
+.lp-jornadas-lista { list-style: none; padding: 0; margin: 0; }
+.lp-jornada-linha { display: flex; align-items: center; gap: 18px; padding: 18px 8px;
+  border-top: 1px solid var(--borda); text-decoration: none; color: inherit; }
+.lp-jornadas-lista li:last-child .lp-jornada-linha { border-bottom: 1px solid var(--borda); }
+.lp-jornada-linha > img { width: 60px; height: 60px; object-fit: cover; border-radius: 50%; flex: none;
+  box-shadow: 0 14px 28px -12px rgba(5, 0, 20, .65); transition: transform .2s; }
+.lp-jornada-linha:hover > img { transform: translateY(-2px) scale(1.04); }
+.lp-jornada-txt { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.lp-jornada-txt b { font-size: 1.125rem; line-height: 1.3; }
+.lp-jornada-txt small { color: var(--texto-2); font-size: .9375rem; line-height: 1.45; }
+.lp-jornada-meta { display: inline-flex; align-items: center; gap: 7px; color: var(--texto-3);
+  font-size: .875rem; font-weight: 700; white-space: nowrap; }
+.lp-jornada-linha > .ic { color: var(--texto-3); flex: none; }
+.lp-jornada-linha:hover > .ic { color: var(--lima, #dfff3f); }
 
-/* Projetos: sequência de passos ligada por linha (valor de primeira
-   leitura) + só três projetos de exemplo, sem ocupar a tela inteira. */
-.lp-passos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-bottom: 36px; position: relative; }
+/* Projetos: sequência com intenção — subtítulo e prova social, os três
+   passos ligados, e os exemplos como prova editorial sem caixa de card,
+   cada um com a ação no pé. */
+.lp-passos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-bottom: 44px; position: relative; }
 .lp-passos::before { content: ''; position: absolute; left: 16px; right: 16px; top: 16px; border-top: 3px dashed var(--borda-forte); }
 .lp-passos li { display: grid; gap: 10px; align-content: start; position: relative; }
 .lp-passo-n { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--lima, #dfff3f); color: #1b0039; font-weight: 800; position: relative; }
 .lp-passos b { display: block; margin-bottom: 4px; font-size: 1.0625rem; }
 .lp-passos p { color: var(--texto-2); font-size: .9375rem; line-height: 1.45; }
-.lp-projetos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.lp-projeto { display: grid; gap: 12px; align-content: start; background: var(--superficie); border: 1px solid var(--borda); border-radius: 18px; padding: 12px; text-decoration: none; color: inherit; }
-.lp-projeto:hover { border-color: var(--lima, #dfff3f); }
-.lp-projeto-midia { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; display: block; }
-.lp-projeto-midia img, .lp-projeto-midia video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.lp-projeto-txt { display: grid; gap: 4px; min-width: 0; padding: 0 4px 4px; }
-.lp-projeto-txt h3 { font-size: 1.0625rem; line-height: 1.3; }
-.lp-projeto-txt p { color: var(--texto-2); font-size: .9375rem; line-height: 1.45; }
-.lp-projeto-ganho { color: var(--texto-3) !important; font-size: .875rem !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.lp-projeto > .ic { display: none; }
+.lp-projetos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+.lp-projeto { display: grid; gap: 14px; align-content: start; text-decoration: none; color: inherit; }
+.lp-projeto-midia { aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; display: block;
+  box-shadow: 0 24px 44px -22px rgba(5, 0, 20, .75); }
+.lp-projeto-midia img, .lp-projeto-midia video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.lp-projeto:hover .lp-projeto-midia img, .lp-projeto:hover .lp-projeto-midia video { transform: scale(1.03); }
+.lp-projeto-txt { display: grid; gap: 5px; min-width: 0; }
+.lp-projeto-txt h3 { font-size: 1.125rem; line-height: 1.3; }
+.lp-projeto-txt p { color: var(--texto-2); font-size: .9375rem; line-height: 1.5; }
+.lp-projeto .item-pe { margin-top: 6px; }
 
 /* Respiro entre o item 7 (Entrevista) e o botão da Engenharia. */
 #curso .acoes { margin-top: 24px; }
 
 @media (max-width: 1000px) {
-  .lp-jornadas { grid-template-columns: minmax(0, 1fr); }
-  .lp-projetos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lp-projetos { gap: 28px; }
 }
 @media (max-width: 700px) {
-  .lp-jornada-cab img { width: 56px; height: 56px; }
-  .lp-passos { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .lp-season { padding: 26px 22px; border-radius: 24px; }
+  .lp-season-arte { width: 100%; height: 380px; opacity: .2;
+    -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 96%);
+    mask-image: linear-gradient(180deg, #000 35%, transparent 96%); }
+  .lp-season-trilha { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 28px; }
+  .lp-season-trilha::before { left: 41px; right: auto; top: 44px; bottom: 44px; border-top: 0;
+    border-left: 3px dashed color-mix(in srgb, var(--lima, #dfff3f) 45%, transparent); }
+  .lp-ilha { grid-template-columns: 84px 1fr auto; justify-items: start; align-items: center; text-align: left; gap: 16px; }
+  .lp-ilha-arte img { width: 84px; height: 84px; }
+  .lp-season-premios { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .lp-season-pe { flex-direction: column; align-items: stretch; gap: 20px; }
+  .lp-season-pe .btn { justify-content: center; }
+  .lp-season-metodo { flex-direction: column; align-items: stretch; gap: 14px; }
+  .lp-season-metodo img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 18px; }
+  .lp-season-metodo > span { width: 100%; }
+  .lp-season-metodo > .ic { display: none; }
+  .lp-jornada-linha { gap: 14px; padding: 16px 2px; }
+  .lp-jornada-linha > img { width: 52px; height: 52px; }
+  .lp-jornada-txt b { font-size: 1rem; }
+  .lp-jornada-meta { display: none; }
+  .lp-passos { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 36px; }
   .lp-passos::before { left: 16px; right: auto; top: 16px; bottom: 16px; border-top: 0; border-left: 3px dashed var(--borda-forte); }
   .lp-passos li { grid-template-columns: 32px 1fr; gap: 14px; }
-  .lp-projetos { grid-template-columns: minmax(0, 1fr); }
-  .lp-projeto { grid-template-columns: 112px 1fr; align-items: center; }
-  .lp-projeto-midia { width: 112px; }
+  .lp-projetos { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .lp-projeto { grid-template-columns: 124px 1fr; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--borda); }
+  .lp-projeto:last-child { border-bottom: 1px solid var(--borda); }
+  .lp-projeto-midia { width: 124px; border-radius: 14px; }
+  .lp-projeto-txt h3 { font-size: 1rem; }
 }

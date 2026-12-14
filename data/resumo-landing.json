@@ -14,171 +14,171 @@
    "titulo": "Monte sua equipe de IA que trabalha por você",
    "subtitulo": "Monte no OpenBot uma equipe de bots que fazem tarefas por você, com sua aprovação, e rodam sozinhos todo dia.",
    "capa": "assets/midia/capas/jornadas/openbot.webp",
-   "missoes": 11,
-   "ilhas": [
-    {
-     "titulo": "Seu primeiro bot trabalhando",
-     "capa": "assets/midia/capas/ilhas/openbot-1.webp",
-     "missoes": 3,
-     "inicio": 1
-    },
-    {
-     "titulo": "Bots que você controla",
-     "capa": "assets/midia/capas/ilhas/openbot-2.webp",
-     "missoes": 4,
-     "inicio": 4
-    },
-    {
-     "titulo": "Equipe no automático",
-     "capa": "assets/midia/capas/ilhas/openbot-3.webp",
-     "missoes": 4,
-     "inicio": 8
-    }
-   ]
+   "missoes": 11
   },
   {
    "id": "venda-sites-locais",
    "titulo": "Venda sites para negócios locais",
    "subtitulo": "Ache no Google Maps os negócios da sua cidade sem site, mande uma prévia pronta com o nome de cada um pelo WhatsApp e receba no Pix.",
    "capa": "assets/midia/capas/jornadas/primeiro-dinheiro.webp",
-   "missoes": 11,
-   "ilhas": [
-    {
-     "titulo": "Seus primeiros contatos",
-     "capa": "assets/midia/capas/ilhas/venda-sites-locais-1.webp",
-     "missoes": 4,
-     "inicio": 1
-    },
-    {
-     "titulo": "Feche e entregue",
-     "capa": "assets/midia/capas/ilhas/venda-sites-locais-2.webp",
-     "missoes": 3,
-     "inicio": 5
-    },
-    {
-     "titulo": "Cliente no topo do Maps",
-     "capa": "assets/midia/capas/ilhas/venda-sites-locais-3.webp",
-     "missoes": 4,
-     "inicio": 8
-    }
-   ]
+   "missoes": 11
   },
   {
    "id": "atendimento-whatsapp",
    "titulo": "Coloque uma IA pra atender seus clientes e marcar reuniões",
    "subtitulo": "Ela responde no WhatsApp, cobra no Pix, marca o horário e organiza cada cliente na etapa certa da venda, com o ZapFlow, grátis e no seu computador.",
    "capa": "assets/midia/capas/jornadas/atendimento-automatico.webp",
-   "missoes": 7,
-   "ilhas": [
-    {
-     "titulo": "IA atendendo",
-     "capa": "assets/midia/capas/ilhas/atendimento-whatsapp-1.webp",
-     "missoes": 3,
-     "inicio": 1
-    },
-    {
-     "titulo": "Do contato à venda",
-     "capa": "assets/midia/capas/ilhas/atendimento-whatsapp-2.webp",
-     "missoes": 4,
-     "inicio": 4
-    }
-   ]
+   "missoes": 7
   },
   {
    "id": "anuncios-com-ia",
    "titulo": "Crie e analise seus anúncios com IA",
    "subtitulo": "Conecte o Claude à sua conta da Meta para ler e ajustar campanhas, e crie anúncios estáticos e vídeos de pessoa falando com IA.",
    "capa": "assets/midia/capas/jornadas/anuncios-com-ia.webp",
-   "missoes": 9,
-   "ilhas": [
-    {
-     "titulo": "Claude lendo sua conta de anúncios",
-     "capa": "assets/midia/capas/ilhas/anuncios-com-ia-1.webp",
-     "missoes": 3,
-     "inicio": 1
-    },
-    {
-     "titulo": "5 anúncios estáticos",
-     "capa": "assets/midia/capas/ilhas/anuncios-com-ia-2.webp",
-     "missoes": 3,
-     "inicio": 4
-    },
-    {
-     "titulo": "Vídeo UGC com IA",
-     "capa": "assets/midia/capas/ilhas/anuncios-com-ia-3.webp",
-     "missoes": 3,
-     "inicio": 7
-    }
-   ]
+   "missoes": 9
   },
   {
    "id": "crie-seu-app",
    "titulo": "Crie seu app de celular",
    "subtitulo": "Crie um app de celular com IA, sem programar, e publique no Google Play e na App Store",
    "capa": "assets/midia/capas/jornadas/seu-software.webp",
-   "missoes": 8,
-   "ilhas": [
-    {
-     "titulo": "Primeiro app no seu celular",
-     "capa": "assets/midia/capas/ilhas/crie-seu-app-1.webp",
-     "missoes": 4,
-     "inicio": 1
-    },
-    {
-     "titulo": "App nas lojas",
-     "capa": "assets/midia/capas/ilhas/crie-seu-app-2.webp",
-     "missoes": 4,
-     "inicio": 5
-    }
-   ]
+   "missoes": 8
   },
   {
    "id": "crie-seu-jogo",
    "titulo": "Crie seu jogo",
    "subtitulo": "Crie um jogo de navegador com IA, teste com um robô e mande o link para qualquer pessoa jogar no celular ou no computador.",
    "capa": "assets/midia/capas/jornadas/crie-seu-jogo.webp",
-   "missoes": 4,
-   "ilhas": [
-    {
-     "titulo": "Seu jogo com link",
-     "capa": "assets/midia/capas/ilhas/crie-seu-jogo-1.webp",
-     "missoes": 4,
-     "inicio": 1
-    }
-   ]
+   "missoes": 4
   },
   {
    "id": "claude-do-zero",
    "titulo": "Aprenda a usar o Claude, do zero ao avançado",
    "subtitulo": "Comece usando o Claude numa tarefa do seu trabalho e termine com ele criando, testando e revisando projetos para você.",
    "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
-   "missoes": 13,
-   "ilhas": [
+   "missoes": 13
+  }
+ ],
+ "seasons": [
+  {
+   "n": 1,
+   "titulo": "Crie vídeos animados com IA",
+   "inicio": "2026-12-08",
+   "fim": "2027-01-07",
+   "jornada": {
+    "id": "video-e-motion",
+    "titulo": "Crie vídeos e animações com Claude",
+    "subtitulo": "Crie com o Claude animações em vídeo, um mascote 3D da sua marca e a edição dos seus Reels, sem After Effects.",
+    "capa": "assets/midia/capas/guias/motion-com-ia-vocabulario-arte.webp",
+    "missoes": 10,
+    "ilhas": [
+     {
+      "titulo": "Motion por código",
+      "capa": "assets/midia/capas/ilhas/video-e-motion-1.webp",
+      "pro": false,
+      "missoes": 4,
+      "inicio": 1
+     },
+     {
+      "titulo": "Mascote 3D no Blender",
+      "capa": "assets/midia/capas/ilhas/video-e-motion-2.webp",
+      "pro": true,
+      "missoes": 3,
+      "inicio": 5
+     },
+     {
+      "titulo": "Vídeo gravado editado pela IA",
+      "capa": "assets/midia/capas/ilhas/video-e-motion-3.webp",
+      "pro": true,
+      "missoes": 3,
+      "inicio": 8
+     }
+    ]
+   },
+   "premios": [
     {
-     "titulo": "Começo",
-     "capa": "assets/midia/capas/ilhas/claude-do-zero-1.webp",
-     "missoes": 3,
-     "inicio": 1
+     "id": "ia",
+     "meta": 2,
+     "titulo": "+1 criação por dia na IA",
+     "texto": "até o fim da temporada"
     },
     {
-     "titulo": "Pedir bem",
-     "capa": "assets/midia/capas/ilhas/claude-do-zero-2.webp",
-     "missoes": 3,
-     "inicio": 4
+     "id": "pro",
+     "meta": "ilha",
+     "titulo": "3 dias de Pro",
+     "texto": "ao conquistar a ilha grátis da temporada"
     },
     {
-     "titulo": "Claude Code configurado",
-     "capa": "assets/midia/capas/ilhas/claude-do-zero-3.webp",
-     "missoes": 4,
-     "inicio": 7
-    },
-    {
-     "titulo": "Avançado",
-     "capa": "assets/midia/capas/ilhas/claude-do-zero-4.webp",
-     "missoes": 3,
-     "inicio": 11
+     "id": "bau",
+     "meta": 5,
+     "titulo": "1 baú",
+     "texto": "escolha 1 conteúdo Pro e fique com ele"
     }
-   ]
+   ],
+   "metodo": {
+    "titulo": "Venda vídeos animados com IA para empresas",
+    "linha": "O que oferecer, para quem, quanto cobrar e como fechar o primeiro cliente com as animações que você aprende nesta temporada."
+   }
+  },
+  {
+   "n": 2,
+   "titulo": "Venda sites para negócios locais",
+   "inicio": "2027-01-08",
+   "fim": "2027-02-07",
+   "jornada": {
+    "id": "venda-sites-locais",
+    "titulo": "Venda sites para negócios locais",
+    "subtitulo": "Ache no Google Maps os negócios da sua cidade sem site, mande uma prévia pronta com o nome de cada um pelo WhatsApp e receba no Pix.",
+    "capa": "assets/midia/capas/jornadas/primeiro-dinheiro.webp",
+    "missoes": 11,
+    "ilhas": [
+     {
+      "titulo": "Seus primeiros contatos",
+      "capa": "assets/midia/capas/ilhas/venda-sites-locais-1.webp",
+      "pro": false,
+      "missoes": 4,
+      "inicio": 1
+     },
+     {
+      "titulo": "Feche e entregue",
+      "capa": "assets/midia/capas/ilhas/venda-sites-locais-2.webp",
+      "pro": true,
+      "missoes": 3,
+      "inicio": 5
+     },
+     {
+      "titulo": "Cliente no topo do Maps",
+      "capa": "assets/midia/capas/ilhas/venda-sites-locais-3.webp",
+      "pro": true,
+      "missoes": 4,
+      "inicio": 8
+     }
+    ]
+   },
+   "premios": [
+    {
+     "id": "ia",
+     "meta": 2,
+     "titulo": "+1 criação por dia na IA",
+     "texto": "até o fim da temporada"
+    },
+    {
+     "id": "pro",
+     "meta": "ilha",
+     "titulo": "3 dias de Pro",
+     "texto": "ao conquistar a ilha grátis da temporada"
+    },
+    {
+     "id": "bau",
+     "meta": 5,
+     "titulo": "1 baú",
+     "texto": "escolha 1 conteúdo Pro e fique com ele"
+    }
+   ],
+   "metodo": {
+    "titulo": "O método da temporada",
+    "linha": "como vender o tema do mês como serviço: o que oferecer, para quem, quanto cobrar e o primeiro cliente"
+   }
   }
  ],
  "curso": {
