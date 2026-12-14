@@ -12,7 +12,8 @@ const conta = readFileSync(join(raiz, 'assets/js/conta.js'), 'utf8');
 describe('item 50: conteúdo fecha quando o servidor falhar', () => {
   test('o veredito do servidor vem antes de abrir; falha devolve erro, não aberto', () => {
     const trecho = forbia.slice(forbia.indexOf('export async function abrirDireto'), forbia.indexOf('// Só explica um bloqueio real'));
-    expect(trecho).toContain('const r = await C.abrir(tipo, ref)');
+    expect(trecho).toContain('C.abrir(tipo, ref)');
+    expect(trecho).toContain('Promise.race'); // tempo limite da conferência
     expect(trecho).toContain("if (r?.permitido) return ''");
     expect(trecho).toContain("return 'erro'");
     // O fail-open antigo não volta: nada de abrir em segundo plano nem de
@@ -20,11 +21,24 @@ describe('item 50: conteúdo fecha quando o servidor falhar', () => {
     expect(trecho).not.toContain('C.abrir(tipo, ref).then');
     expect(forbia).not.toContain('o conteúdo segue aberto');
   });
-  test('quem não espera conferência continua igual: Pro, já concluído e missão', () => {
+  test('quem não espera conferência continua igual: Pro, já concluído, baú e missão', () => {
     const trecho = forbia.slice(forbia.indexOf('export async function abrirDireto'), forbia.indexOf('// Só explica um bloqueio real'));
     expect(trecho).toContain("if (C.pro()) return ''");
-    expect(trecho).toContain("if (tipo === 'missao' || C.feito(tipo, ref)) return ''");
+    expect(trecho).toContain("if (C.feito(tipo, ref)) return ''");
+    expect(trecho).toContain("if (tipo === 'missao') return ''");
+    expect(trecho).toContain("if (C.liberado(tipo, ref)) return ''");
     expect(trecho).toContain("if (pro) { bateuLimite(tipo, ref); return 'pro'; }");
+    // Ordem dos atalhos: já concluído e liberado pelo baú entram direto,
+    // antes da trava Pro, do cache de negado e da chamada ao servidor.
+    const ordem = ["C.feito(tipo, ref)", "C.liberado(tipo, ref)", "if (pro)", "negadoPro.has(chave)", "C.abrir(tipo, ref)"].map((x) => trecho.indexOf(x));
+    expect(ordem.every((v, i) => v >= 0 && (i === 0 || v > ordem[i - 1]))).toBe(true);
+  });
+  test('erro de conferência não registra métrica bateu_limite; só bloqueio Pro registra', () => {
+    const trecho = forbia.slice(forbia.indexOf('export async function abrirDireto'), forbia.indexOf('// Só explica um bloqueio real'));
+    // Dentro da conferência, bateuLimite só aparece no ramo motivo 'pro'.
+    const conferencia = trecho.slice(trecho.indexOf('Promise.race'));
+    expect(conferencia).toContain("if (r?.motivo === 'pro') { bateuLimite(tipo, ref);");
+    expect((conferencia.match(/bateuLimite\(tipo, ref\)/g) || []).length).toBe(1);
   });
   test('a porta de erro usa o mesmo card e oferece tentar de novo', () => {
     const porta = forbia.slice(forbia.indexOf('export function porta'));

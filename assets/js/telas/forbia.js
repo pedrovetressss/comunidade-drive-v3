@@ -141,8 +141,13 @@ export function montarIndice(raizEl, sinal) {
 const negadoPro = new Set();
 export async function abrirDireto(tipo, ref, { pro = false } = {}) {
   if (C.pro()) return '';
+  // Atalhos de quem já tem direito ao conteúdo, antes de qualquer trava ou
+  // conferência: quem já concluiu e quem liberou pelo baú entra direto,
+  // mesmo se o servidor falhar ou se um veredito antigo ficou no cache.
+  if (C.feito(tipo, ref)) return '';
+  if (C.liberado(tipo, ref)) return '';
   if (pro) { bateuLimite(tipo, ref); return 'pro'; }
-  if (tipo === 'missao' || C.feito(tipo, ref)) return '';
+  if (tipo === 'missao') return '';
   const chave = `${tipo}:${ref}`;
   if (negadoPro.has(chave)) return 'pro';
   // Decisão do Pedro (item 50): conteúdo fecha quando o servidor falhar.
@@ -151,13 +156,19 @@ export async function abrirDireto(tipo, ref, { pro = false } = {}) {
   // que o catálogo do servidor marca como Pro mesmo com a flag da tela
   // dizendo grátis. Agora o veredito do servidor vem antes de mostrar: Pro
   // negado fecha como Pro, falha de conferência fecha com tentar de novo
-  // (porta('erro')). Quem é Pro, quem já concluiu e missão de ilha aberta
-  // não esperam conferência nenhuma, como antes.
+  // (porta('erro')). Quem é Pro, quem já concluiu, quem liberou pelo baú e
+  // missão de ilha aberta não esperam conferência nenhuma, como antes.
   try {
-    const r = await C.abrir(tipo, ref);
+    // Tempo limite da conferência: servidor pendurado não segura a tela
+    // para sempre — passado o prazo, fecha com tentar de novo, igual a erro.
+    const r = await Promise.race([
+      C.abrir(tipo, ref),
+      new Promise((_, rejeitar) => setTimeout(() => rejeitar(new Error('A conferência de acesso demorou demais.')), 10000)),
+    ]);
     if (r?.permitido) return '';
-    bateuLimite(tipo, ref);
-    if (r?.motivo === 'pro') { negadoPro.add(chave); return 'pro'; }
+    // Métrica bateu_limite só para bloqueio Pro de verdade: erro de
+    // conferência não é a pessoa batendo no limite.
+    if (r?.motivo === 'pro') { bateuLimite(tipo, ref); negadoPro.add(chave); return 'pro'; }
     return 'erro';
   } catch (erro) {
     console.warn('Não deu para conferir o acesso com o servidor; o conteúdo fica fechado até tentar de novo.', erro);
