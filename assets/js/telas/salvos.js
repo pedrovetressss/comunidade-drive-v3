@@ -1,14 +1,14 @@
 // Salvos (Ajustes 3, 1.4): o que a pessoa guardou com o marcador no canto dos cards, o mais novo primeiro.
 // A lista vem do banco (salvos_v3, cada um vê só os seus); tirar daqui também tira do card.
-import { esc, enderecoSeguro, ic, data } from '../ui.js?v=202612141524';
-import * as C from '../conta.js?v=202612141524';
-import { botaoSalvar } from './forbia.js?v=202612141524';
-import { render } from '../app.js?v=202612141524';
-import { cssDaTela } from '../ui.js?v=202612141524';
+import { esc, enderecoSeguro, ic, data } from '../ui.js?v=202612141533';
+import * as C from '../conta.js?v=202612141533';
+import { botaoSalvar } from './forbia.js?v=202612141533';
+import { render } from '../app.js?v=202612141533';
+import { cssDaTela } from '../ui.js?v=202612141533';
 await cssDaTela(import.meta.url);
 
 const TIPOS = {
-  jornada: ['map', 'Jornada'], missao: ['list-checks', 'Missão'],
+  jornada: ['map', 'Jornada'], missao: ['list-checks', 'Etapa'],
   guia: ['book-open', 'Guia'], projeto: ['package', 'Projeto pronto'], ferramenta: ['library', 'Ferramenta da Biblioteca'],
   negocio: ['wallet', 'Negócios com IA'], insight: ['timer', 'Aprenda em 1 min'],
 };

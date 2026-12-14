@@ -1,6 +1,6 @@
 {
  "versao": "v3",
- "titulo": "Seu nível",
+ "titulo": "Seu progresso",
  "intro": "",
  "niveis": [
   {
@@ -48,7 +48,7 @@
  "subiu_de_nivel": {
   "titulo": "Você agora é {nivel}",
   "linhas": [
-   "A missão que fechou o nível: {missao}",
+   "A etapa que fechou o progresso: {missao}",
    "O título novo aparece no seu perfil."
   ],
   "acao": "Continuar",
@@ -56,17 +56,17 @@
  },
  "sequencia": {
   "rotulo": "{n} dias seguidos",
-  "ajuda": "Conta os dias em que você conclui uma missão, um projeto ou um conteúdo. A cada 7 dias seguidos você ganha 1 folga (até 2), que cobre um dia perdido. Não muda o seu nível.",
+  "ajuda": "Conta os dias em que você conclui uma etapa, um projeto ou um conteúdo. A cada 7 dias seguidos você ganha 1 folga (até 2), que cobre um dia perdido. Não muda o seu progresso.",
   "detalhes": "conquistas.json › sequencia"
  },
  "certificado": {
-  "titulo": "Certificado de nível",
-  "texto": "Cada nível mostra o que você já cria com IA. No Pro, vira certificado para mostrar ao cliente e cobrar mais pelo serviço.",
+  "titulo": "Certificado de progresso",
+  "texto": "Cada título mostra o que você já cria com IA. No Pro, vira certificado para mostrar ao cliente e cobrar mais pelo serviço.",
   "pro": true,
   "a_partir_do_nivel": 2,
   "engenharia": {
    "titulo": "Certificado da Engenharia de IA",
-   "texto": "Sai quando você conclui as ilhas 1 a 6 da jornada Engenharia de IA. Disponível no Pro.",
+   "texto": "Sai quando você conclui as fases 1 a 6 da jornada Engenharia de IA. Disponível no Pro.",
    "ilhas": [
     "engenharia-de-ia-1",
     "engenharia-de-ia-2",
@@ -78,7 +78,7 @@
   }
  },
  "de_onde_vem": {
-  "titulo": "De onde vêm esses níveis",
+  "titulo": "De onde vêm esses títulos",
   "texto": "Empresas como Dropbox, CircleCI e Zapier descrevem a carreira pelo tamanho do impacto: primeiro o seu trabalho, depois um processo, depois outras pessoas. Usamos a mesma escada para o uso de IA. Não usamos pontos porque eles medem tempo de tela, não o que você consegue fazer."
  },
  "migracao_v2": [
@@ -104,11 +104,11 @@
   }
  ],
  "admin": {
-  "ver_como": "Ver como nível",
-  "nota": "A conta de admin vê tudo liberado e pode simular cada nível. O nível real dela começa no 1, como o de todo mundo."
+  "ver_como": "Ver como progresso",
+  "nota": "A conta de admin vê tudo liberado e pode simular cada progresso. O progresso real dela começa no 1, como o de todo mundo."
  },
  "conquistas": {
   "onde": "conquistas.json",
-  "linha": "Medalhas contam ilhas, missões e dias seguidos. Nunca pontos."
+  "linha": "Medalhas contam fases, etapas e dias seguidos. Nunca pontos."
  }
 }

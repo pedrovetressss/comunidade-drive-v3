@@ -11,20 +11,20 @@
     "id": "pro",
     "meta": "ilha",
     "titulo": "3 dias de Pro",
-    "texto": "ao conquistar a ilha grátis da temporada"
+    "texto": "ao conquistar a fase grátis da temporada"
    },
    {
     "id": "bau",
     "meta": 5,
-    "titulo": "1 baú",
+    "titulo": "1 bônus",
     "texto": "escolha 1 conteúdo Pro e fique com ele"
    }
   ],
   "pro": [
    {
     "id": "ilhas",
-    "titulo": "As ilhas Pro da temporada",
-    "texto": "todas as missões abertas"
+    "titulo": "As fases Pro da temporada",
+    "texto": "todas as etapas abertas"
    },
    {
     "id": "metodo",
@@ -70,10 +70,10 @@
     "passos": [
      {
       "titulo": "Faça 3 amostras com a marca de um cliente real",
-      "texto": "Escolha uma loja ou marca do seu nicho que posta pouco vídeo. Faça 3 animações curtas com a logo e o produto dela usando as missões da temporada: o loop animado, o mascote 3D e o vídeo explicativo.",
+      "texto": "Escolha uma loja ou marca do seu nicho que posta pouco vídeo. Faça 3 animações curtas com a logo e o produto dela usando as etapas da temporada: o loop animado, o mascote 3D e o vídeo explicativo.",
       "link": {
        "href": "#/jornada/video-e-motion",
-       "rotulo": "Abrir as missões da temporada"
+       "rotulo": "Abrir as etapas da temporada"
       }
      },
      {

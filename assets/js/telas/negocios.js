@@ -1,10 +1,10 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612141524';
-import * as D from '../dados.js?v=202612141524';
-import * as F from './forbia.js?v=202612141524';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141524';
-import { abasNegocios } from './abas-negocios.js?v=202612141524';
-import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612141524';
+import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612141533';
+import * as D from '../dados.js?v=202612141533';
+import * as F from './forbia.js?v=202612141533';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141533';
+import { abasNegocios } from './abas-negocios.js?v=202612141533';
+import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612141533';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
@@ -52,7 +52,7 @@ export async function jornadas() {
     html: `${abasNegocios('jornadas')}
       <section class="secao jornadas-negocios" aria-label="Jornadas">
       <header class="card largo explicacao"><div class="midia">${capa ? img(capa, v640(capa), 'Jornadas', { eager: true }) : ''}</div>
-        <div class="largo-corpo"><h1>Jornadas</h1><p class="subtitulo">As jornadas completas, na mesma ordem do mapa da Season. Toque numa para ver as ilhas e as missões dela.</p></div></header>
+        <div class="largo-corpo"><h1>Jornadas</h1><p class="subtitulo">As jornadas completas, na mesma ordem do mapa da aba Em alta. Toque numa para ver as fases e as etapas dela.</p></div></header>
       ${jornadasAgrupadas(jor.jornadas).map((g) => `<h2 class="grupo-jornadas">${esc(g.nome)}</h2>
         <div class="grade">${g.jornadas.map((x) => cardJornada(x, x === destaque ? (x.id === 'claude-do-zero' ? 'Primeiro passo' : 'Sua jornada') : '', 3)).join('')}</div>`).join('')}
     </section>`,

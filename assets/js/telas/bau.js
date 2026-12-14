@@ -1,17 +1,17 @@
 // Baú (parte 3.3, planta 1.3): conquistou a ilha, escolhe 1 entre 3 conteúdos Pro da jornada (2 na primeira semana), liberado para sempre.
 // O mesmo baú abre como prêmio da temporada (5 missões) e da sequência (7 dias): 1 conteúdo.
 // Quem já é Pro não precisa de baú: tudo já está aberto.
-import { esc, ic, modal, toast } from '../ui.js?v=202612141524';
-import * as C from '../conta.js?v=202612141524';
-import * as D from '../dados.js?v=202612141524';
-import { render } from '../app.js?v=202612141524';
-import { cssDaTela } from '../ui.js?v=202612141524';
+import { esc, ic, modal, toast } from '../ui.js?v=202612141533';
+import * as C from '../conta.js?v=202612141533';
+import * as D from '../dados.js?v=202612141533';
+import { render } from '../app.js?v=202612141533';
+import { cssDaTela } from '../ui.js?v=202612141533';
 await cssDaTela(import.meta.url);
 
 function escolher({ rotulo, opcoes, max, liberar }) {
   const fechar = modal(`<div class="modal-corpo bau">
       <span class="rotulo">${esc(rotulo)}</span>
-      <h2>${ic('gift', 'p')} Abra o seu baú</h2>
+      <h2>${ic('gift', 'p')} Abra o seu bônus</h2>
       <p class="mudo">Escolha ${max === 2 ? '2 conteúdos' : '1 conteúdo'} do Pro. Fica liberado para sempre.</p>
       <div class="bau-opcoes">${opcoes.map((o) => `<label class="card bau-op"><input type="checkbox" value="${esc(o.tipo)}:${esc(o.ref)}">
         <span><small>${esc(o.de)}</small><b>${esc(o.titulo)}</b></span></label>`).join('')}</div>
@@ -44,7 +44,7 @@ export async function mostrarBau(ilhaId) {
   const ilha = j?.ilhas.find((i) => i.id === ilhaId);
   const opcoes = (j?.bau || []).filter((o) => !C.liberado(o.tipo, o.ref));
   if (!ilha || !opcoes.length) return false;
-  escolher({ rotulo: `Ilha conquistada · ${ilha.titulo}`, opcoes, max: Math.min(C.primeiraSemana() ? 2 : 1, opcoes.length),
+  escolher({ rotulo: `Fase conquistada · ${ilha.titulo}`, opcoes, max: Math.min(C.primeiraSemana() ? 2 : 1, opcoes.length),
     liberar: (escolhas) => C.abrirBau(ilhaId, escolhas) });
   return true;
 }
@@ -60,7 +60,7 @@ export async function mostrarBauPremio(premio, rotulo, jornadaId) {
     if (vistos.has(k) || C.liberado(o.tipo, o.ref)) return false;
     vistos.add(k); return true;
   }).slice(0, 3);
-  if (!opcoes.length) { toast('Você já liberou tudo o que este baú tem.', 'gift'); return false; }
+  if (!opcoes.length) { toast('Você já liberou tudo o que este bônus tem.', 'gift'); return false; }
   escolher({ rotulo, opcoes, max: 1, liberar: (escolhas) => C.resgatarPremio(premio, escolhas[0]) });
   return true;
 }

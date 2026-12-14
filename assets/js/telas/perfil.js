@@ -1,11 +1,11 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612141524';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612141524';
-import * as C from '../conta.js?v=202612141524';
-import * as D from '../dados.js?v=202612141524';
-import { render } from '../app.js?v=202612141524';
-import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612141524';
-import './planos.js?v=202612141524'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
+import { MARCA } from '../marca.js?v=202612141533';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612141533';
+import * as C from '../conta.js?v=202612141533';
+import * as D from '../dados.js?v=202612141533';
+import { render } from '../app.js?v=202612141533';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612141533';
+import './planos.js?v=202612141533'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
 await cssDaTela(import.meta.url);
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -22,7 +22,7 @@ export async function perfil() {
     classe: 'estreito',
     html: `<header class="cab"><h1>Perfil</h1><p>${vis ? 'Você está explorando sem conta. Crie a sua para não perder o que já fez.' : 'Seus dados, o tema, a senha e o plano.'}</p>
         ${nivelVisualHTML(L, { tamanho: 'p', href: '#/nivel' })}</header>
-      ${C.admin() ? `<p class="card pad">${ic('key-round', 'p')} <b>Conta de administrador.</b> Tudo liberado e sem limite. O nível real começa no 1, como o de todo mundo; use "Ver como" no topo para simular outro.</p>` : ''}
+      ${C.admin() ? `<p class="card pad">${ic('key-round', 'p')} <b>Conta de administrador.</b> Tudo liberado e sem limite. O progresso real começa no 1, como o de todo mundo; use "Ver como" no topo para simular outro.</p>` : ''}
       ${vis ? `<section class="secao card pad"><h2>Criar a sua conta</h2><p class="mudo">O que você fez até aqui continua na conta nova.</p>
         <form id="f-conta" novalidate style="display:grid;gap:14px;margin-top:12px">
           <div class="campo"><label for="c-nome">Como quer ser chamado</label><input type="text" id="c-nome" maxlength="60" autocomplete="name"></div>
@@ -41,8 +41,8 @@ export async function perfil() {
       <section class="secao card pad"><h2>Tema</h2><p class="mudo">Fica salvo neste navegador.</p><div style="margin-top:12px">${temasHTML()}</div></section>
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Plano</h2>
         ${C.pro() ? `<p>${C.admin() ? 'Administrador: tudo liberado.' : `<span class="selo-pro">PRO</span> Seu Pro está ligado.`}</p>
-          <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de nível</a></div>`
-        : `<p>Free · a ilha 1 de cada jornada sem limite; conteúdos gratuitos e projetos não Pro sem limite diário.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
+          <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de progresso</a></div>`
+        : `<p>Free · a fase 1 de cada jornada sem limite; conteúdos gratuitos e projetos não Pro sem limite diário.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
       ${p.onboarding_ok ? '' : `<section class="secao card pad" style="display:grid;gap:10px"><h2>Seu plano de estudo</h2>
         <p class="mudo">Responda as 5 perguntas para ter o seu plano.</p>
         <div class="acoes"><a class="btn" href="#/quiz">${ic('repeat')}Responder as 5 perguntas</a></div></section>`}
@@ -113,14 +113,14 @@ export async function voce() {
           : `<a class="voce-bloco-link" href="#/planos"><span class="voce-txt"><b>Planos</b><small>O que o Pro libera</small></span>${ic('chevron-right')}</a>`}
         </section>
         <section class="card pad voce-card voce-progresso">
-          <a class="voce-bloco-link" href="#/nivel"><span class="voce-txt"><b>Seu nível</b><small>Os 5 títulos, suas medalhas e o certificado</small></span>${ic('chevron-right')}</a>
+          <a class="voce-bloco-link" href="#/nivel"><span class="voce-txt"><b>Seu progresso</b><small>Os 5 títulos, suas medalhas e o certificado</small></span>${ic('chevron-right')}</a>
           ${nivelVisualHTML(L, { tamanho: 'm' })}
           ${linha('#/salvos', 'bookmark', 'Salvos', 'O que você guardou nos cards')}
         </section>
         <div class="voce-dupla">
           <a class="card pad voce-card voce-mini" href="#/conquistas">${ic('trophy', 'g')}<span class="voce-txt"><b>Conquistas</b><small>Medalhas e dias seguidos</small></span></a>
           <section class="card pad voce-card voce-mini">${ic('award', 'g')}<span class="voce-txt"><b>Certificado</b>
-            ${C.pro() ? `<small><a href="#/certificado">Certificado de nível</a></small><small><a href="#/certificado/engenharia">Certificado de Engenharia de IA</a></small>`
+            ${C.pro() ? `<small><a href="#/certificado">Certificado de progresso</a></small><small><a href="#/certificado/engenharia">Certificado de Engenharia de IA</a></small>`
             : `<small><a href="#/planos">Certificados no Pro</a></small>`}</span></section>
         </div>
         <section class="card voce-config" aria-label="Perfil">
@@ -150,16 +150,16 @@ export async function comoFunciona() {
     html: `<header class="cab"><h1>Como funciona</h1>
         <p>A ${esc(MARCA.nome)} ensina você a usar IA no seu trabalho e no seu negócio, com o passo a passo pronto.</p></header>
       <section class="secao"><h2>Como ela ajuda</h2>
-        <p class="mudo">Cada missão termina com algo pronto para usar: uma página de vendas no ar, um assistente respondendo no WhatsApp, um mês de posts planejado.</p></section>
+        <p class="mudo">Cada etapa termina com algo pronto para usar: uma página de vendas no ar, um assistente respondendo no WhatsApp, um mês de posts planejado.</p></section>
       <section class="secao"><h2>Como usar, em 3 passos</h2><ol style="display:grid;gap:10px;list-style:none;padding:0;margin-top:12px">
-        ${passo(1, 'Escolha uma jornada', 'A Season mostra o mapa com todas as ilhas e a sua próxima missão. Nunca usou IA? Comece por "Aprenda a usar o Claude".')}
+        ${passo(1, 'Escolha uma jornada', 'A aba Em alta mostra o mapa com todas as fases e a sua próxima etapa. Nunca usou IA? Comece por "Aprenda a usar o Claude".')}
         ${passo(2, 'Siga o passo a passo', 'Copie o prompt pronto, cole na IA e confira o resultado.')}
-        ${passo(3, 'Clique em "Deu certo"', 'A missão fica marcada e conta para o seu nível.')}</ol></section>
-      <section class="secao"><h2>Ilhas, baús e sequência</h2>
-        <p class="mudo">Cada jornada tem ilhas. Concluiu todas as missões de uma ilha, você a conquista e abre um baú: escolhe um conteúdo Pro que fica liberado para sempre.</p>
-        <p class="mudo">Faça pelo menos 1 missão por dia para não perder a sequência. Todo mês tem uma temporada nova, com o assunto de IA do momento.</p>
+        ${passo(3, 'Clique em "Deu certo"', 'A etapa fica marcada e conta para o seu progresso.')}</ol></section>
+      <section class="secao"><h2>Fases, bônus e sequência</h2>
+        <p class="mudo">Cada jornada tem fases. Concluiu todas as etapas de uma fase, você a conquista e abre um bônus: escolhe um conteúdo Pro que fica liberado para sempre.</p>
+        <p class="mudo">Faça pelo menos 1 etapa por dia para não perder a sequência. Todo mês tem uma temporada nova, com o assunto de IA do momento.</p>
         ${escadaMiniHTML(L)}</section>
-      <div class="acoes" style="margin-top:24px"><a class="btn acao" href="#/inicio">Ver o meu próximo passo${ic('arrow-right')}</a><a class="btn fantasma" href="#/nivel">Ver seu nível</a></div>`,
+      <div class="acoes" style="margin-top:24px"><a class="btn acao" href="#/inicio">Ver o meu próximo passo${ic('arrow-right')}</a><a class="btn fantasma" href="#/nivel">Ver seu progresso</a></div>`,
   };
 }
 

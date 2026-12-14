@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612141524';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612141524';
-import { sb } from './supabase.js?v=202612141524';
-import * as D from './dados.js?v=202612141524';
+import { MARCA } from './marca.js?v=202612141533';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612141533';
+import { sb } from './supabase.js?v=202612141533';
+import * as D from './dados.js?v=202612141533';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -67,10 +67,10 @@ const SECOES = {
     const lista = `<ul class="lp-jornadas-lista">${outras.map((x) => `<li><a class="lp-jornada-linha" href="app/#/cadastro"${dest(`#/jornada/${x.id}/1`)}>
       ${img(x.capa, v640(x.capa), '')}
       <span class="lp-jornada-txt"><b>${esc(x.titulo)}</b></span>
-      <span class="lp-jornada-meta">${x.missoes} missões</span>${ic('arrow-right', 'p')}</a></li>`).join('')}</ul>`;
+      <span class="lp-jornada-meta">${x.missoes} etapas</span>${ic('arrow-right', 'p')}</a></li>`).join('')}</ul>`;
     if (!season) { $('#lp-jornadas').innerHTML = lista; return; }
     const j = season.jornada;
-    const marco = { ia: (x) => `${x.meta} missões`, pro: () => 'ilha 1', bau: (x) => `${x.meta} missões` };
+    const marco = { ia: (x) => `${x.meta} etapas`, pro: () => 'fase 1', bau: (x) => `${x.meta} etapas` };
     const iconePremio = { ia: 'sparkles', pro: 'zap', bau: 'gift' };
     // Traço curvado do app (jornada.css: .trilha), em duas versões porque o
     // caminho muda de direção: deitado no desktop, em pé no celular.
@@ -82,21 +82,21 @@ const SECOES = {
       <svg class="lp-traco estreita" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true"><path d="M96 84 C 250 170, 110 300, 252 392 S 130 540, 96 596"/></svg>`;
     $('#lp-jornadas').innerHTML = `<article class="lp-season">
       <header class="lp-season-cab">
-        <p class="lp-season-selos"><span class="lp-season-selo">${ic('trophy', 'p')}Season ${season.n}</span>
+        <p class="lp-season-selos"><span class="lp-season-selo">${ic('trophy', 'p')}Em alta ${season.n}</span>
         <span class="lp-season-tempo">Faltam poucos dias</span></p>
       </header>
       <div class="lp-caminho">${traco}
       <ol class="lp-season-trilha">${j.ilhas.map((i, k) => `<li class="${k % 2 ? 'baixa' : 'alta'}"><a class="lp-ilha${k === 0 ? ' acesa' : ''}${i.pro ? ' pro' : ''}" href="app/#/cadastro"${dest(`#/jornada/${j.id}/${i.inicio}`)}>
         <span class="lp-ilha-arte">${img(i.capa, v640(i.capa), '')}</span>
-        <span class="lp-ilha-txt"><small>Ilha ${k + 1}</small><b>${esc(nomesIlhas[k] || i.titulo)}</b></span></a></li>`).join('')}</ol></div>
-      <div class="lp-season-premios-bloco"><h4>Prêmios</h4>
+        <span class="lp-ilha-txt"><small>Fase ${k + 1}</small><b>${esc(nomesIlhas[k] || i.titulo)}</b></span></a></li>`).join('')}</ol></div>
+      <div class="lp-season-premios-bloco"><h4>Recompensas</h4>
       <ol class="lp-season-premios">${season.premios.map((x) => `<li>
         <span class="lp-premio-marco">${ic(iconePremio[x.id] || 'gift', 'p')}${esc(marco[x.id] ? marco[x.id](x) : '')}</span>
         <b>${esc(x.titulo)}</b><small>${esc(x.texto)}</small></li>`).join('')}</ol></div>
       <div class="lp-season-pe">
         <a class="lp-season-metodo" href="app/#/cadastro"${dest('#/temporada/metodo')}>
           ${img('assets/midia/temporada/metodo.webp', 'assets/midia/temporada/metodo-640.webp', '')}
-          <span><small>${ic('lock-open', 'p')}Prêmio final</small><b>${esc(season.metodo.titulo)}</b><span>${esc(season.metodo.linha)}</span></span>${ic('arrow-right', 'p')}</a>
+          <span><small>${ic('lock-open', 'p')}Recompensa final</small><b>${esc(season.metodo.titulo)}</b><span>${esc(season.metodo.linha)}</span></span>${ic('arrow-right', 'p')}</a>
         <a class="btn acao lp-pilula grande" href="app/#/cadastro"${dest(`#/jornada/${j.id}/1`)}>Começar</a>
       </div>
     </article>${lista}`;
@@ -137,7 +137,7 @@ const SECOES = {
   }, aoFalhar: () => { $('#lp-curso-linha').textContent = ''; $('#lp-curso-intro').textContent = ''; $('#lp-ilhas').innerHTML = ''; } },
   niveis: { alvo: '#lp-niveis', montar: async () => {
     const resumo = await D.resumoLanding();
-    $('#lp-niveis').innerHTML = resumo.niveis.map((x) => `<div class="card degrau"><div class="midia">${img(x.capa, v640(x.capa), `Nível ${x.n}: ${x.nome}`)}</div>
+    $('#lp-niveis').innerHTML = resumo.niveis.map((x) => `<div class="card degrau"><div class="midia">${img(x.capa, v640(x.capa), `Progresso ${x.n}: ${x.nome}`)}</div>
       <b>${x.n} · ${esc(x.nome)}</b><small class="fraco">${esc(x.frase)}</small></div>`).join('');
   } },
   casos: { alvo: '#lp-casos', silenciosa: true, montar: async () => {
@@ -464,7 +464,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612141524');
+          const MO = await import('./motion.js?v=202612141533');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }

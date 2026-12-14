@@ -38,7 +38,7 @@
    "n": 3,
    "nome": "Agentes",
    "opcional": false,
-   "por_que": "Ensina a fazer algo que roda sozinho, que é o que o nível Profissional pede.",
+   "por_que": "Ensina a fazer algo que roda sozinho, que é o que o título Profissional pede.",
    "estudos": [
     "e05",
     "e06"
@@ -62,7 +62,7 @@
    "n": 5,
    "nome": "Produção",
    "opcional": false,
-   "por_que": "Ensina a pôr o sistema na mão de outras pessoas, que é o que o nível Especialista pede.",
+   "por_que": "Ensina a pôr o sistema na mão de outras pessoas, que é o que o título Especialista pede.",
    "estudos": [
     "e09",
     "e10",

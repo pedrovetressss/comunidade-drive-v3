@@ -1,10 +1,10 @@
 // Cartões SINAL VERMELHO, AMARELO e VERDE (Workflow final, Etapa 2.3).
 // Quem decide a cor, a variante e a oferta é o servidor (sinal_v3, a partir do uso real da conta); o link e o
 // preço especial chegam só por ele. Aqui o cartão é montado com os textos de ofertas.json e os números reais.
-import { esc, ic, modal, toast, $ } from './ui.js?v=202612141524';
-import * as C from './conta.js?v=202612141524';
-import * as D from './dados.js?v=202612141524';
-import { evento, enviar } from './uso.js?v=202612141524';
+import { esc, ic, modal, toast, $ } from './ui.js?v=202612141533';
+import * as C from './conta.js?v=202612141533';
+import * as D from './dados.js?v=202612141533';
+import { evento, enviar } from './uso.js?v=202612141533';
 
 const SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz|bem-vindo-pro)/;
 let ocupado = false;
@@ -32,7 +32,7 @@ export async function mostrarSinal(momento = 'entrada') {
     await enviar();
     const [s, cfg, planos] = await Promise.all([C.sinal(momento), D.ofertas(), D.planos()]);
     if (!s?.mostrar) return;
-    const [{ linhaNivel }, F] = await Promise.all([import('./telas/nivel.js?v=202612141524'), import('./telas/forbia.js?v=202612141524')]);
+    const [{ linhaNivel }, F] = await Promise.all([import('./telas/nivel.js?v=202612141533'), import('./telas/forbia.js?v=202612141533')]);
     const [L, prox] = await Promise.all([linhaNivel(), F.proximaMissao()]);
     await semModal();
     if (C.pro() || SEM_SHELL.test(location.hash)) return;
@@ -64,10 +64,10 @@ function textoDa(s, cfg, L) {
   const faltam = Math.max(1, L.faltam);
   const d14 = m.dias_14 || 0, e14 = m.missoes_14 || 0;
   // o que a pessoa fez nos últimos 14 dias, só com o que não é zero
-  const feito = [d14 && `${d14} ${plural(d14, 'dia ativo', 'dias ativos')}`, e14 && `${e14} ${plural(e14, 'missão concluída', 'missões concluídas')}`]
-    .filter(Boolean).join(' e ') || `${L.total} ${plural(L.total, 'missão concluída', 'missões concluídas')}`;
-  const vals = { x: s.x, quem: cfg.quem[s.base] || cfg.quem.ativos, top, p: s.percentil, n: faltam, missoes: plural(faltam, 'missão', 'missões'),
-    nivel: L.prox?.nome, atual: L.atual?.nome, feitas: L.total, missoes_feitas: plural(L.total, 'missão', 'missões'), volta: s.volta,
+  const feito = [d14 && `${d14} ${plural(d14, 'dia ativo', 'dias ativos')}`, e14 && `${e14} ${plural(e14, 'etapa concluída', 'etapas concluídas')}`]
+    .filter(Boolean).join(' e ') || `${L.total} ${plural(L.total, 'etapa concluída', 'etapas concluídas')}`;
+  const vals = { x: s.x, quem: cfg.quem[s.base] || cfg.quem.ativos, top, p: s.percentil, n: faltam, missoes: plural(faltam, 'etapa', 'etapas'),
+    nivel: L.prox?.nome, atual: L.atual?.nome, feitas: L.total, missoes_feitas: plural(L.total, 'etapa', 'etapas'), volta: s.volta,
     feito, d7: m.dias_7 || 0, dias7: plural(m.dias_7 || 0, 'dia', 'dias'), dant: m.dias_ant || 0 };
   const linha = usa ? v.texto : (s.cor === 'amarelo' ? v.sem_numero : (cfg.motivos[s.motivo] || cfg.motivos[s.cor]));
   const o = s.oferta;
@@ -146,7 +146,7 @@ function abrirCartao(s, cfg, L, prox, barra) {
         const r = await C.resgatarSinal(o.id, s.variante);
         fechar();
         toast(preencher(cfg.oferta.resgatado, { quando: quando(r.pro_ate) }), 'key-round', 6000);
-        const App = await import('./app.js?v=202612141524');
+        const App = await import('./app.js?v=202612141533');
         App.marcarTopoSujo();
         App.render();
       } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }

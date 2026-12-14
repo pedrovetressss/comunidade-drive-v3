@@ -4,19 +4,19 @@
  "intro": "Cada medalha marca algo que você fez de verdade.",
  "regras": [
   "Não existe ponto nem placar em lugar nenhum.",
-  "Medalhas contam ilhas conquistadas, missões concluídas, dias seguidos e temporadas concluídas.",
+  "Medalhas contam fases conquistadas, etapas concluídas, dias seguidos e temporadas concluídas.",
   "O servidor confere cada medalha antes de gravar.",
-  "Medalha não muda o nível. O nível sobe com missões concluídas."
+  "Medalha não muda o progresso. Você avança com etapas concluídas."
  ],
  "grupos": [
   {
    "id": "ilhas",
-   "titulo": "Ilhas conquistadas",
+   "titulo": "Fases conquistadas",
    "badges": [
     {
      "id": "ilha-1",
-     "nome": "Primeira ilha",
-     "descricao": "Concluiu todas as missões de uma ilha.",
+     "nome": "Primeira fase",
+     "descricao": "Concluiu todas as etapas de uma fase.",
      "icone": "flag",
      "conta": {
       "tipo": "ilhas",
@@ -25,8 +25,8 @@
     },
     {
      "id": "ilhas-5",
-     "nome": "Cinco ilhas",
-     "descricao": "5 ilhas conquistadas, em qualquer jornada.",
+     "nome": "Cinco fases",
+     "descricao": "5 fases conquistadas, em qualquer jornada.",
      "icone": "map",
      "conta": {
       "tipo": "ilhas",
@@ -35,8 +35,8 @@
     },
     {
      "id": "ilhas-10",
-     "nome": "Dez ilhas",
-     "descricao": "10 ilhas conquistadas, em qualquer jornada.",
+     "nome": "Dez fases",
+     "descricao": "10 fases conquistadas, em qualquer jornada.",
      "icone": "mountain",
      "conta": {
       "tipo": "ilhas",
@@ -47,12 +47,12 @@
   },
   {
    "id": "missoes",
-   "titulo": "Missões",
+   "titulo": "Etapas",
    "badges": [
     {
      "id": "missoes-10",
-     "nome": "Dez missões",
-     "descricao": "10 missões concluídas.",
+     "nome": "Dez etapas",
+     "descricao": "10 etapas concluídas.",
      "icone": "list-checks",
      "conta": {
       "tipo": "missoes",
@@ -61,8 +61,8 @@
     },
     {
      "id": "missoes-25",
-     "nome": "Vinte e cinco missões",
-     "descricao": "25 missões concluídas.",
+     "nome": "Vinte e cinco etapas",
+     "descricao": "25 etapas concluídas.",
      "icone": "list-checks",
      "conta": {
       "tipo": "missoes",
@@ -71,8 +71,8 @@
     },
     {
      "id": "missoes-50",
-     "nome": "Cinquenta missões",
-     "descricao": "50 missões concluídas.",
+     "nome": "Cinquenta etapas",
+     "descricao": "50 etapas concluídas.",
      "icone": "trophy",
      "conta": {
       "tipo": "missoes",
@@ -88,7 +88,7 @@
     {
      "id": "dias-3",
      "nome": "Três dias",
-     "descricao": "3 dias seguidos concluindo uma missão, um projeto ou um conteúdo. Prêmio: +1 criação por dia na IA enquanto durar.",
+     "descricao": "3 dias seguidos concluindo uma etapa, um projeto ou um conteúdo. Recompensa: +1 criação por dia na IA enquanto durar.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
@@ -98,7 +98,7 @@
     {
      "id": "dias-7",
      "nome": "Uma semana",
-     "descricao": "7 dias seguidos concluindo uma missão, um projeto ou um conteúdo. Prêmio: 1 baú extra.",
+     "descricao": "7 dias seguidos concluindo uma etapa, um projeto ou um conteúdo. Recompensa: 1 bônus extra.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
@@ -108,7 +108,7 @@
     {
      "id": "dias-30",
      "nome": "Um mês",
-     "descricao": "30 dias seguidos concluindo uma missão, um projeto ou um conteúdo. Prêmio: 3 dias de Pro.",
+     "descricao": "30 dias seguidos concluindo uma etapa, um projeto ou um conteúdo. Recompensa: 3 dias de Pro.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
@@ -124,7 +124,7 @@
     {
      "id": "temporada",
      "nome": "Temporada concluída",
-     "descricao": "Todas as missões da jornada de uma temporada.",
+     "descricao": "Todas as etapas da jornada de uma temporada.",
      "icone": "trophy",
      "conta": {
       "tipo": "temporada"
@@ -140,7 +140,7 @@
  },
  "sequencia": {
   "rotulo": "{n} dias seguidos",
-  "conta_o_dia": "O dia conta quando você conclui uma missão, um projeto ou um conteúdo.",
+  "conta_o_dia": "O dia conta quando você conclui uma etapa, um projeto ou um conteúdo.",
   "escudo": {
    "nome": "Folga",
    "regra": "7 dias seguidos valem 1 folga (até 2). Se faltar um dia, a folga cobre.",
@@ -148,7 +148,7 @@
    "usado": "Sua folga cobriu ontem. A sequência continua em {n} dias.",
    "icone": "shield"
   },
-  "nao_muda_nivel": "Não muda o seu nível.",
+  "nao_muda_nivel": "Não muda o seu progresso.",
   "servidor": "Reaproveita a função registrar_dia() e as colunas streak, melhor_streak, ultimo_dia_streak e escudos da v2.",
   "premios": [
    {
@@ -160,7 +160,7 @@
    {
     "dias": 7,
     "premio": "bau:dias-7",
-    "titulo": "1 baú",
+    "titulo": "1 bônus",
     "texto": "escolha 1 conteúdo Pro e fique com ele"
    },
    {
