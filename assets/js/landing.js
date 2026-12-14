@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612141344';
-import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612141344';
-import { sb } from './supabase.js?v=202612141344';
-import * as D from './dados.js?v=202612141344';
+import { MARCA } from './marca.js?v=202612141350';
+import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612141350';
+import { sb } from './supabase.js?v=202612141350';
+import * as D from './dados.js?v=202612141350';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -117,14 +117,18 @@ const SECOES = {
     // Exemplos com função na sequência, não os três primeiros da vitrine:
     // resultado para vender a pequeno negócio, uso na recepção (usar ou
     // vender) e sistema completo — a escalada do passo 1 ao passo 3.
-    const exemplos = ['chicote', 'painel', 'pulse']
+    // Se algum exemplo sair da vitrine, completa até três com os próximos
+    // da própria vitrine, na ordem dela — escolha fixa, sem sorteio.
+    const escolhidos = ['chicote', 'painel', 'pulse']
       .map((slug) => resumo.projetos.find((x) => x.slug === slug)).filter(Boolean);
-    $('#lp-projetos').innerHTML = (exemplos.length ? exemplos : resumo.projetos.slice(0, 3)).map((x) => {
+    const exemplos = [...escolhidos,
+      ...resumo.projetos.filter((x) => !escolhidos.includes(x))].slice(0, 3);
+    $('#lp-projetos').innerHTML = exemplos.map((x) => {
       const v = x.video;
       const midia = v ? `<span class="lp-projeto-midia"><video src="${src(v.src)}" poster="${src(v.poster)}" muted loop playsinline ${calmo ? 'controls' : 'autoplay'} preload="metadata" aria-label="${esc(v.legenda || x.titulo)}"></video></span>`
         : `<span class="lp-projeto-midia">${img(x.capa, x.capa_640, '')}</span>`;
       return `<a class="lp-projeto" href="app/#/cadastro"${dest(`#/projetos/${x.slug}`)}>${midia}
-        <span class="lp-projeto-txt"><h3>${esc(x.titulo)}</h3><p>${esc(x.linha)}</p><p class="lp-projeto-ganho">${esc(x.ganho)}</p>${pe('Ver no app')}</span></a>`;
+        <span class="lp-projeto-txt"><h3>${esc(x.titulo)}</h3><p>${esc(x.linha)}</p>${pe('Ver no app')}</span></a>`;
     }).join('');
   } },
   // O selo das estrelas é uma seção à parte: a Biblioteca fora do ar não
@@ -481,7 +485,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612141344');
+          const MO = await import('./motion.js?v=202612141350');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }

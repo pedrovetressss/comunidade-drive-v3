@@ -80,12 +80,9 @@ def resumo() -> dict:
                 "subtitulo": x["subtitulo"],
                 "capa": x["capa"],
                 "missoes": sum(len(ilha["missoes"]) for ilha in x["ilhas"]),
-                # As ilhas reais da jornada (arte, título e missões): a seção
-                # da LP mostra o caminho, não só o card da jornada.
-                "ilhas": [
-                    {"titulo": i["titulo"], "capa": i.get("capa"), "missoes": len(i["missoes"]), "inicio": i["missoes"][0].get("numero", 1) if i.get("missoes") else 1}
-                    for i in x["ilhas"]
-                ],
+                # Sem as ilhas das outras jornadas: na LP, ilha só aparece
+                # dentro da Season vigente (campo "seasons"); aqui ninguém
+                # consome, e o resumo fica leve.
             }
             for x in jornadas if not x.get("curso") and x["id"] not in FORA_DA_SECAO
         ],
