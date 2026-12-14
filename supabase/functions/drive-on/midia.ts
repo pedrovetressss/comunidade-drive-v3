@@ -242,12 +242,28 @@ function sanear(html: string) {
     .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');
 }
 
-export async function arteBanco(busca: string, prazoFinal?: number) {
-  const achou = await buscarFoto(busca, false, new Set(), prazoFinal).catch(() => null);
+// Item 27: a mesma foto não entra em dois espaços da mesma peça. Quem chama
+// para vários espaços passa o MESMO conjunto de usados (carrossel e motion
+// chamam em paralelo; o buscarFoto marca o id escolhido antes de devolver,
+// então a chamada seguinte já enxerga a marca). Sem conjunto, vale um novo.
+export async function arteBanco(busca: string, prazoFinal?: number, usados: Set<number> = new Set()) {
+  const achou = await buscarFoto(busca, false, usados, prazoFinal).catch(() => null);
   const url = achou && (await linkSemMarca(achou.id, undefined, prazoFinal));
   if (!url) return null;
   try {
     const bytes = await baixarBytes(url, { limiteBytes: LIMITE_FOTO_BYTES, prazoFinal });
     return { b64: b64(bytes), tipo: 'image/jpeg', fonte: 'banco' };
   } catch { return null; }
+}
+// Rede de segurança do item 27: ids diferentes podem apontar para o mesmo
+// arquivo no banco. Depois de baixar, foto com o mesmo conteúdo de uma já
+// usada sai dos espaços seguintes (vira null, como foto que não achou).
+export function semFotoRepetida<T extends { b64: string } | null>(fotos: T[]): T[] {
+  const vistos = new Set<string>();
+  return fotos.map((f) => {
+    if (!f || !f.b64) return f;
+    if (vistos.has(f.b64)) return null as T;
+    vistos.add(f.b64);
+    return f;
+  });
 }

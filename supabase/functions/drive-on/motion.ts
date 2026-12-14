@@ -4,7 +4,7 @@ import { texto } from './base.ts';
 import { gerar } from './modelos.ts';
 import { registrar } from './logs.ts';
 import { briefingTexto, erroParaPessoa, fotosDoBriefing, ICONES_CAR, lerBriefing, limpo, nomeNegocio, paletaDoBriefing, paletaSegura, partesComFotos, semInvencao } from './briefing.ts';
-import { arteBanco } from './midia.ts';
+import { arteBanco, semFotoRepetida } from './midia.ts';
 
 // ---- Animação em motion (Parte 3C) ----
 // O Gemini escreve as frases a partir do briefing (ou preserva as exatas) e escolhe as cenas; o motor do site desenha e o navegador grava.
@@ -136,7 +136,10 @@ export async function motion(uid: string, briefing: Record<string, unknown>, fal
     if (comFoto.includes(c) || !podeFoto(c)) continue;
     c.foto = `editorial photo, ${textos[Number(c.frase)] || ''}, ${b.negocio}, natural light, vertical, no text, no letters, no logo`; comFoto.push(c);
   }
-  const fotos = await Promise.all(comFoto.map((c) => arteBanco(textos[Number(c.frase)] || b.negocio, prazoFinal ? prazoFinal - 5000 : undefined)));
+  // Item 27: as cenas dividem o conjunto de usados e o conteúdo baixado é
+  // conferido — a mesma foto não sai em duas cenas.
+  const usadosFoto = new Set<number>();
+  const fotos = semFotoRepetida(await Promise.all(comFoto.map((c) => arteBanco(textos[Number(c.frase)] || b.negocio, prazoFinal ? prazoFinal - 5000 : undefined, usadosFoto))));
   comFoto.forEach((c, k) => { if (fotos[k]) c.imagem = fotos[k]; });
   for (const c of v.cenas) delete c.foto;
   await registrar(uid, 'motion', g, fotos.filter(Boolean).length, { prazoFinal });

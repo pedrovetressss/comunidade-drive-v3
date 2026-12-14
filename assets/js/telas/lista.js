@@ -1,8 +1,9 @@
 // Lista com busca, filtros e grade paginada: o padrão da Biblioteca, usado também nos
 // modelos de Negócios com IA. Quem chama monta os cards como texto pronto ({ grupo, texto,
 // html }) e o ligarLista desenha só a página atual na grade.
-import { esc, ic, $, $$ } from '../ui.js?v=202612141830';
-import { combinaBusca, normalizarBusca } from '../busca.js?v=202612141830';
+import { esc, ic, $, $$ } from '../ui.js?v=202612141915';
+import { combinaBusca, normalizarBusca } from '../busca.js?v=202612141915';
+import * as C from '../conta.js?v=202612141915';
 
 export const buscaHTML = () => `<label class="busca">${ic('search')}<span class="sr">Buscar</span><input type="search" id="busca" placeholder="Buscar pelo nome ou pelo que faz"></label>`;
 
@@ -32,7 +33,9 @@ export function ligarLista(el, { campo = 'grupo', porPagina = 0, lista = null } 
   const grade = $('.grade', el);
   // filtro, página e busca ficam guardados nesta aba: ao voltar de um conteúdo, a lista está como a pessoa deixou
   const hash = location.hash;
-  const chave = `drive-filtro:${hash}`;
+  // Item 21: o filtro salvo é da conta, não do aparelho — outra conta na
+  // mesma aba não herda busca, filtro e página de quem estava antes.
+  const chave = `drive-filtro:${C.E.usuario?.id || 'anon'}:${hash}`;
   let salvo = {}; try { salvo = JSON.parse(sessionStorage.getItem(chave) || '{}'); } catch { /* sem armazenamento */ }
   let atual = salvo.atual || 'Todos';
   // filtro salvo que não existe nesta tela (estado poluído ou categoria renomeada) volta para Todos

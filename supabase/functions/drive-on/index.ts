@@ -42,10 +42,10 @@ export { ACOES_ANONIMO, usuarioAnonimo } from './base.ts';
 export { gerar, MODELOS, ORDEM_ANON } from './modelos.ts';
 export { cortarTextoLog, devolverCota, ETAPAS_PROGRESSO_LP, linhaLogLP, LIMITE_TEXTO_LOG, logErroLP, logLP, progressoIdValido, registrar, registrarProgressoLP, registrarPromptResposta, sha256Hex, textoPromptSemFotos, type EtapaProgressoLP } from './logs.ts';
 export { baixarBytes, erroParaPessoa, lerCorpoJson, LIMITE_CORPO_BYTES, mensagemParaPessoa, ORCAMENTO_FUNCAO_MS } from './briefing.ts';
-export { buscarCandidatas, cosseno, embedsEmLote, escolherFotosPorSentido, linkSemMarca } from './midia.ts';
+export { arteBanco, buscarCandidatas, cosseno, embedsEmLote, escolherFotosPorSentido, linkSemMarca } from './midia.ts';
 export { lp, prepararMidiaBancoLP, receitaEstilo } from './lp.ts';
 export { carrosselManha, fotosCarrossel } from './carrossel.ts';
-export { prazoChat, TETO_CHAT_MS } from './chat.ts';
+export { chat, prazoChat, TETO_CHAT_MS } from './chat.ts';
 
 // ---------- Entrada ----------
 // Item 9: orçamento único de tempo desde a entrada da função. O trabalho
