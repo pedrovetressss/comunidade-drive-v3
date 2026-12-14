@@ -1,10 +1,10 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612141915';
-import * as C from '../conta.js?v=202612141915';
-import * as D from '../dados.js?v=202612141915';
-import * as F from './forbia.js?v=202612141915';
-import { cssDaTela } from '../ui.js?v=202612141915';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612142000';
+import * as C from '../conta.js?v=202612142000';
+import * as D from '../dados.js?v=202612142000';
+import * as F from './forbia.js?v=202612142000';
+import { cssDaTela } from '../ui.js?v=202612142000';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -115,7 +115,7 @@ function cabecalhoDaJornada(j) {
 export async function lista() {
   const { jornadas: js } = await D.jornadas();
   const eng = js.find((x) => x.curso);
-  const temporada = await (await import('./temporada.js?v=202612141915')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612142000')).blocoTemporada();
   // Se niveis.json falhar, some só a linha do certificado: o mapa abre do mesmo jeito
   const certificado = eng ? await linhaCertificado(eng).catch((erro) => { console.warn('Não deu para montar a linha do certificado.', erro); return ''; }) : '';
   const grupos = jornadasAgrupadas(js);
@@ -152,7 +152,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612141915').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612142000').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha o pino e a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
@@ -442,7 +442,7 @@ export async function missao(id, n) {
       <nav class="acoes" style="justify-content:space-between;margin-top:32px" aria-label="Missões">
         ${ant ? `<a class="btn fantasma" href="${hrefMissao(j, ant)}">${ic('arrow-left')}Missão ${ant.numero}</a>` : '<span></span>'}
         ${!fechado ? '' : seg ? `<a class="btn fantasma" href="${hrefMissao(j, seg)}">Missão ${seg.numero}${ic('arrow-right')}</a>` : `<a class="btn fantasma" href="#/jornada/${j.id}">Voltar à jornada</a>`}</nav>
-    </div>${F.indice()}</div>`,
+    </div></div>`,
     montar: (el, sinal) => F.montarIndice(el, sinal),
   };
 }

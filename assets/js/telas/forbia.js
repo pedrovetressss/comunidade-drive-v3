@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612141915';
-import { md } from '../markdown.js?v=202612141915';
-import * as C from '../conta.js?v=202612141915';
-import * as D from '../dados.js?v=202612141915';
-import { celebrar, render } from '../app.js?v=202612141915';
-import { cssDaTela } from '../ui.js?v=202612141915';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612142000';
+import { md } from '../markdown.js?v=202612142000';
+import * as C from '../conta.js?v=202612142000';
+import * as D from '../dados.js?v=202612142000';
+import { celebrar, render } from '../app.js?v=202612142000';
+import { cssDaTela } from '../ui.js?v=202612142000';
 await cssDaTela(import.meta.url);
 
 let seq = 0;
@@ -101,8 +101,6 @@ export function resumo({ faz, naoFaz, precisa, testes }) {
     ${precisa ? bloco('precisa', precisa) : ''}
     ${testes?.length ? bloco('testes', cardsNum(testes)) : ''}`;
 }
-// compatibilidade: telas que ainda chamam o trio
-export const trio = (o) => resumo(o);
 export function precisaDL(p) {
   if (!p) return '';
   const linhas = [['Contas', p.contas], ['Antes', p.antes], ['Custo', p.custo]].filter(([, v]) => v);
@@ -120,7 +118,6 @@ export function comoSaber(t, rotulo = 'Como saber que deu certo') {
 export const aviso = (t = '') => (t ? `<p class="fb-aviso">${esc(t)}</p>` : '');
 
 // Índice "Nesse material": card logo depois da capa, com as seções da página em ordem
-export function indice() { return ''; }
 export function montarIndice(raizEl, sinal) {
   const secs = $$('.bloco[data-indice]', raizEl).filter((s) => s.dataset.indice);
   const movel = $('.indice-movel', raizEl);
@@ -176,7 +173,7 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612141915').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612142000').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
 }
 export function porta(estado) {
   return estado === 'pro'
@@ -219,7 +216,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612141915').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612142000').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }

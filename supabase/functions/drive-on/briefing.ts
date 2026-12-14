@@ -78,18 +78,6 @@ export function whatsappLink(numero: string, oferta: string, tipo = 'landing-pag
   const msg = `Olá! Vi a página e quero saber mais${assunto}.`;
   return `https://wa.me/${d}?text=${encodeURIComponent(msg)}`;
 }
-// Contato que não é WhatsApp: primeira URL ou e-mail no texto do briefing.
-function contatoDoBriefing(texto: string): string {
-  const email = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.exec(texto);
-  const url = /https?:\/\/[^\s<>"')\]]+/.exec(texto);
-  const achados = [email, url].filter((m): m is RegExpExecArray => Boolean(m));
-  if (!achados.length) return '';
-  achados.sort((a, b) => a.index - b.index);
-  return achados[0][0].replace(/[.,;)]+$/, '');
-}
-function linkDoContato(contato: string): string {
-  return contato.includes('@') ? `mailto:${contato}` : contato;
-}
 export function instagramLink(perfil: string) {
   const raw = limpo(perfil, 120);
   if (!raw) return '';

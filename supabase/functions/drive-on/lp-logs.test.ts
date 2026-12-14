@@ -782,7 +782,7 @@ describe('linha única por geração (F9)', () => {
     // Chaves exatamente do formato F9 (além de evento/ts, postos por
     // linhaLogLP): nenhuma a mais, nenhuma a menos.
     expect(Object.keys(l).sort()).toEqual([
-      'anon', 'base_chars', 'candidatas_total', 'degradacao', 'downloads_falhados', 'efeito',
+      'anon', 'candidatas_total', 'degradacao', 'downloads_falhados', 'efeito',
       'embedding_motivo', 'embedding_ms', 'embedding_ok', 'erro', 'espacos_sem_candidata',
       'estilo', 'etapas_ms', 'evento', 'fotos_por', 'fotos_usuario', 'links_nulos',
       'modelo', 'ms_gerar', 'ms_total', 'ok', 'progresso_id', 'prompt_hash',
@@ -800,7 +800,6 @@ describe('linha única por geração (F9)', () => {
     expect(l.receita_arquivo).toBe('lp-apple.md');
     expect(l.receita_achou).toBe(true);
     expect(l.receita_chars).toBe(2000);
-    expect(l.base_chars).toBe(0); // sem arquivo base: a instrução é a do formato
     expect(String(l.prompt_hash)).toMatch(hex64);
     expect(l.prompt_sistema_chars).toBeGreaterThan(0);
     expect(l.prompt_usuario_chars).toBeGreaterThan(0);
@@ -883,7 +882,7 @@ describe('linha única por geração (F9)', () => {
     // Mesmo conjunto exato de chaves do teste de sucesso (Minor 4 da
     // revisão Task 11): nenhuma a mais, nenhuma a menos — nem só na falha.
     expect(Object.keys(l).sort()).toEqual([
-      'anon', 'base_chars', 'candidatas_total', 'degradacao', 'downloads_falhados', 'efeito',
+      'anon', 'candidatas_total', 'degradacao', 'downloads_falhados', 'efeito',
       'embedding_motivo', 'embedding_ms', 'embedding_ok', 'erro', 'espacos_sem_candidata',
       'estilo', 'etapas_ms', 'evento', 'fotos_por', 'fotos_usuario', 'links_nulos',
       'modelo', 'ms_gerar', 'ms_total', 'ok', 'progresso_id', 'prompt_hash',

@@ -326,12 +326,6 @@ hr { border: 0; border-top: 1px solid var(--borda); margin: 32px 0; }
 .passo-txt > p:first-child { margin-top: 6px; color: var(--texto); }
 .passo-txt p + p { margin-top: .5em; }
 .como-saber { display: block; margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--ok) 13%, transparent); color: var(--texto); font-size: .9375rem; }
-/* Dica do criador */
-.fb-dica { margin-top: 52px; display: grid; gap: 14px; padding: 24px; border: 1px solid var(--borda); border-radius: 18px; background: var(--superficie); }
-.fb-dica-cab { display: flex; align-items: center; gap: 12px; }
-.fb-dica-cab b { display: inline-flex; align-items: center; gap: 5px; font-size: .9375rem; }
-.fb-dica-cab small { display: block; color: var(--texto-3); font-size: .8125rem; }
-.fb-dica p { font: 700 1.3125rem/1.4 var(--drive-font-body); color: var(--texto); }
 /* Links do material e aviso final */
 .fb-links { margin: 0; padding-left: 1.3rem; display: grid; gap: 8px; font-size: .9375rem; }
 .fb-links li { margin: 0; }
@@ -773,22 +767,6 @@ a.nivel-visual > .ic { color: var(--texto-3); }
 }
 /* Cabeçalho do Início: a pergunta e o card de criar animação ao lado */
 .hoje-cab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: end; margin: 8px 0 36px; }
-.hoje-motion h2 { color: inherit; font-size: clamp(1.25rem, 1.1rem + .4vw, 1.5rem); line-height: 1.08; letter-spacing: -.02em; }
-.hoje-motion small { display: block; margin-top: 4px; font-size: .875rem; line-height: 1.4; opacity: .86; }
-.hoje-motion .seta { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid currentColor; }
-.hm-tela { position: relative; width: 54px; height: 96px; border-radius: 12px; background: #dfff3f; overflow: hidden; display: grid; align-content: center; gap: 6px; padding: 0 8px; }
-.hm-tela i { display: block; height: 8px; border-radius: 4px; background: #1b0039; transform-origin: left center; animation: hm-entra 3s infinite cubic-bezier(.2, .8, .2, 1); }
-.hm-tela i:nth-child(2) { width: 72%; animation-delay: .18s; }
-.hm-tela i:nth-child(3) { width: 88%; animation-delay: .36s; }
-.hm-tela b { position: absolute; left: 8px; right: 8px; bottom: 9px; height: 12px; border-radius: 6px; background: #6a2fd0; animation: hm-botao 3s infinite; }
-@keyframes hm-entra { 0% { transform: scaleX(0); opacity: 0; } 18%, 82% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
-@keyframes hm-botao { 0%, 40% { transform: scale(.4); opacity: 0; } 55% { transform: scale(1.12); opacity: 1; } 65%, 82% { transform: scale(1); opacity: 1; } 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .hm-tela i, .hm-tela b { animation: none; }
-}
-@media (max-width: 1100px) {
-  .hoje-motion { max-width: 560px; }
-}
 .seguir-nivel img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; }
 .seguir-nivel small { display: block; color: var(--texto-2); font-size: .875rem; margin: 2px 0 8px; }
 .hoje-insight { margin-top: 16px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 16px 20px; text-decoration: none; color: var(--texto); }
@@ -798,7 +776,6 @@ a.nivel-visual > .ic { color: var(--texto-3); }
   .demo { grid-template-columns: minmax(0, 1fr); }
   .passo { padding: 18px 16px; gap: 12px; grid-template-columns: 32px minmax(0, 1fr); }
   .passo-n { width: 32px; height: 32px; }
-  .fb-dica p { font-size: 1.125rem; }
 }
 .bloco + details.recolhe, .fb-cards + details.recolhe { margin-top: 24px; }
 /* ---------- Topo do app: sino de notificações ---------- */
@@ -895,11 +872,6 @@ a.nivel-visual > .ic { color: var(--texto-3); }
 @container (max-width: 440px) {
   .post-abas { flex-wrap: nowrap; }
 }
-/* Insight bônus: destaque em amarelo-sol, o próximo nível do conteúdo */
-.fb-bonus { display: grid; gap: 12px; padding: 22px 24px; border-radius: 18px; border: 1px solid var(--destaque); background: color-mix(in srgb, var(--destaque) 7%, transparent); }
-.fb-bonus h3 { font-size: 1.1875rem; }
-.fb-bonus p { color: var(--texto); line-height: 1.6; }
-#s-bonus .fb-bonus + .fb-bonus { margin-top: 14px; }
 .terminal-ajuda .ic { width: 22px; height: 22px; flex: none; color: var(--destaque); margin-top: 2px; }
 .terminal-ajuda b { color: var(--texto); }
 /* ---------- Selo de certificado (medalha dourada do Magnific + texto gravado em volta) ---------- */
@@ -1018,7 +990,6 @@ a.nivel-visual > .ic { color: var(--texto-3); }
 .faixa-zero { margin-top: 12px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 16px 18px; text-decoration: none; color: var(--texto); }
 .faixa-zero small { display: block; color: var(--texto-2); font-size: .875rem; margin-top: 2px; }
 /* 1.7 Cartão de sinal como recompensa: entra animado (o semáforo acende, a recompensa abre). Sem som. */
-.sinal-pq { display: inline-block; margin-right: 6px; font: 800 .6875rem/1.6 var(--drive-font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--sinal); }
 .sinal-premio { display: inline-flex; align-items: center; gap: 6px; font: 800 .75rem var(--drive-font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--texto); }
 .sinal-premio .ic { width: 16px; height: 16px; color: var(--sinal); }
 .modal.sinal { animation: premio-abre .62s cubic-bezier(.2, .9, .25, 1.15) both; transform-origin: 50% 100%; }
@@ -1139,19 +1110,6 @@ body.pub { min-height: 100vh; background: var(--fundo); color: var(--texto); }
 .pub-jornadas small { color: var(--texto-3); }
 .pub-rodape { padding: 24px; text-align: center; font-size: .875rem; color: var(--texto-3); border-top: 1px solid var(--borda); }
 .pub-rodape a { color: var(--texto-2); }
-/* Chip do nível no topo: mesmo selo do componente visual, na altura do chip do jogo */
-.nivel-chip { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); text-decoration: none; }
-.nivel-chip:hover { border-color: var(--borda-forte); background: var(--superficie-2); text-decoration: none; }
-.nivel-chip .nivel-selo { width: 38px; height: 38px; border-width: 1px; }
-.nivel-chip .nivel-selo-n { width: 20px; height: 20px; font-size: .75rem; right: -5px; bottom: -5px; border-width: 1px; }
-.nivel-chip-txt { display: grid; gap: 1px; }
-.nivel-chip-txt b { font-size: .8125rem; line-height: 1.1; }
-.nivel-chip-txt small { font-size: .6875rem; color: var(--texto-3); line-height: 1.1; }
-@media (max-width: 900px) {
-  .nivel-chip { min-height: 40px; padding: 3px; border-radius: 50%; }
-  .nivel-chip .nivel-selo { width: 32px; height: 32px; }
-  .nivel-chip-txt { display: none; }
-}
 /* Card do jogo no topo (sequência + missões rumo à medalha) */
 .jogo-chip { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); text-decoration: none; }
 .jogo-chip:hover { border-color: var(--borda-forte); background: var(--superficie-2); text-decoration: none; }

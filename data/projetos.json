@@ -4,7 +4,6 @@
  "linha": "O Claude instala o sistema para você. Use no seu negócio ou venda como renda extra.",
  "como_usar": "Cole o prompt de instalação no seu agente (Claude Code, Codex ou Cursor) e ele faz o resto. Os passos abaixo servem para conferir.",
  "total": 11,
- "estrelas_total": 1649,
  "itens": [
   {
    "slug": "painel",
@@ -162,8 +161,8 @@
     },
     {
      "tipo": "imagem",
-     "src": "assets/midia/projetos/pulse/tv.webp",
-     "src_640": "assets/midia/projetos/pulse/tv-640.webp",
+     "src": "assets/midia/projetos/painel/tv-chamando.webp",
+     "src_640": "assets/midia/projetos/painel/tv-chamando-640.webp",
      "legenda": "TV da recepção chamando o paciente"
     }
    ],
