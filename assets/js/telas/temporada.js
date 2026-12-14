@@ -1,12 +1,12 @@
 // Temporada (parte 3.3, lote 6; planta 1.3): a jornada do mês, com o assunto de IA do momento, e a barra de prêmios grátis e Pro.
 // Também os prêmios da sequência (3, 7 e 30 dias). O servidor confere e entrega cada prêmio (schema-v3-temporada.sql);
 // a tela só mostra quanto falta e o botão de resgatar.
-import { esc, ic, img, toast } from '../ui.js?v=202612141858';
-import * as C from '../conta.js?v=202612141858';
-import * as D from '../dados.js?v=202612141858';
-import * as F from './forbia.js?v=202612141858';
-import { render, marcarTopoSujo } from '../app.js?v=202612141858';
-import { cssDaTela } from '../ui.js?v=202612141858';
+import { esc, ic, img, toast } from '../ui.js?v=202612141914';
+import * as C from '../conta.js?v=202612141914';
+import * as D from '../dados.js?v=202612141914';
+import * as F from './forbia.js?v=202612141914';
+import { render, marcarTopoSujo } from '../app.js?v=202612141914';
+import { cssDaTela } from '../ui.js?v=202612141914';
 await cssDaTela(import.meta.url);
 
 const hojeBR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
@@ -97,8 +97,8 @@ export async function blocoTemporada() {
     <div class="passe-hero">
       <div class="passe-fundo">${img(`${M}temporada-arte.webp`, `${M}temporada-arte-640.webp`, '', { eager: true })}</div>
       <div class="passe-corpo">
-        <div class="passe-topo"><span class="passe-selo">${ic('trophy', 'p')}Em alta ${t.n} · ${esc(mes)}</span>
-          <span class="passe-tempo">${ic('timer', 'p')}${esc(periodo)} · ${dias === 1 ? 'último dia' : `faltam ${dias} dias`}</span></div>
+        <div class="passe-topo"><span class="passe-selo">${ic('trophy', 'p')}Em alta ${t.n}<span class="passe-mes"> · ${esc(mes)}</span></span>
+          <span class="passe-tempo">${ic('timer', 'p')}<span class="passe-periodo">${esc(periodo)} · </span><span class="passe-faltam">${dias === 1 ? 'último dia' : `faltam ${dias} dias`}</span><span class="passe-faltam-curto">${dias === 1 ? 'Último dia' : 'Faltam poucos dias'}</span></span></div>
         <h2>${esc(t.titulo)}</h2><p>${esc(j.subtitulo)}</p>
         <div class="passe-metodo"><span class="passe-metodo-arte">${img(`${M}metodo.webp`, `${M}metodo-640.webp`, '')}</span>
           <span class="passe-metodo-txt"><span class="passe-metodo-rot">${ic('lock-open', 'p')}Recompensa final · Pro</span>
@@ -109,7 +109,7 @@ export async function blocoTemporada() {
           <div class="passe-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="${p.ms.length}" aria-valuenow="${p.feitas}" aria-label="Progresso da temporada"><span class="passe-segs" aria-hidden="true">${segs}</span></div></div>
         <div class="acoes"><a class="btn acao" href="#/jornada/${j.id}">${p.feitas ? 'Continuar' : 'Começar'}${ic('arrow-right')}</a></div>
       </div></div>
-    <div class="passe-trilha-cab"><h3>Trilha de recompensas</h3></div><div class="passe-trilhas">${pro}${gratis}</div></section>`;
+    <div class="passe-trilha-cab"><h3>Recompensas</h3></div><div class="passe-trilhas">${pro}${gratis}</div></section>`;
 }
 
 // Prêmios da sequência (conquistas.json): 3 dias vale enquanto durar; 7 e 30 dias, pelo melhor recorde, com resgate
@@ -130,7 +130,7 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   const premio = b.dataset.premio;
   if (premio.startsWith('bau:')) {
-    const B = await import('./bau.js?v=202612141858');
+    const B = await import('./bau.js?v=202612141914');
     const jornada = b.dataset.jornada || (await F.proximaMissao())?.jornada?.id;
     B.mostrarBauPremio(premio, premio.includes('temporada') ? 'Recompensa da temporada' : 'Recompensa da sequência · 7 dias', jornada);
     return;
