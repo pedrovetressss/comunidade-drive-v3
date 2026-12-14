@@ -106,3 +106,49 @@
 /* tema claro: dourado mais fechado para o botão Pro manter contraste sobre o fundo gelo */
 [data-tema="claro"] .btn-premium-ilha { color: #8a6414; border-color: color-mix(in srgb, #8a6414 55%, transparent); background: color-mix(in srgb, #8a6414 8%, transparent); }
 [data-tema="claro"] .ilha.trancada a:hover .btn-premium-ilha, [data-tema="claro"] .ilha.trancada a:focus-visible .btn-premium-ilha { background: color-mix(in srgb, #8a6414 18%, transparent); }
+/* ---------- Season: o mapa com todas as ilhas (pedido do Pedro, 14/12) ----------
+   Grupos na ordem de apresentação, cada jornada identificada pelo cabeçalho dela e,
+   logo abaixo, o caminho rolável de ilhas de sempre (desenhoIlhas). */
+.season-grupo { border-top: 1px solid var(--borda); padding-top: 36px; }
+.season-grupo-cab { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 8px; }
+.season-grupo-n { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%;
+  font: 800 1.0625rem/1 var(--drive-font-display); color: var(--destaque);
+  background: color-mix(in srgb, var(--drive-roxo) 26%, transparent);
+  border: 1px solid color-mix(in srgb, var(--drive-roxo) 55%, transparent); }
+.season-grupo-cab h2 { font-size: 1.625rem; }
+.season-grupo-cab .fraco { margin-left: auto; }
+.season-jornada { margin-top: 28px; }
+.season-jornada-cab { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 16px;
+  border: 1px solid var(--borda); background: var(--superficie); color: inherit; text-decoration: none; }
+.season-jornada-cab:hover { border-color: var(--borda-forte); text-decoration: none; }
+.season-jornada-capa { flex: none; width: 76px; height: 76px; border-radius: 14px; overflow: hidden; background: var(--superficie-2); }
+.season-jornada-capa img { width: 100%; height: 100%; object-fit: cover; }
+.season-jornada-txt { display: grid; gap: 3px; min-width: 0; }
+.season-jornada-txt h3 { font-size: 1.1875rem; }
+.season-jornada-txt small { color: var(--texto-2); line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.season-jornada-meta { display: grid; justify-items: end; gap: 6px; margin-left: auto; flex: none;
+  color: var(--texto-3); font-size: .875rem; text-align: right; }
+.season-jornada-meta .ic { color: var(--texto-2); }
+.season-jornada .jornada-ilhas { margin-top: 20px; }
+.season-jornada .linha-cert { max-width: 780px; margin-inline: auto; }
+/* No mapa completo, a primeira ilha aberta das jornadas que não são a destaque fica acesa
+   (o mesmo brilho, escala e status da ilha atual), mas sem pino nem etiqueta "Você está aqui" */
+.season-jornada .ilha.acesa { --escala: 1.14; z-index: 2; }
+.season-jornada .ilha.acesa .ilha-img::before { content: ''; position: absolute; inset: 8% 14%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(223, 255, 63, .38), transparent); filter: blur(10px); z-index: -1; }
+.season-jornada .ilha.acesa .ilha-status { color: var(--destaque); font-weight: 700; }
+.season-jornada .ilha.acesa .ilha-img.redonda img { border-color: var(--destaque); }
+@media (max-width: 560px) {
+  .season-grupo-cab h2 { font-size: 1.375rem; }
+  .season-grupo-cab .fraco { margin-left: 52px; flex-basis: 100%; }
+  /* Meta embaixo do título, alinhada com ele: ao lado, ela roubava a largura e o título
+     quebrava em 5 linhas a 320px. A capa ocupa as duas linhas, centrada. */
+  .season-jornada-cab { display: grid; grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas: 'capa txt' 'capa meta'; column-gap: 12px; row-gap: 8px; padding: 12px; }
+  .season-jornada-capa { grid-area: capa; align-self: center; width: 56px; height: 56px; border-radius: 12px; }
+  .season-jornada-txt { grid-area: txt; }
+  .season-jornada-txt h3 { font-size: 1.0625rem; }
+  .season-jornada-meta { grid-area: meta; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-left: 0; font-size: .8125rem; text-align: left; }
+}

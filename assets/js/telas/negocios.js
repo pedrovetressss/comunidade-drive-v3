@@ -1,14 +1,22 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, $$, cssDaTela } from '../ui.js?v=202612140948';
-import * as D from '../dados.js?v=202612140948';
-import * as F from './forbia.js?v=202612140948';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612140948';
+import { esc, ic, img, v640, $$, cssDaTela } from '../ui.js?v=202612141006';
+import * as D from '../dados.js?v=202612141006';
+import * as F from './forbia.js?v=202612141006';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141006';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
-  // Projetos, Aprenda em 1 min e biblioteca moram aqui, organizados como seções (pedido do Pedro, 14/12)
-  // as seções são complemento: se um JSON delas falhar, a lista de modelos abre mesmo assim, sem aquela seção
-  const [r, pro, apr, bib] = await Promise.all([D.negocios(), D.projetos().catch(() => null), D.aprenda().catch(() => null), D.biblioteca().catch(() => null)]);
+  // Projetos, Aprenda em 1 min, biblioteca e os cards das jornadas moram aqui, organizados como
+  // seções (pedido do Pedro, 14/12). As seções são complemento: se um JSON delas falhar, a lista
+  // de modelos abre mesmo assim, sem aquela seção
+  const [r, pro, apr, bib, jor] = await Promise.all([D.negocios(), D.projetos().catch(() => null), D.aprenda().catch(() => null), D.biblioteca().catch(() => null), D.jornadas().catch(() => null)]);
+  // Os cards das jornadas, nos mesmos grupos e na mesma ordem do mapa da Season
+  const destaque = jor && jornadaDestaque(jor.jornadas);
+  const jornadas = jor ? `<section class="secao jornadas-negocios"><h2>Jornadas</h2>
+      <p class="mudo">As jornadas completas, na mesma ordem do mapa da Season. Toque numa para ver as ilhas e as missões dela.</p>
+      ${jornadasAgrupadas(jor.jornadas).map((g) => `<h3 class="grupo-jornadas">${esc(g.nome)}</h3>
+        <div class="grade">${g.jornadas.map((x) => cardJornada(x, x === destaque ? (x.id === 'claude-do-zero' ? 'Primeiro passo' : 'Sua jornada') : '', 4)).join('')}</div>`).join('')}
+    </section>` : '';
   const secoes = [
     pro && { href: '#/projetos', icone: 'package', titulo: pro.titulo, linha: pro.linha, meta: `${pro.itens.length} projetos prontos` },
     apr && { href: '#/1-minuto', icone: 'timer', titulo: apr.titulo, linha: apr.frase, meta: `${apr.cards.length} cards rápidos` },
@@ -24,6 +32,7 @@ export async function lista() {
         `<button type="button" class="filtro" data-filtro="${f.id}" aria-pressed="${k === 0}" ${contar(f.id) ? '' : 'disabled'}>${esc(f.nome)} <span class="fraco">${contar(f.id)}</span></button>`).join('')}</div>
       <div class="grade">${modelos.map((m) => `<div data-tipos="${m.tipos.join(' ')}">${F.card({
         href: `#/negocios/${m.id}`, capa: m.capa, capa640: v640(m.capa), titulo: m.nome, linha: m.linha, pe: 'Ver', salvar: { tipo: 'negocio', ref: m.id } })}</div>`).join('')}</div>
+      ${jornadas}
       ${secoes.length ? `<section class="secao secoes-negocios"><h2>Para pôr em prática</h2>
         <div class="grade">${secoes.map((s) => `<a class="card pad secao-negocio" href="${s.href}">
           <span class="secao-negocio-ic">${ic(s.icone, 'g')}</span>

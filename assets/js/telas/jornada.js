@@ -1,10 +1,10 @@
-// Jornada: a lista, a página da jornada (com as ilhas) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
+// Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612140948';
-import * as C from '../conta.js?v=202612140948';
-import * as D from '../dados.js?v=202612140948';
-import * as F from './forbia.js?v=202612140948';
-import { cssDaTela } from '../ui.js?v=202612140948';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612141006';
+import * as C from '../conta.js?v=202612141006';
+import * as D from '../dados.js?v=202612141006';
+import * as F from './forbia.js?v=202612141006';
+import { cssDaTela } from '../ui.js?v=202612141006';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -47,47 +47,80 @@ async function linhaCertificado(j) {
   return `<p class="linha-cert">${selo('Com certificado', 'selo-linha')}<span><b>Certificado:</b> ${k === ms.length ? 'pronto para emitir.' : `sai quando você concluir as ilhas 1 a 6 (${k} de ${ms.length} missões).`} <a href="#/certificado/engenharia">Ver o certificado</a></span></p>`;
 }
 
-// ---------- Lista ----------
-export async function lista() {
-  const { jornadas: js } = await D.jornadas();
+// ---------- Season: o mapa com todas as ilhas ----------
+// A ordem dos grupos é só apresentação, no mapa da Season e nos cards em Negócios (pedido do
+// Pedro, 14/12): não é regra de progressão. Desbloqueio, XP, baú, certificado e a ordem interna
+// das ilhas de cada jornada seguem exatamente como sempre.
+export const GRUPOS_DA_SEASON = [
+  { nome: 'Base', jornadas: ['claude-do-zero'] },
+  { nome: 'Primeiras entregas', jornadas: ['pagina-de-vendas', 'carrosseis', 'atendimento-whatsapp'] },
+  { nome: 'Negócio', jornadas: ['venda-sites-locais', 'anuncios-com-ia', 'grupo-de-ofertas', 'video-e-motion'] },
+  { nome: 'Sistemas', jornadas: ['jarvis', 'openbot', 'crie-seu-app', 'crie-seu-jogo'] },
+  { nome: 'Topo', jornadas: ['engenharia-de-ia'] },
+];
+// As jornadas nos grupos da Season; jornada nova que ainda não entrou num grupo aparece no fim,
+// em vez de sumir da tela
+export function jornadasAgrupadas(js) {
+  const porId = new Map(js.map((j) => [j.id, j]));
+  const grupos = GRUPOS_DA_SEASON
+    .map((g) => ({ nome: g.nome, jornadas: g.jornadas.map((id) => porId.get(id)).filter(Boolean) }))
+    .filter((g) => g.jornadas.length);
+  const agrupadas = new Set(GRUPOS_DA_SEASON.flatMap((g) => g.jornadas));
+  const resto = js.filter((j) => !agrupadas.has(j.id));
+  if (resto.length) grupos.push({ nome: 'Mais jornadas', jornadas: resto });
+  return grupos;
+}
+// A jornada da pessoa (quiz ou Do zero), para o card dela ganhar o rótulo em Negócios.
+// "Sua jornada": a do quiz, enquanto está em andamento; quem nunca usou IA começa pelo Do zero.
+// O JARVIS não entra: ele já é o primeiro card do Início.
+export function jornadaDestaque(js) {
   const meu = C.E.perfil?.trilha_recomendada && C.E.perfil.trilha_recomendada !== 'jarvis' ? C.E.perfil.trilha_recomendada : null;
-  const zero = js.find((x) => x.id === 'claude-do-zero');
-  const eng = js.find((x) => x.curso);
-  // Ajustes 3 (Parte 2): se a pessoa já está na jornada do quiz (começou ou o quiz a mandou para a 1ª missão dela), ela é o destaque
   const minha = meu && js.find((x) => x.id === meu);
   const naMinha = minha && feitasDe(minha) < totalDe(minha)
     && (feitasDe(minha) > 0 || String(C.E.perfil?.quiz_v3?.primeiro_passo?.href || '').startsWith(`#/jornada/${meu}/`));
-  // "Sua jornada": a do quiz, enquanto está em andamento; quem nunca usou IA começa pelo Do zero. O JARVIS não entra
-  // aqui: ele já é o primeiro card do Início
-  const destaque = vemDoZero(js) || (naMinha ? minha : null);
-  const feitas = destaque ? feitasDe(destaque) : 0;
-  const total = destaque ? totalDe(destaque) : 0;
-  const outras = js.filter((x) => x !== destaque && !x.curso && x.id !== 'jarvis' && x.id !== 'claude-do-zero');
-  const cardJornada = (x) => F.card({ href: `#/jornada/${x.id}`, capa: x.capa, capa640: v640(x.capa), titulo: x.titulo, linha: x.subtitulo,
+  return vemDoZero(js) || (naMinha ? minha : null);
+}
+// O card de uma jornada (mora em Negócios; na Season quem aparece é o mapa de ilhas).
+// nivelTitulo: em Negócios o card fica sob o grupo (h3), então o título dele é h4.
+export function cardJornada(x, rotuloDestaque = '', nivelTitulo = 3) {
+  const etiquetas = [rotuloDestaque ? `<span class="etiqueta">${esc(rotuloDestaque)}</span>` : '',
+    x.curso ? '<span class="selo-premium pequeno">Com certificado</span>' : ''].filter(Boolean).join('');
+  return F.card({ href: `#/jornada/${x.id}`, capa: x.capa, capa640: v640(x.capa), titulo: x.titulo, linha: x.subtitulo, nivelTitulo,
+    extra: etiquetas ? `<span class="card-etiquetas">${etiquetas}</span>` : '',
     meta: [F.metaItem('list-checks', `${totalDe(x)} missões`)],
     pe: feitasDe(x) ? `${feitasDe(x)} de ${totalDe(x)} feitas` : 'Ver a jornada', feito: feitasDe(x) === totalDe(x), salvar: { tipo: 'jornada', ref: x.id } });
-  // O Do zero aparece como atalho para quem nunca usou IA (sem empurrar quem já usa)
-  const faixaZero = zero && destaque !== zero && feitasDe(zero) < totalDe(zero) ? `<a class="card faixa-zero" href="#/jornada/claude-do-zero">${ic('footprints', 'g')}
-      <span><b>Nunca usou IA? Comece pelo ${esc(zero.titulo)}</b><small>${totalDe(zero)} missões.</small></span>${ic('chevron-right')}</a>` : '';
-  const fe = eng && feitasDe(eng);
-  const temporada = await (await import('./temporada.js?v=202612140948')).blocoTemporada();
+}
+
+// O cabeçalho de cada jornada no mapa da Season: identifica de quem são as ilhas logo abaixo
+// e leva à página da jornada, o mesmo destino do card de antes. Sem selo de certificado aqui:
+// no Topo quem diz isso é a linha do certificado, com a moeda, logo abaixo das ilhas.
+function cabecalhoDaJornada(j) {
+  return `<a class="season-jornada-cab" href="#/jornada/${j.id}">
+    <span class="season-jornada-capa">${img(j.capa, v640(j.capa), '')}</span>
+    <span class="season-jornada-txt"><h3>${esc(j.titulo)}</h3><small>${esc(j.subtitulo)}</small></span>
+    <span class="season-jornada-meta"><span>${feitasDe(j)} de ${totalDe(j)} missões</span>${ic('chevron-right')}</span></a>`;
+}
+
+export async function lista() {
+  const { jornadas: js } = await D.jornadas();
+  const eng = js.find((x) => x.curso);
+  const temporada = await (await import('./temporada.js?v=202612141006')).blocoTemporada();
+  // Se niveis.json falhar, some só a linha do certificado: o mapa abre do mesmo jeito
+  const certificado = eng ? await linhaCertificado(eng).catch(() => '') : '';
+  const grupos = jornadasAgrupadas(js);
+  // No mapa completo o pino "Você está aqui" é só da jornada em andamento/destaque;
+  // nas outras a primeira ilha aberta fica acesa, sem pino nem etiqueta
+  const destaque = jornadaDestaque(js);
   return {
-    titulo: 'Jornada',
-    html: `<header class="cab"><h1>Jornada</h1><p>Cada missão termina com o resultado pronto.</p></header>
+    titulo: 'Season',
+    html: `<header class="cab"><h1>Season</h1><p>Todas as ilhas de todas as jornadas, num caminho só. Cada missão termina com o resultado pronto.</p></header>
     ${temporada}
-    ${destaque ? `<section class="secao"><div class="salvavel"><div class="card largo">
-      <div class="midia">${img(destaque.capa, v640(destaque.capa), destaque.titulo, { eager: true })}</div>
-      <div class="largo-corpo"><span class="rotulo">${destaque.id === 'claude-do-zero' ? 'Primeiro passo' : 'Sua jornada'}</span>
-        <h2>${esc(destaque.titulo)}</h2><p class="mudo">${esc(destaque.subtitulo)}</p>
-        <p class="fraco">${feitas} de ${total} missões</p>${F.barra(feitas, total)}
-        <div class="acoes"><a class="btn acao" href="#/jornada/${destaque.id}">${feitas ? 'Continuar' : 'Começar'}${ic('arrow-right')}</a>${F.estrelas('estrelas-largo')}</div></div></div>
-        ${F.botaoSalvar({ tipo: 'jornada', ref: destaque.id, titulo: destaque.titulo, href: `#/jornada/${destaque.id}` })}</div>${faixaZero}</section>` : faixaZero ? `<section class="secao">${faixaZero}</section>` : ''}
-    <section class="secao"><h2>${destaque ? 'As outras jornadas' : 'Escolha o seu objetivo'}</h2>
-      <div class="grade">${outras.map(cardJornada).join('')}</div></section>
-    ${eng ? `<section class="secao">${F.salvavel(`<a class="card largo" href="#/jornada/${eng.id}">
-      <div class="midia">${img(eng.capa, v640(eng.capa), eng.titulo)}</div>
-      <div class="largo-corpo com-carimbo">${selo('Com certificado', 'carimbo')}<h2>${esc(eng.titulo)}</h2><p class="mudo">${esc(eng.subtitulo)}</p>
-      <p class="fraco">${esc(eng.linha)} ${fe ? `· ${fe} de ${totalDe(eng)} feitas` : ''}</p><span class="item-pe">Ver a jornada ${ic('arrow-right', 'p')}${F.estrelas()}</span></div></a>`, { tipo: 'jornada', ref: eng.id, titulo: eng.titulo, href: `#/jornada/${eng.id}` })}</section>` : ''}`,
+    ${grupos.map((g, k) => `<section class="secao season-grupo" aria-label="${esc(g.nome)}">
+      <div class="season-grupo-cab"><span class="season-grupo-n" aria-hidden="true">${k + 1}</span><h2>${esc(g.nome)}</h2>
+        <span class="fraco">${g.jornadas.length} ${g.jornadas.length === 1 ? 'jornada' : 'jornadas'} · ${g.jornadas.reduce((a, j) => a + j.ilhas.length, 0)} ilhas</span></div>
+      ${g.jornadas.map((j) => `<div class="season-jornada" data-jornada="${esc(j.id)}">${cabecalhoDaJornada(j)}${desenhoIlhas(j, { comPino: j === destaque })}${j.curso ? certificado : ''}</div>`).join('')}
+    </section>`).join('')}`,
+    montar: (el) => ligarRevelacao(el),
   };
 }
 
@@ -109,28 +142,33 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612140948').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612141006').then((m) => m.mostrarBau(b.dataset.bau));
 });
-export function desenhoIlhas(j) {
+// comPino: na página da jornada (padrão) a ilha atual ganha o pino e a etiqueta "Você está
+// aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
+// primeira ilha aberta fica acesa (.acesa), sem pino nem etiqueta. Só apresentação: estado,
+// desbloqueio, link de cada ilha e a trilha acesa até a ilha atual não mudam.
+export function desenhoIlhas(j, { comPino = true } = {}) {
   const N = j.ilhas.length;
   if (!N) return '';
   const est = j.ilhas.map((i) => ({ ...i, feitas: i.missoes.filter((m) => C.feito('missao', m.id)).length, ab: C.ilhaAberta(i) }));
   let atual = est.findIndex((i) => i.ab && i.feitas < i.missoes.length);
   if (atual < 0) atual = Math.max(0, est.map((i) => i.ab).lastIndexOf(true));
   return mapaIlhas(est.map((i, k) => {
-    const e = k === atual ? 'atual' : i.feitas === i.missoes.length ? 'feita' : i.ab ? 'aberta' : 'trancada';
+    const e = k === atual && comPino ? 'atual' : i.feitas === i.missoes.length ? 'feita' : i.ab ? 'aberta' : 'trancada';
+    const classe = k === atual && !comPino && i.ab ? 'acesa' : '';
     // Ilha trancada: apagada, com cadeado e botão premium discreto (pedido do Pedro, 14/12)
     const status = e === 'feita' ? `${ic('check', 'p')}Conquistada`
       : e === 'trancada' ? '<span class="btn-premium-ilha">Pro</span><span class="sr">, trancada, conteúdo Pro</span>'
       : `${i.feitas} de ${i.missoes.length} missões`;
     const alvo = i.missoes.find((x) => !C.feito('missao', x.id)) || i.missoes[0];
     // A ilha usa a arte própria (Engenharia: a arte recortada de cada ilha); sem arte, a capa da jornada em círculo
-    return { e, status, titulo: i.titulo, href: hrefMissao(j, alvo), capa: i.capa, capaRedonda: i.capa ? null : j.capa };
+    return { e, classe, status, titulo: i.titulo, href: hrefMissao(j, alvo), capa: i.capa, capaRedonda: i.capa ? null : j.capa };
   }), atual, `As ilhas de ${j.titulo}`, 'Ilha', { rolavel: true });
 }
 
 // O mapa de ilhas (o mesmo da Jornada) para qualquer sequência: missões, etapas de um projeto, blocos de um negócio.
-// itens: { e: 'atual'|'feita'|'aberta'|'trancada', status (html), titulo, href, capa, capaRedonda }
+// itens: { e: 'atual'|'feita'|'aberta'|'trancada', classe (extra opcional, ex.: 'acesa'), status (html), titulo, href, capa, capaRedonda }
 // rolavel: dentro de uma jornada o mapa vira caminho vertical até o final, com as ilhas aparecendo
 // conforme a pessoa rola (ligarRevelacao). Só apresentação: estados, links e gamificação não mudam.
 export function mapaIlhas(itens, atual, rotulo, nomeDaIlha = 'Ilha', { rolavel = false } = {}) {
@@ -146,7 +184,7 @@ export function mapaIlhas(itens, atual, rotulo, nomeDaIlha = 'Ilha', { rolavel =
     const { e, status } = i;
     const [x, y] = LARGO[k], [mx, my] = ESTREITO[k];
     const arte = i.capa ? `<span class="ilha-img">${img(i.capa, v640(i.capa), '')}` : `<span class="ilha-img redonda">${img(i.capaRedonda, v640(i.capaRedonda), '')}`;
-    return `<li class="ilha ${e} ${k % 2 ? 'baixa' : 'alta'} ${k % 2 ? 'dir' : 'esq'}"${rolavel ? ' data-revelar' : ''} style="--x:${x / 10}%;--y:${(y / 540) * 100}%;--mx:${(mx / 360) * 100}%;--my:${(my / (N * 200)) * 100}%;--ordem:${k};--atraso:${(k * 0.7) % 3}s">
+    return `<li class="ilha ${e}${i.classe ? ` ${esc(i.classe)}` : ''} ${k % 2 ? 'baixa' : 'alta'} ${k % 2 ? 'dir' : 'esq'}"${rolavel ? ' data-revelar' : ''} style="--x:${x / 10}%;--y:${(y / 540) * 100}%;--mx:${(mx / 360) * 100}%;--my:${(my / (N * 200)) * 100}%;--ordem:${k};--atraso:${(k * 0.7) % 3}s">
       <a href="${i.href}" aria-label="${nomeDaIlha} ${k + 1}: ${esc(i.titulo)}. ${e === 'atual' ? 'Você está aqui. ' : ''}${status.replace(/<[^>]+>/g, '')}">
         ${arte}${e === 'atual' ? `<span class="voce-pino" aria-hidden="true">${inicial}</span>` : ''}${e === 'trancada' ? `<span class="ilha-cadeado">${ic('lock')}</span>` : ''}${e === 'feita' ? `<span class="ilha-ok" aria-hidden="true">${ic('check')}</span>` : ''}</span>
         <span class="ilha-txt">${e === 'atual' ? '<span class="etiqueta-voce">Você está aqui</span>' : `<small>${nomeDaIlha} ${k + 1}</small>`}
@@ -171,23 +209,27 @@ export function mapaIlhas(itens, atual, rotulo, nomeDaIlha = 'Ilha', { rolavel =
 // todo navegador — no Safari do iPhone nenhuma ilha aparecia. Com movimento
 // reduzido, todas aparecem de uma vez.
 export function ligarRevelacao(el) {
-  const caminho = el.querySelector('.caminho-rolavel');
-  if (!caminho) return;
-  const ilhas = [...caminho.querySelectorAll('[data-revelar]')];
+  // Na página da jornada é um caminho; na Season, um por jornada, todos no mesmo rolar:
+  // um único par de listeners scroll/resize cuida de todos os caminhos da tela
+  const caminhos = [...el.querySelectorAll('.caminho-rolavel')];
+  if (!caminhos.length) return;
+  const ilhas = caminhos.flatMap((c) => [...c.querySelectorAll('[data-revelar]')]);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     ilhas.forEach((i) => i.classList.add('visivel'));
     return;
   }
-  caminho.classList.add('preparada');
+  caminhos.forEach((c) => c.classList.add('preparada'));
   // quem navega por teclado nunca pousa o foco numa ilha ainda invisível
-  caminho.addEventListener('focusin', (e) => e.target.closest('[data-revelar]')?.classList.add('visivel'));
+  // (o listener fica no caminho, que sai do DOM junto com a tela; el é o main, que fica)
+  caminhos.forEach((c) => c.addEventListener('focusin', (e) => e.target.closest('[data-revelar]')?.classList.add('visivel')));
   let pendentes = ilhas.filter((i) => !i.classList.contains('visivel'));
+  const soltar = () => {
+    removeEventListener('scroll', agendar);
+    removeEventListener('resize', agendar);
+  };
   const revelarNaTela = () => {
-    if (!caminho.isConnected) { // saiu da jornada: solta os listeners em vez de vazar
-      removeEventListener('scroll', agendar);
-      removeEventListener('resize', agendar);
-      return;
-    }
+    // saiu da tela: o caminho sai do DOM (el é o main, que fica) — solta os listeners em vez de vazar
+    if (!caminhos[0].isConnected) { soltar(); return; }
     const limite = innerHeight * 0.92;
     pendentes = pendentes.filter((i) => {
       const arte = i.querySelector('.ilha-img') || i;
@@ -196,10 +238,7 @@ export function ligarRevelacao(el) {
       i.classList.add('visivel');
       return false;
     });
-    if (!pendentes.length) {
-      removeEventListener('scroll', agendar);
-      removeEventListener('resize', agendar);
-    }
+    if (!pendentes.length) soltar();
   };
   let agendado = false;
   const agendar = () => {
@@ -283,7 +322,7 @@ export async function pagina(id) {
   return {
     titulo: j.titulo,
     html: `<div class="pagina"><div class="pagina-corpo">
-      ${F.capa({ voltarHTML: F.voltar('#/jornada', 'Jornada'), titulo: j.titulo, objetivo: j.subtitulo,
+      ${F.capa({ voltarHTML: F.voltar('#/jornada', 'Season'), titulo: j.titulo, objetivo: j.subtitulo,
         meta: [j.curso ? `<span class="etiqueta">Com certificado</span>` : '', F.metaItem('list-checks', `${ms.length} missões`), feitas ? F.metaItem('circle-check', `${feitas} de ${ms.length} feitas`) : ''],
         acoes: acoesCapa })}
       ${desenhoIlhas(j)}${bauPendente(j)}
