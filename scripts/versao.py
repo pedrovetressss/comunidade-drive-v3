@@ -5,7 +5,7 @@ Uso:
   python3 scripts/versao.py              # versão nova = agora (São Paulo)
   python3 scripts/versao.py 202612142100 # versão escolhida
   python3 scripts/versao.py --conferir   # só confere, não escreve nada
-  python3 scripts/versao.py --so-versao  # só troca o ?v= (CSS não mudou)
+  python3 scripts/versao.py --so-versao  # só troca versão (CSS não mudou)
 
 O que ele faz, na ordem:
   1. Regenera cada assets/css/**/*.min.css a partir do .css ao lado
@@ -13,8 +13,10 @@ O que ele faz, na ordem:
   2. Troca TODAS as versões ?v=AAAAMMDDHHMM de index.html, app/index.html e
      assets/js pela versão nova, qualquer que seja o ano ou a idade de cada
      uma (tokens/v3 da landing incluídos: versão esquecida ali é CSS velho
-     no cache). Versão curta de mídia (?v=3) e páginas públicas antigas
-     (jornada/**) não são tocadas aqui.
+     no cache), e também a constante VERSAO de assets/js/app.js, que o
+     adiantar() usa para aquecer os módulos: constante velha aquece módulo
+     que nenhuma rota pede. Versão curta de mídia (?v=3) e páginas públicas
+     antigas (jornada/**) não são tocadas aqui.
 
 Minificação conservadora: tira comentários e espaços repetidos e os espaços
 ao redor de { } ; — nunca mexe dentro de texto entre aspas nem de url(),
@@ -51,12 +53,17 @@ def arquivos_versao():
 
 
 PADRAO_VERSAO = re.compile(r"\?v=(\d{12})\b")
+# A constante que o adiantar() de assets/js/app.js usa nos imports aquecidos:
+# ela tem que andar junto com os ?v=, senão o aquecimento baixa versão velha.
+PADRAO_CONSTANTE_VERSAO = re.compile(r"(const VERSAO = ')(\d{12})(')")
 
 
 def versoes_atuais() -> list[str]:
     versoes = set()
     for arquivo in arquivos_versao():
-        versoes.update(PADRAO_VERSAO.findall(arquivo.read_text(encoding="utf-8")))
+        texto = arquivo.read_text(encoding="utf-8")
+        versoes.update(PADRAO_VERSAO.findall(texto))
+        versoes.update(m.group(2) for m in PADRAO_CONSTANTE_VERSAO.finditer(texto))
     if not versoes:
         raise SystemExit("Nenhum ?v=AAAAMMDDHHMM encontrado em index.html, app/index.html e assets/js")
     return sorted(versoes)
@@ -85,9 +92,11 @@ def main() -> int:
     trocas = 0
     for arquivo in arquivos_versao():
         texto = arquivo.read_text(encoding="utf-8")
-        novo_texto, quantas = PADRAO_VERSAO.subn(f"?v={nova}", texto)
-        # Só conta o que muda de verdade: ?v= já na versão nova fica como está.
+        novo_texto = PADRAO_VERSAO.sub(f"?v={nova}", texto)
+        novo_texto = PADRAO_CONSTANTE_VERSAO.sub(rf"\g<1>{nova}\g<3>", novo_texto)
+        # Só conta o que muda de verdade: versão já na nova fica como está.
         mudaram = sum(1 for v in PADRAO_VERSAO.findall(texto) if v != nova)
+        mudaram += sum(1 for m in PADRAO_CONSTANTE_VERSAO.finditer(texto) if m.group(2) != nova)
         if mudaram:
             trocas += mudaram
             if not conferir:

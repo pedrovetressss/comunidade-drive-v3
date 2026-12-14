@@ -7,8 +7,9 @@ Sai com código 1 e nomeia o problema se algo estiver fora do lugar:
   - data/*.json válido;
   - sitemap.xml × páginas públicas no repo;
   - .gitignore cobrindo segredo (*.key, *.pem, .env, secrets.json, segredo, token);
-  - uma versão ?v=AAAAMMDDHHMM só na landing, no app e nos módulos
-    (divergência é CSS/JS velho servido do cache).
+  - uma versão ?v=AAAAMMDDHHMM só na landing, no app e nos módulos, com a
+    constante VERSAO de assets/js/app.js na mesma versão (divergência é
+    CSS/JS velho servido do cache, e constante velha aquece módulo errado).
 """
 import json
 import re
@@ -19,17 +20,23 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 FUNCAO = RAIZ / "supabase/functions/drive-on"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from versao import PADRAO_VERSAO, arquivos_versao  # noqa: E402
+from versao import PADRAO_CONSTANTE_VERSAO, PADRAO_VERSAO, arquivos_versao  # noqa: E402
 
 
 def conferir_versoes() -> list[str]:
     por_versao: dict[str, list[str]] = {}
     for arquivo in arquivos_versao():
-        for versao in PADRAO_VERSAO.findall(arquivo.read_text(encoding="utf-8")):
+        texto = arquivo.read_text(encoding="utf-8")
+        for versao in PADRAO_VERSAO.findall(texto):
             por_versao.setdefault(versao, []).append(str(arquivo.relative_to(RAIZ)))
+        # A constante VERSAO (assets/js/app.js) entra na mesma conferência:
+        # ela decide a versão dos módulos que o adiantar() aquece.
+        for constante in PADRAO_CONSTANTE_VERSAO.finditer(texto):
+            por_versao.setdefault(constante.group(2), []).append(
+                f"constante VERSAO de {arquivo.relative_to(RAIZ)}")
     if len(por_versao) <= 1:
         return []
-    detalhe = "; ".join(f"?v={v} em {sorted(set(a))}" for v, a in sorted(por_versao.items()))
+    detalhe = "; ".join(f"versão {v} em {sorted(set(a))}" for v, a in sorted(por_versao.items()))
     return [f"versões divergentes na landing/app/módulos: {detalhe} "
             f"(rode python3 scripts/versao.py --so-versao)"]
 

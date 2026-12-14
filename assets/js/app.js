@@ -10,7 +10,7 @@ const atualizarTopo = () => import('./topo.js?v=202612142100').then((m) => m.atu
 // Versão única do deploy: TODOS os módulos, CSS e JSONs usam este mesmo ?v=.
 // Quando ela muda, o navegador baixa tudo novo junto — sem mistura de versão velha
 // com versão nova, e o adiantar() abaixo aquece exatamente os módulos que as rotas pedem.
-const VERSAO = '202612142000';
+const VERSAO = '202612142100';
 aplicarTema();
 
 // ---------- Menu (ARQUITETURA 3.2): Início + 3 grupos. Ajustes 3 (1.4): entra "Salvos" e "Como funciona" vai para o fim ----------

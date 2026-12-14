@@ -125,7 +125,8 @@ assert.ok(sw.includes('registration.scope'), 'sw sem conferir o próprio endere�
 assert.ok(!/openWindow\(url\)/.test(sw) || sw.includes('startsWith'), 'clique aceita qualquer endereço');
 
 // ---- Publicação (revisão do PR #61): versão única, troca de todas as
-// versões ?v=AAAAMMDDHHMM sem fixar o ano e conferência que acusa divergência.
+// versões ?v=AAAAMMDDHHMM e da constante VERSAO sem fixar o ano, e
+// conferência que acusa divergência, inclusive só da constante.
 {
   const ler = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
   // Landing, app e módulos com uma versão só (tokens/v3 da landing incluídos).
@@ -179,6 +180,8 @@ assert.ok(!/openWindow\(url\)/.test(sw) || sw.includes('startsWith'), 'clique ac
       + '<img src="assets/midia/landing.webp?v=3">\n');
     writeFileSync(join(tmp, 'app/index.html'), '<script src="../assets/js/app.js?v=202712010000"></script>\n');
     writeFileSync(join(tmp, 'assets/js/x.js'), "import './y.js?v=202501010000';\n");
+    writeFileSync(join(tmp, 'assets/js/app.js'),
+      "const VERSAO = '202612142000';\nimport './y.js?v=202612142000';\n");
 
     const divergente = spawnSync('python3', ['scripts/conferir_publicacao.py'], { cwd: tmp, encoding: 'utf8' });
     assert.equal(divergente.status, 1, 'conferir_publicacao aceitou versões divergentes');
@@ -191,9 +194,18 @@ assert.ok(!/openWindow\(url\)/.test(sw) || sw.includes('startsWith'), 'clique ac
     assert.ok(indice.includes('landing.webp?v=3'), 'versão curta de mídia foi mexida');
     assert.ok(readFileSync(join(tmp, 'app/index.html'), 'utf8').includes('?v=202801020304'), 'versão de outro ano não trocou');
     assert.ok(readFileSync(join(tmp, 'assets/js/x.js'), 'utf8').includes('?v=202801020304'), 'versão antiga de módulo não trocou');
+    assert.ok(readFileSync(join(tmp, 'assets/js/app.js'), 'utf8').includes("const VERSAO = '202801020304'"),
+      'constante VERSAO não trocou junto com os ?v=');
 
     const certo = spawnSync('python3', ['scripts/conferir_publicacao.py'], { cwd: tmp, encoding: 'utf8' });
     assert.equal(certo.status, 0, `conferir_publicacao reprovou cópia certa:\n${certo.stdout}${certo.stderr}`);
+
+    // Só a constante divergente também reprova, nomeando a constante.
+    writeFileSync(join(tmp, 'assets/js/app.js'),
+      "const VERSAO = '202612142000';\nimport './y.js?v=202801020304';\n");
+    const soConstante = spawnSync('python3', ['scripts/conferir_publicacao.py'], { cwd: tmp, encoding: 'utf8' });
+    assert.equal(soConstante.status, 1, 'conferir_publicacao aceitou constante VERSAO divergente');
+    assert.match(soConstante.stdout, /constante VERSAO/, 'conferência não nomeou a constante divergente');
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
