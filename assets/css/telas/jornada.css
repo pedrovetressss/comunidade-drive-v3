@@ -73,7 +73,10 @@
 .faixa-zero:hover { border-color: var(--borda-forte); text-decoration: none; }
 /* Caminho rolável da jornada (pedido do Pedro, 14/12): as ilhas viram um caminho vertical
    até o final em qualquer largura, aparecendo conforme a pessoa rola. Só apresentação. */
-.jornada-ilhas.caminho-rolavel .ilhas-3d { aspect-ratio: auto; height: calc(var(--n) * 200px); max-width: 780px; margin-inline: auto; }
+.jornada-ilhas.caminho-rolavel .ilhas-3d { aspect-ratio: auto; height: calc(var(--n) * 200px); max-width: 780px; margin-inline: auto; margin-bottom: 0; }
+/* teto na imagem: abaixo de 560px ela é proporcional (44cqw) e passaria do espaçamento de 200px entre ilhas */
+.jornada-ilhas.caminho-rolavel .ilha-img:not(.redonda) { max-width: 190px; }
+.jornada-ilhas.caminho-rolavel .ilha-img.redonda { max-width: 168px; }
 .jornada-ilhas.caminho-rolavel .trilha.larga { display: none; }
 .jornada-ilhas.caminho-rolavel .trilha.estreita { display: block; }
 .jornada-ilhas.caminho-rolavel .ilha { left: var(--mx); top: var(--my); }
