@@ -4,7 +4,7 @@ import { json, sb, texto } from './base.ts';
 import { gerar } from './modelos.ts';
 import { devolverCota, logErroLP, registrar } from './logs.ts';
 import { baixarBytes, briefingTexto, comPrazo, contraste, mensagemParaPessoa, fotosDoBriefing, ICONES_CAR, lerBriefing, limpo, nomeNegocio, norm, paletaDoBriefing, paletaSegura, partesComFotos, semInvencao, tempoRestanteMs, type PaletaUsuario } from './briefing.ts';
-import { arteBanco, b64, buscarCandidatas, embedsEmLote, escolherFotosPorSentido, linkSemMarca } from './midia.ts';
+import { arteBanco, b64, buscarCandidatas, embedsEmLote, escolherFotosPorSentido, linkSemMarca, semFotoRepetida } from './midia.ts';
 
 // ---- Carrossel (parte 3.5): o método da fábrica de conteúdo (@s4yonnara): pauta → estratégia → escrita → design → aprovação ----
 // O Gemini escreve o texto e descreve a arte da capa; a capa usa foto pronta do banco. Se o banco não achar nada, vale a ilustração em SVG que o Gemini desenhou.
@@ -38,12 +38,16 @@ export async function fotosCarrossel(
   // geração, mesmo quando o caminho antigo assume depois do lote.
   let custoEmbeddingUsd = 0;
   let tokensEmbedding = 0;
-  // Caminho antigo, sem alteração: um arteBanco por espaço, em paralelo.
+  // Caminho antigo: um arteBanco por espaço, em paralelo — mas com o mesmo
+  // conjunto de usados entre capa e slides (item 27: antes cada espaço
+  // começava do zero e a mesma foto podia sair duas vezes).
   const antigo = async () => {
-    const [arte, ...fotos] = await Promise.all([
-      capaBusca === null ? null : arteBanco(capaBusca, prazoFinal),
-      ...slides.map(async (s) => (s.busca || s.titulo ? await arteBanco(String(s.busca || s.titulo), prazoFinal) : null)),
+    const usadosAntigo = new Set<number>();
+    const [arteBruta, ...fotosBrutas] = await Promise.all([
+      capaBusca === null ? null : arteBanco(capaBusca, prazoFinal, usadosAntigo),
+      ...slides.map(async (s) => (s.busca || s.titulo ? await arteBanco(String(s.busca || s.titulo), prazoFinal, usadosAntigo) : null)),
     ]);
+    const [arte, ...fotos] = semFotoRepetida([arteBruta, ...fotosBrutas]);
     return { arte, fotos, fotosPor: 'relevancia' as const, custoEmbeddingUsd, tokensEmbedding };
   };
   const espacos: { busca: string; texto: string; capa: boolean; slide: number }[] = [];
@@ -92,7 +96,7 @@ export async function fotosCarrossel(
   }));
   let arte: { b64: string; tipo: string; fonte: string } | null = null;
   const fotos: ({ b64: string; tipo: string; fonte: string } | null)[] = slides.map(() => null);
-  baixadas.forEach((f, k) => {
+  semFotoRepetida(baixadas).forEach((f, k) => {
     const e = espacos[k];
     if (e.capa) arte = f; else fotos[e.slide] = f;
   });
@@ -209,15 +213,64 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
 // em prazoFinal e a finalização (devolver a cota, gravar a falha ou o
 // rascunho pronto) corre na reserva prazoFinalizacao — sem ela, um estouro
 // do orçamento cortava a devolução e a gravação de falha no meio.
+// Item 25: repetir a chamada não gera de novo nem consome cota outra vez.
+// Antes de qualquer cota, a linha do rascunho é conferida (dono e estado) e
+// reservada com uma marca única na coluna erro: a reserva é uma escrita
+// condicional (só entra se ainda estiver 'gerando' sem marca), então duas
+// chamadas ao mesmo tempo reservam uma só. Toda escrita final também é
+// condicional (id + dono + estado + marca) e conferida pelo retorno: se o
+// rascunho pronto não gravar, a cota volta e a resposta não diz ok.
 export async function carrosselManha(uid: string, id: number, prazoFinal?: number, prazoFinalizacao?: number) {
   const prazoFim = prazoFinalizacao ?? prazoFinal;
-  const { data: m } = await comPrazo(sb.from('carrossel_manha_v3').select('briefing, ativo').eq('user_id', uid).single(),
-    Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'rascunho da manhã').catch(() => ({ data: null }));
+  const lerRascunho = () => comPrazo(sb.from('carrossel_rascunho_v3').select('id, user_id, status, erro').eq('id', id).maybeSingle(),
+    Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'rascunho da manhã')
+    .catch((e: unknown) => ({ data: null, error: e }));
+  const { data: linha, error: erroLeitura } = await lerRascunho();
+  if (erroLeitura) {
+    logErroLP('carrossel_manha', { rascunho_id: id, erro: String((erroLeitura as { message?: string })?.message || erroLeitura).slice(0, 200) });
+    return json(200, { ok: false, erro: 'rascunho não conferido' });
+  }
+  // Dono conferido: rascunho de outra pessoa (ou inexistente) não gera,
+  // não consome cota e não é tocado.
+  if (!linha || linha.user_id !== uid) return json(200, { ok: false, erro: 'rascunho não encontrado' });
+  // Estado conferido: o que já saiu de 'gerando' não repete. Pronto ou
+  // decidido responde ok sem cobrar; falhado responde a falha gravada.
+  if (linha.status !== 'gerando') {
+    return linha.status === 'falhou'
+      ? json(200, { ok: false, erro: String(linha.erro || 'já tentou hoje') })
+      : json(200, { ok: true, ja_pronto: true });
+  }
+  if (linha.erro) return json(200, { ok: false, erro: 'já está gerando' });
+  // Reserva atômica: só uma chamada marca a linha; a outra enxerga zero
+  // linhas alteradas e para antes da cota.
+  const marca = `processando:${crypto.randomUUID()}`;
+  const reserva = await comPrazo(sb.from('carrossel_rascunho_v3').update({ erro: marca })
+    .eq('id', id).eq('user_id', uid).eq('status', 'gerando').is('erro', null).select('id'),
+    Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'reservar rascunho')
+    .catch((e: unknown) => ({ data: null, error: e }));
+  if (reserva.error || !reserva.data?.length) {
+    if (reserva.error) logErroLP('carrossel_manha', { rascunho_id: id, erro: String((reserva.error as { message?: string })?.message || reserva.error).slice(0, 200) });
+    return json(200, { ok: false, erro: reserva.error ? 'rascunho não conferido' : 'já está gerando' });
+  }
+  // Escrita final conferida: só grava na linha reservada por esta chamada
+  // e devolve se gravou de verdade (erro ou zero linhas = não gravou).
+  const gravar = async (obj: Record<string, unknown>) => {
+    const r = await comPrazo(sb.from('carrossel_rascunho_v3').update(obj)
+      .eq('id', id).eq('user_id', uid).eq('status', 'gerando').eq('erro', marca).select('id'),
+      Math.max(1, tempoRestanteMs(5000, prazoFim)), 'gravar rascunho')
+      .catch((e: unknown) => ({ data: null, error: e }));
+    if (r.error || !r.data?.length) {
+      logErroLP('carrossel_manha', { rascunho_id: id, erro: String((r.error as { message?: string })?.message || 'escrita sem linha alterada').slice(0, 200) });
+      return false;
+    }
+    return true;
+  };
   const falha = async (erro: string) => {
-    await comPrazo(sb.from('carrossel_rascunho_v3').update({ status: 'falhou', erro: erro.slice(0, 200) }).eq('id', id),
-      Math.max(1, tempoRestanteMs(5000, prazoFim)), 'gravar falha do rascunho').catch(() => null);
+    await gravar({ status: 'falhou', erro: erro.slice(0, 200) });
     return json(200, { ok: false, erro });
   };
+  const { data: m } = await comPrazo(sb.from('carrossel_manha_v3').select('briefing, ativo').eq('user_id', uid).single(),
+    Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'rascunho da manhã').catch(() => ({ data: null }));
   if (!m?.ativo) return falha('desligado');
   // Revisão do PR #57 (achado 3): timeout ou erro ao consumir a cota não é
   // "limite do dia" e não devolve no escuro (achado 1): sem certeza de que
@@ -240,8 +293,12 @@ export async function carrosselManha(uid: string, id: number, prazoFinal?: numbe
     const r = await carrossel(uid, m.briefing as Record<string, unknown>, 0, false, prazoFinal);
     // Item 24: devolução conferida e registrada em log se falhar.
     if (!r) { await devolverCota(uid, 'geracao_carrossel', prazoFim); return falha('IA cheia'); }
-    await comPrazo(sb.from('carrossel_rascunho_v3').update({ status: 'rascunho', resultado: r }).eq('id', id),
-      Math.max(1, tempoRestanteMs(5000, prazoFim)), 'gravar rascunho');
+    // Item 25: rascunho que não grava não vira ok com o trabalho perdido —
+    // a cota volta e a falha fica gravada para o dia seguinte não repetir.
+    if (!await gravar({ status: 'rascunho', resultado: r, erro: null })) {
+      await devolverCota(uid, 'geracao_carrossel', prazoFim);
+      return falha('não deu para guardar o rascunho');
+    }
     return json(200, { ok: true });
   } catch (e) {
     await devolverCota(uid, 'geracao_carrossel', prazoFim);

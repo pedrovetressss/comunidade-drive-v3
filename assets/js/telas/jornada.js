@@ -1,10 +1,10 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612141830';
-import * as C from '../conta.js?v=202612141830';
-import * as D from '../dados.js?v=202612141830';
-import * as F from './forbia.js?v=202612141830';
-import { cssDaTela } from '../ui.js?v=202612141830';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612141915';
+import * as C from '../conta.js?v=202612141915';
+import * as D from '../dados.js?v=202612141915';
+import * as F from './forbia.js?v=202612141915';
+import { cssDaTela } from '../ui.js?v=202612141915';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -115,7 +115,7 @@ function cabecalhoDaJornada(j) {
 export async function lista() {
   const { jornadas: js } = await D.jornadas();
   const eng = js.find((x) => x.curso);
-  const temporada = await (await import('./temporada.js?v=202612141830')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612141915')).blocoTemporada();
   // Se niveis.json falhar, some só a linha do certificado: o mapa abre do mesmo jeito
   const certificado = eng ? await linhaCertificado(eng).catch((erro) => { console.warn('Não deu para montar a linha do certificado.', erro); return ''; }) : '';
   const grupos = jornadasAgrupadas(js);
@@ -152,7 +152,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612141830').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612141915').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha o pino e a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
@@ -270,12 +270,28 @@ export function ligarRevelacao(el, sinal) {
 
 // Etapas de projeto e de negócio: o que a pessoa concluiu fica neste aparelho. Não conta missão, sequência nem medalha
 // (a gamificação da Jornada segue igual); serve para acender a ilha feita e pôr o "Você está aqui" na próxima.
-const CHAVE_ETAPAS = 'drive-etapas';
-const lerEtapas = () => { try { return JSON.parse(localStorage.getItem(CHAVE_ETAPAS) || '{}'); } catch { return {}; } };
+// Item 21: o progresso mora na chave da conta (lembrar/lembrado levam o id),
+// para outra conta no mesmo aparelho não herdar etapa que não fez. A chave
+// antiga, sem dono, migra uma vez para a primeira conta que abrir depois da
+// atualização — assim ninguém perde o progresso legítimo — e sai do aparelho.
+const CHAVE_ETAPAS_LEGADA = 'drive-etapas';
+function lerEtapas() {
+  const daConta = C.lembrado('etapas');
+  if (daConta && typeof daConta === 'object') return daConta;
+  try {
+    const legado = JSON.parse(localStorage.getItem(CHAVE_ETAPAS_LEGADA) || 'null');
+    if (legado && typeof legado === 'object' && C.E.usuario?.id) {
+      C.lembrar('etapas', legado);
+      localStorage.removeItem(CHAVE_ETAPAS_LEGADA);
+      return legado;
+    }
+  } catch { /* sem armazenamento: só não acende */ }
+  return {};
+}
 export const etapaFeita = (grupo, n) => Boolean(lerEtapas()[grupo]?.includes(String(n)));
 export function marcarEtapa(grupo, n) {
   const t = lerEtapas(); const l = new Set(t[grupo] || []); l.add(String(n)); t[grupo] = [...l];
-  try { localStorage.setItem(CHAVE_ETAPAS, JSON.stringify(t)); } catch { /* sem armazenamento, só não acende */ }
+  C.lembrar('etapas', t);
 }
 // O mapa de uma sequência de etapas: cada etapa é uma ilha; a primeira não feita é "Você está aqui"
 export function mapaEtapas(grupo, etapas, rotulo, nomeDaIlha = 'Etapa') {

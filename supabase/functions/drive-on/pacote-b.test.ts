@@ -30,14 +30,18 @@ function elo(tabela: string, inseriu = false, objUpdate?: Record<string, unknown
             ? { data: [], error: null }
             : tabela === 'carrossel_manha_v3'
               ? { data: { briefing: { negocio: 'Padaria Pão Dourado', briefing: 'Padaria em Goiânia que vende pão francês e bolo caseiro para famílias do bairro.', tom: 'Direto e simples' }, ativo: true }, error: null }
+              // Item 25 (Pacote D): a linha do rascunho existe, é da dona e
+              // está 'gerando'; escrita condicional devolve a linha alterada.
+              : tabela === 'carrossel_rascunho_v3'
+                ? { data: objUpdate ? [{ id: 7 }] : { id: 7, user_id: 'uid-teste', status: 'gerando', erro: null }, error: null }
               : tabela === 'ia_progresso_v3' && etapaAtualProgresso
                 ? { data: { etapa: etapaAtualProgresso }, error: null }
                 : { data: null, error: null };
-  const p = objUpdate && tabela === 'carrossel_rascunho_v3' && atrasarUpdateRascunhoMs > 0
+  const p = objUpdate && tabela === 'carrossel_rascunho_v3' && objUpdate.status && atrasarUpdateRascunhoMs > 0
     ? new Promise((ok) => setTimeout(() => { updatesConcluidos.push({ tabela, obj: objUpdate }); ok(resultado); }, atrasarUpdateRascunhoMs))
     : Promise.resolve(resultado);
   const o: Record<string, unknown> = {};
-  for (const m of ['select', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'order', 'limit', 'single', 'maybeSingle', 'delete']) {
+  for (const m of ['select', 'eq', 'neq', 'is', 'lt', 'lte', 'gt', 'gte', 'order', 'limit', 'single', 'maybeSingle', 'delete']) {
     o[m] = () => elo(tabela, inseriu, objUpdate);
   }
   o.insert = (obj: unknown) => { inserts.push({ tabela, obj: obj as Record<string, unknown> }); return elo(tabela, true); };
@@ -393,7 +397,7 @@ describe('revisão PR #57: cota, cron, corpo, chat e progresso', () => {
       expect(String(corpo.erro)).toContain('cota');
       expect(rpcChamadas.filter((c) => c.args.p_delta === -1)).toHaveLength(0);
       expect(linhas.some((l) => String(l).includes('cota_conferencia_timeout'))).toBe(true);
-      const falha = updates.find((u) => u.tabela === 'carrossel_rascunho_v3');
+      const falha = updates.find((u) => u.tabela === 'carrossel_rascunho_v3' && u.obj.status === 'falhou');
       expect(falha?.obj.status).toBe('falhou');
       expect(falha?.obj.erro).not.toBe('limite do dia');
     } finally {

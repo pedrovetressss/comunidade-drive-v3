@@ -1,11 +1,11 @@
 // Planos (ARQUITETURA 3.12): Free e Pro, as 3 opções da Cakto, comparativo, garantia e perguntas.
 // O checkout é a Cakto; o WhatsApp é só suporte. #/bem-vindo-pro é o redirecionamento da Cakto.
-import { MARCA } from '../marca.js?v=202612141830';
-import { esc, ic, img, toast } from '../ui.js?v=202612141830';
-import * as C from '../conta.js?v=202612141830';
-import * as D from '../dados.js?v=202612141830';
-import { render, marcarTopoSujo } from '../app.js?v=202612141830';
-import { evento, enviar } from '../uso.js?v=202612141830';
+import { MARCA } from '../marca.js?v=202612141915';
+import { esc, ic, img, toast } from '../ui.js?v=202612141915';
+import * as C from '../conta.js?v=202612141915';
+import * as D from '../dados.js?v=202612141915';
+import { render, marcarTopoSujo } from '../app.js?v=202612141915';
+import { evento, enviar } from '../uso.js?v=202612141915';
 
 // Pacote com todos os prompts (Pro): montado no navegador, a partir dos mesmos dados das telas
 export async function baixarPacote() {
@@ -66,6 +66,10 @@ export async function planos() {
 }
 
 let espera = null;
+// Item 32: confirmar o pagamento tem prazo. Antes a tela consultava o
+// servidor a cada 5 s para sempre; agora, vencido o prazo, ela para de
+// consultar e mostra a saída (suporte no WhatsApp e conferir de novo).
+const PRAZO_CONFIRMAR_MS = 10 * 60 * 1000;
 export async function bemVindoPro() {
   const p = await D.planos();
   const b = p.bem_vindo_pro;
@@ -85,13 +89,25 @@ export async function bemVindoPro() {
     html: `<section class="card largo"><div class="midia">${img(b.capa.src, b.capa.src_640, '', { eager: true })}</div>
       <div class="largo-corpo"><h1>Quase lá</h1><p class="mudo" id="bv-texto"><span class="giro" style="display:inline-block;vertical-align:middle;margin-right:8px"></span>${esc(b.esperando)}</p>
       <p class="fraco" id="bv-demora" hidden>${esc(b.nao_chegou)} <a href="${esc(p.suporte.whatsapp)}" target="_blank" rel="noopener">Suporte no WhatsApp</a></p>
-      <div class="acoes"><a class="btn fantasma" href="#/inicio">Voltar ao início</a></div></div></section>`,
-    montar: () => {
+      <div class="acoes"><button class="btn" type="button" data-conferir-de-novo hidden>Conferir de novo</button><a class="btn fantasma" href="#/inicio">Voltar ao início</a></div></div></section>`,
+    montar: (el, sinal) => {
+      const parar = () => { if (espera) { clearInterval(espera); espera = null; } };
+      sinal?.addEventListener('abort', parar, { once: true }); // sair da tela limpa o relógio
+      el.addEventListener('click', (e) => { if (e.target.closest('[data-conferir-de-novo]')) render(); }, { signal: sinal });
+      let conferindo = false;
       espera = setInterval(async () => {
-        if (location.hash !== '#/bem-vindo-pro') { clearInterval(espera); espera = null; return; }
-        try { await C.recarregar(); } catch { /* tenta de novo no próximo ciclo */ }
-        if (C.pro()) { clearInterval(espera); espera = null; marcarTopoSujo(); render(); return; }
-        if (Date.now() - inicio > 10 * 60 * 1000) { const d = document.getElementById('bv-demora'); if (d) d.hidden = false; }
+        if (location.hash !== '#/bem-vindo-pro') { parar(); return; }
+        if (Date.now() - inicio > PRAZO_CONFIRMAR_MS) {
+          parar();
+          const d = document.getElementById('bv-demora'); if (d) d.hidden = false;
+          const bt = el.querySelector('[data-conferir-de-novo]'); if (bt) bt.hidden = false;
+          const texto = document.getElementById('bv-texto'); if (texto) texto.querySelector('.giro')?.remove();
+          return;
+        }
+        if (conferindo) return; // consulta lenta não empilha outra por cima
+        conferindo = true;
+        try { await C.recarregar(); } catch { /* tenta de novo no próximo ciclo */ } finally { conferindo = false; }
+        if (C.pro()) { parar(); marcarTopoSujo(); render(); }
       }, 5000);
     },
   };
