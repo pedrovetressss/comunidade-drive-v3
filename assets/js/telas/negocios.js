@@ -1,17 +1,17 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612141500';
-import * as D from '../dados.js?v=202612141500';
-import * as F from './forbia.js?v=202612141500';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141500';
-import { abasNegocios } from './abas-negocios.js?v=202612141500';
-import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612141500';
-import { textoModelo } from '../busca.js?v=202612141500';
+import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612141610';
+import * as D from '../dados.js?v=202612141610';
+import * as F from './forbia.js?v=202612141610';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141610';
+import { abasNegocios } from './abas-negocios.js?v=202612141610';
+import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612141610';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
   // Primeira aba da área Negócios: só Negócios com IA — explicação e os modelos organizados
-  // como na Biblioteca: busca, filtros por tipo, grade paginada (10) e o mesmo card, com o
-  // tipo no lugar da categoria. Jornadas, projetos, Aprenda em 1 min e biblioteca moram nas abas próprias.
+  // igual às categorias da Biblioteca: lista de escolha "Categoria", grade paginada (10) e o
+  // mesmo card, com o tipo no lugar da categoria. Sem barra de busca aqui (pedido do Pedro);
+  // a busca continua na Biblioteca. Jornadas, projetos, Aprenda em 1 min e biblioteca nas abas próprias.
   const r = await D.negocios();
   const nomeTipo = Object.fromEntries(r.filtros.map((f) => [f.id, f.nome]));
   const tipos = r.filtros.filter((f) => f.id !== 'todos');
@@ -20,7 +20,7 @@ export async function lista() {
   const modelos = [...r.modelos].sort((a, b) => a.ordem - b.ordem);
   const cards = modelos.map((m) => ({
     grupo: m.tipos.map((t) => nomeTipo[t]).join('|'),
-    texto: textoModelo(m, nomeTipo),
+    texto: '',
     html: `<div data-grupo="${esc(m.tipos.map((t) => nomeTipo[t]).join('|'))}">${F.card({
       href: `#/negocios/${m.id}`, capa: m.capa, capa640: v640(m.capa), titulo: m.nome, linha: m.linha,
       meta: [F.metaItem('layout-grid', m.tipos.map((t) => nomeTipo[t]).join(' · '))], pe: 'Ver', salvar: { tipo: 'negocio', ref: m.id } })}</div>`,
@@ -31,8 +31,7 @@ export async function lista() {
       <header class="card largo explicacao"><div class="midia">${img(r.capa.src, r.capa.src_640, 'Negócios com IA', { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(r.titulo)}</h1><p class="subtitulo">${esc(r.intro)}</p></div></header>
       <section aria-label="Modelos">
-      ${buscaHTML()}
-      <div class="cab-linha">${filtrosHTML('Filtrar por tipo', tipos.map((f) => f.nome), contar)}</div>
+      <div class="cab-linha">${filtrosHTML('Categoria', tipos.map((f) => f.nome), contar, { sempreLista: true })}</div>
       <div class="grade"></div>${nadaHTML()}
       ${paginasHTML()}
       </section>`,

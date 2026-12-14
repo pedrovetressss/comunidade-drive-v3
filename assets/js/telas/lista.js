@@ -1,15 +1,16 @@
 // Lista com busca, filtros e grade paginada: o padrão da Biblioteca, usado também nos
 // modelos de Negócios com IA. Quem chama monta os cards como texto pronto ({ grupo, texto,
 // html }) e o ligarLista desenha só a página atual na grade.
-import { esc, ic, $, $$ } from '../ui.js?v=202612141500';
-import { combinaBusca, normalizarBusca } from '../busca.js?v=202612141500';
+import { esc, ic, $, $$ } from '../ui.js?v=202612141610';
+import { combinaBusca, normalizarBusca } from '../busca.js?v=202612141610';
 
 export const buscaHTML = () => `<label class="busca">${ic('search')}<span class="sr">Buscar</span><input type="search" id="busca" placeholder="Buscar pelo nome ou pelo que faz"></label>`;
 
 // Filtros de lista (botões com contagem; o que dá 0 fica desligado)
-export function filtrosHTML(rotulo, opcoes, contar) {
-  // muitas opções viram uma lista de escolha, para os filtros não empurrarem os cards para baixo
-  if (opcoes.length > 6) {
+export function filtrosHTML(rotulo, opcoes, contar, { sempreLista = false } = {}) {
+  // muitas opções viram uma lista de escolha, para os filtros não empurrarem os cards para baixo;
+  // sempreLista força o mesmo padrão de categoria da Biblioteca mesmo com poucas opções
+  if (sempreLista || opcoes.length > 6) {
     return `<label class="filtro-lista"><span>${esc(rotulo)}</span><select data-filtro-lista>${['Todos', ...opcoes].map((f) =>
       `<option value="${esc(f)}">${esc(f)} (${contar(f)})</option>`).join('')}</select></label>`;
   }
