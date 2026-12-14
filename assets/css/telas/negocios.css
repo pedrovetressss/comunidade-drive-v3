@@ -41,3 +41,11 @@
 /* Título do card das jornadas é h4 (fica sob o grupo, h3): mesmo desenho do h3 dos outros cards */
 .jornadas-negocios .item h4 { font: 700 1.0625rem/1.3 var(--drive-font-body); letter-spacing: 0;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2lh; }
+
+/* Navegação única da tela (Pedro, 14/12): o acesso rápido é o único nível de navegação;
+   a seção atual fica óbvia e os filtros são só filtro dos modelos, abaixo do título */
+.acesso-rapido-negocios button[aria-current] { border-color: var(--borda-forte); background: var(--superficie-2);
+  box-shadow: inset 0 0 0 1px var(--borda-forte); }
+.titulo-secao-negocios { margin: 0 0 14px; }
+#negocios-modelos .filtros { margin-bottom: 20px; }
+#negocios-modelos .filtro { min-height: 44px; padding: 8px 16px; }

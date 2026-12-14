@@ -1,8 +1,8 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, $$, cssDaTela } from '../ui.js?v=202612141350';
-import * as D from '../dados.js?v=202612141350';
-import * as F from './forbia.js?v=202612141350';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141350';
+import { esc, ic, img, v640, $$, cssDaTela } from '../ui.js?v=202612141400';
+import * as D from '../dados.js?v=202612141400';
+import * as F from './forbia.js?v=202612141400';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141400';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
@@ -40,7 +40,8 @@ export async function lista() {
         <div class="largo-corpo"><h1>${esc(r.titulo)}</h1><p class="subtitulo">${esc(r.intro)}</p></div></header>
       <nav class="acesso-rapido-negocios" aria-label="${esc(r.titulo)}">${acessoRapido.map((a) =>
         `<button type="button" data-ir="${a.ir}">${ic(a.icone)}<span>${esc(a.nome)}</span></button>`).join('')}</nav>
-      <section id="negocios-modelos" aria-label="${esc(r.titulo)}">
+      <section id="negocios-modelos" aria-label="Modelos">
+      <h2 class="titulo-secao-negocios">Modelos</h2>
       <div class="filtros" role="group" aria-label="Filtrar por tipo">${r.filtros.map((f, k) =>
         `<button type="button" class="filtro" data-filtro="${f.id}" aria-pressed="${k === 0}" ${contar(f.id) ? '' : 'disabled'}>${esc(f.nome)} <span class="fraco">${contar(f.id)}</span></button>`).join('')}</div>
       <div class="grade">${modelos.map((m) => `<div data-tipos="${m.tipos.join(' ')}">${F.card({
@@ -52,7 +53,22 @@ export async function lista() {
           <span class="secao-negocio-ic">${ic(s.icone, 'g')}</span>
           <span class="secao-negocio-txt"><b>${esc(s.titulo)}</b><small>${esc(s.linha)}</small>
           <span class="item-pe">${esc(s.meta)} ${ic('arrow-right', 'p')}</span></span></a>`).join('')}</div></section>` : ''}`,
-    montar: (el) => el.addEventListener('click', (e) => {
+    montar: (el) => {
+      // Seção atual óbvia no acesso rápido: destaca o botão da seção que está na tela,
+      // conferindo a posição ao rolar (sem sensor de animação, lição do Safari)
+      const botoes = $$('[data-ir]', el);
+      const marcarAtual = () => {
+        if (!botoes[0]?.isConnected) { removeEventListener('scroll', marcarAtual); return; }
+        let atual = botoes[0];
+        for (const b of botoes) {
+          const alvo = el.querySelector(`#${b.dataset.ir}`);
+          if (alvo && alvo.getBoundingClientRect().top <= innerHeight * 0.4) atual = b;
+        }
+        botoes.forEach((b) => b === atual ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+      };
+      addEventListener('scroll', marcarAtual, { passive: true });
+      marcarAtual();
+      el.addEventListener('click', (e) => {
       // Acesso rápido: rola até a seção na própria tela (âncora sem trocar o hash, para a
       // rota #/negocios continuar a mesma); com movimento reduzido, vai direto, sem animar
       const ir = e.target.closest('[data-ir]');
@@ -65,7 +81,8 @@ export async function lista() {
       if (!f) return;
       $$('[data-filtro]', el).forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
       $$('[data-tipos]', el).forEach((x) => { x.hidden = f.dataset.filtro !== 'todos' && !x.dataset.tipos.split(' ').includes(f.dataset.filtro); });
-    }),
+      });
+    },
   };
 }
 
