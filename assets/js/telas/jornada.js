@@ -1,10 +1,10 @@
 // Jornada: a lista, a página da jornada (com as ilhas) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612140915';
-import * as C from '../conta.js?v=202612140915';
-import * as D from '../dados.js?v=202612140915';
-import * as F from './forbia.js?v=202612140915';
-import { cssDaTela } from '../ui.js?v=202612140915';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612140924';
+import * as C from '../conta.js?v=202612140924';
+import * as D from '../dados.js?v=202612140924';
+import * as F from './forbia.js?v=202612140924';
+import { cssDaTela } from '../ui.js?v=202612140924';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -70,7 +70,7 @@ export async function lista() {
   const faixaZero = zero && destaque !== zero && feitasDe(zero) < totalDe(zero) ? `<a class="card faixa-zero" href="#/jornada/claude-do-zero">${ic('footprints', 'g')}
       <span><b>Nunca usou IA? Comece pelo ${esc(zero.titulo)}</b><small>${totalDe(zero)} missões.</small></span>${ic('chevron-right')}</a>` : '';
   const fe = eng && feitasDe(eng);
-  const temporada = await (await import('./temporada.js?v=202612140915')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612140924')).blocoTemporada();
   return {
     titulo: 'Jornada',
     html: `<header class="cab"><h1>Jornada</h1><p>Cada missão termina com o resultado pronto.</p></header>
@@ -109,7 +109,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612140915').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612140924').then((m) => m.mostrarBau(b.dataset.bau));
 });
 export function desenhoIlhas(j) {
   const N = j.ilhas.length;
@@ -121,7 +121,7 @@ export function desenhoIlhas(j) {
     const e = k === atual ? 'atual' : i.feitas === i.missoes.length ? 'feita' : i.ab ? 'aberta' : 'trancada';
     // Ilha trancada: apagada, com cadeado e botão premium discreto (pedido do Pedro, 14/12)
     const status = e === 'feita' ? `${ic('check', 'p')}Conquistada`
-      : e === 'trancada' ? '<span class="btn-premium-ilha">Pro</span>'
+      : e === 'trancada' ? '<span class="btn-premium-ilha">Pro</span><span class="sr">, trancada, conteúdo Pro</span>'
       : `${i.feitas} de ${i.missoes.length} missões`;
     const alvo = i.missoes.find((x) => !C.feito('missao', x.id)) || i.missoes[0];
     // A ilha usa a arte própria (Engenharia: a arte recortada de cada ilha); sem arte, a capa da jornada em círculo
@@ -176,6 +176,8 @@ export function ligarRevelacao(el) {
     return;
   }
   caminho.classList.add('preparada');
+  // quem navega por teclado nunca pousa o foco numa ilha ainda invisível
+  caminho.addEventListener('focusin', (e) => e.target.closest('[data-revelar]')?.classList.add('visivel'));
   const io = new IntersectionObserver((itens) => itens.forEach((it) => {
     if (!it.isIntersecting) return;
     it.target.classList.add('visivel');
