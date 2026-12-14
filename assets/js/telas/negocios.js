@@ -1,8 +1,8 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, $$, cssDaTela } from '../ui.js?v=202612141006';
-import * as D from '../dados.js?v=202612141006';
-import * as F from './forbia.js?v=202612141006';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141006';
+import { esc, ic, img, v640, $$, cssDaTela } from '../ui.js?v=202612141031';
+import * as D from '../dados.js?v=202612141031';
+import * as F from './forbia.js?v=202612141031';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141031';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
@@ -12,15 +12,25 @@ export async function lista() {
   const [r, pro, apr, bib, jor] = await Promise.all([D.negocios(), D.projetos().catch(() => null), D.aprenda().catch(() => null), D.biblioteca().catch(() => null), D.jornadas().catch(() => null)]);
   // Os cards das jornadas, nos mesmos grupos e na mesma ordem do mapa da Season
   const destaque = jor && jornadaDestaque(jor.jornadas);
-  const jornadas = jor ? `<section class="secao jornadas-negocios"><h2>Jornadas</h2>
+  const jornadas = jor ? `<section class="secao jornadas-negocios" id="negocios-jornadas"><h2>Jornadas</h2>
       <p class="mudo">As jornadas completas, na mesma ordem do mapa da Season. Toque numa para ver as ilhas e as missões dela.</p>
       ${jornadasAgrupadas(jor.jornadas).map((g) => `<h3 class="grupo-jornadas">${esc(g.nome)}</h3>
         <div class="grade">${g.jornadas.map((x) => cardJornada(x, x === destaque ? (x.id === 'claude-do-zero' ? 'Primeiro passo' : 'Sua jornada') : '', 4)).join('')}</div>`).join('')}
     </section>` : '';
   const secoes = [
-    pro && { href: '#/projetos', icone: 'package', titulo: pro.titulo, linha: pro.linha, meta: `${pro.itens.length} projetos prontos` },
-    apr && { href: '#/1-minuto', icone: 'timer', titulo: apr.titulo, linha: apr.frase, meta: `${apr.cards.length} cards rápidos` },
-    bib && { href: '#/biblioteca', icone: 'library', titulo: bib.titulo, linha: bib.linha.replace('{n}', bib.itens.length), meta: `${bib.itens.length} ferramentas` },
+    pro && { id: 'negocios-projetos', href: '#/projetos', icone: 'package', titulo: pro.titulo, linha: pro.linha, meta: `${pro.itens.length} projetos prontos` },
+    apr && { id: 'negocios-aprenda', href: '#/1-minuto', icone: 'timer', titulo: apr.titulo, linha: apr.frase, meta: `${apr.cards.length} cards rápidos` },
+    bib && { id: 'negocios-biblioteca', href: '#/biblioteca', icone: 'library', titulo: bib.titulo, linha: bib.linha.replace('{n}', bib.itens.length), meta: `${bib.itens.length} ferramentas` },
+  ].filter(Boolean);
+  // Acesso rápido no topo (pedido do Pedro, 14/12): as opções atuais de Negócios à mão logo na
+  // abertura, rolando até a seção na própria tela, sem mudar rota nenhuma. Só entra opção cuja
+  // seção existe (se um JSON complementar falhar, o atalho dele some junto com a seção).
+  const acessoRapido = [
+    { ir: 'negocios-modelos', icone: 'briefcase', nome: 'Modelos' },
+    jor && { ir: 'negocios-jornadas', icone: 'trophy', nome: 'Jornadas' },
+    pro && { ir: 'negocios-projetos', icone: 'package', nome: pro.titulo },
+    apr && { ir: 'negocios-aprenda', icone: 'timer', nome: apr.titulo },
+    bib && { ir: 'negocios-biblioteca', icone: 'library', nome: bib.titulo },
   ].filter(Boolean);
   const contar = (id) => (id === 'todos' ? r.modelos.length : r.modelos.filter((m) => m.tipos.includes(id)).length);
   const modelos = [...r.modelos].sort((a, b) => a.ordem - b.ordem);
@@ -28,17 +38,29 @@ export async function lista() {
     titulo: r.titulo,
     html: `<header class="card largo explicacao"><div class="midia">${img(r.capa.src, r.capa.src_640, 'Negócios com IA', { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(r.titulo)}</h1><p class="subtitulo">${esc(r.intro)}</p></div></header>
+      <nav class="acesso-rapido-negocios" aria-label="${esc(r.titulo)}">${acessoRapido.map((a) =>
+        `<button type="button" data-ir="${a.ir}">${ic(a.icone)}<span>${esc(a.nome)}</span></button>`).join('')}</nav>
+      <section id="negocios-modelos" aria-label="${esc(r.titulo)}">
       <div class="filtros" role="group" aria-label="Filtrar por tipo">${r.filtros.map((f, k) =>
         `<button type="button" class="filtro" data-filtro="${f.id}" aria-pressed="${k === 0}" ${contar(f.id) ? '' : 'disabled'}>${esc(f.nome)} <span class="fraco">${contar(f.id)}</span></button>`).join('')}</div>
       <div class="grade">${modelos.map((m) => `<div data-tipos="${m.tipos.join(' ')}">${F.card({
         href: `#/negocios/${m.id}`, capa: m.capa, capa640: v640(m.capa), titulo: m.nome, linha: m.linha, pe: 'Ver', salvar: { tipo: 'negocio', ref: m.id } })}</div>`).join('')}</div>
+      </section>
       ${jornadas}
       ${secoes.length ? `<section class="secao secoes-negocios"><h2>Para pôr em prática</h2>
-        <div class="grade">${secoes.map((s) => `<a class="card pad secao-negocio" href="${s.href}">
+        <div class="grade">${secoes.map((s) => `<a class="card pad secao-negocio" id="${s.id}" href="${s.href}">
           <span class="secao-negocio-ic">${ic(s.icone, 'g')}</span>
           <span class="secao-negocio-txt"><b>${esc(s.titulo)}</b><small>${esc(s.linha)}</small>
           <span class="item-pe">${esc(s.meta)} ${ic('arrow-right', 'p')}</span></span></a>`).join('')}</div></section>` : ''}`,
     montar: (el) => el.addEventListener('click', (e) => {
+      // Acesso rápido: rola até a seção na própria tela (âncora sem trocar o hash, para a
+      // rota #/negocios continuar a mesma); com movimento reduzido, vai direto, sem animar
+      const ir = e.target.closest('[data-ir]');
+      if (ir) {
+        const alvo = el.querySelector(`#${ir.dataset.ir}`);
+        if (alvo) alvo.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        return;
+      }
       const f = e.target.closest('[data-filtro]');
       if (!f) return;
       $$('[data-filtro]', el).forEach((x) => x.setAttribute('aria-pressed', String(x === f)));

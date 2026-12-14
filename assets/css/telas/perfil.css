@@ -1,0 +1,46 @@
+/* Estilo só da tela Você/perfil (assets/js/telas/perfil.js carrega este arquivo antes de desenhar).
+   Organização aprovada pelo Pedro (14/12): perfil, plano, progresso, conquistas, certificados
+   e configurações, nessa hierarquia, com a identidade visual do resto do pacote. */
+.voce-grade { display: grid; gap: 14px; }
+.voce-card { display: grid; gap: 12px; align-content: start; }
+a.voce-card { text-decoration: none; color: var(--texto); }
+a.voce-card:hover { border-color: var(--borda-forte); text-decoration: none; }
+.voce-txt { display: grid; gap: 3px; min-width: 0; }
+.voce-txt b { font-size: 1.125rem; line-height: 1.25; }
+.voce-txt small { color: var(--texto-2); line-height: 1.45; }
+.voce-perfil { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+.voce-avatar { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: color-mix(in srgb, var(--drive-roxo) 30%, transparent); color: var(--texto);
+  border: 2px solid color-mix(in srgb, var(--destaque) 55%, transparent);
+  font: 800 1.5rem/1 var(--drive-font-display); }
+.voce-perfil .voce-txt b { font-size: 1.375rem; }
+.voce-bloco-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  text-decoration: none; color: var(--texto); }
+.voce-bloco-link:hover { text-decoration: none; }
+.voce-plano h2 { font-size: 1.125rem; }
+.voce-dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.voce-mini { gap: 10px; }
+.voce-mini > .ic { width: 30px; height: 30px; color: var(--destaque); }
+.voce-mini .voce-txt small a { font-weight: 700; }
+.voce-config { padding: 6px; display: grid; }
+.voce-linha { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center;
+  min-height: 56px; padding: 10px 12px; border-radius: 12px; text-decoration: none; color: var(--texto);
+  background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+a.voce-linha:hover, button.voce-linha:hover { background: var(--hover-fundo); text-decoration: none; }
+.voce-linha > .ic:first-child { color: var(--destaque); }
+.voce-linha span { display: grid; gap: 2px; min-width: 0; }
+.voce-linha small { color: var(--texto-3); line-height: 1.4; }
+.voce-tema { cursor: default; }
+.voce-tema .temas { min-width: 230px; }
+.voce-progresso .voce-linha { padding-inline: 0; }
+@media (min-width: 901px) {
+  /* Desktop: perfil e a lista final ocupam a largura; plano/progresso e conquistas/certificados lado a lado */
+  .voce-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .voce-perfil, .voce-config { grid-column: 1 / -1; }
+  .voce-dupla { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .voce-avatar { width: 56px; height: 56px; }
+  .voce-tema { grid-template-columns: auto minmax(0, 1fr); }
+  .voce-tema .temas { grid-column: 1 / -1; min-width: 0; }
+}
