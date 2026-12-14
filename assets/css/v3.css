@@ -579,19 +579,28 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .marca-link img, [data-tema] .marca-link img { display: none !important; }
   /* Pedro (08/12): "na versão mobile retire o logo da 2P" */
   .topo-movel .saldo { padding: 0; text-align: right; }
+  /* Menu inferior flutuante aprovado pelo Pedro (14/12): barra arredondada solta das bordas
+     laterais e pílula na aba ativa, mantendo as cores atuais do menu (fundo var(--fundo),
+     ativo nas cores de sempre, sem a pílula lima preenchida da referência). Embaixo ela fica
+     rente à área segura do iPhone, sem faixa morta abaixo dos ícones além do safe-area. */
   .abas-movel {
-    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; /* Ajustes 3: 6 abas com Salvos */
-    background: var(--fundo); border-top: 1px solid var(--borda); padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px;
+    position: fixed; left: 12px; right: 12px; bottom: env(safe-area-inset-bottom); z-index: 30;
+    background: var(--fundo); border: 1px solid var(--borda); border-radius: 26px;
+    padding: 4px; box-shadow: var(--sombra);
   }
-  .abas-movel a { display: grid; justify-items: center; gap: 2px; min-height: 52px; padding: 6px 2px; text-decoration: none; color: var(--texto-3); font-size: .6875rem; font-weight: 500; border-radius: 10px; }
-  .abas-movel a[aria-current="page"] { color: var(--texto); font-weight: 700; }
+  .abas-movel a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 46px; padding: 5px 2px; text-decoration: none; color: var(--texto-3); font-size: .6875rem; line-height: 1.15; font-weight: 500; border-radius: 999px; transition: background var(--drive-dur-rapida), color var(--drive-dur-rapida); }
+  .abas-movel a[aria-current="page"] { background: var(--ativo-fundo); color: var(--texto); font-weight: 700; }
   .abas-movel a[aria-current="page"] .ic { color: var(--destaque); }
   .abas-movel .ic-robo { width: 20px; height: 20px; object-fit: cover; object-position: top; border-radius: 50%; }
-  [data-tema="claro"] .abas-movel { background: var(--drive-noite); border-top-color: rgba(201, 168, 255, .2); }
+  [data-tema="claro"] .abas-movel { background: var(--drive-noite); border-color: rgba(201, 168, 255, .2); }
   [data-tema="claro"] .abas-movel a { color: var(--drive-texto-sobre-noite); }
-  [data-tema="claro"] .abas-movel a[aria-current="page"] { color: var(--drive-branco); }
+  /* No claro a barra é escura: a pílula usa o mesmo branco translúcido do ativo do tema marca */
+  [data-tema="claro"] .abas-movel a[aria-current="page"] { background: rgba(255, 255, 255, .08); color: var(--drive-branco); }
   [data-tema="claro"] .abas-movel a[aria-current="page"] .ic { color: var(--drive-sol); }
-  .conteudo { padding: 24px 16px 112px; }
+  /* Respiro final só o necessário: altura da barra (56px) + 8px de folga + área segura,
+     para o fim do conteúdo não ficar escondido atrás do menu sem sobrar faixa vazia */
+  .conteudo { padding: 24px 16px calc(64px + env(safe-area-inset-bottom)); }
   .largo { grid-template-columns: minmax(0, 1fr); }
   .largo .midia { aspect-ratio: 16 / 9; min-height: 0; }
   .largo-corpo { padding: 20px; }

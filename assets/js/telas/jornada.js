@@ -1,10 +1,10 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612141006';
-import * as C from '../conta.js?v=202612141006';
-import * as D from '../dados.js?v=202612141006';
-import * as F from './forbia.js?v=202612141006';
-import { cssDaTela } from '../ui.js?v=202612141006';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612141027';
+import * as C from '../conta.js?v=202612141027';
+import * as D from '../dados.js?v=202612141027';
+import * as F from './forbia.js?v=202612141027';
+import { cssDaTela } from '../ui.js?v=202612141027';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -104,7 +104,7 @@ function cabecalhoDaJornada(j) {
 export async function lista() {
   const { jornadas: js } = await D.jornadas();
   const eng = js.find((x) => x.curso);
-  const temporada = await (await import('./temporada.js?v=202612141006')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612141027')).blocoTemporada();
   // Se niveis.json falhar, some só a linha do certificado: o mapa abre do mesmo jeito
   const certificado = eng ? await linhaCertificado(eng).catch(() => '') : '';
   const grupos = jornadasAgrupadas(js);
@@ -115,10 +115,10 @@ export async function lista() {
     titulo: 'Season',
     html: `<header class="cab"><h1>Season</h1><p>Todas as ilhas de todas as jornadas, num caminho só. Cada missão termina com o resultado pronto.</p></header>
     ${temporada}
-    ${grupos.map((g, k) => `<section class="secao season-grupo" aria-label="${esc(g.nome)}">
-      <div class="season-grupo-cab"><span class="season-grupo-n" aria-hidden="true">${k + 1}</span><h2>${esc(g.nome)}</h2>
+    ${grupos.map((g, k) => `<section class="secao season-grupo${g.nome === 'Topo' ? ' season-grupo-apice' : ''}" aria-label="${esc(g.nome)}">
+      <div class="season-grupo-cab"><span class="season-grupo-n" aria-hidden="true">${k + 1}</span><h2>${esc(g.nome)}</h2>${g.nome === 'Topo' ? '<span class="season-apice-rotulo">Ápice da Season</span>' : ''}
         <span class="fraco">${g.jornadas.length} ${g.jornadas.length === 1 ? 'jornada' : 'jornadas'} · ${g.jornadas.reduce((a, j) => a + j.ilhas.length, 0)} ilhas</span></div>
-      ${g.jornadas.map((j) => `<div class="season-jornada" data-jornada="${esc(j.id)}">${cabecalhoDaJornada(j)}${desenhoIlhas(j, { comPino: j === destaque })}${j.curso ? certificado : ''}</div>`).join('')}
+      ${g.jornadas.map((j) => `<div class="season-jornada${j.id === 'engenharia-de-ia' ? ' season-jornada-apice' : ''}" data-jornada="${esc(j.id)}">${cabecalhoDaJornada(j)}${desenhoIlhas(j, { comPino: j === destaque })}${j.curso ? certificado : ''}</div>`).join('')}
     </section>`).join('')}`,
     montar: (el) => ligarRevelacao(el),
   };
@@ -142,7 +142,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612141006').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612141027').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha o pino e a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
