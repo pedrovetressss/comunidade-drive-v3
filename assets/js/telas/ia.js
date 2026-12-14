@@ -35,8 +35,8 @@ const usoHoje = async () => {
 // Bateu no limite: o caminho para o Pro (o evento bateu_limite já foi gravado no servidor, e alimenta os sinais)
 function limiteHTML(uso, tipo) {
   const msg = tipo === 'mensagem';
-  const gerador = { pagina: 'página', carrossel: 'carrossel', motion: 'animação' }[tipo] || 'geração';
-  if (uso?.pro) return `<div class="card porta ia-porta">${ic('clock', 'g')}<h3>Você usou ${msg ? `as ${uso.lim_mensagens} mensagens` : `as ${uso.lim_geracoes} gerações`} de hoje</h3>
+  const gerador = { pagina: 'página', cardapio: 'cardápio', perfil: 'perfil', carrossel: 'carrossel', motion: 'animação' }[tipo] || 'geração';
+  if (uso?.pro) return `<div class="card porta ia-porta">${ic('clock', 'g')}<h3>Você usou ${msg ? `as ${uso.lim_mensagens} mensagens` : `as ${uso.lim_geracoes_por_tipo || uso.lim_geracoes} gerações de ${gerador}`} de hoje</h3>
     <p class="mudo">O limite volta amanhã, à meia-noite de Brasília.</p></div>`;
   return `<div class="card porta ia-porta">${ic('lock', 'g')}<h3>${msg ? `Suas ${uso?.lim_mensagens || 5} mensagens grátis de hoje acabaram` : `Sua geração grátis de ${gerador} de hoje já foi`}</h3>
     <p class="mudo">Volta amanhã, ou agora com o Pro: 100 mensagens e até 10 gerações por dia de páginas, carrosséis e animações.</p>
@@ -1081,7 +1081,7 @@ function montarGerador(el, qual, sinal) {
         ligarResultado(saida, qual, r);
         saida.scrollIntoView({ block: 'start', behavior: 'smooth' });
       } else if (r.motivo === 'limite') {
-        saida.innerHTML = limiteHTML(r.uso, qual); semLimite('geracao');
+        saida.innerHTML = limiteHTML(r.uso, qual === 'pagina' ? ({ cardapio: 'cardapio', 'perfil-pessoal': 'perfil' }[form.dataset.tipoFormato] || 'pagina') : qual); semLimite('geracao');
       } else {
         saida.innerHTML = erroGerador(r.erro || 'Não deu certo agora.');
       }

@@ -7,7 +7,8 @@
 // Regras do servidor:
 // - exige sessão (visitante também) e confere mensagens e cotas de geração no banco antes de chamar a IA;
 // - anônimo (login anônimo do Supabase, sem cadastro): só os 3 geradores (lp, carrossel, motion), com a MESMA
-//   cota do grátis (1/dia por tipo, conferida no RPC ia_consumir_v3) e SÓ os modelos leves (ORDEM_ANON) —
+//   cota do grátis (1/dia por tipo — página, cardápio e perfil contam separados, como carrossel e animação —
+//   conferida no RPC ia_consumir_v3) e SÓ os modelos leves (ORDEM_ANON) —
 //   nunca o 3.8 nem o 3.6 Flash, que têm só 20/dia no nível grátis. O chat, os posts, o clone e o lp-assets
 //   continuam exigindo conta. O logado não muda nada: mesma ordem de modelos, mesma cota.
 // - 1 chamada ao Gemini por pedido. Só se a chamada cair entra o fallback (Parte 3D): 6 s sem nenhum pedaço da resposta,
@@ -163,7 +164,15 @@ async function atenderInterno(req: Request, orcamentoMs: number): Promise<Respon
     if (p?.is_admin) falhar = corpo.forcar_falha === true ? 1 : Math.min(3, Math.max(0, Math.round(Number(corpo.forcar_falha)) || 0));
   }
 
-  const tipoLimite = acao === 'chat' ? 'mensagem' : acao === 'posts' ? null : acao === 'clone-site' ? 'geracao_lp' : `geracao_${acao}`;
+  // Cota por tipo (decisão do Pedro, item 72): página, cardápio e perfil são
+  // tipos separados — gerar a página não consome o cardápio do dia. O clone
+  // conta como página. Carrossel e animação já contavam separados.
+  const estiloLP = String(briefingLP?.estilo || '');
+  const tipoLimite = acao === 'chat' ? 'mensagem'
+    : acao === 'posts' ? null
+    : acao === 'clone-site' ? 'geracao_pagina'
+    : acao === 'lp' ? (estiloLP === 'cardapio' ? 'geracao_cardapio' : estiloLP === 'perfil-expert' ? 'geracao_perfil' : 'geracao_pagina')
+    : `geracao_${acao}`;
   let msg = '';
   if (acao === 'chat') {
     msg = String(corpo.texto ?? '').replace(/\u0000/g, '').trim();
