@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA, logoImg } from '../marca.js?v=202612141100';
-import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612141100';
-import * as C from '../conta.js?v=202612141100';
-import * as D from '../dados.js?v=202612141100';
-import * as F from './forbia.js?v=202612141100';
-import { cssDaTela } from '../ui.js?v=202612141100';
+import { MARCA, logoImg } from '../marca.js?v=202612141230';
+import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612141230';
+import * as C from '../conta.js?v=202612141230';
+import * as D from '../dados.js?v=202612141230';
+import * as F from './forbia.js?v=202612141230';
+import { cssDaTela } from '../ui.js?v=202612141230';
 await cssDaTela(import.meta.url);
 
 export async function linhaNivel() {
@@ -28,7 +28,9 @@ export async function linhaNivel() {
 // Tamanhos: 'g' (tela Seu nível), 'm' (cards de Você/Conquistas), 'p' (Perfil).
 // Com href vira link; sem href é só apresentação. A conta continua a de linhaNivel().
 export function seloNivelHTML(nivel, classe = '') {
-  return `<span class="nivel-selo ${classe}" aria-hidden="true">${img(nivel.capa, v640(nivel.capa), '')}<b class="nivel-selo-n">${nivel.n}</b></span>`;
+  // nv-arte-N: enquadramento da arte no círculo, um por nível (o personagem muda de lado
+  // em cada arte; com um corte só ele saía da foto). Posições no v3.css.
+  return `<span class="nivel-selo nv-arte-${nivel.n} ${classe}" aria-hidden="true">${img(nivel.capa, v640(nivel.capa), '')}<b class="nivel-selo-n">${nivel.n}</b></span>`;
 }
 const faltamTxt = (L) => !L.prox ? 'nível mais alto'
   : L.faltam ? `faltam <b class="nv-num">${L.faltam}</b> ${L.faltam === 1 ? 'missão' : 'missões'} para <b>${esc(L.prox.nome)}</b>`
@@ -65,7 +67,7 @@ function escada(L) {
   const { niv, atual } = L;
   return `<section class="secao">
     <h2>Os 5 títulos</h2><div class="escada">${niv.niveis.map((x) => `<div class="card degrau ${x.n === atual.n ? 'atual' : ''} ${x.n > atual.n + 1 ? 'longe' : ''}">
-        <div class="midia">${img(x.capa, v640(x.capa), '')}<b class="degrau-n" aria-hidden="true">${x.n}</b></div>${x.n === atual.n ? '<span class="etiqueta-voce">Você está aqui</span>' : ''}<b>${esc(x.nome)}</b>
+        <div class="midia nv-arte-${x.n}">${img(x.capa, v640(x.capa), '')}<b class="degrau-n" aria-hidden="true">${x.n}</b></div>${x.n === atual.n ? '<span class="etiqueta-voce">Você está aqui</span>' : ''}<b>${esc(x.nome)}</b>
         <small class="fraco">${x.missoes_acumuladas ? `${x.missoes_acumuladas} missões` : 'Ao entrar'}</small></div>`).join('')}</div></section>`;
 }
 // As medalhas que a pessoa já tem (a lista completa fica em Conquistas)

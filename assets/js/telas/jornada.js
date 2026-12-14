@@ -1,10 +1,10 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612141100';
-import * as C from '../conta.js?v=202612141100';
-import * as D from '../dados.js?v=202612141100';
-import * as F from './forbia.js?v=202612141100';
-import { cssDaTela } from '../ui.js?v=202612141100';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612141230';
+import * as C from '../conta.js?v=202612141230';
+import * as D from '../dados.js?v=202612141230';
+import * as F from './forbia.js?v=202612141230';
+import { cssDaTela } from '../ui.js?v=202612141230';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -44,7 +44,7 @@ async function linhaCertificado(j) {
   const cfg = (await D.niveis()).certificado.engenharia;
   const ms = j.ilhas.filter((i) => cfg.ilhas.includes(i.id)).flatMap((i) => i.missoes);
   const k = ms.filter((m) => C.feito('missao', m.id)).length;
-  return `<p class="linha-cert">${selo('Com certificado', 'selo-linha')}<span><b>Certificado:</b> ${k === ms.length ? 'pronto para emitir.' : `sai quando você concluir as ilhas 1 a 6 (${k} de ${ms.length} missões).`} <a href="#/certificado/engenharia">Ver o certificado</a></span></p>`;
+  return `<p class="linha-cert">${selo('Com certificado', 'selo-linha')}<span><b>Certificado:</b> ${k === ms.length ? 'pronto para emitir.' : 'sai quando você concluir as ilhas do certificado.'} <a href="#/certificado/engenharia">Ver o certificado</a></span></p>`;
 }
 
 // ---------- Season: o mapa com todas as ilhas ----------
@@ -82,32 +82,40 @@ export function jornadaDestaque(js) {
 }
 // O card de uma jornada (mora em Negócios; na Season quem aparece é o mapa de ilhas).
 // nivelTitulo: em Negócios o card fica sob o grupo (h3), então o título dele é h4.
+// Sem contagem de missões no card: o progresso é visual, um ponto por ilha
+// (cheio = ilha conquistada, anel = ilha em andamento). A conta fica só no leitor de tela.
 export function cardJornada(x, rotuloDestaque = '', nivelTitulo = 3) {
   const etiquetas = [rotuloDestaque ? `<span class="etiqueta">${esc(rotuloDestaque)}</span>` : '',
     x.curso ? '<span class="selo-premium pequeno">Com certificado</span>' : ''].filter(Boolean).join('');
+  const ilhas = x.ilhas.map((i) => {
+    const f = i.missoes.filter((m) => C.feito('missao', m.id)).length;
+    return f === i.missoes.length ? 'ok' : f ? 'meio' : '';
+  });
+  const conquistadas = ilhas.filter((e) => e === 'ok').length;
+  const pontos = `<span class="card-ilhas"><span aria-hidden="true">${ilhas.map((e) => `<i class="${e}"></i>`).join('')}</span><span class="sr">${conquistadas} de ${x.ilhas.length} ilhas conquistadas</span></span>`;
   return F.card({ href: `#/jornada/${x.id}`, capa: x.capa, capa640: v640(x.capa), titulo: x.titulo, linha: x.subtitulo, nivelTitulo,
     extra: etiquetas ? `<span class="card-etiquetas">${etiquetas}</span>` : '',
-    meta: [F.metaItem('list-checks', `${totalDe(x)} missões`)],
-    pe: feitasDe(x) ? `${feitasDe(x)} de ${totalDe(x)} feitas` : 'Ver a jornada', feito: feitasDe(x) === totalDe(x), salvar: { tipo: 'jornada', ref: x.id } });
+    meta: [pontos],
+    pe: feitasDe(x) && feitasDe(x) < totalDe(x) ? 'Continuar a jornada' : 'Ver a jornada', feito: feitasDe(x) === totalDe(x), salvar: { tipo: 'jornada', ref: x.id } });
 }
 
 // O cabeçalho de cada jornada no mapa da Season: identifica de quem são as ilhas logo abaixo
-// e leva à página da jornada, o mesmo destino do card de antes. Sem selo de certificado aqui:
-// no Topo quem diz isso é a linha do certificado, com a moeda, logo abaixo das ilhas.
+// e leva à página da jornada, o mesmo destino do card de antes. Sem contagem aqui (grupo,
+// jornada e ilha com número empilhado confundia no celular): o progresso visual mora na ilha,
+// em pontos. No Topo, o selo de certificado fica; quem detalha é a linha do certificado,
+// com a moeda, logo abaixo das ilhas.
 function cabecalhoDaJornada(j) {
-  // No ápice, a meta aproveita a largura do card com o selo e o progresso que já existem
   const apice = j.id === 'engenharia-de-ia';
-  const feitas = feitasDe(j), total = totalDe(j);
   return `<a class="season-jornada-cab" href="#/jornada/${j.id}">
     <span class="season-jornada-capa">${img(j.capa, v640(j.capa), '')}</span>
     <span class="season-jornada-txt"><h3>${esc(j.titulo)}</h3><small>${esc(j.subtitulo)}</small></span>
-    <span class="season-jornada-meta">${apice && j.curso ? '<span class="selo-premium">Com certificado</span>' : ''}<span>${feitas} de ${total} missões</span>${apice ? `<span class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${feitas}" aria-label="${feitas} de ${total}"><i style="width:${total ? Math.round((feitas / total) * 100) : 0}%"></i></span>` : ''}${ic('chevron-right')}</span></a>`;
+    <span class="season-jornada-meta">${apice && j.curso ? '<span class="selo-premium">Com certificado</span>' : ''}${ic('chevron-right')}</span></a>`;
 }
 
 export async function lista() {
   const { jornadas: js } = await D.jornadas();
   const eng = js.find((x) => x.curso);
-  const temporada = await (await import('./temporada.js?v=202612141100')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612141230')).blocoTemporada();
   // Se niveis.json falhar, some só a linha do certificado: o mapa abre do mesmo jeito
   const certificado = eng ? await linhaCertificado(eng).catch(() => '') : '';
   const grupos = jornadasAgrupadas(js);
@@ -119,7 +127,7 @@ export async function lista() {
     html: `<header class="cab"><h1>Season</h1><p>Todas as ilhas de todas as jornadas, num caminho só. Cada missão termina com o resultado pronto.</p></header>
     ${temporada}
     ${grupos.map((g, k) => `<section class="secao season-grupo${g.nome === 'Topo' ? ' season-grupo-apice' : ''}" aria-label="${esc(g.nome)}">
-      <div class="season-grupo-cab"><span class="season-grupo-n" aria-hidden="true">${k + 1}</span><h2>${esc(g.nome)}</h2><span class="fraco">${g.jornadas.length} ${g.jornadas.length === 1 ? 'jornada' : 'jornadas'} · ${g.jornadas.reduce((a, j) => a + j.ilhas.length, 0)} ilhas</span></div>
+      <div class="season-grupo-cab"><span class="season-grupo-n" aria-hidden="true">${k + 1}</span><h2>${esc(g.nome)}</h2></div>
       ${g.jornadas.map((j) => `<div class="season-jornada${j.id === 'engenharia-de-ia' ? ' season-jornada-apice' : ''}" data-jornada="${esc(j.id)}">${cabecalhoDaJornada(j)}${desenhoIlhas(j, { comPino: j === destaque })}${j.curso ? certificado : ''}</div>`).join('')}
     </section>`).join('')}`,
     montar: (el) => ligarRevelacao(el),
@@ -144,7 +152,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612141100').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612141230').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha o pino e a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
@@ -159,13 +167,19 @@ export function desenhoIlhas(j, { comPino = true } = {}) {
   return mapaIlhas(est.map((i, k) => {
     const e = k === atual && comPino ? 'atual' : i.feitas === i.missoes.length ? 'feita' : i.ab ? 'aberta' : 'trancada';
     const classe = k === atual && !comPino && i.ab ? 'acesa' : '';
-    // Ilha trancada: apagada, com cadeado e botão premium discreto (pedido do Pedro, 14/12)
+    // Ilha trancada: apagada, com cadeado e botão premium discreto (pedido do Pedro, 14/12).
+    // Ilha aberta: progresso só visual, um ponto por missão (cheio = feita), sem contagem
+    // escrita — a conta fica no aria-label, para o leitor de tela.
+    const pontos = `<span class="ilha-pontos" aria-hidden="true">${i.missoes.map((m) => `<i class="${C.feito('missao', m.id) ? 'ok' : ''}"></i>`).join('')}</span>`;
     const status = e === 'feita' ? `${ic('check', 'p')}Conquistada`
       : e === 'trancada' ? '<span class="btn-premium-ilha">Pro</span><span class="sr">, trancada, conteúdo Pro</span>'
-      : `${i.feitas} de ${i.missoes.length} missões`;
+      : pontos;
+    const aria = e === 'feita' ? 'Conquistada'
+      : e === 'trancada' ? 'trancada, conteúdo Pro'
+      : `${i.feitas} de ${i.missoes.length} missões concluídas`;
     const alvo = i.missoes.find((x) => !C.feito('missao', x.id)) || i.missoes[0];
     // A ilha usa a arte própria (Engenharia: a arte recortada de cada ilha); sem arte, a capa da jornada em círculo
-    return { e, classe, status, titulo: i.titulo, href: hrefMissao(j, alvo), capa: i.capa, capaRedonda: i.capa ? null : j.capa };
+    return { e, classe, status, aria, titulo: i.titulo, href: hrefMissao(j, alvo), capa: i.capa, capaRedonda: i.capa ? null : j.capa };
   }), atual, `As ilhas de ${j.titulo}`, 'Ilha', { rolavel: true });
 }
 
@@ -187,7 +201,7 @@ export function mapaIlhas(itens, atual, rotulo, nomeDaIlha = 'Ilha', { rolavel =
     const [x, y] = LARGO[k], [mx, my] = ESTREITO[k];
     const arte = i.capa ? `<span class="ilha-img">${img(i.capa, v640(i.capa), '')}` : `<span class="ilha-img redonda">${img(i.capaRedonda, v640(i.capaRedonda), '')}`;
     return `<li class="ilha ${e}${i.classe ? ` ${esc(i.classe)}` : ''} ${k % 2 ? 'baixa' : 'alta'} ${k % 2 ? 'dir' : 'esq'}"${rolavel ? ' data-revelar' : ''} style="--x:${x / 10}%;--y:${(y / 540) * 100}%;--mx:${(mx / 360) * 100}%;--my:${(my / (N * 200)) * 100}%;--ordem:${k};--atraso:${(k * 0.7) % 3}s">
-      <a href="${i.href}" aria-label="${nomeDaIlha} ${k + 1}: ${esc(i.titulo)}. ${e === 'atual' ? 'Você está aqui. ' : ''}${status.replace(/<[^>]+>/g, '')}">
+      <a href="${i.href}" aria-label="${nomeDaIlha} ${k + 1}: ${esc(i.titulo)}. ${e === 'atual' ? 'Você está aqui. ' : ''}${esc(i.aria || status.replace(/<[^>]+>/g, ''))}">
         ${arte}${e === 'atual' ? `<span class="voce-pino" aria-hidden="true">${inicial}</span>` : ''}${e === 'trancada' ? `<span class="ilha-cadeado">${ic('lock')}</span>` : ''}${e === 'feita' ? `<span class="ilha-ok" aria-hidden="true">${ic('check')}</span>` : ''}</span>
         <span class="ilha-txt">${e === 'atual' ? '<span class="etiqueta-voce">Você está aqui</span>' : `<small>${nomeDaIlha} ${k + 1}</small>`}
           <b>${esc(i.titulo)}</b><small class="ilha-status">${status}</small></span>
@@ -325,7 +339,7 @@ export async function pagina(id) {
     titulo: j.titulo,
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/jornada', 'Season'), titulo: j.titulo, objetivo: j.subtitulo,
-        meta: [j.curso ? `<span class="etiqueta">Com certificado</span>` : '', F.metaItem('list-checks', `${ms.length} missões`), feitas ? F.metaItem('circle-check', `${feitas} de ${ms.length} feitas`) : ''],
+        meta: [j.curso ? `<span class="etiqueta">Com certificado</span>` : ''],
         acoes: acoesCapa })}
       ${desenhoIlhas(j)}${bauPendente(j)}
       ${j.curso ? await linhaCertificado(j) : ''}
@@ -401,7 +415,7 @@ export async function missao(id, n) {
   return {
     titulo: `${m.titulo} · ${j.titulo}`,
     html: `<div class="pagina"><div class="pagina-corpo">${F.avisoLimite(fechado)}
-      ${F.capa({ voltarHTML: F.voltar(`#/jornada/${j.id}`, `${j.titulo} · missão ${m.numero} de ${ms.length}`), titulo: m.titulo, objetivo: m.resultado,
+      ${F.capa({ voltarHTML: F.voltar(`#/jornada/${j.id}`, `${j.titulo} · missão ${m.numero}`), titulo: m.titulo, objetivo: m.resultado,
         meta: [F.metaItem('map', ilha.titulo), C.feito('missao', m.id) ? F.metaItem('circle-check', 'Concluída') : ''],
         acoes: `${F.botaoPDF()}${F.botaoCopiarLink()}` })}
       <div class="indice-movel"></div>

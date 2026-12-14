@@ -32,10 +32,13 @@ a.voce-linha:hover, button.voce-linha:hover { background: var(--hover-fundo); te
 .voce-linha small { color: var(--texto-3); line-height: 1.4; }
 .voce-tema { cursor: default; }
 .voce-tema .temas { min-width: 230px; }
-.voce-progresso .voce-linha { padding-inline: 0; }
+/* Salvos mora no bloco do nível, mas é outro destino: linha de separação para não
+   parecer parte do visual de nível */
+.voce-progresso .voce-linha { padding-inline: 0; border-top: 1px solid var(--borda); border-radius: 0; padding-top: 14px; }
 @media (min-width: 901px) {
   /* Desktop: perfil e a lista final ocupam a largura; plano/progresso e conquistas/certificados lado a lado */
-  .voce-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* align start: o card Planos não estica até a altura do bloco do nível (vazio enorme) */
+  .voce-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .voce-perfil, .voce-config { grid-column: 1 / -1; }
   .voce-dupla { grid-column: 1 / -1; }
 }
