@@ -1,10 +1,10 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612141040';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612141040';
-import * as C from '../conta.js?v=202612141040';
-import * as D from '../dados.js?v=202612141040';
-import { render } from '../app.js?v=202612141040';
-import { linhaNivel } from './nivel.js?v=202612141040';
+import { MARCA } from '../marca.js?v=202612141100';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612141100';
+import * as C from '../conta.js?v=202612141100';
+import * as D from '../dados.js?v=202612141100';
+import { render } from '../app.js?v=202612141100';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612141100';
 import './planos.js'; // botão do pacote de prompts
 await cssDaTela(import.meta.url);
 
@@ -21,7 +21,7 @@ export async function perfil() {
     titulo: 'Perfil',
     classe: 'estreito',
     html: `<header class="cab"><h1>Perfil</h1><p>${vis ? 'Você está explorando sem conta. Crie a sua para não perder o que já fez.' : 'Seus dados, o tema, a senha e o plano.'}</p>
-        <p><a class="btn fantasma" href="#/nivel">${ic('trending-up')}${esc(L.atual.nome)} · nível ${L.n}</a></p></header>
+        ${nivelVisualHTML(L, { tamanho: 'p', href: '#/nivel' })}</header>
       ${C.admin() ? `<p class="card pad">${ic('key-round', 'p')} <b>Conta de administrador.</b> Tudo liberado e sem limite. O nível real começa no 1, como o de todo mundo; use "Ver como" no topo para simular outro.</p>` : ''}
       ${vis ? `<section class="secao card pad"><h2>Criar a sua conta</h2><p class="mudo">O que você fez até aqui continua na conta nova.</p>
         <form id="f-conta" novalidate style="display:grid;gap:14px;margin-top:12px">
@@ -94,11 +94,10 @@ export async function voce() {
   const vis = C.visitante();
   const nome = vis ? 'Visitante' : primeiroNome(p.nome);
   const inicial = esc(nome.trim()[0] || 'M').toUpperCase();
-  const pct = L.alvoN ? Math.round((L.feitos / L.alvoN) * 100) : 100;
   const linha = (href, icone, t, sub, extra = '') => `<a class="voce-linha" href="${href}" ${extra}>${ic(icone)}<span><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</span>${ic('chevron-right')}</a>`;
   return {
     titulo: 'Você',
-    html: `<header class="cab"><h1>${esc(nome)}</h1><p>Nível ${L.n} · ${esc(L.atual.nome)} · ${esc(L.txt)}</p></header>
+    html: `<header class="cab"><h1>${esc(nome)}</h1></header>
       <div class="voce-grade">
         <a class="card pad voce-card voce-perfil" href="#/perfil">
           <span class="voce-avatar" aria-hidden="true">${inicial}</span>
@@ -110,8 +109,7 @@ export async function voce() {
         </section>
         <section class="card pad voce-card voce-progresso">
           <a class="voce-bloco-link" href="#/nivel"><span class="voce-txt"><b>Seu nível</b><small>Os 5 títulos, suas medalhas e o certificado</small></span>${ic('chevron-right')}</a>
-          <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${L.alvoN}" aria-valuenow="${L.feitos}" aria-label="${L.feitos} de ${L.alvoN}"><i style="width:${pct}%"></i></div>
-          <p class="mudo">${esc(L.txt)}</p>
+          ${nivelVisualHTML(L, { tamanho: 'm' })}
           ${linha('#/salvos', 'bookmark', 'Salvos', 'O que você guardar com o marcador no canto dos cards aparece aqui.')}
         </section>
         <div class="voce-dupla">
@@ -137,6 +135,7 @@ export async function voce() {
 
 // Como funciona (pedido do Pedro: "explicar o que é a comunidade, como ela vai ajudar ele, os níveis e como usar, de jeito fácil")
 export async function comoFunciona() {
+  const L = await linhaNivel();
   const passo = (n, t, s) => `<li class="card pad" style="display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start"><span class="passo-n">${n}</span><span><b>${t}</b><small class="fraco" style="display:block;margin-top:4px">${s}</small></span></li>`;
   return {
     titulo: 'Como funciona',
@@ -152,7 +151,7 @@ export async function comoFunciona() {
       <section class="secao"><h2>Ilhas, baús e sequência</h2>
         <p class="mudo">Cada jornada tem ilhas. Concluiu todas as missões de uma ilha, você a conquista e abre um baú: escolhe um conteúdo Pro que fica liberado para sempre.</p>
         <p class="mudo">Faça pelo menos 1 missão por dia para não perder a sequência. Todo mês tem uma temporada nova, com o assunto de IA do momento.</p>
-        <p class="mudo">Seu título no perfil sobe com 4, 7, 12 e 20 missões concluídas.</p></section>
+        ${escadaMiniHTML(L)}</section>
       <div class="acoes" style="margin-top:24px"><a class="btn acao" href="#/inicio">Ver o meu próximo passo${ic('arrow-right')}</a><a class="btn fantasma" href="#/nivel">Ver seu nível</a></div>`,
   };
 }

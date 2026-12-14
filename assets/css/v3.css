@@ -398,11 +398,75 @@ details.recolhe + details.recolhe { margin-top: 10px; }
 .insight { padding: 24px; display: grid; gap: 16px; }
 .etiqueta { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--texto-2); border: 1px solid var(--borda-forte); border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
 /* ---------- Níveis ---------- */
-.nivel-topo { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; align-items: center; }
-.nivel-topo .midia { aspect-ratio: 1 / 1; }
+/* Nível em destaque visual (nivelVisualHTML em telas/nivel.js): selo com a arte do nível,
+   número grande em lima, barra e contagem curta. Mesmo desenho em Seu nível, Você, Perfil,
+   Conquistas e no chip do topo; lima só no número e no preenchimento da barra. */
+.nivel-visual { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; color: var(--texto); }
+a.nivel-visual { grid-template-columns: auto minmax(0, 1fr) auto; }
+a.nivel-visual:hover { text-decoration: none; }
+a.nivel-visual > .ic { color: var(--texto-3); }
+.nivel-selo { position: relative; width: 72px; height: 72px; flex: none; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--destaque) 55%, transparent); background: var(--superficie-2); }
+.nivel-selo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; border-radius: 50%; }
+.nivel-selo-n { position: absolute; right: -6px; bottom: -6px; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--acao); color: var(--acao-texto);
+  border: 2px solid var(--superficie); font: 800 1.0625rem/1 var(--drive-font-display); }
+.nivel-corpo { display: grid; gap: 6px; min-width: 0; }
+.nivel-rot { font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-3); }
+.nivel-nome { font: 800 1.375rem/1.15 var(--drive-font-display); letter-spacing: -.015em; color: var(--texto); }
+.nivel-barra { display: block; max-width: 560px; }
+.nivel-pe { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: baseline; color: var(--texto-2); font-size: .9375rem; line-height: 1.45; }
+.nivel-pe b { color: var(--texto); }
+.nivel-pe .nv-num { font-size: 1.0625rem; }
+.nivel-ponto { color: var(--texto-3); }
+/* Grande: tela Seu nível */
+.nv-g { gap: 24px; }
+.nv-g .nivel-selo { width: 112px; height: 112px; }
+.nv-g .nivel-selo-n { width: 44px; height: 44px; font-size: 1.5rem; right: -8px; bottom: -8px; }
+.nv-g .nivel-nome { font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem); line-height: 1.05; }
+.nv-g .nivel-barra { height: 10px; }
+.nv-g .nivel-pe { font-size: 1rem; }
+.nv-g .nivel-pe .nv-num { font-size: 1.25rem; }
+/* Pequeno: Perfil */
+.nv-p { gap: 14px; padding: 14px 16px; border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie); }
+.nv-p:hover { border-color: var(--borda-forte); }
+.nv-p .nivel-selo { width: 56px; height: 56px; }
+.nv-p .nivel-selo-n { width: 26px; height: 26px; font-size: .875rem; right: -5px; bottom: -5px; }
+.nv-p .nivel-nome { font-size: 1.125rem; }
+.nivel-topo { display: grid; gap: 16px; }
+.nivel-frase { font-size: 1.0625rem; max-width: 58ch; }
+@media (max-width: 560px) {
+  .nv-g { gap: 16px; }
+  .nv-g .nivel-selo { width: 84px; height: 84px; }
+  .nv-g .nivel-selo-n { width: 36px; height: 36px; font-size: 1.25rem; }
+  .nivel-visual { gap: 14px; }
+  .nivel-selo { width: 64px; height: 64px; }
+}
+/* Escada compacta dos 5 títulos (Como funciona) */
+.escada-mini { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.escada-mini li { position: relative; display: grid; justify-items: center; gap: 4px; text-align: center; padding: 14px 6px 12px;
+  border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie); }
+.escada-mini-n { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--superficie-2); color: var(--texto-3); font: 800 1rem/1 var(--drive-font-display); }
+.escada-mini b { font-size: .875rem; line-height: 1.2; color: var(--texto-2); overflow-wrap: anywhere; }
+.escada-mini small { font-size: .75rem; color: var(--texto-3); line-height: 1.3; }
+.escada-mini li.feito .escada-mini-n { color: var(--texto); border: 1px solid var(--borda-forte); }
+.escada-mini li.atual { border-color: var(--destaque); }
+.escada-mini li.atual .escada-mini-n { background: var(--acao); color: var(--acao-texto); }
+.escada-mini li.atual b { color: var(--texto); }
+@media (max-width: 560px) {
+  .escada-mini { gap: 6px; }
+  .escada-mini li { padding: 12px 3px 10px; border-radius: 12px; }
+  .escada-mini-n { width: 30px; height: 30px; font-size: .875rem; }
+  .escada-mini b { font-size: .6875rem; letter-spacing: -.01em; overflow-wrap: normal; }
+  .escada-mini small { font-size: .6875rem; }
+}
 .escada { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .degrau { padding: 12px; display: grid; gap: 8px; align-content: start; }
-.degrau .midia { aspect-ratio: 1 / 1; border-radius: 10px; }
+.degrau .midia { aspect-ratio: 1 / 1; border-radius: 12px; }
+.degrau-n { position: absolute; left: 8px; top: 8px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(27, 0, 57, .72); color: #fff; font: 800 .9375rem/1 var(--drive-font-display); }
+.degrau.atual .degrau-n { background: var(--acao); color: var(--acao-texto); }
 .degrau.atual { border-color: var(--destaque); }
 .degrau.longe .midia img { opacity: .55; }
 /* Etiqueta "Você está aqui" */
@@ -1073,6 +1137,19 @@ body.pub { min-height: 100vh; background: var(--fundo); color: var(--texto); }
 .pub-jornadas small { color: var(--texto-3); }
 .pub-rodape { padding: 24px; text-align: center; font-size: .875rem; color: var(--texto-3); border-top: 1px solid var(--borda); }
 .pub-rodape a { color: var(--texto-2); }
+/* Chip do nível no topo: mesmo selo do componente visual, na altura do chip do jogo */
+.nivel-chip { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); text-decoration: none; }
+.nivel-chip:hover { border-color: var(--borda-forte); background: var(--superficie-2); text-decoration: none; }
+.nivel-chip .nivel-selo { width: 38px; height: 38px; border-width: 1px; }
+.nivel-chip .nivel-selo-n { width: 20px; height: 20px; font-size: .75rem; right: -5px; bottom: -5px; border-width: 1px; }
+.nivel-chip-txt { display: grid; gap: 1px; }
+.nivel-chip-txt b { font-size: .8125rem; line-height: 1.1; }
+.nivel-chip-txt small { font-size: .6875rem; color: var(--texto-3); line-height: 1.1; }
+@media (max-width: 900px) {
+  .nivel-chip { min-height: 40px; padding: 3px; border-radius: 50%; }
+  .nivel-chip .nivel-selo { width: 32px; height: 32px; }
+  .nivel-chip-txt { display: none; }
+}
 /* Card do jogo no topo (sequência + missões rumo à medalha) */
 .jogo-chip { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); text-decoration: none; }
 .jogo-chip:hover { border-color: var(--borda-forte); background: var(--superficie-2); text-decoration: none; }
