@@ -49,9 +49,8 @@ export function cortarTextoLog(s: string): string {
 // engolido, mesmo padrão de registrarProgressoLP. As colunas novas da
 // Task 1 (estilo, fotos_por, progresso_id — F1/F5/F8) só chegam via
 // `extra`, que só os call sites de LP passam; nos outros tipos ficam null.
-// Atenção: as colunas novas ainda não existem no banco ao vivo (a
-// migration da Task 1 só é aplicada na Task 12); até lá, o insert com elas
-// falha e registrar() devolve null sem quebrar a geração.
+// As colunas existem no banco ao vivo (conferido em 2026-12-14: a tabela
+// grava estilo e custo normalmente).
 export async function registrar(uid: string, tipo: string, g: Awaited<ReturnType<typeof gerar>>, imagens = 0, extra?: { estilo?: string; fotosPor?: 'embedding' | 'relevancia'; progressoId?: string | null; custoExtraUsd?: number; tokensExtraIn?: number; prazoFinal?: number }): Promise<number | null> {
   try {
     // Item 26: custo_usd é a soma de todas as tentativas (g.custoUsd, que já
@@ -128,9 +127,9 @@ export function textoPromptSemFotos(corpo: unknown): { sistema: string; usuario:
 // (Review Focus 3). O registro nunca quebra a geração: qualquer erro é
 // engolido, mesmo padrão de registrarProgressoLP. Sem chamadaId não há
 // linha a ligar — sai sem inserir e sem lançar.
-// Atenção: a tabela ia_prompt_resposta_v3 ainda não existe no banco ao
-// vivo (a migration da Task 1 só é aplicada na Task 12); até lá, o insert
-// falha e é engolido sem quebrar a geração.
+// Retenção (decisão do Pedro): prompt e briefing apagam com 2 dias — a
+// faxina diária mora em supabase/final-aj7-retencao-prompt.sql. O que fica
+// é o registro agregado em ia_chamadas_v3 (custo, tipo, usuário), sem texto.
 export async function registrarPromptResposta(chamadaId: number | null, campos: {
   user_id: string; progressoId?: string | null; estilo?: string;
   promptTexto: string; promptSistemaChars: number; promptUsuarioChars: number;
