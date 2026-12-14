@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612142359';
-import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612142359';
-import { sb } from './supabase.js?v=202612142359';
-import * as D from './dados.js?v=202612142359';
+import { MARCA } from './marca.js?v=202612141333';
+import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612141333';
+import { sb } from './supabase.js?v=202612141333';
+import * as D from './dados.js?v=202612141333';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -70,17 +70,19 @@ const SECOES = {
     const resumo = await D.resumoLanding();
     // Projetos com vídeo primeiro (seleção já pronta no resumo): o vídeo é do próprio repositório e mostra o projeto rodando
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    // Pedido do Pedro: sequência de passos fácil e prática, com o ganho
-    // real de cada projeto, em vez de cards iguais. Os textos dos passos
-    // reaproveitam o "como usar" e a linha que já existiam nos dados.
-    $('#lp-projetos-linha').textContent = resumo.projetos_como_usar;
+    // Pedido do Pedro: passos que fazem sentido de primeira leitura para
+    // quem nunca viu — valor antes do mecanismo — e só três projetos de
+    // exemplo, sem ocupar a tela inteira da LP. Subtítulo na direção
+    // ditada por ele: usar o projeto ou vender para empresas e pequenos
+    // negócios.
+    $('#lp-projetos-linha').textContent = 'São sistemas prontos: você instala com um prompt, usa no seu negócio ou vende para empresas e pequenos negócios.';
     const passos = [
-      ['Escolha o projeto', 'Use no seu negócio ou venda como renda extra.'],
-      ['Cole o prompt no seu agente', 'Claude Code, Codex ou Cursor: ele faz o resto.'],
-      ['Confira, use ou venda', 'Os passos de cada projeto servem para conferir.'],
+      ['Escolha pelo resultado', 'Página que vende no celular, TV da recepção: escolha o que você quer entregar.'],
+      ['Instale com um prompt', 'Cole o prompt no Claude Code, Codex ou Cursor e ele monta tudo para você.'],
+      ['Use ou venda', 'Confira com os passos do projeto, entregue funcionando e cobre pelo serviço.'],
     ];
     $('#lp-passos').innerHTML = passos.map(([t, l], k) => `<li><span class="lp-passo-n">${k + 1}</span><div><b>${esc(t)}</b><p>${esc(l)}</p></div></li>`).join('');
-    $('#lp-projetos').innerHTML = resumo.projetos.map((x) => {
+    $('#lp-projetos').innerHTML = resumo.projetos.slice(0, 3).map((x) => {
       const v = x.video;
       const midia = v ? `<span class="lp-projeto-midia"><video src="${src(v.src)}" poster="${src(v.poster)}" muted loop playsinline ${calmo ? 'controls' : 'autoplay'} preload="metadata" aria-label="${esc(v.legenda || x.titulo)}"></video></span>`
         : `<span class="lp-projeto-midia">${img(x.capa, x.capa_640, '')}</span>`;
@@ -442,7 +444,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612142359');
+          const MO = await import('./motion.js?v=202612141333');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
