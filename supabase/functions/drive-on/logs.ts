@@ -16,7 +16,25 @@ export function logLP(evento: string, campos: Record<string, unknown>): void {
   try { console.log(linhaLogLP(evento, campos)); } catch { /* log nunca quebra a geração */ }
 }
 export function logErroLP(fase: string, campos: Record<string, unknown>): void {
-  try { console.error(linhaLogLP('lp_erro', { nivel: 'erro', fase, ...campos })); } catch { /* log nunca quebra a geração */ }
+  logErro('lp', fase, campos);
+}
+// Item 51: erro de qualquer ação era registrado como 'lp_erro', mesmo vindo
+// do chat ou do carrossel — quem investigava procurava na LP à toa. Agora o
+// evento é 'erro' e a ação certa vai no campo `acao`; logErroLP continua
+// existindo só para as fases que são da LP mesmo.
+export function logErro(acao: string, fase: string, campos: Record<string, unknown>): void {
+  try { console.error(linhaLogLP('erro', { nivel: 'erro', acao, fase, ...campos })); } catch { /* log nunca quebra a geração */ }
+}
+// Item 51: registro que falha deixa rastro. Antes, registrar(),
+// registrarPromptResposta() e registrarProgressoLP() engoliam o erro sem
+// nenhuma linha no log: a chamada sumia e ninguém sabia o porquê.
+export function logRegistroFalhou(acao: string, registro: string, erro: unknown, campos: Record<string, unknown> = {}): void {
+  try {
+    console.error(linhaLogLP('registro_falhou', {
+      nivel: 'erro', acao, registro, ...campos,
+      erro: String((erro as { message?: string })?.message || erro || 'sem resposta do banco').slice(0, 200),
+    }));
+  } catch { /* log nunca quebra a geração */ }
 }
 export async function sha256Hex(s: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -51,9 +69,9 @@ export async function registrar(uid: string, tipo: string, g: Awaited<ReturnType
     }).select('id').single();
     // Item 9: registro travado não segura a resposta além do orçamento.
     const { data, error } = await comPrazo(insert, Math.max(1, tempoRestanteMs(5000, extra?.prazoFinal)), 'registro da chamada');
-    if (error || !data) return null;
+    if (error || !data) { logRegistroFalhou(tipo, 'ia_chamadas_v3', error, { user_id: uid }); return null; }
     return (data as { id: number }).id ?? null;
-  } catch { /* registro nunca quebra a geração */ return null; }
+  } catch (e) { logRegistroFalhou(tipo, 'ia_chamadas_v3', e, { user_id: uid }); return null; }
 }
 
 // Item 24: devolução de cota conferida. Antes, o resultado do RPC era
@@ -126,7 +144,7 @@ export async function registrarPromptResposta(chamadaId: number | null, campos: 
       sha256Hex(promptTexto),
       respostaTexto != null ? sha256Hex(respostaTexto) : Promise.resolve(null as string | null),
     ]);
-    await comPrazo(sb.from('ia_prompt_resposta_v3').insert({
+    const { error } = await comPrazo(sb.from('ia_prompt_resposta_v3').insert({
       chamada_id: chamadaId, user_id: campos.user_id, progresso_id: campos.progressoId ?? null,
       estilo: campos.estilo ?? null, prompt_hash: promptHash,
       prompt_sistema_chars: campos.promptSistemaChars, prompt_usuario_chars: campos.promptUsuarioChars,
@@ -134,7 +152,8 @@ export async function registrarPromptResposta(chamadaId: number | null, campos: 
       resposta_chars: respostaTexto != null ? respostaTexto.length : 0,
       resposta_texto: respostaTexto, modelo: campos.modelo ?? null,
     }), Math.max(1, tempoRestanteMs(5000, campos.prazoFinal)), 'registro de prompt');
-  } catch { /* registro nunca quebra a geração */ }
+    if (error) logRegistroFalhou('lp', 'ia_prompt_resposta_v3', error, { user_id: campos.user_id, chamada_id: chamadaId });
+  } catch (e) { logRegistroFalhou('lp', 'ia_prompt_resposta_v3', e, { user_id: campos.user_id, chamada_id: chamadaId }); }
 }
 
 // ---------- Progresso da geração de LP (Fase 4, item 12) ----------
@@ -155,11 +174,6 @@ export function progressoIdValido(v: unknown): v is string {
 export async function registrarProgressoLP(uid: string, id: string | null, etapa: EtapaProgressoLP, erro?: string, prazoFinal?: number): Promise<void> {
   if (!id || !progressoIdValido(id)) return;
   try {
-    // A coluna `erro` é criada pela migration final-aj5 (Task 1) e só é
-    // aplicada no banco ao vivo na Task 12: até lá o upsert com `erro`
-    // falha e é engolido aqui, sem quebrar a geração — mesmo padrão das
-    // Tasks 5 e 6 (coluna inexistente). O console.error do handler já
-    // registra o motivo desde agora.
     const obj: Record<string, unknown> = { id, user_id: uid, etapa };
     if (etapa === 'erro' && erro) obj.erro = erro.slice(0, 200);
     // Item 9: progresso travado no banco não segura a geração; o prazo é o
@@ -168,27 +182,33 @@ export async function registrarProgressoLP(uid: string, id: string | null, etapa
     const ms = Math.max(1, tempoRestanteMs(5000, prazoFinal));
     const limite = Date.now() + ms;
     const restanteMs = () => Math.max(1, limite - Date.now());
-    // Revisão do PR #57 (achado 6): 'erro' é estado final. Quando o handler
-    // estoura o orçamento, ele grava 'erro', devolve a cota e responde — mas
-    // o trabalho de fundo continua e, ao terminar, gravaria 'pronto' por
-    // cima, fazendo a tela mostrar sucesso de uma geração já encerrada em
-    // erro. Antes de gravar qualquer etapa que não seja 'erro', confere a
-    // etapa atual: se já é 'erro' (ou 'pronto', para etapa intermediária
-    // atrasada), não grava nada. Se a conferência estoura o prazo, também
-    // nada é gravado. Resta uma janela pequena entre conferir e gravar
-    // (fechá-la de vez pediria uma escrita condicional no banco); o caminho
-    // comum do estouro fica barrado. 'erro' sempre grava, por cima de tudo.
-    if (etapa !== 'erro') {
-      const { data: atual } = await comPrazo(
-        sb.from('ia_progresso_v3').select('etapa').eq('id', id).maybeSingle(), restanteMs(), 'progresso');
-      const etapaAtual = (atual as { etapa?: string } | null)?.etapa;
-      if (etapaAtual === 'erro' || (etapaAtual === 'pronto' && etapa !== 'pronto')) return;
+    // Item 60: o id vem do navegador. Antes, o upsert por id sobrescrevia a
+    // linha de outra pessoa se o UUID dela fosse usado — inclusive trocando
+    // o dono. Agora a linha existente só é tocada se for deste usuário:
+    // conferência de dono + escrita condicionada ao dono. Linha nova entra
+    // por insert (se outra pessoa gravar o mesmo id no meio do caminho, o
+    // insert falha e nada é sobrescrito).
+    // Revisão do PR #57 (achado 6): 'erro' é estado final para a dona — etapa
+    // atrasada não grava 'pronto' por cima de 'erro' (nem etapa intermediária
+    // por cima de 'pronto'). 'erro' da dona sempre grava.
+    const { data: atual, error: erroLeitura } = await comPrazo(
+      sb.from('ia_progresso_v3').select('etapa,user_id').eq('id', id).maybeSingle(), restanteMs(), 'progresso');
+    if (erroLeitura) { logRegistroFalhou('lp', 'ia_progresso_v3', erroLeitura, { user_id: uid, etapa }); return; }
+    const linha = atual as { etapa?: string; user_id?: string } | null;
+    if (linha && linha.user_id !== uid) return; // UUID de outra pessoa: não toca
+    if (linha && etapa !== 'erro' && (linha.etapa === 'erro' || (linha.etapa === 'pronto' && etapa !== 'pronto'))) return;
+    if (linha) {
+      const { error } = await comPrazo(
+        sb.from('ia_progresso_v3').update(obj).eq('id', id).eq('user_id', uid), restanteMs(), 'progresso');
+      if (error) { logRegistroFalhou('lp', 'ia_progresso_v3', error, { user_id: uid, etapa }); return; }
+    } else {
+      const { error } = await comPrazo(sb.from('ia_progresso_v3').insert(obj), restanteMs(), 'progresso');
+      if (error) { logRegistroFalhou('lp', 'ia_progresso_v3', error, { user_id: uid, etapa }); return; }
     }
-    await comPrazo(sb.from('ia_progresso_v3').upsert(obj, { onConflict: 'id' }), restanteMs(), 'progresso');
     if (etapa === 'pronto' || etapa === 'erro') {
       // Limpeza: no fim da geração, apaga os registros deste usuário com mais
       // de 1 dia, para a tabela não crescer sem fim. Só o registro atual fica.
       await comPrazo(sb.from('ia_progresso_v3').delete().eq('user_id', uid).lt('atualizado_em', new Date(Date.now() - 24 * 3600 * 1000).toISOString()).neq('id', id), restanteMs(), 'limpeza de progresso');
     }
-  } catch { /* progresso nunca quebra a geração */ }
+  } catch (e) { logRegistroFalhou('lp', 'ia_progresso_v3', e, { user_id: uid, etapa }); }
 }

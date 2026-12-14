@@ -1,13 +1,13 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640 } from '../ui.js?v=202612142000';
-import * as C from '../conta.js?v=202612142000';
-import * as D from '../dados.js?v=202612142000';
-import * as F from './forbia.js?v=202612142000';
-import { cssDaTela } from '../ui.js?v=202612142000';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612142000';
-import { abasNegocios } from './abas-negocios.js?v=202612142000';
-import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612142000';
-import { textoBiblioteca } from '../busca.js?v=202612142000';
+import { esc, enderecoSeguro, ic, img, video, v640 } from '../ui.js?v=202612142100';
+import * as C from '../conta.js?v=202612142100';
+import * as D from '../dados.js?v=202612142100';
+import * as F from './forbia.js?v=202612142100';
+import { cssDaTela } from '../ui.js?v=202612142100';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612142100';
+import { abasNegocios } from './abas-negocios.js?v=202612142100';
+import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612142100';
+import { textoBiblioteca } from '../busca.js?v=202612142100';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
@@ -74,14 +74,14 @@ export async function projetoEtapa(slug, n) {
     apresentacao = `<div class="midia">${midia}</div>${m0?.legenda ? `<p class="legenda">${esc(m0.legenda)}</p>` : ''}
       ${F.bloco('faz_por_voce', `<p>${esc(p.cenario)}</p>
         <p><b>Quem usa:</b> ${p.quem_usa.map(esc).join(', ')}.</p>
-        <p><b>O que você ganha:</b> ${esc(p.ganho)}${p.negocio?.link ? ` <a href="${p.negocio.link}">Ver em Negócios com IA: ${esc(p.negocio.nome)}</a>` : ''}</p>${galeria}`, 'O que faz por você')}
+        <p><b>O que você ganha:</b> ${esc(p.ganho)}${p.negocio?.link ? ` <a href="${esc(enderecoSeguro(p.negocio.link))}">Ver em Negócios com IA: ${esc(p.negocio.nome)}</a>` : ''}</p>${galeria}`, 'O que faz por você')}
       ${fechado ? '' : F.bloco('prompt_pronto', `<p class="mudo">${esc(todos.como_usar)}</p>
         <div id="pp-wrap">${F.prompt({ grande: true, texto: p.primeiro_passo.prompt, resultado: p.primeiro_passo.resultado, rotulo: 'Prompt de instalação para o Claude Code, o Codex ou o Cursor' }).replace(/<pre id="[^"]+">/, `<pre id="pp-${esc(p.slug)}">`)}</div>`, 'Prompt de instalação')}
       ${F.resumo({ precisa: `<p>${esc(p.precisa)}</p>`, testes: p.primeiros_testes })}`;
     fim = `${F.praticas(p.cuidados, 'Cuidados')}
       ${F.recolhe('Detalhes técnicos', `<dl class="precisa">
         ${[['Nome do repositório', dt.codinome], ['Autor', dt.autor], ['Stack', dt.stack], ['Linguagem', dt.linguagem], ['Atualizado', dt.atualizado]].filter(([, v]) => v).map(([k2, v]) => `<div><dt>${k2}</dt><dd>${esc(v)}</dd></div>`).join('')}
-        ${dt.repositorio ? `<div><dt>GitHub</dt><dd><a href="${esc(dt.repositorio)}" target="_blank" rel="noopener">${esc(dt.repositorio)}</a></dd></div>` : ''}</dl>
+        ${dt.repositorio ? `<div><dt>GitHub</dt><dd><a href="${esc(enderecoSeguro(dt.repositorio))}" target="_blank" rel="noopener">${esc(dt.repositorio)}</a></dd></div>` : ''}</dl>
         ${dt.clone ? F.cmd(dt.clone) : ''}`)}
       ${F.linksFinais(p.acao.filter((a) => a.tipo === 'link' && F.ehGithub(a)))}`;
   }
@@ -192,7 +192,7 @@ export async function ferramenta(slug) {
   const botoes = [f.acao, f.acao_2].filter((a, k, l) => a?.url && l.findIndex((b) => b?.url === a.url) === k);
   const passos = `<ol class="passos">${f.passos.map((p) => {
     let acao = '';
-    if (p.acao?.tipo === 'link') acao = `<a class="btn pequeno" href="${esc(p.acao.url)}" target="_blank" rel="noopener">${ic('external-link')}Abrir</a>`;
+    if (p.acao?.tipo === 'link') acao = `<a class="btn pequeno" href="${esc(enderecoSeguro(p.acao.url))}" target="_blank" rel="noopener">${ic('external-link')}Abrir</a>`;
     if (p.acao?.tipo === 'copiar_prompt') acao = `<button class="btn pequeno" data-copiar="#${idp}">${ic('copy')}Copiar</button>`;
     return `<li class="passo"><span class="passo-n">${p.n}</span><div class="passo-txt"><h3>${esc(p.titulo)}</h3>${p.texto ? `<p>${F.mdl(p.texto)}</p>` : ''}
       ${acao ? `<div class="acoes">${acao}</div>` : ''}${F.comoSaber(p.como_saber)}</div></li>`;

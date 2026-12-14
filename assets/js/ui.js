@@ -1,6 +1,7 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612142000';
-import { raiz } from './marca.js?v=202612142000';
+import { ICONES } from './icones.js?v=202612142100';
+import { raiz } from './marca.js?v=202612142100';
+export { enderecoSeguro } from './endereco.js?v=202612142100';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);
@@ -83,17 +84,40 @@ export async function copiar(texto, botao) {
   return ok;
 }
 
-// Modal simples (nível novo, Pro ligado)
+// Modal simples (nível novo, Pro ligado).
+// Item 56: trava de foco e retorno de foco. Antes, o Tab escapava para a
+// tela atrás do modal e, ao fechar, o foco se perdia no começo da página —
+// quem usa teclado ficava perdido atrás da janela de vitória/baú. Agora o
+// Tab circula só dentro do modal e o fechar devolve o foco para o elemento
+// que abriu (se ele ainda estiver na tela).
 export function modal(html, { classe = '', aoFechar = null } = {}) {
   const f = document.createElement('div');
   f.className = 'modal-fundo';
   f.innerHTML = `<div class="card modal ${classe}" role="dialog" aria-modal="true">${html}</div>`;
-  const fechar = () => { if (!f.isConnected) return; f.remove(); document.removeEventListener('keydown', esc_); aoFechar?.(); };
-  const esc_ = (e) => { if (e.key === 'Escape') fechar(); };
+  const quemAbriu = document.activeElement;
+  const focaveis = () => [...f.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+    .filter((el) => !el.disabled && el.offsetParent !== null);
+  const fechar = () => {
+    if (!f.isConnected) return;
+    f.remove();
+    document.removeEventListener('keydown', tecla);
+    if (quemAbriu?.isConnected) quemAbriu.focus();
+    aoFechar?.();
+  };
+  const tecla = (e) => {
+    if (e.key === 'Escape') { fechar(); return; }
+    if (e.key !== 'Tab') return;
+    const lista = focaveis();
+    if (!lista.length) { e.preventDefault(); return; }
+    const primeiro = lista[0], ultimo = lista[lista.length - 1];
+    if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+    else if (!lista.includes(document.activeElement)) { e.preventDefault(); primeiro.focus(); }
+  };
   f.addEventListener('click', (e) => { if (e.target === f || e.target.closest('[data-fechar]')) fechar(); });
-  document.addEventListener('keydown', esc_);
+  document.addEventListener('keydown', tecla);
   document.body.append(f);
-  f.querySelector('button, a')?.focus();
+  (focaveis()[0] || f.querySelector('button, a'))?.focus();
   return fechar;
 }
 

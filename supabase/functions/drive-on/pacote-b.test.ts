@@ -35,7 +35,7 @@ function elo(tabela: string, inseriu = false, objUpdate?: Record<string, unknown
               : tabela === 'carrossel_rascunho_v3'
                 ? { data: objUpdate ? [{ id: 7 }] : { id: 7, user_id: 'uid-teste', status: 'gerando', erro: null }, error: null }
               : tabela === 'ia_progresso_v3' && etapaAtualProgresso
-                ? { data: { etapa: etapaAtualProgresso }, error: null }
+                ? { data: { etapa: etapaAtualProgresso, user_id: 'uid-teste' }, error: null }
                 : { data: null, error: null };
   const p = objUpdate && tabela === 'carrossel_rascunho_v3' && objUpdate.status && atrasarUpdateRascunhoMs > 0
     ? new Promise((ok) => setTimeout(() => { updatesConcluidos.push({ tabela, obj: objUpdate }); ok(resultado); }, atrasarUpdateRascunhoMs))
@@ -44,9 +44,9 @@ function elo(tabela: string, inseriu = false, objUpdate?: Record<string, unknown
   for (const m of ['select', 'eq', 'neq', 'is', 'lt', 'lte', 'gt', 'gte', 'order', 'limit', 'single', 'maybeSingle', 'delete']) {
     o[m] = () => elo(tabela, inseriu, objUpdate);
   }
-  o.insert = (obj: unknown) => { inserts.push({ tabela, obj: obj as Record<string, unknown> }); return elo(tabela, true); };
+  o.insert = (obj: unknown) => { inserts.push({ tabela, obj: obj as Record<string, unknown> }); if (tabela === 'ia_progresso_v3') upserts.push(obj as Record<string, unknown>); return elo(tabela, true); };
   o.upsert = (obj: unknown) => { upserts.push(obj as Record<string, unknown>); return elo(tabela, inseriu); };
-  o.update = (obj: unknown) => { updates.push({ tabela, obj: obj as Record<string, unknown> }); return elo(tabela, inseriu, obj as Record<string, unknown>); };
+  o.update = (obj: unknown) => { updates.push({ tabela, obj: obj as Record<string, unknown> }); if (tabela === 'ia_progresso_v3') upserts.push(obj as Record<string, unknown>); return elo(tabela, inseriu, obj as Record<string, unknown>); };
   o.then = p.then.bind(p);
   o.catch = p.catch.bind(p);
   return o;

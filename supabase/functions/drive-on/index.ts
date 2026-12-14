@@ -30,8 +30,8 @@
 // modelos importa base, logs importa base+modelos, midia importa base, e as ações importam dos anteriores.
 // Este index.ts só roteia: sessão, cotas e a chamada da ação. Os re-exports abaixo mantêm os nomes
 // que os testes importam de './index.ts'.
-import { ACOES_ANONIMO, CORS, json, MAGNIFIC, sb, usuarioAnonimo } from './base.ts';
-import { devolverCota, logErroLP, progressoIdValido, registrarProgressoLP } from './logs.ts';
+import { ACOES_ANONIMO, comCorsDoPedido, corsPara, json, MAGNIFIC, sb, segredoConfere, usuarioAnonimo } from './base.ts';
+import { devolverCota, logErro, logErroLP, progressoIdValido, registrarProgressoLP } from './logs.ts';
 import { comPrazo, erroDePrazo, lerCorpoJson, LIMITE_CORPO_BYTES, mensagemParaPessoa, ORCAMENTO_FUNCAO_MS, tempoRestanteMs } from './briefing.ts';
 import { chat, MAX_MSG, prazoChat } from './chat.ts';
 import { lp, prepararBriefingLP } from './lp.ts';
@@ -42,7 +42,7 @@ import { motion } from './motion.ts';
 import { buscarPacotesBancoLP } from './lp-stock.ts';
 export { ACOES_ANONIMO, usuarioAnonimo } from './base.ts';
 export { gerar, MODELOS, ORDEM_ANON } from './modelos.ts';
-export { cortarTextoLog, devolverCota, ETAPAS_PROGRESSO_LP, linhaLogLP, LIMITE_TEXTO_LOG, logErroLP, logLP, progressoIdValido, registrar, registrarProgressoLP, registrarPromptResposta, sha256Hex, textoPromptSemFotos, type EtapaProgressoLP } from './logs.ts';
+export { cortarTextoLog, devolverCota, ETAPAS_PROGRESSO_LP, linhaLogLP, LIMITE_TEXTO_LOG, logErro, logErroLP, logLP, progressoIdValido, registrar, registrarProgressoLP, registrarPromptResposta, sha256Hex, textoPromptSemFotos, type EtapaProgressoLP } from './logs.ts';
 export { baixarBytes, erroParaPessoa, lerCorpoJson, LIMITE_CORPO_BYTES, mensagemParaPessoa, ORCAMENTO_FUNCAO_MS } from './briefing.ts';
 export { arteBanco, buscarCandidatas, cosseno, embedsEmLote, escolherFotosPorSentido, linkSemMarca } from './midia.ts';
 export { lp, prepararMidiaBancoLP, receitaEstilo } from './lp.ts';
@@ -59,7 +59,12 @@ export { chat, prazoChat, TETO_CHAT_MS } from './chat.ts';
 // `atender` é exportado para o teste provar o estouro com orçamento curto;
 // em produção, o Deno.serve chama sem o segundo argumento.
 export async function atender(req: Request, orcamentoMs: number = ORCAMENTO_FUNCAO_MS): Promise<Response> {
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+  // Item 60: o CORS da resposta é o da origem deste pedido (app/landing no
+  // GitHub Pages ou servidor local), nunca `*` para qualquer site.
+  return comCorsDoPedido(req, () => atenderInterno(req, orcamentoMs));
+}
+async function atenderInterno(req: Request, orcamentoMs: number): Promise<Response> {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsPara(req) });
   if (req.method !== 'POST') return json(405, { erro: 'Use POST.' });
   const t0 = Date.now(); // ms_funcao: tempo dentro da função, da entrada à resposta (Parte 3D)
   const prazoFinal = t0 + orcamentoMs;
@@ -67,7 +72,9 @@ export async function atender(req: Request, orcamentoMs: number = ORCAMENTO_FUNC
   const restante = (tetoMs: number) => Math.max(1, tempoRestanteMs(tetoMs, prazoFinal));
   // Rascunho da manhã: só o pg_cron, com o segredo do Vault (o mesmo valor do secret CARROSSEL_MANHA_SEGREDO)
   const segredo = Deno.env.get('CARROSSEL_MANHA_SEGREDO') ?? '';
-  if (segredo && req.headers.get('x-drive-cron') === segredo) {
+  // Item 60: segredo do cron comparado em tempo constante; o dono do
+  // rascunho é conferido dentro de carrosselManha (item 25).
+  if (segredoConfere(req.headers.get('x-drive-cron') ?? '', segredo)) {
     let c: Record<string, unknown>;
     try { c = await lerCorpoJson(req, 64 * 1024, prazoFinal); } catch (e) {
       if ((e as { corpoGrande?: boolean }).corpoGrande) return json(413, { erro: 'Pedido grande demais.' });
@@ -177,7 +184,7 @@ export async function atender(req: Request, orcamentoMs: number = ORCAMENTO_FUNC
       // caminho seguro de conferência, não devolve: o episódio fica em log
       // estruturado (usuário, tipo, ação) para correção manual, aceitando a
       // perda registrada em vez de criar crédito sem certeza.
-      logErroLP('cota', { evento_cota: 'cota_conferencia_timeout', user_id: uid, tipo: tipoLimite, acao, erro: String((e as Error).message || e).slice(0, 200), decisao: 'sem_devolucao_sem_certeza' });
+      logErro(acao, 'cota', { evento_cota: 'cota_conferencia_timeout', user_id: uid, tipo: tipoLimite, acao, erro: String((e as Error).message || e).slice(0, 200), decisao: 'sem_devolucao_sem_certeza' });
       return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
     }
     if (consumiu.error || !consumiu.data) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
@@ -213,7 +220,7 @@ export async function atender(req: Request, orcamentoMs: number = ORCAMENTO_FUNC
     // mensagem escrita para a pessoa (ou a genérica).
     const detalhe = String((e as Error).message || e).slice(0, 200);
     const msgPessoa = mensagemParaPessoa(e);
-    logErroLP(acao, { progresso_id: progressoId, erro: detalhe });
+    logErro(acao, acao, { progresso_id: progressoId, erro: detalhe });
     await registrarProgressoLP(uid, progressoId, 'erro', msgPessoa, prazoFinalizacao);
     const usoFinal = (tipoLimite ? await devolverCota(uid, tipoLimite, prazoFinalizacao) : null) || uso;
     // Estouro do orçamento: mesma resposta de "IA cheia, não contou" — a

@@ -18,7 +18,7 @@ function elo(resultado: unknown = { data: null, error: null }) {
   const o: Record<string, unknown> = {};
   for (const m of ['select', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'order', 'limit', 'single', 'maybeSingle', 'upsert', 'insert', 'delete', 'update']) {
     o[m] = (...args: unknown[]) => {
-      if (m === 'upsert') progressoGravado.push((args[0] as { etapa: string }).etapa);
+      if (m === 'upsert' || ((m === 'insert' || m === 'update') && (args[0] as { etapa?: string })?.etapa)) progressoGravado.push((args[0] as { etapa: string }).etapa);
       if (m === 'insert') chamadasDb.push(args[0]);
       return elo(resultado);
     };
@@ -38,7 +38,7 @@ mock.module('npm:@supabase/supabase-js@2', () => ({
 (globalThis as unknown as { Deno: unknown }).Deno = {
   env: {
     get: (k: string) =>
-      ({ SUPABASE_URL: 'https://x.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'k', GEMINI_API_KEY: '', MAGNIFIC_API_KEY: 'm' } as Record<string, string>)[k] ?? '',
+      ({ SUPABASE_URL: 'https://x.supabase.co', SUPABASE_SERVICE_ROLE_KEY: 'k', GEMINI_API_KEY: 'chave-teste', MAGNIFIC_API_KEY: 'm' } as Record<string, string>)[k] ?? '',
   },
   serve: (h: unknown) => { handlerReq = h as (req: Request) => Promise<Response>; },
   readTextFile: (p: unknown) => Promise.resolve(String(p).includes('lp-follow-mouse') ? '# receita follow-mouse' : '# base lp-livre'),
