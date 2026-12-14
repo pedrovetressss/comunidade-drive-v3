@@ -13,7 +13,6 @@ export function usuarioAnonimo(u: unknown): boolean {
   const x = u as { is_anonymous?: unknown; app_metadata?: { provider?: unknown } } | null | undefined;
   return x?.is_anonymous === true || x?.app_metadata?.provider === 'anonymous';
 }
-// US$ por 1 milhão de tokens (entrada, saída com raciocínio, entrada em cache), tabela do Google AI Studio de 07/12/2026
 
 export const CORS = {
   'Access-Control-Allow-Origin': '*',

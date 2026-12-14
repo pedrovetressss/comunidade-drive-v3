@@ -6,8 +6,7 @@ import { custo, gerar } from './modelos.ts';
 // ---------- Log de aplicação da LP (F9) ----------
 // Canal único de log estruturado: 1 linha JSON por evento, só metadados —
 // nunca o texto do briefing nem base64 de foto (a foto fica no Supabase do
-// usuário, não no log). Funções puras, sem Supabase e sem rede; o deploy
-// envia só index.ts, então tudo novo vive aqui.
+// usuário, não no log). Funções puras, sem Supabase e sem rede.
 export const LIMITE_TEXTO_LOG = 200000; // teto de caracteres de texto guardado em log/tabela
 export function linhaLogLP(evento: string, campos: Record<string, unknown>): string {
   return JSON.stringify({ evento, ts: new Date().toISOString(), ...campos });

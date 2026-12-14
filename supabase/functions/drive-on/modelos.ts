@@ -17,6 +17,7 @@ export const MODELOS: Record<string, string[]> = { chat: ORDEM, lp: ORDEM_LP, po
 // Tem reserva de propósito: nunca travar numa IA só.
 export const ORDEM_ANON = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
 
+// US$ por 1 milhão de tokens (entrada, saída com raciocínio, entrada em cache), tabela do Google AI Studio de 07/12/2026
 const PRECO: Record<string, [number, number, number]> = {
   'gemini-3.1-flash-lite': [0.25, 1.5, 0.025],
   'gemini-3.5-flash-lite': [0.3, 2.5, 0.03],
