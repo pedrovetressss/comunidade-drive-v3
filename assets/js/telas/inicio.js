@@ -1,24 +1,26 @@
 // Início: a pergunta do dia, os 4 cards da planta 1.4 (página de vendas, carrosséis,
 // vídeo e JARVIS), a missão do dia (com a sequência) e o insight do dia.
 // Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612141230';
-import * as C from '../conta.js?v=202612141230';
-import * as D from '../dados.js?v=202612141230';
-import * as F from './forbia.js?v=202612141230';
-import { doDia } from './aprenda.js?v=202612141230';
-import { cssDaTela } from '../ui.js?v=202612141230';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612141330';
+import * as C from '../conta.js?v=202612141330';
+import * as D from '../dados.js?v=202612141330';
+import * as F from './forbia.js?v=202612141330';
+import { doDia } from './aprenda.js?v=202612141330';
+import { cssDaTela } from '../ui.js?v=202612141330';
 await cssDaTela(import.meta.url);
 
 // Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência
 function missaoDoDia(d, nome) {
   const s = C.sequencia();
   const fezHoje = C.E.perfil?.ultimo_dia_streak === new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
-  const seq = fezHoje ? `<b>${s}</b> ${s === 1 ? 'dia seguido' : 'dias seguidos'} · feito hoje`
-    : s ? `Faça hoje: <b>${s + 1}</b> dias seguidos` : 'Faça hoje e comece a sua sequência';
+  // &nbsp; prende cada pedaço: no celular a pílula quebra entre os pedaços, nunca no meio de "feito hoje"
+  const seq = fezHoje ? `<b>${s}</b>&nbsp;${s === 1 ? 'dia&nbsp;seguido' : 'dias&nbsp;seguidos'} · feito&nbsp;hoje`
+    : s ? `Faça&nbsp;hoje: <b>${s + 1}</b>&nbsp;dias&nbsp;seguidos` : 'Faça hoje e comece a sua&nbsp;sequência';
+  const feitas = C.missoesFeitas();
   return `<a class="card seguir-nivel missao-dia" href="${d.href}">${img(v640(d.jornada.capa), null, '')}
     <span><small class="rotulo">${d.ondeParou ? 'Continue de onde parou' : nome ? `${esc(nome)}, sua missão de hoje` : 'Sua missão de hoje'}</small>
       <b>${esc(d.titulo)}</b><small>${esc(d.jornada.titulo)} · ${esc(d.ilha.titulo)}</small>
-      <small class="hj-seq">${ic('flame', 'p')}<span>${seq}</span></small></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
+      <span class="hj-pilulas"><small class="hj-seq">${ic('flame', 'p')}<span>${seq}</span></small>${feitas ? `<small class="hj-feitas" aria-label="Você já fez ${feitas} ${feitas === 1 ? 'missão' : 'missões'}">${ic('target', 'p')}<span><b>${feitas}</b>&nbsp;${feitas === 1 ? 'missão&nbsp;feita' : 'missões&nbsp;feitas'}</span></small>` : ''}</span></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
 }
 
 export async function inicio() {

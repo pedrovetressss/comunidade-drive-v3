@@ -1,10 +1,10 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, ic, img, v640, selo } from '../ui.js?v=202612141230';
-import * as C from '../conta.js?v=202612141230';
-import * as D from '../dados.js?v=202612141230';
-import * as F from './forbia.js?v=202612141230';
-import { cssDaTela } from '../ui.js?v=202612141230';
+import { esc, ic, img, v640, selo } from '../ui.js?v=202612141330';
+import * as C from '../conta.js?v=202612141330';
+import * as D from '../dados.js?v=202612141330';
+import * as F from './forbia.js?v=202612141330';
+import { cssDaTela } from '../ui.js?v=202612141330';
 await cssDaTela(import.meta.url);
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
@@ -115,7 +115,7 @@ function cabecalhoDaJornada(j) {
 export async function lista() {
   const { jornadas: js } = await D.jornadas();
   const eng = js.find((x) => x.curso);
-  const temporada = await (await import('./temporada.js?v=202612141230')).blocoTemporada();
+  const temporada = await (await import('./temporada.js?v=202612141330')).blocoTemporada();
   // Se niveis.json falhar, some só a linha do certificado: o mapa abre do mesmo jeito
   const certificado = eng ? await linhaCertificado(eng).catch(() => '') : '';
   const grupos = jornadasAgrupadas(js);
@@ -152,7 +152,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612141230').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612141330').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha o pino e a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
