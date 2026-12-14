@@ -59,7 +59,7 @@ def resumo() -> dict:
                 # As ilhas reais da jornada (arte, título e missões): a seção
                 # da LP mostra o caminho, não só o card da jornada.
                 "ilhas": [
-                    {"titulo": i["titulo"], "capa": i.get("capa"), "missoes": len(i["missoes"])}
+                    {"titulo": i["titulo"], "capa": i.get("capa"), "missoes": len(i["missoes"]), "inicio": i["missoes"][0]["numero"] if i.get("missoes") else 1}
                     for i in x["ilhas"]
                 ],
             }

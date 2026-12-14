@@ -21,6 +21,7 @@ describe('LP ilhas e passos', () => {
         expect(i.titulo.length).toBeGreaterThan(0);
         expect(i.capa).toContain('capas/ilhas/');
         expect(i.missoes).toBeGreaterThan(0);
+        expect(i.inicio).toBeGreaterThan(0);
       }
     }
   });

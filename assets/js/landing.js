@@ -60,7 +60,7 @@ const SECOES = {
     // card dela. Título e subtítulo são os mesmos textos dos dados.
     $('#lp-jornadas').innerHTML = resumo.jornadas.map((x) => `<article class="lp-jornada">
       <header class="lp-jornada-cab">${img(x.capa, v640(x.capa), '')}<div><h3>${esc(x.titulo)}</h3><p>${esc(x.subtitulo)}</p></div></header>
-      <ol class="lp-trilha">${x.ilhas.map((i, k) => `<li><a class="lp-ilha" href="app/#/cadastro"${dest(`#/jornada/${x.id}/${k + 1}`)}>
+      <ol class="lp-trilha">${x.ilhas.map((i) => `<li><a class="lp-ilha" href="app/#/cadastro"${dest(`#/jornada/${x.id}/${i.inicio}`)}>
         <span class="lp-ilha-arte">${img(i.capa, v640(i.capa), '')}</span>
         <span class="lp-ilha-txt"><b>${esc(i.titulo)}</b><small>${i.missoes} ${i.missoes === 1 ? 'missão' : 'missões'}</small></span>
         ${ic('arrow-right', 'p')}</a></li>`).join('')}</ol>

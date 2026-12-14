@@ -19,17 +19,20 @@
     {
      "titulo": "Seu primeiro bot trabalhando",
      "capa": "assets/midia/capas/ilhas/openbot-1.webp",
-     "missoes": 3
+     "missoes": 3,
+     "inicio": 1
     },
     {
      "titulo": "Bots que você controla",
      "capa": "assets/midia/capas/ilhas/openbot-2.webp",
-     "missoes": 4
+     "missoes": 4,
+     "inicio": 4
     },
     {
      "titulo": "Equipe no automático",
      "capa": "assets/midia/capas/ilhas/openbot-3.webp",
-     "missoes": 4
+     "missoes": 4,
+     "inicio": 8
     }
    ]
   },
@@ -43,17 +46,20 @@
     {
      "titulo": "Seus primeiros contatos",
      "capa": "assets/midia/capas/ilhas/venda-sites-locais-1.webp",
-     "missoes": 4
+     "missoes": 4,
+     "inicio": 1
     },
     {
      "titulo": "Feche e entregue",
      "capa": "assets/midia/capas/ilhas/venda-sites-locais-2.webp",
-     "missoes": 3
+     "missoes": 3,
+     "inicio": 5
     },
     {
      "titulo": "Cliente no topo do Maps",
      "capa": "assets/midia/capas/ilhas/venda-sites-locais-3.webp",
-     "missoes": 4
+     "missoes": 4,
+     "inicio": 8
     }
    ]
   },
@@ -67,12 +73,14 @@
     {
      "titulo": "IA atendendo",
      "capa": "assets/midia/capas/ilhas/atendimento-whatsapp-1.webp",
-     "missoes": 3
+     "missoes": 3,
+     "inicio": 1
     },
     {
      "titulo": "Do contato à venda",
      "capa": "assets/midia/capas/ilhas/atendimento-whatsapp-2.webp",
-     "missoes": 4
+     "missoes": 4,
+     "inicio": 4
     }
    ]
   },
@@ -86,17 +94,20 @@
     {
      "titulo": "Claude lendo sua conta de anúncios",
      "capa": "assets/midia/capas/ilhas/anuncios-com-ia-1.webp",
-     "missoes": 3
+     "missoes": 3,
+     "inicio": 1
     },
     {
      "titulo": "5 anúncios estáticos",
      "capa": "assets/midia/capas/ilhas/anuncios-com-ia-2.webp",
-     "missoes": 3
+     "missoes": 3,
+     "inicio": 4
     },
     {
      "titulo": "Vídeo UGC com IA",
      "capa": "assets/midia/capas/ilhas/anuncios-com-ia-3.webp",
-     "missoes": 3
+     "missoes": 3,
+     "inicio": 7
     }
    ]
   },
@@ -110,12 +121,14 @@
     {
      "titulo": "Primeiro app no seu celular",
      "capa": "assets/midia/capas/ilhas/crie-seu-app-1.webp",
-     "missoes": 4
+     "missoes": 4,
+     "inicio": 1
     },
     {
      "titulo": "App nas lojas",
      "capa": "assets/midia/capas/ilhas/crie-seu-app-2.webp",
-     "missoes": 4
+     "missoes": 4,
+     "inicio": 5
     }
    ]
   },
@@ -129,7 +142,8 @@
     {
      "titulo": "Seu jogo com link",
      "capa": "assets/midia/capas/ilhas/crie-seu-jogo-1.webp",
-     "missoes": 4
+     "missoes": 4,
+     "inicio": 1
     }
    ]
   },
@@ -143,22 +157,26 @@
     {
      "titulo": "Começo",
      "capa": "assets/midia/capas/ilhas/claude-do-zero-1.webp",
-     "missoes": 3
+     "missoes": 3,
+     "inicio": 1
     },
     {
      "titulo": "Pedir bem",
      "capa": "assets/midia/capas/ilhas/claude-do-zero-2.webp",
-     "missoes": 3
+     "missoes": 3,
+     "inicio": 4
     },
     {
      "titulo": "Claude Code configurado",
      "capa": "assets/midia/capas/ilhas/claude-do-zero-3.webp",
-     "missoes": 4
+     "missoes": 4,
+     "inicio": 7
     },
     {
      "titulo": "Avançado",
      "capa": "assets/midia/capas/ilhas/claude-do-zero-4.webp",
-     "missoes": 3
+     "missoes": 3,
+     "inicio": 11
     }
    ]
   }
