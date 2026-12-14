@@ -1,6 +1,20 @@
-# Segredos e dados privados: nunca vão para o repositório
+# Segredos e dados privados: nunca vão para o repositório (item 59)
 .env
 .env.*
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.keystore
+credentials*.json
+*secret*.txt
+*secret*.json
+secrets.json
+*segredo*
+*token*.txt
+*token*.json
 _raw/
 _fontes/
 repos/
@@ -10,3 +24,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.superpowers/

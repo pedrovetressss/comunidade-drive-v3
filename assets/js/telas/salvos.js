@@ -1,10 +1,10 @@
 // Salvos (Ajustes 3, 1.4): o que a pessoa guardou com o marcador no canto dos cards, o mais novo primeiro.
 // A lista vem do banco (salvos_v3, cada um vê só os seus); tirar daqui também tira do card.
-import { esc, ic, data } from '../ui.js?v=202612142000';
-import * as C from '../conta.js?v=202612142000';
-import { botaoSalvar } from './forbia.js?v=202612142000';
-import { render } from '../app.js?v=202612142000';
-import { cssDaTela } from '../ui.js?v=202612142000';
+import { esc, enderecoSeguro, ic, data } from '../ui.js?v=202612142100';
+import * as C from '../conta.js?v=202612142100';
+import { botaoSalvar } from './forbia.js?v=202612142100';
+import { render } from '../app.js?v=202612142100';
+import { cssDaTela } from '../ui.js?v=202612142100';
 await cssDaTela(import.meta.url);
 
 const TIPOS = {
@@ -17,7 +17,7 @@ export async function salvos() {
   const lista = C.E.salvos || [];
   const linha = (s) => {
     const [icone, rotulo] = TIPOS[s.tipo] || ['bookmark', 'Conteúdo'];
-    return `<li class="card salvo-linha"><a href="${esc(s.href)}">${ic(icone, 'g')}<span><b>${esc(s.titulo)}</b><small>${esc(rotulo)} · salvo em ${esc(data(s.criado_em))}</small></span>${ic('chevron-right')}</a>
+    return `<li class="card salvo-linha"><a href="${esc(enderecoSeguro(s.href, { interno: true }))}">${ic(icone, 'g')}<span><b>${esc(s.titulo)}</b><small>${esc(rotulo)} · salvo em ${esc(data(s.criado_em))}</small></span>${ic('chevron-right')}</a>
       ${botaoSalvar(s)}</li>`;
   };
   return {

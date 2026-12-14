@@ -1,11 +1,11 @@
 // Planos (ARQUITETURA 3.12): Free e Pro, as 3 opções da Cakto, comparativo, garantia e perguntas.
 // O checkout é a Cakto; o WhatsApp é só suporte. #/bem-vindo-pro é o redirecionamento da Cakto.
-import { MARCA } from '../marca.js?v=202612142000';
-import { esc, ic, img, toast } from '../ui.js?v=202612142000';
-import * as C from '../conta.js?v=202612142000';
-import * as D from '../dados.js?v=202612142000';
-import { render, marcarTopoSujo } from '../app.js?v=202612142000';
-import { evento, enviar } from '../uso.js?v=202612142000';
+import { MARCA } from '../marca.js?v=202612142100';
+import { esc, enderecoSeguro, ic, img, toast } from '../ui.js?v=202612142100';
+import * as C from '../conta.js?v=202612142100';
+import * as D from '../dados.js?v=202612142100';
+import { render, marcarTopoSujo } from '../app.js?v=202612142100';
+import { evento, enviar } from '../uso.js?v=202612142100';
 
 // Pacote com todos os prompts (Pro): montado no navegador, a partir dos mesmos dados das telas
 export async function baixarPacote() {
@@ -53,7 +53,7 @@ export async function planos() {
           <div class="opcoes">${p.pro.opcoes.map((o) => `<div class="opcao ${o.destaque ? 'destaque' : ''}">
             <b>${esc(o.nome)}</b>${o.selo ? `<span class="selo-economia">${esc(o.selo)}</span>` : ''}
             <p class="preco">${esc(o.preco)}<small>${esc(o.periodo)}</small></p><p class="nota">${esc(o.nota)}</p>
-            <a class="btn ${o.destaque ? 'acao' : ''} largo" href="${esc(o.checkout)}" target="_blank" rel="noopener" data-plano="${o.id}">${esc(o.botao)}${ic('external-link')}</a></div>`).join('')}</div>
+            <a class="btn ${o.destaque ? 'acao' : ''} largo" href="${esc(enderecoSeguro(o.checkout))}" target="_blank" rel="noopener" data-plano="${o.id}">${esc(o.botao)}${ic('external-link')}</a></div>`).join('')}</div>
           <p class="fraco">${esc(p.pro.iguais)} Use no checkout o mesmo e-mail da sua conta: assim o Pro ativa nela.</p>
           <p>${ic('shield', 'p')} ${esc(p.pro.garantia)}</p></section>
       </div>
@@ -61,7 +61,7 @@ export async function planos() {
         <tbody>${p.comparativo.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></div></section>
       <section class="secao faq"><h2>Perguntas</h2>${p.perguntas.map((x) => `<details><summary>${esc(x.p)}${ic('chevron-down')}</summary><p>${esc(x.r)}</p></details>`).join('')}</section>
       <section class="secao card pad" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${ic('message-circle', 'g')}<p style="flex:1">${esc(p.suporte.texto)}</p>
-        <a class="btn fantasma" href="${esc(p.suporte.whatsapp)}" target="_blank" rel="noopener">Suporte no WhatsApp</a></section>`,
+        <a class="btn fantasma" href="${esc(enderecoSeguro(p.suporte.whatsapp))}" target="_blank" rel="noopener">Suporte no WhatsApp</a></section>`,
   };
 }
 
@@ -88,7 +88,7 @@ export async function bemVindoPro() {
     titulo: 'Confirmando o pagamento',
     html: `<section class="card largo"><div class="midia">${img(b.capa.src, b.capa.src_640, '', { eager: true })}</div>
       <div class="largo-corpo"><h1>Quase lá</h1><p class="mudo" id="bv-texto"><span class="giro" style="display:inline-block;vertical-align:middle;margin-right:8px"></span>${esc(b.esperando)}</p>
-      <p class="fraco" id="bv-demora" hidden>${esc(b.nao_chegou)} <a href="${esc(p.suporte.whatsapp)}" target="_blank" rel="noopener">Suporte no WhatsApp</a></p>
+      <p class="fraco" id="bv-demora" hidden>${esc(b.nao_chegou)} <a href="${esc(enderecoSeguro(p.suporte.whatsapp))}" target="_blank" rel="noopener">Suporte no WhatsApp</a></p>
       <div class="acoes"><button class="btn" type="button" data-conferir-de-novo hidden>Conferir de novo</button><a class="btn fantasma" href="#/inicio">Voltar ao início</a></div></div></section>`,
     montar: (el, sinal) => {
       const parar = () => { if (espera) { clearInterval(espera); espera = null; } };

@@ -9,32 +9,26 @@ As regras do dono valem acima deste arquivo: `../08-revisao-v3/CORRECOES-DO-PEDR
 - `app/index.html`: a comunidade, com rotas `#/...`. As telas ficam em `assets/js/telas/*.js`.
 - `data/*.json`: todo texto e número que a pessoa lê. A LP e o app leem os mesmos arquivos.
 - `assets/css/`: os 3 temas. `v3.css` é o comum; o que é de uma tela só fica em `css/telas/<tela>.css`, que a própria tela carrega. `assets/midia/`: capas e vídeos.
-- `supabase/functions/drive-on`: a DRIVE AI. Roda no Gemini grátis (503 ou 429 é a cota, não erro do site); os prompts ficam na pasta e o deploy também envia `../lp-clone-site.md`.
+- `supabase/functions/drive-on`: a DRIVE AI. Roda no Gemini grátis (503 ou 429 é a cota, não erro do site); os prompts ficam na pasta e o deploy envia os arquivos de `scripts/deploy-drive-on.txt`.
   - O carrossel de toda manhã é o pg_cron chamando o drive-on: secret e Vault no topo de `schema-v3-carrossel.sql`.
   - Modularizada por domínio (base, modelos, logs, briefing, midia, chat, lp, clone, posts, carrossel, motion); `index.ts` é só entrada, roteamento e re-exports. Testes da função: `cd supabase/functions/drive-on && bun test --isolate` (o `--isolate` é obrigatório: sem ele o mock do Supabase vaza entre arquivos de teste).
 - `supabase/functions/aviso-21h`: a notificação das 21h (deploy com `--no-verify-jwt`; secrets e Vault no topo de `schema-v3-aviso-21h.sql`).
 
 ## Dados
-- Gerados por script, em `../08-revisao-v3/_conteudo/`:
-  - `jornadas.json` (jornada → ilha → missão) e `temporadas.json`: `build_jornadas.py`, a partir de `jornadas/<id>.json` e `temporadas.json`; ele também gera `supabase/schema-v3-jornadas-catalogo.sql`;
-  - `engenharia.json`: `build_engenharia.py` com `forbia_engenharia.py`; o curso está em `engenharia/e*.md`;
-  - `biblioteca.json`: `build_biblioteca.py`.
-  - as páginas públicas para o Google e as IAs (`jornada/`, `sitemap.xml`, `robots.txt`, `llms.txt`): `build_publicas.py`, depois do `build_jornadas.py`.
-- Num JSON gerado, mude o texto na fonte do script. Senão, a próxima geração desfaz a mudança.
-- Os outros JSON (guias, projetos, níveis, planos, negocios, quiz…) são editados à mão. Os geradores antigos deles estavam desatualizados e saíram.
+- `data/*.json` e as páginas públicas (`jornada/**/index.html`, `llms.txt`) são a fonte versionada neste repo. Publicar continua exigindo o que não mora aqui: acesso ao GitHub Pages e os secrets do Supabase.
+- `sitemap.xml` e `robots.txt` são gerados por `scripts/build_publicas.py` a partir das páginas que existem no repo.
+- Os geradores antigos de conteúdo (jornadas, engenharia, biblioteca) moravam fora do repo e não vieram para cá: texto de dado se edita no próprio JSON, com a conferência de `scripts/conferir_publicacao.py` depois.
 
-## Ferramentas (`../08-revisao-v3/_p3/`)
+## Ferramentas e publicação (`scripts/`)
 - **Servidor local:** sirva esta pasta em http://127.0.0.1:4174/. Os testes usam esse endereço.
 - **Testes:**
-  - `crawl.py`: procura link quebrado;
-  - `smoke.py`: procura erro nas telas, em 1440 e 390;
-  - `ia_teste.py` e `motion_gate.py`: testam a IA.
-- **Temporada do mês:** uns dias antes do fim, atualize os salvos do X e rode `temporada_proxima.py`; com o ok do Pedro, `--aprovar <jornada> --titulo "..."`.
-- **Publicar banco e IA:** em `site-v3`, rode `python ../08-revisao-v3/_p3/sql.py supabase/final-aj4-cotas.sql` e depois `python ../08-revisao-v3/_p3/ia_deploy.py funcao`.
+  - função: `cd supabase/functions/drive-on && bun test --isolate`;
+  - frente (endereços, modal, service worker): `node scripts/teste_pacote_f.mjs`;
+  - publicação: `python3 scripts/conferir_publicacao.py` (lista de deploy × imports/leituras, JSON dos dados, sitemap × páginas, `.gitignore` de segredo).
 - **Publicar o site:**
-  1. Rode `versao.py`, que troca o `?v=` e gera os `.min.css` (o site carrega o minificado; edite sempre o `.css` normal).
-  2. Rode `chaves_busca.py`. Ele tem de dar 0.
-  3. `gh auth switch -u pedrovetressss`.
-  4. Faça commit e push, e espere o Pages mostrar `built`.
+  1. `python3 scripts/build_publicas.py` (sitemap e robots a partir das páginas do repo).
+  2. `python3 scripts/versao.py`, que troca o `?v=` e regenera os `.min.css` (o site carrega o minificado; edite sempre o `.css` normal). Se o CSS não mudou: `python3 scripts/versao.py --so-versao`.
+  3. `python3 scripts/conferir_publicacao.py` e os testes acima, tudo verde.
+  4. `gh auth switch -u pedrovetressss`, commit e push, e espere o Pages mostrar `built`.
   5. Confira em produção abrindo a página com `?x=<aleatório>`.
-- **Chaves:** ficam em `../API keys/*.txt` e `../.env`. Nunca vão para o git nem para o chat. Para testar a geração, use visitante.
+- **Publicar a função drive-on:** envie exatamente os arquivos de `scripts/deploy-drive-on.txt` (a lista é conferida contra os imports e as leituras do código pelo teste e pelo `conferir_publicacao.py`); segredos ficam nos secrets do Supabase, nunca no repo nem no chat.

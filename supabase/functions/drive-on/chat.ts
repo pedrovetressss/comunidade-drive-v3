@@ -2,7 +2,7 @@
 // Importa de base.ts, modelos.ts e logs.ts.
 import { sb, texto } from './base.ts';
 import { gerar } from './modelos.ts';
-import { logErroLP, registrar } from './logs.ts';
+import { logErro, registrar } from './logs.ts';
 import { comPrazo, erroDePrazo, tempoRestanteMs } from './briefing.ts';
 
 export const MAX_MSG = 2000;             // caracteres por mensagem do chat
@@ -65,7 +65,7 @@ export async function chat(uid: string, msg: string, uso: Record<string, unknown
   const hist = historico.data;
   let aviso = '';
   if (historico.error) {
-    logErroLP('chat_historico', { user_id: uid, erro: String((historico.error as { message?: string })?.message || historico.error).slice(0, 200) });
+    logErro('chat', 'chat_historico', { user_id: uid, erro: String((historico.error as { message?: string })?.message || historico.error).slice(0, 200) });
     aviso = 'Não deu para carregar o histórico desta conversa agora; a IA respondeu sem ele.';
   }
   // últimas mensagens, até o teto de ~3.000 tokens, na ordem certa
@@ -96,11 +96,11 @@ export async function chat(uid: string, msg: string, uso: Record<string, unknown
     const segunda = await salvarConversa();
     salvos = segunda.data;
     if (segunda.error || !salvos?.length) {
-      logErroLP('chat_salvar', { user_id: uid, erro: String((segunda.error as { message?: string })?.message || 'sem linhas salvas').slice(0, 200) });
+      logErro('chat', 'chat_salvar', { user_id: uid, erro: String((segunda.error as { message?: string })?.message || 'sem linhas salvas').slice(0, 200) });
       aviso = aviso || 'Esta conversa não ficou salva no histórico.';
     }
   } else if (primeira.error || !salvos?.length) {
-    logErroLP('chat_salvar', { user_id: uid, erro: String((primeira.error as { message?: string })?.message || 'sem linhas salvas').slice(0, 200) });
+    logErro('chat', 'chat_salvar', { user_id: uid, erro: String((primeira.error as { message?: string })?.message || 'sem linhas salvas').slice(0, 200) });
     aviso = aviso || 'Esta conversa não ficou salva no histórico.';
   }
   return { resposta: g.valor, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, id: salvos?.[1]?.id, ...(aviso ? { aviso } : {}) };

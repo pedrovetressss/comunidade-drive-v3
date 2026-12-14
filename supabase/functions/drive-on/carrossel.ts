@@ -2,7 +2,7 @@
 // Importa de base.ts, modelos.ts, logs.ts, briefing.ts e midia.ts.
 import { json, sb, texto } from './base.ts';
 import { gerar } from './modelos.ts';
-import { devolverCota, logErroLP, registrar } from './logs.ts';
+import { devolverCota, logErro, registrar } from './logs.ts';
 import { baixarBytes, briefingTexto, comPrazo, contraste, mensagemParaPessoa, fotosDoBriefing, ICONES_CAR, lerBriefing, limpo, nomeNegocio, norm, paletaDoBriefing, paletaSegura, partesComFotos, semInvencao, tempoRestanteMs, type PaletaUsuario } from './briefing.ts';
 import { arteBanco, b64, buscarCandidatas, embedsEmLote, escolherFotosPorSentido, linkSemMarca, semFotoRepetida } from './midia.ts';
 
@@ -227,7 +227,7 @@ export async function carrosselManha(uid: string, id: number, prazoFinal?: numbe
     .catch((e: unknown) => ({ data: null, error: e }));
   const { data: linha, error: erroLeitura } = await lerRascunho();
   if (erroLeitura) {
-    logErroLP('carrossel_manha', { rascunho_id: id, erro: String((erroLeitura as { message?: string })?.message || erroLeitura).slice(0, 200) });
+    logErro('carrossel', 'carrossel_manha', { rascunho_id: id, erro: String((erroLeitura as { message?: string })?.message || erroLeitura).slice(0, 200) });
     return json(200, { ok: false, erro: 'rascunho não conferido' });
   }
   // Dono conferido: rascunho de outra pessoa (ou inexistente) não gera,
@@ -249,7 +249,7 @@ export async function carrosselManha(uid: string, id: number, prazoFinal?: numbe
     Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'reservar rascunho')
     .catch((e: unknown) => ({ data: null, error: e }));
   if (reserva.error || !reserva.data?.length) {
-    if (reserva.error) logErroLP('carrossel_manha', { rascunho_id: id, erro: String((reserva.error as { message?: string })?.message || reserva.error).slice(0, 200) });
+    if (reserva.error) logErro('carrossel', 'carrossel_manha', { rascunho_id: id, erro: String((reserva.error as { message?: string })?.message || reserva.error).slice(0, 200) });
     return json(200, { ok: false, erro: reserva.error ? 'rascunho não conferido' : 'já está gerando' });
   }
   // Escrita final conferida: só grava na linha reservada por esta chamada
@@ -260,7 +260,7 @@ export async function carrosselManha(uid: string, id: number, prazoFinal?: numbe
       Math.max(1, tempoRestanteMs(5000, prazoFim)), 'gravar rascunho')
       .catch((e: unknown) => ({ data: null, error: e }));
     if (r.error || !r.data?.length) {
-      logErroLP('carrossel_manha', { rascunho_id: id, erro: String((r.error as { message?: string })?.message || 'escrita sem linha alterada').slice(0, 200) });
+      logErro('carrossel', 'carrossel_manha', { rascunho_id: id, erro: String((r.error as { message?: string })?.message || 'escrita sem linha alterada').slice(0, 200) });
       return false;
     }
     return true;
@@ -281,11 +281,11 @@ export async function carrosselManha(uid: string, id: number, prazoFinal?: numbe
     consumiu = await comPrazo(sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao_carrossel', p_delta: 1 }),
       Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'cota do rascunho');
   } catch (e) {
-    logErroLP('cota', { evento_cota: 'cota_conferencia_timeout', origem: 'carrossel_manha', user_id: uid, tipo: 'geracao_carrossel', rascunho_id: id, erro: String((e as Error).message || e).slice(0, 200), decisao: 'sem_devolucao_sem_certeza' });
+    logErro('carrossel', 'cota', { evento_cota: 'cota_conferencia_timeout', origem: 'carrossel_manha', user_id: uid, tipo: 'geracao_carrossel', rascunho_id: id, erro: String((e as Error).message || e).slice(0, 200), decisao: 'sem_devolucao_sem_certeza' });
     return falha('cota não conferida');
   }
   if (consumiu.error || !consumiu.data) {
-    logErroLP('cota', { evento_cota: 'cota_conferencia_erro', origem: 'carrossel_manha', user_id: uid, tipo: 'geracao_carrossel', rascunho_id: id, erro: String((consumiu.error as { message?: string } | null)?.message || 'sem resposta do banco').slice(0, 200), decisao: 'sem_devolucao_sem_certeza' });
+    logErro('carrossel', 'cota', { evento_cota: 'cota_conferencia_erro', origem: 'carrossel_manha', user_id: uid, tipo: 'geracao_carrossel', rascunho_id: id, erro: String((consumiu.error as { message?: string } | null)?.message || 'sem resposta do banco').slice(0, 200), decisao: 'sem_devolucao_sem_certeza' });
     return falha('cota não conferida');
   }
   if (!consumiu.data.permitido) return falha('limite do dia');
@@ -303,7 +303,7 @@ export async function carrosselManha(uid: string, id: number, prazoFinal?: numbe
   } catch (e) {
     await devolverCota(uid, 'geracao_carrossel', prazoFim);
     // Item 28: detalhe no log; a falha gravada leva a mensagem da pessoa.
-    logErroLP('carrossel_manha', { rascunho_id: id, erro: String((e as Error).message || e).slice(0, 200) });
+    logErro('carrossel', 'carrossel_manha', { rascunho_id: id, erro: String((e as Error).message || e).slice(0, 200) });
     return falha(mensagemParaPessoa(e));
   }
 }

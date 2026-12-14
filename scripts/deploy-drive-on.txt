@@ -1,0 +1,32 @@
+# Lista de deploy da função drive-on (item 58 da revisão de 2026-12-14).
+# É exatamente o que index.ts alcança: os .ts importados, direto ou por
+# outro módulo, mais os .md lidos em runtime via texto() e as receitas da LP.
+# O teste pacote-f.test.ts confere esta lista contra os imports e as
+# leituras do código: módulo novo fora da lista quebra o teste, não o deploy.
+# Arquivos de acervo na pasta (receitas antigas, modulos-lp.ts, icones.json,
+# lp-molde.css e efeitos) ficam no repo, fora desta lista: ninguém os lê.
+index.ts
+base.ts
+modelos.ts
+logs.ts
+briefing.ts
+midia.ts
+chat.ts
+lp.ts
+clone.ts
+posts.ts
+carrossel.ts
+motion.ts
+lp-media.ts
+lp-stock.ts
+lp-formato.ts
+formatos-lp.ts
+persona.md
+posts-anuncios.md
+motion.md
+carrossel.md
+lp-clone.md
+lp-apple.md
+lp-follow-mouse.md
+lp-xray.md
+lp-parallax.md

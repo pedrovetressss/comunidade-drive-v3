@@ -39,9 +39,12 @@ function eloDb(est: EloEstado = {}): Record<string, unknown> {
   const o: Record<string, unknown> = {};
   for (const m of ['select', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'order', 'limit', 'single', 'maybeSingle', 'upsert', 'delete', 'update']) o[m] = () => eloDb(est);
   o.upsert = (obj: unknown) => { ultimoUpsert = obj as Record<string, unknown>; return eloDb(est); };
+  // Item 60: progresso grava por insert/update condicionado ao dono, não upsert.
+  o.update = (obj: unknown) => { ultimoUpsert = obj as Record<string, unknown>; return eloDb(est); };
   o.insert = (obj: unknown) => {
     if (falharInsert) throw new Error('banco fora');
     ultimoInsert = obj as Record<string, unknown>;
+    if (est.tabela === 'ia_progresso_v3') ultimoUpsert = obj as Record<string, unknown>;
     insertsPorTabela.push({ tabela: est.tabela ?? '', obj: obj as Record<string, unknown> });
     return eloDb({ ...est, inseriu: obj, erro: erroInsert, semId: semIdInsert });
   };
@@ -104,14 +107,15 @@ describe('função central de log (F9)', () => {
     expect(JSON.parse(String(saidas[0])).evento).toBe('lp_geracao');
   });
 
-  it('logErroLP escreve lp_erro com nivel erro e fase em console.error', () => {
+  it('logErroLP escreve erro com acao lp, nivel erro e fase em console.error (item 51)', () => {
     const saidas: unknown[] = [];
     const orig = console.error;
     console.error = (...a: unknown[]) => { saidas.push(...a); };
     try { logErroLP('validando', { erro: 'dados' }); } finally { console.error = orig; }
     expect(saidas).toHaveLength(1);
     const obj = JSON.parse(String(saidas[0]));
-    expect(obj.evento).toBe('lp_erro');
+    expect(obj.evento).toBe('erro');
+    expect(obj.acao).toBe('lp');
     expect(obj.nivel).toBe('erro');
     expect(obj.fase).toBe('validando');
     expect(obj.erro).toBe('dados');

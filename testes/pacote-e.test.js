@@ -166,10 +166,12 @@ describe('limites do pacote', () => {
     const casos = JSON.parse(ler('data/casos.json'));
     expect(casos.casos ?? casos.itens ?? []).toEqual([]);
   });
-  test('versão ?v= única e nova no app e na landing', () => {
+  test('versão ?v= única e igual à constante VERSAO no app e na landing', () => {
+    // Deriva da constante em vez de número fixo: a cada publicação nova o
+    // teste continua valendo, e constante divergente dos ?v= reprova.
+    const versaoApp = ler('assets/js/app.js').match(/const VERSAO = '(\d{12})'/)[1];
     const arquivos = ['app/index.html', 'index.html', 'assets/js/app.js', 'assets/js/landing.js'];
-    const versoes = new Set(arquivos.flatMap((a) => [...ler(a).matchAll(/\?v=(2026\d{8})/g)].map((m) => m[1])));
-    expect(versoes.has('202612142000')).toBe(true);
-    expect(versoes.has('202612141915')).toBe(false);
+    const versoes = new Set(arquivos.flatMap((a) => [...ler(a).matchAll(/\?v=(\d{12})\b/g)].map((m) => m[1])));
+    expect([...versoes]).toEqual([versaoApp]);
   });
 });
