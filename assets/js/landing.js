@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612142200';
-import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612142200';
-import { sb } from './supabase.js?v=202612142200';
-import * as D from './dados.js?v=202612142200';
+import { MARCA } from './marca.js?v=202612142359';
+import { esc, ic, img, v640, src, $, copiar } from './ui.js?v=202612142359';
+import { sb } from './supabase.js?v=202612142359';
+import * as D from './dados.js?v=202612142359';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -56,18 +56,36 @@ const SECOES = {
     // A seleção (sem os cards de geração nem grupo-de-ofertas) e a contagem
     // de missões já vêm prontas no resumo leve (item 29).
     const resumo = await D.resumoLanding();
-    $('#lp-jornadas').innerHTML = resumo.jornadas.map((x) => card({ capa: x.capa, titulo: x.titulo, linha: x.subtitulo, destino: `#/jornada/${x.id}/1`,
-      meta: `<div class="meta"><span>${ic('list-checks')}${x.missoes} missões</span></div>`, rodape: 'Começar' })).join('');
+    // Pedido do Pedro: mostrar as ilhas reais de cada jornada, não só o
+    // card dela. Título e subtítulo são os mesmos textos dos dados.
+    $('#lp-jornadas').innerHTML = resumo.jornadas.map((x) => `<article class="lp-jornada">
+      <header class="lp-jornada-cab">${img(x.capa, v640(x.capa), '')}<div><h3>${esc(x.titulo)}</h3><p>${esc(x.subtitulo)}</p></div></header>
+      <ol class="lp-trilha">${x.ilhas.map((i) => `<li><a class="lp-ilha" href="app/#/cadastro"${dest(`#/jornada/${x.id}/${i.inicio}`)}>
+        <span class="lp-ilha-arte">${img(i.capa, v640(i.capa), '')}</span>
+        <span class="lp-ilha-txt"><b>${esc(i.titulo)}</b><small>${i.missoes} ${i.missoes === 1 ? 'missão' : 'missões'}</small></span>
+        ${ic('arrow-right', 'p')}</a></li>`).join('')}</ol>
+    </article>`).join('');
   } },
   projetos: { alvo: '#lp-projetos', montar: async () => {
     const resumo = await D.resumoLanding();
     // Projetos com vídeo primeiro (seleção já pronta no resumo): o vídeo é do próprio repositório e mostra o projeto rodando
     const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Pedido do Pedro: sequência de passos fácil e prática, com o ganho
+    // real de cada projeto, em vez de cards iguais. Os textos dos passos
+    // reaproveitam o "como usar" e a linha que já existiam nos dados.
+    $('#lp-projetos-linha').textContent = resumo.projetos_como_usar;
+    const passos = [
+      ['Escolha o projeto', 'Use no seu negócio ou venda como renda extra.'],
+      ['Cole o prompt no seu agente', 'Claude Code, Codex ou Cursor: ele faz o resto.'],
+      ['Confira, use ou venda', 'Os passos de cada projeto servem para conferir.'],
+    ];
+    $('#lp-passos').innerHTML = passos.map(([t, l], k) => `<li><span class="lp-passo-n">${k + 1}</span><div><b>${esc(t)}</b><p>${esc(l)}</p></div></li>`).join('');
     $('#lp-projetos').innerHTML = resumo.projetos.map((x) => {
       const v = x.video;
-      const midia = v ? `<div class="midia"><video src="${src(v.src)}" poster="${src(v.poster)}" muted loop playsinline ${calmo ? 'controls' : 'autoplay'} preload="metadata" aria-label="${esc(v.legenda || x.titulo)}"></video></div>`
-        : `<div class="midia">${img(x.capa, x.capa_640, '')}</div>`;
-      return `<a class="card item" href="app/#/cadastro"${dest(`#/projetos/${x.slug}`)}>${midia}<div class="item-corpo"><h3>${esc(x.titulo)}</h3><p>${esc(x.linha)}</p>${pe('Ver no app')}</div></a>`;
+      const midia = v ? `<span class="lp-projeto-midia"><video src="${src(v.src)}" poster="${src(v.poster)}" muted loop playsinline ${calmo ? 'controls' : 'autoplay'} preload="metadata" aria-label="${esc(v.legenda || x.titulo)}"></video></span>`
+        : `<span class="lp-projeto-midia">${img(x.capa, x.capa_640, '')}</span>`;
+      return `<a class="lp-projeto" href="app/#/cadastro"${dest(`#/projetos/${x.slug}`)}>${midia}
+        <span class="lp-projeto-txt"><h3>${esc(x.titulo)}</h3><p>${esc(x.linha)}</p><p class="lp-projeto-ganho">${esc(x.ganho)}</p></span>${ic('arrow-right', 'p')}</a>`;
     }).join('');
   } },
   // O selo das estrelas é uma seção à parte: a Biblioteca fora do ar não
@@ -424,7 +442,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612142200');
+          const MO = await import('./motion.js?v=202612142359');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }

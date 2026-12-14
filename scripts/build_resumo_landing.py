@@ -56,6 +56,12 @@ def resumo() -> dict:
                 "subtitulo": x["subtitulo"],
                 "capa": x["capa"],
                 "missoes": sum(len(ilha["missoes"]) for ilha in x["ilhas"]),
+                # As ilhas reais da jornada (arte, título e missões): a seção
+                # da LP mostra o caminho, não só o card da jornada.
+                "ilhas": [
+                    {"titulo": i["titulo"], "capa": i.get("capa"), "missoes": len(i["missoes"]), "inicio": i["missoes"][0].get("numero", 1) if i.get("missoes") else 1}
+                    for i in x["ilhas"]
+                ],
             }
             for x in jornadas if not x.get("curso") and x["id"] not in FORA_DA_SECAO
         ],
@@ -66,11 +72,13 @@ def resumo() -> dict:
             "capa": curso["capa"],
             "ilhas": [{"titulo": i["titulo"], "pro": bool(i.get("pro"))} for i in curso["ilhas"]],
         },
+        "projetos_como_usar": carregar("projetos").get("como_usar", ""),
         "projetos": [
             {
                 "slug": x["slug"],
                 "titulo": x["titulo"],
                 "linha": x["linha"],
+                "ganho": x.get("ganho", ""),
                 "capa": x.get("capa"),
                 "capa_640": x.get("capa_640"),
                 "video": next(
