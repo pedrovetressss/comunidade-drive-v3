@@ -7,7 +7,7 @@ import { baixarBytes, comPrazo, erroParaPessoa, fotosDoBriefing, instagramLink, 
 import { b64, buscarCandidatas, buscarVideo, embedsEmLote, escolherFotosPorSentido, linkSemMarca, type CandidataFoto } from './midia.ts';
 import { decodificarMidia, dimensoesImagem, pngTemTransparencia } from './lp-media.ts';
 import { baixarPNGDoBancoLP } from './lp-stock.ts';
-import { avisoMidiaParcial, contarCandidatasUnicas, ehEstiloFormato, espacosFoto, instrucaoTextosFormato, montarFormatoLP, receitaTextual, schemaTextosFormato, semNumeroInventado, termoBuscaFoto, tipoDoFormato, validarTextosFormato, type EstiloFormato } from './lp-formato.ts';
+import { avisoMidiaParcial, contarCandidatasUnicas, ehEstiloFormato, espacosFoto, garantirFormato, instrucaoTextosFormato, montarFormatoLP, receitaTextual, schemaTextosFormato, semNumeroInventado, termoBuscaFoto, tipoDoFormato, validarTextosFormato, type EstiloFormato } from './lp-formato.ts';
 
 // ---- Página de vendas: o documento sai do molde ----
 
@@ -281,7 +281,9 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     logErroLP('midia_banco', { progresso_id: progressoId, estilo, erro: midiaBancoErro });
     return briefing;
   });
-  const receitaInfo = await receitaEstilo(estilo);
+  // Item 65: só o formato deste estilo entra na memória, agora que ele foi
+  // escolhido — os outros 5 não pesam nesta geração nem nas outras ações.
+  const [receitaInfo] = await Promise.all([receitaEstilo(estilo), garantirFormato(estilo)]);
   let embeddingOk = false;
   let embeddingMotivo: string | null = null;
   let embeddingMs = 0;

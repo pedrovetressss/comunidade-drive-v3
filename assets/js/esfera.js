@@ -20,7 +20,10 @@ export function esfera(tela, sinal) {
   ro.observe(tela);
   medir();
 
-  const N = 2400;
+  // Item 71: 2.400 pontos é o teto do quadro grande; em tela pequena o
+  // mesmo desenho sai com menos pontos (a densidade fica parecida) e o
+  // celular não paga o quadro inteiro a cada frame.
+  const N = Math.max(900, Math.min(2400, Math.round((tela.clientWidth * tela.clientHeight) / 90) || 2400));
   const pontos = [];
   for (let i = 0; i < N; i++) {
     const y = 1 - (i / (N - 1)) * 2;

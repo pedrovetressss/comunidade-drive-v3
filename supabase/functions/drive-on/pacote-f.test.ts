@@ -274,6 +274,8 @@ describe('item 58: lista de deploy confere com imports e leituras', () => {
       alcancados.add(arquivo);
       const fonte = readFileSync(join(aqui, arquivo), 'utf8');
       for (const m of fonte.matchAll(/from\s+'\.\/([^']+)'/g)) fila.push(m[1]);
+      // Import dinâmico por estilo (formatos da LP, item 65).
+      for (const m of fonte.matchAll(/import\('\.\/([^']+)'\)/g)) fila.push(m[1]);
       for (const m of fonte.matchAll(/texto\('([^']+)'\)/g)) alcancados.add(m[1]);
       // Receitas da LP: valores do mapa RECEITAS_LP em lp.ts.
       const receitas = fonte.match(/RECEITAS_LP[^=]*=\s*\{([\s\S]*?)\};/);

@@ -1,5 +1,5 @@
 // Carrega os JSON de site-v3/data uma vez só (as telas e a landing leem os mesmos arquivos).
-import { raiz } from './marca.js?v=202612142100';
+import { raiz } from './marca.js?v=202612142200';
 
 // A versão é a mesma do ?v= dos módulos: quando ela muda (deploy), o endereço do JSON muda e o
 // navegador baixa o novo; enquanto ela não muda, vale o cache HTTP do GitHub Pages (max-age=600 + ETag),
@@ -71,6 +71,9 @@ export const conquistas = () => json('conquistas');
 export const casos = () => json('casos');
 export const temporadas = () => json('temporadas'); // gerado por build_jornadas.py a partir de _conteudo/temporadas.json
 export const ofertas = () => json('ofertas');
+// Item 29: a landing lê só o resumo leve (gerado dos JSON acima por
+// scripts/build_resumo_landing.py), não os arquivos grandes inteiros.
+export const resumoLanding = () => json('resumo-landing');
 
 // Atalhos de busca
 export async function jornada(id) { return (await jornadas()).jornadas.find((j) => j.id === id) || null; }

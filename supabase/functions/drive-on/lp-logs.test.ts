@@ -3,7 +3,10 @@
 // e o cliente do Supabase mocado — mesmo padrão de lp-livre.test.ts; só
 // para importar as funções puras, nada aqui chama a geração de verdade.
 import { describe, expect, it, mock } from 'bun:test';
-import { espacosTexto } from './lp-formato.ts';
+import { espacosTexto, garantirFormato } from './lp-formato.ts';
+
+// Item 65: o formato do estilo carrega antes de ler os espaços dele.
+await garantirFormato('xray');
 
 // Estado do mock do Supabase, controlado pelos testes de registrar():
 // `ultimoInsert` guarda o objeto do último insert; `insertsPorTabela`

@@ -1,9 +1,9 @@
 // Conquistas (parte 3.3): sequência com folgas e os prêmios dela, e medalhas de ilhas, missões, dias seguidos e temporada (sem ranking, pedido do Pedro). Nenhuma ação limão.
-import { esc, ic, data } from '../ui.js?v=202612142100';
-import * as C from '../conta.js?v=202612142100';
-import * as D from '../dados.js?v=202612142100';
-import { cssDaTela } from '../ui.js?v=202612142100';
-import { linhaNivel, nivelVisualHTML } from './nivel.js?v=202612142100';
+import { esc, ic, data } from '../ui.js?v=202612142200';
+import * as C from '../conta.js?v=202612142200';
+import * as D from '../dados.js?v=202612142200';
+import { cssDaTela } from '../ui.js?v=202612142200';
+import { linhaNivel, nivelVisualHTML } from './nivel.js?v=202612142200';
 await cssDaTela(import.meta.url);
 
 // Quanto falta para cada medalha (o servidor é quem concede; aqui é só para mostrar o caminho)
@@ -51,7 +51,7 @@ export function sequenciaHTML(conq, { curto = false, push = null } = {}) {
 
 export async function conquistas() {
   const [conq, L] = await Promise.all([D.conquistas(), linhaNivel()]);
-  const P = await import('../push.js?v=202612142100');
+  const P = await import('../push.js?v=202612142200');
   // Sem conferir o aviso, a caixa não aparece — mostrar desligado sem saber
   // seria mentir o estado, e derrubar a tela inteira por isso também não.
   const push = P.suportado() && !C.visitante()
@@ -59,10 +59,16 @@ export async function conquistas() {
     : null;
   const grupos = [];
   let total = 0; let ganhas = 0;
+  // Item 71: o progresso de todas as medalhas calcula em paralelo (antes
+  // era uma de cada vez, em série); a ordem de exibição é a mesma.
+  const progressos = new Map();
+  await Promise.all(conq.grupos.flatMap((g) => g.badges).map(async (b) => {
+    progressos.set(b.id, await progressoBadge(b));
+  }));
   for (const g of conq.grupos) {
     const itens = [];
     for (const b of g.badges) {
-      const p = await progressoBadge(b);
+      const p = progressos.get(b.id);
       total += 1; if (p.ok) ganhas += 1;
       const pct = p.ok ? 100 : Math.round((p.atual / p.meta) * 100);
       // Medalha: o anel mostra quanto já foi feito; conquistada fica colorida e brilha, trancada fica apagada
@@ -77,7 +83,7 @@ export async function conquistas() {
     titulo: conq.titulo,
     classe: 'cq',
     html: `<header class="cab"><h1>${esc(conq.titulo)}</h1><p>${esc(conq.intro)}</p></header>
-      <section class="secao cq-topo"><div class="card pad cq-nivel">${nivelVisualHTML(L, { tamanho: 'm', href: '#/nivel' })}</div>${sequenciaHTML(conq, { push })}${(await import('./temporada.js?v=202612142100')).premiosSequencia(conq)}</section>
+      <section class="secao cq-topo"><div class="card pad cq-nivel">${nivelVisualHTML(L, { tamanho: 'm', href: '#/nivel' })}</div>${sequenciaHTML(conq, { push })}${(await import('./temporada.js?v=202612142200')).premiosSequencia(conq)}</section>
       <section class="secao"><div class="cq-cab"><h2>Medalhas</h2><span class="cq-total"><b>${ganhas}</b> de ${total} conquistadas</span></div>
         <div class="cq-barra"><i style="width:${total ? Math.round((ganhas / total) * 100) : 0}%"></i></div>${grupos.join('')}</section>`,
   };
