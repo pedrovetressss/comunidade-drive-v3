@@ -1,5 +1,5 @@
 // Carrega os JSON de site-v3/data uma vez só (as telas e a landing leem os mesmos arquivos).
-import { raiz } from './marca.js?v=202612141915';
+import { raiz } from './marca.js?v=202612142000';
 
 // A versão é a mesma do ?v= dos módulos: quando ela muda (deploy), o endereço do JSON muda e o
 // navegador baixa o novo; enquanto ela não muda, vale o cache HTTP do GitHub Pages (max-age=600 + ETag),
@@ -83,5 +83,3 @@ export async function projeto(slug) { return (await projetos()).itens.find((p) =
 export async function modeloNegocio(id) { return (await negocios()).modelos.find((m) => m.id === id) || null; }
 export async function insight(id) { return (await aprenda()).cards.find((c) => c.id === id) || null; }
 
-// O que leva a cada título: missões concluídas, em qualquer jornada
-export const provaDe = (niv, x) => (x.missoes_acumuladas ? `${x.missoes_acumuladas} missões concluídas` : 'é onde todo mundo começa');

@@ -1,13 +1,13 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640 } from '../ui.js?v=202612141915';
-import * as C from '../conta.js?v=202612141915';
-import * as D from '../dados.js?v=202612141915';
-import * as F from './forbia.js?v=202612141915';
-import { cssDaTela } from '../ui.js?v=202612141915';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612141915';
-import { abasNegocios } from './abas-negocios.js?v=202612141915';
-import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612141915';
-import { textoBiblioteca } from '../busca.js?v=202612141915';
+import { esc, ic, img, video, v640 } from '../ui.js?v=202612142000';
+import * as C from '../conta.js?v=202612142000';
+import * as D from '../dados.js?v=202612142000';
+import * as F from './forbia.js?v=202612142000';
+import { cssDaTela } from '../ui.js?v=202612142000';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612142000';
+import { abasNegocios } from './abas-negocios.js?v=202612142000';
+import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612142000';
+import { textoBiblioteca } from '../busca.js?v=202612142000';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
@@ -150,7 +150,7 @@ export async function guia(slug) {
       ${F.praticas(g.boas_praticas_md, g.boas_praticas_titulo || 'Boas práticas')}
       ${depois || rel ? F.bloco('depois', `<div class="texto-md">${depois}</div>${rel}`) : ''}
       ${F.aviso()}
-    </div>${F.indice()}</div>`,
+    </div></div>`,
     montar: (el, sinal) => F.montarIndice(el, sinal),
   };
 }
@@ -210,7 +210,7 @@ export async function ferramenta(slug) {
       ${F.bloco('passo_a_passo', passos)}
       ${F.bloco('precisa', `<dl class="precisa">${[['Linguagem', f.linguagem], ['Atualizado', f.ultima_atualizacao], ['No GitHub', f.estrelas ? `${n(f.estrelas)} estrelas` : '']].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`, 'Detalhes')}
       ${F.linksFinais(botoes.filter(F.ehGithub))}
-    </div>${F.indice()}</div>`,
+    </div></div>`,
     montar: (el, sinal) => F.montarIndice(el, sinal),
   };
 }

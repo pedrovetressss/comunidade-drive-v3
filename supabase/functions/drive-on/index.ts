@@ -23,7 +23,9 @@
 // - briefing.ts: leitura do briefing e utilitários compartilhados entre os geradores;
 // - midia.ts: banco de imagens/vídeo, candidatas, embeddings e escolha de foto por sentido;
 // - chat.ts, lp.ts, clone.ts, posts.ts, carrossel.ts, motion.ts: uma ação por arquivo;
-// - lp-formato.ts, formatos-lp.ts, lp-media.ts, lp-stock.ts, modulos-lp.ts: módulos da LP que já existiam.
+// - lp-formato.ts, formatos-lp.ts, lp-media.ts, lp-stock.ts: módulos da LP.
+// Arquivos de acervo nesta pasta (receitas antigas, modulos-lp.ts, icones.json,
+// lp-molde.css e efeitos) ficam no repo, fora da lista de deploy: ninguém os lê.
 // Dependência só para baixo nessa lista: base e briefing não importam de ninguém do projeto,
 // modelos importa base, logs importa base+modelos, midia importa base, e as ações importam dos anteriores.
 // Este index.ts só roteia: sessão, cotas e a chamada da ação. Os re-exports abaixo mantêm os nomes

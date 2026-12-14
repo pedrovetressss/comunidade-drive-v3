@@ -237,11 +237,6 @@ export function b64(bytes: Uint8Array) {
   let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(s);
 }
-function sanear(html: string) {
-  return html.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
-    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');
-}
-
 // Item 27: a mesma foto não entra em dois espaços da mesma peça. Quem chama
 // para vários espaços passa o MESMO conjunto de usados (carrossel e motion
 // chamam em paralelo; o buscarFoto marca o id escolhido antes de devolver,
