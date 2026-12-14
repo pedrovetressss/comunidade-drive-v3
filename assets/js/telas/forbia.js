@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612140948';
-import { md } from '../markdown.js?v=202612140948';
-import * as C from '../conta.js?v=202612140948';
-import * as D from '../dados.js?v=202612140948';
-import { celebrar, render } from '../app.js?v=202612140948';
-import { cssDaTela } from '../ui.js?v=202612140948';
+import { esc, ic, img, src, $, $$, toast } from '../ui.js?v=202612141006';
+import { md } from '../markdown.js?v=202612141006';
+import * as C from '../conta.js?v=202612141006';
+import * as D from '../dados.js?v=202612141006';
+import { celebrar, render } from '../app.js?v=202612141006';
+import { cssDaTela } from '../ui.js?v=202612141006';
 await cssDaTela(import.meta.url);
 
 let seq = 0;
@@ -176,7 +176,7 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612140948').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612141006').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
 }
 export function porta(estado) {
   return estado === 'pro'
@@ -219,7 +219,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612140948').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612141006').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }
@@ -288,10 +288,12 @@ document.addEventListener('click', async (e) => {
 
 // ---------- Card de lista (3.7): miniatura 16:9, título com o resultado, 1 linha, tempo, 1 ação ----------
 // Com `salvar`, o card ganha o botão de salvar no canto; as 5 estrelas ficam no pé, ao lado da seta.
-export function card({ href, capa, capa640, titulo, linha, meta = [], pe = 'Abrir', feito = false, extra = '', salvar = null }) {
+// nivelTitulo (padrão 3): quem põe o card sob um título de grupo pede 4, para a hierarquia não pular.
+export function card({ href, capa, capa640, titulo, linha, meta = [], pe = 'Abrir', feito = false, extra = '', salvar = null, nivelTitulo = 3 }) {
+  const T = `h${nivelTitulo}`;
   const a = `<a class="card item" href="${href}">
     ${capa ? `<div class="midia">${img(capa, capa640 || null, '')}</div>` : ''}
-    <div class="item-corpo">${extra}<h3>${esc(titulo)}</h3>${linha ? `<p>${esc(linha)}</p>` : ''}
+    <div class="item-corpo">${extra}<${T}>${esc(titulo)}</${T}>${linha ? `<p>${esc(linha)}</p>` : ''}
       ${meta.length ? `<div class="meta">${meta.join('')}</div>` : ''}
       <div class="item-pe"><span>${esc(pe)}</span><span class="item-pe-dir">${estrelas()}${feito ? `<span class="marca-feito">${ic('circle-check', 'p')}Feito</span>` : ic('arrow-right', 'p')}</span></div></div></a>`;
   return salvar ? salvavel(a, { titulo, href, ...salvar }) : a;
