@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612141511';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612141511';
-import { sb } from './supabase.js?v=202612141511';
-import * as D from './dados.js?v=202612141511';
+import { MARCA } from './marca.js?v=202612141519';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612141519';
+import { sb } from './supabase.js?v=202612141519';
+import * as D from './dados.js?v=202612141519';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -70,10 +70,6 @@ const SECOES = {
       <span class="lp-jornada-meta">${x.missoes} missões</span>${ic('arrow-right', 'p')}</a></li>`).join('')}</ul>`;
     if (!season) { $('#lp-jornadas').innerHTML = lista; return; }
     const j = season.jornada;
-    const mes = new Date(`${season.inicio}T12:00:00`).toLocaleDateString('pt-BR', { month: 'long' });
-    const periodo = [season.inicio, season.fim].map((d) => new Date(`${d}T12:00:00`)
-      .toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', '')).join(' a ');
-    const dias = Math.round((Date.parse(`${season.fim}T12:00:00`) - Date.parse(`${hoje}T12:00:00`)) / 86400000) + 1;
     const marco = { ia: (x) => `${x.meta} missões`, pro: () => 'ilha 1', bau: (x) => `${x.meta} missões` };
     const iconePremio = { ia: 'sparkles', pro: 'zap', bau: 'gift' };
     // Traço curvado do app (jornada.css: .trilha), em duas versões porque o
@@ -86,8 +82,8 @@ const SECOES = {
       <svg class="lp-traco estreita" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true"><path d="M96 84 C 250 170, 110 300, 252 392 S 130 540, 96 596"/></svg>`;
     $('#lp-jornadas').innerHTML = `<article class="lp-season">
       <header class="lp-season-cab">
-        <p class="lp-season-selos"><span class="lp-season-selo">${ic('trophy', 'p')}Season ${season.n} · ${esc(mes)}</span>
-        <span class="lp-season-tempo">${esc(periodo)} · ${dias === 1 ? 'último dia' : `faltam ${dias} dias`}</span></p>
+        <p class="lp-season-selos"><span class="lp-season-selo">${ic('trophy', 'p')}Season ${season.n}</span>
+        <span class="lp-season-tempo">Faltam poucos dias</span></p>
       </header>
       <div class="lp-caminho">${traco}
       <ol class="lp-season-trilha">${j.ilhas.map((i, k) => `<li class="${k % 2 ? 'baixa' : 'alta'}"><a class="lp-ilha${k === 0 ? ' acesa' : ''}${i.pro ? ' pro' : ''}" href="app/#/cadastro"${dest(`#/jornada/${j.id}/${i.inicio}`)}>
@@ -468,7 +464,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612141511');
+          const MO = await import('./motion.js?v=202612141519');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }

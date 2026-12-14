@@ -144,6 +144,13 @@ describe('LP ilhas com nome aprovado e espaçamento (pedido do Pedro)', () => {
     expect(landing).not.toContain("i.pro ? 'Pro' : 'grátis'");
     expect(landing).not.toContain('Prêmio final · Pro');
   });
+  test('Season na LP sem mês nem data, só Faltam poucos dias', () => {
+    expect(landing).toContain('<span class="lp-season-tempo">Faltam poucos dias</span>');
+    expect(landing).not.toContain('Season ${season.n} · ${esc(mes)}');
+    expect(landing).not.toContain('${esc(periodo)}');
+    expect(landing).not.toContain('faltam ${dias} dias');
+    expect(landing).not.toContain('const mes =');
+  });
   test('espaçamento das ilhas e itens com respiro', () => {
     expect(css).toMatch(/\.lp-caminho \{[^}]*margin-top: (1[6-9]|2[0-9])px/);
     expect(css).toMatch(/\.lp-season-trilha \{[^}]*gap: (2[4-9]|3[0-9])px/);
