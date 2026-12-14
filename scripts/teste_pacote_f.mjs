@@ -184,6 +184,10 @@ assert.ok(!/openWindow\(url\)/.test(sw) || sw.includes('startsWith'), 'clique ac
     writeFileSync(join(tmp, 'data/casos.json'), JSON.stringify({ casos: [] }));
     writeFileSync(join(tmp, 'data/biblioteca.json'), JSON.stringify({ itens: [{ estrelas: 5 }] }));
     writeFileSync(join(tmp, 'data/planos.json'), JSON.stringify({ linha: 'planos' }));
+    writeFileSync(join(tmp, 'data/temporadas.json'), JSON.stringify({
+      premios: { gratis: [], pro: [{ id: 'metodo', titulo: 'Método', texto: 'texto' }] },
+      temporadas: [{ id: '2026-12', titulo: 'Season mínima', jornada: 'normal', inicio: '2026-12-01', fim: '2027-01-01' }],
+    }));
     execFileSync('python3', ['scripts/build_resumo_landing.py'], { cwd: tmp, encoding: 'utf8' });
     writeFileSync(join(tmp, 'sitemap.xml'),
       '<urlset><url><loc>https://pedrovetressss.github.io/comunidade-drive-v3/</loc></url>'

@@ -181,6 +181,128 @@
    ]
   }
  ],
+ "seasons": [
+  {
+   "n": 1,
+   "titulo": "Crie vídeos animados com IA",
+   "inicio": "2026-12-08",
+   "fim": "2027-01-07",
+   "jornada": {
+    "id": "video-e-motion",
+    "titulo": "Crie vídeos e animações com Claude",
+    "subtitulo": "Crie com o Claude animações em vídeo, um mascote 3D da sua marca e a edição dos seus Reels, sem After Effects.",
+    "capa": "assets/midia/capas/guias/motion-com-ia-vocabulario-arte.webp",
+    "missoes": 10,
+    "ilhas": [
+     {
+      "titulo": "Motion por código",
+      "capa": "assets/midia/capas/ilhas/video-e-motion-1.webp",
+      "pro": false,
+      "missoes": 4,
+      "inicio": 1
+     },
+     {
+      "titulo": "Mascote 3D no Blender",
+      "capa": "assets/midia/capas/ilhas/video-e-motion-2.webp",
+      "pro": true,
+      "missoes": 3,
+      "inicio": 5
+     },
+     {
+      "titulo": "Vídeo gravado editado pela IA",
+      "capa": "assets/midia/capas/ilhas/video-e-motion-3.webp",
+      "pro": true,
+      "missoes": 3,
+      "inicio": 8
+     }
+    ]
+   },
+   "premios": [
+    {
+     "id": "ia",
+     "meta": 2,
+     "titulo": "+1 criação por dia na IA",
+     "texto": "até o fim da temporada"
+    },
+    {
+     "id": "pro",
+     "meta": "ilha",
+     "titulo": "3 dias de Pro",
+     "texto": "ao conquistar a ilha grátis da temporada"
+    },
+    {
+     "id": "bau",
+     "meta": 5,
+     "titulo": "1 baú",
+     "texto": "escolha 1 conteúdo Pro e fique com ele"
+    }
+   ],
+   "metodo": {
+    "titulo": "Venda vídeos animados com IA para empresas",
+    "linha": "O que oferecer, para quem, quanto cobrar e como fechar o primeiro cliente com as animações que você aprende nesta temporada."
+   }
+  },
+  {
+   "n": 2,
+   "titulo": "Venda sites para negócios locais",
+   "inicio": "2027-01-08",
+   "fim": "2027-02-07",
+   "jornada": {
+    "id": "venda-sites-locais",
+    "titulo": "Venda sites para negócios locais",
+    "subtitulo": "Ache no Google Maps os negócios da sua cidade sem site, mande uma prévia pronta com o nome de cada um pelo WhatsApp e receba no Pix.",
+    "capa": "assets/midia/capas/jornadas/primeiro-dinheiro.webp",
+    "missoes": 11,
+    "ilhas": [
+     {
+      "titulo": "Seus primeiros contatos",
+      "capa": "assets/midia/capas/ilhas/venda-sites-locais-1.webp",
+      "pro": false,
+      "missoes": 4,
+      "inicio": 1
+     },
+     {
+      "titulo": "Feche e entregue",
+      "capa": "assets/midia/capas/ilhas/venda-sites-locais-2.webp",
+      "pro": true,
+      "missoes": 3,
+      "inicio": 5
+     },
+     {
+      "titulo": "Cliente no topo do Maps",
+      "capa": "assets/midia/capas/ilhas/venda-sites-locais-3.webp",
+      "pro": true,
+      "missoes": 4,
+      "inicio": 8
+     }
+    ]
+   },
+   "premios": [
+    {
+     "id": "ia",
+     "meta": 2,
+     "titulo": "+1 criação por dia na IA",
+     "texto": "até o fim da temporada"
+    },
+    {
+     "id": "pro",
+     "meta": "ilha",
+     "titulo": "3 dias de Pro",
+     "texto": "ao conquistar a ilha grátis da temporada"
+    },
+    {
+     "id": "bau",
+     "meta": 5,
+     "titulo": "1 baú",
+     "texto": "escolha 1 conteúdo Pro e fique com ele"
+    }
+   ],
+   "metodo": {
+    "titulo": "O método da temporada",
+    "linha": "como vender o tema do mês como serviço: o que oferecer, para quem, quanto cobrar e o primeiro cliente"
+   }
+  }
+ ],
  "curso": {
   "titulo": "Vire engenheiro de IA",
   "subtitulo": "Aprenda a criar assistentes e agentes de IA que funcionam de verdade",

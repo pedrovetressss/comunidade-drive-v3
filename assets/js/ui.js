@@ -1,7 +1,7 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612141333';
-import { raiz } from './marca.js?v=202612141333';
-export { enderecoSeguro } from './endereco.js?v=202612141333';
+import { ICONES } from './icones.js?v=202612141344';
+import { raiz } from './marca.js?v=202612141344';
+export { enderecoSeguro } from './endereco.js?v=202612141344';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);

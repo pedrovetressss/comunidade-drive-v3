@@ -37,12 +37,36 @@ def resumo() -> dict:
     casos = carregar("casos")["casos"]
     biblioteca = carregar("biblioteca")["itens"]
     curso = next(x for x in jornadas if x.get("curso"))
+    temporadas = carregar("temporadas")
     carrosseis = next(x for x in jornadas if x["id"] == "carrosseis")
     video = next(x for x in jornadas if x["id"] == "video-e-motion")
     # Projetos da vitrine: com vídeo primeiro, depois os com mídia, até 6 —
     # a mesma seleção que a landing fazia sobre projetos.json.
     com_video = [x for x in projetos if any(m.get("tipo") == "video" for m in x["midia"])]
     vitrine = (com_video + [x for x in projetos if x not in com_video and x["midia"]])[:6]
+    # Season da LP: as temporadas com a jornada, as ilhas e os prêmios reais
+    # (temporadas.json + jornadas.json). A landing escolhe a vigente pela
+    # data, como o app (telas/temporada.js); regra e prêmio não mudam aqui.
+    def season(t, n):
+        j = next(x for x in jornadas if x["id"] == t["jornada"])
+        metodo = t.get("metodo") or {}
+        premio_metodo = next(x for x in temporadas["premios"]["pro"] if x["id"] == "metodo")
+        return {
+            "n": n, "titulo": t["titulo"], "inicio": t["inicio"], "fim": t["fim"],
+            "jornada": {
+                "id": j["id"], "titulo": j["titulo"], "subtitulo": j["subtitulo"], "capa": j["capa"],
+                "missoes": sum(len(i["missoes"]) for i in j["ilhas"]),
+                "ilhas": [
+                    {"titulo": i["titulo"], "capa": i.get("capa"), "pro": bool(i.get("pro")),
+                     "missoes": len(i["missoes"]),
+                     "inicio": i["missoes"][0].get("numero", 1) if i.get("missoes") else 1}
+                    for i in j["ilhas"]
+                ],
+            },
+            "premios": temporadas["premios"]["gratis"],
+            "metodo": {"titulo": metodo.get("titulo") or premio_metodo["titulo"],
+                       "linha": metodo.get("linha") or premio_metodo["texto"]},
+        }
     return {
         "estrelas_total": sum(x.get("estrelas") or 0 for x in biblioteca),
         "geradores": {
@@ -65,6 +89,8 @@ def resumo() -> dict:
             }
             for x in jornadas if not x.get("curso") and x["id"] not in FORA_DA_SECAO
         ],
+        "seasons": [season(t, n + 1) for n, t in enumerate(
+            sorted(temporadas["temporadas"], key=lambda x: x["inicio"]))],
         "curso": {
             "titulo": curso["titulo"],
             "subtitulo": curso["subtitulo"],
