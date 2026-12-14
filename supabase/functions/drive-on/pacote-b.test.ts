@@ -10,9 +10,14 @@ import { describe, expect, it, mock } from 'bun:test';
 const rpcChamadas: { nome: string; args: Record<string, unknown> }[] = [];
 const inserts: { tabela: string; obj: Record<string, unknown> }[] = [];
 const upserts: Record<string, unknown>[] = [];
+const updates: { tabela: string; obj: Record<string, unknown> }[] = [];
+const updatesConcluidos: { tabela: string; obj: Record<string, unknown> }[] = [];
 let falharDevolucao = false;
+let travarConsumo = false;
+let etapaAtualProgresso: string | null = null;
+let atrasarUpdateRascunhoMs = 0;
 
-function elo(tabela: string, inseriu = false): Record<string, unknown> {
+function elo(tabela: string, inseriu = false, objUpdate?: Record<string, unknown>): Record<string, unknown> {
   const resultado = inseriu && tabela === 'ia_chamadas_v3'
     ? { data: { id: 42 }, error: null }
     : inseriu && tabela === 'chat_v3'
@@ -23,14 +28,21 @@ function elo(tabela: string, inseriu = false): Record<string, unknown> {
           ? { data: [], error: null }
           : tabela === 'progresso_v3'
             ? { data: [], error: null }
-            : { data: null, error: null };
-  const p = Promise.resolve(resultado);
+            : tabela === 'carrossel_manha_v3'
+              ? { data: { briefing: { negocio: 'Padaria Pão Dourado', briefing: 'Padaria em Goiânia que vende pão francês e bolo caseiro para famílias do bairro.', tom: 'Direto e simples' }, ativo: true }, error: null }
+              : tabela === 'ia_progresso_v3' && etapaAtualProgresso
+                ? { data: { etapa: etapaAtualProgresso }, error: null }
+                : { data: null, error: null };
+  const p = objUpdate && tabela === 'carrossel_rascunho_v3' && atrasarUpdateRascunhoMs > 0
+    ? new Promise((ok) => setTimeout(() => { updatesConcluidos.push({ tabela, obj: objUpdate }); ok(resultado); }, atrasarUpdateRascunhoMs))
+    : Promise.resolve(resultado);
   const o: Record<string, unknown> = {};
-  for (const m of ['select', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'order', 'limit', 'single', 'maybeSingle', 'delete', 'update']) {
-    o[m] = () => elo(tabela, inseriu);
+  for (const m of ['select', 'eq', 'neq', 'lt', 'lte', 'gt', 'gte', 'order', 'limit', 'single', 'maybeSingle', 'delete']) {
+    o[m] = () => elo(tabela, inseriu, objUpdate);
   }
   o.insert = (obj: unknown) => { inserts.push({ tabela, obj: obj as Record<string, unknown> }); return elo(tabela, true); };
   o.upsert = (obj: unknown) => { upserts.push(obj as Record<string, unknown>); return elo(tabela, inseriu); };
+  o.update = (obj: unknown) => { updates.push({ tabela, obj: obj as Record<string, unknown> }); return elo(tabela, inseriu, obj as Record<string, unknown>); };
   o.then = p.then.bind(p);
   o.catch = p.catch.bind(p);
   return o;
@@ -40,6 +52,7 @@ mock.module('npm:@supabase/supabase-js@2', () => ({
     from: (tabela: string) => elo(tabela),
     rpc: async (nome: string, args: Record<string, unknown>) => {
       rpcChamadas.push({ nome, args });
+      if (args.p_delta === 1 && travarConsumo) return new Promise(() => {});
       if (args.p_delta === -1 && falharDevolucao) return { data: null, error: { message: 'rpc caiu' } };
       return { data: { permitido: true, pro: false, mensagens: 1, geracoes: 1 }, error: null };
     },
@@ -56,7 +69,7 @@ mock.module('npm:@supabase/supabase-js@2', () => ({
   resolveDns: () => Promise.resolve(['93.184.216.34']),
 };
 
-const { gerar, embedsEmLote, buscarCandidatas, baixarBytes, lerCorpoJson, devolverCota, registrar, atender } =
+const { gerar, embedsEmLote, buscarCandidatas, baixarBytes, lerCorpoJson, devolverCota, registrar, atender, carrosselManha, registrarProgressoLP, prazoChat, TETO_CHAT_MS } =
   await import('./index.ts?pacote-b');
 
 const fetchOriginal = globalThis.fetch;
@@ -331,5 +344,135 @@ describe('itens 9 e 24: orçamento único, cota devolvida e conferida', () => {
       const etapas = upserts.map((u) => u.etapa);
       expect(etapas[etapas.length - 1]).toBe('erro');
     } finally { globalThis.fetch = fetchOriginal; }
+  });
+});
+
+// Revisão independente do PR #57: timeout ao consumir cota não devolve no
+// escuro, cron da manhã com reserva de finalização, leitura do corpo com
+// prazo, teto do chat desde a entrada e trava do progresso em erro.
+describe('revisão PR #57: cota, cron, corpo, chat e progresso', () => {
+  const capturarErros = () => {
+    const linhas: unknown[] = [];
+    const orig = console.error;
+    console.error = (...a: unknown[]) => { linhas.push(...a); };
+    return { linhas, restaurar: () => { console.error = orig; } };
+  };
+
+  it('achado 1: timeout ao consumir cota registra o episódio e não devolve no escuro', async () => {
+    rpcChamadas.length = 0;
+    travarConsumo = true;
+    const { linhas, restaurar } = capturarErros();
+    try {
+      const req = new Request('https://funcao.exemplo/', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer token-teste', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ acao: 'chat', texto: 'oi' }),
+      });
+      const r = await atender(req, 300);
+      expect(r.status).toBe(500);
+      expect(rpcChamadas.filter((c) => c.args.p_delta === 1)).toHaveLength(1);
+      // Sem certeza de que o consumo entrou, devolver abateria uso legítimo.
+      expect(rpcChamadas.filter((c) => c.args.p_delta === -1)).toHaveLength(0);
+      expect(linhas.some((l) => String(l).includes('cota_conferencia_timeout'))).toBe(true);
+    } finally {
+      restaurar();
+      travarConsumo = false;
+    }
+  });
+
+  it('achado 3: timeout ao consumir cota no cron não vira "limite do dia" nem devolve no escuro', async () => {
+    rpcChamadas.length = 0;
+    updates.length = 0;
+    travarConsumo = true;
+    const { linhas, restaurar } = capturarErros();
+    try {
+      const r = await carrosselManha('uid-teste', 7, Date.now() + 300, Date.now() + 10300);
+      const corpo = await r.json() as Record<string, unknown>;
+      expect(corpo.ok).toBe(false);
+      expect(corpo.erro).not.toBe('limite do dia');
+      expect(String(corpo.erro)).toContain('cota');
+      expect(rpcChamadas.filter((c) => c.args.p_delta === -1)).toHaveLength(0);
+      expect(linhas.some((l) => String(l).includes('cota_conferencia_timeout'))).toBe(true);
+      const falha = updates.find((u) => u.tabela === 'carrossel_rascunho_v3');
+      expect(falha?.obj.status).toBe('falhou');
+      expect(falha?.obj.erro).not.toBe('limite do dia');
+    } finally {
+      restaurar();
+      travarConsumo = false;
+    }
+  });
+
+  it('achado 2: gravação de falha do cron completa dentro da reserva de finalização', async () => {
+    rpcChamadas.length = 0;
+    updates.length = 0;
+    updatesConcluidos.length = 0;
+    atrasarUpdateRascunhoMs = 800;
+    globalThis.fetch = (async () => new Response('{"error":{"status":"INVALID_ARGUMENT"}}', { status: 400 })) as typeof fetch;
+    const t0 = Date.now();
+    try {
+      // Orçamento de trabalho curto já vencido na finalização; a reserva
+      // de 10 s é o que deixa devolução e gravação de falha completarem.
+      const r = await carrosselManha('uid-teste', 7, t0 + 200, t0 + 10200);
+      const corpo = await r.json() as Record<string, unknown>;
+      expect(corpo.ok).toBe(false);
+      expect(corpo.erro).toBe('IA cheia');
+      expect(Date.now() - t0).toBeGreaterThanOrEqual(700);
+      expect(updatesConcluidos.some((u) => u.tabela === 'carrossel_rascunho_v3' && u.obj.status === 'falhou')).toBe(true);
+      expect(rpcChamadas.filter((c) => c.args.p_delta === -1)).toHaveLength(1);
+    } finally {
+      globalThis.fetch = fetchOriginal;
+      atrasarUpdateRascunhoMs = 0;
+    }
+  });
+
+  it('achado 4: leitura do corpo travada cai pelo prazo restante do orçamento', async () => {
+    const stream = new ReadableStream<Uint8Array>({ start() { /* nunca entrega */ } });
+    const req = { headers: new Headers(), body: stream } as unknown as Request;
+    const resultado = await Promise.race([
+      lerCorpoJson(req, 1000, Date.now() + 200).then(() => 'leu', (e: unknown) => String((e as Error).message || e)),
+      new Promise<string>((ok) => setTimeout(() => ok('travou'), 1500)),
+    ]);
+    expect(resultado).toContain('prazo');
+  });
+
+  it('achado 4: handler com corpo travado responde 408 sem consumir cota', async () => {
+    rpcChamadas.length = 0;
+    const stream = new ReadableStream<Uint8Array>({ start() { /* nunca entrega */ } });
+    const req = {
+      method: 'POST',
+      headers: new Headers({ Authorization: 'Bearer token-teste' }),
+      body: stream,
+    } as unknown as Request;
+    const resultado = await Promise.race([
+      atender(req, 300).then((r) => r.status),
+      new Promise<string>((ok) => setTimeout(() => ok('travou'), 2000)),
+    ]);
+    expect(resultado).toBe(408);
+    expect(rpcChamadas).toHaveLength(0);
+  });
+
+  it('achado 5: teto de 25 s do chat conta desde a entrada da função', () => {
+    expect(TETO_CHAT_MS).toBe(25000);
+    const t0 = 1000000;
+    expect(prazoChat(t0, t0 + 135000)).toBe(t0 + 25000);
+    expect(prazoChat(t0, t0 + 10000)).toBe(t0 + 10000);
+  });
+
+  it('achado 6: progresso em erro não é sobrescrito por pronto de trabalho de fundo', async () => {
+    upserts.length = 0;
+    etapaAtualProgresso = 'erro';
+    try {
+      await registrarProgressoLP('uid-teste', '123e4567-e89b-12d3-a456-426614174000', 'pronto', undefined, Date.now() + 5000);
+      expect(upserts.filter((u) => u.etapa === 'pronto')).toHaveLength(0);
+    } finally { etapaAtualProgresso = null; }
+  });
+
+  it('achado 6: erro continua gravando por cima de pronto', async () => {
+    upserts.length = 0;
+    etapaAtualProgresso = 'pronto';
+    try {
+      await registrarProgressoLP('uid-teste', '123e4567-e89b-12d3-a456-426614174000', 'erro', 'estourou', Date.now() + 5000);
+      expect(upserts.filter((u) => u.etapa === 'erro')).toHaveLength(1);
+    } finally { etapaAtualProgresso = null; }
   });
 });

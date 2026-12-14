@@ -237,7 +237,11 @@ export async function baixarBytes(
 // e recusa assim que passar do limite, sem montar o JSON gigante na memória.
 // Corpo grande lança erro com `corpoGrande: true`; JSON inválido lança o
 // erro de leitura de sempre, para o handler responder como antes.
-export async function lerCorpoJson(req: Request, limiteBytes: number): Promise<Record<string, unknown>> {
+// Revisão do PR #57 (achado 4): a leitura também corre dentro do prazo
+// restante do orçamento (prazoFinal) — corpo que trava no meio do envio não
+// segura a função além do orçamento; estourado o prazo, a leitura é
+// cancelada e lança erro de prazo para o handler responder 408.
+export async function lerCorpoJson(req: Request, limiteBytes: number, prazoFinal?: number): Promise<Record<string, unknown>> {
   const grande = () => {
     const erro = new Error('corpo grande demais') as Error & { corpoGrande?: boolean };
     erro.corpoGrande = true;
@@ -250,7 +254,16 @@ export async function lerCorpoJson(req: Request, limiteBytes: number): Promise<R
   const partes: Uint8Array[] = [];
   let total = 0;
   for (;;) {
-    const { value, done } = await leitor.read();
+    let pedaco: ReadableStreamReadResult<Uint8Array>;
+    try {
+      pedaco = prazoFinal
+        ? await comPrazo(leitor.read(), prazoFinal - Date.now(), 'leitura do corpo')
+        : await leitor.read();
+    } catch (e) {
+      if (erroDePrazo(e)) await leitor.cancel().catch(() => {});
+      throw e;
+    }
+    const { value, done } = pedaco;
     if (done) break;
     total += value.length;
     if (total > limiteBytes) {

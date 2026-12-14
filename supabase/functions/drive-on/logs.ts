@@ -166,11 +166,29 @@ export async function registrarProgressoLP(uid: string, id: string | null, etapa
     // menor entre 5 s e o que resta do orçamento (na finalização, o handler
     // passa o prazo com a reserva, para o 'erro' ainda ser gravado).
     const ms = Math.max(1, tempoRestanteMs(5000, prazoFinal));
-    await comPrazo(sb.from('ia_progresso_v3').upsert(obj, { onConflict: 'id' }), ms, 'progresso');
+    const limite = Date.now() + ms;
+    const restanteMs = () => Math.max(1, limite - Date.now());
+    // Revisão do PR #57 (achado 6): 'erro' é estado final. Quando o handler
+    // estoura o orçamento, ele grava 'erro', devolve a cota e responde — mas
+    // o trabalho de fundo continua e, ao terminar, gravaria 'pronto' por
+    // cima, fazendo a tela mostrar sucesso de uma geração já encerrada em
+    // erro. Antes de gravar qualquer etapa que não seja 'erro', confere a
+    // etapa atual: se já é 'erro' (ou 'pronto', para etapa intermediária
+    // atrasada), não grava nada. Se a conferência estoura o prazo, também
+    // nada é gravado. Resta uma janela pequena entre conferir e gravar
+    // (fechá-la de vez pediria uma escrita condicional no banco); o caminho
+    // comum do estouro fica barrado. 'erro' sempre grava, por cima de tudo.
+    if (etapa !== 'erro') {
+      const { data: atual } = await comPrazo(
+        sb.from('ia_progresso_v3').select('etapa').eq('id', id).maybeSingle(), restanteMs(), 'progresso');
+      const etapaAtual = (atual as { etapa?: string } | null)?.etapa;
+      if (etapaAtual === 'erro' || (etapaAtual === 'pronto' && etapa !== 'pronto')) return;
+    }
+    await comPrazo(sb.from('ia_progresso_v3').upsert(obj, { onConflict: 'id' }), restanteMs(), 'progresso');
     if (etapa === 'pronto' || etapa === 'erro') {
       // Limpeza: no fim da geração, apaga os registros deste usuário com mais
       // de 1 dia, para a tabela não crescer sem fim. Só o registro atual fica.
-      await comPrazo(sb.from('ia_progresso_v3').delete().eq('user_id', uid).lt('atualizado_em', new Date(Date.now() - 24 * 3600 * 1000).toISOString()).neq('id', id), ms, 'limpeza de progresso');
+      await comPrazo(sb.from('ia_progresso_v3').delete().eq('user_id', uid).lt('atualizado_em', new Date(Date.now() - 24 * 3600 * 1000).toISOString()).neq('id', id), restanteMs(), 'limpeza de progresso');
     }
   } catch { /* progresso nunca quebra a geração */ }
 }

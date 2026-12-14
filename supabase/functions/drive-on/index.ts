@@ -31,7 +31,7 @@
 import { ACOES_ANONIMO, CORS, json, MAGNIFIC, sb, usuarioAnonimo } from './base.ts';
 import { devolverCota, logErroLP, progressoIdValido, registrarProgressoLP } from './logs.ts';
 import { comPrazo, erroDePrazo, lerCorpoJson, LIMITE_CORPO_BYTES, ORCAMENTO_FUNCAO_MS, tempoRestanteMs } from './briefing.ts';
-import { chat, MAX_MSG } from './chat.ts';
+import { chat, MAX_MSG, prazoChat } from './chat.ts';
 import { lp, prepararBriefingLP } from './lp.ts';
 import { clonarSite } from './clone.ts';
 import { posts } from './posts.ts';
@@ -44,7 +44,8 @@ export { cortarTextoLog, devolverCota, ETAPAS_PROGRESSO_LP, linhaLogLP, LIMITE_T
 export { baixarBytes, lerCorpoJson, LIMITE_CORPO_BYTES, ORCAMENTO_FUNCAO_MS } from './briefing.ts';
 export { buscarCandidatas, cosseno, embedsEmLote, escolherFotosPorSentido, linkSemMarca } from './midia.ts';
 export { lp, prepararMidiaBancoLP, receitaEstilo } from './lp.ts';
-export { fotosCarrossel } from './carrossel.ts';
+export { carrosselManha, fotosCarrossel } from './carrossel.ts';
+export { prazoChat, TETO_CHAT_MS } from './chat.ts';
 
 // ---------- Entrada ----------
 // Item 9: orçamento único de tempo desde a entrada da função. O trabalho
@@ -66,12 +67,15 @@ export async function atender(req: Request, orcamentoMs: number = ORCAMENTO_FUNC
   const segredo = Deno.env.get('CARROSSEL_MANHA_SEGREDO') ?? '';
   if (segredo && req.headers.get('x-drive-cron') === segredo) {
     let c: Record<string, unknown>;
-    try { c = await lerCorpoJson(req, 64 * 1024); } catch (e) {
+    try { c = await lerCorpoJson(req, 64 * 1024, prazoFinal); } catch (e) {
       if ((e as { corpoGrande?: boolean }).corpoGrande) return json(413, { erro: 'Pedido grande demais.' });
+      if (erroDePrazo(e)) return json(408, { erro: 'O pedido demorou demais para chegar. Tente de novo.' });
       c = {};
     }
     if (c?.acao !== 'carrossel-manha' || !c?.uid || !Number.isInteger(c?.id)) return json(400, { erro: 'Pedido inválido.' });
-    return carrosselManha(String(c.uid), c.id as number, prazoFinal);
+    // Revisão do PR #57 (achado 2): o cron recebe também a reserva de
+    // finalização, como o handler principal.
+    return carrosselManha(String(c.uid), c.id as number, prazoFinal, prazoFinalizacao);
   }
   const jwt = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   let u: { user: { id: string } | null } | null = null;
@@ -88,8 +92,11 @@ export async function atender(req: Request, orcamentoMs: number = ORCAMENTO_FUNC
   // Item 23: corpo com limite de tamanho, lido em pedaços — pedido gigante
   // é recusado antes de entrar inteiro na memória.
   let corpo: Record<string, unknown>;
-  try { corpo = await lerCorpoJson(req, LIMITE_CORPO_BYTES); } catch (e) {
+  try { corpo = await lerCorpoJson(req, LIMITE_CORPO_BYTES, prazoFinal); } catch (e) {
     if ((e as { corpoGrande?: boolean }).corpoGrande) return json(413, { erro: 'Pedido grande demais. Reduza os arquivos e tente de novo.' });
+    // Revisão do PR #57 (achado 4): corpo que trava no envio cai pelo
+    // orçamento, sem segurar a função nem consumir cota.
+    if (erroDePrazo(e)) return json(408, { erro: 'O pedido demorou demais para chegar. Tente de novo.' });
     return json(400, { erro: 'Pedido inválido.' });
   }
   const acao = String(corpo.acao || '');
@@ -155,11 +162,16 @@ export async function atender(req: Request, orcamentoMs: number = ORCAMENTO_FUNC
     let consumiu: { data: Record<string, unknown> | null; error: unknown };
     try {
       consumiu = await comPrazo(sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: tipoLimite, p_delta: 1 }), restante(15000), 'conferência de limite');
-    } catch {
-      // A conferência travou: se o banco chegou a consumir, a devolução
-      // conferida (item 24) corrige; o episódio fica registrado em log.
-      logErroLP('cota', { evento_cota: 'cota_conferencia_timeout', user_id: uid, tipo: tipoLimite });
-      await devolverCota(uid, tipoLimite, prazoFinalizacao);
+    } catch (e) {
+      // Revisão do PR #57 (achado 1): a conferência travou e não há certeza
+      // de que o consumo entrou no banco — o RPC não tem chave de
+      // idempotência nem marca por pedido, então conferir o uso depois não
+      // distingue este consumo de um uso legítimo simultâneo. Devolver no
+      // escuro poderia abater uso legítimo e liberar geração extra. Sem
+      // caminho seguro de conferência, não devolve: o episódio fica em log
+      // estruturado (usuário, tipo, ação) para correção manual, aceitando a
+      // perda registrada em vez de criar crédito sem certeza.
+      logErroLP('cota', { evento_cota: 'cota_conferencia_timeout', user_id: uid, tipo: tipoLimite, acao, erro: String((e as Error).message || e).slice(0, 200), decisao: 'sem_devolucao_sem_certeza' });
       return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
     }
     if (consumiu.error || !consumiu.data) return json(500, { erro: 'Não deu para conferir o seu limite agora. Tente de novo.' });
@@ -171,7 +183,8 @@ export async function atender(req: Request, orcamentoMs: number = ORCAMENTO_FUNC
     const executar = async (): Promise<Record<string, unknown> | null> => {
       if (acao === 'chat') {
         if (!uso) return null;
-        return chat(uid, msg, uso, falhar, prazoFinal);
+        // Revisão do PR #57 (achado 5): teto de 25 s desde a entrada.
+        return chat(uid, msg, uso, falhar, prazoChat(t0, prazoFinal));
       }
       if (acao === 'lp') return lp(uid, briefingLP!, falhar, progressoId, anon, prazoFinal);
       if (acao === 'clone-site') return clonarSite(uid, corpo.briefing as Record<string, unknown>, falhar, prazoFinal);

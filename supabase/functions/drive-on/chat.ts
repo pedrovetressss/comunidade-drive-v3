@@ -7,6 +7,13 @@ import { comPrazo, tempoRestanteMs } from './briefing.ts';
 
 export const MAX_MSG = 2000;             // caracteres por mensagem do chat
 const TETO_HISTORICO = 12000;     // ~3.000 tokens de conversa anterior (4 caracteres por token)
+// Revisão do PR #57 (achado 5): o teto de 25 s do chat conta desde a
+// entrada da função (sessão, corpo, cota e perfil entram na conta), não
+// desde o início do gerar() — quem espera é a pessoa, desde o clique.
+export const TETO_CHAT_MS = 25000;
+export function prazoChat(t0: number, prazoFinal: number): number {
+  return Math.min(prazoFinal, t0 + TETO_CHAT_MS);
+}
 
 // ---------- Perfil de quem conversa (nível, quiz e etapas feitas) ----------
 const NIVEIS = ['Aprendiz', 'Praticante', 'Profissional', 'Especialista', 'Referência'];

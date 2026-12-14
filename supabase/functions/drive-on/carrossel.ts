@@ -2,7 +2,7 @@
 // Importa de base.ts, modelos.ts, logs.ts, briefing.ts e midia.ts.
 import { json, sb, texto } from './base.ts';
 import { gerar } from './modelos.ts';
-import { devolverCota, registrar } from './logs.ts';
+import { devolverCota, logErroLP, registrar } from './logs.ts';
 import { baixarBytes, briefingTexto, comPrazo, contraste, fotosDoBriefing, ICONES_CAR, lerBriefing, limpo, nomeNegocio, norm, paletaDoBriefing, paletaSegura, partesComFotos, semInvencao, tempoRestanteMs, type PaletaUsuario } from './briefing.ts';
 import { arteBanco, b64, buscarCandidatas, embedsEmLote, escolherFotosPorSentido, linkSemMarca } from './midia.ts';
 
@@ -205,27 +205,46 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
 }
 
 // Toda manhã com aprovação (parte 3.5): o pg_cron chama a função com o segredo, 1 pessoa por chamada; o rascunho espera o "Aprovar"
-export async function carrosselManha(uid: string, id: number, prazoFinal?: number) {
+// Revisão do PR #57 (achado 2): como no handler principal, o trabalho para
+// em prazoFinal e a finalização (devolver a cota, gravar a falha ou o
+// rascunho pronto) corre na reserva prazoFinalizacao — sem ela, um estouro
+// do orçamento cortava a devolução e a gravação de falha no meio.
+export async function carrosselManha(uid: string, id: number, prazoFinal?: number, prazoFinalizacao?: number) {
+  const prazoFim = prazoFinalizacao ?? prazoFinal;
   const { data: m } = await comPrazo(sb.from('carrossel_manha_v3').select('briefing, ativo').eq('user_id', uid).single(),
     Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'rascunho da manhã').catch(() => ({ data: null }));
   const falha = async (erro: string) => {
     await comPrazo(sb.from('carrossel_rascunho_v3').update({ status: 'falhou', erro: erro.slice(0, 200) }).eq('id', id),
-      Math.max(1, tempoRestanteMs(5000, prazoFinal)), 'gravar falha do rascunho').catch(() => null);
+      Math.max(1, tempoRestanteMs(5000, prazoFim)), 'gravar falha do rascunho').catch(() => null);
     return json(200, { ok: false, erro });
   };
   if (!m?.ativo) return falha('desligado');
-  const { data: uso } = await comPrazo(sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao_carrossel', p_delta: 1 }),
-    Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'cota do rascunho').catch(() => ({ data: null }));
-  if (!uso?.permitido) return falha('limite do dia');
+  // Revisão do PR #57 (achado 3): timeout ou erro ao consumir a cota não é
+  // "limite do dia" e não devolve no escuro (achado 1): sem certeza de que
+  // o consumo entrou, devolver abateria uso legítimo. O episódio fica em
+  // log estruturado para correção manual, e a falha gravada diz o que foi.
+  let consumiu: { data: Record<string, unknown> | null; error: unknown };
+  try {
+    consumiu = await comPrazo(sb.rpc('ia_consumir_v3', { p_uid: uid, p_tipo: 'geracao_carrossel', p_delta: 1 }),
+      Math.max(1, tempoRestanteMs(10000, prazoFinal)), 'cota do rascunho');
+  } catch (e) {
+    logErroLP('cota', { evento_cota: 'cota_conferencia_timeout', origem: 'carrossel_manha', user_id: uid, tipo: 'geracao_carrossel', rascunho_id: id, erro: String((e as Error).message || e).slice(0, 200), decisao: 'sem_devolucao_sem_certeza' });
+    return falha('cota não conferida');
+  }
+  if (consumiu.error || !consumiu.data) {
+    logErroLP('cota', { evento_cota: 'cota_conferencia_erro', origem: 'carrossel_manha', user_id: uid, tipo: 'geracao_carrossel', rascunho_id: id, erro: String((consumiu.error as { message?: string } | null)?.message || 'sem resposta do banco').slice(0, 200), decisao: 'sem_devolucao_sem_certeza' });
+    return falha('cota não conferida');
+  }
+  if (!consumiu.data.permitido) return falha('limite do dia');
   try {
     const r = await carrossel(uid, m.briefing as Record<string, unknown>, 0, false, prazoFinal);
     // Item 24: devolução conferida e registrada em log se falhar.
-    if (!r) { await devolverCota(uid, 'geracao_carrossel', prazoFinal); return falha('IA cheia'); }
+    if (!r) { await devolverCota(uid, 'geracao_carrossel', prazoFim); return falha('IA cheia'); }
     await comPrazo(sb.from('carrossel_rascunho_v3').update({ status: 'rascunho', resultado: r }).eq('id', id),
-      Math.max(1, tempoRestanteMs(5000, prazoFinal)), 'gravar rascunho');
+      Math.max(1, tempoRestanteMs(5000, prazoFim)), 'gravar rascunho');
     return json(200, { ok: true });
   } catch (e) {
-    await devolverCota(uid, 'geracao_carrossel', prazoFinal);
+    await devolverCota(uid, 'geracao_carrossel', prazoFim);
     return falha(String((e as Error).message || e));
   }
 }
