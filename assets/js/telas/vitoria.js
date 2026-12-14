@@ -1,9 +1,9 @@
 // Tela de vitória da missão (parte 3.3, planta 1.3 prêmios): o resultado que a pessoa fez (o print ou o link dela)
 // e um card para compartilhar, gerado no navegador. Nada é enviado ao servidor.
-import { esc, ic, modal, primeiroNome } from '../ui.js?v=202612141524';
-import * as C from '../conta.js?v=202612141524';
-import * as D from '../dados.js?v=202612141524';
-import { cssDaTela } from '../ui.js?v=202612141524';
+import { esc, ic, modal, primeiroNome } from '../ui.js?v=202612141533';
+import * as C from '../conta.js?v=202612141533';
+import * as D from '../dados.js?v=202612141533';
+import { cssDaTela } from '../ui.js?v=202612141533';
 await cssDaTela(import.meta.url);
 
 const COR = { fundo: '#1b0039', card: '#26004F', sol: '#dfff3f', lilas: '#C9A8FF', branco: '#ffffff' };
@@ -32,7 +32,7 @@ async function desenhar(cv, m, foto, link) {
   const ctx = cv.getContext('2d'); const W = 1080; const H = 1350; const P = 84;
   ctx.fillStyle = COR.fundo; ctx.fillRect(0, 0, W, H);
   try { const logo = await carregar('../assets/img/logo-2p.webp'); ctx.drawImage(logo, P, P, 96, 96 * (logo.height / logo.width)); } catch { /* sem logo, segue */ }
-  ctx.fillStyle = COR.sol; ctx.font = "700 30px 'DM Sans', sans-serif"; ctx.fillText('MISSÃO CONCLUÍDA', P, 260);
+  ctx.fillStyle = COR.sol; ctx.font = "700 30px 'DM Sans', sans-serif"; ctx.fillText('ETAPA CONCLUÍDA', P, 260);
   ctx.fillStyle = COR.branco; ctx.font = "800 72px 'Bricolage Grotesque', sans-serif";
   let y = 350;
   for (const l of linhas(ctx, m.titulo, W - 2 * P, 3)) { ctx.fillText(l, P, y); y += 84; }
@@ -64,18 +64,18 @@ export async function mostrarVitoria(r, ref, proxima) {
   const s = r?.dia?.streak || C.sequencia();
   await new Promise((fim) => {
     modal(`<div class="modal-corpo vitoria">
-        <span class="rotulo">${ic('circle-check', 'p')} Missão concluída</span>
+        <span class="rotulo">${ic('circle-check', 'p')} Etapa concluída</span>
         <h2>${esc(m.titulo)}</h2>
         <p class="mudo"><b>Resultado:</b> ${esc(m.resultado)}.</p>
         ${s ? `<p class="fraco">${ic('flame', 'p')} ${s} ${s === 1 ? 'dia seguido' : 'dias seguidos'}</p>` : ''}
-        <div class="vit-card"><canvas width="1080" height="1350" aria-label="Card da sua missão para compartilhar"></canvas></div>
+        <div class="vit-card"><canvas width="1080" height="1350" aria-label="Card da sua etapa para compartilhar"></canvas></div>
         <div class="vit-meu">
           <label class="btn">${ic('image')}Pôr o print do resultado<input type="file" accept="image/*" data-vit-foto hidden></label>
           <input type="url" placeholder="ou cole o link do que você fez" data-vit-link aria-label="Link do que você fez">
         </div>
         <div class="acoes"><button class="btn acao" data-vit-compartilhar>${ic('send')}Compartilhar</button>
           <button class="btn" data-vit-baixar>${ic('download')}Baixar imagem</button>
-          ${proxima ? `<a class="btn fantasma" href="${esc(proxima.href)}" data-fechar>${esc(proxima.rotulo || 'Próxima missão')}${ic('arrow-right')}</a>` : '<button class="btn fantasma" data-fechar>Continuar</button>'}</div></div>`,
+          ${proxima ? `<a class="btn fantasma" href="${esc(proxima.href)}" data-fechar>${esc(proxima.rotulo || 'Próxima etapa')}${ic('arrow-right')}</a>` : '<button class="btn fantasma" data-fechar>Continuar</button>'}</div></div>`,
     { classe: 'festa', aoFechar: fim });
     const raiz = document.querySelector('.modal .vitoria');
     const cv = raiz.querySelector('canvas');
@@ -97,7 +97,7 @@ export async function mostrarVitoria(r, ref, proxima) {
     raiz.querySelector('[data-vit-baixar]').addEventListener('click', baixar);
     raiz.querySelector('[data-vit-compartilhar]').addEventListener('click', async () => {
       const f = await arquivo();
-      const texto = `Missão concluída: ${m.titulo}. Feito com IA na Comunidade DRIVE.${link ? ` ${link}` : ''}`;
+      const texto = `Etapa concluída: ${m.titulo}. Feito com IA na Comunidade DRIVE.${link ? ` ${link}` : ''}`;
       if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], text: texto }); } catch { /* cancelou */ } } else await baixar();
     });
   });

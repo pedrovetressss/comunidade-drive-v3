@@ -120,12 +120,12 @@ describe('LP Season, projetos e espera', () => {
     // repetida e prêmios em bloco próprio, sem chamar de trilha na LP.
     expect(landing).not.toContain('${i.missoes} missões');
     expect(landing).toContain('lp-season-premios-bloco');
-    expect(landing).toContain('<h4>Prêmios</h4>');
-    expect(landing).not.toContain('Trilha de prêmios');
-    expect(landing).toContain('Prêmio final');
-    expect(temporada).toContain('Prêmio final · Pro');
+    expect(landing).toContain('<h4>Recompensas</h4>');
+    expect(landing).not.toContain('Trilha de recompensas');
+    expect(landing).toContain('Recompensa final');
+    expect(temporada).toContain('Recompensa final · Pro');
     expect(temporada).toContain('Próximo marco');
-    expect(temporada).toContain('Trilha de prêmios');
+    expect(temporada).toContain('Trilha de recompensas');
     // Ilhas menores que as de antes (230/168), traço curvado mantido.
     expect(css).toContain('width: 188px; height: 188px');
     expect(css).toContain('width: 128px; height: 128px');

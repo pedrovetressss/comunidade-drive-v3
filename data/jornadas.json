@@ -4084,7 +4084,7 @@
    ],
    "curso": true,
    "selo": "Curso completo",
-   "linha": "23 missões em 7 ilhas. A ilha 1 é grátis; as outras abrem no Pro ou como prêmio quando você faz as missões.",
+   "linha": "23 etapas em 7 fases. A fase 1 é grátis; as outras abrem no Pro ou como recompensa quando você faz as etapas.",
    "ilhas": [
     {
      "id": "engenharia-de-ia-1",
@@ -4349,7 +4349,7 @@
       }
      ],
      "capa": "assets/midia/capas/engenharia/ilha-3.webp",
-     "linha": "Ensina a fazer algo que roda sozinho, que é o que o nível Profissional pede.",
+     "linha": "Ensina a fazer algo que roda sozinho, que é o que o progresso Profissional pede.",
      "sessoes": 35
     },
     {
@@ -4515,7 +4515,7 @@
       }
      ],
      "capa": "assets/midia/capas/engenharia/ilha-5.webp",
-     "linha": "Ensina a pôr o sistema na mão de outras pessoas, que é o que o nível Especialista pede.",
+     "linha": "Ensina a pôr o sistema na mão de outras pessoas, que é o que o progresso Especialista pede.",
      "sessoes": 57
     },
     {
@@ -4717,23 +4717,23 @@
    ],
    "faz_por_voce": [
     "Leva você do código comum a sistemas de IA em produção.",
-    "Diz quanto cada missão pesa na entrevista e no dia a dia."
+    "Diz quanto cada etapa pesa na entrevista e no dia a dia."
    ],
    "nao_faz": [
     "Não é atalho: é um curso longo, de 286 sessões.",
     "Não é para quem só quer usar IA no negócio: para isso, as outras jornadas."
    ],
    "precisa": {
-    "contas": "Python, Git, uma chave de API (a do Gemini é grátis) e noções de programação a partir da ilha 1",
-    "custo": "R$ 0 nas ilhas 1 a 4 com o Gemini grátis (OpenAI e Anthropic cobram pelo uso); nuvem e GPU pelo uso nas ilhas 5 e 6"
+    "contas": "Python, Git, uma chave de API (a do Gemini é grátis) e noções de programação a partir da fase 1",
+    "custo": "R$ 0 nas fases 1 a 4 com o Gemini grátis (OpenAI e Anthropic cobram pelo uso); nuvem e GPU pelo uso nas fases 5 e 6"
    },
    "primeiros_testes": [
-    "Termine a missão 0 e publique o primeiro repositório.",
-    "Use o prompt do tutor no primeiro módulo da missão 1."
+    "Termine a etapa 0 e publique o primeiro repositório.",
+    "Use o prompt do tutor no primeiro módulo da etapa 1."
    ],
    "boas_praticas": [
     "Estude 1 sessão por dia, no mesmo horário.",
-    "Publique o projeto de cada missão no GitHub, aberto, para mostrar."
+    "Publique o projeto de cada etapa no GitHub, aberto, para mostrar."
    ],
    "secoes": [
     "demo",

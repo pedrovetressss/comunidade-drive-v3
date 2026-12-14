@@ -2,17 +2,17 @@
 // O nível não fica mais no topo (pedido do Pedro, 14/12): continua na tela Você e no menu.
 // As notificações saem do estado do membro (nível, badges, sequência, conteúdos do dia, próximo passo)
 // e de data/novidades.json. O que já foi lido e o que está ligado ficam guardados neste aparelho, por conta.
-import { esc, ic, $$ } from './ui.js?v=202612141524';
-import * as C from './conta.js?v=202612141524';
-import * as D from './dados.js?v=202612141524';
-import { linhaNivel } from './telas/nivel.js?v=202612141524';
-import { proximaMissao } from './telas/forbia.js?v=202612141524';
+import { esc, ic, $$ } from './ui.js?v=202612141533';
+import * as C from './conta.js?v=202612141533';
+import * as D from './dados.js?v=202612141533';
+import { linhaNivel } from './telas/nivel.js?v=202612141533';
+import { proximaMissao } from './telas/forbia.js?v=202612141533';
 
 // ---------- Tipos e preferências ----------
 export const TIPOS = [
-  { id: 'nivel', nome: 'Nível e conquistas', desc: 'Quando você sobe de nível, ganha uma medalha ou falta 1 missão para o próximo nível.' },
+  { id: 'nivel', nome: 'Progresso e conquistas', desc: 'Quando você avança, ganha uma medalha ou falta 1 etapa para o próximo progresso.' },
   { id: 'sequencia', nome: 'Sequência de dias', desc: 'No dia em que a sua sequência pode acabar.' },
-  { id: 'passo', nome: 'Próximo passo', desc: 'A próxima missão da sua jornada.' },
+  { id: 'passo', nome: 'Próximo passo', desc: 'A próxima etapa da sua jornada.' },
   { id: 'novidades', nome: 'Novidades da comunidade', desc: 'Conteúdos, modelos e ferramentas novas.' },
 ];
 const prefs = () => ({ nivel: true, sequencia: true, passo: true, novidades: true, ...(C.lembrado('notif-prefs') || {}) });
@@ -44,10 +44,10 @@ async function gerar() {
   if (p.nivel) {
     if (C.nivelReal() > 1) {
       const n = L.niv.niveis[C.nivelReal() - 1];
-      out.push({ id: `nivel-${n.n}`, tipo: 'nivel', icone: 'trending-up', titulo: `Você chegou ao nível ${n.n}: ${n.nome}`, texto: n.frase, href: '#/nivel' });
+      out.push({ id: `nivel-${n.n}`, tipo: 'nivel', icone: 'trending-up', titulo: `Você chegou ao progresso ${n.n}: ${n.nome}`, texto: n.frase, href: '#/nivel' });
     }
     if (L.prox && L.faltam === 1) {
-      out.push({ id: `quase-${L.prox.n}-${L.total}`, tipo: 'nivel', icone: 'flag', titulo: `Falta 1 missão para ${L.prox.nome}`, texto: 'Conclua mais uma missão e suba de nível.', href: '#/nivel' });
+      out.push({ id: `quase-${L.prox.n}-${L.total}`, tipo: 'nivel', icone: 'flag', titulo: `Falta 1 etapa para ${L.prox.nome}`, texto: 'Conclua mais uma etapa e avance.', href: '#/nivel' });
     }
     const todas = conq.grupos.flatMap((g) => g.badges);
     const limite = Date.now() - 30 * 86400000;
@@ -60,11 +60,11 @@ async function gerar() {
     const s = C.sequencia();
     const ultimo = C.E.perfil?.ultimo_dia_streak;
     if (s > 0 && ultimo && ultimo !== hojeSP()) {
-      out.push({ id: `seq-${hojeSP()}`, tipo: 'sequencia', icone: 'flame', titulo: `Sua sequência de ${s} ${s === 1 ? 'dia' : 'dias'} pode acabar hoje`, texto: 'Conclua uma missão ou um conteúdo hoje para manter.', href: prox?.href || '#/jornada', data: hojeSP() });
+      out.push({ id: `seq-${hojeSP()}`, tipo: 'sequencia', icone: 'flame', titulo: `Sua sequência de ${s} ${s === 1 ? 'dia' : 'dias'} pode acabar hoje`, texto: 'Conclua uma etapa ou um conteúdo hoje para manter.', href: prox?.href || '#/jornada', data: hojeSP() });
     }
   }
   if (p.passo && prox) {
-    out.push({ id: `passo-${prox.missao.id}`, tipo: 'passo', icone: 'footprints', titulo: `Seu próximo passo: ${prox.titulo}`, texto: `${prox.jornada.titulo} · missão ${prox.missao.numero}`, href: prox.href });
+    out.push({ id: `passo-${prox.missao.id}`, tipo: 'passo', icone: 'footprints', titulo: `Seu próximo passo: ${prox.titulo}`, texto: `${prox.jornada.titulo} · etapa ${prox.missao.numero}`, href: prox.href });
   }
   if (p.novidades) {
     for (const x of nov?.itens || []) out.push({ id: `nov-${x.id}`, tipo: 'novidades', icone: 'star', titulo: x.titulo, texto: x.texto, href: x.href || '#/inicio', data: x.data });
@@ -106,11 +106,11 @@ function jogoHTML() {
   const feitas = [...C.E.feitos].filter((f) => f.startsWith('missao:')).length;
   const alvo = MEDALHAS.find((n) => n > feitas);
   const pct = alvo ? Math.round((feitas / alvo) * 100) : 100;
-  return `<a class="jogo-chip" href="#/conquistas" title="Suas conquistas" aria-label="${dias} dias seguidos, ${feitas} missões feitas. Ver conquistas">
+  return `<a class="jogo-chip" href="#/conquistas" title="Suas conquistas" aria-label="${dias} dias seguidos, ${feitas} etapas feitas. Ver conquistas">
     <span class="jogo-fogo${dias ? ' acesa' : ''}">${ic('flame')}<b>${dias}</b></span>
     <span class="jogo-txt"><b>${dias === 1 ? '1 dia seguido' : `${dias} dias seguidos`}</b>
       <span class="jogo-barra" aria-hidden="true"><i style="width:${pct}%"></i></span>
-      <small>${alvo ? `${feitas} de ${alvo} missões para a medalha` : `${feitas} missões feitas`}</small></span></a>`;
+      <small>${alvo ? `${feitas} de ${alvo} etapas para a medalha` : `${feitas} etapas feitas`}</small></span></a>`;
 }
 // Item 71: o shell tem dois cabeçalhos (celular e desktop, um escondido
 // pelo CSS no ponto de corte de 900px), mas o topo só monta na caixa
@@ -164,7 +164,7 @@ async function abrir(c, vista) {
   p.className = 'topo-painel painel-notif';
   p.innerHTML = vista === 'config' ? configHTML() : listaHTML(ultima);
   p.hidden = false;
-  if (vista === 'config') import('./push.js?v=202612141524').then(async (P) => {
+  if (vista === 'config') import('./push.js?v=202612141533').then(async (P) => {
     const x = p.querySelector('[data-push]');
     if (!x) return;
     try { x.checked = await P.ligado(); } catch (erro) {
@@ -222,7 +222,7 @@ export async function alternarPush(caixa) {
   caixa.disabled = true;
   let motivo = '';
   try {
-    const P = await import('./push.js?v=202612141524');
+    const P = await import('./push.js?v=202612141533');
     motivo = desejado ? await P.ligar() : (await P.desligar(), '');
   } catch (e) {
     console.error('Não deu para alternar o aviso das 21h:', e);

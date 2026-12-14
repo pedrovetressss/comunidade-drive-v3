@@ -9,7 +9,7 @@ self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { corpo: e.data?.text() }; }
   e.waitUntil(self.registration.showNotification(d.titulo || 'Comunidade DRIVE', {
-    body: d.corpo || 'Faça 1 missão hoje para manter a sua sequência.',
+    body: d.corpo || 'Faça 1 etapa hoje para manter a sua sequência.',
     icon: '../assets/img/favicon-2p.png',
     badge: '../assets/img/favicon-2p.png',
     tag: 'aviso-21h',

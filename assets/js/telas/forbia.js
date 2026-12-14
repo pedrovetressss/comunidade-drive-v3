@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, enderecoSeguro, ic, img, src, $, $$, toast } from '../ui.js?v=202612141524';
-import { md } from '../markdown.js?v=202612141524';
-import * as C from '../conta.js?v=202612141524';
-import * as D from '../dados.js?v=202612141524';
-import { celebrar, render } from '../app.js?v=202612141524';
-import { cssDaTela } from '../ui.js?v=202612141524';
+import { esc, enderecoSeguro, ic, img, src, $, $$, toast } from '../ui.js?v=202612141533';
+import { md } from '../markdown.js?v=202612141533';
+import * as C from '../conta.js?v=202612141533';
+import * as D from '../dados.js?v=202612141533';
+import { celebrar, render } from '../app.js?v=202612141533';
+import { cssDaTela } from '../ui.js?v=202612141533';
 await cssDaTela(import.meta.url);
 
 let seq = 0;
@@ -186,7 +186,7 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612141524').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612141533').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
 }
 export function porta(estado) {
   if (estado === 'erro') return `<div class="card porta">${ic('triangle-alert', 'g')}<h3>Não deu para conferir o seu acesso agora</h3>
@@ -194,7 +194,7 @@ export function porta(estado) {
       <div class="acoes"><button class="btn acao" onclick="location.reload()">${ic('refresh-cw')}Tentar de novo</button></div></div>`;
   return estado === 'pro'
     ? `<div class="card porta">${ic('lock', 'g')}<h3>Este conteúdo abre no Pro</h3>
-      <p class="mudo">No Pro, abre agora, com todas as ilhas, projetos e conteúdos sem limite.</p>
+      <p class="mudo">No Pro, abre agora, com todas as fases, projetos e conteúdos sem limite.</p>
       <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>`
     : `<div class="card porta">${ic('lock', 'g')}<h3>Conteúdo fechado</h3></div>`;
 }
@@ -205,9 +205,9 @@ export function deuCerto({ tipo, ref, titulo, proxima = null }) {
   const travei = `Travei no conteúdo "${titulo}". O passo em que parei foi: [número e nome do passo]. O que eu fiz: [cole o que você fez]. O que apareceu: [cole a mensagem de erro ou descreva a tela]. Me diga a causa mais provável e UMA correção para eu testar. Depois de eu testar, me diga como conferir se deu certo. Não reescreva tudo do zero.`;
   return `<div class="card deu-certo">
       <div><b>${feito ? `${ic('circle-check')} Você já concluiu este conteúdo` : 'Chegou ao fim?'}</b><p class="fraco">${feito && proxima?.titulo
-        ? `Próximo passo: <b>${esc(proxima.titulo)}</b>` : 'Marque como concluído: conta para o seu nível e para a sua sequência de dias.'}</p></div>
+        ? `Próximo passo: <b>${esc(proxima.titulo)}</b>` : 'Marque como concluído: conta para o seu progresso e para a sua sequência de dias.'}</p></div>
       <div class="acoes">${feito ? '' : `<button class="btn" data-concluir-tipo="${tipo}" data-concluir-ref="${esc(ref)}">${ic('check')}Deu certo</button>`}
-        ${proxima ? `<a class="btn acao" href="${proxima.href}">${esc(proxima.rotulo || 'Próxima missão')}${ic('arrow-right')}</a>` : ''}
+        ${proxima ? `<a class="btn acao" href="${proxima.href}">${esc(proxima.rotulo || 'Próxima etapa')}${ic('arrow-right')}</a>` : ''}
         <button class="btn fantasma" data-travei>${ic('life-buoy')}Travei aqui</button></div></div>
     <div class="card travei" hidden><h3>Travou? Faça assim</h3>
       <ol class="passos-num"><li>Releia o "como saber que deu certo" do passo em que parou: ele diz o que deveria aparecer.</li>
@@ -232,7 +232,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612141524').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612141533').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }

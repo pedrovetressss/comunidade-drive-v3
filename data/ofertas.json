@@ -50,8 +50,8 @@
    "rotulo": "Sinal vermelho",
    "variantes": {
     "a": {
-     "titulo_pausa": "Sua próxima missão está pronta",
-     "texto": "{x}% {quem} já concluíram mais missões que você."
+     "titulo_pausa": "Sua próxima etapa está pronta",
+     "texto": "{x}% {quem} já concluíram mais etapas que você."
     },
     "b": {
      "titulo_pausa": "Retome de onde parou",
@@ -64,13 +64,13 @@
    "variantes": {
     "a": {
      "titulo_pausa": "Faltam {n} {missoes} para você virar {nivel}",
-     "titulo_sem": "Você chegou ao nível mais alto",
+     "titulo_sem": "Você chegou ao progresso mais alto",
      "texto": "Faltam {n} {missoes} para você virar {nivel}, e você já fez {feitas}.",
      "sem_numero": "{feitas} {missoes_feitas} concluídas até aqui."
     },
     "b": {
      "titulo_pausa": "{nivel} está a {n} {missoes} de você",
-     "titulo_sem": "Você chegou ao nível mais alto",
+     "titulo_sem": "Você chegou ao progresso mais alto",
      "texto": "Você tem {feitas} {missoes_feitas}; {nivel} está a {n} {missoes}.",
      "sem_numero": "{feitas} {missoes_feitas} concluídas até aqui."
     }
@@ -94,22 +94,22 @@
   "por_que": "Por quê",
   "pro24": {
    "a": "Você ganhou {horas} h de Pro",
-   "b": "Recompensa desbloqueada: {horas} h de Pro"
+   "b": "Recompensa acessada: {horas} h de Pro"
   },
   "conta": {
    "a": "Você ganhou {horas} h de Pro",
-   "b": "Recompensa desbloqueada: {horas} h de Pro"
+   "b": "Recompensa acessada: {horas} h de Pro"
   },
   "preco": {
    "a": "Você ganhou o Pro anual por {preco}",
-   "b": "Recompensa desbloqueada: Pro anual por {preco}"
+   "b": "Recompensa acessada: Pro anual por {preco}"
   }
  },
  "motivos": {
   "boas_vindas": "Você começou bem: {feito}.",
   "intencao": "{feito} em 14 dias.",
   "verde": "{feito} nos últimos 14 dias.",
-  "sumiu": "Você voltou depois de {volta} dias. Já tem {feitas} {missoes_feitas} no seu nível.",
+  "sumiu": "Você voltou depois de {volta} dias. Já tem {feitas} {missoes_feitas} no seu progresso.",
   "caiu": "{d7} {dias7} de uso nesta semana, contra {dant} na anterior.",
   "vermelho": "{feito} nos últimos 14 dias."
  },
@@ -149,5 +149,5 @@
   "resgatado": "Seu Pro está ligado até {quando}."
  },
  "fechar": "Fechar",
- "continuar": "Ir para a próxima missão"
+ "continuar": "Ir para a próxima etapa"
 }

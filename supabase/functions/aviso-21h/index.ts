@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
     const n = Number(s.streak) || 1;
     const corpo = JSON.stringify({
       titulo: `Sua sequência de ${n} ${n === 1 ? 'dia' : 'dias'} acaba à meia-noite`,
-      corpo: 'Faça 1 missão hoje para manter. Toque para abrir a sua próxima missão.',
+      corpo: 'Faça 1 etapa hoje para manter. Toque para abrir a sua próxima etapa.',
       url: './#/inicio',
     });
     try {

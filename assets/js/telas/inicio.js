@@ -1,12 +1,12 @@
 // Início: a pergunta do dia, os 4 cards da planta 1.4 (página de vendas, carrosséis,
 // vídeo e JARVIS), a missão do dia (com a sequência) e o insight do dia.
 // Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612141524';
-import * as C from '../conta.js?v=202612141524';
-import * as D from '../dados.js?v=202612141524';
-import * as F from './forbia.js?v=202612141524';
-import { doDia } from './aprenda.js?v=202612141524';
-import { cssDaTela } from '../ui.js?v=202612141524';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612141533';
+import * as C from '../conta.js?v=202612141533';
+import * as D from '../dados.js?v=202612141533';
+import * as F from './forbia.js?v=202612141533';
+import { doDia } from './aprenda.js?v=202612141533';
+import { cssDaTela } from '../ui.js?v=202612141533';
 await cssDaTela(import.meta.url);
 
 // Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência
@@ -18,9 +18,9 @@ function missaoDoDia(d, nome) {
     : s ? `Faça&nbsp;hoje: <b>${s + 1}</b>&nbsp;dias&nbsp;seguidos` : 'Faça hoje e comece a sua&nbsp;sequência';
   const feitas = C.missoesFeitas();
   return `<a class="card seguir-nivel missao-dia" href="${d.href}">${img(v640(d.jornada.capa), null, '')}
-    <span><small class="rotulo">${d.ondeParou ? 'Continue de onde parou' : nome ? `${esc(nome)}, sua missão de hoje` : 'Sua missão de hoje'}</small>
+    <span><small class="rotulo">${d.ondeParou ? 'Continue de onde parou' : nome ? `${esc(nome)}, sua etapa de hoje` : 'Sua etapa de hoje'}</small>
       <b>${esc(d.titulo)}</b><small>${esc(d.jornada.titulo)} · ${esc(d.ilha.titulo)}</small>
-      <span class="hj-pilulas"><small class="hj-seq">${ic('flame', 'p')}<span>${seq}</span></small>${feitas ? `<small class="hj-feitas" aria-label="Você já fez ${feitas} ${feitas === 1 ? 'missão' : 'missões'}">${ic('target', 'p')}<span><b>${feitas}</b>&nbsp;${feitas === 1 ? 'missão&nbsp;feita' : 'missões&nbsp;feitas'}</span></small>` : ''}</span></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
+      <span class="hj-pilulas"><small class="hj-seq">${ic('flame', 'p')}<span>${seq}</span></small>${feitas ? `<small class="hj-feitas" aria-label="Você já fez ${feitas} ${feitas === 1 ? 'etapa' : 'etapas'}">${ic('target', 'p')}<span><b>${feitas}</b>&nbsp;${feitas === 1 ? 'etapa&nbsp;feita' : 'etapas&nbsp;feitas'}</span></small>` : ''}</span></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
 }
 
 export async function inicio() {
@@ -37,7 +37,7 @@ export async function inicio() {
     // O card de vídeo leva ao gerador de animação do DRIVE AI (a jornada de vídeo continua na Jornada)
     { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'A IA monta um vídeo com seu logo pronto pra você postar.', capa: video.capa, href: '#/ia/motion', cta: 'Criar minha animação', abre: 'O gerador de animação, com o seu logo' },
     { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
-      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis', cta: 'Criar meu JARVIS', abre: `As ilhas do JARVIS, com as ${D.missoesDe(jarvis).length} missões` },
+      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis', cta: 'Criar meu JARVIS', abre: `As fases do JARVIS, com as ${D.missoesDe(jarvis).length} etapas` },
   ];
   // Página de vendas fica em destaque; os outros 3 cards mantêm o mesmo tamanho abaixo.
   const card = (k, i) => `<a class="ini-b-card k-${k.id}${i ? '' : ' destaque'}" href="${k.href}">

@@ -1,11 +1,11 @@
 // Planos (ARQUITETURA 3.12): Free e Pro, as 3 opções da Cakto, comparativo, garantia e perguntas.
 // O checkout é a Cakto; o WhatsApp é só suporte. #/bem-vindo-pro é o redirecionamento da Cakto.
-import { MARCA } from '../marca.js?v=202612141524';
-import { esc, enderecoSeguro, ic, img, toast } from '../ui.js?v=202612141524';
-import * as C from '../conta.js?v=202612141524';
-import * as D from '../dados.js?v=202612141524';
-import { render, marcarTopoSujo } from '../app.js?v=202612141524';
-import { evento, enviar } from '../uso.js?v=202612141524';
+import { MARCA } from '../marca.js?v=202612141533';
+import { esc, enderecoSeguro, ic, img, toast } from '../ui.js?v=202612141533';
+import * as C from '../conta.js?v=202612141533';
+import * as D from '../dados.js?v=202612141533';
+import { render, marcarTopoSujo } from '../app.js?v=202612141533';
+import { evento, enviar } from '../uso.js?v=202612141533';
 
 // Pacote com todos os prompts (Pro): montado no navegador, a partir dos mesmos dados das telas
 export async function baixarPacote() {
@@ -16,7 +16,7 @@ export async function baixarPacote() {
     const ps = D.missoesDe(j).flatMap((m) => (m.conteudo?.passos || []).filter((p) => p.prompt).map((p) => ({ m, p })));
     if (!ps.length) continue;
     L.push(`## Jornada: ${j.titulo}`, '');
-    for (const { m, p } of ps) { n += 1; L.push(`### ${n}. Missão ${m.numero}: ${m.titulo}`, '', p.texto, '', '```', p.prompt, '```', ''); }
+    for (const { m, p } of ps) { n += 1; L.push(`### ${n}. Etapa ${m.numero}: ${m.titulo}`, '', p.texto, '', '```', p.prompt, '```', ''); }
   }
   L.push('## Guias', '');
   for (const gg of g.guias) for (const p of gg.passos) for (const x of p.prompts) { n += 1; L.push(`### ${n}. ${gg.titulo} · passo ${p.n}${x.titulo ? `: ${x.titulo}` : ''}`, '', '```', x.texto, '```', ''); }
