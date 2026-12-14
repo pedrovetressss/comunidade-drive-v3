@@ -579,16 +579,18 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   .marca-link img, [data-tema] .marca-link img { display: none !important; }
   /* Pedro (08/12): "na versão mobile retire o logo da 2P" */
   .topo-movel .saldo { padding: 0; text-align: right; }
-  /* Menu inferior flutuante aprovado pelo Pedro (14/12): barra arredondada solta das bordas
-     laterais e pílula na aba ativa, mantendo as cores atuais do menu (fundo var(--fundo),
-     ativo nas cores de sempre, sem a pílula lima preenchida da referência). Embaixo, o respiro
-     da área segura do iPhone fica dentro da própria barra (como na referência v2): o fundo
-     cobre a faixa do safe-area e os rótulos param acima dela, sem faixa morta transparente. */
+  /* Menu inferior aprovado pelo Pedro (14/12, corrigido no mesmo dia): barra contínua,
+     tipo infinito — colada embaixo e nas laterais, virando só nos cantos superiores, com
+     curva leve para as laterais. Não flutua como card solto e não sobra faixa embaixo:
+     os cantos inferiores são retos e o fundo cobre a área segura do iPhone, com os
+     rótulos parando acima dela. Ícones, pílula da aba ativa e cores atuais mantidos. */
   .abas-movel {
     display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px;
-    position: fixed; left: 12px; right: 12px; bottom: 0; z-index: 30;
-    background: var(--fundo); border: 1px solid var(--borda); border-radius: 26px;
-    padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); box-shadow: var(--sombra);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    background: var(--fundo); border: 0; border-top: 1px solid var(--borda);
+    border-radius: 20px 20px 0 0;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -12px 32px rgba(10, 0, 25, .35);
   }
   .abas-movel a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 46px; padding: 5px 2px; text-decoration: none; color: var(--texto-3); font-size: .6875rem; line-height: 1.15; font-weight: 500; border-radius: 999px; transition: background var(--drive-dur-rapida), color var(--drive-dur-rapida); }
   .abas-movel a[aria-current="page"] { background: var(--ativo-fundo); color: var(--texto); font-weight: 700; }
@@ -599,7 +601,7 @@ details.recolhe + details.recolhe { margin-top: 10px; }
   /* No claro a barra é escura: a pílula usa o mesmo branco translúcido do ativo do tema marca */
   [data-tema="claro"] .abas-movel a[aria-current="page"] { background: rgba(255, 255, 255, .08); color: var(--drive-branco); }
   [data-tema="claro"] .abas-movel a[aria-current="page"] .ic { color: var(--drive-sol); }
-  /* Respiro final só o necessário: altura da barra (56px) + 8px de folga + área segura,
+  /* Respiro final só o necessário: altura da barra (59px) + 5px de folga + área segura,
      para o fim do conteúdo não ficar escondido atrás do menu sem sobrar faixa vazia */
   .conteudo { padding: 24px 16px calc(64px + env(safe-area-inset-bottom)); }
   .largo { grid-template-columns: minmax(0, 1fr); }
