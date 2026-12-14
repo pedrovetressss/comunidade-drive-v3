@@ -1,89 +1,17 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, ic, img, video, v640, $, $$, plural } from '../ui.js?v=202612141430';
-import * as C from '../conta.js?v=202612141430';
-import * as D from '../dados.js?v=202612141430';
-import * as F from './forbia.js?v=202612141430';
-import { cssDaTela } from '../ui.js?v=202612141430';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612141430';
-import { abasNegocios } from './abas-negocios.js?v=202612141430';
+import { esc, ic, img, video, v640 } from '../ui.js?v=202612141500';
+import * as C from '../conta.js?v=202612141500';
+import * as D from '../dados.js?v=202612141500';
+import * as F from './forbia.js?v=202612141500';
+import { cssDaTela } from '../ui.js?v=202612141500';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612141500';
+import { abasNegocios } from './abas-negocios.js?v=202612141500';
+import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612141500';
+import { textoBiblioteca } from '../busca.js?v=202612141500';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
 
-// Filtros de lista (botões com contagem; o que dá 0 fica desligado)
-function filtrosHTML(rotulo, opcoes, contar) {
-  // muitas opções viram uma lista de escolha, para os filtros não empurrarem os cards para baixo
-  if (opcoes.length > 6) {
-    return `<label class="filtro-lista"><span>${esc(rotulo)}</span><select data-filtro-lista>${['Todos', ...opcoes].map((f) =>
-      `<option value="${esc(f)}">${esc(f)} (${contar(f)})</option>`).join('')}</select></label>`;
-  }
-  return `<div class="filtros" role="group" aria-label="${esc(rotulo)}">${['Todos', ...opcoes].map((f, k) =>
-    `<button type="button" class="filtro" data-filtro="${esc(f)}" aria-pressed="${k === 0}" ${contar(f) ? '' : 'disabled'}>${esc(f)} <span class="fraco">${contar(f)}</span></button>`).join('')}</div>`;
-}
-function ligarFiltros(el, campo = 'grupo', porPagina = 0, lista = null) {
-  const busca = $('#busca', el);
-  const grade = $('.grade', el);
-  // filtro, página e busca ficam guardados nesta aba: ao voltar de um conteúdo, a lista está como a pessoa deixou
-  const chave = `drive-filtro:${location.hash}`;
-  let salvo = {}; try { salvo = JSON.parse(sessionStorage.getItem(chave) || '{}'); } catch { /* sem armazenamento */ }
-  let atual = salvo.atual || 'Todos';
-  let pag = salvo.pag || 1;
-  if (busca && salvo.q) busca.value = salvo.q;
-  const aplicar = (manterPag) => {
-    if (manterPag !== true) pag = 1;
-    try { sessionStorage.setItem(chave, JSON.stringify({ atual, pag, q: busca?.value || '' })); } catch { /* sem armazenamento */ }
-    const q = (busca?.value || '').trim().toLowerCase();
-    let vis = 0;
-    if (lista) {
-      // Paginação real: só os cards da página atual entram no DOM. Antes, todos os cards eram montados
-      // e os fora da página ficavam só com hidden — na Biblioteca eram 134 cards e 134 imagens no DOM.
-      const filtrados = lista.filter((x) => (atual === 'Todos' || x.grupo.split('|').includes(atual)) && (!q || x.texto.includes(q)));
-      vis = filtrados.length;
-      const total = porPagina ? Math.ceil(vis / porPagina) : 1;
-      if (pag > total) pag = Math.max(total, 1);
-      const pagina = porPagina ? filtrados.slice((pag - 1) * porPagina, pag * porPagina) : filtrados;
-      grade.innerHTML = pagina.map((x) => x.html).join('');
-    } else {
-      $$(`[data-${campo}]`, el).forEach((x) => {
-        const ok = (atual === 'Todos' || x.dataset[campo].split('|').includes(atual)) && (!q || x.textContent.toLowerCase().includes(q));
-        if (ok) vis += 1;
-        x.hidden = !ok || (porPagina > 0 && (vis <= (pag - 1) * porPagina || vis > pag * porPagina));
-      });
-    }
-    const v = $('#nada', el); if (v) v.hidden = vis > 0;
-    const nav = $('#paginas', el);
-    if (nav && porPagina) {
-      const total = Math.ceil(vis / porPagina);
-      if (pag > total) pag = Math.max(total, 1);
-      nav.hidden = total < 2;
-      nav.innerHTML = Array.from({ length: total }, (_, k) => `<button type="button" class="pag" data-pag="${k + 1}"${k + 1 === pag ? ' aria-current="page"' : ''}>${k + 1}</button>`).join('');
-    }
-  };
-  if (porPagina) el.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-pag]');
-    if (!b) return;
-    pag = Number(b.dataset.pag); aplicar(true);
-    ($('.busca', el) || el).scrollIntoView({ block: 'start', behavior: 'smooth' });
-  });
-  el.addEventListener('click', (e) => {
-    const f = e.target.closest('[data-filtro]');
-    if (!f) return;
-    atual = f.dataset.filtro;
-    $$('[data-filtro]', el).forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
-    aplicar();
-  });
-  el.addEventListener('change', (e) => {
-    if (!e.target.matches('[data-filtro-lista]')) return;
-    atual = e.target.value; aplicar();
-  });
-  busca?.addEventListener('input', aplicar);
-  if (atual !== 'Todos') {
-    $$('[data-filtro]', el).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filtro === atual)));
-    const l = $('[data-filtro-lista]', el); if (l) l.value = atual;
-  }
-  aplicar(true);
-}
-const nada = () => `<div class="card vazio" id="nada" hidden>${ic('search', 'g')}<h2>Nada com esse filtro</h2><p>Tente outra palavra ou volte para Todos.</p></div>`;
 
 // ---------- Projetos prontos ----------
 export async function projetos() {
@@ -235,7 +163,7 @@ export async function biblioteca() {
   // Antes, os 134 cards eram montados de uma vez no HTML e a "paginação" só escondia os outros com hidden.
   const cards = b.itens.map((x) => ({
     grupo: x.categoria,
-    texto: `${x.nome_curto || x.nome} ${x.o_que_e} ${x.categoria}`.toLowerCase(),
+    texto: textoBiblioteca(x),
     html: `<div data-grupo="${esc(x.categoria)}">${F.card({
       href: x.href || `#/biblioteca/${x.slug}`, capa: x.midia, capa640: x.midia_640, titulo: x.nome_curto || x.nome, linha: x.o_que_e,
       meta: [F.metaItem('layout-grid', x.categoria)], pe: 'Ver', salvar: { tipo: 'ferramenta', ref: x.slug } })}</div>`,
@@ -245,12 +173,12 @@ export async function biblioteca() {
     html: `${abasNegocios('biblioteca')}
       <header class="card largo explicacao"><div class="midia">${img('assets/midia/capas/telas/biblioteca.webp', 'assets/midia/capas/telas/biblioteca-640.webp', 'Robô Drive diante de prateleiras de ferramentas de IA', { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(b.titulo)}</h1><p class="subtitulo">${esc(b.linha.replace('{n}', b.itens.length))}</p></div></header>
-      <label class="busca">${ic('search')}<span class="sr">Buscar</span><input type="search" id="busca" placeholder="Buscar pelo nome ou pelo que faz"></label>
+      ${buscaHTML()}
       <div class="cab-linha">${filtrosHTML('Categoria', cats, (f) => (f === 'Todos' ? b.itens.length : b.categorias[f] || 0))}
       <p class="cab-estrelas">${ic('star', 'p')}<span>Juntos, <b>+${Math.floor(b.itens.reduce((t, x) => t + (x.estrelas || 0), 0) / 1e6)} milhões</b> de estrelas no GitHub</span></p></div>
-      <div class="grade"></div>${nada()}
-      <nav class="paginas" id="paginas" aria-label="Páginas"></nav>`,
-    montar: (el) => ligarFiltros(el, 'grupo', 10, cards),
+      <div class="grade"></div>${nadaHTML()}
+      ${paginasHTML()}`,
+    montar: (el) => ligarLista(el, { porPagina: 10, lista: cards }),
   };
 }
 

@@ -1,35 +1,42 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, $$, cssDaTela } from '../ui.js?v=202612141430';
-import * as D from '../dados.js?v=202612141430';
-import * as F from './forbia.js?v=202612141430';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141430';
-import { abasNegocios } from './abas-negocios.js?v=202612141430';
+import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612141500';
+import * as D from '../dados.js?v=202612141500';
+import * as F from './forbia.js?v=202612141500';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612141500';
+import { abasNegocios } from './abas-negocios.js?v=202612141500';
+import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612141500';
+import { textoModelo } from '../busca.js?v=202612141500';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
-  // Primeira aba da área Negócios: só Negócios com IA — explicação, filtros e modelos.
-  // Jornadas, projetos, Aprenda em 1 min e biblioteca moram nas abas próprias.
+  // Primeira aba da área Negócios: só Negócios com IA — explicação e os modelos organizados
+  // como na Biblioteca: busca, filtros por tipo, grade paginada (10) e o mesmo card, com o
+  // tipo no lugar da categoria. Jornadas, projetos, Aprenda em 1 min e biblioteca moram nas abas próprias.
   const r = await D.negocios();
-  const contar = (id) => (id === 'todos' ? r.modelos.length : r.modelos.filter((m) => m.tipos.includes(id)).length);
+  const nomeTipo = Object.fromEntries(r.filtros.map((f) => [f.id, f.nome]));
+  const tipos = r.filtros.filter((f) => f.id !== 'todos');
+  const contar = (nome) => (nome === 'Todos' ? r.modelos.length
+    : r.modelos.filter((m) => m.tipos.some((t) => nomeTipo[t] === nome)).length);
   const modelos = [...r.modelos].sort((a, b) => a.ordem - b.ordem);
+  const cards = modelos.map((m) => ({
+    grupo: m.tipos.map((t) => nomeTipo[t]).join('|'),
+    texto: textoModelo(m, nomeTipo),
+    html: `<div data-grupo="${esc(m.tipos.map((t) => nomeTipo[t]).join('|'))}">${F.card({
+      href: `#/negocios/${m.id}`, capa: m.capa, capa640: v640(m.capa), titulo: m.nome, linha: m.linha,
+      meta: [F.metaItem('layout-grid', m.tipos.map((t) => nomeTipo[t]).join(' · '))], pe: 'Ver', salvar: { tipo: 'negocio', ref: m.id } })}</div>`,
+  }));
   return {
     titulo: r.titulo,
     html: `${abasNegocios('negocios')}
       <header class="card largo explicacao"><div class="midia">${img(r.capa.src, r.capa.src_640, 'Negócios com IA', { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(r.titulo)}</h1><p class="subtitulo">${esc(r.intro)}</p></div></header>
       <section aria-label="Modelos">
-      <h2 class="titulo-secao-negocios">Modelos</h2>
-      <div class="filtros" role="group" aria-label="Filtrar por tipo">${r.filtros.map((f, k) =>
-        `<button type="button" class="filtro" data-filtro="${f.id}" aria-pressed="${k === 0}" ${contar(f.id) ? '' : 'disabled'}>${esc(f.nome)} <span class="fraco">${contar(f.id)}</span></button>`).join('')}</div>
-      <div class="grade">${modelos.map((m) => `<div data-tipos="${m.tipos.join(' ')}">${F.card({
-        href: `#/negocios/${m.id}`, capa: m.capa, capa640: v640(m.capa), titulo: m.nome, linha: m.linha, pe: 'Ver', salvar: { tipo: 'negocio', ref: m.id } })}</div>`).join('')}</div>
+      ${buscaHTML()}
+      <div class="cab-linha">${filtrosHTML('Filtrar por tipo', tipos.map((f) => f.nome), contar)}</div>
+      <div class="grade"></div>${nadaHTML()}
+      ${paginasHTML()}
       </section>`,
-    montar: (el) => el.addEventListener('click', (e) => {
-      const f = e.target.closest('[data-filtro]');
-      if (!f) return;
-      $$('[data-filtro]', el).forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
-      $$('[data-tipos]', el).forEach((x) => { x.hidden = f.dataset.filtro !== 'todos' && !x.dataset.tipos.split(' ').includes(f.dataset.filtro); });
-    }),
+    montar: (el) => ligarLista(el, { porPagina: 10, lista: cards }),
   };
 }
 
