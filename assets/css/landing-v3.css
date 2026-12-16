@@ -740,3 +740,7 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp-fases { gap: 72px; padding-left: 22px; }
   .lp-fase > h3, .lp-fase > h2 { font-size: 28px; }
 }
+
+/* Sem linha vertical nas fases: o respiro separa, sem poluir. */
+.lp-fases { padding-left: 0; }
+.lp-fases::before { display: none; }
