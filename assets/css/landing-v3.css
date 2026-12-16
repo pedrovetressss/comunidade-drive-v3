@@ -744,3 +744,12 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 /* Sem linha vertical nas fases: o respiro separa, sem poluir. */
 .lp-fases { padding-left: 0; }
 .lp-fases::before { display: none; }
+
+/* Vazamento horizontal: a escada de niveis empurrava a largura da
+   secao inteira no mobile. Fase nao cresce alem da tela. */
+.lp { overflow-x: clip; }
+.lp-fases, .lp-fase, .lp-niveis-bloco { min-width: 0; max-width: 100%; }
+.lp-fase .escada { max-width: 100%; }
+.lp-fase-capa picture { display: block; width: 46%; max-width: 230px; }
+.lp-fase-capa picture img { width: 100%; max-width: none; }
+.lp-fase img { max-width: 100%; }
