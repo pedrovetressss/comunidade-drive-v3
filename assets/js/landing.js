@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612161731';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161731';
-import { sb } from './supabase.js?v=202612161731';
-import * as D from './dados.js?v=202612161731';
+import { MARCA } from './marca.js?v=202612161732';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161732';
+import { sb } from './supabase.js?v=202612161732';
+import * as D from './dados.js?v=202612161732';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -105,9 +105,8 @@ const SECOES = {
       </ul></div>
       <div class="lp-season-metodo">
         <a class="lp-season-metodo-link" href="app/#/cadastro"${dest('#/temporada/metodo')}>
-        <span class="lp-season-metodo-arte">${img('assets/midia/temporada/metodo.webp', 'assets/midia/temporada/metodo-640.webp', '')}<span class="lp-selo-avancado">Método do mês · aberto no Pro</span></span>
-        <span class="lp-season-metodo-txt"><b>${esc(season.metodo.titulo)}</b>
-        <span>Pronto pra aplicar e cobrar de empresa.</span></span></a>
+        <span class="lp-season-metodo-arte">${img('assets/midia/temporada/metodo.webp', 'assets/midia/temporada/metodo-640.webp', '')}</span>
+</a>
         <a class="btn acao lp-pilula grande lp-season-comecar" href="app/#/cadastro"${dest(`#/jornada/${j.id}/1`)}>Começar</a></div></div>
     </article>`;
   } },
@@ -478,7 +477,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612161731');
+          const MO = await import('./motion.js?v=202612161732');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
