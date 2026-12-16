@@ -60,7 +60,44 @@ footer{padding:44px 20px 110px;color:#b9a3e8;display:flex;gap:22px;flex-wrap:wra
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .85s,transform .85s}.reveal.on{opacity:1;transform:none}
 @media(min-width:860px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:span 2}.grid .wide img{height:340px}.nums{grid-template-columns:repeat(4,1fr)}.plans{grid-template-columns:1fr 1fr}.passos{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1.05fr .95fr;align-items:center}.sticky{display:none}.hero{padding-left:56px;padding-right:56px}footer{padding-bottom:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style></head><body>
+</style><style>
+/* correcoes mobile */
+html,body{overflow-x:hidden;max-width:100%}
+.reveal{opacity:1;transform:none}
+img,video{max-width:100%}
+h1,h2{overflow-wrap:break-word}
+@media(max-width:859px){
+section{padding:64px 0}
+.hero{padding:104px 20px 96px;min-height:100svh}
+h1{font-size:clamp(2.9rem,14vw,4.2rem)}
+h2{font-size:clamp(2.3rem,10.5vw,3.4rem)}
+.final h2{font-size:clamp(2.7rem,12.5vw,4rem)}
+.tag{font-size:.68rem;letter-spacing:.12em;max-width:100%}
+.ctas{flex-direction:column;align-items:stretch}
+.btn{text-align:center;padding:18px 22px}
+.marquee{transform:rotate(-1.2deg);width:100%}
+.num{padding:20px}.num b{font-size:2.9rem}
+.card img{height:210px}.card .in{padding:20px}
+.trilha{gap:12px}.trilha img{width:56px;height:56px;border-radius:16px}.trilha h3{font-size:1.12rem}
+.season{margin:0 8px;padding:36px 18px;border-radius:32px}
+.ilhas{gap:8px}.ilha small{font-size:.62rem;letter-spacing:.06em}.ilha p{font-size:.86rem}
+.split img.big{height:300px}
+.nivel:nth-child(2){margin-left:10px}.nivel:nth-child(3){margin-left:20px}.nivel:nth-child(4){margin-left:30px}.nivel.top{margin-left:40px}
+.nivel img{width:54px;height:54px;flex:none}
+.plan{padding:26px 22px}.plan.pro{transform:none}.price{font-size:3.2rem}
+.final{padding:90px 20px 120px}
+.sticky{bottom:calc(12px + env(safe-area-inset-bottom))}
+footer{padding-bottom:120px}
+nav{inset:10px 10px auto}
+}
+@media(max-width:380px){
+h1{font-size:2.75rem}h2{font-size:2.15rem}
+.nivel:nth-child(n){margin-left:0}
+.ilha p{font-size:.8rem}
+.price{font-size:2.8rem}
+}
+</style>
+</head><body>
 <div id="prog"></div>
 <nav><b>Drive <i>AI</i></b><a class="entrar" href="index.html">Entrar</a></nav>
 
