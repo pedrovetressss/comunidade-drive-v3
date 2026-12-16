@@ -1149,3 +1149,6 @@ body.lp #projetos .lp-passos{display:none}
 body.lp #projetos .lp-escolha:nth-child(n+4){display:none}
 body.lp .lp-niveis-faixa{margin:0;padding:20px 24px;background:#c8f31d;color:#1b0039;font-weight:800;text-align:center}
 body.lp .lp-niveis-faixa span{opacity:.5}
+body.lp .lp-iphone-rola{position:absolute;inset:0;padding-top:34px;background:#12002e;animation:lp-rola-telas 18s ease-in-out infinite}
+body.lp .lp-iphone-rola img{display:block;width:100%;aspect-ratio:390/766;object-fit:cover;object-position:top}
+@keyframes lp-rola-telas{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-25%)}50%,68%{transform:translateY(-50%)}75%,93%{transform:translateY(-75%)}100%{transform:translateY(-100%)}}
