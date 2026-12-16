@@ -410,3 +410,13 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 
 .lp-season-premios li{display:grid!important;grid-template-columns:22px minmax(0,1fr);align-items:start}
 .lp-season-premios li span{grid-column:2}
+
+/* Aprovado por Pedro: cards internos e títulos/subtítulos branco e lima (visual da teste) */
+.lp-secao h2, .lp-final h2 { color: #fff; }
+.lp-secao h2 em, .lp-secao h2 strong { color: #c8f31d; font-style: normal; }
+.lp-sub { color: #dcf7a8; }
+#lp-dentro .ini-b-card, .lp-escolha, .lp-objetivo, .lp-season-metodo, .lp-planos .plano, .lp-recompensas, .lp-ilha-card {
+  background: #150036; border: 1px solid rgba(255,255,255,.14); border-radius: 30px;
+}
+#lp-dentro .ini-b-capa::after { background: linear-gradient(transparent, #150036); }
+@media (max-width: 700px) { #lp-dentro .ini-b-capa::after { background: linear-gradient(90deg, transparent, #150036); } }
