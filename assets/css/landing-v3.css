@@ -139,7 +139,9 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 #lp-dentro .ini-b-card.k-video { --k: #b4ff4a; }
 #lp-dentro .ini-b-card:hover, #lp-dentro .ini-b-card:active { transform: translateY(-4px); border-color: color-mix(in srgb, var(--k) 70%, var(--borda)); box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--k) 60%, transparent); text-decoration: none; }
 #lp-dentro .ini-b-capa { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--superficie); }
-#lp-dentro .ini-b-capa::after { content: ''; position: absolute; inset: auto 0 -1px; height: 45%; background: linear-gradient(transparent, var(--superficie)); pointer-events: none; }
+#lp-dentro .ini-b-card { background: #200548; border-color: color-mix(in srgb, var(--k) 42%, var(--borda)); }
+#lp-dentro .ini-b-txt p { color: #ede6ff; }
+#lp-dentro .ini-b-capa::after { content: ''; position: absolute; inset: auto 0 -1px; height: 45%; background: linear-gradient(transparent, #200548); pointer-events: none; }
 #lp-dentro .ini-b-card:hover .ini-b-capa img, #lp-dentro .ini-b-card:active .ini-b-capa img { transform: scale(1.04); }
 /* Título dos 4 cards com o tamanho dos cards NÃO-destaque do Início
    (v3.css .ini-b-txt h2): .lp-secao h2 tem a mesma especificidade (0,1,1) e o
@@ -160,13 +162,19 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 @media (max-width: 700px) {
   #lp-dentro .ini-b-card { border-radius: 18px; display: grid; grid-template-columns: 132px minmax(0, 1fr); }
   #lp-dentro .ini-b-capa { aspect-ratio: auto; height: 100%; min-height: 148px; }
-  #lp-dentro .ini-b-capa::after { inset: 0 -1px 0 auto; width: 45%; height: auto; background: linear-gradient(90deg, transparent, var(--superficie)); }
+  #lp-dentro .ini-b-capa::after { inset: 0 -1px 0 auto; width: 70%; height: auto; background: linear-gradient(90deg, transparent, #200548); }
+  #lp-dentro .ini-b-capa { -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent); mask-image: linear-gradient(90deg, #000 72%, transparent); }
   #lp-dentro .ini-b-capa img { object-fit: cover; object-position: center; }
   #lp-dentro .ini-b-corpo { padding: 16px 16px 16px 6px; margin-top: 0; gap: 10px; justify-content: center; }
   #lp-dentro .ini-b-txt h2 { font-size: 1.125rem; line-height: 1.15; }
   #lp-dentro .ini-b-txt p { margin-top: 6px; font-size: .875rem; line-height: 1.4; }
   #lp-dentro .ini-b-pe .btn { padding: 9px 12px; font-size: .8125rem; line-height: 1.25; }
 }
+#t-jornadas { display: inline-flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 800;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--lima, #c8f31d);
+  border: 1px solid color-mix(in srgb, var(--lima, #c8f31d) 55%, transparent);
+  background: color-mix(in srgb, var(--lima, #c8f31d) 10%, transparent);
+  border-radius: 999px; padding: 7px 16px; }
 .lp-season-linha { color: var(--texto-2); font-size: 1rem; line-height: 1.5; margin-bottom: 4px; }
 #lp-gerador { margin-top: 28px; }
 #lp-gerador:empty { margin-top: 0; }
@@ -287,10 +295,10 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-season-metodo:hover > .ic { color: var(--lima, #dfff3f); }
 .lp-season-pe .btn { flex: none; }
 .lp-jornadas-lista { list-style: none; padding: 0; margin: 22px 0 0; display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 44px; }
-.lp-jornada-linha { display: flex; align-items: center; gap: 12px; padding: 10px 4px;
-  border-top: 1px solid var(--borda); text-decoration: none; color: inherit; }
-.lp-jornada-linha > img { width: 38px; height: 38px; object-fit: cover; border-radius: 50%; flex: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.lp-jornada-linha { display: flex; align-items: center; gap: 16px; padding: 16px; height: 100%;
+  border: 1px solid var(--borda); border-radius: 18px; background: #200548; text-decoration: none; color: inherit; }
+.lp-jornada-linha > img { width: 64px; height: 64px; object-fit: cover; border-radius: 14px; flex: none;
   box-shadow: 0 12px 24px -10px rgba(5, 0, 20, .65); transition: transform .2s; }
 .lp-jornada-linha:hover > img { transform: translateY(-2px) scale(1.05); }
 .lp-jornada-txt { flex: 1; min-width: 0; }
@@ -308,14 +316,20 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-passos::before { content: ''; position: absolute; left: 19px; top: 24px; bottom: 24px;
   border-left: 3px dashed var(--borda-forte); }
 .lp-passos > li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 22px; position: relative; }
+@media (min-width: 701px) {
+  .lp-passos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .lp-passos::before { left: 24px; right: 24px; top: 19px; bottom: auto; border-left: 0; border-top: 3px dashed var(--borda-forte); }
+  .lp-passos > li { grid-template-columns: 1fr; gap: 14px; }
+  #lp-projetos .lp-escolhas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .lp-passo-n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
   background: var(--lima, #dfff3f); color: #1b0039; font-weight: 800; font-size: 1.0625rem; position: relative; }
 .lp-passo-corpo { padding-top: 6px; min-width: 0; }
 .lp-passo-corpo > b { display: block; font-size: 1.375rem; line-height: 1.2; margin-bottom: 6px; }
 .lp-passo-corpo > p { color: var(--texto-2); font-size: 1rem; line-height: 1.55; max-width: 58ch; }
-.lp-escolhas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 36px; margin-top: 14px; }
-.lp-escolha { display: flex; align-items: center; gap: 16px; padding: 15px 4px;
-  border-top: 1px solid var(--borda); text-decoration: none; color: inherit; }
+.lp-escolhas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+.lp-escolha { display: flex; align-items: center; gap: 16px; padding: 16px; height: 100%;
+  border: 1px solid var(--borda); border-radius: 18px; background: #200548; text-decoration: none; color: inherit; }
 .lp-escolha-midia { width: 92px; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; flex: none; display: block;
   box-shadow: 0 16px 30px -16px rgba(5, 0, 20, .8); }
 .lp-escolha-midia img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
@@ -348,9 +362,9 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp-season-metodo img { width: 78px; height: 50px; border-radius: 14px; }
   .lp-season-metodo b { font-size: 1.125rem; }
   .lp-season-metodo > .ic { display: none; }
-  .lp-jornadas-lista { grid-template-columns: minmax(0, 1fr); margin-top: 18px; }
-  .lp-jornada-linha { padding: 9px 2px; gap: 10px; }
-  .lp-jornada-linha > img { width: 36px; height: 36px; }
+  .lp-jornadas-lista { grid-template-columns: minmax(0, 1fr); margin-top: 18px; gap: 12px; }
+  .lp-jornada-linha { padding: 14px; gap: 14px; }
+  .lp-jornada-linha > img { width: 56px; height: 56px; }
   .lp-jornada-txt b { font-size: .95rem; }
   .lp-passos { gap: 26px; margin-top: 16px; }
   .lp-passos::before { left: 15px; }
@@ -358,8 +372,8 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp-passo-n { width: 32px; height: 32px; font-size: .9375rem; }
   .lp-passo-corpo { padding-top: 3px; }
   .lp-passo-corpo > b { font-size: 1.1875rem; }
-  .lp-escolhas { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 10px; }
-  .lp-escolha { gap: 14px; padding: 14px 2px; }
+  .lp-escolhas { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 24px; }
+  .lp-escolha { gap: 14px; padding: 14px; }
   .lp-escolha-midia { width: 68px; }
   .lp-escolha-txt b { font-size: 1rem; }
 }

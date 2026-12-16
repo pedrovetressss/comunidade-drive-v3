@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612160359';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160359';
-import { sb } from './supabase.js?v=202612160359';
-import * as D from './dados.js?v=202612160359';
+import { MARCA } from './marca.js?v=202612160430';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160430';
+import { sb } from './supabase.js?v=202612160430';
+import * as D from './dados.js?v=202612160430';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -120,13 +120,14 @@ const SECOES = {
     // Seções leves (pedido do Pedro, 14/12): o passo 1 não repete o título
     // numa linha embaixo — os projetos logo abaixo já dizem a escolha.
     const passos = [
-      ['Escolha pelo resultado', '', `<div class="lp-escolhas">${escolhas}</div>`],
-      ['Instale com um prompt', 'Cole o prompt no Claude ou ChatGPT e ele monta tudo para você.', ''],
-      ['Use ou venda', 'Confira com os passos do projeto, entregue funcionando e cobre pelo serviço.', ''],
+      ['Escolha pelo resultado', 'Veja o que cada projeto entrega e escolha o seu.'],
+      ['Instale com um prompt', 'Cole o prompt no Claude ou ChatGPT e ele monta tudo para você.'],
+      ['Use ou venda', 'Confira com os passos do projeto, entregue funcionando e cobre pelo serviço.'],
     ];
-    $('#lp-projetos').innerHTML = `<ol class="lp-passos">${passos.map(([t, l, extra], k) => `<li>
+    $('#lp-projetos').innerHTML = `<ol class="lp-passos">${passos.map(([t, l], k) => `<li>
       <span class="lp-passo-n">${k + 1}</span>
-      <div class="lp-passo-corpo"><b>${esc(t)}</b>${l ? `<p>${esc(l)}</p>` : ''}${extra}</div></li>`).join('')}</ol>`;
+      <div class="lp-passo-corpo"><b>${esc(t)}</b><p>${esc(l)}</p></div></li>`).join('')}</ol>
+      <div class="lp-escolhas">${escolhas}</div>`;
   } },
   negocios: { alvo: '#lp-negocios', montar: async () => {
     const resumo = await D.resumoLanding();
@@ -474,7 +475,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612160359');
+          const MO = await import('./motion.js?v=202612160430');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }

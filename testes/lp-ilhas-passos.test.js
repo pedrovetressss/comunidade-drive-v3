@@ -38,7 +38,7 @@ describe('LP Season, projetos e espera', () => {
     expect(css).not.toContain('.lp-jornada-cab');
   });
 
-  test('projetos: uma sequência só, projetos dentro do passo 1, sem cards depois', () => {
+  test('projetos: passos em faixa e grade de projetos abaixo (pedido do Pedro, 16/12)', () => {
     // Subtítulo da seção de volta (o que sai é o subtítulo dos cards
     // internos, correção do Pedro vendo os prints).
     expect(index).toContain('Você recebe cada prompt pronto, cola no Claude ou ChatGPT e ele monta pra você.');
@@ -50,9 +50,9 @@ describe('LP Season, projetos e espera', () => {
     expect(index).not.toContain('id="lp-passos"');
     expect(index).not.toContain('lp-estrelas');
     expect(index).not.toContain('O Claude instala o sistema para você');
-    // Sem caixa de card na escolha e sem selo solto na seção.
+    expect(landing).toContain('<div class="lp-escolhas">${escolhas}</div>');
     const regra = css.match(/\.lp-escolha \{[^}]*\}/)[0];
-    expect(regra).not.toContain('background');
+    expect(regra).toContain('background');
     expect(css).not.toContain('cab-estrelas');
   });
 
