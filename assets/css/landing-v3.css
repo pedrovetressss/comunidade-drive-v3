@@ -1129,9 +1129,3 @@ body.lp .lp-iphone-ilha{position:absolute;top:7px;left:50%;transform:translateX(
 body.lp .lp-iphone-home{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:999px;background:rgba(255,255,255,.5);z-index:2}
 body.lp .lp-ios-rede{font-weight:700;font-size:.68rem}
 
-/* Bullets do Pro no estilo do print: título grande lima, descrição, divisória */
-body.lp .plano ul{list-style:none;padding:0;margin:24px 0}
-body.lp .plano ul li{display:block;padding:20px 0;border-top:1px solid var(--borda,#ffffff22)}
-body.lp .plano ul li svg{display:none}
-body.lp .plano ul li b{display:block;font-family:var(--drive-font-display);font-size:1.75rem;font-weight:800;line-height:1.15;color:#c8f31d;margin-bottom:6px}
-body.lp .plano ul li span{color:var(--texto-2);font-size:1rem;line-height:1.5}
