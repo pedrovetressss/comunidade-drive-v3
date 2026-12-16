@@ -8,7 +8,7 @@
 // ======================================================================================================
 // Motor (vai como texto para dentro do iframe: não pode usar nada de fora desta função)
 // ======================================================================================================
-import { ICONES } from './icones.js?v=202612160613';
+import { ICONES } from './icones.js?v=202612160614';
 
 export function motor() {
   'use strict';
