@@ -41,7 +41,7 @@ describe('LP Season, projetos e espera', () => {
   test('projetos: uma sequência só, projetos dentro do passo 1, sem cards depois', () => {
     // Subtítulo da seção de volta (o que sai é o subtítulo dos cards
     // internos, correção do Pedro vendo os prints).
-    expect(index).toContain('São sistemas prontos: você instala com um prompt, usa no seu negócio ou vende para empresas e pequenos negócios.');
+    expect(index).toContain('Você recebe cada prompt pronto, cola no Claude ou ChatGPT e ele monta pra você.');
     expect(landing).not.toContain('<small>${esc(x.linha)}</small>');
     // Todos os projetos da vitrine entram como escolha do passo 1, na ordem dela.
     expect(landing).toContain('resumo.projetos.map((x) => `<a class="lp-escolha"');
@@ -148,8 +148,9 @@ describe('LP ilhas com nome aprovado e espaçamento (pedido do Pedro)', () => {
     expect(landing).not.toContain("i.pro ? 'Pro' : 'grátis'");
     expect(landing).not.toContain('Prêmio final · Pro');
   });
-  test('Season na LP sem mês nem data, só Faltam poucos dias', () => {
-    expect(landing).toContain('<span class="lp-season-tempo">Faltam poucos dias</span>');
+  test('Season AI na LP sem mês, data nem aviso de prazo (pedido do Pedro, 16/12)', () => {
+    expect(landing).toContain('Season AI</span>');
+    expect(landing).not.toContain('Faltam poucos dias');
     expect(landing).not.toContain('Season ${season.n} · ${esc(mes)}');
     expect(landing).not.toContain('${esc(periodo)}');
     expect(landing).not.toContain('faltam ${dias} dias');

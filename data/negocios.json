@@ -30,7 +30,7 @@
    "id": "site-negocio-local",
    "ordem": 1,
    "nome": "Site para negócio local",
-   "linha": "Faça o site do negócio com IA e botão de WhatsApp. Cobre R$ 500 a R$ 3.000.",
+   "linha": "Faça o site do negócio com IA e botão de WhatsApp. Preço sugerido: R$ 500 a R$ 3.000.",
    "capa": "assets/midia/capas/negocios/site-negocio-local.webp",
    "tipos": [
     "servico",
@@ -93,7 +93,7 @@
    "id": "atendente-whatsapp",
    "ordem": 2,
    "nome": "Atendente de WhatsApp com IA",
-   "linha": "Ligue uma IA que atende e marca horário no WhatsApp. R$ 89 a R$ 199 por mês.",
+   "linha": "Ligue uma IA que atende e marca horário no WhatsApp. Preço sugerido: R$ 89 a R$ 199 por mês.",
    "capa": "assets/midia/capas/negocios/atendente-whatsapp.webp",
    "tipos": [
     "mensalidade",
