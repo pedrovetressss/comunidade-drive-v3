@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612141919';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612141919';
-import { sb } from './supabase.js?v=202612141919';
-import * as D from './dados.js?v=202612141919';
+import { MARCA } from './marca.js?v=202612160316';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160316';
+import { sb } from './supabase.js?v=202612160316';
+import * as D from './dados.js?v=202612160316';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -40,7 +40,7 @@ const SECOES = {
         capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', cta: 'Montar meus carrosséis' },
       { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'A IA monta um vídeo com seu logo pronto pra você postar.',
         capa: videoJ?.capa, capa640: videoJ?.capa ? v640(videoJ.capa) : null, cta: 'Criar minha animação' },
-      { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
+      { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Seu assistente pessoal de IA no estilo do Homem de Ferro.',
         capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', cta: 'Criar meu JARVIS' },
     ];
     // A mesma marcação dos cards do Início do app (assets/js/telas/inicio.js): capa,
@@ -82,8 +82,8 @@ const SECOES = {
       <svg class="lp-traco estreita" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true"><path d="M96 84 C 250 170, 110 300, 252 392 S 130 540, 96 596"/></svg>`;
     $('#lp-jornadas').innerHTML = `<article class="lp-season">
       <header class="lp-season-cab">
-        <p class="lp-season-selos"><span class="lp-season-selo">${ic('trophy', 'p')}Em alta ${season.n}</span>
-        <span class="lp-season-tempo">Faltam poucos dias</span></p>
+        <p class="lp-season-selos"><span class="lp-season-selo">${ic('trophy', 'p')}Season AI</span></p>
+        <p class="lp-season-linha">Todo mês, o hype global de IA vira prática dentro da comunidade: já foram os personagens no Higgsfield e os agentes pessoais, e agora são os motions e a edição com IA.</p>
       </header>
       <div class="lp-caminho">${traco}
       <ol class="lp-season-trilha">${j.ilhas.map((i, k) => `<li class="${k % 2 ? 'baixa' : 'alta'}"><a class="lp-ilha${k === 0 ? ' acesa' : ''}${i.pro ? ' pro' : ''}" href="app/#/cadastro"${dest(`#/jornada/${j.id}/${i.inicio}`)}>
@@ -114,7 +114,7 @@ const SECOES = {
     // numa linha embaixo — os projetos logo abaixo já dizem a escolha.
     const passos = [
       ['Escolha pelo resultado', '', `<div class="lp-escolhas">${escolhas}</div>`],
-      ['Instale com um prompt', 'Cole o prompt no Claude Code, Codex ou Cursor e ele monta tudo para você.', ''],
+      ['Instale com um prompt', 'Cole o prompt no Claude ou ChatGPT e ele monta tudo para você.', ''],
       ['Use ou venda', 'Confira com os passos do projeto, entregue funcionando e cobre pelo serviço.', ''],
     ];
     $('#lp-projetos').innerHTML = `<ol class="lp-passos">${passos.map(([t, l, extra], k) => `<li>
@@ -154,7 +154,10 @@ const SECOES = {
   }, aoFalhar: () => { if (!$('#lp-casos').textContent.trim()) $('#casos').hidden = true; } },
   planos: { alvo: '#lp-planos', montar: async () => {
     const extras = [
+      { p: 'O que é a Drive AI?', r: 'É a comunidade onde você cria com IA e aprende fazendo: automações, jornadas, projetos prontos e negócios com IA, sem saber programar.' },
       { p: 'Preciso saber programar?', r: 'Não. As jornadas usam o Claude, o ChatGPT ou o Gemini no plano grátis, e a Engenharia de IA começa do básico.' },
+      { p: 'Funciona pelo celular?', r: 'Sim. Você cria e avança pelo celular ou pelo PC. Alguns projetos mais avançados pedem computador.' },
+      { p: 'Preciso pagar alguma ferramenta de IA?', r: 'Para começar, não: dá para usar as versões grátis. Algumas ferramentas são pagas, outras têm forma gratuita de usar, e algumas coisas pedem o Claude ou o ChatGPT instalados no computador.' },
     ];
     const perguntasHTML = (perguntas) => [...extras, ...perguntas].map((x) => `<details><summary>${esc(x.p)}${ic('chevron-down')}</summary><p>${esc(x.r)}</p></details>`).join('');
     // A pergunta fixa aparece mesmo se planos.json falhar.
@@ -279,7 +282,7 @@ function formGerador(tipo) {
   return `<form class="card pad lp-form" data-gerador="${tipo}" novalidate>
     <header><h3 data-lp-titulo>${esc(G.titulo)}</h3><p class="mudo" data-lp-sub>${esc(G.sub)}</p></header>
     <div class="lp-campos">${campos}</div>
-    <p class="fraco">Grátis e sem cadastro: 1 geração por dia de cada tipo. O contato só entra na página se você escrever — nada é forçado.</p>
+    <p class="fraco">Grátis e sem cadastro. O contato só entra na página se você escrever — nada é forçado.</p>
     <div class="acoes"><button class="btn acao" type="submit" data-lp-botao>${esc(G.botao)}</button></div>
     <div class="lp-status" role="status"></div>
   </form>`;
@@ -393,8 +396,8 @@ function resultadoCarrossel(r) {
 function limiteHTML(tipo, estilo) {
   const G = GER[tipo];
   const nome = tipo === 'pagina' && estilo === 'cardapio' ? 'cardápio' : G.nome;
-  return `<div class="card pad lp-limite">${ic('lock', 'g')}<h3>Sua geração grátis de ${nome} de hoje já foi</h3>
-    <p class="mudo">Volta amanhã, ou agora com o Pro: 100 mensagens e até 10 gerações por dia de páginas, carrosséis e animações.</p>
+  return `<div class="card pad lp-limite">${ic('lock', 'g')}<h3>Você já usou sua criação grátis de ${nome} de hoje</h3>
+    <p class="mudo">Volte amanhã ou libere mais criações agora com o Pro: até 10 por dia, entre páginas, carrosséis e animações.</p>
     <div class="acoes"><a class="btn acao" href="app/#/cadastro">Criar conta grátis</a></div>
     ${ofertaProHTML()}</div>`;
 }
@@ -464,7 +467,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612141919');
+          const MO = await import('./motion.js?v=202612160316');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }

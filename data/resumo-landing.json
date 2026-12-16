@@ -286,13 +286,13 @@
   {
    "id": "site-negocio-local",
    "nome": "Site para negócio local",
-   "linha": "Faça o site do negócio com IA e botão de WhatsApp. Cobre R$ 500 a R$ 3.000.",
+   "linha": "Faça o site do negócio com IA e botão de WhatsApp. Preço sugerido: R$ 500 a R$ 3.000.",
    "capa": "assets/midia/capas/negocios/site-negocio-local.webp"
   },
   {
    "id": "atendente-whatsapp",
    "nome": "Atendente de WhatsApp com IA",
-   "linha": "Ligue uma IA que atende e marca horário no WhatsApp. R$ 89 a R$ 199 por mês.",
+   "linha": "Ligue uma IA que atende e marca horário no WhatsApp. Preço sugerido: R$ 89 a R$ 199 por mês.",
    "capa": "assets/midia/capas/negocios/atendente-whatsapp.webp"
   },
   {
@@ -344,7 +344,7 @@
  "planos": {
   "versao": 3,
   "titulo": "Planos",
-  "linha": "Comece grátis. No Pro, abra todos os conteúdos e use mais a DRIVE AI.",
+  "linha": "Comece grátis. No Pro, abra todos os conteúdos e crie mais com IA.",
   "capa": {
    "src": "assets/midia/capas/telas/planos.webp",
    "src_640": "assets/midia/capas/telas/planos-640.webp",
@@ -352,32 +352,31 @@
   },
   "o_que_conta_no_limite": "Conteúdos gratuitos abrem sem limite diário. No grátis, cada gerador de página, carrossel e animação permite 1 geração por dia; bônus de sequência e temporada liberam extras. Posts não têm limite diário.",
   "free": {
-   "nome": "Free",
+   "nome": "Grátis",
    "preco": "R$ 0",
    "periodo": "sem cartão",
    "resumo": "Sem prazo para acabar.",
    "itens": [
     "A fase 1 de todas as 13 jornadas, sem limite",
-    "Conteúdos e projetos não Pro, sem limite diário",
+    "Conteúdos e projetos grátis, sem limite diário",
+    "Criações com IA: página de vendas, carrosséis e animações",
     "Biblioteca com 144 ferramentas",
     "12 maneiras de ganhar dinheiro com IA",
-    "DRIVE AI: 5 mensagens e 1 geração diária de cada tipo (página, carrossel e animação); Posts sem limite diário",
-    "5 perguntas que montam o seu plano",
-    "Progresso por etapas concluídas, do Aprendiz ao Referência",
-    "Engenharia de IA: a fase 1 grátis"
+    "Plano personalizado com 5 perguntas",
+    "Progresso de Aprendiz a Referência, por etapas concluídas"
    ],
    "botao": "Criar conta grátis"
   },
   "pro": {
    "nome": "Pro",
-   "resumo": "Todas as fases e conteúdos Pro, mais 100 mensagens e até 10 gerações diárias na DRIVE AI.",
+   "resumo": "Todas as fases, projetos e conteúdos abertos, e até 10 criações por dia com IA.",
    "itens": [
     {
      "titulo": "Todas as fases, projetos e conteúdos, sem limite",
      "texto": ""
     },
     {
-     "titulo": "DRIVE AI: 100 mensagens e até 10 gerações diárias de página, carrossel e animação. Posts sem limite.",
+     "titulo": "Até 10 criações por dia com IA: páginas, carrosséis e animações",
      "texto": ""
     },
     {
@@ -389,8 +388,8 @@
      "texto": ""
     },
     {
-     "titulo": "Certificados de progresso e de Engenharia de IA",
-     "texto": "Receba um certificado com seu nome a cada progresso que avança e ao terminar a Engenharia de IA."
+     "titulo": "Certificado Oficial Comunidade Drive com seu nome",
+     "texto": "A cada título de progresso e ao terminar a Engenharia de IA."
     },
     {
      "titulo": "Todos os 87 prompts num arquivo só",
@@ -419,7 +418,7 @@
      "periodo": "por ano",
      "nota": "Você paga R$ 297,90 uma vez por ano (R$ 24,83 por mês), no Pix ou cartão em até 12x na Cakto.",
      "destaque": true,
-     "selo": "Economiza R$ 276",
+     "selo": "Economiza R$ 276,90",
      "checkout": "https://pay.cakto.com.br/ikzz97x",
      "botao": "Assinar o anual"
     }
