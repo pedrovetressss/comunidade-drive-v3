@@ -1183,3 +1183,8 @@ body.lp .lp-transicao{margin:64px auto 0}
 body.lp .lp-iphone{margin-top:32px}
 body.lp .lp-final{margin-top:96px;padding:96px 0}
 }
+body.lp .lp-season-selo{display:inline-flex;width:auto;max-width:max-content}
+body.lp .lp-season-tema{margin:12px 0 0;font-size:1.5rem}
+body.lp .lp-parada-sub{margin:12px 0 0}
+body.lp .lp-jornadas{margin-top:24px}
+@media(max-width:760px){body.lp .escada{overflow-x:auto;padding-bottom:8px}body.lp .lp-niveis-bloco{margin-top:40px}}
