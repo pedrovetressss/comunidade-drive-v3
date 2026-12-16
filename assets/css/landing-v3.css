@@ -474,3 +474,7 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 @media (max-width: 380px) {
   .lp-planos .plano-gratis .preco { font-size: 2.8rem; }
 }
+
+/* Bullets dos planos em branco (pedido do Pedro); checks de verificado ficam */
+.lp-planos .plano li { color: #fff; }
+.lp-planos .plano-gratis .preco small { display: block; margin: 10px 0 0; }
