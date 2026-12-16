@@ -38,7 +38,11 @@
 .pv-oferta li{padding:20px 0;border-top:1px solid var(--borda,#ffffff22);display:grid;gap:4px}
 .pv-oferta b{font-size:1.75rem;color:#c8f31d}
 .pv-oferta span{color:var(--texto-2);font-size:1.0625rem}
-.pv-preco{margin-top:32px;background:#150036;color:#fff;border:1px solid var(--borda,#ffffff22);border-radius:28px;padding:28px}
+.pv-precos{margin-top:32px;display:grid;gap:16px}
+@media(min-width:760px){.pv-precos{grid-template-columns:1fr 1fr}}
+.pv-preco{background:#150036;color:#fff;border:1px solid var(--borda,#ffffff22);border-radius:28px;padding:28px}
+.pv-preco.mensal{background:#c8f31d;color:#1b0039}
+.pv-preco.mensal .pv-preco-valor{color:#1b0039}
 .pv-preco-rotulo{font-weight:700;margin:0}
 .pv-preco-valor{font-size:3.5rem;font-weight:800;margin:8px 0;line-height:1;color:#c8f31d}
 .pv-preco-valor small{font-size:1.25rem}
@@ -66,13 +70,11 @@
 .pv-iphone::before{top:150px;height:56px;box-shadow:0 72px 0 #2c2c30}
 .pv-iphone::after{left:auto;right:-3px;top:170px;height:88px}
 .pv-iphone-tela{border-radius:46px;overflow:hidden;aspect-ratio:390/800;position:relative;background:#fff}
-.pv-iphone-tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;animation:pv-quadros 15s ease-in-out infinite}
-.pv-iphone-tela img:nth-child(3){animation-delay:5s}
-.pv-iphone-tela img:nth-child(4){animation-delay:10s}
+.pv-iphone-tela{background:#05010d}.pv-iphone-tela img{width:100%;display:block;animation:pv-rola 16s ease-in-out infinite alternate}
 .pv-iphone-notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:92px;height:27px;background:#000;border-radius:999px;z-index:2}
 .pv-iphone-notch::after{content:"";position:absolute;right:12px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:#1c2536;box-shadow:inset 0 0 2px #4a6a9a}
 .pv-iphone-home{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:999px;background:rgba(0,0,0,.45);z-index:2}
-@keyframes pv-quadros{0%{opacity:0;transform:translateY(24px)}6%,30%{opacity:1;transform:translateY(0)}36%,100%{opacity:0;transform:translateY(-24px)}}
+@keyframes pv-rola{0%,15%{transform:translateY(0)}85%,100%{transform:translateY(-46%)}}
 @media(prefers-reduced-motion:reduce){.pv-iphone-tela img{animation:none}}}
 </style>
 </head>
@@ -191,9 +193,7 @@
       <div class="pv-iphone" aria-label="Tela real do aplicativo rolando automaticamente">
         <div class="pv-iphone-tela">
           <span class="pv-iphone-notch"></span><span class="pv-iphone-home"></span>
-          <img src="tela-app-inicio.png" alt="Tela de início real do aplicativo Drive">
-          <img src="tela-app-jornada.png" alt="Tela de jornada real do aplicativo Drive">
-          <img src="tela-app-biblioteca.png" alt="Tela de biblioteca real do aplicativo Drive">
+          <img src="tela-escura-rolagem.png" alt="Telas escuras do aplicativo Drive rolando">
         </div>
       </div>
     </div>
@@ -209,12 +209,20 @@
         <li><b>Método novo todo mês</b><span>Pronto pra aplicar e cobrar, sem procurar curso avulso.</span></li>
         <li><b>Sem fidelidade</b><span>Você cancela quando quiser, sem falar com ninguém.</span></li>
       </ul>
-      <div class="pv-preco">
-        <p class="pv-preco-rotulo">Pro</p>
-        <p class="pv-preco-valor">R$ 47,90<small>/mês</small></p>
-        <p>Ou R$ 297,90/ano. Tudo aberto pra aprender, criar e vender.</p>
-        <a class="btn acao lp-pilula grande" href="https://pay.cakto.com.br/iu75r45_1424472" target="_blank" rel="noopener">Garantir meu acesso</a>
-        <p class="fraco">Prefere começar sem pagar? <a href="../app/#/cadastro">Crie a conta grátis</a>, sem cartão.</p>
+      <div class="pv-precos">
+        <div class="pv-preco mensal">
+          <p class="pv-preco-rotulo">Pro mensal</p>
+          <p class="pv-preco-valor">R$ 47,90<small>/mês</small></p>
+          <p>Tudo aberto pra aprender, criar e vender. Cancele quando quiser.</p>
+          <a class="btn acao lp-pilula grande" href="https://pay.cakto.com.br/iu75r45_1424472" target="_blank" rel="noopener">Garantir meu acesso</a>
+        </div>
+        <div class="pv-preco anual">
+          <p class="pv-preco-rotulo">Pro anual</p>
+          <p class="pv-preco-valor">R$ 297,90<small>/ano</small></p>
+          <p>O ano inteiro aberto, pelo preço de pouco mais de 6 meses.</p>
+          <a class="btn acao lp-pilula grande" href="https://pay.cakto.com.br/ikzz97x" target="_blank" rel="noopener">Garantir o ano inteiro</a>
+          <p class="fraco">Prefere começar sem pagar? <a href="../app/#/cadastro">Crie a conta grátis</a>, sem cartão.</p>
+        </div>
       </div>
       <div class="pv-garantia">
         <h3>Garantia de 7 dias</h3>
