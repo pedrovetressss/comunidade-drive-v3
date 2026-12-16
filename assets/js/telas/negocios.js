@@ -1,10 +1,10 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612161742';
-import * as D from '../dados.js?v=202612161742';
-import * as F from './forbia.js?v=202612161742';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612161742';
-import { abasNegocios } from './abas-negocios.js?v=202612161742';
-import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612161742';
+import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612161743';
+import * as D from '../dados.js?v=202612161743';
+import * as F from './forbia.js?v=202612161743';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612161743';
+import { abasNegocios } from './abas-negocios.js?v=202612161743';
+import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612161743';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
