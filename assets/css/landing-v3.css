@@ -463,7 +463,7 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-planos .plano-gratis .preco { font-size: 4rem; letter-spacing: -.04em; margin: 12px 0; }
 .lp-planos .plano-gratis .preco small { font-size: 1.1rem; }
 .lp-planos .plano-gratis ul { gap: 0; margin: 20px 0; }
-.lp-planos .plano-gratis li { padding: 9px 0; border-bottom: 1px solid #ffffff1e; line-height: 1.4; }
+.lp-planos .plano-gratis li { padding: 9px 0; line-height: 1.4; }
 .lp-planos .plano-gratis .btn { background: #ffffff14; color: #fff; border: 1px solid #ffffff55;
   box-shadow: none; backdrop-filter: blur(8px); padding: 19px 30px; border-radius: 999px; }
 .lp-planos .plano-gratis .btn:hover { background: #ffffff22; }
