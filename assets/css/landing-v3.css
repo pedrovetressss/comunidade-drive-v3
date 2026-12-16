@@ -612,3 +612,40 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 @media (max-width: 700px) {
   .lp-final h2 { font-size: 32px; line-height: 1.04; letter-spacing: -.03em; }
 }
+
+/* Season num painel só (pedido do Pedro): ilha em cima, recompensas e
+   método dentro do mesmo bloco compacto, sem card solto ocupando tela. */
+.lp-season-painel { margin-top: 44px; padding: 24px; border-radius: 34px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: radial-gradient(560px 320px at 92% 0, rgba(200,243,29,.13), transparent 62%),
+    radial-gradient(560px 360px at 0 100%, rgba(124,58,237,.30), transparent 62%),
+    linear-gradient(165deg, #1d0450, #0d0226); }
+.lp-season-painel .lp-season-premios-bloco, .lp-season-painel .lp-season-metodo {
+  background: none; border: 0; border-radius: 0; margin: 0; padding: 0; }
+.lp-season-painel .lp-season-premios-bloco h4 { margin-bottom: 14px; }
+.lp-season-painel .lp-season-premios { gap: 4px; }
+.lp-season-painel .lp-season-premios li { display: grid !important;
+  grid-template-columns: 38px minmax(0,1fr); column-gap: 12px; row-gap: 1px;
+  align-items: center; padding: 9px 0; }
+.lp-season-painel .lp-season-premios .ic { grid-row: span 2; width: 38px; height: 38px;
+  padding: 9px; border-radius: 50%; color: #c8f31d;
+  background: rgba(200,243,29,.10); border: 1px solid rgba(200,243,29,.35); }
+.lp-season-painel .lp-season-premios b { font-size: 16px; line-height: 1.3; }
+.lp-season-painel .lp-season-premios span { font-size: 14px; line-height: 1.4; }
+.lp-season-painel .lp-season-metodo { margin-top: 20px; padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.12); }
+.lp-season-painel .lp-season-metodo-arte img { height: 168px; border-radius: 24px; }
+.lp-season-painel .lp-season-metodo-txt { padding: 18px 2px 0; gap: 6px; }
+.lp-season-painel .lp-season-comecar { margin: 18px 0 0; }
+
+/* Frase longa não é título (correção da hierarquia): passo e método
+   descem para tamanho de leitura, título curto mantém o nível dele. */
+.lp-passo-corpo > b { font-size: 19px; line-height: 1.4; font-weight: 700; letter-spacing: -.01em; }
+.lp-passos { gap: 24px; }
+.lp-season-metodo-txt b { font-size: 20px; line-height: 1.3; }
+.lp-ilha-grande .lp-ilha-txt b { font-size: 22px; }
+.lp-outros-objetivos { font-size: 20px; }
+@media (max-width: 700px) {
+  .lp-season-painel { margin-top: 40px; padding: 20px; }
+  .lp-season-painel .lp-season-metodo-arte img { height: 148px; }
+}
