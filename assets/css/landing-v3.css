@@ -663,3 +663,47 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 @media (max-width: 700px) {
   .lp-destino { margin-top: 44px; padding: 24px 20px; }
 }
+
+/* Caminho visual de verdade: linha ligando as fases, selo lima e
+   título curto em cada fase, mesmo desenho de card em tudo. */
+.lp-fases { position: relative; display: grid; gap: 56px; padding-left: 32px; }
+.lp-fases::before { content: ''; position: absolute; left: 7px; top: 10px; bottom: 10px;
+  border-left: 2px dashed rgba(200,243,29,.35); }
+.lp-fase { position: relative; }
+.lp-fase::before { content: ''; position: absolute; left: -32px; top: 4px; width: 16px; height: 16px;
+  border-radius: 50%; background: #c8f31d; box-shadow: 0 0 0 5px rgba(200,243,29,.18); }
+.lp-fase-selo { color: #c8f31d; font-size: 12px; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+.lp-fase > h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; margin-bottom: 20px; }
+.lp-fase .lp-caminho-uma { margin-top: 0; }
+.lp-fase .lp-season-painel { margin-top: 28px; }
+.lp-fase .lp-destino { margin-top: 0; }
+.lp-fase .lp-jornada-linha { padding: 14px; border-radius: 20px;
+  background: #ffffff06; border-color: rgba(255,255,255,.14); }
+.lp-fase .lp-jornada-linha > img { width: 52px; height: 52px; border-radius: 14px; }
+.lp-fase .lp-jornadas-lista { gap: 10px; }
+
+/* Planos compactos no mobile: mesmo design, metade do desperdício.
+   Preço e período na mesma linha, nota sem repetir o preço. */
+@media (max-width: 700px) {
+  .lp-fases { padding-left: 26px; gap: 48px; }
+  .lp-fase::before { left: -26px; }
+  .lp-planos { gap: 16px; }
+  .lp-planos .plano, .lp-planos .plano-gratis { padding: 22px 20px; border-radius: 28px; }
+  .lp-planos .plano h3 { font-size: 22px; margin-bottom: 8px; }
+  .lp-planos .plano .mudo { margin-bottom: 16px; font-size: 15px; }
+  .lp-planos .plano-gratis .preco { font-size: 44px; margin: 8px 0 0; }
+  .lp-planos .plano-gratis .preco small { display: inline; margin: 0 0 0 10px; font-size: 15px; }
+  .lp-planos .plano ul { gap: 9px; margin-bottom: 20px; }
+  .lp-planos .plano-gratis ul { margin: 20px 0; }
+  .lp-planos .plano li { font-size: 15px; }
+  .lp-planos .plano-gratis li { padding: 5px 0; }
+  .lp-planos .opcoes { gap: 12px; }
+  .lp-planos .opcao { padding: 20px; border-radius: 26px; }
+  .lp-planos .opcao .preco { font-size: 36px; margin-top: 10px; }
+  .lp-planos .opcao .preco small { display: inline; margin: 0 0 0 8px; font-size: 15px; }
+  .lp-planos .opcao .nota { margin-top: 10px; }
+  .lp-planos .opcao .btn, .lp-planos .plano-gratis .btn { padding: 15px 24px; margin-top: 16px; }
+  .lp-planos .plano .fraco { margin-top: 16px; font-size: 14px; }
+  .lp-planos .plano .fraco + p { margin-top: 10px; font-size: 14px; }
+}

@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612161000';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161000';
-import { sb } from './supabase.js?v=202612161000';
-import * as D from './dados.js?v=202612161000';
+import { MARCA } from './marca.js?v=202612161005';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161005';
+import { sb } from './supabase.js?v=202612161005';
+import * as D from './dados.js?v=202612161005';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -176,7 +176,6 @@ const SECOES = {
     $('#lp-perguntas').innerHTML = perguntasHTML([]);
     const pla = (await D.resumoLanding()).planos;
     PLANOS = pla;
-    $('#lp-planos-linha').textContent = pla.linha;
     // Pedido do Pedro: só "Ou libere tudo no Pro", sem o preço (o link para #planos continua no index.html)
     const o = pla.pro.opcoes;
     $('#lp-planos').innerHTML = `<div class="card plano plano-gratis"><h3>${esc(pla.free.nome)}</h3><p class="preco">${esc(pla.free.preco)}<small>${esc(pla.free.periodo)}</small></p>
@@ -185,7 +184,7 @@ const SECOES = {
       <div class="card plano"><h3>${esc(pla.pro.nome)}</h3><p class="mudo">${esc(pla.pro.resumo)}</p>
         <ul>${pla.pro.itens.map((x) => `<li>${ic('check', 'p')}<span>${x.texto ? `<b>${esc(x.titulo)}.</b> ${esc(x.texto)}` : esc(x.titulo)}</span></li>`).join('')}</ul>
         <div class="opcoes">${o.map((x) => `<div class="opcao opcao-${esc(x.id)} ${x.destaque ? 'destaque' : ''}"><b>${esc(x.nome)}</b>${x.selo ? `<span class="selo-economia">${esc(x.selo)}</span>` : ''}
-          <p class="preco">${esc(x.preco)}<small>${esc(x.periodo)}</small></p><p class="nota">${esc(x.nota)}</p>
+          <p class="preco">${esc(x.preco)}<small>${esc(x.periodo)}</small></p><p class="nota">${esc(x.nota.replace(/^R\$ [\d.,]+ (por mês|por ano), /, '').replace(/^./, (c) => c.toUpperCase()))}</p>
           <a class="btn largo" href="${esc(x.checkout)}" target="_blank" rel="noopener" data-plano="${x.id}">${esc(x.botao)}${ic('external-link')}</a></div>`).join('')}</div>
         <p class="fraco">Use no checkout o mesmo e-mail da sua conta: assim o Pro ativa nela.</p>
         <p>${ic('shield', 'p')} ${esc(pla.pro.garantia)}</p></div>`;
@@ -479,7 +478,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612161000');
+          const MO = await import('./motion.js?v=202612161005');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
