@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612161634';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161634';
-import { sb } from './supabase.js?v=202612161634';
-import * as D from './dados.js?v=202612161634';
+import { MARCA } from './marca.js?v=202612161638';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161638';
+import { sb } from './supabase.js?v=202612161638';
+import * as D from './dados.js?v=202612161638';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -478,7 +478,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612161634');
+          const MO = await import('./motion.js?v=202612161638');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
@@ -526,9 +526,9 @@ document.querySelector('.lp-video-capa')?.addEventListener('click', (e) => {
   tick(); setInterval(tick, 30000);
   const v = document.getElementById('lp-iphone-video');
   if (!v) return;
-  v.muted = true;
-  const tocar = () => v.play().catch(() => {});
-  tocar();
+  v.muted = true; v.defaultMuted = true; v.playsInline = true;
+  const tocar = () => { v.muted = true; v.play().catch(() => {}); };
+  new IntersectionObserver((e) => { e[0].isIntersecting ? tocar() : v.pause(); }, { threshold: 0.35 }).observe(v);
   v.addEventListener('ended', () => { v.currentTime = 0; tocar(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tocar(); });
 })();
