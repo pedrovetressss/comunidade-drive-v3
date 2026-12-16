@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612161340';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161340';
-import { sb } from './supabase.js?v=202612161340';
-import * as D from './dados.js?v=202612161340';
+import { MARCA } from './marca.js?v=202612161354';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161354';
+import { sb } from './supabase.js?v=202612161354';
+import * as D from './dados.js?v=202612161354';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -75,12 +75,12 @@ const SECOES = {
       'crie-seu-jogo': ['Seu jogo pronto pra compartilhar', 'Crie, teste e mande o link pra qualquer pessoa jogar.'],
       'claude-do-zero': ['Claude do zero ao avançado', 'Da primeira tarefa até ele criar projetos por você.'],
     };
-    // Desenho original (antes de 16/12, pedido do Pedro): indice limpo em
-    // linhas, capa redonda, titulo, meta de etapas e seta. Sem card.
+    // O que voce aprende na versao das 9:27 (pedido do Pedro): card com
+    // capa quadrada, titulo e subtitulo, seta. Sem meta de etapas.
     const lista = `<ul class="lp-jornadas-lista">${outras.map((x) => `<li><a class="lp-jornada-linha" href="app/#/cadastro"${dest(`#/jornada/${x.id}/1`)}>
       ${img(x.capa, v640(x.capa), '')}
-      <span class="lp-jornada-txt"><b>${esc((claros[x.id] || [x.titulo])[0])}</b></span>
-      <span class="lp-jornada-meta">${x.missoes} etapas</span>${ic('arrow-right', 'p')}</a></li>`).join('')}</ul>`;
+      <span class="lp-jornada-txt"><b>${esc((claros[x.id] || [x.titulo])[0])}</b><small>${esc((claros[x.id] || ['', ''])[1])}</small></span>
+      ${ic('arrow-right', 'p')}</a></li>`).join('')}</ul>`;
     $('#lp-objetivos').innerHTML = lista;
     if (!season) { $('#lp-jornadas').innerHTML = ''; return; }
     const j = season.jornada;
@@ -482,7 +482,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612161340');
+          const MO = await import('./motion.js?v=202612161354');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
