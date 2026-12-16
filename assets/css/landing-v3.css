@@ -1133,3 +1133,4 @@ body.lp .lp-ios-rede{font-weight:700;font-size:.68rem}
 /* Hierarquia dos bullets: título forte, apoio leve */
 body.lp .plano ul li b{color:#fff;font-size:1.0625rem}
 body.lp .plano ul li span{color:var(--texto-2)}
+body.lp .plano ul li,body.lp .plano ul li b,body.lp .plano ul li span{color:#fff}
