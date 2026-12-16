@@ -17,7 +17,7 @@ Entrar: https://pedrovetressss.github.io/comunidade-drive-v3/app/#/cadastro
 - [Crie seu app de celular](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-app/): Crie um app de celular com IA, sem programar, e publique no Google Play e na App Store 8 missões.
 - [Crie seu jogo](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/crie-seu-jogo/): Crie um jogo de navegador com IA, teste com um robô e mande o link para qualquer pessoa jogar no celular ou no computador. 4 missões.
 - [Aprenda a usar o Claude, do zero ao avançado](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/claude-do-zero/): Comece usando o Claude numa tarefa do seu trabalho e termine com ele criando, testando e revisando projetos para você. 13 missões.
-- [Vire engenheiro de IA](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/engenharia-de-ia/): Aprenda a criar assistentes e agentes de IA que funcionam de verdade 23 missões.
+- [Vire engenheiro de IA](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/engenharia-de-ia/): Do fundamento à produção: a habilidade que separa quem usa IA de quem constrói com ela. 23 missões.
 
 ## Missões grátis
 - [Converse por voz com o seu JARVIS](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/jarvis/1/): você fala no microfone e ele responde em voz, no seu computador (Crie seu JARVIS)
