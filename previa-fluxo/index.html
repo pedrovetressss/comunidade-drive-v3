@@ -38,9 +38,9 @@
 .pv-oferta li{padding:20px 0;border-top:1px solid var(--borda,#ffffff22);display:grid;gap:4px}
 .pv-oferta b{font-size:1.75rem;color:#c8f31d}
 .pv-oferta span{color:var(--texto-2);font-size:1.0625rem}
-.pv-preco{margin-top:32px;background:#f3ead9;color:#1b0039;border-radius:28px;padding:28px}
+.pv-preco{margin-top:32px;background:#150036;color:#fff;border:1px solid var(--borda,#ffffff22);border-radius:28px;padding:28px}
 .pv-preco-rotulo{font-weight:700;margin:0}
-.pv-preco-valor{font-size:3.5rem;font-weight:800;margin:8px 0;line-height:1}
+.pv-preco-valor{font-size:3.5rem;font-weight:800;margin:8px 0;line-height:1;color:#c8f31d}
 .pv-preco-valor small{font-size:1.25rem}
 .pv-preco .btn{margin-top:16px}
 .pv-garantia{margin-top:16px;border:1px solid var(--borda,#ffffff22);border-radius:28px;padding:28px}
@@ -61,6 +61,14 @@
 .pv-momento h3{font-size:1.375rem;margin:2px 0 0;line-height:1.2;color:inherit}
 .pv-momento-corpo{padding:24px}
 .pv-momento-corpo>p{color:var(--texto-2);margin:0 0 16px;max-width:60ch}
+.pv-iphone{width:min(320px,82vw);margin:32px auto 0;background:#000;border:3px solid #3a3a3c;border-radius:52px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
+.pv-iphone-tela{border-radius:42px;overflow:hidden;aspect-ratio:390/620;position:relative;background:#05010d}
+.pv-iphone-tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top;background:#fff;opacity:0;animation:pv-quadros 15s ease-in-out infinite}
+.pv-iphone-tela img:nth-child(3){animation-delay:5s}
+.pv-iphone-tela img:nth-child(4){animation-delay:10s}
+.pv-iphone-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#000;border-radius:999px;z-index:2}
+@keyframes pv-quadros{0%{opacity:0;transform:translateY(24px)}6%,30%{opacity:1;transform:translateY(0)}36%,100%{opacity:0;transform:translateY(-24px)}}
+@media(prefers-reduced-motion:reduce){.pv-iphone-tela img{animation:none}}
 </style>
 </head>
 <body class="lp">
@@ -175,11 +183,13 @@
     <div class="lp-in">
       <h2 id="t-dentro-app">Como é <em>por dentro</em></h2>
       <p class="lp-linha">Um app só: suas jornadas, as ferramentas que criam por você e a biblioteca inteira, no celular.</p>
-      <div class="pv-telas">
-        <figure><img src="../assets/midia/capas/telas/inicio.webp" alt="Tela de início do app" loading="lazy"><figcaption>Início</figcaption></figure>
-        <figure><img src="../assets/midia/capas/telas/aprenda-1-min.webp" alt="Tela de jornada do app" loading="lazy"><figcaption>Jornadas</figcaption></figure>
-        <figure><img src="../assets/midia/capas/telas/biblioteca.webp" alt="Tela da biblioteca do app" loading="lazy"><figcaption>Biblioteca</figcaption></figure>
-        <figure><img src="../assets/midia/capas/telas/projetos-prontos.webp" alt="Tela de projetos prontos do app" loading="lazy"><figcaption>Projetos prontos</figcaption></figure>
+      <div class="pv-iphone" aria-label="Tela real do aplicativo rolando automaticamente">
+        <div class="pv-iphone-tela">
+          <span class="pv-iphone-notch"></span>
+          <img src="tela-app-inicio.png" alt="Tela de início real do aplicativo Drive">
+          <img src="tela-app-jornada.png" alt="Tela de jornada real do aplicativo Drive">
+          <img src="tela-app-biblioteca.png" alt="Tela de biblioteca real do aplicativo Drive">
+        </div>
       </div>
     </div>
   </section>
