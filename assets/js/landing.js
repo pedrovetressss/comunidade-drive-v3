@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612161324';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161324';
-import { sb } from './supabase.js?v=202612161324';
-import * as D from './dados.js?v=202612161324';
+import { MARCA } from './marca.js?v=202612161327';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161327';
+import { sb } from './supabase.js?v=202612161327';
+import * as D from './dados.js?v=202612161327';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -149,7 +149,9 @@ const SECOES = {
     const eng = resumo.curso;
     if (!eng) throw new Error('curso não encontrado nos dados');
     $('#lp-curso-arte').innerHTML = img(eng.capa, v640(eng.capa), eng.titulo);
-    $('#lp-curso-linha').textContent = eng.subtitulo;
+    // Subtitulo da LP (Pedro, 16/12): o curso nao e sobre criar agentes;
+    // e a qualificacao completa de construir, testar e publicar sistemas.
+    $('#lp-curso-linha').textContent = 'A maioria só conversa com IA. Aqui você constrói, testa e publica sistemas completos de IA, prontos pra empresa usar e pagar.';
     $('#lp-ilhas').innerHTML = eng.ilhas.map((i) => `<li><b>${esc(i.titulo)}</b>${i.pro ? '' : '<span class="fraco"> · grátis</span>'}</li>`).join('');
   }, aoFalhar: () => { $('#lp-curso-linha').textContent = ''; $('#lp-ilhas').innerHTML = ''; } },
   niveis: { alvo: '#lp-niveis', montar: async () => {
@@ -482,7 +484,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612161324');
+          const MO = await import('./motion.js?v=202612161327');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
