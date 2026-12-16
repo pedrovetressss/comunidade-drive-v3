@@ -411,10 +411,11 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-season-premios li{display:grid!important;grid-template-columns:22px minmax(0,1fr);align-items:start}
 .lp-season-premios li span{grid-column:2}
 
-/* Aprovado por Pedro: cards internos e títulos/subtítulos branco e lima (visual da teste) */
+/* Aprovado por Pedro: cards internos e títulos branco e lima (visual da teste).
+   O verde vai só na parte marcada com <em> dentro do título da seção.
+   Subtítulo do hero (.lp-sub) não entra: mantém a cor original dele. */
 .lp-secao h2, .lp-final h2 { color: #fff; }
-.lp-secao h2 em, .lp-secao h2 strong { color: #c8f31d; font-style: normal; }
-.lp-sub { color: #dcf7a8; }
+.lp-secao h2 em, .lp-final h2 em { color: #c8f31d; font-style: normal; }
 #lp-dentro .ini-b-card, .lp-escolha, .lp-objetivo, .lp-season-metodo, .lp-planos .plano, .lp-recompensas, .lp-ilha-card {
   background: #150036; border: 1px solid rgba(255,255,255,.14); border-radius: 30px;
 }
@@ -423,7 +424,7 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 
 /* Jornada da Season: uma ilha só, grande */
 .lp-season-uma { display: block; }
-.lp-season-uma li { margin: 0 !important; }
+.lp-season-uma li { width: 100%; margin: 0 !important; }
 .lp-ilha-grande { display: block; max-width: 720px; margin: 0 auto; text-align: center; }
 .lp-ilha-grande .lp-ilha-arte img { width: 100%; max-width: 560px; margin: 0 auto; }
 .lp-ilha-grande .lp-ilha-txt { display: grid; gap: 6px; justify-items: center; margin-top: 14px; }
