@@ -478,3 +478,23 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 /* Bullets dos planos em branco (pedido do Pedro); checks de verificado ficam */
 .lp-planos .plano li { color: #fff; }
 .lp-planos .plano-gratis .preco small { display: block; margin: 10px 0 0; }
+
+/* Dois Pro (pedido do Pedro): mensal em destaque com o design do Pro da LP
+   de teste (lima sólido, texto escuro, botão escuro); anual no design de
+   vidro do card Grátis. Copy, preços e fonte intocados. */
+.lp-planos .opcao { border-radius: 34px; padding: 28px; }
+.lp-planos .opcao .preco { font-size: 3rem; letter-spacing: -.04em; margin: 12px 0; }
+.lp-planos .opcao .preco small { font-size: 1.1rem; }
+.lp-planos .opcao-mensal { background: #c8f31d; color: #16002e; border: 1px solid #ffffff2c;
+  box-shadow: 0 34px 80px #c8f31d33; }
+.lp-planos .opcao-mensal .preco small, .lp-planos .opcao-mensal .nota { color: #16002e; }
+.lp-planos .opcao-mensal .btn { background: #16002e; color: #c8f31d; border-color: transparent;
+  box-shadow: none; padding: 19px 30px; border-radius: 999px; }
+.lp-planos .opcao-anual { background: #ffffff06; color: #fff; border: 1px solid #ffffff2c; }
+.lp-planos .opcao-anual .btn { background: #ffffff14; color: #fff; border: 1px solid #ffffff55;
+  box-shadow: none; backdrop-filter: blur(8px); padding: 19px 30px; border-radius: 999px; }
+.lp-planos .opcao-anual .btn:hover { background: #ffffff22; }
+@media (max-width: 700px) {
+  .lp-planos .opcao { padding: 26px 22px; }
+  .lp-planos .opcao .preco { font-size: 2.8rem; }
+}
