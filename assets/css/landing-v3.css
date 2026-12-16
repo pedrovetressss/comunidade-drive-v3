@@ -592,3 +592,23 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp-sub { font-size: 18px; line-height: 1.5; }
   .lp-season-premios-bloco { padding: 24px; }
 }
+
+/* Hierarquia de títulos (pedido do Pedro, referência Zero Code Lab):
+   N1 hero 42 · N2 seção 32 · N3 bloco/card grande 24 (passo e
+   sub-seção 22) · N4 card de lista 17 · lead 18 · corpo 16 ·
+   texto de card 15 · meta 14 · selo 12 maiúsculo lima. */
+.lp-planos .plano h3, .lp-season-metodo-txt b, .lp-ilha-grande .lp-ilha-txt b {
+  font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
+.lp-passo-corpo > b, .lp-outros-objetivos { font-size: 22px; line-height: 1.25; letter-spacing: -.02em; }
+.lp-jornada-txt b, .lp-escolha-txt b, #lp-niveis .degrau b, .lp-season-premios b,
+#lp-dentro .ini-b-txt h2 { font-size: 17px; line-height: 1.3; }
+.lp-passo-corpo > p, .lp-season-metodo-txt > span, .lp-ilha-desc {
+  font-size: 16px; line-height: 1.55; }
+.lp-jornada-txt small, .lp-escolha-txt small, #lp-niveis .degrau small,
+.lp-season-premios span, #lp-dentro .ini-b-txt p { font-size: 15px; line-height: 1.45; }
+.lp-jornada-meta, .lp-planos .opcao .nota { font-size: 14px; }
+.lp-ilha-txt small, .lp-premio-marco, .lp-selo-avancado,
+.lp-season-premios-bloco h4 { font-size: 12px; letter-spacing: .14em; }
+@media (max-width: 700px) {
+  .lp-final h2 { font-size: 32px; line-height: 1.04; letter-spacing: -.03em; }
+}
