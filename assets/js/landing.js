@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612160430';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160430';
-import { sb } from './supabase.js?v=202612160430';
-import * as D from './dados.js?v=202612160430';
+import { MARCA } from './marca.js?v=202612160433';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160433';
+import { sb } from './supabase.js?v=202612160433';
+import * as D from './dados.js?v=202612160433';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -95,7 +95,7 @@ const SECOES = {
       <div class="lp-caminho">${traco}
       <ol class="lp-season-trilha">${amostra.map((i, k) => `<li class="${k % 2 ? 'baixa' : 'alta'}"><a class="lp-ilha${k === 0 ? ' acesa' : ''}${i.pro ? ' pro' : ''}" href="app/#/cadastro"${dest(`#/jornada/${i.jornada_id}/${i.inicio}`)}>
         <span class="lp-ilha-arte">${img(i.capa, v640(i.capa), '')}</span>
-        <span class="lp-ilha-txt"><small>Ilha ${i.n} de ${i.total}</small><b>${esc(i.titulo)}</b><small>${esc(i.jornada_titulo)}</small></span></a></li>`).join('')}</ol></div>
+        <span class="lp-ilha-txt"><small>Ilha ${i.n} de ${i.total}</small><b>${esc(i.jornada_titulo)}</b></span></a></li>`).join('')}</ol></div>
       <div class="lp-season-premios-bloco"><h4>Recompensas</h4>
       <ol class="lp-season-premios">${season.premios.map((x) => `<li>
         <span class="lp-premio-marco">${ic(iconePremio[x.id] || 'gift', 'p')}${esc(marco[x.id] ? marco[x.id](x) : '')}</span>
@@ -120,13 +120,13 @@ const SECOES = {
     // Seções leves (pedido do Pedro, 14/12): o passo 1 não repete o título
     // numa linha embaixo — os projetos logo abaixo já dizem a escolha.
     const passos = [
-      ['Escolha pelo resultado', 'Veja o que cada projeto entrega e escolha o seu.'],
-      ['Instale com um prompt', 'Cole o prompt no Claude ou ChatGPT e ele monta tudo para você.'],
-      ['Use ou venda', 'Confira com os passos do projeto, entregue funcionando e cobre pelo serviço.'],
+      'Escolha o projeto pelo resultado que você quer entregar.',
+      'Cole um prompt no Claude ou ChatGPT e ele monta tudo pra você.',
+      'Use no seu negócio ou venda pra cliente e cobre pelo serviço.',
     ];
-    $('#lp-projetos').innerHTML = `<ol class="lp-passos">${passos.map(([t, l], k) => `<li>
+    $('#lp-projetos').innerHTML = `<ol class="lp-passos">${passos.map((t, k) => `<li>
       <span class="lp-passo-n">${k + 1}</span>
-      <div class="lp-passo-corpo"><b>${esc(t)}</b><p>${esc(l)}</p></div></li>`).join('')}</ol>
+      <div class="lp-passo-corpo"><b>${esc(t)}</b></div></li>`).join('')}</ol>
       <div class="lp-escolhas">${escolhas}</div>`;
   } },
   negocios: { alvo: '#lp-negocios', montar: async () => {
@@ -475,7 +475,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612160430');
+          const MO = await import('./motion.js?v=202612160433');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
