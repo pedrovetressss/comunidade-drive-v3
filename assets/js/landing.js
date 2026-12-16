@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612160912';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160912';
-import { sb } from './supabase.js?v=202612160912';
-import * as D from './dados.js?v=202612160912';
+import { MARCA } from './marca.js?v=202612160914';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160914';
+import { sb } from './supabase.js?v=202612160914';
+import * as D from './dados.js?v=202612160914';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -183,7 +183,7 @@ const SECOES = {
     $('#lp-planos-linha').textContent = pla.linha;
     // Pedido do Pedro: só "Ou libere tudo no Pro", sem o preço (o link para #planos continua no index.html)
     const o = pla.pro.opcoes;
-    $('#lp-planos').innerHTML = `<div class="card plano"><h3>${esc(pla.free.nome)}</h3><p class="preco">${esc(pla.free.preco)}<small>${esc(pla.free.periodo)}</small></p>
+    $('#lp-planos').innerHTML = `<div class="card plano plano-gratis"><h3>${esc(pla.free.nome)}</h3><p class="preco">${esc(pla.free.preco)}<small>${esc(pla.free.periodo)}</small></p>
         <ul>${pla.free.itens.map((x) => `<li>${ic('check', 'p')}<span>${esc(x)}</span></li>`).join('')}</ul>
         <a class="btn acao largo" href="app/#/cadastro">${esc(pla.free.botao)}</a></div>
       <div class="card plano"><h3>${esc(pla.pro.nome)}</h3><p class="mudo">${esc(pla.pro.resumo)}</p>
@@ -483,7 +483,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612160912');
+          const MO = await import('./motion.js?v=202612160914');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
