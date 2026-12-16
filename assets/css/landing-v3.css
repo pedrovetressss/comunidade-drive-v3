@@ -1192,7 +1192,6 @@ body.lp .lp-iphone-seq{animation:lp-abas-loop 16s ease-in-out infinite}
 body.lp .lp-iphone-seq img{aspect-ratio:390/766}
 @keyframes lp-abas-loop{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-20%)}50%,68%{transform:translateY(-40%)}75%,93%{transform:translateY(-60%)}100%{transform:translateY(-80%)}}
 @media(max-width:760px){
-body.lp .lp-heroi{padding:64px 0 48px}
 body.lp .lp-video{margin-top:24px}
 body.lp .lp-escolhas,body.lp .lp-objetivos-lista,body.lp .lp-jornadas-lista{gap:16px}
 body.lp .lp-planos{gap:20px}
