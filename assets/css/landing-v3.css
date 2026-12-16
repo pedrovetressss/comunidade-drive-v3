@@ -1147,3 +1147,5 @@ body.lp .lp-transicao{max-width:1120px;margin:48px auto 0;padding:0 24px;color:v
 body.lp .lp-subtitulo-bloco{font-size:1.5rem}
 body.lp #projetos .lp-passos{display:none}
 body.lp #projetos .lp-escolha:nth-child(n+4){display:none}
+body.lp .lp-niveis-faixa{margin:0;padding:20px 24px;background:#c8f31d;color:#1b0039;font-weight:800;text-align:center}
+body.lp .lp-niveis-faixa span{opacity:.5}
