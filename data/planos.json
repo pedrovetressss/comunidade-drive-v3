@@ -24,7 +24,7 @@
   "botao": "Criar conta grátis"
  },
  "pro": {
-  "nome": "Pro",
+  "nome": "Acesso Premium",
   "resumo": "Comece grátis hoje. Cancele quando quiser.",
   "itens": [
    {
@@ -36,7 +36,15 @@
     "texto": ""
    },
    {
-    "titulo": "144 ferramentas do GitHub, +8 mi de estrelas",
+    "titulo": "144 skills e ferramentas do GitHub, +8 mi de estrelas",
+    "texto": ""
+   },
+   {
+    "titulo": "Claude Code, MCP, design, vídeo e automação na biblioteca",
+    "texto": ""
+   },
+   {
+    "titulo": "11 projetos prontos + 87 prompts pra copiar e usar",
     "texto": ""
    },
    {
@@ -44,11 +52,7 @@
     "texto": ""
    },
    {
-    "titulo": "Engenharia de IA completa",
-    "texto": ""
-   },
-   {
-    "titulo": "Certificado oficial + 87 prompts prontos",
+    "titulo": "Engenharia de IA completa + certificado oficial",
     "texto": ""
    },
    {
