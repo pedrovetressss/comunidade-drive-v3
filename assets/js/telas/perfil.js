@@ -1,11 +1,11 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612160316';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612160316';
-import * as C from '../conta.js?v=202612160316';
-import * as D from '../dados.js?v=202612160316';
-import { render } from '../app.js?v=202612160316';
-import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612160316';
-import './planos.js?v=202612160316'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
+import { MARCA } from '../marca.js?v=202612160359';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612160359';
+import * as C from '../conta.js?v=202612160359';
+import * as D from '../dados.js?v=202612160359';
+import { render } from '../app.js?v=202612160359';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612160359';
+import './planos.js?v=202612160359'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
 await cssDaTela(import.meta.url);
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -42,7 +42,7 @@ export async function perfil() {
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Plano</h2>
         ${C.pro() ? `<p>${C.admin() ? 'Administrador: tudo liberado.' : `<span class="selo-pro">PRO</span> Seu Pro está ligado.`}</p>
           <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de progresso</a></div>`
-        : `<p>Free · a fase 1 de cada jornada sem limite; conteúdos gratuitos e projetos não Pro sem limite diário.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
+        : `<p>Grátis · 15 ilhas liberadas e conteúdos grátis sem limite diário.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
       ${p.onboarding_ok ? '' : `<section class="secao card pad" style="display:grid;gap:10px"><h2>Seu plano de estudo</h2>
         <p class="mudo">Responda as 5 perguntas para ter o seu plano.</p>
         <div class="acoes"><a class="btn" href="#/quiz">${ic('repeat')}Responder as 5 perguntas</a></div></section>`}

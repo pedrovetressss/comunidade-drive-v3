@@ -67,7 +67,18 @@ def resumo() -> dict:
             "metodo": {"titulo": metodo.get("titulo") or premio_metodo["titulo"],
                        "linha": metodo.get("linha") or premio_metodo["texto"]},
         }
+    sequencia = [(j, i) for j in jornadas for i in j["ilhas"]]
+    amostra = [sequencia[0], sequencia[len(sequencia) // 2], sequencia[-1]]
+    capas = [i.get("capa") for _, i in amostra]
+    capas[-1] = sequencia[-2][1].get("capa")
     return {
+        "ilhas_amostra": [
+            {"n": sequencia.index((j, i)) + 1, "total": len(sequencia),
+             "jornada_id": j["id"], "jornada_titulo": j["titulo"],
+             "titulo": i["titulo"], "capa": capas[k], "pro": bool(i.get("pro")),
+             "inicio": i["missoes"][0].get("numero", 1) if i.get("missoes") else 1}
+            for k, (j, i) in enumerate(amostra)
+        ],
         "estrelas_total": sum(x.get("estrelas") or 0 for x in biblioteca),
         "geradores": {
             "carrosseis": {"titulo": carrosseis["titulo"]},

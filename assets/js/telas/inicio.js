@@ -1,12 +1,12 @@
 // Início: a pergunta do dia, os 4 cards da planta 1.4 (página de vendas, carrosséis,
 // vídeo e JARVIS), a missão do dia (com a sequência) e o insight do dia.
 // Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612160316';
-import * as C from '../conta.js?v=202612160316';
-import * as D from '../dados.js?v=202612160316';
-import * as F from './forbia.js?v=202612160316';
-import { doDia } from './aprenda.js?v=202612160316';
-import { cssDaTela } from '../ui.js?v=202612160316';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612160359';
+import * as C from '../conta.js?v=202612160359';
+import * as D from '../dados.js?v=202612160359';
+import * as F from './forbia.js?v=202612160359';
+import { doDia } from './aprenda.js?v=202612160359';
+import { cssDaTela } from '../ui.js?v=202612160359';
 await cssDaTela(import.meta.url);
 
 // Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência
@@ -56,7 +56,7 @@ export async function inicio() {
       </header>
       </div>
       ${grade}
-      ${C.pro() ? '' : '<p class="fraco ini-limite">No Grátis: 1 geração por dia de página, carrossel e animação. Bônus de sequência e temporada liberam extras; Posts não têm limite diário.</p>'}
+      ${C.pro() ? '' : '<p class="fraco ini-limite">No Grátis, as criações com IA têm limite diário. Bônus de sequência e temporada liberam extras.</p>'}
       <section class="secao hoje-seguir" aria-label="Seu caminho">
         ${dia ? missaoDoDia(dia, nome) : ''}
         ${ins ? `<a class="card hoje-insight" href="#/1-minuto">${ins.arte ? `<span class="hj-ic arte" aria-hidden="true">${img(ins.arte, ins.arte_640 || null, '')}</span>` : `<span class="hj-ic" aria-hidden="true">${ic('timer')}</span>`}<span><small class="rotulo">${ic('timer', 'p')} Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b>${ins.o_que_e ? `<small class="hj-linha">${esc(ins.o_que_e)}</small>` : ''}</span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>` : ''}

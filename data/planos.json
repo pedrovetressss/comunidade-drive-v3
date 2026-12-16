@@ -7,53 +7,52 @@
   "src_640": "assets/midia/capas/telas/planos-640.webp",
   "legenda": "Jornadas, projetos e Negócios com IA: tudo isso abre no Pro."
  },
- "o_que_conta_no_limite": "Conteúdos gratuitos abrem sem limite diário. No grátis, cada gerador de página, carrossel e animação permite 1 geração por dia; bônus de sequência e temporada liberam extras. Posts não têm limite diário.",
+ "o_que_conta_no_limite": "Conteúdos gratuitos abrem sem limite diário. No grátis, as criações com IA têm limite diário; bônus de sequência e temporada liberam extras.",
  "free": {
   "nome": "Grátis",
   "preco": "R$ 0",
   "periodo": "sem cartão",
   "resumo": "Sem prazo para acabar.",
   "itens": [
-   "A fase 1 de todas as 13 jornadas, sem limite",
-   "Conteúdos e projetos grátis, sem limite diário",
-   "Criações com IA: página de vendas, carrosséis e animações",
-   "Biblioteca com 144 ferramentas",
-   "12 maneiras de ganhar dinheiro com IA",
-   "Plano personalizado com 5 perguntas",
-   "Progresso de Aprendiz a Referência, por etapas concluídas"
+   "15 ilhas liberadas, passo a passo",
+   "Crie página, carrosséis e animações com IA",
+   "Prompts prontos pra copiar e colar",
+   "Biblioteca com 144 ferramentas, sem ficar pesquisando",
+   "12 formas de ganhar dinheiro com IA",
+   "Seu plano em 5 perguntas"
   ],
   "botao": "Criar conta grátis"
  },
  "pro": {
   "nome": "Pro",
-  "resumo": "Todas as fases, projetos e conteúdos abertos, e até 10 criações por dia com IA.",
+  "resumo": "Tudo aberto, com método novo todo mês e até 10 criações por dia.",
   "itens": [
    {
-    "titulo": "Todas as fases, projetos e conteúdos, sem limite",
+    "titulo": "Tudo aberto, sem pagar curso avulso",
     "texto": ""
    },
    {
-    "titulo": "Até 10 criações por dia com IA: páginas, carrosséis e animações",
+    "titulo": "Season AI todo mês: método e materiais prontos",
     "texto": ""
    },
    {
-    "titulo": "A Engenharia de IA inteira aberta",
+    "titulo": "Até 10 criações com IA por dia",
     "texto": ""
    },
    {
-    "titulo": "PDF de etapas, projetos e conteúdos",
+    "titulo": "Engenharia de IA completa",
     "texto": ""
    },
    {
-    "titulo": "Certificado Oficial Comunidade Drive com seu nome",
-    "texto": "A cada título de progresso e ao terminar a Engenharia de IA."
-   },
-   {
-    "titulo": "Todos os 87 prompts num arquivo só",
+    "titulo": "87 prompts prontos num arquivo só",
     "texto": ""
    },
    {
-    "titulo": "Selo Pro no perfil",
+    "titulo": "Certificado Oficial Comunidade Drive",
+    "texto": ""
+   },
+   {
+    "titulo": "PDFs e selo Pro no perfil",
     "texto": ""
    }
   ],
@@ -64,7 +63,7 @@
     "nome": "Mensal",
     "preco": "R$ 47,90",
     "periodo": "por mês",
-    "nota": "Você paga R$ 47,90 todo mês, no cartão ou no Pix. Cancele quando quiser.",
+    "nota": "R$ 47,90 por mês, no Pix ou cartão. Cancele quando quiser.",
     "checkout": "https://pay.cakto.com.br/iu75r45_1424472",
     "botao": "Assinar o mensal"
    },
@@ -73,7 +72,7 @@
     "nome": "Anual",
     "preco": "R$ 297,90",
     "periodo": "por ano",
-    "nota": "Você paga R$ 297,90 uma vez por ano (R$ 24,83 por mês), no Pix ou cartão em até 12x na Cakto.",
+    "nota": "R$ 297,90 por ano, R$ 24,83 por mês, em até 12x.",
     "destaque": true,
     "selo": "Economiza R$ 276,90",
     "checkout": "https://pay.cakto.com.br/ikzz97x",
@@ -89,9 +88,9 @@
    "Dá para ver tudo"
   ],
   [
-   "Fase 1 de cada jornada",
-   "Sem limite",
-   "Sem limite"
+   "Ilhas liberadas",
+   "15",
+   "Todas as 38"
   ],
   [
    "As outras fases e os conteúdos Pro",
@@ -104,9 +103,9 @@
    "Sem limite"
   ],
   [
-   "DRIVE AI (mensagens e gerações por dia)",
-   "5 mensagens; 1 por tipo; Posts sem limite",
-   "100 mensagens; até 10 gerações"
+   "Criações com IA por dia",
+   "Limite diário",
+   "Até 10"
   ],
   [
    "5 perguntas e seu plano",

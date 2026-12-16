@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612160316';
-import { sb } from '../supabase.js?v=202612160316';
-import { md } from '../markdown.js?v=202612160316';
-import * as C from '../conta.js?v=202612160316';
-import { esfera } from '../esfera.js?v=202612160316';
-import { voltarSimples } from './forbia.js?v=202612160316';
-import { ICONES } from '../icones.js?v=202612160316';
-import { cssDaTela } from '../ui.js?v=202612160316';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612160359';
+import { sb } from '../supabase.js?v=202612160359';
+import { md } from '../markdown.js?v=202612160359';
+import * as C from '../conta.js?v=202612160359';
+import { esfera } from '../esfera.js?v=202612160359';
+import { voltarSimples } from './forbia.js?v=202612160359';
+import { ICONES } from '../icones.js?v=202612160359';
+import { cssDaTela } from '../ui.js?v=202612160359';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612160316'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612160359'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -39,14 +39,14 @@ function limiteHTML(uso, tipo) {
   if (uso?.pro) return `<div class="card porta ia-porta">${ic('clock', 'g')}<h3>Você usou ${msg ? `as ${uso.lim_mensagens} mensagens` : `as ${uso.lim_geracoes} gerações`} de hoje</h3>
     <p class="mudo">O limite volta amanhã, à meia-noite de Brasília.</p></div>`;
   return `<div class="card porta ia-porta">${ic('lock', 'g')}<h3>${msg ? `Suas ${uso?.lim_mensagens || 5} mensagens grátis de hoje acabaram` : `Sua geração grátis de ${gerador} de hoje já foi`}</h3>
-    <p class="mudo">Volta amanhã, ou agora com o Pro: 100 mensagens e até 10 gerações por dia de páginas, carrosséis e animações.</p>
+    <p class="mudo">Volta amanhã, ou agora com o Pro: até 10 criações por dia de páginas, carrosséis e animações.</p>
     <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>`;
 }
 function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612160316').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
+  setTimeout(() => import('../sinal.js?v=202612160359').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
 }
 
 // =====================================================================================

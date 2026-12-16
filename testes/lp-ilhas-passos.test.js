@@ -93,7 +93,7 @@ describe('LP Season, projetos e espera', () => {
     expect(landing).toContain('x.inicio <= hoje && hoje <= x.fim');
     expect(landing).toContain("timeZone: 'America/Sao_Paulo'");
     // Destinos gravados para cair no conteúdo depois do cadastro.
-    expect(landing).toContain('dest(`#/jornada/${j.id}/${i.inicio}`)');
+    expect(landing).toContain('dest(`#/jornada/${i.jornada_id}/${i.inicio}`)');
     expect(landing).toContain("dest('#/temporada/metodo')");
     expect(landing).toContain('dest(`#/jornada/${j.id}/1`)');
     expect(landing).toContain('dest(`#/jornada/${x.id}/1`)');
@@ -122,7 +122,8 @@ describe('LP Season, projetos e espera', () => {
     expect(landing).toContain('lp-season-premios-bloco');
     expect(landing).toContain('<h4>Recompensas</h4>');
     expect(landing).not.toContain('Trilha de recompensas');
-    expect(landing).toContain('Recompensa final');
+    expect(landing).toContain('Método da Season, aberto no Pro');
+    expect(landing).not.toContain('Recompensa final');
     expect(temporada).toContain('Recompensa final · Pro');
     expect(temporada).toContain('Próximo marco');
     // Card do Em alta pelo mapa: sem chamar de trilha também no app, meta
@@ -143,13 +144,14 @@ describe('LP ilhas com nome aprovado e espaçamento (pedido do Pedro)', () => {
     expect(landing).not.toContain('lp-season-sub');
     expect(landing).not.toContain('esc(j.subtitulo)');
   });
-  test('ilhas Começar, Evoluir, Desenvolver habilidades, sem mini card de Pro vendendo', () => {
-    expect(landing).toContain("['Começar', 'Evoluir', 'Desenvolver habilidades']");
+  test('ilhas amostra 1, meio e última de todas, sem mini card de Pro vendendo', () => {
+    expect(landing).toContain('resumo.ilhas_amostra');
+    expect(landing).toContain('Ilha ${i.n} de ${i.total}');
     expect(landing).not.toContain("i.pro ? 'Pro' : 'grátis'");
     expect(landing).not.toContain('Prêmio final · Pro');
   });
   test('Season AI na LP sem mês, data nem aviso de prazo (pedido do Pedro, 16/12)', () => {
-    expect(landing).toContain('Season AI</span>');
+    expect(landing).not.toContain('hype global');
     expect(landing).not.toContain('Faltam poucos dias');
     expect(landing).not.toContain('Season ${season.n} · ${esc(mes)}');
     expect(landing).not.toContain('${esc(periodo)}');

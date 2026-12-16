@@ -1,11 +1,11 @@
 // Planos (ARQUITETURA 3.12): Free e Pro, as 3 opções da Cakto, comparativo, garantia e perguntas.
 // O checkout é a Cakto; o WhatsApp é só suporte. #/bem-vindo-pro é o redirecionamento da Cakto.
-import { MARCA } from '../marca.js?v=202612160316';
-import { esc, enderecoSeguro, ic, img, toast } from '../ui.js?v=202612160316';
-import * as C from '../conta.js?v=202612160316';
-import * as D from '../dados.js?v=202612160316';
-import { render, marcarTopoSujo } from '../app.js?v=202612160316';
-import { evento, enviar } from '../uso.js?v=202612160316';
+import { MARCA } from '../marca.js?v=202612160359';
+import { esc, enderecoSeguro, ic, img, toast } from '../ui.js?v=202612160359';
+import * as C from '../conta.js?v=202612160359';
+import * as D from '../dados.js?v=202612160359';
+import { render, marcarTopoSujo } from '../app.js?v=202612160359';
+import { evento, enviar } from '../uso.js?v=202612160359';
 
 // Pacote com todos os prompts (Pro): montado no navegador, a partir dos mesmos dados das telas
 export async function baixarPacote() {
@@ -57,7 +57,7 @@ export async function planos() {
           <p class="fraco">${esc(p.pro.iguais)} Use no checkout o mesmo e-mail da sua conta: assim o Pro ativa nela.</p>
           <p>${ic('shield', 'p')} ${esc(p.pro.garantia)}</p></section>
       </div>
-      <section class="secao"><h2>Free × Pro</h2><div class="card" style="overflow-x:auto"><table class="tabela"><thead><tr><th>O que</th><th>Free</th><th>Pro</th></tr></thead>
+      <section class="secao"><h2>Grátis × Pro</h2><div class="card" style="overflow-x:auto"><table class="tabela"><thead><tr><th>O que</th><th>Grátis</th><th>Pro</th></tr></thead>
         <tbody>${p.comparativo.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join('')}</tbody></table></div></section>
       <section class="secao faq"><h2>Perguntas</h2>${p.perguntas.map((x) => `<details><summary>${esc(x.p)}${ic('chevron-down')}</summary><p>${esc(x.r)}</p></details>`).join('')}</section>
       <section class="secao card pad" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${ic('message-circle', 'g')}<p style="flex:1">${esc(p.suporte.texto)}</p>
