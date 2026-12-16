@@ -400,3 +400,6 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-season-metodo-txt>span{color:var(--texto-2);line-height:1.45}
 .lp-season-metodo-txt .btn{margin-top:8px;justify-content:center}
 @media(max-width:700px){.lp-season-premios li{grid-template-columns:none}.lp-season-metodo-arte img{height:180px}}
+
+.lp-season-metodo-link{display:grid;text-decoration:none;color:inherit}
+.lp-season-comecar{margin:0 20px 20px;justify-content:center}

@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612160613';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160613';
-import { sb } from './supabase.js?v=202612160613';
-import * as D from './dados.js?v=202612160613';
+import { MARCA } from './marca.js?v=202612160614';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160614';
+import { sb } from './supabase.js?v=202612160614';
+import * as D from './dados.js?v=202612160614';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -103,11 +103,12 @@ const SECOES = {
         <li>${ic('gift','p')}<b>1 conteúdo Pro pra ficar pra sempre</b><span>ao completar 5 etapas</span></li>
         <li>${ic('sparkles','p')}<b>+1 criação com IA por dia</b><span>ao completar 2 etapas</span></li>
       </ul></div>
-      <a class="lp-season-metodo" href="app/#/cadastro"${dest(`#/jornada/${j.id}/1`)}>
+      <div class="lp-season-metodo">
+        <a class="lp-season-metodo-link" href="app/#/cadastro"${dest('#/temporada/metodo')}>
         <span class="lp-season-metodo-arte">${img('assets/midia/temporada/metodo.webp', 'assets/midia/temporada/metodo-640.webp', '')}<span class="lp-selo-avancado">Método do mês · aberto no Pro</span></span>
         <span class="lp-season-metodo-txt"><b>${esc(season.metodo.titulo)}</b>
-        <span>Método e materiais prontos pra aplicar e cobrar de empresa, sem procurar nem pagar curso avulso.</span>
-        <span class="btn acao lp-pilula grande">Começar</span></span></a>
+        <span>Método e materiais prontos pra aplicar e cobrar de empresa, sem procurar nem pagar curso avulso.</span></span></a>
+        <a class="btn acao lp-pilula grande lp-season-comecar" href="app/#/cadastro"${dest(`#/jornada/${j.id}/1`)}>Começar</a></div>
     </article>`;
   } },
   projetos: { alvo: '#lp-projetos', montar: async () => {
@@ -485,7 +486,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612160613');
+          const MO = await import('./motion.js?v=202612160614');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
