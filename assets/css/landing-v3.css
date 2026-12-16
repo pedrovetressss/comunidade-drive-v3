@@ -378,3 +378,6 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp-escolha-midia { width: 68px; }
   .lp-escolha-txt b { font-size: 1rem; }
 }
+
+.lp-numeros{margin:28px 0 0;text-align:center;color:var(--fraco);font-weight:700;letter-spacing:.02em}
+.lp-niveis-bloco{margin-top:72px}

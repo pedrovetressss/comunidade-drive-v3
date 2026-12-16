@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612160457';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160457';
-import { sb } from './supabase.js?v=202612160457';
-import * as D from './dados.js?v=202612160457';
+import { MARCA } from './marca.js?v=202612160546';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160546';
+import { sb } from './supabase.js?v=202612160546';
+import * as D from './dados.js?v=202612160546';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -172,6 +172,7 @@ const SECOES = {
   planos: { alvo: '#lp-planos', montar: async () => {
     const extras = [
       { p: 'O que é a Drive AI?', r: 'É a comunidade onde você cria com IA e aprende fazendo: automações, jornadas, projetos prontos e negócios com IA, sem saber programar.' },
+      { p: 'Tenho um negócio pequeno. Serve pra mim?', r: 'Serve. Você aprende a usar IA no atendimento, nas vendas e nas tarefas do dia a dia, sem programar e pelo celular ou computador.' },
       { p: 'Preciso saber programar?', r: 'Não. As jornadas usam o Claude, o ChatGPT ou o Gemini no plano grátis, e a Engenharia de IA começa do básico.' },
       { p: 'Funciona pelo celular?', r: 'Sim. Você cria e avança pelo celular ou pelo PC. Alguns projetos mais avançados pedem computador.' },
       { p: 'Preciso pagar alguma ferramenta de IA?', r: 'Para começar, não: dá para usar as versões grátis. Algumas ferramentas são pagas, outras têm forma gratuita de usar, e algumas coisas pedem o Claude ou o ChatGPT instalados no computador.' },
@@ -484,7 +485,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612160457');
+          const MO = await import('./motion.js?v=202612160546');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
