@@ -1117,9 +1117,9 @@ body.lp .lp-iphone{position:relative;width:min(300px,80vw);margin:32px auto 0;ba
 body.lp .lp-iphone::before,body.lp .lp-iphone::after{content:"";position:absolute;left:-3px;width:3px;border-radius:3px;background:#2c2c30}
 body.lp .lp-iphone::before{top:150px;height:56px;box-shadow:0 72px 0 #2c2c30}
 body.lp .lp-iphone::after{left:auto;right:-3px;top:170px;height:88px}
-body.lp .lp-iphone-tela{border-radius:46px;overflow:hidden;aspect-ratio:390/800;position:relative;background:#05010d}
-body.lp .lp-iphone-tela video{position:absolute;left:0;right:0;top:34px;width:100%;height:calc(100% - 34px);object-fit:cover;object-position:top}
-body.lp .lp-ios-barra{position:absolute;top:0;left:0;right:0;height:34px;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:2px 22px 0;color:#fff;background:#05010d}
+body.lp .lp-iphone-tela{border-radius:46px;overflow:hidden;aspect-ratio:390/800;position:relative;background:transparent}
+body.lp .lp-iphone-tela>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;padding-top:34px;background:#12002e}
+body.lp .lp-ios-barra{position:absolute;top:0;left:0;right:0;height:34px;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:2px 22px 0;color:#fff;background:transparent}
 body.lp .lp-ios-hora{font-weight:700;font-size:.78rem;letter-spacing:.02em}
 body.lp .lp-ios-icones{display:flex;align-items:center;gap:6px}
 body.lp .lp-ios-bateria{width:25px;height:12px;border:1px solid rgba(255,255,255,.5);border-radius:4px;padding:2px;position:relative}
@@ -1129,3 +1129,7 @@ body.lp .lp-iphone-ilha{position:absolute;top:7px;left:50%;transform:translateX(
 body.lp .lp-iphone-home{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:999px;background:rgba(255,255,255,.5);z-index:2}
 body.lp .lp-ios-rede{font-weight:700;font-size:.68rem}
 
+
+/* Hierarquia dos bullets: título forte, apoio leve */
+body.lp .plano ul li b{color:#fff;font-size:1.0625rem}
+body.lp .plano ul li span{color:var(--texto-2)}
