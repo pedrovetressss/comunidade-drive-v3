@@ -707,3 +707,14 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp-planos .plano .fraco { margin-top: 16px; font-size: 14px; }
   .lp-planos .plano .fraco + p { margin-top: 10px; font-size: 14px; }
 }
+
+/* Bug mobile: escada de niveis com colunas de 200px e rolagem lateral
+   estourava a largura. Mobile first: 5 colunas cabendo na tela. */
+@media (max-width: 700px) {
+  .lp .escada { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+    overflow-x: visible; padding-bottom: 0; scroll-snap-type: none; }
+  .lp #lp-niveis .degrau { padding: 10px 8px; gap: 8px; min-width: 0; }
+  .lp #lp-niveis .degrau b { font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; }
+  .lp #lp-niveis .degrau small { font-size: 12px; line-height: 1.35; }
+  .lp .lp-selo-inline { display: inline-block; vertical-align: middle; }
+}
