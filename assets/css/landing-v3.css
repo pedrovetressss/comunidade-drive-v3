@@ -1134,3 +1134,11 @@ body.lp .lp-ios-rede{font-weight:700;font-size:.68rem}
 body.lp .plano ul li b{color:#fff;font-size:1.0625rem}
 body.lp .plano ul li span{color:var(--texto-2)}
 body.lp .plano ul li,body.lp .plano ul li b,body.lp .plano ul li span{color:#fff}
+body.lp .lp-unidade{max-width:1120px;margin:24px auto 0;background:#150036;border:1px solid #ffffff22;border-radius:28px;overflow:hidden}
+body.lp .lp-unidade-cabeca{display:flex;align-items:center;gap:16px;padding:20px 24px;background:#c8f31d;color:#1b0039}
+body.lp .lp-unidade-2 .lp-unidade-cabeca{background:#5b21b6;color:#fff}
+body.lp .lp-unidade-3 .lp-unidade-cabeca{background:#0e0820;color:#c8f31d;border-bottom:1px solid #ffffff22}
+body.lp .lp-unidade-num{font-family:var(--drive-font-display);font-size:2.25rem;font-weight:800;line-height:1}
+body.lp .lp-unidade-rotulo{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem;margin:0;opacity:.75}
+body.lp .lp-unidade .lp-secao{padding-top:32px;padding-bottom:32px}
+@media(max-width:760px){body.lp .lp-unidade{margin:16px 16px 0}}
