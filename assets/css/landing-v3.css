@@ -718,3 +718,36 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp #lp-niveis .degrau small { font-size: 12px; line-height: 1.35; }
   .lp .lp-selo-inline { display: inline-block; vertical-align: middle; }
 }
+
+/* Organizacao das fases aprendida da referencia, identidade nossa:
+   imagem pequena, selo discreto, titulo curto, subtitulo, meta,
+   respiro grande. Sem card e sem painel. */
+.lp-fases { gap: 88px; padding-left: 28px; }
+.lp-fases::before { left: 0; border-left: 1px solid rgba(200,243,29,.28); }
+.lp-fase::before { display: none; }
+.lp-fase-capa { margin-bottom: 28px; }
+.lp-fase-capa img { display: block; width: 46%; max-width: 230px; aspect-ratio: 4 / 5;
+  object-fit: cover; border-radius: 20px; border: 1px solid rgba(255,255,255,.14); }
+.lp-fase-selo { font-size: 15px; font-weight: 600; letter-spacing: 0;
+  text-transform: none; margin-bottom: 10px; }
+.lp-fase > h3, .lp-fase > h2 { font-size: 30px; line-height: 1.15;
+  letter-spacing: -.02em; margin-bottom: 0; }
+.lp-fase-sub { color: var(--texto-2); font-size: 17px; line-height: 1.55; margin-top: 14px; max-width: 34em; }
+.lp-fase-meta { color: var(--texto-3, var(--texto-2)); font-size: 15px; margin-top: 18px; }
+.lp-fase #lp-objetivos { margin-top: 28px; }
+.lp-fase .lp-jornadas-lista { gap: 0; }
+.lp-fase .lp-jornada-linha { background: none; border: 0; border-radius: 0;
+  border-bottom: 1px solid rgba(255,255,255,.1); padding: 16px 0; }
+.lp-fase .lp-jornada-linha > img, .lp-fase .lp-jornada-txt small { display: none; }
+.lp-fase .lp-jornada-txt b { font-size: 17px; }
+.lp-fase .lp-caminho-uma { text-align: left; margin-top: 36px; }
+.lp-fase .lp-ilha-arte { width: 46%; max-width: 230px; margin: 0; }
+.lp-fase .lp-ilha-txt { text-align: left; margin-top: 24px; }
+.lp-fase .lp-season-painel { background: none; border: 0; padding: 0; margin-top: 36px; }
+.lp-fase .lp-season-metodo img { width: 120px; }
+.lp-fase .lp-ilhas { margin-top: 20px; }
+.lp-fase .acoes { margin-top: 28px; }
+@media (max-width: 700px) {
+  .lp-fases { gap: 72px; padding-left: 22px; }
+  .lp-fase > h3, .lp-fase > h2 { font-size: 28px; }
+}
