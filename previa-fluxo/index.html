@@ -51,11 +51,9 @@
 #projetos .lp-passos{display:none}
 #projetos .lp-escolhas{margin-top:20px}
 #projetos .lp-escolha:nth-child(n+4){display:none}
-.pv-caminho{position:relative;margin-top:32px;padding-left:28px}
-.pv-caminho::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;border-left:3px dashed #c8f31d66}
-.pv-momento{position:relative;padding:0 0 40px}
-.pv-momento::before{content:'';position:absolute;left:-28px;top:4px;width:21px;height:21px;border-radius:50%;background:#c8f31d}
-.pv-momento-rotulo{color:#c8f31d;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin:0 0 6px}
+.pv-caminho{margin-top:32px;display:grid;gap:16px}
+.pv-momento{background:#150036;border:1px solid var(--borda,#ffffff22);border-radius:24px;padding:24px}
+.pv-momento-rotulo{display:inline-block;background:#c8f31d;color:#1b0039;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem;margin:0 0 12px;padding:6px 14px;border-radius:999px}
 .pv-momento h3{font-size:1.5rem;margin:0 0 6px}
 .pv-momento>p{color:var(--texto-2);margin:0 0 16px;max-width:60ch}
 </style>
@@ -125,7 +123,7 @@
   <section class="lp-secao" id="objetivos" aria-labelledby="t-jornada">
     <div class="lp-in">
       <h2 id="t-jornada">Sua jornada, do começo <em>ao fim</em></h2>
-      <p class="lp-linha">Um caminho só. Você sempre sabe onde está e qual é o próximo passo.</p>
+      <p class="lp-linha">Três momentos, nessa ordem. Você sempre sabe onde está e qual é o próximo passo.</p>
       <div class="pv-caminho">
         <div class="pv-momento">
           <p class="pv-momento-rotulo">Começo</p>
