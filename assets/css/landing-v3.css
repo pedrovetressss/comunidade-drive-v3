@@ -1063,3 +1063,7 @@ body.lp #lp-niveis { gap: 12px; }
 body.lp #lp-niveis .degrau { padding: 12px; gap: 8px; }
 body.lp #lp-niveis .degrau b { font-size: 16px; line-height: 1.3; }
 body.lp #lp-niveis .degrau small { font-size: 14px; line-height: 1.45; }
+
+/* Pedro, 16/12: sem titulo guarda-chuva; a secao abre direto na primeira
+   parada, sem o respiro extra de parada no topo. */
+body.lp .lp-parada-primeira { margin-top: 0; }

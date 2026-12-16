@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612161337';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161337';
-import { sb } from './supabase.js?v=202612161337';
-import * as D from './dados.js?v=202612161337';
+import { MARCA } from './marca.js?v=202612161340';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161340';
+import { sb } from './supabase.js?v=202612161340';
+import * as D from './dados.js?v=202612161340';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -36,7 +36,7 @@ const SECOES = {
     const cartoes = [
       { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Diga como quer seu site e a IA monta em 30 segundos.',
         capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', cta: 'Criar minha página' },
-      { id: 'carrossel', titulo: carrosselJ?.titulo || 'Carrosséis automáticos com IA', texto: 'Um time de IA que monta seus carrosséis virais, você só aprova.',
+      { id: 'carrossel', titulo: carrosselJ?.titulo || 'Carrosséis automáticos com IA', texto: 'Um time de IA que monta seus carrosséis virais ao vivo.',
         capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', cta: 'Montar meus carrosséis' },
       { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'A IA monta um vídeo com seu logo pronto pra você postar.',
         capa: videoJ?.capa, capa640: videoJ?.capa ? v640(videoJ.capa) : null, cta: 'Criar minha animação' },
@@ -482,7 +482,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612161337');
+          const MO = await import('./motion.js?v=202612161340');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
