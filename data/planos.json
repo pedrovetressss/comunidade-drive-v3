@@ -25,7 +25,7 @@
  },
  "pro": {
   "nome": "Acesso Premium",
-  "resumo": "Comece grátis hoje. Cancele quando quiser.",
+  "resumo": "",
   "itens": [
    {
     "titulo": "4 ferramentas de IA prontas, até 10 criações por dia",
@@ -53,6 +53,10 @@
    },
    {
     "titulo": "Engenharia de IA completa + certificado oficial",
+    "texto": ""
+   },
+   {
+    "titulo": "Sem fidelidade, cancele quando quiser",
     "texto": ""
    }
   ],
