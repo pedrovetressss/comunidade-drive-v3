@@ -2,11 +2,11 @@
 // O nível não fica mais no topo (pedido do Pedro, 14/12): continua na tela Você e no menu.
 // As notificações saem do estado do membro (nível, badges, sequência, conteúdos do dia, próximo passo)
 // e de data/novidades.json. O que já foi lido e o que está ligado ficam guardados neste aparelho, por conta.
-import { esc, ic, $$ } from './ui.js?v=202612161327';
-import * as C from './conta.js?v=202612161327';
-import * as D from './dados.js?v=202612161327';
-import { linhaNivel } from './telas/nivel.js?v=202612161327';
-import { proximaMissao } from './telas/forbia.js?v=202612161327';
+import { esc, ic, $$ } from './ui.js?v=202612161332';
+import * as C from './conta.js?v=202612161332';
+import * as D from './dados.js?v=202612161332';
+import { linhaNivel } from './telas/nivel.js?v=202612161332';
+import { proximaMissao } from './telas/forbia.js?v=202612161332';
 
 // ---------- Tipos e preferências ----------
 export const TIPOS = [
@@ -164,7 +164,7 @@ async function abrir(c, vista) {
   p.className = 'topo-painel painel-notif';
   p.innerHTML = vista === 'config' ? configHTML() : listaHTML(ultima);
   p.hidden = false;
-  if (vista === 'config') import('./push.js?v=202612161327').then(async (P) => {
+  if (vista === 'config') import('./push.js?v=202612161332').then(async (P) => {
     const x = p.querySelector('[data-push]');
     if (!x) return;
     try { x.checked = await P.ligado(); } catch (erro) {
@@ -222,7 +222,7 @@ export async function alternarPush(caixa) {
   caixa.disabled = true;
   let motivo = '';
   try {
-    const P = await import('./push.js?v=202612161327');
+    const P = await import('./push.js?v=202612161332');
     motivo = desejado ? await P.ligar() : (await P.desligar(), '');
   } catch (e) {
     console.error('Não deu para alternar o aviso das 21h:', e);
