@@ -753,3 +753,17 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-fase-capa picture { display: block; width: 46%; max-width: 230px; }
 .lp-fase-capa picture img { width: 100%; max-width: none; }
 .lp-fase img { max-width: 100%; }
+
+/* Sequencia das fases: mesmo esqueleto e mesma caixa de imagem nas
+   tres, altura travada. Selo em pilula marca o passo. */
+.lp-fase-capa img, .lp-fase-capa picture img {
+  width: 46%; max-width: 230px; height: 210px; aspect-ratio: auto; object-fit: cover; }
+.lp-fase-capa picture { width: auto; max-width: none; }
+.lp-fase-selo { display: inline-block; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid rgba(200,243,29,.45); margin-bottom: 18px; }
+.lp-fase .lp-ilha-txt { display: none; }
+.lp-fase .lp-ilha-arte { width: 46%; max-width: 230px; }
+.lp-fase .lp-ilha-arte img { max-height: 210px; object-fit: contain; }
+@media (max-width: 700px) {
+  .lp-fase-capa img, .lp-fase-capa picture img { height: 190px; }
+}
