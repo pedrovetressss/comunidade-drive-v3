@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612160445';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160445';
-import { sb } from './supabase.js?v=202612160445';
-import * as D from './dados.js?v=202612160445';
+import { MARCA } from './marca.js?v=202612160449';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160449';
+import { sb } from './supabase.js?v=202612160449';
+import * as D from './dados.js?v=202612160449';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -75,11 +75,12 @@ const SECOES = {
       'crie-seu-jogo': ['Seu jogo pronto pra compartilhar', 'Crie, teste e mande o link pra qualquer pessoa jogar.'],
       'claude-do-zero': ['Claude do zero ao avançado', 'Da primeira tarefa até ele criar projetos por você.'],
     };
-    const lista = `<h3 class="lp-outros-objetivos">Outros objetivos</h3><ul class="lp-jornadas-lista">${outras.map((x) => `<li><a class="lp-jornada-linha" href="app/#/cadastro"${dest(`#/jornada/${x.id}/1`)}>
+    const lista = `<ul class="lp-jornadas-lista">${outras.map((x) => `<li><a class="lp-jornada-linha" href="app/#/cadastro"${dest(`#/jornada/${x.id}/1`)}>
       ${img(x.capa, v640(x.capa), '')}
       <span class="lp-jornada-txt"><b>${esc((claros[x.id] || [x.titulo])[0])}</b><small>${esc((claros[x.id] || ['', ''])[1])}</small></span>
       ${ic('arrow-right', 'p')}</a></li>`).join('')}</ul>`;
-    if (!season) { $('#lp-jornadas').innerHTML = lista; return; }
+    $('#lp-objetivos').innerHTML = lista;
+    if (!season) { $('#lp-jornadas').innerHTML = ''; return; }
     const j = season.jornada;
     const marco = { ia: (x) => `${x.meta} etapas`, pro: () => 'fase 1', bau: (x) => `${x.meta} etapas` };
     const iconePremio = { ia: 'sparkles', pro: 'zap', bau: 'gift' };
@@ -106,7 +107,7 @@ const SECOES = {
           <span><small>${ic('lock-open', 'p')}Método da Season, aberto no Pro</small><b>${esc(season.metodo.titulo)}</b><span>Você já entra com o método e os materiais prontos pra testar, aprender e criar, sem procurar nem pagar curso avulso.</span></span>${ic('arrow-right', 'p')}</a>
         <a class="btn acao lp-pilula grande" href="app/#/cadastro"${dest(`#/jornada/${j.id}/1`)}>Começar</a>
       </div>
-    </article>${lista}`;
+    </article>`;
   } },
   projetos: { alvo: '#lp-projetos', montar: async () => {
     const resumo = await D.resumoLanding();
@@ -483,7 +484,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612160445');
+          const MO = await import('./motion.js?v=202612160449');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
