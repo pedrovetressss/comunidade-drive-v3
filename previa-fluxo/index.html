@@ -61,14 +61,19 @@
 .pv-momento h3{font-size:1.375rem;margin:2px 0 0;line-height:1.2;color:inherit}
 .pv-momento-corpo{padding:24px}
 .pv-momento-corpo>p{color:var(--texto-2);margin:0 0 16px;max-width:60ch}
-.pv-iphone{width:min(320px,82vw);margin:32px auto 0;background:#000;border:3px solid #3a3a3c;border-radius:52px;padding:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8)}
-.pv-iphone-tela{border-radius:42px;overflow:hidden;aspect-ratio:390/620;position:relative;background:#05010d}
-.pv-iphone-tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top;background:#fff;opacity:0;animation:pv-quadros 15s ease-in-out infinite}
+.pv-iphone{position:relative;width:min(300px,80vw);margin:32px auto 0;background:linear-gradient(145deg,#4a4a4f,#17171a 40%,#3a3a40);border-radius:56px;padding:11px;box-shadow:0 50px 90px -35px rgba(0,0,0,.9),inset 0 0 0 2px #000,inset 0 1px 1px rgba(255,255,255,.35)}
+.pv-iphone::before,.pv-iphone::after{content:"";position:absolute;left:-3px;width:3px;border-radius:3px;background:#2c2c30}
+.pv-iphone::before{top:150px;height:56px;box-shadow:0 72px 0 #2c2c30}
+.pv-iphone::after{left:auto;right:-3px;top:170px;height:88px}
+.pv-iphone-tela{border-radius:46px;overflow:hidden;aspect-ratio:390/800;position:relative;background:#fff}
+.pv-iphone-tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:0;animation:pv-quadros 15s ease-in-out infinite}
 .pv-iphone-tela img:nth-child(3){animation-delay:5s}
 .pv-iphone-tela img:nth-child(4){animation-delay:10s}
-.pv-iphone-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#000;border-radius:999px;z-index:2}
+.pv-iphone-notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:92px;height:27px;background:#000;border-radius:999px;z-index:2}
+.pv-iphone-notch::after{content:"";position:absolute;right:12px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:#1c2536;box-shadow:inset 0 0 2px #4a6a9a}
+.pv-iphone-home{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:999px;background:rgba(0,0,0,.45);z-index:2}
 @keyframes pv-quadros{0%{opacity:0;transform:translateY(24px)}6%,30%{opacity:1;transform:translateY(0)}36%,100%{opacity:0;transform:translateY(-24px)}}
-@media(prefers-reduced-motion:reduce){.pv-iphone-tela img{animation:none}}
+@media(prefers-reduced-motion:reduce){.pv-iphone-tela img{animation:none}}}
 </style>
 </head>
 <body class="lp">
@@ -185,7 +190,7 @@
       <p class="lp-linha">Um app só: suas jornadas, as ferramentas que criam por você e a biblioteca inteira, no celular.</p>
       <div class="pv-iphone" aria-label="Tela real do aplicativo rolando automaticamente">
         <div class="pv-iphone-tela">
-          <span class="pv-iphone-notch"></span>
+          <span class="pv-iphone-notch"></span><span class="pv-iphone-home"></span>
           <img src="tela-app-inicio.png" alt="Tela de início real do aplicativo Drive">
           <img src="tela-app-jornada.png" alt="Tela de jornada real do aplicativo Drive">
           <img src="tela-app-biblioteca.png" alt="Tela de biblioteca real do aplicativo Drive">
