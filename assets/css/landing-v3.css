@@ -767,3 +767,45 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 @media (max-width: 700px) {
   .lp-fase-capa img, .lp-fase-capa picture img { height: 190px; }
 }
+
+/* Mapa de ilhas: eixo central, parada responde uma pergunta,
+   pontos de etapa ligam paradas. Season pequena e premium. */
+.lp-mapa h2, .lp-mapa .lp-linha { text-align: center; margin-inline: auto; }
+.lp-parada { text-align: center; margin-top: 64px; min-width: 0; }
+.lp-parada h3 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; }
+.lp-parada-sub { color: var(--texto-2); font-size: 17px; line-height: 1.55;
+  margin: 14px auto 0; max-width: 32em; }
+.lp-parada-meta { color: #c8f31d; font-size: 15px; font-weight: 700; margin-top: 20px; }
+.lp-pontos { display: grid; justify-items: center; gap: 10px; margin: 56px 0 0; }
+.lp-pontos span { width: 7px; height: 7px; border-radius: 50%; background: rgba(200,243,29,.55); }
+.lp-mapa .lp-jornadas-lista { display: flex; gap: 14px; overflow-x: auto;
+  padding: 28px 4px 12px; scroll-snap-type: x mandatory; text-align: left; }
+.lp-mapa .lp-jornada-linha { flex: 0 0 168px; scroll-snap-align: start; display: grid;
+  gap: 12px; padding: 14px; border-radius: 24px; background: #150036;
+  border: 1px solid rgba(255,255,255,.14); }
+.lp-mapa .lp-jornada-linha > img { display: block; width: 100%; height: 104px;
+  object-fit: cover; border-radius: 16px; }
+.lp-mapa .lp-jornada-txt { display: grid; gap: 6px; }
+.lp-mapa .lp-jornada-txt b { font-size: 16px; line-height: 1.3; }
+.lp-mapa .lp-jornada-txt small { display: block; font-size: 14px; line-height: 1.45; color: var(--texto-2); }
+.lp-mapa .lp-jornada-linha svg { display: none; }
+.lp-season-selo { display: inline-block; padding: 8px 18px; border-radius: 999px;
+  background: #c8f31d; color: #16002e; font-size: 13px; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase; margin-bottom: 20px;
+  box-shadow: 0 8px 32px rgba(200,243,29,.35); }
+.lp-mapa .lp-caminho-uma { margin-top: 36px; text-align: center; }
+.lp-mapa .lp-ilha-arte { width: min(62%, 280px); margin: 0 auto; }
+.lp-mapa .lp-ilha-txt { display: none; }
+.lp-mapa .lp-season-painel { background: none; border: 0; padding: 0; margin-top: 36px; text-align: left; }
+.lp-destino-arte { margin-bottom: 28px; }
+.lp-destino-arte img { display: block; width: min(62%, 300px); height: 220px;
+  object-fit: cover; border-radius: 24px; margin: 0 auto;
+  border: 1px solid rgba(255,255,255,.14); }
+.lp-mapa .lp-ilhas { max-width: 420px; margin: 24px auto 0; text-align: left; }
+.lp-mapa .lp-niveis-bloco { margin-top: 64px; }
+.lp-mapa .acoes { display: flex; justify-content: center; margin-top: 40px; }
+
+.lp-mapa .lp-jornadas-lista > li { flex: 0 0 168px; scroll-snap-align: start; }
+.lp-mapa .lp-jornada-linha { height: 100%; box-sizing: border-box; }
+
+.lp-planos .plano-gratis .preco small { margin-left: 14px; }
