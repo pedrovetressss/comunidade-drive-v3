@@ -416,7 +416,7 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
    Subtítulo do hero (.lp-sub) não entra: mantém a cor original dele. */
 .lp-secao h2, .lp-final h2 { color: #fff; }
 .lp-secao h2 em, .lp-final h2 em { color: #c8f31d; font-style: normal; }
-#lp-dentro .ini-b-card, .lp-escolha, .lp-jornada-linha, .lp-season-metodo, .lp-planos .plano {
+#lp-dentro .ini-b-card, .lp-escolha, .lp-jornada-linha, .lp-season-metodo, .lp-planos .plano, #lp-niveis .degrau {
   background: #150036; border: 1px solid rgba(255,255,255,.14); border-radius: 30px;
 }
 #lp-dentro .ini-b-capa::after { background: linear-gradient(transparent, #150036); }
