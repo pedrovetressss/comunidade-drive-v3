@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612161451';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161451';
-import { sb } from './supabase.js?v=202612161451';
-import * as D from './dados.js?v=202612161451';
+import { MARCA } from './marca.js?v=202612161455';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161455';
+import { sb } from './supabase.js?v=202612161455';
+import * as D from './dados.js?v=202612161455';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -479,7 +479,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612161451');
+          const MO = await import('./motion.js?v=202612161455');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
@@ -519,3 +519,17 @@ document.querySelector('.lp-video-capa')?.addEventListener('click', (e) => {
   Object.assign(v, { src: 'assets/midia/video/drive-2-0-16x9.mp4', controls: true, autoplay: true, playsInline: true, poster: 'assets/midia/video/drive-2-0-capa.webp' });
   e.currentTarget.replaceWith(v); v.play().catch((erro) => console.warn('Não deu para tocar o vídeo da landing.', erro));
 });
+
+// iPhone "Como é por dentro": hora real na barra do iOS e vídeo rolando sozinho, infinito
+(() => {
+  const hora = document.getElementById('lp-ios-hora');
+  const tick = () => { if (hora) hora.textContent = new Date().toLocaleTimeString('pt-BR', { hour: 'numeric', minute: '2-digit' }); };
+  tick(); setInterval(tick, 30000);
+  const v = document.getElementById('lp-iphone-video');
+  if (!v) return;
+  v.muted = true;
+  const tocar = () => v.play().catch(() => {});
+  new IntersectionObserver((e) => { e[0].isIntersecting ? tocar() : v.pause(); }, { threshold: 0.25 }).observe(v);
+  v.addEventListener('ended', () => { v.currentTime = 0; tocar(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tocar(); });
+})();
