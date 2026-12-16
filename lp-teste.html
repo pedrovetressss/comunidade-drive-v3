@@ -35,9 +35,16 @@ details{border-bottom:1px solid #ffffff2a;padding:22px 4px}summary{font-weight:9
 .final h2{font-size:clamp(3rem,14vw,8rem)}
 footer{padding:40px 20px;color:#b9a3e8;display:flex;gap:20px;flex-wrap:wrap}
 .reveal{opacity:0;transform:translateY(34px);transition:.8s}.reveal.on{opacity:1;transform:none}
+.video{border-radius:32px;overflow:hidden;border:1px solid #ffffff2a;margin-top:30px}.video video{width:100%;display:block}
+.passos{display:grid;gap:14px;margin-top:30px}.passo{background:#c8f31d;color:#14002b;border-radius:24px;padding:24px;font-weight:800;font-size:1.1rem}.passo b{font-size:2.6rem;display:block}
+.niveis{display:grid;gap:12px;margin-top:30px}.nivel{display:flex;align-items:center;gap:16px;border:1px solid #ffffff2a;border-radius:22px;padding:14px;background:#ffffff08}.nivel img{width:64px;height:64px;border-radius:16px;object-fit:cover}.nivel:nth-child(2){margin-left:24px}.nivel:nth-child(3){margin-left:48px}.nivel:nth-child(4){margin-left:72px}.nivel:nth-child(5){margin-left:96px;background:#c8f31d;color:#14002b}
+.sticky{transform:translateY(120px);transition:.4s;position:fixed;left:14px;right:14px;bottom:14px;z-index:9;background:#c8f31d;color:#14002b;text-align:center;font-weight:1000;padding:18px;border-radius:999px;box-shadow:0 18px 40px #0009}
+.progresso{position:fixed;top:0;left:0;height:4px;background:#c8f31d;z-index:10;width:0}
+.card{transition:transform .35s}.card:active{transform:scale(.98)}
+@media(min-width:800px){.sticky{display:none}.passos{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:800px){.cards{grid-template-columns:1fr 1fr}.nums{grid-template-columns:repeat(4,1fr)}.plans{grid-template-columns:1fr 1fr}.scroll .card{min-width:38%}.hero img{aspect-ratio:16/7}}
 </style></head><body>
-<nav><span>Drive AI</span><a class="pill" href="index.html">Entrar</a></nav>
+<div class="progresso" id="prog"></div><nav><span>Drive AI</span><a class="pill" href="index.html">Entrar</a></nav>
 <header class="hero"><p class="kicker">Comunidade de IA</p>
 <h1>A IA cria <span class="out">conteúdos, sites e programas.</span> <span class="lime">Você só aprova.</span></h1>
 <p class="sub">Você escolhe o que quer criar. A IA faz o trabalho enquanto você avança pelas ilhas e desenvolve habilidades.</p>
@@ -48,14 +55,14 @@ footer{padding:40px 20px;color:#b9a3e8;display:flex;gap:20px;flex-wrap:wrap}
 
 <section class="wrap reveal"><p class="kicker">Tudo num lugar só.</p><h2>Teste agora o poder da IA</h2>
 <p class="lead">Drive AI é a comunidade onde você cria com IA e aprende fazendo. Escolhe uma automação, fala em 2 linhas o que quer e a IA monta pra você.</p>
-<div class="nums"><div class="num"><b data-n="13">0</b>jornadas</div><div class="num"><b data-n="38">0</b>ilhas</div><div class="num"><b data-n="129">0</b>etapas</div><div class="num"><b data-n="144">0</b>ferramentas de IA</div></div></section>
+<div class="video"><video src="assets/midia/video/drive-2-0-16x9.mp4" controls playsinline preload="metadata" poster="assets/midia/capas/telas/landing.webp"></video></div><div class="nums"><div class="num"><b data-n="13">0</b>jornadas</div><div class="num"><b data-n="38">0</b>ilhas</div><div class="num"><b data-n="129">0</b>etapas</div><div class="num"><b data-n="144">0</b>ferramentas de IA</div></div></section>
 
 <section id="teste" class="wrap reveal"><p class="kicker">Teste grátis</p><h2>Crie agora. Sem cartão.</h2>
 <div class="cards">
-<article class="card"><img src="assets/midia/capas/negocios/site-negocio-local.webp"><div><h3>Página com IA</h3><p>Fala em 2 linhas o que quer e a IA monta pra você.</p></div></article>
-<article class="card"><img src="assets/midia/capas/negocios/criativos-carrosseis.webp"><div><h3>Carrosséis com IA</h3><p>Conteúdo pronto pra postar, sem começar do zero.</p></div></article>
-<article class="card"><img src="assets/midia/capas/negocios/video-curto-ugc.webp"><div><h3>Animações com IA</h3><p>Vídeo animado a partir da sua ideia.</p></div></article>
-<article class="card"><img src="assets/midia/capas/negocios/automacao-empresas.webp"><div><h3>Seu JARVIS</h3><p>Seu assistente pessoal de IA no estilo do Homem de Ferro.</p></div></article>
+<article class="card"><img src="assets/midia/capas/negocios/site-negocio-local.webp"><div><h3>Página com IA</h3><p>Fala em 2 linhas o que quer e a IA monta pra você.</p><p style="margin-top:16px"><a class="btn" href="index.html#/cadastro">Criar grátis</a></p></div></article>
+<article class="card"><img src="assets/midia/capas/negocios/criativos-carrosseis.webp"><div><h3>Carrosséis com IA</h3><p>Conteúdo pronto pra postar, sem começar do zero.</p><p style="margin-top:16px"><a class="btn" href="index.html#/cadastro">Criar grátis</a></p></div></article>
+<article class="card"><img src="assets/midia/capas/negocios/video-curto-ugc.webp"><div><h3>Animações com IA</h3><p>Vídeo animado a partir da sua ideia.</p><p style="margin-top:16px"><a class="btn" href="index.html#/cadastro">Criar grátis</a></p></div></article>
+<article class="card"><img src="assets/midia/capas/negocios/automacao-empresas.webp"><div><h3>Seu JARVIS</h3><p>Seu assistente pessoal de IA no estilo do Homem de Ferro.</p><p style="margin-top:16px"><a class="btn" href="index.html#/jornada/jarvis/1">Começar grátis</a></p></div></article>
 </div></section>
 
 <section class="reveal"><div class="wrap"><p class="kicker">Projetos</p><h2>Projetos prontos para usar e vender</h2>
@@ -65,7 +72,7 @@ footer{padding:40px 20px;color:#b9a3e8;display:flex;gap:20px;flex-wrap:wrap}
 <article class="card"><img src="assets/midia/capas/negocios/prospeccao-servico.webp"><div><h3>Venda sites pra negócios sem site</h3><p>O projeto encontra o negócio no Google, manda uma prévia pronta pelo WhatsApp e cobra no Pix.</p></div></article>
 <article class="card"><img src="assets/midia/capas/negocios/grupo-de-ofertas.webp"><div><h3>Ganhe comissão com grupos de ofertas</h3><p>O projeto garimpa ofertas, põe seu link e posta nos grupos sozinho.</p></div></article>
 <article class="card"><img src="assets/midia/capas/negocios/atendente-whatsapp.webp"><div><h3>CRM de WhatsApp completo</h3><p>Atendimento com IA, funil de vendas, Pix e agenda num lugar só. Sem pagar mensalidade.</p></div></article>
-</div></section>
+</div><div class="wrap"><div class="passos"><div class="passo"><b>1</b>Pegue um projeto pronto da lista, sem inventar nada e sem programar.</div><div class="passo"><b>2</b>Cole o prompt no Claude ou ChatGPT e ele instala tudo pra você.</div><div class="passo"><b>3</b>Use no seu negócio ou ofereça pra um cliente da sua cidade e cobre pelo serviço.</div></div></div></section>
 
 <section class="wrap reveal"><p class="kicker">Jornadas</p><h2>O que você aprende</h2>
 <p class="lead">Você escolhe um objetivo e avança em etapas curtas, pelo celular ou PC e sem programar.</p>
@@ -96,7 +103,7 @@ footer{padding:40px 20px;color:#b9a3e8;display:flex;gap:20px;flex-wrap:wrap}
 <p class="lead">Aprenda a criar assistentes e agentes de IA que funcionam de verdade.</p>
 <p style="margin-top:24px"><a class="btn" href="index.html">Começar agora</a></p>
 <h2 style="margin-top:80px">De aprendiz a referência em IA e tecnologia</h2>
-<p class="lead">Avance pelas ilhas, suba de nível e receba o Certificado Oficial Comunidade Drive com seu nome.</p></section>
+<p class="lead">Avance pelas ilhas, suba de nível e receba o Certificado Oficial Comunidade Drive com seu nome.</p><div class="niveis"><div class="nivel"><img src="assets/midia/capas/niveis/nivel-1.webp"><div><b>Nível 1</b><p>Avance pelas ilhas e suba de nível</p></div></div><div class="nivel"><img src="assets/midia/capas/niveis/nivel-2.webp"><div><b>Nível 2</b><p>Avance pelas ilhas e suba de nível</p></div></div><div class="nivel"><img src="assets/midia/capas/niveis/nivel-3.webp"><div><b>Nível 3</b><p>Avance pelas ilhas e suba de nível</p></div></div><div class="nivel"><img src="assets/midia/capas/niveis/nivel-4.webp"><div><b>Nível 4</b><p>Avance pelas ilhas e suba de nível</p></div></div><div class="nivel"><img src="assets/midia/capas/niveis/nivel-5.webp"><div><b>Nível 5</b><p>Certificado Oficial Comunidade Drive com seu nome</p></div></div></div></section>
 
 <section class="wrap reveal"><p class="kicker">Planos</p><h2>Comece grátis. Abra tudo no Pro.</h2>
 <div class="plans">
@@ -115,16 +122,21 @@ footer{padding:40px 20px;color:#b9a3e8;display:flex;gap:20px;flex-wrap:wrap}
 <details><summary>Preciso saber programar?</summary><p>Não. Você avança em etapas curtas, pelo celular ou PC e sem programar.</p></details>
 <details><summary>Funciona pelo celular?</summary><p>Funciona. As jornadas foram feitas pra avançar pelo celular ou computador.</p></details>
 <details><summary>Preciso pagar alguma ferramenta de IA?</summary><p>Alguns projetos podem precisar de computador e de ferramentas pagas, outros são grátis e há LLMs grátis. O passo a passo mostra o que cada um pede.</p></details>
+<details><summary>O que acontece depois que eu pago?</summary><p>A Cakto confirma o pagamento e o seu Pro liga sozinho no e-mail que você usou na compra, em poucos minutos. Use o mesmo e-mail da sua conta na Comunidade DRIVE.</p></details>
+<details><summary>Comprei com outro e-mail. E agora?</summary><p>Fale com o suporte no WhatsApp com o e-mail da compra e o da conta. A gente junta os dois.</p></details>
+<details><summary>Como cancelo o mensal ou o anual?</summary><p>Pelo link no e-mail da Cakto ou pelo suporte no WhatsApp. O Pro desliga quando a Cakto confirma o cancelamento, e a cobrança seguinte não acontece.</p></details>
+<details><summary>Você avança mais rápido no Pro?</summary><p>Não. Você avança com etapas concluídas, igual para todo mundo.</p></details>
 </section>
 
 <section class="final reveal"><h2>Garanta seu acesso à Drive AI</h2>
 <p class="lead" style="margin:0 auto 30px">Todas as ilhas, projetos e conteúdos abertos, com 7 dias de garantia.</p>
 <a class="btn" href="https://pay.cakto.com.br/iu75r45_1424472">Garantir meu acesso</a></section>
-<footer><span>Comunidade DRIVE</span><span>Jornadas, etapas e recompensas</span><a href="index.html">Termos</a><a href="index.html">Privacidade</a></footer>
+<a class="sticky" href="#teste">Testar grátis agora</a><footer><span>Comunidade DRIVE</span><span>Jornadas, etapas e recompensas</span><a href="index.html">Termos</a><a href="index.html">Privacidade</a></footer>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const b=e.target,alvo=+b.dataset.n,t0=performance.now();
 const p=t=>{const k=Math.min(1,(t-t0)/1300);b.textContent=Math.round(alvo*k);if(k<1)requestAnimationFrame(p)};requestAnimationFrame(p);io2.unobserve(b)}),{threshold:.5});
 document.querySelectorAll('[data-n]').forEach(b=>io2.observe(b));
+addEventListener('scroll',()=>{const h=document.documentElement;document.querySelector('.sticky').style.transform=h.scrollTop>700?'none':'translateY(120px)';prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
 </script></body></html>
