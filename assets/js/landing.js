@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612160955';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160955';
-import { sb } from './supabase.js?v=202612160955';
-import * as D from './dados.js?v=202612160955';
+import { MARCA } from './marca.js?v=202612161000';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161000';
+import { sb } from './supabase.js?v=202612161000';
+import * as D from './dados.js?v=202612161000';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -142,14 +142,12 @@ const SECOES = {
     $('#lp-negocios').innerHTML = resumo.negocios.map((x) => card({ capa: x.capa, titulo: x.nome, linha: x.linha,
       rodape: 'Ver', destino: `#/negocios/${x.id}` })).join('');
   } },
-  curso: { alvo: '#lp-curso-arte', montar: async () => {
+  curso: { alvo: '#lp-curso-linha', montar: async () => {
     const resumo = await D.resumoLanding();
     const eng = resumo.curso;
     if (!eng) throw new Error('curso não encontrado nos dados');
-    $('#lp-curso-arte').innerHTML = img(eng.capa, v640(eng.capa), eng.titulo);
     $('#lp-curso-linha').textContent = eng.subtitulo;
-    $('#lp-ilhas').innerHTML = eng.ilhas.map((i) => `<li><b>${esc(i.titulo)}</b><span class="fraco">${i.pro ? ' · Pro' : ' · grátis'}</span></li>`).join('');
-  }, aoFalhar: () => { $('#lp-curso-linha').textContent = ''; $('#lp-ilhas').innerHTML = ''; } },
+  }, aoFalhar: () => { $('#lp-curso-linha').textContent = ''; } },
   niveis: { alvo: '#lp-niveis', montar: async () => {
     const resumo = await D.resumoLanding();
     $('#lp-niveis').innerHTML = resumo.niveis.map((x) => `<div class="card degrau"><div class="midia">${img(x.capa, v640(x.capa), `Progresso ${x.n}: ${x.nome}`)}</div>
@@ -169,8 +167,6 @@ const SECOES = {
   }, aoFalhar: () => { if (!$('#lp-casos').textContent.trim()) $('#casos').hidden = true; } },
   planos: { alvo: '#lp-planos', montar: async () => {
     const extras = [
-      { p: 'O que é a Drive AI?', r: 'É a comunidade onde você cria com IA e aprende fazendo: automações, jornadas, projetos prontos e negócios com IA, sem saber programar.' },
-      { p: 'Tenho um negócio pequeno. Serve pra mim?', r: 'Serve. Você aprende a usar IA no atendimento, nas vendas e nas tarefas do dia a dia, sem programar e pelo celular ou computador.' },
       { p: 'Preciso saber programar?', r: 'Não. As jornadas usam o Claude, o ChatGPT ou o Gemini no plano grátis, e a Engenharia de IA começa do básico.' },
       { p: 'Funciona pelo celular?', r: 'Sim. Você cria e avança pelo celular ou pelo PC. Alguns projetos mais avançados pedem computador.' },
       { p: 'Preciso pagar alguma ferramenta de IA?', r: 'Para começar, não: dá para usar as versões grátis. Algumas ferramentas são pagas, outras têm forma gratuita de usar, e algumas coisas pedem o Claude ou o ChatGPT instalados no computador.' },
@@ -483,7 +479,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612160955');
+          const MO = await import('./motion.js?v=202612161000');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
