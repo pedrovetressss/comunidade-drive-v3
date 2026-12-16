@@ -407,3 +407,6 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-selo-inline{font-size:.62rem;padding:3px 9px;vertical-align:middle;margin-left:8px;white-space:nowrap}
 .lp-planos .plano h3{font-size:1.6rem}
 .lp-season-premios li{display:flex!important;flex-wrap:wrap}
+
+.lp-season-premios li{display:grid!important;grid-template-columns:22px minmax(0,1fr);align-items:start}
+.lp-season-premios li span{grid-column:2}
