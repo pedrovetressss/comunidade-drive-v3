@@ -403,3 +403,7 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 
 .lp-season-metodo-link{display:grid;text-decoration:none;color:inherit}
 .lp-season-comecar{margin:0 20px 20px;justify-content:center}
+
+.lp-selo-inline{font-size:.62rem;padding:3px 9px;vertical-align:middle;margin-left:8px;white-space:nowrap}
+.lp-planos .plano h3{font-size:1.6rem}
+.lp-season-premios li{display:flex!important;flex-wrap:wrap}
