@@ -1,11 +1,11 @@
 // Planos (ARQUITETURA 3.12): Free e Pro, as 3 opções da Cakto, comparativo, garantia e perguntas.
 // O checkout é a Cakto; o WhatsApp é só suporte. #/bem-vindo-pro é o redirecionamento da Cakto.
-import { MARCA } from '../marca.js?v=202612161750';
-import { esc, enderecoSeguro, ic, img, toast } from '../ui.js?v=202612161750';
-import * as C from '../conta.js?v=202612161750';
-import * as D from '../dados.js?v=202612161750';
-import { render, marcarTopoSujo } from '../app.js?v=202612161750';
-import { evento, enviar } from '../uso.js?v=202612161750';
+import { MARCA } from '../marca.js?v=202612161755';
+import { esc, enderecoSeguro, ic, img, toast } from '../ui.js?v=202612161755';
+import * as C from '../conta.js?v=202612161755';
+import * as D from '../dados.js?v=202612161755';
+import { render, marcarTopoSujo } from '../app.js?v=202612161755';
+import { evento, enviar } from '../uso.js?v=202612161755';
 
 // Pacote com todos os prompts (Pro): montado no navegador, a partir dos mesmos dados das telas
 export async function baixarPacote() {
