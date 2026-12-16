@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612160614';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160614';
-import { sb } from './supabase.js?v=202612160614';
-import * as D from './dados.js?v=202612160614';
+import { MARCA } from './marca.js?v=202612160619';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160619';
+import { sb } from './supabase.js?v=202612160619';
+import * as D from './dados.js?v=202612160619';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -107,7 +107,7 @@ const SECOES = {
         <a class="lp-season-metodo-link" href="app/#/cadastro"${dest('#/temporada/metodo')}>
         <span class="lp-season-metodo-arte">${img('assets/midia/temporada/metodo.webp', 'assets/midia/temporada/metodo-640.webp', '')}<span class="lp-selo-avancado">Método do mês · aberto no Pro</span></span>
         <span class="lp-season-metodo-txt"><b>${esc(season.metodo.titulo)}</b>
-        <span>Método e materiais prontos pra aplicar e cobrar de empresa, sem procurar nem pagar curso avulso.</span></span></a>
+        <span>Pronto pra aplicar e cobrar de empresa.</span></span></a>
         <a class="btn acao lp-pilula grande lp-season-comecar" href="app/#/cadastro"${dest(`#/jornada/${j.id}/1`)}>Começar</a></div>
     </article>`;
   } },
@@ -150,9 +150,8 @@ const SECOES = {
     if (!eng) throw new Error('curso não encontrado nos dados');
     $('#lp-curso-arte').innerHTML = img(eng.capa, v640(eng.capa), eng.titulo);
     $('#lp-curso-linha').textContent = eng.subtitulo;
-    $('#lp-curso-intro').textContent = eng.linha;
     $('#lp-ilhas').innerHTML = eng.ilhas.map((i) => `<li><b>${esc(i.titulo)}</b><span class="fraco">${i.pro ? ' · Pro' : ' · grátis'}</span></li>`).join('');
-  }, aoFalhar: () => { $('#lp-curso-linha').textContent = ''; $('#lp-curso-intro').textContent = ''; $('#lp-ilhas').innerHTML = ''; } },
+  }, aoFalhar: () => { $('#lp-curso-linha').textContent = ''; $('#lp-ilhas').innerHTML = ''; } },
   niveis: { alvo: '#lp-niveis', montar: async () => {
     const resumo = await D.resumoLanding();
     $('#lp-niveis').innerHTML = resumo.niveis.map((x) => `<div class="card degrau"><div class="midia">${img(x.capa, v640(x.capa), `Progresso ${x.n}: ${x.nome}`)}</div>
@@ -486,7 +485,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612160614');
+          const MO = await import('./motion.js?v=202612160619');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
