@@ -556,3 +556,39 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp-planos .plano, .lp-planos .plano-gratis { padding: 24px; }
   .lp-planos .opcao { padding: 24px; }
 }
+
+/* Card Pro na mesma superfície do Grátis (pedido do Pedro): vidro
+   translúcido nos dois, o destaque fica só no mensal lima. */
+.lp-planos .plano { background: #ffffff06; border: 1px solid #ffffff2c; border-radius: 34px; }
+
+/* Recompensas e Método do mês na linguagem da Jornada da Season:
+   mesma superfície aurora da ilha, cantos grandes e selo lima. */
+.lp-season-premios-bloco, .lp-season-metodo {
+  background: radial-gradient(520px 300px at 92% 0, rgba(200,243,29,.13), transparent 62%),
+    radial-gradient(520px 340px at 0 100%, rgba(124,58,237,.28), transparent 62%),
+    linear-gradient(165deg, #1d0450, #0d0226);
+  border: 1px solid rgba(255,255,255,.14); border-radius: 34px; }
+.lp-season-premios-bloco { padding: 28px; }
+.lp-season-premios-bloco h4 { display: inline-flex; padding: 6px 14px; margin-bottom: 20px;
+  border: 1px solid rgba(200,243,29,.45); border-radius: 999px;
+  background: rgba(200,243,29,.10); color: #c8f31d; font-size: .78rem; font-weight: 800;
+  letter-spacing: .14em; text-transform: uppercase; }
+.lp-season-premios .ic { color: #c8f31d; }
+.lp-season-metodo-txt { padding: 24px; gap: 10px; }
+.lp-season-comecar { margin: 0 24px 24px; }
+
+/* Hero: linha "grátis e sem cartão" menor e sem destaque (pedido do Pedro) */
+.lp-heroi .fraco { font-size: .875rem; color: rgba(241,233,255,.72); }
+.lp-heroi .fraco a { color: inherit; font-weight: 600; text-decoration: underline;
+  text-underline-offset: 3px; }
+
+/* Títulos e subtítulos mobile nas medidas da Zero Code Lab (estudo de
+   2026-12-11): h2 32px/1.04/-.03em, lead 18px/1.5, h1 10.5vw até 42px. */
+@media (max-width: 700px) {
+  .lp-secao h2 { font-size: 32px; line-height: 1.04; letter-spacing: -.03em;
+    text-wrap: balance; }
+  .lp-linha { font-size: 18px; line-height: 1.5; }
+  .lp-heroi h1 { font-size: min(10.5vw, 42px); line-height: .98; letter-spacing: -.035em; }
+  .lp-sub { font-size: 18px; line-height: 1.5; }
+  .lp-season-premios-bloco { padding: 24px; }
+}
