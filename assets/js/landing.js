@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612161413';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161413';
-import { sb } from './supabase.js?v=202612161413';
-import * as D from './dados.js?v=202612161413';
+import { MARCA } from './marca.js?v=202612161445';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161445';
+import { sb } from './supabase.js?v=202612161445';
+import * as D from './dados.js?v=202612161445';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -182,10 +182,7 @@ const SECOES = {
     PLANOS = pla;
     // Pedido do Pedro: só "Ou libere tudo no Pro", sem o preço (o link para #planos continua no index.html)
     const o = pla.pro.opcoes;
-    $('#lp-planos').innerHTML = `<div class="card plano plano-gratis"><h3>${esc(pla.free.nome)}</h3><p class="preco">${esc(pla.free.preco)}<small>${esc(pla.free.periodo)}</small></p>
-        <ul>${pla.free.itens.map((x) => `<li>${ic('check', 'p')}<span>${esc(x)}</span></li>`).join('')}</ul>
-        <a class="btn acao largo" href="app/#/cadastro">${esc(pla.free.botao)}</a></div>
-      <div class="card plano"><h3>${esc(pla.pro.nome)}</h3><p class="mudo">${esc(pla.pro.resumo)}</p>
+    $('#lp-planos').innerHTML = `<div class="card plano"><h3>${esc(pla.pro.nome)}</h3><p class="mudo">${esc(pla.pro.resumo)}</p>
         <ul>${pla.pro.itens.map((x) => `<li>${ic('check', 'p')}<span>${x.texto ? `<b>${esc(x.titulo)}.</b> ${esc(x.texto)}` : esc(x.titulo)}</span></li>`).join('')}</ul>
         <div class="opcoes">${o.map((x) => `<div class="opcao opcao-${esc(x.id)} ${x.destaque ? 'destaque' : ''}"><b>${esc(x.nome)}</b>${x.selo ? `<span class="selo-economia">${esc(x.selo)}</span>` : ''}
           <p class="preco">${esc(x.preco)}<small>${esc(x.periodo.replace('por mês', '/mês').replace('por ano', '/ano'))}</small></p><p class="nota">${esc(x.nota.replace(/^R\$ [\d.,]+ (por mês|por ano), /, '').replace(/^./, (c) => c.toUpperCase()))}</p>
@@ -482,7 +479,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612161413');
+          const MO = await import('./motion.js?v=202612161445');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }

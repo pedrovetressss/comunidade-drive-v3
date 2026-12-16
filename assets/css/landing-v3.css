@@ -1111,3 +1111,18 @@ body.lp #curso .acoes { margin-top: 24px; }
   body.lp #objetivos .lp-jornada-txt b { font-size: .95rem; }
   body.lp #curso .lp-duas { gap: 24px; }
 }
+
+/* Como é por dentro: iPhone com telas reais do uso mobile */
+body.lp .lp-iphone{position:relative;width:min(300px,80vw);margin:32px auto 0;background:linear-gradient(145deg,#4a4a4f,#17171a 40%,#3a3a40);border-radius:56px;padding:11px;box-shadow:0 50px 90px -35px rgba(0,0,0,.9),inset 0 0 0 2px #000,inset 0 1px 1px rgba(255,255,255,.35)}
+body.lp .lp-iphone::before,body.lp .lp-iphone::after{content:"";position:absolute;left:-3px;width:3px;border-radius:3px;background:#2c2c30}
+body.lp .lp-iphone::before{top:150px;height:56px;box-shadow:0 72px 0 #2c2c30}
+body.lp .lp-iphone::after{left:auto;right:-3px;top:170px;height:88px}
+body.lp .lp-iphone-tela{border-radius:46px;overflow:hidden;aspect-ratio:390/800;position:relative;background:#05010d}
+body.lp .lp-iphone-tela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;animation:lp-quadros 20s ease-in-out infinite}
+body.lp .lp-iphone-tela img:nth-of-type(2){animation-delay:5s}
+body.lp .lp-iphone-tela img:nth-of-type(3){animation-delay:10s}
+body.lp .lp-iphone-tela img:nth-of-type(4){animation-delay:15s}
+body.lp .lp-iphone-ilha{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:92px;height:27px;background:#000;border-radius:999px;z-index:2}
+body.lp .lp-iphone-home{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:999px;background:rgba(255,255,255,.5);z-index:2}
+@keyframes lp-quadros{0%{opacity:0}4%,23%{opacity:1}27%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){body.lp .lp-iphone-tela img{animation:none}body.lp .lp-iphone-tela img:first-of-type{opacity:1}}
