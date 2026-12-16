@@ -498,3 +498,61 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp-planos .opcao { padding: 26px 22px; }
   .lp-planos .opcao .preco { font-size: 2.8rem; }
 }
+
+/* Ritmo de espaçamento da página (pedido do Pedro): um padrão só.
+   Seção 96/72, título->subtítulo 12, subtítulo->conteúdo 36/32,
+   grades com gap 16, cards internos com padding 20/16.
+   Hero, copy e cores intocados. */
+.lp-secao { padding-top: 96px; }
+.lp-secao h2 { margin-bottom: 12px; line-height: 1.15; }
+.lp-linha { line-height: 1.6; margin-bottom: 36px; }
+.lp-video-secao .lp-video { margin-top: 28px; }
+.lp-dentro, .lp-jornadas-lista, .lp-escolhas { gap: 16px; }
+.lp-jornadas-lista, .lp-passos { margin-top: 0; }
+.lp-escolhas { margin-top: 36px; }
+.lp-jornada-linha, .lp-escolha { padding: 20px; }
+.lp-outros-objetivos { margin: 44px 0 16px; }
+.lp-duas { gap: 48px; }
+.lp-ilhas { gap: 8px; margin-top: 18px; }
+#curso .acoes { margin-top: 28px; }
+.lp-niveis-bloco { margin-top: 96px; }
+#lp-niveis { gap: 14px; }
+#lp-niveis .degrau { padding: 16px; gap: 10px; }
+.lp-season-metodo { margin-top: 24px; }
+.lp-season-metodo-txt { padding: 24px; gap: 10px; }
+.lp-final { margin-top: 96px; }
+.lp-rodape { padding: 36px 0 48px; }
+
+/* Planos: card de fora com mais respiro que os de dentro, leitura em blocos */
+.lp-planos { gap: 24px; }
+.lp-planos .plano { padding: 32px; gap: 0; }
+.lp-planos .plano h3 { margin-bottom: 14px; }
+.lp-planos .plano .mudo { line-height: 1.6; margin-bottom: 24px; }
+.lp-planos .plano ul { gap: 14px; margin: 0 0 28px; }
+.lp-planos .plano li { line-height: 1.5; }
+.lp-planos .plano-gratis ul { gap: 0; margin: 28px 0; }
+.lp-planos .plano-gratis .preco { margin: 16px 0 0; }
+.lp-planos .plano-gratis li { padding: 8px 0; }
+.lp-planos .opcoes { gap: 16px; }
+.lp-planos .opcao { padding: 26px; gap: 0; }
+.lp-planos .opcao > b { font-size: 1.0625rem; }
+.lp-planos .opcao .selo-economia { margin-top: 6px; }
+.lp-planos .opcao .preco { margin: 16px 0 0; line-height: 1; }
+.lp-planos .opcao .preco small { margin-top: 8px; }
+.lp-planos .opcao .nota { margin-top: 18px; line-height: 1.55; }
+.lp-planos .opcao .btn { margin-top: 24px; }
+.lp-planos .plano .fraco { margin-top: 20px; line-height: 1.6; }
+.lp-planos .plano .fraco + p { margin-top: 14px; line-height: 1.6; }
+
+@media (max-width: 700px) {
+  .lp-in { padding: 0 20px; }
+  .lp-secao { padding-top: 72px; }
+  .lp-heroi + .lp-secao { padding-top: 24px; }
+  .lp-linha { margin-bottom: 32px; }
+  .lp-jornada-linha, .lp-escolha { padding: 16px; }
+  .lp-niveis-bloco { margin-top: 72px; }
+  .lp-final { margin-top: 72px; padding: 96px 0; }
+  .lp-planos { gap: 20px; }
+  .lp-planos .plano, .lp-planos .plano-gratis { padding: 24px; }
+  .lp-planos .opcao { padding: 24px; }
+}
