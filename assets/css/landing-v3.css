@@ -1172,3 +1172,14 @@ body.lp .lp-transicao{margin:40px auto 0;padding:0 20px}
 body.lp .lp-iphone{margin-top:24px}
 body.lp .lp-final{margin-top:64px;padding:64px 0}
 }
+@media(min-width:761px){
+body.lp .lp-secao{padding-top:96px}
+body.lp .lp-secao h2{margin:0}
+body.lp .lp-linha{margin:16px 0 0}
+body.lp .lp-dentro,body.lp #lp-projetos,body.lp #lp-objetivos,body.lp .lp-jornadas,body.lp .lp-planos{margin-top:32px}
+body.lp .lp-unidade{margin:24px auto 0}
+body.lp .lp-unidade .lp-secao{padding:32px 0}
+body.lp .lp-transicao{margin:64px auto 0}
+body.lp .lp-iphone{margin-top:32px}
+body.lp .lp-final{margin-top:96px;padding:96px 0}
+}
