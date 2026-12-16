@@ -1135,4 +1135,3 @@ body.lp .plano ul li{display:block;padding:20px 0;border-top:1px solid var(--bor
 body.lp .plano ul li svg{display:none}
 body.lp .plano ul li b{display:block;font-family:var(--drive-font-display);font-size:1.75rem;font-weight:800;line-height:1.15;color:#c8f31d;margin-bottom:6px}
 body.lp .plano ul li span{color:var(--texto-2);font-size:1rem;line-height:1.5}
-body.lp .lp-whatsapp{position:fixed;right:16px;bottom:16px;z-index:60;width:52px;height:52px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 28px -8px rgba(0,0,0,.7)}
