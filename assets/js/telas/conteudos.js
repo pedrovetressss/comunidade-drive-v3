@@ -1,13 +1,13 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, enderecoSeguro, ic, img, video, v640 } from '../ui.js?v=202612161630';
-import * as C from '../conta.js?v=202612161630';
-import * as D from '../dados.js?v=202612161630';
-import * as F from './forbia.js?v=202612161630';
-import { cssDaTela } from '../ui.js?v=202612161630';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612161630';
-import { abasNegocios } from './abas-negocios.js?v=202612161630';
-import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612161630';
-import { textoBiblioteca } from '../busca.js?v=202612161630';
+import { esc, enderecoSeguro, ic, img, video, v640 } from '../ui.js?v=202612161634';
+import * as C from '../conta.js?v=202612161634';
+import * as D from '../dados.js?v=202612161634';
+import * as F from './forbia.js?v=202612161634';
+import { cssDaTela } from '../ui.js?v=202612161634';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612161634';
+import { abasNegocios } from './abas-negocios.js?v=202612161634';
+import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612161634';
+import { textoBiblioteca } from '../busca.js?v=202612161634';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
