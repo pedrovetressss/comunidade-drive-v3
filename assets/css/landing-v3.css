@@ -1051,3 +1051,15 @@ body.lp #lp-objetivos + .lp-parada-meta { margin-top: var(--esp-grupo); }
      o resto da secao segue na margem esquerda. */
   body.lp .lp-harness .acoes { justify-content: center; }
 }
+
+/* Pedro, 16/12: sem os 3 pontinhos entre paradas; o respiro de subsecao
+   separa as paradas. De aprendiz a referencia volta ao desenho de quando
+   o card interno ficou escuro (PR #115), so com essa cor. */
+body.lp .lp-parada + .lp-parada { margin-top: var(--esp-subsecao); }
+body.lp .lp-mapa .lp-niveis-bloco { margin-top: 72px; }
+body.lp .lp-niveis-bloco h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); margin-bottom: 10px; }
+body.lp .lp-niveis-bloco .lp-linha { font-size: 1.0625rem; margin-bottom: 28px; }
+body.lp #lp-niveis { gap: 12px; }
+body.lp #lp-niveis .degrau { padding: 12px; gap: 8px; }
+body.lp #lp-niveis .degrau b { font-size: 16px; line-height: 1.3; }
+body.lp #lp-niveis .degrau small { font-size: 14px; line-height: 1.45; }
