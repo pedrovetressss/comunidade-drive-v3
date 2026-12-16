@@ -649,3 +649,17 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   .lp-season-painel { margin-top: 40px; padding: 20px; }
   .lp-season-painel .lp-season-metodo-arte img { height: 148px; }
 }
+
+/* Fluxo Zero Code (pedido do Pedro): um caminho só. Destino compacto
+   no fim da seção, sem seção própria para Harness e níveis. */
+.lp-destino { margin-top: 56px; padding: 28px; border-radius: 34px;
+  border: 1px solid rgba(255,255,255,.14); background: #ffffff06; }
+.lp-destino h3 { font-size: 24px; line-height: 1.2; letter-spacing: -.02em; margin: 16px 0 8px; }
+.lp-destino h3 em { color: #c8f31d; font-style: normal; }
+.lp-destino-linha { color: var(--texto-2); font-size: 16px; line-height: 1.55; }
+.lp-destino .escada { margin-top: 24px; }
+.lp-destino-meta { margin-top: 20px; color: var(--texto-2); font-size: 15px; line-height: 1.55; }
+.lp-destino .acoes { margin-top: 24px; }
+@media (max-width: 700px) {
+  .lp-destino { margin-top: 44px; padding: 24px 20px; }
+}
