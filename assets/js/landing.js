@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612160619';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160619';
-import { sb } from './supabase.js?v=202612160619';
-import * as D from './dados.js?v=202612160619';
+import { MARCA } from './marca.js?v=202612160801';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160801';
+import { sb } from './supabase.js?v=202612160801';
+import * as D from './dados.js?v=202612160801';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -96,7 +96,7 @@ const SECOES = {
       <div class="lp-caminho">${traco}
       <ol class="lp-season-trilha">${amostra.map((i, k) => `<li class="${k % 2 ? 'baixa' : 'alta'}"><a class="lp-ilha${k === 0 ? ' acesa' : ''}${i.pro ? ' pro' : ''}" href="app/#/cadastro"${dest(`#/jornada/${i.jornada_id}/${i.inicio}`)}>
         <span class="lp-ilha-arte">${img(i.capa, v640(i.capa), '')}</span>
-        <span class="lp-ilha-txt"><small>Ilha ${i.n} de ${i.total}</small><b>${esc(i.jornada_titulo)}</b></span></a></li>`).join('')}</ol></div>
+        <span class="lp-ilha-txt"><small>Ilha ${i.n} de ${i.total}</small><b>${esc(i.jornada_titulo === 'Vire engenheiro de IA' ? 'Aprenda Harness Engineering' : i.jornada_titulo)}</b></span></a></li>`).join('')}</ol></div>
       <div class="lp-season-premios-bloco"><h4>Recompensas</h4>
       <ul class="lp-season-premios">
         <li>${ic('zap','p')}<b>3 dias de Pro grátis</b><span>ao terminar a primeira ilha</span></li>
@@ -485,7 +485,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612160619');
+          const MO = await import('./motion.js?v=202612160801');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
