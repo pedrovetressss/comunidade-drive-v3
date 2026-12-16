@@ -381,3 +381,5 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 
 .lp-numeros{margin:28px 0 0;text-align:center;color:var(--fraco);font-weight:700;letter-spacing:.02em}
 .lp-niveis-bloco{margin-top:72px}
+
+.lp-selo-avancado{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid color-mix(in srgb,#c8f31d 45%,transparent);border-radius:999px;background:color-mix(in srgb,#c8f31d 10%,transparent);color:#c8f31d;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
