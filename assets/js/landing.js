@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612160608';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160608';
-import { sb } from './supabase.js?v=202612160608';
-import * as D from './dados.js?v=202612160608';
+import { MARCA } from './marca.js?v=202612160612';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160612';
+import { sb } from './supabase.js?v=202612160612';
+import * as D from './dados.js?v=202612160612';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -98,15 +98,16 @@ const SECOES = {
         <span class="lp-ilha-arte">${img(i.capa, v640(i.capa), '')}</span>
         <span class="lp-ilha-txt"><small>Ilha ${i.n} de ${i.total}</small><b>${esc(i.jornada_titulo)}</b></span></a></li>`).join('')}</ol></div>
       <div class="lp-season-premios-bloco"><h4>Recompensas</h4>
-      <ol class="lp-season-premios">${season.premios.map((x) => `<li>
-        <span class="lp-premio-marco">${ic(iconePremio[x.id] || 'gift', 'p')}${esc(marco[x.id] ? marco[x.id](x) : '')}</span>
-        <b>${esc(x.titulo)}</b><small>${esc(x.texto)}</small></li>`).join('')}</ol></div>
-      <div class="lp-season-pe">
-        <a class="lp-season-metodo" href="app/#/cadastro"${dest('#/temporada/metodo')}>
-          ${img('assets/midia/temporada/metodo.webp', 'assets/midia/temporada/metodo-640.webp', '')}
-          <span><small>${ic('lock-open', 'p')}Método da Season, aberto no Pro</small><b>${esc(season.metodo.titulo)}</b><span>Você já entra com o método e os materiais prontos pra testar, aprender e criar, sem procurar nem pagar curso avulso.</span></span>${ic('arrow-right', 'p')}</a>
-        <a class="btn acao lp-pilula grande" href="app/#/cadastro"${dest(`#/jornada/${j.id}/1`)}>Começar</a>
-      </div>
+      <ul class="lp-season-premios">
+        <li>${ic('zap','p')}<b>3 dias de Pro grátis</b><span>ao terminar a primeira ilha</span></li>
+        <li>${ic('gift','p')}<b>1 conteúdo Pro pra ficar pra sempre</b><span>ao completar 5 etapas</span></li>
+        <li>${ic('sparkles','p')}<b>+1 criação com IA por dia</b><span>ao completar 2 etapas</span></li>
+      </ul></div>
+      <a class="lp-season-metodo" href="app/#/cadastro"${dest('#/temporada/metodo')}>
+        <span class="lp-season-metodo-arte">${img('assets/midia/temporada/metodo.webp', 'assets/midia/temporada/metodo-640.webp', '')}<span class="lp-selo-avancado">Método do mês · aberto no Pro</span></span>
+        <span class="lp-season-metodo-txt"><b>${esc(season.metodo.titulo)}</b>
+        <span>Método e materiais prontos pra aplicar e cobrar de empresa, sem procurar nem pagar curso avulso.</span>
+        <span class="btn acao lp-pilula grande">Começar</span></span></a>
     </article>`;
   } },
   projetos: { alvo: '#lp-projetos', montar: async () => {
@@ -484,7 +485,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612160608');
+          const MO = await import('./motion.js?v=202612160612');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
