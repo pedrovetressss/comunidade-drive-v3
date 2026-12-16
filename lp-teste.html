@@ -164,9 +164,9 @@
 <script type="module" src="assets/js/landing.js?v=202612160801"></script>
 <style>
 body.lp{background:radial-gradient(900px 600px at 85% -5%,rgba(124,58,237,.35),transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(200,243,29,.07),transparent 60%),#1b0039}
-.lp-caminho-lateral{position:fixed;left:14px;top:0;height:100vh;width:4px;z-index:5;pointer-events:none}
-.lp-caminho-lateral i{display:block;width:4px;height:100%;background-image:radial-gradient(circle,rgba(200,243,29,.35) 2px,transparent 2.5px);background-size:4px 18px}
-.lp-caminho-lateral b{position:absolute;left:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:#c8f31d;box-shadow:0 0 18px #c8f31d}
+
+
+
 .lp-secao h2{letter-spacing:-.02em}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.on{opacity:1;transform:none}
@@ -175,12 +175,11 @@ body.lp{background:radial-gradient(900px 600px at 85% -5%,rgba(124,58,237,.35),t
 .lp-escolha{transition:transform .35s ease,border-color .35s ease}
 .lp-escolha:hover{transform:translateY(-4px)}
 .lp-numeros b{color:#c8f31d;font-size:1.25em}
-@media(max-width:700px){.lp-caminho-lateral{left:6px}.lp-escolhas{grid-template-columns:1fr}.lp-escolha:first-child{grid-row:auto}}
+@media(max-width:700px){.lp-escolhas{grid-template-columns:1fr}.lp-escolha:first-child{grid-row:auto}}
 </style>
-<div class="lp-caminho-lateral" aria-hidden="true"><i></i><b id="lp-ponto"></b></div>
+
 <script>
-const ponto=document.getElementById('lp-ponto');
-addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);ponto.style.top=(p*100)+'%'},{passive:true});
+
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.lp-secao,.lp-final').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 const num=document.querySelector('.lp-numeros');
@@ -188,6 +187,26 @@ if(num){num.innerHTML=num.textContent.replace(/(\d+)/g,'<b data-n="$1">0</b>');
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io2.disconnect();
 num.querySelectorAll('b').forEach(b=>{const alvo=+b.dataset.n;const t0=performance.now();
 const passo=t=>{const p=Math.min(1,(t-t0)/1200);b.textContent=Math.round(alvo*p);if(p<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)})}),{threshold:.5});io2.observe(num)}
+</script>
+<style>
+.lp-secao h2{font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.02}
+.lp-marquee{overflow:hidden;border-block:1px solid rgba(200,243,29,.25);padding:14px 0;margin:8px 0}
+.lp-marquee div{display:flex;gap:48px;white-space:nowrap;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#c8f31d;animation:lp-mq 22s linear infinite}
+@keyframes lp-mq{to{transform:translateX(-50%)}}
+.lp-ilha-flutua{display:block;width:190px;margin:-30px auto;filter:drop-shadow(0 24px 40px rgba(0,0,0,.5));animation:lp-flutua 5s ease-in-out infinite;position:relative;z-index:2}
+@keyframes lp-flutua{50%{transform:translateY(-14px) rotate(-1deg)}}
+.lp-numeros{font-size:1.15rem}
+.lp-escolha-midia img{height:190px;width:100%;object-fit:cover}
+.btn.acao{box-shadow:0 0 0 rgba(200,243,29,0);transition:box-shadow .3s}
+.btn.acao:hover{box-shadow:0 0 34px rgba(200,243,29,.55)}
+</style>
+<script>
+const mq=document.createElement('div');mq.className='lp-marquee';
+mq.innerHTML='<div>'+('Agentes de IA ✦ Sites que vendem ✦ CRM de WhatsApp ✦ Vídeos animados ✦ Método novo todo mês ✦ '.repeat(4))+'</div>';
+document.querySelector('#dentro')?.before(mq);
+const ilha=document.createElement('img');ilha.className='lp-ilha-flutua';ilha.alt='';
+ilha.src='assets/midia/capas/engenharia/ilha-6.webp';
+document.querySelector('#jornadas')?.before(ilha);
 </script>
 </body>
 </html>
