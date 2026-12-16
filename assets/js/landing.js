@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612160316';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160316';
-import { sb } from './supabase.js?v=202612160316';
-import * as D from './dados.js?v=202612160316';
+import { MARCA } from './marca.js?v=202612160359';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160359';
+import { sb } from './supabase.js?v=202612160359';
+import * as D from './dados.js?v=202612160359';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -64,10 +64,21 @@ const SECOES = {
     const season = (resumo.seasons || []).filter((x) => x.inicio <= hoje && hoje <= x.fim)
       .sort((a, b) => b.inicio.localeCompare(a.inicio))[0];
     const outras = resumo.jornadas.filter((x) => !season || x.id !== season.jornada.id);
-    const lista = `<ul class="lp-jornadas-lista">${outras.map((x) => `<li><a class="lp-jornada-linha" href="app/#/cadastro"${dest(`#/jornada/${x.id}/1`)}>
+    // Título pelo resultado, não pelo nome interno: quem lê de fora entende
+    // em 2 segundos o que sai dali. Só apresentação da LP.
+    const claros = {
+      openbot: ['Agentes de IA trabalhando por você', 'Tarefas do dia a dia rodando sozinhas, com sua aprovação.'],
+      'venda-sites-locais': ['Venda sites na sua cidade', 'Ache negócio sem site, mande a prévia e receba no Pix.'],
+      'atendimento-whatsapp': ['Atendimento automático no WhatsApp', 'Responde, cobra no Pix e marca reunião por você.'],
+      'anuncios-com-ia': ['Anúncios que vendem, com IA', 'Crie o anúncio e entenda o que está funcionando.'],
+      'crie-seu-app': ['Seu app publicado nas lojas', 'Do zero ao Google Play e à App Store, sem programar.'],
+      'crie-seu-jogo': ['Seu jogo pronto pra compartilhar', 'Crie, teste e mande o link pra qualquer pessoa jogar.'],
+      'claude-do-zero': ['Claude do zero ao avançado', 'Da primeira tarefa até ele criar projetos por você.'],
+    };
+    const lista = `<h3 class="lp-outros-objetivos">Outros objetivos</h3><ul class="lp-jornadas-lista">${outras.map((x) => `<li><a class="lp-jornada-linha" href="app/#/cadastro"${dest(`#/jornada/${x.id}/1`)}>
       ${img(x.capa, v640(x.capa), '')}
-      <span class="lp-jornada-txt"><b>${esc(x.titulo)}</b></span>
-      <span class="lp-jornada-meta">${x.missoes} etapas</span>${ic('arrow-right', 'p')}</a></li>`).join('')}</ul>`;
+      <span class="lp-jornada-txt"><b>${esc((claros[x.id] || [x.titulo])[0])}</b><small>${esc((claros[x.id] || ['', ''])[1])}</small></span>
+      ${ic('arrow-right', 'p')}</a></li>`).join('')}</ul>`;
     if (!season) { $('#lp-jornadas').innerHTML = lista; return; }
     const j = season.jornada;
     const marco = { ia: (x) => `${x.meta} etapas`, pro: () => 'fase 1', bau: (x) => `${x.meta} etapas` };
@@ -77,18 +88,14 @@ const SECOES = {
     // Nomes aprovados pelo Pedro: uma palavra forte por ilha, ligada à
     // jornada real e à recompensa, sem clima gamer e sem etiqueta de Pro
     // tentando vender na seção. Só apresentação da LP; dado do app igual.
-    const nomesIlhas = ['Começar', 'Evoluir', 'Desenvolver habilidades'];
+    const amostra = resumo.ilhas_amostra || [];
     const traco = `<svg class="lp-traco larga" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M90 92 C 300 210, 410 26, 500 116 S 720 214, 910 92"/></svg>
       <svg class="lp-traco estreita" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true"><path d="M96 84 C 250 170, 110 300, 252 392 S 130 540, 96 596"/></svg>`;
     $('#lp-jornadas').innerHTML = `<article class="lp-season">
-      <header class="lp-season-cab">
-        <p class="lp-season-selos"><span class="lp-season-selo">${ic('trophy', 'p')}Season AI</span></p>
-        <p class="lp-season-linha">Todo mês, o hype global de IA vira prática dentro da comunidade: já foram os personagens no Higgsfield e os agentes pessoais, e agora são os motions e a edição com IA.</p>
-      </header>
       <div class="lp-caminho">${traco}
-      <ol class="lp-season-trilha">${j.ilhas.map((i, k) => `<li class="${k % 2 ? 'baixa' : 'alta'}"><a class="lp-ilha${k === 0 ? ' acesa' : ''}${i.pro ? ' pro' : ''}" href="app/#/cadastro"${dest(`#/jornada/${j.id}/${i.inicio}`)}>
+      <ol class="lp-season-trilha">${amostra.map((i, k) => `<li class="${k % 2 ? 'baixa' : 'alta'}"><a class="lp-ilha${k === 0 ? ' acesa' : ''}${i.pro ? ' pro' : ''}" href="app/#/cadastro"${dest(`#/jornada/${i.jornada_id}/${i.inicio}`)}>
         <span class="lp-ilha-arte">${img(i.capa, v640(i.capa), '')}</span>
-        <span class="lp-ilha-txt"><small>Fase ${k + 1}</small><b>${esc(nomesIlhas[k] || i.titulo)}</b></span></a></li>`).join('')}</ol></div>
+        <span class="lp-ilha-txt"><small>Ilha ${i.n} de ${i.total}</small><b>${esc(i.titulo)}</b><small>${esc(i.jornada_titulo)}</small></span></a></li>`).join('')}</ol></div>
       <div class="lp-season-premios-bloco"><h4>Recompensas</h4>
       <ol class="lp-season-premios">${season.premios.map((x) => `<li>
         <span class="lp-premio-marco">${ic(iconePremio[x.id] || 'gift', 'p')}${esc(marco[x.id] ? marco[x.id](x) : '')}</span>
@@ -96,7 +103,7 @@ const SECOES = {
       <div class="lp-season-pe">
         <a class="lp-season-metodo" href="app/#/cadastro"${dest('#/temporada/metodo')}>
           ${img('assets/midia/temporada/metodo.webp', 'assets/midia/temporada/metodo-640.webp', '')}
-          <span><small>${ic('lock-open', 'p')}Recompensa final</small><b>${esc(season.metodo.titulo)}</b><span>${esc(season.metodo.linha)}</span></span>${ic('arrow-right', 'p')}</a>
+          <span><small>${ic('lock-open', 'p')}Método da Season, aberto no Pro</small><b>${esc(season.metodo.titulo)}</b><span>Você já entra com o método e os materiais prontos pra testar, aprender e criar, sem procurar nem pagar curso avulso.</span></span>${ic('arrow-right', 'p')}</a>
         <a class="btn acao lp-pilula grande" href="app/#/cadastro"${dest(`#/jornada/${j.id}/1`)}>Começar</a>
       </div>
     </article>${lista}`;
@@ -467,7 +474,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612160316');
+          const MO = await import('./motion.js?v=202612160359');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
