@@ -1142,3 +1142,6 @@ body.lp .lp-unidade-num{font-family:var(--drive-font-display);font-size:2.25rem;
 body.lp .lp-unidade-rotulo{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem;margin:0;opacity:.75}
 body.lp .lp-unidade .lp-secao{padding-top:32px;padding-bottom:32px}
 @media(max-width:760px){body.lp .lp-unidade{margin:16px 16px 0}}
+body.lp .lp-unidade-titulo{font-size:1.375rem;margin:2px 0 0;line-height:1.2;color:inherit}
+body.lp .lp-transicao{max-width:1120px;margin:48px auto 0;padding:0 24px;color:var(--texto-2,#b8b3c7);font-size:1.125rem}
+body.lp .lp-subtitulo-bloco{font-size:1.5rem}
