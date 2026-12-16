@@ -208,5 +208,15 @@ const ilha=document.createElement('img');ilha.className='lp-ilha-flutua';ilha.al
 ilha.src='assets/midia/capas/engenharia/ilha-6.webp';
 document.querySelector('#jornadas')?.before(ilha);
 </script>
+<style>
+body.lp{background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px}
+.lp-escolha,.lp-isca,.lp-objetivo{position:relative;overflow:hidden}
+.lp-escolha::before,.lp-isca::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(200,243,29,.16),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.lp-escolha:hover::before,.lp-isca:hover::before{opacity:1}
+.lp-secao h2{background:linear-gradient(92deg,#fff 55%,#c8f31d);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+<script>
+document.querySelectorAll('.lp-escolha,.lp-isca').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')}));
+</script>
 </body>
 </html>
