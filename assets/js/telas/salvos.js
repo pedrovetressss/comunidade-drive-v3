@@ -1,10 +1,10 @@
 // Salvos (Ajustes 3, 1.4): o que a pessoa guardou com o marcador no canto dos cards, o mais novo primeiro.
 // A lista vem do banco (salvos_v3, cada um vê só os seus); tirar daqui também tira do card.
-import { esc, enderecoSeguro, ic, data } from '../ui.js?v=202612161732';
-import * as C from '../conta.js?v=202612161732';
-import { botaoSalvar } from './forbia.js?v=202612161732';
-import { render } from '../app.js?v=202612161732';
-import { cssDaTela } from '../ui.js?v=202612161732';
+import { esc, enderecoSeguro, ic, data } from '../ui.js?v=202612161734';
+import * as C from '../conta.js?v=202612161734';
+import { botaoSalvar } from './forbia.js?v=202612161734';
+import { render } from '../app.js?v=202612161734';
+import { cssDaTela } from '../ui.js?v=202612161734';
 await cssDaTela(import.meta.url);
 
 const TIPOS = {
