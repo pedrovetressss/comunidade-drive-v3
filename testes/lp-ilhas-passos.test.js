@@ -68,8 +68,7 @@ describe('LP Season, projetos e espera', () => {
     expect(arte).toContain('object-fit: contain');
     expect(arte).not.toContain('border-radius: 50%');
     // Traço curvado ligando as ilhas, deitado e em pé.
-    expect(landing).toContain('lp-traco larga');
-    expect(landing).toContain('lp-traco estreita');
+    expect(landing).toContain('lp-ilha-grande'); // Jornada da Season: uma ilha só, grande (Pedro, 16/12)
     expect(css).toMatch(/\.lp-traco path \{[^}]*stroke-dasharray/);
     // Season sem caixa: nada de borda/fundo de card em volta do caminho.
     const season = css.match(/\.lp-season \{[^}]*\}/)[0];
@@ -133,7 +132,7 @@ describe('LP Season, projetos e espera', () => {
     // Ilhas menores que as de antes (230/168), traço curvado mantido.
     expect(css).toContain('width: 188px; height: 188px');
     expect(css).toContain('width: 128px; height: 128px');
-    expect(landing).toContain('lp-traco estreita');
+    expect(landing).toContain('lp-season-uma');
   });
 });
 
