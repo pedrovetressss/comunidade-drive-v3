@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612161758';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161758';
-import { sb } from './supabase.js?v=202612161758';
-import * as D from './dados.js?v=202612161758';
+import { MARCA } from './marca.js?v=202612161807';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161807';
+import { sb } from './supabase.js?v=202612161807';
+import * as D from './dados.js?v=202612161807';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -124,7 +124,7 @@ const SECOES = {
       'pega-oferta': ['Ganhe comissão com grupos de ofertas', 'O projeto garimpa ofertas, põe seu link e posta nos grupos sozinho.'],
       zapflow: ['CRM de WhatsApp completo', 'Atendimento com IA, funil de vendas, Pix e agenda num lugar só. Sem pagar mensalidade.'],
     };
-    const lista = [...resumo.projetos.filter((x) => vitrine[x.slug]), { slug: 'zapflow', capa: 'assets/midia/capas/negocios/atendente-whatsapp.webp', capa_640: 'assets/midia/capas/negocios/atendente-whatsapp-640.webp' }];
+    const lista = [...resumo.projetos.filter((x) => ['pulse','pega-oferta'].includes(x.slug)), { slug: 'zapflow', capa: 'assets/midia/capas/negocios/atendente-whatsapp.webp', capa_640: 'assets/midia/capas/negocios/atendente-whatsapp-640.webp' }];
     const escolhas = lista.map((x) => { const [t, l] = vitrine[x.slug] || [x.titulo, x.linha]; return `<a class="lp-escolha" href="app/#/cadastro"${dest(`#/projetos/${x.slug}`)}>
         <span class="lp-escolha-midia">${img(x.capa, x.capa_640, '')}</span>
         <span class="lp-escolha-txt"><b>${esc(t)}</b><small>${esc(l)}</small></span>${ic('arrow-right', 'p')}</a>`; }).join('');
@@ -477,7 +477,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612161758');
+          const MO = await import('./motion.js?v=202612161807');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
