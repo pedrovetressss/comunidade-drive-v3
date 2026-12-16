@@ -121,7 +121,7 @@ describe('LP Season, projetos e espera', () => {
     expect(landing).toContain('lp-season-premios-bloco');
     expect(landing).toContain('<h4>Recompensas</h4>');
     expect(landing).not.toContain('Trilha de recompensas');
-    expect(landing).toContain('Método da Season, aberto no Pro');
+    expect(landing).toContain('Método do mês · aberto no Pro');
     expect(landing).not.toContain('Recompensa final');
     expect(temporada).toContain('Recompensa final · Pro');
     expect(temporada).toContain('Próximo marco');
