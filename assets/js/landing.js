@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612161005';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161005';
-import { sb } from './supabase.js?v=202612161005';
-import * as D from './dados.js?v=202612161005';
+import { MARCA } from './marca.js?v=202612161010';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161010';
+import { sb } from './supabase.js?v=202612161010';
+import * as D from './dados.js?v=202612161010';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -142,12 +142,14 @@ const SECOES = {
     $('#lp-negocios').innerHTML = resumo.negocios.map((x) => card({ capa: x.capa, titulo: x.nome, linha: x.linha,
       rodape: 'Ver', destino: `#/negocios/${x.id}` })).join('');
   } },
-  curso: { alvo: '#lp-curso-linha', montar: async () => {
+  curso: { alvo: '#lp-curso-arte', montar: async () => {
     const resumo = await D.resumoLanding();
     const eng = resumo.curso;
     if (!eng) throw new Error('curso não encontrado nos dados');
+    $('#lp-curso-arte').innerHTML = img(eng.capa, v640(eng.capa), eng.titulo);
     $('#lp-curso-linha').textContent = eng.subtitulo;
-  }, aoFalhar: () => { $('#lp-curso-linha').textContent = ''; } },
+    $('#lp-ilhas').innerHTML = eng.ilhas.map((i) => `<li><b>${esc(i.titulo)}</b><span class="fraco">${i.pro ? ' · Pro' : ' · grátis'}</span></li>`).join('');
+  }, aoFalhar: () => { $('#lp-curso-linha').textContent = ''; $('#lp-ilhas').innerHTML = ''; } },
   niveis: { alvo: '#lp-niveis', montar: async () => {
     const resumo = await D.resumoLanding();
     $('#lp-niveis').innerHTML = resumo.niveis.map((x) => `<div class="card degrau"><div class="midia">${img(x.capa, v640(x.capa), `Progresso ${x.n}: ${x.nome}`)}</div>
@@ -478,7 +480,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612161005');
+          const MO = await import('./motion.js?v=202612161010');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
