@@ -1201,3 +1201,4 @@ body.lp .lp-rodape{padding:32px 0 48px}
 }
 body.lp .lp-niveis-bloco .escada{margin-top:24px}
 @media(max-width:760px){body.lp .lp-unidade-1 .lp-secao{padding-top:0}}
+body.lp .lp-unidade-1 .lp-secao{padding-top:0!important}body.lp .lp-unidade-1 .lp-linha{margin-top:0}
