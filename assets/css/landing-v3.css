@@ -809,3 +809,245 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-mapa .lp-jornada-linha { height: 100%; box-sizing: border-box; }
 
 .lp-planos .plano-gratis .preco small { margin-left: 14px; }
+
+/* Sistema de espacamento global (teste, pedido do Pedro): multiplos de 4,
+   tokenizados pela relacao logica entre os elementos (Gestalt/proximidade).
+   Regra: quanto mais perto, mais relacionado. A distancia cresce com o
+   nivel do agrupamento, inclusive nos aninhados:
+     micro 4   icone <-> texto, dentro de selo
+     perto 8   titulo <-> meta colada, linhas de lista densa
+     rel 12    titulo <-> subtitulo, texto dentro do card, botoes irmaos
+     grupo 16  cards irmaos, midia <-> texto, padding de card pequeno
+     interno 20 padding de card de lista (desktop)
+     bloco 24  padding de card, blocos dentro da mesma secao
+     conteudo 32 subtitulo da secao <-> conteudo
+     subsecao 64/48 entre paradas e sub-blocos da mesma secao
+     secao 96/72 entre secoes (o maior respiro da pagina)
+   Aninhado: padding de fora > padding de dentro > distancia interna
+   (plano 32 > opcao 24 > texto 12; no mobile 24 > 20 > 8).
+   So espacamento: copy, cores, fontes e arte intocados. */
+body.lp {
+  --esp-micro: 4px; --esp-perto: 8px; --esp-rel: 12px; --esp-grupo: 16px;
+  --esp-interno: 20px; --esp-bloco: 24px; --esp-conteudo: 32px;
+  --esp-subsecao: 64px; --esp-secao: 96px;
+}
+/* Moldura e navegacao */
+body.lp .lp-in { padding-inline: var(--esp-bloco); }
+body.lp .lp-nav-in { gap: var(--esp-bloco); }
+body.lp .lp-nav .marca-link { gap: var(--esp-rel); }
+body.lp .lp-nav .lp-pilula { padding: var(--esp-perto) var(--esp-bloco); }
+body.lp .lp-pilula { padding: var(--esp-rel) var(--esp-bloco); }
+body.lp .lp-pilula.grande { min-height: 60px; padding: var(--esp-grupo) var(--esp-conteudo); }
+body.lp .acoes { gap: var(--esp-rel); }
+/* Heroi: titulo, subtitulo e acao sao blocos distintos (32);
+   a linha meta cola nos botoes (16 no total). */
+body.lp .lp-heroi { padding: var(--esp-secao) 0 var(--esp-subsecao); }
+body.lp .lp-heroi-texto { gap: var(--esp-conteudo); }
+body.lp .lp-heroi .acoes { gap: var(--esp-rel); margin-top: 0; }
+body.lp .lp-heroi .fraco { margin-top: calc(-1 * var(--esp-grupo)); }
+/* Secao: titulo <-> subtitulo perto (12), subtitulo <-> conteudo longe (32) */
+body.lp .lp-secao { padding-top: var(--esp-secao); }
+body.lp .lp-secao h2 { margin-bottom: var(--esp-rel); }
+body.lp .lp-linha { margin-bottom: var(--esp-conteudo); }
+body.lp .lp-linha + .lp-linha { margin-top: calc(-1 * var(--esp-grupo)); }
+/* Secoes sem subtitulo: titulo <-> conteudo mantem os mesmos 32 */
+body.lp #planos .lp-planos, body.lp #perguntas #lp-perguntas {
+  margin-top: calc(var(--esp-conteudo) - var(--esp-rel)); }
+/* Cards irmaos: mesmo grupo, 16 entre eles */
+body.lp .lp-dentro, body.lp .lp-escolhas { gap: var(--esp-grupo); }
+body.lp .lp-numeros { margin-top: var(--esp-bloco); }
+body.lp #lp-gerador { margin-top: var(--esp-conteudo); }
+body.lp .lp-form { gap: var(--esp-grupo); }
+body.lp .lp-campos { gap: var(--esp-grupo); }
+body.lp .campo { gap: var(--esp-perto); }
+body.lp .lp-form select, body.lp .lp-form input[type="number"] { padding: var(--esp-rel); }
+body.lp .lp-resultado, body.lp .lp-limite { gap: var(--esp-perto); margin-top: var(--esp-grupo); }
+body.lp .lp-oferta { gap: var(--esp-bloco); padding: var(--esp-bloco); margin-top: var(--esp-bloco); }
+body.lp .lp-oferta ul { gap: var(--esp-perto); margin-bottom: var(--esp-rel); }
+/* Projetos: passos irmaos 24, dentro do passo 12, escolhas sao outro bloco (32) */
+body.lp .lp-passos { gap: var(--esp-bloco); }
+body.lp .lp-passos > li { gap: var(--esp-interno); }
+body.lp .lp-passo-corpo { padding-top: var(--esp-micro); }
+body.lp .lp-passo-corpo > b { margin-bottom: var(--esp-perto); }
+body.lp .lp-escolhas { margin-top: var(--esp-conteudo); }
+body.lp .lp-escolha { gap: var(--esp-grupo); padding: var(--esp-interno); }
+body.lp .lp-escolha-txt { gap: var(--esp-micro); }
+body.lp .lp-jornada-txt small { margin-top: var(--esp-micro); }
+/* Mapa de ilhas: paradas sao subsecoes da mesma secao, entao a separacao
+   total entre elas (24 + pontos + 24) fica abaixo do respiro de secao.
+   Antes era 56 + pontos + 64, maior que entre secoes: inversao de Gestalt. */
+body.lp .lp-parada { margin-top: calc(var(--esp-conteudo) + var(--esp-perto)); }
+body.lp .lp-parada-sub { margin-top: var(--esp-rel); }
+body.lp .lp-parada-meta { margin-top: var(--esp-micro); }
+body.lp .lp-pontos { gap: var(--esp-perto); margin-top: var(--esp-bloco); }
+body.lp .lp-pontos span { width: var(--esp-perto); height: var(--esp-perto); }
+body.lp .lp-pontos + .lp-parada { margin-top: var(--esp-bloco); }
+body.lp .lp-mapa .lp-jornadas-lista { gap: var(--esp-rel); padding: var(--esp-bloco) var(--esp-micro) var(--esp-rel); }
+body.lp .lp-mapa .lp-jornada-linha { gap: var(--esp-rel); padding: var(--esp-rel); }
+body.lp .lp-mapa .lp-jornada-txt { gap: var(--esp-micro); }
+body.lp .lp-season-selo { gap: var(--esp-perto); padding: var(--esp-perto) var(--esp-grupo); margin-bottom: var(--esp-grupo); }
+body.lp .lp-mapa .lp-caminho-uma { margin-top: var(--esp-conteudo); }
+body.lp .lp-mapa .lp-season-painel { margin-top: var(--esp-conteudo); }
+body.lp .lp-season-premios-bloco h4 { padding: var(--esp-perto) var(--esp-rel); margin-bottom: var(--esp-grupo); }
+body.lp .lp-season-painel .lp-season-premios { gap: 0; }
+body.lp .lp-season-painel .lp-season-premios li { column-gap: var(--esp-rel); row-gap: var(--esp-micro); padding: var(--esp-perto) 0; }
+body.lp .lp-season-painel .lp-season-metodo { margin-top: var(--esp-bloco); padding-top: var(--esp-bloco); }
+body.lp .lp-season-painel .lp-season-metodo-txt { padding: var(--esp-grupo) 0 0; gap: var(--esp-perto); }
+body.lp .lp-season-painel .lp-season-comecar { margin-top: var(--esp-grupo); }
+body.lp .lp-destino-arte { margin-bottom: var(--esp-bloco); }
+body.lp .lp-mapa .lp-ilhas { gap: var(--esp-perto); margin-top: var(--esp-bloco); padding-left: var(--esp-interno); }
+body.lp .lp-mapa .lp-niveis-bloco { margin-top: var(--esp-subsecao); }
+body.lp #lp-niveis { gap: var(--esp-rel); padding-bottom: var(--esp-perto); }
+body.lp #lp-niveis .degrau { padding: var(--esp-grupo); gap: var(--esp-perto); }
+body.lp .lp-mapa .acoes { margin-top: var(--esp-conteudo); }
+/* Planos aninhados: fora 32 > dentro 24 > texto 12 */
+body.lp .lp-planos { gap: var(--esp-bloco); }
+body.lp .lp-planos .plano, body.lp .lp-planos .plano-gratis { padding: var(--esp-conteudo); }
+body.lp .lp-planos .plano h3 { margin-bottom: var(--esp-rel); }
+body.lp .lp-planos .plano .mudo { margin-bottom: var(--esp-bloco); }
+body.lp .lp-planos .plano ul { gap: var(--esp-rel); margin-bottom: var(--esp-conteudo); }
+body.lp .lp-planos .plano li { gap: var(--esp-rel); }
+body.lp .lp-planos .plano-gratis ul { gap: 0; margin: var(--esp-bloco) 0; }
+body.lp .lp-planos .plano-gratis li { padding: var(--esp-perto) 0; }
+body.lp .lp-planos .plano-gratis .preco { margin: var(--esp-grupo) 0 0; }
+body.lp .lp-planos .plano-gratis .preco small { margin-left: var(--esp-rel); }
+body.lp .lp-planos .opcoes { gap: var(--esp-grupo); }
+body.lp .lp-planos .opcao { padding: var(--esp-bloco); }
+body.lp .lp-planos .opcao .selo-economia { margin-top: var(--esp-perto); }
+body.lp .lp-planos .opcao .preco { margin: var(--esp-grupo) 0 0; }
+body.lp .lp-planos .opcao .preco small { margin-top: var(--esp-perto); }
+body.lp .lp-planos .opcao .nota { margin-top: var(--esp-grupo); }
+body.lp .lp-planos .opcao .btn { margin-top: var(--esp-bloco); }
+body.lp .lp-planos .opcao .btn, body.lp .lp-planos .plano-gratis .btn { padding: var(--esp-grupo) var(--esp-conteudo); }
+body.lp .lp-planos .plano .fraco { margin-top: var(--esp-grupo); }
+body.lp .lp-planos .plano .fraco + p { margin-top: var(--esp-rel); }
+/* Perguntas, final e rodape */
+body.lp .faq summary { padding: var(--esp-grupo) 0; gap: var(--esp-rel); }
+body.lp .faq p { padding-bottom: var(--esp-grupo); }
+body.lp .lp-final { margin-top: var(--esp-secao); padding: var(--esp-secao) 0; }
+body.lp .lp-final-in { gap: var(--esp-grupo); }
+body.lp .lp-final .acoes { margin-top: var(--esp-perto); }
+body.lp .lp-rodape { padding: var(--esp-conteudo) 0 calc(var(--esp-secao) / 2); }
+body.lp .lp-rodape-in, body.lp .lp-rodape nav { gap: var(--esp-grupo); }
+
+@media (min-width: 701px) {
+  /* Geradores desktop: dentro do card 24, titulo <-> texto 12, pe 20 */
+  body.lp #lp-dentro .ini-b-txt h2 { padding: var(--esp-micro) var(--esp-bloco) 0; }
+  body.lp #lp-dentro .ini-b-txt p { margin-top: var(--esp-rel); padding-inline: var(--esp-bloco); }
+  body.lp #lp-dentro .ini-b-pe { padding: var(--esp-interno) var(--esp-bloco) var(--esp-bloco); gap: var(--esp-rel); }
+  body.lp .lp-passos > li { gap: var(--esp-rel); }
+}
+@media (max-width: 700px) {
+  body.lp { --esp-subsecao: 48px; --esp-secao: 72px; }
+  body.lp .lp-in { padding-inline: var(--esp-interno); }
+  body.lp .lp-nav .lp-pilula { padding: var(--esp-perto) var(--esp-interno); }
+  body.lp .lp-pilula.grande { min-height: 56px; padding: var(--esp-rel) var(--esp-grupo); }
+  /* padding-top mobile e a altura do poster da arte (110vw), nao respiro */
+  body.lp .lp-heroi { padding-top: 110vw; padding-bottom: calc(var(--esp-conteudo) + var(--esp-perto)); }
+  body.lp .lp-heroi-texto { gap: var(--esp-interno); }
+  body.lp .lp-heroi .acoes { gap: var(--esp-rel); margin-top: var(--esp-micro); }
+  body.lp .lp-heroi .fraco { margin-top: 0; }
+  body.lp .lp-heroi + .lp-secao { padding-top: var(--esp-bloco); }
+  /* Geradores mobile: card horizontal, dentro 16, titulo <-> texto 8 */
+  body.lp #lp-dentro .ini-b-corpo { padding: var(--esp-grupo) var(--esp-grupo) var(--esp-grupo) var(--esp-perto); gap: var(--esp-perto); }
+  body.lp #lp-dentro .ini-b-txt p { margin-top: var(--esp-perto); }
+  body.lp #lp-dentro .ini-b-pe { gap: var(--esp-rel); }
+  body.lp #lp-dentro .ini-b-pe .btn { padding: var(--esp-perto) var(--esp-rel); }
+  body.lp .lp-escolha { gap: var(--esp-rel); padding: var(--esp-grupo); }
+  body.lp .lp-passos > li { gap: var(--esp-grupo); }
+  /* Paradas mobile: separacao total 16 + pontos + 16, abaixo dos 72 de secao */
+  body.lp .lp-pontos { margin-top: var(--esp-grupo); }
+  body.lp .lp-pontos + .lp-parada { margin-top: var(--esp-grupo); }
+  /* Planos mobile aninhados: fora 24 > dentro 20 > texto 8 */
+  body.lp .lp-planos { gap: var(--esp-grupo); }
+  body.lp .lp-planos .plano, body.lp .lp-planos .plano-gratis { padding: var(--esp-bloco) var(--esp-interno); }
+  body.lp .lp-planos .plano h3 { margin-bottom: var(--esp-perto); }
+  body.lp .lp-planos .plano .mudo { margin-bottom: var(--esp-grupo); }
+  body.lp .lp-planos .plano ul { gap: var(--esp-perto); margin-bottom: var(--esp-interno); }
+  body.lp .lp-planos .plano-gratis ul { margin: var(--esp-interno) 0; }
+  body.lp .lp-planos .plano-gratis li { padding: var(--esp-micro) 0; }
+  body.lp .lp-planos .plano-gratis .preco { margin-top: var(--esp-perto); }
+  body.lp .lp-planos .opcoes { gap: var(--esp-rel); }
+  body.lp .lp-planos .opcao { padding: var(--esp-interno); }
+  body.lp .lp-planos .opcao .preco { margin-top: var(--esp-rel); }
+  body.lp .lp-planos .opcao .preco small { margin-left: var(--esp-perto); }
+  body.lp .lp-planos .opcao .nota { margin-top: var(--esp-rel); }
+  body.lp .lp-planos .opcao .btn, body.lp .lp-planos .plano-gratis .btn {
+    padding: var(--esp-grupo) var(--esp-bloco); margin-top: var(--esp-grupo); }
+  body.lp .lp-planos .plano .fraco { margin-top: var(--esp-grupo); }
+  body.lp .lp-planos .plano .fraco + p { margin-top: var(--esp-perto); }
+}
+/* O small do preco herdava o letter-spacing negativo do preco gigante
+   (-1,76px) e as palavras se sobrepunham no mobile. */
+body.lp .lp-planos .preco small { letter-spacing: 0; }
+@media (max-width: 700px) {
+  /* Meta longa do Gratis nao cabe ao lado do preco: desce inteira,
+     colada nele (8), em vez de quebrar com uma palavra orfa. */
+  body.lp .lp-planos .plano-gratis .preco small { display: block; margin: var(--esp-perto) 0 0; }
+}
+
+/* Alinhamento com intencao (correcao do Pedro): centralizar tudo igual
+   achata a hierarquia e quebra o fluxo de leitura das outras secoes.
+   Regra: texto que se le fica na margem esquerda, como Teste agora e
+   Projetos. Centro so onde e objeto, nao leitura: a ilha da Season,
+   a arte do destino e os pontos do caminho entre paradas. O fechamento
+   final continua centrado porque e poster de encerramento, nao leitura. */
+body.lp .lp-mapa h2, body.lp .lp-mapa .lp-linha { text-align: left; margin-inline: 0; }
+body.lp .lp-parada { text-align: left; }
+body.lp .lp-parada-sub { margin-inline: 0; }
+body.lp .lp-mapa .lp-ilhas { margin-inline: 0; max-width: 560px; }
+body.lp .lp-mapa .acoes { justify-content: flex-start; }
+body.lp #lp-niveis .degrau { text-align: left; justify-items: start; }
+body.lp .lp-numeros { text-align: left; }
+
+/* Ajustes finos sobre os tokens, secao a secao:
+   - numeros e meta de fechamento do Teste agora: cola nos cards (16),
+     longe do titulo da proxima secao pelo respiro de secao;
+   - card de projeto: midia alinha com o titulo, nao flutua no meio;
+   - botao do gerador no mobile nao quebra em duas linhas;
+   - rodape: links com respiro de coluna maior que o de linha. */
+body.lp .lp-numeros { margin-top: var(--esp-grupo); }
+body.lp .lp-escolha { align-items: flex-start; }
+body.lp .lp-rodape nav { column-gap: var(--esp-bloco); row-gap: var(--esp-rel); }
+@media (max-width: 700px) {
+  body.lp #lp-dentro .ini-b-pe .btn { white-space: nowrap; padding-inline: var(--esp-perto); gap: var(--esp-micro); }
+}
+
+/* Volta ao desenho original de antes da madrugada de 16/12 (pedido do
+   Pedro), mantendo copy atual, fundo preto e os tokens de espacamento.
+   Escolha sua jornada: indice limpo em linhas com divisoria, capa
+   redonda pequena, titulo, meta de etapas e seta. Sem card rolavel.
+   Harness Engineering: duas colunas, arte chanfrada a esquerda e
+   texto, lista e botao a direita; no mobile, arte em cima. */
+body.lp .lp-mapa .lp-jornadas-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: calc(var(--esp-conteudo) + var(--esp-grupo)); row-gap: 0;
+  overflow: visible; padding: var(--esp-bloco) 0 0; scroll-snap-type: none; }
+body.lp .lp-mapa .lp-jornadas-lista > li { flex: none; }
+body.lp .lp-mapa .lp-jornada-linha { display: flex; align-items: center; gap: var(--esp-rel);
+  height: auto; padding: var(--esp-rel) var(--esp-micro);
+  background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,.12); border-radius: 0; }
+body.lp .lp-mapa .lp-jornada-linha > img { display: block; width: 40px; height: 40px;
+  object-fit: cover; border-radius: 50%; flex: none; }
+body.lp .lp-mapa .lp-jornada-txt { display: block; flex: 1; min-width: 0; }
+body.lp .lp-mapa .lp-jornada-txt b { font-size: 16px; line-height: 1.3; }
+body.lp .lp-mapa .lp-jornada-meta { color: var(--texto-3, var(--texto-2)); font-size: 14px;
+  font-weight: 700; white-space: nowrap; }
+body.lp .lp-mapa .lp-jornada-linha svg { display: block; color: var(--texto-3, var(--texto-2)); flex: none; }
+body.lp .lp-mapa .lp-jornada-linha:hover svg { color: #c8f31d; }
+body.lp .lp-harness { gap: calc(var(--esp-conteudo) + var(--esp-grupo)); }
+body.lp .lp-harness .lp-linha { margin-bottom: var(--esp-bloco); }
+body.lp .lp-harness .lp-ilhas { margin-top: 0; }
+body.lp .lp-harness .lp-parada-meta { margin-top: var(--esp-grupo); }
+body.lp .lp-harness .acoes { margin-top: var(--esp-bloco); }
+@media (max-width: 700px) {
+  body.lp .lp-mapa .lp-jornadas-lista { grid-template-columns: minmax(0, 1fr); padding-top: var(--esp-grupo); }
+  body.lp .lp-mapa .lp-jornada-linha { padding: var(--esp-perto) 0; }
+  body.lp .lp-mapa .lp-jornada-linha > img { width: 36px; height: 36px; }
+  body.lp .lp-harness { gap: var(--esp-bloco); }
+}
+body.lp #lp-objetivos + .lp-parada-meta { margin-top: var(--esp-grupo); }
+@media (max-width: 700px) {
+  /* Excecao pedida pelo Pedro: no mobile o botao do Harness centra,
+     o resto da secao segue na margem esquerda. */
+  body.lp .lp-harness .acoes { justify-content: center; }
+}
