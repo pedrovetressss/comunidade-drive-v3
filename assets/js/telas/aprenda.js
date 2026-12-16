@@ -1,10 +1,10 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card: Ruim × Bom, "por que funciona" e, de lado, os bastidores da IA.
 // Desktop: 2 cards por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612160853';
-import * as D from '../dados.js?v=202612160853';
-import { estrelas, botaoSalvar } from './forbia.js?v=202612160853';
-import { cssDaTela } from '../ui.js?v=202612160853';
-import { abasNegocios } from './abas-negocios.js?v=202612160853';
+import { esc, ic, img, $$ } from '../ui.js?v=202612160859';
+import * as D from '../dados.js?v=202612160859';
+import { estrelas, botaoSalvar } from './forbia.js?v=202612160859';
+import { cssDaTela } from '../ui.js?v=202612160859';
+import { abasNegocios } from './abas-negocios.js?v=202612160859';
 await cssDaTela(import.meta.url);
 
 // Cada insight é um card no visual de post (roxo-noite, Bricolage, "Bom" em amarelo-sol), montado em HTML.
