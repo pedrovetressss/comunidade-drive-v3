@@ -336,6 +336,7 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-escolha:hover .lp-escolha-midia img { transform: scale(1.05); }
 .lp-escolha-txt { display: grid; gap: 3px; flex: 1; min-width: 0; }
 .lp-escolha-txt b { font-size: 1.0625rem; line-height: 1.3; }
+.lp-escolha-txt small { color: var(--texto-2); font-size: .875rem; line-height: 1.4; }
 .lp-escolha > .ic { color: var(--texto-3); flex: none; }
 .lp-escolha:hover > .ic { color: var(--lima, #dfff3f); }
 

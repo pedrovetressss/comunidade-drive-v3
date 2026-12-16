@@ -39,12 +39,11 @@ describe('LP Season, projetos e espera', () => {
   });
 
   test('projetos: passos em faixa e grade de projetos abaixo (pedido do Pedro, 16/12)', () => {
-    // Subtítulo da seção de volta (o que sai é o subtítulo dos cards
-    // internos, correção do Pedro vendo os prints).
     expect(index).toContain('Você recebe cada prompt pronto, cola no Claude ou ChatGPT e ele monta pra você.');
-    expect(landing).not.toContain('<small>${esc(x.linha)}</small>');
-    // Todos os projetos da vitrine entram como escolha do passo 1, na ordem dela.
-    expect(landing).toContain('resumo.projetos.map((x) => `<a class="lp-escolha"');
+    // Titulos aprovados pelo Pedro (16/12): habilidade + subtitulo de uso.
+    expect(landing).toContain('CRM completo pra clínicas');
+    expect(landing).toContain('Venda sites pra negócios sem site');
+    expect(landing).toContain('<small>${esc(l)}</small>');
     expect(landing).not.toContain('lp-projeto"');
     expect(landing).not.toContain("['chicote', 'painel', 'pulse']");
     expect(index).not.toContain('id="lp-passos"');

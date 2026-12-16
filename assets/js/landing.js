@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612160433';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160433';
-import { sb } from './supabase.js?v=202612160433';
-import * as D from './dados.js?v=202612160433';
+import { MARCA } from './marca.js?v=202612160445';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612160445';
+import { sb } from './supabase.js?v=202612160445';
+import * as D from './dados.js?v=202612160445';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -114,15 +114,23 @@ const SECOES = {
     // de primeira leitura. Os projetos não são cards depois dos passos: eles
     // moram dentro do passo 1, porque na prática é ali que a pessoa escolhe.
     // Depois é instalar com um prompt e usar ou vender. Sem selo solto.
-    const escolhas = resumo.projetos.map((x) => `<a class="lp-escolha" href="app/#/cadastro"${dest(`#/projetos/${x.slug}`)}>
+    // Titulos aprovados pelo Pedro (16/12): habilidade no titulo, uso
+    // pratico e vantagem no subtitulo. So apresentacao da LP.
+    const vitrine = {
+      'scroll-video': ['Crie páginas premium pra imobiliárias', 'O vídeo do imóvel anda conforme o cliente rola a página. Você cobra como página de alto padrão.'],
+      chicote: ['Faça sites que vendem pelo celular', 'Página rápida com botão de WhatsApp à vista, pra pequeno negócio da sua cidade.'],
+      painel: ['Transforme TVs em recepção automática', 'A TV mostra fotos e avisos e chama o cliente pelo nome, sem ninguém precisar gritar.'],
+      pulse: ['CRM completo pra clínicas', 'Agenda com sinal no Pix, prontuário, WhatsApp com IA e financeiro. Pronto pra instalar e vender pra consultório.'],
+      garimpo: ['Venda sites pra negócios sem site', 'O projeto encontra o negócio no Google, manda uma prévia pronta pelo WhatsApp e cobra no Pix.'],
+      'pega-oferta': ['Ganhe comissão com grupos de ofertas', 'O projeto garimpa ofertas, põe seu link e posta nos grupos sozinho.'],
+    };
+    const escolhas = resumo.projetos.map((x) => { const [t, l] = vitrine[x.slug] || [x.titulo, x.linha]; return `<a class="lp-escolha" href="app/#/cadastro"${dest(`#/projetos/${x.slug}`)}>
         <span class="lp-escolha-midia">${img(x.capa, x.capa_640, '')}</span>
-        <span class="lp-escolha-txt"><b>${esc(x.titulo)}</b></span>${ic('arrow-right', 'p')}</a>`).join('');
-    // Seções leves (pedido do Pedro, 14/12): o passo 1 não repete o título
-    // numa linha embaixo — os projetos logo abaixo já dizem a escolha.
+        <span class="lp-escolha-txt"><b>${esc(t)}</b><small>${esc(l)}</small></span>${ic('arrow-right', 'p')}</a>`; }).join('');
     const passos = [
-      'Escolha o projeto pelo resultado que você quer entregar.',
-      'Cole um prompt no Claude ou ChatGPT e ele monta tudo pra você.',
-      'Use no seu negócio ou venda pra cliente e cobre pelo serviço.',
+      'Pegue um projeto pronto da lista, sem inventar nada e sem programar.',
+      'Cole o prompt no Claude ou ChatGPT e ele instala tudo pra você.',
+      'Use no seu negócio ou ofereça pra um cliente da sua cidade e cobre pelo serviço.',
     ];
     $('#lp-projetos').innerHTML = `<ol class="lp-passos">${passos.map((t, k) => `<li>
       <span class="lp-passo-n">${k + 1}</span>
@@ -475,7 +483,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612160433');
+          const MO = await import('./motion.js?v=202612160445');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
