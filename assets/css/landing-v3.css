@@ -1160,3 +1160,15 @@ body.lp .lp-numeros-rola{overflow:hidden;margin-top:24px;mask-image:linear-gradi
 body.lp .lp-numeros-faixa{display:flex;width:max-content;animation:lp-numeros-rola 22s linear infinite}
 body.lp .lp-numeros-faixa span{white-space:nowrap;color:var(--texto-2,#b8b3c7);font-weight:700}
 @keyframes lp-numeros-rola{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:760px){
+body.lp .lp-secao{padding-top:64px}
+body.lp .lp-secao h2{margin:0}
+body.lp .lp-linha{margin:12px 0 0}
+body.lp .lp-dentro,body.lp #lp-projetos,body.lp #lp-objetivos,body.lp .lp-jornadas,body.lp .lp-planos{margin-top:24px}
+body.lp .lp-unidade{margin:20px 16px 0}
+body.lp .lp-unidade .lp-secao{padding:24px 0}
+body.lp .lp-unidade-cabeca{padding:20px}
+body.lp .lp-transicao{margin:40px auto 0;padding:0 20px}
+body.lp .lp-iphone{margin-top:24px}
+body.lp .lp-final{margin-top:64px;padding:64px 0}
+}
