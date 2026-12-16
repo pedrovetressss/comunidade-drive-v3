@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612160909';
-import { sb } from '../supabase.js?v=202612160909';
-import { md } from '../markdown.js?v=202612160909';
-import * as C from '../conta.js?v=202612160909';
-import { esfera } from '../esfera.js?v=202612160909';
-import { voltarSimples } from './forbia.js?v=202612160909';
-import { ICONES } from '../icones.js?v=202612160909';
-import { cssDaTela } from '../ui.js?v=202612160909';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612160911';
+import { sb } from '../supabase.js?v=202612160911';
+import { md } from '../markdown.js?v=202612160911';
+import * as C from '../conta.js?v=202612160911';
+import { esfera } from '../esfera.js?v=202612160911';
+import { voltarSimples } from './forbia.js?v=202612160911';
+import { ICONES } from '../icones.js?v=202612160911';
+import { cssDaTela } from '../ui.js?v=202612160911';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612160909'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612160911'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -46,7 +46,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612160909').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
+  setTimeout(() => import('../sinal.js?v=202612160911').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
 }
 
 // =====================================================================================
