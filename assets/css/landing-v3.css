@@ -1155,3 +1155,4 @@ body.lp .lp-iphone-rola img{display:block;width:100%;aspect-ratio:390/766;object
 body.lp .lp-iphone-seq{position:absolute;inset:0;padding-top:34px;background:#12002e;animation:lp-seq-gravada 18s linear infinite}
 body.lp .lp-iphone-seq img{display:block;width:100%;aspect-ratio:360/690;object-fit:cover;object-position:top}
 @keyframes lp-seq-gravada{from{transform:translateY(0)}to{transform:translateY(-97.297%)}}
+body.lp .lp-niveis-bloco{background:transparent}
