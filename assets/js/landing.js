@@ -1,8 +1,8 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612161740';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161740';
-import { sb } from './supabase.js?v=202612161740';
-import * as D from './dados.js?v=202612161740';
+import { MARCA } from './marca.js?v=202612161742';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612161742';
+import { sb } from './supabase.js?v=202612161742';
+import * as D from './dados.js?v=202612161742';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -101,7 +101,7 @@ const SECOES = {
       <ul class="lp-season-premios">
         <li>${ic('zap','p')}<b>3 dias de Pro grátis</b><span>ao terminar a primeira ilha</span></li>
         <li>${ic('gift','p')}<b>1 conteúdo Pro pra ficar pra sempre</b><span>ao completar 5 etapas</span></li>
-        <li>${ic('sparkles','p')}<b>+1 criação com IA por dia</b><span>ao completar 2 etapas</span></li>
+        <li>${ic('sparkles','p')}<b>+1 uso das ferramentas automáticas por dia</b><span>ao completar 2 etapas</span></li>
       </ul></div>
       <div class="lp-season-metodo">
         <a class="lp-season-metodo-link" href="app/#/cadastro"${dest('#/temporada/metodo')}>
@@ -477,7 +477,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612161740');
+          const MO = await import('./motion.js?v=202612161742');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
