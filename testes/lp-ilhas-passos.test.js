@@ -144,7 +144,7 @@ describe('LP ilhas com nome aprovado e espaçamento (pedido do Pedro)', () => {
   });
   test('ilhas amostra 1, meio e última de todas, sem mini card de Pro vendendo', () => {
     expect(landing).toContain('resumo.ilhas_amostra');
-    expect(landing).toContain('Ilha ${i.n} de ${i.total}');
+    expect(landing).toContain('Ilha · o destino final');
     expect(landing).not.toContain("i.pro ? 'Pro' : 'grátis'");
     expect(landing).not.toContain('Prêmio final · Pro');
   });
