@@ -422,12 +422,35 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 #lp-dentro .ini-b-capa::after { background: linear-gradient(transparent, #150036); }
 @media (max-width: 700px) { #lp-dentro .ini-b-capa::after { background: linear-gradient(90deg, transparent, #150036); } }
 
-/* Jornada da Season: uma ilha só, grande */
+/* Jornada da Season: uma ilha só, grande, flutuando em órbita */
 .lp-season-uma { display: block; }
 .lp-season-uma li { width: 100%; margin: 0 !important; }
+.lp-caminho-uma { margin-top: 44px; }
 .lp-ilha-grande { display: block; max-width: 720px; margin: 0 auto; text-align: center; }
-.lp-ilha-grande .lp-ilha-arte img { width: 100%; max-width: 560px; margin: 0 auto; }
-.lp-ilha-grande .lp-ilha-txt { display: grid; gap: 6px; justify-items: center; margin-top: 14px; }
+.lp-ilha-grande .lp-ilha-arte { padding: 20px 0 14px; }
+.lp-ilha-grande .lp-ilha-arte::after { content: ''; position: absolute; left: 50%; bottom: 0;
+  width: min(54%, 320px); height: 28px; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(200,243,29,.30), transparent);
+  filter: blur(12px); pointer-events: none; animation: lp-ilha-sombra 3.6s ease-in-out infinite; }
+.lp-ilha-grande .lp-ilha-arte img { width: min(78vw, 420px); height: auto; margin: 0 auto;
+  animation: lp-ilha-flutua 3.6s ease-in-out infinite; will-change: transform; }
+@keyframes lp-ilha-flutua {
+  0%, 100% { transform: translateY(0) rotate(-.4deg); }
+  50% { transform: translateY(-14px) rotate(.4deg); }
+}
+@keyframes lp-ilha-sombra {
+  0%, 100% { opacity: .55; transform: translateX(-50%) scaleX(1); }
+  50% { opacity: .28; transform: translateX(-50%) scaleX(.8); }
+}
+.lp-ilha-grande .lp-ilha-txt { display: grid; gap: 10px; justify-items: center; margin-top: 32px; }
 .lp-ilha-grande .lp-ilha-txt b { font-size: 1.5rem; }
-.lp-ilha-desc { color: #dcf7a8; font-size: 1.0625rem; line-height: 1.5; max-width: 34em; }
-.lp-ilha-grande .lp-ilha-arte img { width: min(78vw, 420px); height: auto; }
+.lp-ilha-desc { color: #dcf7a8; font-size: 1.0625rem; line-height: 1.55; max-width: 34em; }
+.lp-season .lp-season-premios-bloco { margin-top: 52px; }
+@media (max-width: 700px) {
+  .lp-caminho-uma { margin-top: 36px; }
+  .lp-ilha-grande .lp-ilha-txt { margin-top: 28px; }
+  .lp-season .lp-season-premios-bloco { margin-top: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-ilha-grande .lp-ilha-arte img, .lp-ilha-grande .lp-ilha-arte::after { animation: none; }
+}
