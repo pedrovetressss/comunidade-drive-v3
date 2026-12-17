@@ -1,13 +1,13 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612170703';
-import * as C from '../conta.js?v=202612170703';
-import * as D from '../dados.js?v=202612170703';
-import * as F from './forbia.js?v=202612170703';
-import { cssDaTela } from '../ui.js?v=202612170703';
+import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612170713';
+import * as C from '../conta.js?v=202612170713';
+import * as D from '../dados.js?v=202612170713';
+import * as F from './forbia.js?v=202612170713';
+import { cssDaTela } from '../ui.js?v=202612170713';
 await cssDaTela(import.meta.url);
-import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612170703';
-import { NIVEIS_DO_MAPA, RAMO_DA_JORNADA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612170703';
+import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612170713';
+import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612170713';
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
 const proximaDe = (j) => D.missoesDe(j).find((m) => !C.feito('missao', m.id)) || null;
@@ -57,13 +57,6 @@ async function linhaCertificado(j) {
 // (jornada-mapa.js). A ordem é só apresentação personalizada: desbloqueio, XP,
 // baú, certificado, ids e progresso seguem exatamente como sempre, e as 13
 // jornadas aparecem uma vez só, nenhuma some.
-// Grátis × Pro do trecho, lido das ilhas reais dele (ilha.pro), sem inventar.
-const acessoDoTrecho = (jornadas) => {
-  const ilhas = jornadas.flatMap((j) => j.ilhas);
-  const pro = ilhas.filter((i) => i.pro).length;
-  const texto = pro === 0 ? 'Grátis' : pro === ilhas.length ? 'Pro' : 'Começa grátis · continua no Pro';
-  return `<span class="marco-acesso${pro ? ' tem-pro' : ''}">${texto}</span>`;
-};
 // A jornada da pessoa (quiz ou Do zero), para o card dela ganhar o rótulo em Negócios.
 // "Sua jornada": a do quiz, enquanto está em andamento; quem nunca usou IA começa pelo Do zero.
 // O JARVIS não entra: ele já é o primeiro card do Início.
@@ -95,8 +88,8 @@ export async function lista() {
   const itens = [];
   blocos.forEach((bloco) => {
     const nivel = bloco.nivel && NIVEIS_DO_MAPA.find((n) => n.n === bloco.nivel);
-    let marcoDoNivel = nivel && { classe: 'marco-nivel', altura: 210,
-      html: `<span class="season-grupo-n" aria-hidden="true">${nivel.n}</span><h2>Nível ${nivel.n} · ${esc(nivel.nome)}</h2><p class="marco-criterio">${esc(nivel.criterio)}</p>${acessoDoTrecho(bloco.jornadas.map((id) => porId.get(id)).filter(Boolean))}` };
+    let marcoDoNivel = nivel && { classe: 'marco-nivel', altura: 150,
+      html: `<span class="season-grupo-n" aria-hidden="true">${nivel.n}</span><h2>Nível ${esc(nivel.nome)}</h2>` };
     bloco.jornadas.forEach((id) => {
       const j = porId.get(id);
       if (!j) return;
@@ -108,12 +101,8 @@ export async function lista() {
           const e = feita ? 'feita' : !aberta ? 'trancada' : atual ? 'atual' : 'aberta';
           const marcosAntes = [];
           if (marcoDoNivel && fi === 0 && mi === 0) { marcosAntes.push(marcoDoNivel); marcoDoNivel = null; }
-          if (fi === 0 && mi === 0) marcosAntes.push({ classe: 'marco-jornada', altura: 160,
-            html: `<span class="marco-ramo">${esc(RAMO_DA_JORNADA[j.id] || 'Mais jornadas')}</span><a href="#/jornada/${j.id}"><h3>${esc(j.titulo)}</h3><small>${esc(j.subtitulo)}</small></a>${acessoDoTrecho([j])}${j.curso ? '<span class="selo-premium">Com certificado</span>' : ''}` });
-          // Segurança antes da equipe: o marco entra antes da ilha da equipe no
-          // automático, com o texto do marco — sem ilha nova inventada
-          if (fase.id === 'openbot-3' && mi === 0) marcosAntes.push({ classe: 'marco-seguranca', altura: 130,
-            html: `<span class="marco-ramo">Segurança antes da equipe</span><p>Nada sai sem o seu ok: confira acessos e aprovações antes de deixar a equipe no automático.</p>` });
+          if (fi === 0 && mi === 0) marcosAntes.push({ classe: 'marco-jornada', altura: 110,
+            html: `<a href="#/jornada/${j.id}"><h3>${esc(j.titulo)}</h3><small>${esc(j.subtitulo)}</small></a>${j.curso ? '<span class="selo-premium">Com certificado</span>' : ''}` });
           if (mi === 0) marcosAntes.push({ classe: 'marco-fase', altura: 64,
             html: `<span>${esc(fase.titulo)}</span>${aberta ? '' : '<span class="selo-premium pequeno">Pro</span>'}` });
           itens.push({ e, marcosAntes, rotulo: `Etapa ${m.numero}`,
@@ -125,14 +114,9 @@ export async function lista() {
     });
   });
   const idxAtual = Math.max(0, itens.findIndex((i) => i.e === 'atual'));
-  const ramificacao = {
-    empresario: 'A sua ramificação é Empresário: página e atendimento logo depois do nível 1.',
-    criador: 'A sua ramificação é Criador: carrosséis depois do nível 1, edição e Motion Pro depois do nível 2.',
-    carreira: 'A sua ramificação é Carreira: app e jogo depois do nível 3, separados de criador.',
-  }[intencao] || 'Empresário, criador e carreira entram como ramificação no ponto certo: o quiz escolhe a sua.';
   return {
     titulo: 'Jornada',
-    html: `<header class="cab"><h1>Jornada</h1><p>Um caminho só: o tronco Jarvis sobe de nível por entrega, do Aprendiz à Referência. ${ramificacao} Toque na ilha para entrar na etapa.</p></header>
+    html: `<header class="cab"><h1>Jornada</h1><p>Todas as ilhas num caminho só, do Aprendiz à Referência. Toque na ilha para entrar na etapa.</p></header>
     <p class="aviso-quiz">${ic('trophy', 'p')}<span><b>Em alta:</b> o método do mês, com recompensas.</span><a class="btn pequeno" href="#/em-alta">Ver o Em alta</a></p>
     ${mapaIlhas(itens, idxAtual, 'Todas as etapas da Jornada', 'Etapa', { rolavel: true })}
     ${certificado}`,
@@ -158,7 +142,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612170703').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612170713').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha o pino e a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
