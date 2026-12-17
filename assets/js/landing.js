@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170413';
-import { sb } from './supabase.js?v=202612170413';
-import * as D from './dados.js?v=202612170413';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170438';
+import { sb } from './supabase.js?v=202612170438';
+import * as D from './dados.js?v=202612170438';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -33,20 +33,20 @@ const SECOES = {
     const carrosselJ = resumo.geradores.carrosseis;
     const videoJ = resumo.geradores.video;
     const cartoes = [
-      { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Diga como quer seu site e a IA monta em 30 segundos.',
+      { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Site pronto em 30 segundos.',
         capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', cta: 'Criar minha página' },
-      { id: 'carrossel', titulo: carrosselJ?.titulo || 'Carrosséis automáticos com IA', texto: 'Um time de IA que monta seus carrosséis virais ao vivo.',
+      { id: 'carrossel', titulo: carrosselJ?.titulo || 'Carrosséis automáticos com IA', texto: 'Carrosséis virais ao vivo.',
         capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', cta: 'Montar meus carrosséis' },
-      { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'A IA monta um vídeo com seu logo pronto pra você postar.',
-        capa: videoJ?.capa, capa640: videoJ?.capa ? v640(videoJ.capa) : null, cta: 'Criar minha animação' },
-      { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Seu assistente pessoal de IA no estilo do Homem de Ferro.',
+      { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'Seu logo em vídeo pra postar.',
+        capa: videoJ?.capa, capa640: videoJ?.capa ? v640(videoJ.capa) : null, cta: 'Gerar minha animação' },
+      { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Assistente pessoal de IA.',
         capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', cta: 'Criar meu JARVIS' },
     ];
     // A mesma marcação dos cards do Início do app (assets/js/telas/inicio.js): capa,
     // corpo, título h2, texto e o botão no pé — o desenho vem das mesmas classes.
-    // Sem subtítulo nos cards (pedido do Pedro, 17/12): só capa, título e botão.
+    // Subtítulo de uma linha no mobile (pedido do Pedro, 17/12).
     const cardGer = (k) => `<span class="ini-b-capa">${img(k.capa, k.capa640, '')}</span>
-      <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2></span>
+      <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
       <span class="ini-b-pe"><span class="btn acao pequeno">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span>`;
     $('#lp-dentro').innerHTML = cartoes.map((k) => (k.id === 'jarvis'
       ? `<a class="ini-b-card k-${k.id} lp-ger-card" href="app/#/jornada/jarvis"${dest('#/jornada/jarvis/1')}>${cardGer(k)}</a>`
@@ -269,7 +269,7 @@ const GER = {
   video: { acao: 'motion', nome: 'animação', titulo: 'Faça um vídeo animado do seu negócio',
     sub: 'Conte o que o vídeo precisa mostrar. A IA escreve as frases e monta a animação para você.',
     esperando: 'Escrevendo as cenas da sua animação… Leva de 5 a 30 segundos.',
-    botao: 'Criar minha animação' },
+    botao: 'Gerar minha animação' },
 };
 const campoArea = (id, rotulo, ex, max) => `<div class="campo inteiro"><label for="lp-${id}">${rotulo}</label>
   <textarea id="lp-${id}" name="${id}" rows="5" maxlength="${max}" placeholder="${esc(ex)}" required></textarea></div>`;
@@ -488,7 +488,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612170413');
+          const MO = await import('./motion.js?v=202612170438');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }

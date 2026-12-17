@@ -86,9 +86,9 @@
   },
   {
    "n": 7,
-   "nome": "Entrevista e carreira",
+   "nome": "Carreira",
    "opcional": true,
-   "por_que": "Para quem quer um emprego de engenharia de IA. É opcional.",
+   "por_que": "Para quem quer crescer na carreira de engenharia de IA. É opcional.",
    "estudos": [
     "e15"
    ],

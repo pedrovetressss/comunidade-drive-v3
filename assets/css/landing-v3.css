@@ -151,9 +151,11 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 /* a borda de baixo da arte some em transparente: no hover o Chrome desenhava ali 1px escuro, sob a 1a linha do titulo */
 #lp-dentro .ini-b-capa { -webkit-mask-image: linear-gradient(#000 calc(100% - 6px), transparent); mask-image: linear-gradient(#000 calc(100% - 6px), transparent); }
 #lp-dentro .ini-b-pe .btn .ic { margin-left: 4px; }
-/* Os 4 cards dividem as mesmas linhas: capa, título e botão alinhados entre eles, qualquer que seja o tamanho do título (sem subtítulo desde 17/12) */
+/* Botões das 4 ferramentas no tamanho do maior (carrosséis) */
+#lp-dentro .ini-b-pe .btn { width: min(100%, 232px); white-space: nowrap; }
+/* Os 4 cards dividem as mesmas linhas: capa, título, subtítulo e botão alinhados entre eles */
 @media (min-width: 701px) {
-  #lp-dentro .ini-b-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  #lp-dentro .ini-b-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
   #lp-dentro .ini-b-corpo, #lp-dentro .ini-b-txt { display: contents; }
   #lp-dentro .ini-b-txt h2 { position: relative; margin-top: -28px; padding: 4px 24px 0; }
   #lp-dentro .ini-b-txt p { margin-top: 10px; padding: 0 24px; }
@@ -167,7 +169,8 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
   #lp-dentro .ini-b-capa img { object-fit: cover; object-position: center; }
   #lp-dentro .ini-b-corpo { padding: 16px 16px 16px 6px; margin-top: 0; gap: 10px; justify-content: center; }
   #lp-dentro .ini-b-txt h2 { font-size: 1.125rem; line-height: 1.15; }
-  #lp-dentro .ini-b-txt p { margin-top: 6px; font-size: .875rem; line-height: 1.4; }
+  #lp-dentro .ini-b-txt p { margin-top: 6px; font-size: .8125rem; line-height: 1.4; white-space: nowrap; }
+  #lp-dentro .ini-b-pe .btn { width: 100%; }
   #lp-dentro .ini-b-pe .btn { padding: 9px 12px; font-size: .8125rem; line-height: 1.25; }
 }
 #t-jornadas { display: inline-flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 800;
