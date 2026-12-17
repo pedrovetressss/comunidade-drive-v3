@@ -359,7 +359,10 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   const usados = new Set<number>();
   const candidatasPorEspaco = await Promise.all(espacosBanco.map(async (nome) => {
     const infoBusca: { motivo?: string; ms?: number; status?: number | null } = {};
-    const lista = await buscarCandidatas(termoBuscaFoto(b.negocio, nome, textos), estilo === 'apple' || nome === 'hero' || nome === 'final', usados, infoBusca, prazoFotos);
+    let lista = await buscarCandidatas(termoBuscaFoto(b.negocio, nome, textos), estilo === 'apple' || nome === 'hero' || nome === 'final', usados, infoBusca, prazoFotos);
+    // Sem candidata no termo completo, tenta o termo curto do espaço antes
+    // de deixar a seção sem foto.
+    if (!lista.length) lista = await buscarCandidatas(nome === 'hero' ? b.negocio : nome, false, usados, infoBusca, prazoFotos);
     if (!lista.length) espacosSemCandidata++;
     return lista;
   }));
