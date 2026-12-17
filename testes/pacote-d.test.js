@@ -42,9 +42,9 @@ describe('item 30: destino pós-login aceita ? e ponto, sem virar redirecionamen
 });
 
 describe('item 31: menu acende nas telas certas e #/season/<jornada> existe', () => {
-  test('temporada acende Season; creditos e bem-vindo-pro acendem Você', () => {
+  test('temporada acende Em alta; creditos e bem-vindo-pro acendem Você', () => {
     const bloco = app.slice(app.indexOf('function secaoAtiva'), app.indexOf('// ---------- Shell'));
-    expect(bloco).toMatch(/secao === 'temporada'.*return 'jornada'/);
+    expect(bloco).toMatch(/secao === 'temporada'.*return 'em-alta'/);
     expect(bloco).toMatch(/'creditos'.*'bem-vindo-pro'.*return 'voce'/);
   });
   test('#/season/<jornada> e #/season/<jornada>/<n> levam à jornada certa', () => {

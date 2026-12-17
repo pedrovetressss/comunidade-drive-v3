@@ -1,9 +1,9 @@
 // Tela de vitória da missão (parte 3.3, planta 1.3 prêmios): o resultado que a pessoa fez (o print ou o link dela)
 // e um card para compartilhar, gerado no navegador. Nada é enviado ao servidor.
-import { esc, ic, modal, primeiroNome } from '../ui.js?v=202612170448';
-import * as C from '../conta.js?v=202612170448';
-import * as D from '../dados.js?v=202612170448';
-import { cssDaTela } from '../ui.js?v=202612170448';
+import { esc, ic, modal, primeiroNome } from '../ui.js?v=202612170508';
+import * as C from '../conta.js?v=202612170508';
+import * as D from '../dados.js?v=202612170508';
+import { cssDaTela } from '../ui.js?v=202612170508';
 await cssDaTela(import.meta.url);
 
 const COR = { fundo: '#1b0039', card: '#26004F', sol: '#dfff3f', lilas: '#C9A8FF', branco: '#ffffff' };
@@ -54,7 +54,7 @@ async function desenhar(cv, m, foto, link) {
   const nome = C.visitante() ? '' : primeiroNome(C.E.perfil?.nome);
   ctx.fillText(nome ? `${nome} fez com IA` : 'Feito com IA', P, H - 150);
   ctx.fillStyle = COR.lilas; ctx.font = "500 30px 'DM Sans', sans-serif";
-  ctx.fillText(link ? link.replace(/^https?:\/\//, '').slice(0, 52) : `Comunidade DRIVE · ${m.jornada}`.slice(0, 60), P, H - 100);
+  ctx.fillText(link ? link.replace(/^https?:\/\//, '').slice(0, 52) : `Drive AI · ${m.jornada}`.slice(0, 60), P, H - 100);
 }
 
 // Abre a vitória e resolve quando a pessoa fecha (aí vem o baú, o nível ou a medalha)
@@ -97,7 +97,7 @@ export async function mostrarVitoria(r, ref, proxima) {
     raiz.querySelector('[data-vit-baixar]').addEventListener('click', baixar);
     raiz.querySelector('[data-vit-compartilhar]').addEventListener('click', async () => {
       const f = await arquivo();
-      const texto = `Etapa concluída: ${m.titulo}. Feito com IA na Comunidade DRIVE.${link ? ` ${link}` : ''}`;
+      const texto = `Etapa concluída: ${m.titulo}. Feito com IA na Drive AI.${link ? ` ${link}` : ''}`;
       if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], text: texto }); } catch { /* cancelou */ } } else await baixar();
     });
   });

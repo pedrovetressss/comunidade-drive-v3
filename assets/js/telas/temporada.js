@@ -1,12 +1,12 @@
 // Temporada (parte 3.3, lote 6; planta 1.3): a jornada do mês, com o assunto de IA do momento, e a barra de prêmios grátis e Pro.
 // Também os prêmios da sequência (3, 7 e 30 dias). O servidor confere e entrega cada prêmio (schema-v3-temporada.sql);
 // a tela só mostra quanto falta e o botão de resgatar.
-import { esc, ic, img, toast } from '../ui.js?v=202612170448';
-import * as C from '../conta.js?v=202612170448';
-import * as D from '../dados.js?v=202612170448';
-import * as F from './forbia.js?v=202612170448';
-import { render, marcarTopoSujo } from '../app.js?v=202612170448';
-import { cssDaTela } from '../ui.js?v=202612170448';
+import { esc, ic, img, toast } from '../ui.js?v=202612170508';
+import * as C from '../conta.js?v=202612170508';
+import * as D from '../dados.js?v=202612170508';
+import * as F from './forbia.js?v=202612170508';
+import { render, marcarTopoSujo } from '../app.js?v=202612170508';
+import { cssDaTela } from '../ui.js?v=202612170508';
 await cssDaTela(import.meta.url);
 
 const hojeBR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
@@ -67,8 +67,8 @@ export async function blocoTemporada() {
     { ok: p.feitas >= g.ia.meta, icone: 'sparkles', titulo: g.ia.titulo, meta: 'Utilidade', prog: [p.feitas, g.ia.meta],
       texto: p.feitas >= g.ia.meta ? `${esc(g.ia.texto)} · já vale hoje` : esc(g.ia.texto), gatilho: 'nas primeiras etapas' },
     { ok: p.ilhaOk, icone: 'zap', titulo: g.pro.titulo, meta: 'Acesso', prog: [p.feitasGratis, p.nGratis],
-      texto: `ao conquistar a fase ${esc(p.ilhasGratis)}`,
-      acao: p.ilhaOk ? botao(`pro:temporada:${t.id}`, 'Resgatar') : '', gatilho: 'ao conquistar a fase grátis' },
+      texto: `ao conquistar a ilha ${esc(p.ilhasGratis)}`,
+      acao: p.ilhaOk ? botao(`pro:temporada:${t.id}`, 'Resgatar') : '', gatilho: 'ao conquistar a ilha grátis' },
     { ok: p.feitas >= g.bau.meta, icone: 'gift', titulo: g.bau.titulo, meta: 'Bônus', prog: [p.feitas, g.bau.meta],
       texto: esc(g.bau.texto),
       acao: p.feitas >= g.bau.meta ? botao(`bau:temporada:${t.id}`, 'Abrir o bônus', ` data-jornada="${esc(j.id)}"`) : '', gatilho: 'ao avançar nas etapas', arte: 'assets/midia/temporada/bau-gratis.webp' },
@@ -130,7 +130,7 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   const premio = b.dataset.premio;
   if (premio.startsWith('bau:')) {
-    const B = await import('./bau.js?v=202612170448');
+    const B = await import('./bau.js?v=202612170508');
     const jornada = b.dataset.jornada || (await F.proximaMissao())?.jornada?.id;
     B.mostrarBauPremio(premio, premio.includes('temporada') ? 'Recompensa da temporada' : 'Recompensa da sequência · 7 dias', jornada);
     return;
@@ -155,7 +155,7 @@ export async function metodo() {
   const M = 'assets/midia/temporada/';
   if (!C.pro()) {
     return { titulo, html: `<div class="pagina"><div class="pagina-corpo">
-      ${F.capa({ voltarHTML: F.voltar('#/jornada', 'Em alta'), titulo, objetivo: mt.linha || (n && n.linha) || '', midia: img(`${M}metodo.webp`, `${M}metodo-640.webp`, titulo, { eager: true }) })}
+      ${F.capa({ voltarHTML: F.voltar('#/em-alta', 'Em alta'), titulo, objetivo: mt.linha || (n && n.linha) || '', midia: img(`${M}metodo.webp`, `${M}metodo-640.webp`, titulo, { eager: true }) })}
       ${F.porta('pro')}</div></div>` };
   }
   const precos = mt.precos || n?.preco || [];
@@ -164,7 +164,7 @@ export async function metodo() {
   return {
     titulo,
     html: `<div class="pagina"><div class="pagina-corpo">
-      ${F.capa({ voltarHTML: F.voltar('#/jornada', `Temporada ${t.n} · método do mês`), titulo, objetivo: mt.linha || n?.linha || '',
+      ${F.capa({ voltarHTML: F.voltar('#/em-alta', `Temporada ${t.n} · método do mês`), titulo, objetivo: mt.linha || n?.linha || '',
         midia: img(`${M}metodo.webp`, `${M}metodo-640.webp`, titulo, { eager: true }), acoes: F.botaoCopiarLink() })}
       ${mt.oferta ? F.bloco('oferta', `<p>${esc(mt.oferta)}</p>`, 'O que oferecer') : ''}
       ${F.bloco('quem', `<p>${esc(mt.quem_paga || n?.quem_paga || '')}</p>`, 'Para quem vender')}
@@ -174,5 +174,16 @@ export async function metodo() {
         ${x.link ? `<p><a class="btn pequeno" href="${esc(x.link.href)}">${esc(x.link.rotulo)}${ic('arrow-right')}</a></p>` : ''}</div></li>`).join('')}</ol>`, 'Do zero ao primeiro cliente')}
       ${cuidados.length ? F.praticas(cuidados, 'Cuidados') : ''}
     </div></div>`,
+  };
+}
+
+
+// Em alta: só a Season real do mês (o que está hypado), sem o mapa da Jornada dentro.
+export async function telaEmAlta() {
+  const bloco = await blocoTemporada();
+  return {
+    titulo: 'Em alta',
+    html: `<header class="cab"><h1>Em alta</h1><p>O método do mês, com recompensas para quem faz as etapas. Muda todo mês.</p></header>
+    ${bloco || '<div class="card vazio"><h2>Nenhuma Season aberta agora</h2><p>A próxima entra no começo do mês. Enquanto isso, siga na <a href="#/jornada">Jornada</a>.</p></div>'}`,
   };
 }

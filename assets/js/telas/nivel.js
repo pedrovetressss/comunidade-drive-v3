@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA, logoImg } from '../marca.js?v=202612170448';
-import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612170448';
-import * as C from '../conta.js?v=202612170448';
-import * as D from '../dados.js?v=202612170448';
-import * as F from './forbia.js?v=202612170448';
-import { cssDaTela } from '../ui.js?v=202612170448';
+import { MARCA, logoImg } from '../marca.js?v=202612170508';
+import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612170508';
+import * as C from '../conta.js?v=202612170508';
+import * as D from '../dados.js?v=202612170508';
+import * as F from './forbia.js?v=202612170508';
+import { cssDaTela } from '../ui.js?v=202612170508';
 await cssDaTela(import.meta.url);
 
 export async function linhaNivel() {
@@ -153,7 +153,7 @@ export async function certificado() {
   const libera = niv.niveis[cfg.a_partir_do_nivel - 1];
   const previa = n < cfg.a_partir_do_nivel && !C.admin()
     ? `Prévia · sai quando você chegar a ${libera.nome} (faltam ${Math.max(0, libera.missoes_acumuladas - feitas)} etapas)` : '';
-  const texto = `chegou ao <b>progresso ${at.n} · ${esc(at.nome)}</b> na Comunidade DRIVE: ${esc(at.frase.charAt(0).toLowerCase() + at.frase.slice(1))} Foram ${feitas} ${feitas === 1 ? 'etapa prática concluída' : 'etapas práticas concluídas'} com IA.`;
+  const texto = `chegou ao <b>progresso ${at.n} · ${esc(at.nome)}</b> na Drive AI: ${esc(at.frase.charAt(0).toLowerCase() + at.frase.slice(1))} Foram ${feitas} ${feitas === 1 ? 'etapa prática concluída' : 'etapas práticas concluídas'} com IA.`;
   const grupos = [
     { titulo: 'Jornadas', itens: js.map((j) => { const ms = D.missoesDe(j); const f = ms.filter((m) => C.feito('missao', m.id)).length; return { ok: f === ms.length, txt: `${j.titulo}: ${f} de ${ms.length} etapas` }; }) },
   ];
@@ -177,7 +177,7 @@ export async function certificadoEngenharia() {
   const completo = feitas === ms.length;
   const previa = !completo && !C.admin() ? `Prévia · sai quando você concluir as fases 1 a 6 (faltam ${ms.length - feitas} de ${ms.length} etapas)` : '';
   const sessoes = ilhas.reduce((a, i) => a + (i.sessoes || 0), 0);
-  const texto = `concluiu a <b>Engenharia de IA</b>, o curso completo da Comunidade DRIVE: ${ilhas.length} fases, de Fundamentos a Especialização, com ${ms.length} etapas e ${sessoes} sessões de estudo, construindo RAG, agentes, avaliação, segurança e produção.`;
+  const texto = `concluiu a <b>Engenharia de IA</b>, o curso completo da Drive AI: ${ilhas.length} ilhas, de Fundamentos a Especialização, com ${ms.length} etapas e ${sessoes} sessões de estudo, construindo RAG, agentes, avaliação, segurança e produção.`;
   const grupos = j.ilhas.map((i) => ({ titulo: i.titulo, itens: i.missoes.map((m) => ({ ok: C.feito('missao', m.id), txt: `Etapa ${m.numero} · ${m.titulo}` })) }));
   return {
     titulo: cfg.titulo,

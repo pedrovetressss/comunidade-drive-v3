@@ -1,7 +1,7 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612170448';
-import { evento } from './uso.js?v=202612170448';
+import { sb } from './supabase.js?v=202612170508';
+import { evento } from './uso.js?v=202612170508';
 
 export const E = {
   usuario: null,
@@ -46,6 +46,13 @@ export async function cadastrar(nome, email, senha) {
   if (error) throw traduzir(error);
   if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) throw new Error('Este e-mail já tem conta. Entre ou recupere a senha.');
   return { confirmado: Boolean(data.session) };
+}
+// Visitante gera sem senha: sessão anônima com a cota do grátis (mesmo caminho da LP)
+export async function entrarVisitante() {
+  const { data, error } = await sb.auth.signInAnonymously();
+  if (error || !data.session) throw traduzir(error || new Error('Não deu para começar sem cadastro agora.'));
+  await carregar(data.session.user);
+  return data.session;
 }
 export async function sair() {
   const { error } = await sb.auth.signOut();

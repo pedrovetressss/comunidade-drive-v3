@@ -1,7 +1,7 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612170448';
-import { raiz } from './marca.js?v=202612170448';
-export { enderecoSeguro } from './endereco.js?v=202612170448';
+import { ICONES } from './icones.js?v=202612170508';
+import { raiz } from './marca.js?v=202612170508';
+export { enderecoSeguro } from './endereco.js?v=202612170508';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);
@@ -11,7 +11,7 @@ export const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // Ícone de linha (Tabler Icons, traço 2)
 export function ic(nome, cls = '') {
   const corpo = ICONES[nome] || ICONES.circle || '';
-  return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${corpo}</svg>`;
+  return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${corpo}</svg>`;
 }
 
 // Caminho de mídia relativo à raiz do site
@@ -124,15 +124,15 @@ export function modal(html, { classe = '', aoFechar = null } = {}) {
   return fechar;
 }
 
-// ---------- Tema (Escuro é o padrão; a escolha fica no navegador) ----------
+// ---------- Tema (Drive é o padrão, hierarquia da LP; a escolha fica no navegador) ----------
 export const TEMAS = [
   { id: 'escuro', nome: 'Escuro', icone: 'moon' },
   { id: 'marca', nome: 'Drive', icone: 'palette' },
   { id: 'claro', nome: 'Claro', icone: 'sun' },
 ];
-export const temaAtual = () => { try { return localStorage.getItem('drive-tema') || 'escuro'; } catch { return 'escuro'; } };
+export const temaAtual = () => { try { return localStorage.getItem('drive-tema') || 'marca'; } catch { return 'marca'; } };
 export function aplicarTema(t = temaAtual()) {
-  if (!TEMAS.some((x) => x.id === t)) t = 'escuro';
+  if (!TEMAS.some((x) => x.id === t)) t = 'marca';
   document.documentElement.dataset.tema = t;
   try { localStorage.setItem('drive-tema', t); } catch { /* navegador sem armazenamento */ }
   $$('[data-tema-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.temaBtn === t)));

@@ -6,14 +6,14 @@
    ===================================================================== */
 :root,
 [data-tema="marca"] {
-  --fundo: var(--drive-tela);          /* #1b0039 */
-  --superficie: var(--drive-noite);    /* #26004F */
-  --superficie-2: #310a66;
+  --fundo: #0b021d;          /* sólido noite da LP, sem aurora */
+  --superficie: #160338;    /* card da LP */
+  --superficie-2: #1e0550;
   --borda: rgba(201, 168, 255, .16);
   --borda-forte: rgba(201, 168, 255, .32);
   --texto: var(--drive-branco);
   --texto-2: var(--drive-texto-sobre-noite); /* #D9C6FF */
-  --texto-3: #b9a3e8;
+  --texto-3: #c4aef2;
   --link: #d4bfff;
   --acao: var(--drive-sol);
   --acao-hover: var(--drive-sol-hover);
@@ -235,7 +235,7 @@ hr { border: 0; border-top: 1px solid var(--borda); margin: 32px 0; }
 /* ---------- Barra de progresso ---------- */
 .barra { height: 8px; border-radius: 99px; background: var(--apagado); overflow: hidden; }
 .barra i { display: block; height: 100%; border-radius: 99px; background: var(--destaque); transition: width var(--drive-dur-barra) var(--drive-ease-suave); }
-[data-tema="marca"] .barra i, :root:not([data-tema]) .barra i { background: var(--drive-grad-barra); }
+[data-tema="marca"] .barra i, :root:not([data-tema]) .barra i { background: var(--drive-sol); } /* um lima só, sem gradiente */
 /* ---------- Linha do nível (Início) ---------- */
 /* ---------- Filtros ---------- */
 .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
@@ -1150,3 +1150,31 @@ body.pub { min-height: 100vh; background: var(--fundo); color: var(--texto); }
   .abas-negocios a { min-height: 62px; padding: 6px 2px; border-radius: 12px; font-size: .6875rem; }
   .abas-negocios .ic { width: 19px; height: 19px; }
 }
+
+/* Sincronia LP 17/12: marca só texto, abertura por nível, execução quadro branco */
+.marca-link b { font-size: 1.25rem; }
+.marca-mini b { font: 800 1.5rem/1.1 var(--drive-font-display); }
+.ini-jornada, .ini-nivel { display: grid; gap: 12px; margin-bottom: 32px; }
+.ini-jornada h1, .ini-nivel h1 { margin: 0; max-width: 18ch; }
+.ini-jornada .subtitulo { margin: 0; color: var(--texto-2); max-width: 62ch; }
+.progresso-passos { display: grid; gap: 8px; margin-bottom: 16px; padding: 16px; border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie); }
+.progresso-passos small { display: block; color: var(--texto-3); }
+.progresso-passos .pp-barra { display: block; height: 8px; border-radius: 999px; background: var(--apagado); overflow: hidden; }
+.progresso-passos .pp-barra i { display: block; height: 100%; background: var(--drive-sol); border-radius: 999px; transition: width .3s; }
+.passo.quadro { background: #fff; color: #1b0039; border-color: #e6def5; border-radius: 16px; }
+.passo.quadro .passo-n { background: #1b0039; color: #fff; }
+.passo.quadro.feito { outline: 3px solid var(--drive-sol); }
+.passo.quadro.feito .passo-n { background: var(--drive-sol); color: #1b0039; }
+.passo.quadro .passo-txt { color: #3d2b5c; }
+.passo.quadro .passo-txt > p { color: #3d2b5c; }
+.passo.quadro .passo-acao { font-size: 1.125rem; color: #1b0039 !important; }
+.passo.quadro .como-saber { background: #f3f8d8; color: #1b0039; }
+.passo.quadro .prompt-rotulo, .passo.quadro .prompt-volta { color: #3d2b5c; }
+.passo-visual { display: flex; align-items: center; gap: 16px; padding: 16px; margin-bottom: 12px; border-radius: 12px; background: #f6f1ff; color: #500397; }
+.passo-visual .ic { width: 44px; height: 44px; flex: none; }
+.passo-visual span { display: grid; gap: 8px; flex: 1; }
+.passo-visual i { display: block; height: 10px; border-radius: 999px; background: #d9c6ff; }
+.passo-visual i:nth-child(2) { width: 72%; background: var(--drive-sol); }
+.passo-visual i:nth-child(3) { width: 48%; }
+.passo-feito { display: flex; align-items: center; gap: 10px; margin-top: 16px; min-height: 48px; padding: 10px 14px; border: 1px solid #d9c6ff; border-radius: 12px; font-weight: 700; color: #1b0039; cursor: pointer; }
+.passo-feito input { width: 22px; height: 22px; accent-color: #500397; }

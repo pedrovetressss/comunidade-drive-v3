@@ -1,11 +1,11 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612170448';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612170448';
-import * as C from '../conta.js?v=202612170448';
-import * as D from '../dados.js?v=202612170448';
-import { render } from '../app.js?v=202612170448';
-import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612170448';
-import './planos.js?v=202612170448'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
+import { MARCA } from '../marca.js?v=202612170508';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612170508';
+import * as C from '../conta.js?v=202612170508';
+import * as D from '../dados.js?v=202612170508';
+import { render } from '../app.js?v=202612170508';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612170508';
+import './planos.js?v=202612170508'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
 await cssDaTela(import.meta.url);
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -124,7 +124,7 @@ export async function voce() {
             : `<small><a href="#/planos">Certificados no Pro</a></small>`}</span></section>
         </div>
         <section class="card voce-config" aria-label="Perfil">
-          ${linha('#/criadores', 'lock', 'Criadores', 'Em breve')}
+          ${linha('#/jornada', 'map', 'Jornada', 'Seu caminho de ilhas e etapas')}
           ${linha('#/perfil', 'key-round', 'Segurança', 'Trocar a senha')}
           <div class="voce-linha voce-tema">${ic('palette')}<span><b>Tema</b><small>Fica salvo neste navegador.</small></span>${temasHTML()}</div>
           ${p.onboarding_ok ? '' : linha('#/quiz', 'repeat', 'Seu plano de estudo', 'Responda as 5 perguntas para ter o seu plano.')}
@@ -152,7 +152,7 @@ export async function comoFunciona() {
       <section class="secao"><h2>Como ela ajuda</h2>
         <p class="mudo">Cada etapa termina com algo pronto para usar: uma página de vendas no ar, um assistente respondendo no WhatsApp, um mês de posts planejado.</p></section>
       <section class="secao"><h2>Como usar, em 3 passos</h2><ol style="display:grid;gap:10px;list-style:none;padding:0;margin-top:12px">
-        ${passo(1, 'Escolha uma jornada', 'A aba Em alta mostra o mapa com todas as fases e a sua próxima etapa. Nunca usou IA? Comece por "Aprenda a usar o Claude".')}
+        ${passo(1, 'Escolha uma jornada', 'A Jornada mostra o mapa com todas as ilhas e a sua próxima etapa. Nunca usou IA? Comece por "Aprenda a usar o Claude".')}
         ${passo(2, 'Siga o passo a passo', 'Copie o prompt pronto, cole na IA e confira o resultado.')}
         ${passo(3, 'Clique em "Deu certo"', 'A etapa fica marcada e conta para o seu progresso.')}</ol></section>
       <section class="secao"><h2>Fases, bônus e sequência</h2>

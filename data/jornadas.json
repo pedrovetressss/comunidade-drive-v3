@@ -3560,7 +3560,8 @@
    "ilhas": [
     {
      "id": "claude-do-zero-1",
-     "titulo": "Começo",
+     "titulo": "Usar o Claude na sua tarefa",
+     "linha": "Primeira resposta útil e seu primeiro arquivo",
      "pro": false,
      "pro_motivo": "ilha 1: 100% grátis (Pedro 08/12)",
      "missoes": [
@@ -3667,7 +3668,8 @@
     },
     {
      "id": "claude-do-zero-2",
-     "titulo": "Pedir bem",
+     "titulo": "Pedir bem e revisar",
+     "linha": "Contexto, exemplo e plano antes de construir",
      "pro": false,
      "pro_motivo": "grátis: é a base de todo o resto",
      "missoes": [
@@ -3767,7 +3769,8 @@
     },
     {
      "id": "claude-do-zero-3",
-     "titulo": "Claude Code configurado",
+     "titulo": "Claude Code no seu computador",
+     "linha": "Seu jeito, plugins e travas de segurança",
      "pro": true,
      "pro_motivo": "Pro: configuração de quem já usa todo dia",
      "missoes": [
@@ -3924,7 +3927,8 @@
     },
     {
      "id": "claude-do-zero-4",
-     "titulo": "Avançado",
+     "titulo": "Criar com o Claude",
+     "linha": "Ajudantes, economia e time de IAs",
      "pro": true,
      "pro_motivo": "Pro: nível avançado",
      "missoes": [
