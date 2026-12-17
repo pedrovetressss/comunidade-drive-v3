@@ -1,9 +1,9 @@
 // Conquistas (parte 3.3): sequência com folgas e os prêmios dela, e medalhas de ilhas, missões, dias seguidos e temporada (sem ranking, pedido do Pedro). Nenhuma ação limão.
-import { esc, ic, data } from '../ui.js?v=202612170713';
-import * as C from '../conta.js?v=202612170713';
-import * as D from '../dados.js?v=202612170713';
-import { cssDaTela } from '../ui.js?v=202612170713';
-import { linhaNivel, nivelVisualHTML } from './nivel.js?v=202612170713';
+import { esc, ic, data } from '../ui.js?v=202612170726';
+import * as C from '../conta.js?v=202612170726';
+import * as D from '../dados.js?v=202612170726';
+import { cssDaTela } from '../ui.js?v=202612170726';
+import { linhaNivel, nivelVisualHTML } from './nivel.js?v=202612170726';
 await cssDaTela(import.meta.url);
 
 // Quanto falta para cada medalha (o servidor é quem concede; aqui é só para mostrar o caminho)
@@ -16,7 +16,7 @@ export async function progressoBadge(b) {
     // Ilha conquistada = todas as missões dela concluídas, em qualquer jornada
     const js = (await D.jornadas()).jornadas;
     atual = js.flatMap((j) => j.ilhas).filter((i) => i.missoes.length && i.missoes.every((m) => C.feito('missao', m.id))).length;
-    unidade = 'fases';
+    unidade = 'ilhas';
   } else if (c.tipo === 'missoes') { atual = missoes; }
   else if (c.tipo === 'melhor_sequencia') { atual = C.E.perfil?.melhor_streak || 0; unidade = 'dias seguidos'; }
   else if (c.tipo === 'temporada') {
@@ -29,7 +29,7 @@ export async function progressoBadge(b) {
   const falta = Math.max(0, meta - atual);
   return { ok, atual: Math.min(atual, meta), meta, falta, unidade, quando: C.E.badges.get(b.id) };
 }
-const UM = { 'etapas': 'etapa', fases: 'fase', 'dias seguidos': 'dia seguido' };
+const UM = { 'etapas': 'etapa', ilhas: 'ilha', 'dias seguidos': 'dia seguido' };
 const faltaTexto = (p) => `${p.falta === 1 ? 'Falta' : 'Faltam'} ${p.falta} ${p.falta === 1 ? UM[p.unidade] || p.unidade : p.unidade}`;
 
 export function sequenciaHTML(conq, { curto = false, push = null } = {}) {
@@ -51,7 +51,7 @@ export function sequenciaHTML(conq, { curto = false, push = null } = {}) {
 
 export async function conquistas() {
   const [conq, L] = await Promise.all([D.conquistas(), linhaNivel()]);
-  const P = await import('../push.js?v=202612170713');
+  const P = await import('../push.js?v=202612170726');
   // Sem conferir o aviso, a caixa não aparece — mostrar desligado sem saber
   // seria mentir o estado, e derrubar a tela inteira por isso também não.
   const push = P.suportado() && !C.visitante()
@@ -83,7 +83,7 @@ export async function conquistas() {
     titulo: conq.titulo,
     classe: 'cq',
     html: `<header class="cab"><h1>${esc(conq.titulo)}</h1><p>${esc(conq.intro)}</p></header>
-      <section class="secao cq-topo"><div class="card pad cq-nivel">${nivelVisualHTML(L, { tamanho: 'm', href: '#/nivel' })}</div>${sequenciaHTML(conq, { push })}${(await import('./temporada.js?v=202612170713')).premiosSequencia(conq)}</section>
+      <section class="secao cq-topo"><div class="card pad cq-nivel">${nivelVisualHTML(L, { tamanho: 'm', href: '#/nivel' })}</div>${sequenciaHTML(conq, { push })}${(await import('./temporada.js?v=202612170726')).premiosSequencia(conq)}</section>
       <section class="secao"><div class="cq-cab"><h2>Medalhas</h2><span class="cq-total"><b>${ganhas}</b> de ${total} conquistadas</span></div>
         <div class="cq-barra"><i style="width:${total ? Math.round((ganhas / total) * 100) : 0}%"></i></div>${grupos.join('')}</section>`,
   };

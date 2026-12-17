@@ -1,13 +1,13 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612170713';
-import * as C from '../conta.js?v=202612170713';
-import * as D from '../dados.js?v=202612170713';
-import * as F from './forbia.js?v=202612170713';
-import { cssDaTela } from '../ui.js?v=202612170713';
+import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612170726';
+import * as C from '../conta.js?v=202612170726';
+import * as D from '../dados.js?v=202612170726';
+import * as F from './forbia.js?v=202612170726';
+import { cssDaTela } from '../ui.js?v=202612170726';
 await cssDaTela(import.meta.url);
-import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612170713';
-import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612170713';
+import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612170726';
+import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612170726';
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
 const proximaDe = (j) => D.missoesDe(j).find((m) => !C.feito('missao', m.id)) || null;
@@ -106,7 +106,7 @@ export async function lista() {
           if (mi === 0) marcosAntes.push({ classe: 'marco-fase', altura: 64,
             html: `<span>${esc(fase.titulo)}</span>${aberta ? '' : '<span class="selo-premium pequeno">Pro</span>'}` });
           itens.push({ e, marcosAntes, rotulo: `Etapa ${m.numero}`,
-            status: e === 'feita' ? `${ic('check', 'p')}Feita` : e === 'trancada' ? '<span class="btn-premium-ilha">Pro</span><span class="sr">, trancada, conteúdo Pro</span>' : e === 'atual' ? 'Você está aqui' : 'Abrir',
+            status: e === 'feita' ? `${ic('check', 'p')}Feita` : e === 'trancada' ? '<span class="btn-premium-ilha">Pro</span><span class="sr">, trancada, conteúdo Pro</span>' : e === 'atual' ? '' : 'Abrir',
             aria: e === 'feita' ? 'concluída' : e === 'trancada' ? 'trancada, conteúdo Pro' : e === 'atual' ? 'você está aqui' : 'aberta',
             titulo: m.titulo, href: hrefMissao(j, m), capa: ARTES_ETAPAS[m.id] || fase.capa, capaRedonda: ARTES_ETAPAS[m.id] || fase.capa ? null : j.capa });
         });
@@ -114,10 +114,22 @@ export async function lista() {
     });
   });
   const idxAtual = Math.max(0, itens.findIndex((i) => i.e === 'atual'));
+  // Card horizontal da jornada atual da pessoa (imagem que já era da jornada),
+  // no lugar do banner do Em alta, que não tem a ver com esta tela (Pedro, 17/12).
+  const feitasAtual = jornadaAtual ? feitasDe(jornadaAtual) : 0;
+  const totalAtual = jornadaAtual ? totalDe(jornadaAtual) : 0;
+  const cardAtual = jornadaAtual ? `<article class="card largo explicacao jornada-atual">
+    <div class="midia">${img(jornadaAtual.capa, v640(jornadaAtual.capa), jornadaAtual.titulo, { eager: true })}</div>
+    <div class="largo-corpo"><span class="rotulo">${feitasAtual ? 'Continue de onde parou' : 'Sua jornada'}</span>
+      <h2>${esc(jornadaAtual.titulo)}</h2>
+      <p class="subtitulo">${esc(jornadaAtual.subtitulo)}</p>
+      <p class="mudo">${feitasAtual} de ${totalAtual} etapas feitas${etapaAtual ? ` · agora: etapa ${etapaAtual.numero}, ${esc(etapaAtual.titulo)}` : ''}</p>
+      <p><a class="btn acao" href="${etapaAtual ? hrefMissao(jornadaAtual, etapaAtual) : `#/jornada/${jornadaAtual.id}`}">${etapaAtual ? (feitasAtual ? `Continuar na etapa ${etapaAtual.numero}` : 'Começar') : 'Ver a jornada'}${ic('arrow-right')}</a></p>
+    </div></article>` : '';
   return {
     titulo: 'Jornada',
     html: `<header class="cab"><h1>Jornada</h1><p>Todas as ilhas num caminho só, do Aprendiz à Referência. Toque na ilha para entrar na etapa.</p></header>
-    <p class="aviso-quiz">${ic('trophy', 'p')}<span><b>Em alta:</b> o método do mês, com recompensas.</span><a class="btn pequeno" href="#/em-alta">Ver o Em alta</a></p>
+    ${cardAtual}
     ${mapaIlhas(itens, idxAtual, 'Todas as etapas da Jornada', 'Etapa', { rolavel: true })}
     ${certificado}`,
     montar: (el, sinal) => ligarRevelacao(el, sinal),
@@ -142,7 +154,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612170713').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612170726').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha o pino e a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
@@ -186,7 +198,7 @@ export function desenhoEtapas(j, { comPino = true } = {}) {
       const e = feita ? 'feita' : !aberta ? 'trancada' : atual && m.id === atual.id ? (comPino ? 'atual' : 'aberta') : 'aberta';
       return { e, classe: atual && m.id === atual.id && !comPino ? 'acesa' : '',
         rotulo: `Etapa ${m.numero}`,
-        status: e === 'feita' ? `${ic('check', 'p')}Feita` : e === 'trancada' ? '<span class="btn-premium-ilha">Pro</span><span class="sr">, trancada, conteúdo Pro</span>' : e === 'atual' ? 'Você está aqui' : 'Abrir',
+        status: e === 'feita' ? `${ic('check', 'p')}Feita` : e === 'trancada' ? '<span class="btn-premium-ilha">Pro</span><span class="sr">, trancada, conteúdo Pro</span>' : e === 'atual' ? '' : 'Abrir',
         aria: e === 'feita' ? 'concluída' : e === 'trancada' ? 'trancada, conteúdo Pro' : e === 'atual' ? 'você está aqui' : 'aberta',
         titulo: m.titulo, href: hrefMissao(j, m), capa: ARTES_ETAPAS[m.id] || fase.capa, capaRedonda: ARTES_ETAPAS[m.id] || fase.capa ? null : j.capa };
     });
@@ -223,7 +235,7 @@ export function mapaIlhas(itens, atual, rotulo, nomeDaIlha = 'Ilha', { rolavel =
     const [x, y] = LARGO[k], [mx, my] = ESTREITO[k];
     const arte = i.capa ? `<span class="ilha-img">${img(i.capa, v640(i.capa), '')}` : `<span class="ilha-img redonda">${img(i.capaRedonda, v640(i.capaRedonda), '')}`;
     return `<li class="ilha ${e}${i.classe ? ` ${esc(i.classe)}` : ''} ${k % 2 ? 'baixa' : 'alta'} ${k % 2 ? 'dir' : 'esq'}"${rolavel ? ' data-revelar' : ''} style="--x:${x / 10}%;--y:${(y / 540) * 100}%;--mx:${(mx / 360) * 100}%;--my:${(my / ALTURA) * 100}%;--ordem:${k};--atraso:${(k * 0.7) % 3}s">
-      <a href="${esc(enderecoSeguro(i.href, { interno: true }))}" aria-label="${nomeDaIlha} ${k + 1}: ${esc(i.titulo)}. ${e === 'atual' ? 'Você está aqui. ' : ''}${esc(i.aria || status.replace(/<[^>]+>/g, ''))}">
+      <a href="${esc(enderecoSeguro(i.href, { interno: true }))}" aria-label="${esc(i.rotulo || `${nomeDaIlha} ${k + 1}`)}: ${esc(i.titulo)}. ${e === 'atual' ? 'Você está aqui. ' : ''}${esc(i.aria || status.replace(/<[^>]+>/g, ''))}">
         ${arte}${e === 'atual' ? `<span class="voce-pino" aria-hidden="true">${inicial}</span>` : ''}${e === 'trancada' ? `<span class="ilha-cadeado">${ic('lock')}</span>` : ''}${e === 'feita' ? `<span class="ilha-ok" aria-hidden="true">${ic('check')}</span>` : ''}</span>
         <span class="ilha-txt">${e === 'atual' ? '<span class="etiqueta-voce">Você está aqui</span>' : `<small>${esc(i.rotulo || `${nomeDaIlha} ${k + 1}`)}</small>`}
           <b>${esc(i.titulo)}</b><small class="ilha-status">${status}</small></span>
@@ -440,12 +452,14 @@ export async function missao(id, n) {
   const passosFeitos = new Set((C.lembrado('passos') || {})[m.id] || []);
   const iconePasso = (p) => p.prompt ? 'copy' : p.comando ? 'terminal' : /abra|acesse|entre em|site|clique/i.test(p.texto) ? 'external-link' : /arquivo|pasta|salve|crie o/i.test(p.texto) ? 'file-text' : /confira|teste|veja se|compare/i.test(p.texto) ? 'circle-check' : 'play';
   const acaoPasso = (p) => { const s = String(p.texto || '').replace(/\*\*/g, '').split(/(?<=[.!?])\s+/)[0]; return s.length > 140 ? `${s.slice(0, 137)}…` : s; };
+  // O destaque já é a primeira frase do passo; o texto abaixo mostra só o resto,
+  // sem repetir a mesma frase em sequência.
+  const restoPasso = (p) => String(p.texto || '').split(/(?<=[.!?])\s+/).slice(1).join(' ').trim();
   const totalPassos = (c.passos || []).length;
   const passos = `${totalPassos ? `<div class="progresso-passos" role="progressbar" aria-valuemin="0" aria-valuemax="${totalPassos}" aria-valuenow="${passosFeitos.size}" aria-label="Passos feitos nesta etapa"><span><b data-passos-conta>${passosFeitos.size} de ${totalPassos} passos feitos</b><small>Faça um, marque feito e siga para o próximo.</small></span><span class="pp-barra"><i data-passos-barra style="width:${totalPassos ? Math.round(passosFeitos.size / totalPassos * 100) : 0}%"></i></span></div>` : ''}
     <ol class="passos execucao">${(c.passos || []).map((p, k) => `<li class="passo quadro${passosFeitos.has(k) ? ' feito' : ''}" data-passo="${k}"><span class="passo-n">${passosFeitos.has(k) ? ic('check') : k + 1}</span><div class="passo-txt">
-      <div class="passo-visual" aria-hidden="true">${ic(iconePasso(p), 'g')}<span><i></i><i></i><i></i></span></div>
-      <p class="passo-acao"><b>${esc(acaoPasso(p))}</b></p>
-      <p>${F.mdl(p.texto)}</p>${p.comando ? F.cmd(p.comando) : ''}${p.prompt ? F.prompt({ texto: p.prompt, rotulo: p.rotulo }) : ''}
+      <p class="passo-acao">${ic(iconePasso(p), 'g')}<b>${esc(acaoPasso(p))}</b></p>
+      ${restoPasso(p) ? `<p>${F.mdl(restoPasso(p))}</p>` : ''}${p.comando ? F.cmd(p.comando) : ''}${p.prompt ? F.prompt({ texto: p.prompt, rotulo: p.rotulo }) : ''}
       ${F.comoSaber(p.como_saber)}
       <label class="passo-feito"><input type="checkbox" data-passo-feito="${k}" ${passosFeitos.has(k) ? 'checked' : ''}> Feito, próximo passo</label></div></li>`).join('')}</ol>
     ${F.comoSaber(comoSaber, 'No fim desta etapa')}

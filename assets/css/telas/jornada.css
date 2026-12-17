@@ -1,4 +1,14 @@
 /* Estilo só da tela jornada (assets/js/telas/jornada.js carrega este arquivo antes de desenhar). O que é comum fica no v3.css. */
+/* Card horizontal da jornada atual: imagem contida na coluna, sem vazar sobre o texto */
+.jornada-atual { grid-template-columns: minmax(260px, 300px) minmax(0, 1fr); }
+.card.largo.explicacao.jornada-atual .midia { min-width: 0; min-height: 0; height: 100%; aspect-ratio: auto; overflow: hidden; }
+.card.largo.explicacao.jornada-atual .midia > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.jornada-atual .largo-corpo { min-width: 0; }
+.jornada-atual h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.12; }
+@media (max-width: 700px) {
+  .jornada-atual { grid-template-columns: 132px minmax(0, 1fr); }
+  .jornada-atual h2 { font-size: 1.375rem; }
+}
 .ilhas-3d .trilha { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ilhas-3d .trilha.estreita { display: none; }
 .ilhas-3d .trilha path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }

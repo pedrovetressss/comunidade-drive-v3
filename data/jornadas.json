@@ -5,7 +5,7 @@
    "id": "jarvis",
    "ordem": 1,
    "titulo": "Crie seu JARVIS",
-   "subtitulo": "Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO de graça.",
+   "subtitulo": "Crie seu assistente pessoal com IA, com memória das suas notas. Precisa instalar no seu computador e conectar uma chave ou plano.",
    "capa": "assets/midia/capas/jornadas/jarvis-robo.svg",
    "bau_opcoes": [
     "jarvis: JARVIS com memória",
@@ -303,7 +303,7 @@
    "id": "pagina-de-vendas",
    "ordem": 2,
    "titulo": "Monte sua página de vendas",
-   "subtitulo": "Crie a página que faz o cliente chamar no WhatsApp ou comprar, que abre rápido no celular (nota 100 no teste do Google).",
+   "subtitulo": "Crie a página do seu negócio no ar, com botão para o cliente chamar no WhatsApp.",
    "capa": "assets/midia/capas/jornadas/vender-mais.webp",
    "fonte_principal": "matheusmongarde/chicote (SKILL.md, referências 01, 02, 04, 15 e 19, scripts); GitHub Pages (doc oficial)",
    "negocio": "google-maps-e-ias",
@@ -343,7 +343,7 @@
           "como_saber": "Você tem a ficha preenchida, com uma ação só como venda e a prova que existe de verdade."
          },
          {
-          "texto": "Crie uma pasta **minha-pagina** dentro da sua pasta de usuário. Copie a ficha que a IA devolveu e salve nessa pasta como **ficha.md** (no Bloco de Notas: Salvar como, tipo \"Todos os arquivos\"). Faça o mesmo com a composicao.md na missão 3."
+          "texto": "Crie uma pasta **minha-pagina** dentro da sua pasta de usuário. Copie a ficha que a IA devolveu e salve nessa pasta como **ficha.md** (no Bloco de Notas: Salvar como, tipo \"Todos os arquivos\"). Faça o mesmo com a composicao.md na etapa 3."
          }
         ],
         "como_saber": "A ficha.md está salva na pasta minha-pagina: tudo daqui para frente lê dela."
@@ -419,7 +419,7 @@
           "rotulo": "Prompt para colar no Claude Code"
          },
          {
-          "texto": "**Sem plano pago do Claude?** Use o agy (missão 1 do JARVIS). O chicote funciona em qualquer agente que lê arquivos: comece a mensagem com \"Leia $HOME/chicote/SKILL.md e siga como /chicote:\" no lugar de \"/chicote\". Vale para todas as missões desta jornada."
+          "texto": "**Sem plano pago do Claude?** Use o agy (etapa 1 do JARVIS). O chicote funciona em qualquer agente que lê arquivos: comece a mensagem com \"Leia $HOME/chicote/SKILL.md e siga como /chicote:\" no lugar de \"/chicote\". Vale para todas as etapas desta jornada."
          },
          {
           "texto": "Quanto mais da história você contar (o que é, pra quem, o que conta como venda, a prova, o que você gosta e odeia), menos ela pergunta. Quando terminar, abra o arquivo .html que ela criou no navegador.",
@@ -608,7 +608,7 @@
        "conteudo": {
         "passos": [
          {
-          "texto": "Crie uma pasta para o seu conteúdo (ex.: **conteudo**) e abra o Claude Code dentro dela (`cd conteudo` e depois `claude`). Tudo desta jornada fica nessa pasta. Sem o plano pago do Claude? Use o Antigravity, que é grátis (veja a missão 1 do JARVIS), e cole o comando do passo seguinte. Instale a Last30Days, que busca o que as pessoas estão falando agora no Reddit, X, YouTube, TikTok e mais, e ordena pelo que teve curtida, voto e visualização de verdade. Digite no Claude Code, uma linha por vez:",
+          "texto": "Crie uma pasta para o seu conteúdo (ex.: **conteudo**) e abra o Claude Code dentro dela (`cd conteudo` e depois `claude`). Tudo desta jornada fica nessa pasta. Sem o plano pago do Claude? Use o Antigravity, que é grátis (veja a etapa 1 do JARVIS), e cole o comando do passo seguinte. Instale a Last30Days, que busca o que as pessoas estão falando agora no Reddit, X, YouTube, TikTok e mais, e ordena pelo que teve curtida, voto e visualização de verdade. Digite no Claude Code, uma linha por vez:",
           "comando": "/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days"
          },
          {
@@ -638,7 +638,7 @@
        "conteudo": {
         "passos": [
          {
-          "texto": "Instale as skills de pesquisa da ScrapeCreators. Elas acham os posts que foram muito acima do normal de um perfil e mineram os comentários. Precisam de uma chave: crie a conta em **scrapecreators.com**; conta nova vem com créditos grátis, sem cartão, que dão para esta missão. No terminal:",
+          "texto": "Instale as skills de pesquisa da ScrapeCreators. Elas acham os posts que foram muito acima do normal de um perfil e mineram os comentários. Precisam de uma chave: crie a conta em **scrapecreators.com**; conta nova vem com créditos grátis, sem cartão, que dão para esta etapa. No terminal:",
           "comando": "npx skills add ScrapeCreators/social-media-research-skills"
          },
          {
@@ -670,7 +670,7 @@
           "rotulo": "Prompt para colar no Claude Code"
          },
          {
-          "texto": "Agora o plano da semana, cruzando com a pesquisa das missões anteriores:",
+          "texto": "Agora o plano da semana, cruzando com a pesquisa das etapas anteriores:",
           "prompt": "Use a skill content-strategy com o product-marketing.md, a pesquisa.md e a concorrentes.md.\nMonte o plano de conteúdo da semana: 5 carrosséis, cada um com o tema, o ângulo, o gancho da capa, a pergunta do público que ele responde e o que eu quero que a pessoa faça no fim. Priorize o que apareceu nas duas pesquisas. Salve em plano-semana.md.",
           "rotulo": "Prompt para colar no Claude Code",
           "como_saber": "O plano-semana.md tem 5 carrosséis, cada um ligado a algo que o público pediu de verdade."
@@ -1139,7 +1139,7 @@
           "como_saber": "A execução manual aparece com o status Concluída."
          },
          {
-          "texto": "Na lista de Rotinas, use a chave ao lado da rotina para ligar ou pausar. Atenção: se o OpenBot estiver fechado às 9h, a execução daquele dia é pulada. Para não depender do seu computador ligado, veja a missão **Deixe a equipe ligada 24h**.",
+          "texto": "Na lista de Rotinas, use a chave ao lado da rotina para ligar ou pausar. Atenção: se o OpenBot estiver fechado às 9h, a execução daquele dia é pulada. Para não depender do seu computador ligado, veja a etapa **Deixe a equipe ligada 24h**.",
           "como_saber": "A rotina está ligada na lista."
          },
          {
@@ -1165,7 +1165,7 @@
           "como_saber": "A lista de bots mostra suas pastas."
          },
          {
-          "texto": "Dentro de cada pasta, um bot por área. A equipe do Davi tem **Estrategista**, **Comercial** (comercial, CRM e WhatsApp), **Tráfego e Dados**, **Builder** (sites, funis e apps), **Produtor de Vídeo**, **Copywriter** e **Suporte**. Escolha as áreas que você tem e peça a ficha de cada uma ao Bot Builder (missão Crie o bot que monta os outros bots):",
+          "texto": "Dentro de cada pasta, um bot por área. A equipe do Davi tem **Estrategista**, **Comercial** (comercial, CRM e WhatsApp), **Tráfego e Dados**, **Builder** (sites, funis e apps), **Produtor de Vídeo**, **Copywriter** e **Suporte**. Escolha as áreas que você tem e peça a ficha de cada uma ao Bot Builder (etapa Crie o bot que monta os outros bots):",
           "prompt": "Meu negócio: [o que você vende e para quem].\nQuero um bot para a área de [Comercial / Tráfego e Dados / Suporte / ...]. Ele cuida de [o que essa área faz no dia a dia]. Monte a ficha."
          },
          {
@@ -1191,7 +1191,7 @@
        "conteudo": {
         "passos": [
          {
-          "texto": "Contrate uma VPS com **Ubuntu 24.04**. O Davi usa a KVM 4 da Hostinger (paga R$ 129) e diz que sai mais barato que a hospedagem do próprio OpenBot. Esse é o único custo da missão.",
+          "texto": "Contrate uma VPS com **Ubuntu 24.04**. O Davi usa a KVM 4 da Hostinger (paga R$ 129) e diz que sai mais barato que a hospedagem do próprio OpenBot. Esse é o único custo da etapa.",
           "como_saber": "Você tem o IP da VPS e consegue entrar nela pelo terminal (ssh root@IP-DA-VPS)."
          },
          {
@@ -1314,7 +1314,7 @@
           "como_saber": "A pasta tem o film.html e o agente respondeu cada checagem de QA com um número."
          },
          {
-          "texto": "Abra um segundo terminal na mesma pasta e ligue um servidor local (no Mac, `python3`). Depois abra **http://127.0.0.1:8000/film.html** no navegador. Deixe esse terminal aberto: a próxima missão usa ele.",
+          "texto": "Abra um segundo terminal na mesma pasta e ligue um servidor local (no Mac, `python3`). Depois abra **http://127.0.0.1:8000/film.html** no navegador. Deixe esse terminal aberto: a próxima etapa usa ele.",
           "comando": "cd $HOME/meu-loop\npython -m http.server 8000",
           "como_saber": "O mascote laranja sobe e desce as 4 caixas e o vídeo volta ao começo sem salto visível."
          },
@@ -1347,7 +1347,7 @@
           "rotulo": "Prompt para colar no Claude Code (ou no agy)"
          },
          {
-          "texto": "Com o servidor da missão anterior ligado (`python -m http.server 8000` num terminal), rode o render no outro terminal, na mesma pasta:",
+          "texto": "Com o servidor da etapa anterior ligado (`python -m http.server 8000` num terminal), rode o render no outro terminal, na mesma pasta:",
           "comando": "python render.py",
           "como_saber": "Apareceu o film.mp4 na pasta, com 8 segundos."
          },
@@ -1427,7 +1427,7 @@
           "texto": "Algo saiu errado? Cole a frase do problema. Texto cortado na borda: `Every word is fully in frame or fully out. Never half cut.` Apareceram textos que você não pediu: `Only the text listed here appears on screen. Nothing else.` A câmera dá zoom para fingir energia: `No zooms. Cut on the beat; a beautiful angle holds for a whole beat.` Gradiente roxo ou bolas de luz: escreva o nome deles na linha BANS."
          },
          {
-          "texto": "Copie o `render.py` da missão de render para esta pasta, ligue o servidor (`python -m http.server 8000`), rode `python render.py` e exporte com o mesmo comando da missão anterior.",
+          "texto": "Copie o `render.py` da etapa de render para esta pasta, ligue o servidor (`python -m http.server 8000`), rode `python render.py` e exporte com o mesmo comando da etapa anterior.",
           "como_saber": "O MP4 da sua marca está pronto para postar."
          }
         ],
@@ -1758,7 +1758,7 @@
           "texto": "Abra **http://localhost:3000** e crie a sua conta (nome, e-mail e senha). Ele pergunta checkout, WhatsApp, Rastro e e-mail: clique em **pular por agora** em todos. Depois vá em **Conta e sistema → O que você vende** e escolha **site**. Deu erro no `better-sqlite3` durante a instalação? Rode `npm approve-scripts better-sqlite3 prisma @prisma/engines` e `npm install` de novo."
          },
          {
-          "texto": "**A busca é grátis e sem chave.** O Rastro abre um navegador de verdade no Google Maps no seu computador e já vem ligado. Em **Conexões → Rastro** você pode ligar também o **OpenStreetMap**, grátis e sem chave (no Brasil traz menos telefones). Google Places e Serper são opcionais: o Places pede chave da API do Google e o Serper tem créditos grátis para começar. Para esta missão, o Rastro basta."
+          "texto": "**A busca é grátis e sem chave.** O Rastro abre um navegador de verdade no Google Maps no seu computador e já vem ligado. Em **Conexões → Rastro** você pode ligar também o **OpenStreetMap**, grátis e sem chave (no Brasil traz menos telefones). Google Places e Serper são opcionais: o Places pede chave da API do Google e o Serper tem créditos grátis para começar. Para esta etapa, o Rastro basta."
          },
          {
           "texto": "Vá em **Rastro**. Em **O que procurar?** escreva o tipo de negócio (ex.: `dentista`), escolha a cidade, deixe **Vários de um tipo** e ligue **Só sem site**. Clique em **Buscar**. Os que têm nota alta e celular aparecem como **alvo quente**: marque e clique em **Pôr na esteira**. Se o Google pedir captcha, resolva na janela do navegador que o Rastro abriu.",
@@ -1850,7 +1850,7 @@
           "prompt": "Oi, tudo bem? Vi o perfil de vocês em [CIDADE] e notei um detalhe simples que costuma fazer cliente bom só perguntar preço e sumir antes de fechar. Posso te mandar rapidinho o que eu mudaria? Não tô vendendo nada."
          },
          {
-          "texto": "Respondeu que sim? Aí você manda **um único link**: o da prévia dele, que você publicou na missão anterior. Diga que é uma ideia de como ficaria e que o site final é feito do jeito do negócio dele. Feche com uma pergunta:",
+          "texto": "Respondeu que sim? Aí você manda **um único link**: o da prévia dele, que você publicou na etapa anterior. Diga que é uma ideia de como ficaria e que o site final é feito do jeito do negócio dele. Feche com uma pergunta:",
           "prompt": "O que você achou mais próximo do que vocês precisam?"
          },
          {
@@ -2123,7 +2123,7 @@
    "id": "atendimento-whatsapp",
    "ordem": 7,
    "titulo": "Coloque uma IA pra atender seus clientes e marcar reuniões",
-   "subtitulo": "Ela responde no WhatsApp, cobra no Pix, marca o horário e organiza cada cliente na etapa certa da venda, com o ZapFlow, grátis e no seu computador.",
+   "subtitulo": "Ela responde no WhatsApp num número secundário, com risco de bloqueio declarado. Para rodar 24h, precisa de servidor.",
    "capa": "assets/midia/capas/jornadas/atendimento-automatico.webp",
    "fonte_principal": "Matheus Mongarde (@mongarde_), #114: ZapFlow OS, github.com/matheusmongarde/zapflow (README e código lidos em 08/12/2026)",
    "negocio": "atendente-whatsapp",
@@ -2536,7 +2536,7 @@
           "texto": "Pode ser a sua marca ou um concorrente. Sem conector? Abra **facebook.com/ads/library**, busque a página e cole os textos dos anúncios no Claude com o mesmo pedido."
          },
          {
-          "texto": "Crie uma pasta para os anúncios (ex.: **anuncios**) e salve a resposta nela como **anuncios-atuais.md**. As próximas missões leem esse arquivo.",
+          "texto": "Crie uma pasta para os anúncios (ex.: **anuncios**) e salve a resposta nela como **anuncios-atuais.md**. As próximas etapas leem esse arquivo.",
           "como_saber": "anuncios-atuais.md tem a tabela dos anúncios, se cada um parte de prova, dor ou oferta, e os ângulos que ninguém está usando."
          }
         ],
@@ -2554,7 +2554,7 @@
        "conteudo": {
         "passos": [
          {
-          "texto": "Instale as skills do Cody (as mesmas da aula dele) e abra o Claude Code na pasta **anuncios**. Sem plano pago do Claude, use o agy (missão 1 do JARVIS): onde estiver claude, digite agy. No terminal, dentro da pasta:",
+          "texto": "Instale as skills do Cody (as mesmas da aula dele) e abra o Claude Code na pasta **anuncios**. Sem plano pago do Claude, use o agy (etapa 1 do JARVIS): onde estiver claude, digite agy. No terminal, dentro da pasta:",
           "comando": "npx skills add graphed-inc/marketing-skills --skill static-ads ugc-video -a claude-code\nclaude"
          },
          {
@@ -2666,13 +2666,13 @@
           "rotulo": "Prompt para colar no Claude Code"
          },
          {
-          "texto": "Leu o prompt e o custo? Responda **ok** e mande rodar de verdade. A checagem de palavras e o 1080 vêm na próxima missão, por isso os dois ficam desligados aqui:",
+          "texto": "Leu o prompt e o custo? Responda **ok** e mande rodar de verdade. A checagem de palavras e o 1080 vêm na próxima etapa, por isso os dois ficam desligados aqui:",
           "prompt": "Ok. Rode em segundo plano: make_ugc.py --script roteiro.txt --avatar [meu-nome] --slug [slug] --no-fix --no-upscale. Ele reaproveita o voice.mp3 que já está em ugc-videos/[slug]. Quando terminar, me diga onde está o raw-480p.mp4. Nunca gere um take novo sem eu pedir.",
           "rotulo": "Prompt para colar no Claude Code",
           "como_saber": "Existe ugc-videos/[slug]/raw-480p.mp4 com você falando o roteiro."
          },
          {
-          "texto": "Assista. O Seedance não toca o seu MP3: ele faz a própria leitura, guiada pela sua voz, e a boca segue essa leitura. Mais ou menos 1 take em cada 4 sai com alguma palavra errada; a próxima missão corrige sem gerar de novo. Um take novo custa os mesmos cerca de US$ 4,80, então só peça se o vídeo estiver ruim de verdade (ex.: rosto deformado)."
+          "texto": "Assista. O Seedance não toca o seu MP3: ele faz a própria leitura, guiada pela sua voz, e a boca segue essa leitura. Mais ou menos 1 take em cada 4 sai com alguma palavra errada; a próxima etapa corrige sem gerar de novo. Um take novo custa os mesmos cerca de US$ 4,80, então só peça se o vídeo estiver ruim de verdade (ex.: rosto deformado)."
          }
         ],
         "como_saber": "Você tem o vídeo vertical em 480p do seu avatar falando o roteiro do produto, com a boca acompanhando a fala."
@@ -2748,7 +2748,7 @@
    "id": "grupo-de-ofertas",
    "ordem": 9,
    "titulo": "Monte um grupo de ofertas que roda sozinho",
-   "subtitulo": "Um robô no seu computador acha ofertas, troca o link pelo seu de afiliado e posta no seu grupo de WhatsApp; depois, anúncios na Meta enchem o grupo.",
+   "subtitulo": "Um robô no seu computador acha ofertas, troca o link pelo seu e posta com travas e limites para reduzir o risco de bloqueio.",
    "capa": "assets/midia/capas/negocios/grupo-de-ofertas.webp",
    "bau_opcoes": [
     "grupo-de-ofertas: Grupo enchendo",
@@ -2878,11 +2878,11 @@
           "texto": "O Will (@williammelor) prepara duas coisas antes de abrir o gerenciador: os criativos e para onde a pessoa vai depois do clique. Dá para mandar o clique direto para o grupo (ele usa o redirecionador de grupo do Manda Boa), mas ele indica **página de entrada**: a pessoa lê, entende o que é o grupo e entra quem quer oferta, não quem clicou por curiosidade."
          },
          {
-          "texto": "Crie o Pixel: no **Gerenciador de Eventos** da Meta, conecte uma fonte de dados do tipo **Web** e copie o ID do Pixel. Anúncio na Meta é pago: o Pixel é grátis, o orçamento você define na missão 4.",
+          "texto": "Crie o Pixel: no **Gerenciador de Eventos** da Meta, conecte uma fonte de dados do tipo **Web** e copie o ID do Pixel. Anúncio na Meta é pago: o Pixel é grátis, o orçamento você define na etapa 4.",
           "como_saber": "Você tem o ID do Pixel (um número de 15 ou 16 dígitos)."
          },
          {
-          "texto": "Crie uma pasta **paginas-grupo** e abra o Claude Code dentro dela (`cd paginas-grupo` e depois `claude`). Sem plano pago do Claude, use o agy (missão 1 do JARVIS). Cole:",
+          "texto": "Crie uma pasta **paginas-grupo** e abra o Claude Code dentro dela (`cd paginas-grupo` e depois `claude`). Sem plano pago do Claude, use o agy (etapa 1 do JARVIS). Cole:",
           "prompt": "Crie 4 versões de uma página de entrada curta para o meu grupo de ofertas de [nicho] no WhatsApp. Cada uma numa pasta (v1, v2, v3, v4) com um index.html só, leve e pensado primeiro para celular.\n\nCada página: título, uma linha dizendo o que a pessoa recebe no grupo, 3 prints ou exemplos de oferta (deixe o lugar das imagens marcado) e um botão grande \"Entrar no grupo\" que abre [link de convite do grupo].\n\nAs 4 versões mudam só o título e o ângulo, para eu testar qual converte mais. Me mostre os 4 títulos antes de montar.\n\nPixel da Meta: coloque o código base do Pixel com o ID [ID do Pixel] no <head> de todas as páginas, e no clique do botão dispare fbq('track', 'Lead') antes de abrir o link do grupo.",
           "rotulo": "Prompt para colar no Claude Code",
           "como_saber": "As pastas v1 a v4 têm cada uma um index.html, e o botão de cada página abre o grupo."
@@ -2909,7 +2909,7 @@
        "conteudo": {
         "passos": [
          {
-          "texto": "A conta do Will para saber qual página fica: **Taxa de conversão = Leads ÷ Visualizações da página de destino**. Leads são as pessoas que clicaram no botão para entrar no grupo; visualizações são as que abriram a página. Por isso o Pixel com o evento Lead da missão anterior precisa estar funcionando."
+          "texto": "A conta do Will para saber qual página fica: **Taxa de conversão = Leads ÷ Visualizações da página de destino**. Leads são as pessoas que clicaram no botão para entrar no grupo; visualizações são as que abriram a página. Por isso o Pixel com o evento Lead da etapa anterior precisa estar funcionando."
          },
          {
           "texto": "O gerenciador da Meta não mostra essa taxa pronta. No **Gerenciador de Anúncios**: clique em **Colunas → Personalizar colunas → Criar métrica personalizada**."
@@ -2966,7 +2966,7 @@
           "texto": "Existem dois tipos de campanha. **Lead mais barato** (campanha de lead): a Meta entrega para quem tem mais chance de clicar; cada pessoa no grupo sai bem mais barata, mas vem muita gente que entra e não compra. **Lead mais caro** (campanha de conversão otimizada para o evento Lead): a Meta procura quem tem perfil de entrar e agir; cada pessoa sai mais cara, mas chega mais pronta para comprar."
          },
          {
-          "texto": "Comece pelo barato: grupo vazio não vende e não passa confiança. No **Gerenciador de Anúncios → Criar**, escolha o objetivo **Cadastros**, local da conversão **Site**, o seu Pixel e o evento **Lead**. Suba os anúncios da missão 3, um para cada página da missão 1. Aqui entra o custo: o orçamento por dia sai do seu cartão.",
+          "texto": "Comece pelo barato: grupo vazio não vende e não passa confiança. No **Gerenciador de Anúncios → Criar**, escolha o objetivo **Cadastros**, local da conversão **Site**, o seu Pixel e o evento **Lead**. Suba os anúncios da etapa 3, um para cada página da etapa 1. Aqui entra o custo: o orçamento por dia sai do seu cartão.",
           "como_saber": "A campanha está ativa e a coluna Leads começa a contar."
          },
          {
@@ -3013,7 +3013,7 @@
    "id": "crie-seu-app",
    "ordem": 10,
    "titulo": "Crie seu app de celular",
-   "subtitulo": "Crie um app de celular com IA, sem programar, e publique no Google Play e na App Store",
+   "subtitulo": "Crie um app de celular com IA, sem programar. Publicar nas lojas tem custo das lojas, declarado nas etapas.",
    "capa": "assets/midia/capas/jornadas/seu-software.webp",
    "fonte_principal": "Expo: tutorial \"Build an app with an AI agent\" (docs.expo.dev/tutorial/build-with-ai, cap. 1 a 6), Expo Build (build/setup, tutorial/eas/internal-distribution-builds), Expo Submit (submit/android, submit/android-manual, submit/ios, expo.fyi/creating-google-service-account) e Google Play Console Help (answer 14151465 e 9845334). Sem salvos do X.",
    "negocio": "freelancer-claude-code",
@@ -3242,7 +3242,7 @@
        "conteudo": {
         "passos": [
          {
-          "texto": "Crie a conta de desenvolvedor em **play.google.com/apps/publish/signup** (taxa única de US$ 25). No **Google Play Console**, clique em **Create app**, preencha nome, idioma, **App or game** e **Free or paid**, e clique em **Create app**. Conta pessoal criada depois de 13/11/2023 só publica depois de um teste fechado com **12 testadores** inscritos por **14 dias seguidos**: é o que esta missão monta.",
+          "texto": "Crie a conta de desenvolvedor em **play.google.com/apps/publish/signup** (taxa única de US$ 25). No **Google Play Console**, clique em **Create app**, preencha nome, idioma, **App or game** e **Free or paid**, e clique em **Create app**. Conta pessoal criada depois de 13/11/2023 só publica depois de um teste fechado com **12 testadores** inscritos por **14 dias seguidos**: é o que esta etapa monta.",
           "como_saber": "O app aparece no Play Console e você cai no Dashboard."
          },
          {
@@ -3788,7 +3788,7 @@
           "rotulo": "Prompt para colar no Claude Code"
          },
          {
-          "texto": "Deixe no global só o que vale em todo projeto. Regra de um projeto só vai no `CLAUDE.md` daquela pasta. Se uma regra no arquivo é ignorada mesmo escrita em maiúsculas, o arquivo está longo demais ou a regra não pode ter exceção: aí ela vira hook (missão \"Impeça o Claude de apagar seus arquivos\")."
+          "texto": "Deixe no global só o que vale em todo projeto. Regra de um projeto só vai no `CLAUDE.md` daquela pasta. Se uma regra no arquivo é ignorada mesmo escrita em maiúsculas, o arquivo está longo demais ou a regra não pode ter exceção: aí ela vira hook (etapa \"Impeça o Claude de apagar seus arquivos\")."
          },
          {
           "texto": "Teste numa pasta diferente: abra o Claude Code em outro lugar e digite `/context all` para ver os arquivos que ele carregou.",
@@ -3854,7 +3854,7 @@
           "texto": "O `CLAUDE.md` é um pedido: o Claude lê, pesa e pode pular lá pelo passo 40. Um **hook** é um comando que o próprio Claude Code roda toda vez, fora do modelo, e consegue bloquear a ação. Regra de bolso: se quebrar a regra é chato, ela fica no `CLAUDE.md`; se custa dinheiro, cliente ou dado, vira hook."
          },
          {
-          "texto": "O hook desta missão é em JavaScript e precisa do Node.js. Veja se você tem com `node --version`. Se não tiver, no Windows:",
+          "texto": "O hook desta etapa é em JavaScript e precisa do Node.js. Veja se você tem com `node --version`. Se não tiver, no Windows:",
           "comando": "winget install OpenJS.NodeJS.LTS",
           "como_saber": "Feche e abra o terminal. node --version mostra um número. No Mac, baixe o instalador LTS em nodejs.org."
          },
