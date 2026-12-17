@@ -8,7 +8,7 @@
 // ======================================================================================================
 // Motor (vai como texto para dentro do iframe: não pode usar nada de fora desta função)
 // ======================================================================================================
-import { ICONES } from './icones.js?v=202612171612';
+import { ICONES } from './icones.js?v=202612171620';
 
 export function motor() {
   'use strict';
@@ -635,7 +635,12 @@ function templateProdutoHero() {
   const TEXTO = cor(P.texto, '#ffffff'), DESTAQUE = cor(P.destaque, '#dfff3f');
   const W = D.w, H = D.h, U = Math.min(W, H) / 100;
   const textos = (D.textos || []).filter((t) => String(t || '').trim());
-  const N = Math.max(1, textos.length), SEG = D.duracao / N;
+  const N = Math.max(1, textos.length);
+  const pesos = textos.map((t) => Math.max(1.4, String(t).split(/\s+/).filter(Boolean).length * 0.42));
+  const totalPeso = pesos.reduce((a, b) => a + b, 0) || 1;
+  const SEGMENTOS = pesos.map((peso) => D.duracao * peso / totalPeso);
+  const INICIOS = SEGMENTOS.map((_, i) => SEGMENTOS.slice(0, i).reduce((a, b) => a + b, 0));
+  const SEG = D.duracao / N;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const faixa = (p, a, b) => clamp((p - a) / ((b - a) || 1e-6), 0, 1);
   const saida = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
@@ -698,9 +703,11 @@ function templateProdutoHero() {
 
   let segAtual = -1;
   function desenhar(t) {
-    const seg = Math.min(N - 1, Math.floor(t / SEG));
-    const local = t - seg * SEG;
-    const p = clamp(local / SEG, 0, 1);
+    let seg = N - 1;
+    for (let i = 0; i < N; i++) if (t < INICIOS[i] + SEGMENTOS[i]) { seg = i; break; }
+    const local = t - INICIOS[seg];
+    const segDur = SEGMENTOS[seg] || SEG;
+    const p = clamp(local / segDur, 0, 1);
     if (seg !== segAtual) {
       segAtual = seg;
       contador.textContent = `${String(seg + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
@@ -729,7 +736,7 @@ function templateProdutoHero() {
         f.caixa.style.opacity = '1';
         f.caixa.style.transform = 'translateY(0)';
         f.palavras.forEach((palavra, k) => {
-          const e = saida(faixa(local, 0.12 + k * 0.09, 0.62 + k * 0.09));
+          const passoPalavra = Math.min(0.09, (segDur * 0.55) / Math.max(1, f.palavras.length)); const e = saida(faixa(local, 0.08 + k * passoPalavra, 0.08 + k * passoPalavra + Math.min(0.45, segDur * 0.35)));
           palavra.style.opacity = String(e);
           palavra.style.transform = `translateY(${(1 - e) * 0.55}em) rotate(${(1 - e) * 3}deg)`;
         });
@@ -800,14 +807,14 @@ function templateProdutoHero() {
     if (d.cmd === 'conferir') {
       const res = [];
       for (let i = 0; i < N; i++) {
-        desenhar(Math.min(D.duracao - 0.001, (i + 0.85) * SEG));
+        desenhar(Math.min(D.duracao - 0.001, INICIOS[i] + SEGMENTOS[i] * 0.85));
         const r = frases[i].caixa.getBoundingClientRect();
         const k = W / palco.getBoundingClientRect().width;
         const caixa = { T: textos[i], tam: Math.round(parseFloat(frases[i].caixa.style.fontSize)), dentro: true, noQuadro: r.left >= -1 && r.top >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 };
         caixa.dentro = caixa.noQuadro && r.width * k <= W;
         res.push({ cena: i, p: 0.85, caixas: [caixa] });
       }
-      avisar({ cmd: 'conferir', res, fora: [], quebradas: [], area: { x: 0, y: 0, w: W, h: H } });
+      const fora = res.flatMap((r) => r.caixas.filter((c) => !c.dentro).map((c) => ({ cena: r.cena, T: c.T }))); avisar({ cmd: 'conferir', res, fora, quebradas: fora, area: { x: 0, y: 0, w: W, h: H } });
     }
   });
   const fonte = document.fonts && document.fonts.load ? document.fonts.load('800 60px "DriveM"').catch(() => null) : Promise.resolve();
