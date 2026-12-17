@@ -84,13 +84,15 @@ describe('mapa da Jornada: tronco + ramificação', () => {
     expect(candidatosDepois('engenharia-de-ia', empresario)).toEqual([]);
   });
 
-  test('marcos no caminho: critério, grátis × Pro, ramo e segurança antes da equipe', () => {
+  test('marcos no caminho: design e títulos anteriores ao PR #239, sem duplicação', () => {
     const tela = readFileSync(new URL('assets/js/telas/jornada.js', raiz), 'utf8');
-    expect(tela).toContain('marco-criterio');
-    expect(tela).toContain('marco-acesso');
-    expect(tela).toContain('marco-ramo');
-    expect(tela).toContain('Segurança antes da equipe');
-    expect(tela).toContain("fase.id === 'openbot-3'");
+    // Pedro não autorizou mudar design/títulos: marcos novos do #239 fora
+    expect(tela).not.toContain('marco-criterio');
+    expect(tela).not.toContain('marco-acesso');
+    expect(tela).not.toContain('marco-ramo');
+    expect(tela).not.toContain('Segurança antes da equipe');
+    expect(tela).toContain('Todas as ilhas num caminho só, do Aprendiz à Referência. Toque na ilha para entrar na etapa.');
+    expect(tela).toContain('<h2>Nível ${esc(nivel.nome)}</h2>');
     // nenhuma ilha parcial/vaga da revisão entra como jornada nova
     for (const fora of ['hooks', 'meio-do-funil', 'portfolio', 'recepcionista', 'metodo-do-mes']) {
       expect(idsReais).not.toContain(fora);
