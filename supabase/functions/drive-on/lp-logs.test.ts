@@ -790,7 +790,7 @@ describe('linha única por geração (F9)', () => {
     // linhaLogLP): nenhuma a mais, nenhuma a menos.
     expect(Object.keys(l).sort()).toEqual([
       'anon', 'candidatas_total', 'degradacao', 'downloads_falhados', 'efeito',
-      'embedding_motivo', 'embedding_ms', 'embedding_ok', 'erro', 'espacos_sem_candidata',
+      'embedding_motivo', 'embedding_ms', 'embedding_ok', 'erro', 'espacos_sem_candidata', 'falhas_banco',
       'estilo', 'etapas_ms', 'evento', 'fotos_por', 'fotos_usuario', 'links_nulos',
       'modelo', 'ms_gerar', 'ms_total', 'ok', 'progresso_id', 'prompt_hash',
       'prompt_sistema_chars', 'prompt_usuario_chars', 'receita_achou',
@@ -818,6 +818,7 @@ describe('linha única por geração (F9)', () => {
     expect(l.espacos_sem_candidata).toBe(0);
     expect(l.links_nulos).toBe(0);
     expect(l.downloads_falhados).toBe(0);
+    expect(l.falhas_banco).toEqual([]);
     // O modelo vencedor depende do descanso acumulado dos testes
     // anteriores (fila põe quem descansou por último), então só se
     // prova que é o modelo devolvido por lp() — não um nome fixo.
@@ -890,7 +891,7 @@ describe('linha única por geração (F9)', () => {
     // revisão Task 11): nenhuma a mais, nenhuma a menos — nem só na falha.
     expect(Object.keys(l).sort()).toEqual([
       'anon', 'candidatas_total', 'degradacao', 'downloads_falhados', 'efeito',
-      'embedding_motivo', 'embedding_ms', 'embedding_ok', 'erro', 'espacos_sem_candidata',
+      'embedding_motivo', 'embedding_ms', 'embedding_ok', 'erro', 'espacos_sem_candidata', 'falhas_banco',
       'estilo', 'etapas_ms', 'evento', 'fotos_por', 'fotos_usuario', 'links_nulos',
       'modelo', 'ms_gerar', 'ms_total', 'ok', 'progresso_id', 'prompt_hash',
       'prompt_sistema_chars', 'prompt_usuario_chars', 'receita_achou',

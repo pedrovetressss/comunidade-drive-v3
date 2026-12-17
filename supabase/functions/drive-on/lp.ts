@@ -297,6 +297,9 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   let espacosSemCandidata = 0;
   let linksNulos = 0;
   let downloadsFalhados = 0;
+  // Motivo+status de cada falha do banco (busca/link/download), para o log
+  // dizer por que a foto sumiu — sem chave e sem link de download.
+  const falhasBanco: { etapa: string; espaco: string; motivo: string; status: number | null }[] = [];
   // Chamada só de textos: a IA recebe a receita só deste estilo + briefing
   // + limites dos espaços, e devolve o JSON dos [data-texto]. Temperatura
   // menor e teto curto: texto de espaço nomeado não é página livre.
@@ -322,7 +325,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     const chamadaId = await registrar(uid, 'lp', g, 0, { estilo, fotosPor: 'relevancia', progressoId, prazoFinal });
     await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto: null, modelo: g.modelo, prazoFinal });
     try {
-      logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaCharsEnviada, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: 'relevancia', embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, modelo: null, tentativas: g.tentativas.length, ok: false, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: null, resposta_chars: 0, degradacao: null, erro: (g.tentativas[g.tentativas.length - 1]?.erro ?? 'falha na geração').slice(0, 200) });
+      logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaCharsEnviada, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: 'relevancia', embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, falhas_banco: falhasBanco, modelo: null, tentativas: g.tentativas.length, ok: false, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: null, resposta_chars: 0, degradacao: null, erro: (g.tentativas[g.tentativas.length - 1]?.erro ?? 'falha na geração').slice(0, 200) });
     } catch { /* F9: log nunca quebra a geração */ }
     return null;
   }
@@ -367,7 +370,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     // Sem candidata no termo completo, tenta o termo curto do espaço antes
     // de deixar a seção sem foto.
     if (!lista.length) lista = await buscarCandidatas(nome === 'hero' ? b.negocio : nome, false, usados, infoBusca, prazoFotos);
-    if (!lista.length) espacosSemCandidata++;
+    if (!lista.length) { espacosSemCandidata++; falhasBanco.push({ etapa: 'busca', espaco: nome, motivo: infoBusca.motivo || 'sem_candidata', status: infoBusca.status ?? null }); }
     return lista;
   }));
   candidatasTotal = contarCandidatasUnicas(candidatasPorEspaco);
@@ -417,11 +420,11 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
       if (!achou) continue;
       const infoLink: { motivo?: string; status?: number | null } = {};
       const linkFoto = await linkSemMarca(achou.id, infoLink, prazoFotos);
-      if (!linkFoto) { linksNulos++; continue; }
+      if (!linkFoto) { linksNulos++; falhasBanco.push({ etapa: 'link', espaco: nome, motivo: infoLink.motivo || 'sem_url', status: infoLink.status ?? null }); continue; }
       try {
         const bytes = await baixarBytes(linkFoto, { limiteBytes: 3 * 1024 * 1024, prazoFinal: prazoFotos });
         return { id: i + 1, espaco: nome, url, arquivo: url, b64: b64(bytes), kb: Math.round(bytes.length / 1024) };
-      } catch { downloadsFalhados++; }
+      } catch (e) { downloadsFalhados++; const st = (e as { status_http?: number }).status_http ?? null; falhasBanco.push({ etapa: 'download', espaco: nome, motivo: st ? `http_${st}` : String((e as Error).message || 'rede').slice(0, 80), status: st }); }
     }
     return null;
   }));
@@ -472,7 +475,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   await registrarPromptResposta(chamadaId, { user_id: uid, progressoId, estilo, promptTexto, promptSistemaChars: sistemaPrompt.length, promptUsuarioChars: usuarioPrompt.length, respostaTexto, modelo: g.modelo, prazoFinal });
   await progresso('pronto');
   try {
-    logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaCharsEnviada, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: fotosPor, embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, modelo: g.modelo, tentativas: g.tentativas.length, ok: true, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: respostaTexto != null ? await sha256Hex(respostaTexto) : null, resposta_chars: respostaTexto?.length ?? 0, erro: null, degradacao });
+    logLP('lp_geracao', { progresso_id: progressoId, user_id: uid, anon, estilo, efeito, fotos_usuario: fotosUsuario.length, receita_arquivo: receitaInfo.arquivo, receita_achou: receitaInfo.achou, receita_chars: receitaCharsEnviada, prompt_hash: await sha256Hex(promptTexto), prompt_sistema_chars: sistemaPrompt.length, prompt_usuario_chars: usuarioPrompt.length, fotos_por: fotosPor, embedding_ok: embeddingOk, embedding_motivo: embeddingMotivo, embedding_ms: embeddingMs, candidatas_total: candidatasTotal, espacos_sem_candidata: espacosSemCandidata, links_nulos: linksNulos, downloads_falhados: downloadsFalhados, falhas_banco: falhasBanco, modelo: g.modelo, tentativas: g.tentativas.length, ok: true, ms_gerar: g.ms, ms_total: Date.now() - t0LP, etapas_ms: etapasMs, resposta_hash: respostaTexto != null ? await sha256Hex(respostaTexto) : null, resposta_chars: respostaTexto?.length ?? 0, erro: null, degradacao });
   } catch { /* F9: log nunca quebra a geração */ }
   // Mídia parcial do efeito avisa quem gerou, na tela de entrega — a
   // degradação não fica só no log.
@@ -481,6 +484,8 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     parallax: { fundo: dataImagem(parallaxUsuario.fundo), meio: dataImagem(parallaxUsuario.meio), frente: dataImagem(parallaxUsuario.frente) },
     video: videoUsuario,
     midiaBancoErro,
+    fotosBancoPedidas: espacosBanco.length,
+    fotosBancoVindas: ok.filter((f) => f && !f.minha).length,
   });
   return { titulo, estilo: configEstilo.nome, formato: estilo, tipo_formato: tipoFormato, html, imagens: ok, whatsapp: link, modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor, avisoMidia };
 }
