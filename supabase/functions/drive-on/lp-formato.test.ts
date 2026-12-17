@@ -119,8 +119,9 @@ describe('montarFormatoLP', () => {
     expect(html).toContain('--cor-usuario:#123456');
     expect(html).toContain('--cor-usuario-clara:#abcdef');
     expect(html).toContain('src="imagens/foto-hero.jpg"');
-    expect(html).toContain('.foto-heroi{width:100%');
-    expect(html).toContain('.foto-tile{width:100%');
+    expect(html).toContain('.foto-heroi,.foto-tile{width:min(1024px,calc(100% - 44px))');
+    expect(html).toContain('border-radius:28px');
+    expect(html).toContain('.foto-tile[data-foto="quarto"]{width:min(620px,calc(100% - 44px));aspect-ratio:3/4');
     expect(html).toContain('<title>Minha Loja</title>');
     expect(html).toContain('content="Descrição da loja"');
   });
