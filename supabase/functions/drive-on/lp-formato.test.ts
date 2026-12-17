@@ -130,6 +130,11 @@ describe('montarFormatoLP', () => {
     }
   });
 
+  it('WhatsApp configurado igual ao número do exemplo não é resto do exemplo', () => {
+    const html = montar({ whatsapp: 'https://wa.me/5511999999999?text=Ol%C3%A1' });
+    expect(html).toContain('href="https://wa.me/5511999999999?text=Ol%C3%A1"');
+  });
+
   it('sem WhatsApp e sem Instagram, os botões sem destino saem da página', () => {
     const html = montar({ whatsapp: '', instagram: '', instagramArroba: '' });
     expect(html).not.toContain('wa.me');
