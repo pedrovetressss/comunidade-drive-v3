@@ -1,11 +1,11 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612170657';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612170657';
-import * as C from '../conta.js?v=202612170657';
-import * as D from '../dados.js?v=202612170657';
-import { render } from '../app.js?v=202612170657';
-import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612170657';
-import './planos.js?v=202612170657'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
+import { MARCA } from '../marca.js?v=202612170703';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612170703';
+import * as C from '../conta.js?v=202612170703';
+import * as D from '../dados.js?v=202612170703';
+import { render } from '../app.js?v=202612170703';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612170703';
+import './planos.js?v=202612170703'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
 await cssDaTela(import.meta.url);
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
