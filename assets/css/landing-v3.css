@@ -1223,7 +1223,7 @@ body.lp .lp-unidade-3 .lp-secao{padding-top:20px!important}body.lp .lp-iphone-se
    - Por dentro e Perguntas: objeto/texto centrados com vazio dos
      lados e titulo fora da margem das outras secoes.
    - Projetos: miniatura pequena com texto espremido ao lado. */
-body.lp .lp-dentro-abas { display: none; }
+body.lp .lp-dentro-abas, body.lp .lp-so-desktop { display: none; }
 @media (min-width: 761px) {
   /* ESCALA TIPOGRAFICA DO DESKTOP (design system, derivada do hero
      aprovado e conferida contra a Zero Code Lab em 2026-12-17):
@@ -1367,6 +1367,98 @@ body.lp .lp-dentro-abas { display: none; }
     white-space: nowrap; padding: 16px 12px; }
   body.lp .lp-planos .opcao-anual .selo-economia {
     top: 16px; right: 20px; font-size: .75rem; font-weight: 800; color: #c8f31d; }
+  /* ===== Revisao completa desktop (plano aprovado 2026-12-17) ===== */
+  body.lp .lp-so-desktop { display: block; }
+  /* 1 Video: subtitulo, moldura com brilho */
+  body.lp .lp-video-secao .lp-linha { margin: 16px 0 32px; max-width: 46em; }
+  body.lp .lp-video { border: 1px solid rgba(255,255,255,.16); border-radius: 28px;
+    box-shadow: 0 32px 80px rgba(80,3,151,.45); overflow: hidden; }
+  /* 2 Geradores: escala, selo gratis, hover, numeros legiveis */
+  body.lp .lp-ger-card { position: relative; transition: transform .2s, border-color .2s; }
+  body.lp .lp-ger-card:hover { transform: translateY(-4px); border-color: rgba(200,243,29,.55); }
+  body.lp .lp-ger-card::after { content: "Grátis"; position: absolute; top: 14px; right: 14px;
+    background: #c8f31d; color: #1b0039; font-size: 12px; font-weight: 800;
+    padding: 4px 10px; border-radius: 999px; }
+  body.lp #lp-dentro .ini-b-txt h2 { font-size: 20px; line-height: 1.25; }
+  body.lp #lp-dentro .btn.pequeno { font-size: 14px; min-height: 44px; padding: 0 14px; white-space: nowrap; }
+  body.lp .lp-numeros-rola { margin-top: 40px; opacity: .85; }
+  body.lp .lp-numeros-faixa { font-size: 15px; letter-spacing: .04em; }
+  /* 3 Projetos: zoom nas capturas, categoria, alinhamento */
+  body.lp #projetos .lp-escolha { position: relative; transition: transform .2s, border-color .2s; }
+  body.lp #projetos .lp-escolha:hover { transform: translateY(-4px); border-color: rgba(200,243,29,.55); }
+  body.lp #projetos .lp-escolha-midia { overflow: hidden; }
+  body.lp #projetos .lp-escolha-midia img { transform: scale(1.18); transform-origin: top left; }
+  body.lp #projetos .lp-escolha-txt b { font-size: 20px; min-height: 50px; }
+  body.lp #projetos .lp-escolha-txt small { min-height: 68px; }
+  body.lp #projetos .lp-escolha > .ic { color: #c8f31d; width: 22px; height: 22px; }
+  body.lp #projetos .lp-escolha::before { position: absolute; top: 28px; left: 28px; z-index: 2;
+    background: rgba(27,0,57,.85); color: #c8f31d; font-size: 12px; font-weight: 800;
+    padding: 4px 12px; border-radius: 999px; }
+  body.lp #projetos .lp-escolha:nth-child(1)::before { content: "Saúde"; }
+  body.lp #projetos .lp-escolha:nth-child(2)::before { content: "Vendas"; }
+  body.lp #projetos .lp-escolha:nth-child(3)::before { content: "Atendimento"; }
+  /* 4 Jornada: mini-mapa dos 3 niveis */
+  body.lp .lp-jornada-intro .lp-in { position: relative; }
+  body.lp .lp-jornada-intro .lp-linha { max-width: 520px; }
+  body.lp .lp-minimapa { display: flex; gap: 12px; list-style: none; margin: 0; padding: 0;
+    position: absolute; right: 24px; top: 8px; }
+  body.lp .lp-minimapa li { display: grid; gap: 2px; padding: 14px 18px; border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); min-width: 132px; }
+  body.lp .lp-minimapa b { font-family: var(--drive-font-display); font-size: 24px; line-height: 1; }
+  body.lp .lp-minimapa span { font-size: 13px; color: #d9c6ff; }
+  body.lp .lp-minimapa .mm-1 b { color: #c8f31d; }
+  body.lp .lp-minimapa .mm-2 b { color: #a78bfa; }
+  body.lp .lp-minimapa .mm-3 b { color: #fff; }
+  /* 5 Nivel 01: altura igual, ultimo card preenchido */
+  body.lp #objetivos .lp-jornada-linha { min-height: 124px; }
+  body.lp #objetivos .lp-jornadas-lista > li:last-child .lp-jornada-linha { position: relative; }
+  body.lp #objetivos .lp-jornadas-lista > li:last-child .lp-jornada-txt { max-width: 52%; }
+  body.lp #objetivos .lp-jornadas-lista > li:last-child .lp-jornada-linha::after {
+    content: "Comece por aqui"; position: absolute; right: 72px; top: 50%; transform: translateY(-50%);
+    background: #c8f31d; color: #1b0039; font-weight: 800; font-size: 14px;
+    padding: 10px 18px; border-radius: 999px; }
+  body.lp #objetivos .lp-jornada-linha .ic { color: #c8f31d; opacity: 1; }
+  /* 6 Nivel 02: coluna compacta, ilha maior, rotulo sem pill */
+  body.lp .lp-unidade-2 .lp-season-premios-bloco h4 { background: none; border: 0; padding: 0; }
+  body.lp .lp-unidade-2 .lp-season-premios li { padding: 12px 0;
+    grid-template-columns: 38px auto minmax(0, 1fr); }
+  body.lp .lp-unidade-2 .lp-season-premios li span { grid-column: 3; }
+  body.lp .lp-unidade-2 .lp-season-premios-bloco { margin-top: 24px; }
+  body.lp .lp-unidade-2 .lp-season-metodo { margin-top: 16px; }
+  body.lp .lp-unidade-2 .lp-season-selo { margin-top: 8px; }
+  body.lp .lp-unidade-2 .lp-secao { padding-top: 24px; padding-bottom: 24px; }
+  body.lp .lp-unidade-2 .lp-caminho-uma { padding: 8px; background: none; }
+  body.lp .lp-unidade-2 .lp-ilha-grande { max-width: 480px; }
+  body.lp .lp-unidade-2 .lp-ilha-grande .lp-ilha-arte img { width: min(100%, 460px);
+}
+  body.lp .lp-unidade-2 .lp-season-metodo::after { content: "Método novo todo mês, incluído no seu acesso.";
+    font-size: 15px; color: #d9c6ff; margin-top: 12px; }
+  /* 7 Nivel 03: escada alinhada */
+  body.lp #lp-niveis .degrau small, body.lp #lp-niveis .degrau p { min-height: 61px; }
+  /* 9 Planos: destaque e garantia */
+  body.lp .lp-planos .opcao-mensal { position: relative; }
+  body.lp .lp-planos .opcao-mensal::before { content: "Mais escolhido"; position: absolute;
+    top: -14px; left: 24px; background: #1b0039; color: #c8f31d; border: 1px solid #c8f31d;
+    font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+  body.lp .lp-planos .plano > p:last-child { border-top: 1px solid rgba(255,255,255,.12); padding-top: 16px; }
+  /* 10 Perguntas: subtitulo e hover */
+  body.lp .lp-perguntas-sub { text-align: center; margin: 16px auto 0; }
+  body.lp #perguntas summary { padding-inline: 16px; border-radius: 14px; transition: background .15s; }
+  body.lp #perguntas summary:hover { background: rgba(255,255,255,.05); }
+  /* 11 Final e rodape na escala */
+  body.lp .lp-final p { font-size: 18px; }
+  body.lp .lp-final .btn { width: 340px; max-width: 100%; flex: 0 0 auto; min-height: 60px; font-size: 17px; justify-content: center; }
+  body.lp .lp-final-garantias { display: flex; gap: 28px; justify-content: center; margin-top: 20px;
+    font-size: 15px; color: #d9c6ff; }
+  body.lp .lp-final-garantias span::before { content: "✓ "; color: #c8f31d; font-weight: 800; }
+  body.lp .lp-rodape { padding: 36px 0 44px; }
+  body.lp .lp-rodape nav { gap: 28px; }
+  body.lp .lp-rodape a:hover { color: #c8f31d; }
+  /* Global: ritmo e foco */
+  body.lp .lp-transicao { margin-top: 56px; font-size: 18px; }
+  body.lp a:focus-visible, body.lp button:focus-visible, body.lp summary:focus-visible {
+    outline: 2px solid #c8f31d; outline-offset: 3px; }
+
 }
 
 @media (min-width: 1001px) {
@@ -1392,8 +1484,8 @@ body.lp .lp-dentro-abas { display: none; }
   body.lp #por-dentro h2 { grid-area: titulo; align-self: end; }
   body.lp #por-dentro .lp-linha { grid-area: linha; align-self: start; max-width: 42ch; margin: 16px 0 0; }
   body.lp #por-dentro .lp-iphone { grid-area: fone; width: 300px; margin: 0; }
-  body.lp .lp-dentro-abas { display: block; grid-area: abas; margin: 32px 0 0; padding: 0; list-style: none; }
-  body.lp .lp-dentro-abas li { display: grid; grid-template-columns: 150px minmax(0, 1fr);
+  body.lp .lp-dentro-abas { display: block; grid-area: abas; margin: 24px 0 0; padding: 0; list-style: none; }
+  body.lp .lp-dentro-abas li { display: grid; grid-template-columns: 110px minmax(0, 1fr);
     gap: 24px; align-items: baseline; padding: 16px 0;
     border-bottom: 1px solid rgba(255, 255, 255, .12); }
   body.lp .lp-dentro-abas li:first-child { border-top: 1px solid rgba(255, 255, 255, .12); }
