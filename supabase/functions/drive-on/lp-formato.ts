@@ -550,9 +550,15 @@ export function montarFormatoLP(estilo: string, m: MontagemFormato): string {
   }
 
   // Trava final: nada do exemplo de teste pode sobrar na página entregue.
+  // Link configurado pela pessoa sai da conferência: WhatsApp igual ao
+  // número do exemplo é dado dela, não resto do formato aprovado.
+  let htmlTrava = html;
+  for (const configurado of [m.whatsapp, m.instagram]) {
+    if (configurado) htmlTrava = htmlTrava.split(esc(configurado)).join('');
+  }
   for (const resto of ['fotos-teste/', 'midia-teste/', 'exemplo.teste', '5511999999999', 'Exemplo de teste:']) {
-    const pos = html.indexOf(resto);
-    if (pos >= 0) throw new Error(`formato montado com resto do exemplo: ${resto} em …${html.slice(Math.max(0, pos - 60), pos + 60)}…`);
+    const pos = htmlTrava.indexOf(resto);
+    if (pos >= 0) throw new Error(`formato montado com resto do exemplo: ${resto} em …${htmlTrava.slice(Math.max(0, pos - 60), pos + 60)}…`);
   }
   return html;
 }
