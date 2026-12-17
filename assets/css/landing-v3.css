@@ -209,12 +209,21 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 .lp-limite { display: grid; gap: 10px; margin-top: 18px; text-align: left; justify-items: start; }
 /* Carrossel dentro do telefone: os slides passam de lado, nas cores da paleta gerada */
 .lp-car-faixa { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: #000; }
-.lp-car-slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 5; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; justify-content: center; text-align: center; }
-.lp-car-slide b { font-size: 1.5rem; line-height: 1.15; }
-.lp-car-slide p { font-size: 1rem; line-height: 1.5; }
-.lp-car-foto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; display: block; }
-.lp-car-cta { display: inline-block; align-self: center; color: #111; font-weight: 700; border-radius: 999px; padding: 8px 18px; }
-.lp-car-slide small { opacity: .7; font-size: .8125rem; }
+.lp-car-slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 5; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; justify-content: center; text-align: left; background: linear-gradient(160deg, var(--car-fundo), var(--car-fundo2)); color: var(--car-texto); overflow: hidden; }
+.lp-car-slide b { font-size: 1.7rem; line-height: 1.12; }
+.lp-car-slide p { font-size: 1rem; line-height: 1.5; color: var(--car-suave); }
+.lp-car-foto img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; display: block; }
+.lp-car-capa { justify-content: flex-end; }
+.lp-car-capa .lp-car-foto { position: absolute; inset: 0; }
+.lp-car-capa .lp-car-foto img { height: 100%; aspect-ratio: auto; border-radius: 0; }
+.lp-car-capa::after { content: ''; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, var(--car-fundo) 55%); }
+.lp-car-capa > * { position: relative; z-index: 1; }
+.lp-car-num { font-size: 2.4rem; font-weight: 800; color: var(--car-destaque); line-height: 1; }
+.lp-car-antes { text-decoration: line-through; opacity: .75; }
+.lp-car-final { text-align: center; align-items: center; }
+.lp-car-cta { display: inline-block; align-self: flex-start; background: var(--car-destaque); color: #141414; font-weight: 700; border-radius: 999px; padding: 8px 18px; }
+.lp-car-final .lp-car-cta { align-self: center; }
+.lp-car-slide small { position: absolute; right: 24px; bottom: 18px; opacity: .7; font-size: .8125rem; }
 .car-legenda h3 { font-size: 1.125rem; margin-bottom: 6px; }
 /* Oferta retangular do Pro, com os dados reais de data/planos.json */
 .lp-oferta { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; padding: 24px; margin-top: 24px; text-align: left; }
