@@ -84,7 +84,7 @@
 .faixa-zero:hover { border-color: var(--borda-forte); text-decoration: none; }
 /* Caminho rolável da jornada (pedido do Pedro, 14/12): as ilhas viram um caminho vertical
    até o final em qualquer largura, aparecendo conforme a pessoa rola. Só apresentação. */
-.jornada-ilhas.caminho-rolavel .ilhas-3d { aspect-ratio: auto; height: calc(var(--n) * 200px); max-width: 780px; margin-inline: auto; margin-bottom: 0; }
+.jornada-ilhas.caminho-rolavel .ilhas-3d { aspect-ratio: auto; height: calc(var(--h) * 1px); max-width: 780px; margin-inline: auto; margin-bottom: 0; }
 /* teto na imagem: abaixo de 560px ela é proporcional (44cqw) e passaria do espaçamento de 200px entre ilhas */
 .jornada-ilhas.caminho-rolavel .ilha-img:not(.redonda) { max-width: 190px; }
 .jornada-ilhas.caminho-rolavel .ilha-img.redonda { max-width: 168px; }
@@ -255,3 +255,18 @@
 .ilha.atual .ilha-img { animation: ilha-pulso 1.8s ease-in-out infinite; }
 .ilha.atual .ilha-img::before { animation: ilha-pulso 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .ilha.atual .ilha-img, .ilha.atual .ilha-img::before { animation: none; } }
+
+/* Marcos do caminho único da Jornada: nível, jornada e fase como placas no caminho */
+.caminho-marco { position: absolute; left: 50%; transform: translate(-50%, -50%); z-index: 3;
+  display: grid; justify-items: center; gap: 6px; text-align: center; width: min(92%, 560px); pointer-events: none; }
+.caminho-marco a { pointer-events: auto; color: inherit; text-decoration: none; display: grid; gap: 4px; justify-items: center; }
+.marco-nivel h2 { font-size: 1.875rem; }
+.marco-jornada h3 { font-size: 1.375rem; }
+.marco-jornada small { color: var(--texto-2); line-height: 1.45; max-width: 46ch; }
+.marco-fase { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--texto-2);
+  font-weight: 700; font-size: .9375rem; }
+.marco-fase::before, .marco-fase::after { content: ''; height: 1px; flex: 1; max-width: 120px; background: var(--borda); }
+@media (max-width: 560px) {
+  .marco-nivel h2 { font-size: 1.5rem; }
+  .marco-jornada h3 { font-size: 1.1875rem; }
+}
