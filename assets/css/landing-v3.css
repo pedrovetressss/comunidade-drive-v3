@@ -1210,3 +1210,161 @@ body.lp .lp-unidade-1 .lp-secao{padding-top:20px!important}
 body.lp .lp-selo-inline{font-size:.625rem;padding:2px 8px}
 body.lp .opcao-anual{position:relative}body.lp .opcao-anual .selo-economia{position:absolute;top:12px;right:12px}
 body.lp .lp-unidade-3 .lp-secao{padding-top:20px!important}body.lp .lp-iphone-seq{padding-top:0}
+
+/* ===== Desktop (761px+): organizacao das secoes, pedido do Pedro em
+   16/12. O mobile (<=760px) nao recebe nenhuma regra daqui: tudo
+   dentro de min-width. Causas corrigidas, medidas na tela:
+   - Planos: a grade nasceu para Gratis + Pro; sem o Gratis, o card
+     unico caia na coluna estreita (.72fr) e mensal/anual se
+     sobrepunham, com 2/3 da secao vazios.
+   - Jornada: os 3 niveis eram o layout do celular esticado —
+     ilha sozinha no meio de um vazio, recompensas soltas, banner
+     cortado com botao gigante de ponta a ponta, card orfao.
+   - Por dentro e Perguntas: objeto/texto centrados com vazio dos
+     lados e titulo fora da margem das outras secoes.
+   - Projetos: miniatura pequena com texto espremido ao lado. */
+@media (min-width: 761px) {
+  /* Mesma margem de leitura em tudo: unidade e transicao alinham
+     com o conteudo das secoes (1180 - 24 - 24 = 1132). */
+  body.lp .lp-unidade { width: min(1132px, calc(100% - 48px)); max-width: none; }
+  body.lp .lp-transicao { width: min(1132px, calc(100% - 48px)); max-width: none; padding: 0; }
+  body.lp .lp-unidade-cabeca { padding: 24px 32px; gap: 20px; }
+  body.lp .lp-unidade-num { font-size: 2.5rem; }
+  body.lp .lp-unidade-titulo { font-size: 1.5rem; }
+
+  /* Heroi: subtitulo nao atravessa o desenho rosa da arte. */
+  body.lp .lp-heroi .lp-sub { max-width: 520px; text-shadow: 0 2px 18px rgba(10, 0, 30, .8); }
+
+  /* Projetos: card em pe, capa inteira em cima, texto respirando,
+     seta no pe. */
+  body.lp #projetos .lp-escolha { flex-direction: column; align-items: stretch; gap: 16px; padding: 16px; }
+  body.lp #projetos .lp-escolha-midia { width: 100%; aspect-ratio: 16 / 10; border-radius: 18px; }
+  body.lp #projetos .lp-escolha-txt { gap: 6px; padding: 0 4px; }
+  body.lp #projetos .lp-escolha-txt b { font-size: 1.125rem; }
+  body.lp #projetos .lp-escolha-txt small { font-size: .9375rem; line-height: 1.5; }
+  body.lp #projetos .lp-escolha > .ic { margin-top: auto; align-self: flex-end; }
+
+  /* Nivel 01: cards com presenca e o ultimo fechando a grade
+     inteira, em vez de orfao pela metade. */
+  body.lp #objetivos .lp-jornada-linha {
+    padding: 20px; border-radius: 20px;
+    background: linear-gradient(160deg, #22065a, #180340);
+    border-color: rgba(255, 255, 255, .16);
+    transition: transform .2s, border-color .2s; }
+  body.lp #objetivos .lp-jornada-linha:hover {
+    transform: translateY(-3px); border-color: rgba(200, 243, 29, .55); }
+  body.lp #objetivos .lp-jornada-linha > img { width: 72px; height: 72px; border-radius: 16px; }
+  body.lp #objetivos .lp-jornada-txt b { font-size: 1.0625rem; }
+  body.lp #objetivos .lp-jornada-txt small { font-size: .9375rem; line-height: 1.5; margin-top: 4px; }
+  body.lp #objetivos .lp-jornadas-lista > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  /* Nivel 02 (Season): texto a esquerda, ilha a direita na mesma
+     altura; recompensas viram 3 cards; metodo vira banner com o
+     botao ao lado, sem corte de cabeca nem pilula gigante. */
+  body.lp .lp-unidade-2 .lp-parada {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "selo ilha" "tema ilha" "sub ilha" "premios premios" "metodo metodo";
+    column-gap: 48px; align-items: start; }
+  body.lp .lp-unidade-2 .lp-season-selo { grid-area: selo; justify-self: start; margin-top: 24px; }
+  body.lp .lp-unidade-2 .lp-season-tema { grid-area: tema; font-size: 2rem; margin-top: 16px; }
+  body.lp .lp-unidade-2 .lp-parada-sub { grid-area: sub; max-width: 34em; }
+  body.lp .lp-unidade-2 .lp-jornadas,
+  body.lp .lp-unidade-2 .lp-season,
+  body.lp .lp-unidade-2 .lp-season-painel { display: contents; }
+  body.lp .lp-unidade-2 .lp-caminho-uma { grid-area: ilha; margin-top: 0; align-self: center; }
+  body.lp .lp-unidade-2 .lp-ilha-grande { max-width: 440px; }
+  body.lp .lp-unidade-2 .lp-ilha-grande .lp-ilha-arte { padding: 0; }
+  body.lp .lp-unidade-2 .lp-ilha-grande .lp-ilha-arte img { width: min(100%, 420px); }
+  body.lp .lp-unidade-2 .lp-season-premios-bloco { grid-area: premios; margin-top: 40px; }
+  body.lp .lp-unidade-2 .lp-season-premios {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  body.lp .lp-unidade-2 .lp-season-premios li {
+    display: grid !important; grid-template-columns: 1fr; gap: 8px;
+    align-content: start; padding: 20px; border-radius: 20px;
+    background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .12); }
+  body.lp .lp-unidade-2 .lp-season-premios .ic {
+    width: 38px; height: 38px; padding: 9px; border-radius: 50%;
+    background: rgba(200, 243, 29, .12); box-sizing: border-box; }
+  body.lp .lp-unidade-2 .lp-season-premios li span { grid-column: auto; }
+  body.lp .lp-unidade-2 .lp-season-metodo {
+    grid-area: metodo; margin-top: 24px;
+    grid-template-columns: minmax(0, 1fr) 260px; align-items: stretch; }
+  body.lp .lp-unidade-2 .lp-season-metodo-arte img {
+    height: 340px; object-position: center 32%; }
+  body.lp .lp-unidade-2 .lp-season-comecar {
+    margin: 24px; align-self: center; justify-content: center;
+    min-height: 64px; font-size: 1.125rem; }
+
+  /* Nivel 03: arte alinhada ao titulo, lista com divisoria e a
+     escada de niveis mais baixa, sem cortar o personagem. */
+  body.lp #curso .lp-duas { align-items: start; }
+  body.lp .lp-unidade-3 .lp-harness .midia { position: sticky; top: 32px; }
+  body.lp .lp-unidade-3 .lp-harness .midia img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  body.lp .lp-unidade-3 .lp-ilhas { gap: 0; }
+  body.lp .lp-unidade-3 .lp-ilhas li {
+    padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .09); font-size: 1.0625rem; }
+  body.lp .lp-unidade-3 .lp-ilhas li:last-child { border-bottom: 0; }
+  body.lp .lp-niveis-bloco { margin-top: 56px; }
+  body.lp #lp-niveis .degrau { padding: 16px; gap: 10px; transition: transform .2s, border-color .2s; }
+  body.lp #lp-niveis .degrau:hover { transform: translateY(-3px); border-color: rgba(200, 243, 29, .5); }
+  body.lp #lp-niveis .degrau .midia { aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden; }
+  body.lp #lp-niveis .degrau .midia img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  body.lp #lp-niveis .degrau b { font-size: 1.0625rem; }
+
+  /* Planos: um card so, ocupando a largura; beneficios a
+     esquerda, mensal/anual a direita, preco sem sobreposicao. */
+  body.lp .lp-planos { grid-template-columns: 1fr; }
+  body.lp .lp-planos .plano .mudo:empty { display: none; }
+  body.lp .lp-planos .opcao { display: flex; flex-direction: column; }
+  body.lp .lp-planos .opcao .preco {
+    font-size: clamp(2.375rem, 3vw, 2.75rem); white-space: nowrap; }
+  body.lp .lp-planos .opcao .preco small { display: block; margin-top: 8px; }
+  body.lp .lp-planos .opcao .nota { min-height: 44px; }
+  body.lp .lp-planos .opcao .btn {
+    margin-top: auto; width: 100%; justify-content: center;
+    white-space: nowrap; padding: 16px 12px; }
+  body.lp .lp-planos .opcao-anual .selo-economia {
+    top: 16px; right: 20px; font-size: .75rem; font-weight: 800; color: #c8f31d; }
+}
+
+@media (min-width: 1001px) {
+  /* Planos lado a lado por dentro. */
+  body.lp .lp-planos .plano {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas: "titulo opcoes" "lista opcoes" "garantia opcoes";
+    column-gap: 48px; align-content: start; }
+  body.lp .lp-planos .plano h3 { grid-area: titulo; font-size: 1.75rem; }
+  body.lp .lp-planos .plano ul { grid-area: lista; margin-bottom: 24px; }
+  body.lp .lp-planos .plano > p:last-child { grid-area: garantia; margin: 0; line-height: 1.6; }
+  body.lp .lp-planos .opcoes { grid-area: opcoes; align-self: center; }
+
+  /* Por dentro: texto a esquerda na margem, iPhone a direita. */
+  body.lp #por-dentro .lp-in {
+    width: min(1132px, calc(100% - 48px)); padding: 48px;
+    border: 1px solid rgba(255, 255, 255, .12); border-radius: 34px;
+    background: radial-gradient(560px 360px at 88% 0, rgba(124, 58, 237, .30), transparent 62%),
+      linear-gradient(165deg, #1d0450, #0d0226);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "titulo fone" "linha fone";
+    column-gap: 64px; align-content: center; }
+  body.lp #por-dentro h2 { grid-area: titulo; align-self: end; }
+  body.lp #por-dentro .lp-linha { grid-area: linha; align-self: start; max-width: 42ch; margin-bottom: 0; }
+  body.lp #por-dentro .lp-iphone { grid-area: fone; width: 330px; margin: 0; }
+
+  /* Perguntas: titulo na margem das outras secoes, lista ao lado. */
+  body.lp #perguntas .lp-estreito {
+    width: min(1180px, 100%); display: grid;
+    grid-template-columns: 300px minmax(0, 1fr); column-gap: 64px; align-items: start; }
+  body.lp #perguntas #lp-perguntas { margin-top: 0; }
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  /* Janela estreita de desktop: Season empilha, sem espremer. */
+  body.lp .lp-unidade-2 .lp-parada {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "selo" "tema" "sub" "ilha" "premios" "metodo"; }
+  body.lp .lp-unidade-2 .lp-caminho-uma { margin-top: 32px; }
+  body.lp .lp-unidade-2 .lp-ilha-grande { max-width: 340px; }
+  body.lp .lp-unidade-2 .lp-season-metodo { grid-template-columns: minmax(0, 1fr) 220px; }
+  body.lp #lp-niveis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
