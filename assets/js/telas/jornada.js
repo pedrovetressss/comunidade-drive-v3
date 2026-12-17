@@ -1,12 +1,12 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612170612';
-import * as C from '../conta.js?v=202612170612';
-import * as D from '../dados.js?v=202612170612';
-import * as F from './forbia.js?v=202612170612';
-import { cssDaTela } from '../ui.js?v=202612170612';
+import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612170638';
+import * as C from '../conta.js?v=202612170638';
+import * as D from '../dados.js?v=202612170638';
+import * as F from './forbia.js?v=202612170638';
+import { cssDaTela } from '../ui.js?v=202612170638';
 await cssDaTela(import.meta.url);
-import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612170612';
+import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612170638';
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
 const proximaDe = (j) => D.missoesDe(j).find((m) => !C.feito('missao', m.id)) || null;
@@ -145,7 +145,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612170612').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612170638').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha o pino e a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
