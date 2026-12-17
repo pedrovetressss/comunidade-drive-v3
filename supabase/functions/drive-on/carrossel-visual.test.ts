@@ -88,3 +88,23 @@ describe('paleta escolhida nos estilos 2027', () => {
     expect(paletaCarrossel(null)).toBeNull();
   });
 });
+
+describe('estilo educacional', () => {
+  it('é aceito como estilo visual e limpa o painel sem inventar número', async () => {
+    const { ESTILOS_VISUAIS_CARROSSEL, ehEstiloVisualCarrossel, limparPainelEducacional } = await import('./carrossel.ts');
+    expect(ESTILOS_VISUAIS_CARROSSEL).toContain('educacional');
+    expect(ehEstiloVisualCarrossel('educacional')).toBe(true);
+    const fix = (s: unknown, max: number) => String(s || '').slice(0, max);
+    const numeros = new Set(['10', '25']);
+    const barras = limparPainelEducacional({ variante: 'barras', rotulo: 'Custo', linhas: [
+      { nome: 'A', valor: 10 }, { nome: 'B', valor: 25 }, { nome: 'C', valor: 99 },
+    ] }, numeros, fix);
+    expect(barras?.linhas.map((l) => l.nome)).toEqual(['A', 'B']);
+    expect(limparPainelEducacional({ variante: 'barras', linhas: [{ nome: 'A', valor: 99 }] }, numeros, fix)).toBeNull();
+    expect(limparPainelEducacional({ variante: 'inventada', linhas: [] }, numeros, fix)).toBeNull();
+    const cards = limparPainelEducacional({ variante: 'cards', cards: [
+      { titulo: 'Antes', texto: 'x' }, { titulo: 'Agora', texto: 'y', destaque: true },
+    ] }, numeros, fix);
+    expect(cards?.cards).toHaveLength(2);
+  });
+});

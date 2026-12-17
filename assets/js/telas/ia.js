@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612171643';
-import { sb } from '../supabase.js?v=202612171643';
-import { md } from '../markdown.js?v=202612171643';
-import * as C from '../conta.js?v=202612171643';
-import { esfera } from '../esfera.js?v=202612171643';
-import { voltarSimples } from './forbia.js?v=202612171643';
-import { ICONES } from '../icones.js?v=202612171643';
-import { cssDaTela } from '../ui.js?v=202612171643';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612171735';
+import { sb } from '../supabase.js?v=202612171735';
+import { md } from '../markdown.js?v=202612171735';
+import * as C from '../conta.js?v=202612171735';
+import { esfera } from '../esfera.js?v=202612171735';
+import { voltarSimples } from './forbia.js?v=202612171735';
+import { ICONES } from '../icones.js?v=202612171735';
+import { cssDaTela } from '../ui.js?v=202612171735';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612171643'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612171735'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -46,7 +46,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612171643').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
+  setTimeout(() => import('../sinal.js?v=202612171735').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
 }
 
 // =====================================================================================
@@ -380,6 +380,7 @@ const GER = {
         ['panoramico', 'Panorâmico · uma cena contínua entre os slides'],
         ['editorial', 'Editorial · tipografia grande de manifesto'],
         ['bento', 'Bento 2027 · painéis de vidro sobre fundo escuro'],
+        ['educacional', 'Educacional · personagens recortados e painéis de exemplo'],
       ] },
       { id: 'instagram', rotulo: 'Instagram (@ da marca)', ex: '@seuperfil', max: 120, opcional: true },
       { id: 'paleta', rotulo: 'Cores do carrossel', tipo: 'paleta', padrao: 'marca' },
@@ -1494,7 +1495,7 @@ function progresso(ctx, i, total, S, W, H, M) {
 // (a escolhida no slide, a enviada pela pessoa ou a arte/foto b64 retornada);
 // sem foto, o slot vira bloco gráfico do estilo. Nada de número ou depoimento
 // de exemplo das prévias. Marca e @ são trocáveis na edição do resultado.
-const ESTILOS_CARROSSEL = { 'versao-boa': 'Versão boa', panoramico: 'Panorâmico', editorial: 'Editorial', bento: 'Bento 2027' };
+const ESTILOS_CARROSSEL = { 'versao-boa': 'Versão boa', panoramico: 'Panorâmico', editorial: 'Editorial', bento: 'Bento 2027', educacional: 'Educacional' };
 const estiloCarrosselDe = (r) => {
   const v = r?.estilo_visual || C.lembrado('ia-carrossel-briefing')?.estilo_visual;
   return ESTILOS_CARROSSEL[v] ? v : 'versao-boa';
@@ -1987,6 +1988,327 @@ async function desenharBento(ctx, info) {
     px += w + 14;
   }
 }
+// Educacional (template aprovado pelo Pedro em 2026-12-17): fundo claro
+// pontilhado, estrela, personagens recortados em PNG transparente
+// encaixando pela silhueta, balão de pedido e painel de exemplo
+// (barras/roteiro/cards/matriz). A foto do banco ou da pessoa passa
+// pelo recorte aqui no navegador: flood-fill a partir das bordas sobre
+// o fundo claro/sólido, preservando partes claras internas. Se o
+// recorte não for confiável, a foto entra como cartão arredondado.
+const EDU = { fundo: '#f3f5fa', tinta: '#16213e', azul: '#2f6fe4', suave: '#e8effc', borda: '#d9e3f4', cinza: '#5b6b8c', estrela: '#df7a4b' };
+const recortesEdu = new WeakMap();
+function recortarFotoEdu(img) {
+  if (!img) return Promise.resolve(null);
+  if (!recortesEdu.has(img)) recortesEdu.set(img, (async () => {
+    try {
+      const k = Math.min(1, 720 / Math.max(img.naturalWidth, img.naturalHeight));
+      const w = Math.max(2, Math.round(img.naturalWidth * k)), h = Math.max(2, Math.round(img.naturalHeight * k));
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const c = cv.getContext('2d', { willReadFrequently: true });
+      c.drawImage(img, 0, 0, w, h);
+      const dados = c.getImageData(0, 0, w, h), px = dados.data;
+      // Já transparente (PNG recortado da pessoa): usa como está.
+      if (px[3] < 250 || px[(w - 1) * 4 + 3] < 250) return { img, recortou: true };
+      const cantos = [0, (w - 1) * 4, (h - 1) * w * 4, ((h - 1) * w + w - 1) * 4];
+      const fundo = [0, 1, 2].map((ch) => cantos.reduce((t, o) => t + px[o + ch], 0) / 4);
+      const parecido = new Uint8Array(w * h);
+      for (let i = 0; i < w * h; i++) {
+        const o = i * 4;
+        parecido[i] = Math.max(Math.abs(px[o] - fundo[0]), Math.abs(px[o + 1] - fundo[1]), Math.abs(px[o + 2] - fundo[2])) <= 34 ? 1 : 0;
+      }
+      const fora = new Uint8Array(w * h), pilha = [];
+      const empurrar = (x, y) => { const i = y * w + x; if (parecido[i] && !fora[i]) { fora[i] = 1; pilha.push(i); } };
+      for (let x = 0; x < w; x++) { empurrar(x, 0); empurrar(x, h - 1); }
+      for (let y = 0; y < h; y++) { empurrar(0, y); empurrar(w - 1, y); }
+      while (pilha.length) {
+        const i = pilha.pop(), x = i % w, y = (i / w) | 0;
+        if (x > 0) empurrar(x - 1, y);
+        if (x < w - 1) empurrar(x + 1, y);
+        if (y > 0) empurrar(x, y - 1);
+        if (y < h - 1) empurrar(x, y + 1);
+      }
+      let transparentes = 0, x0 = w, x1 = 0, y0 = h, y1 = 0;
+      const mascara = c.createImageData(w, h);
+      for (let i = 0; i < w * h; i++) {
+        if (fora[i]) { transparentes++; continue; }
+        mascara.data[i * 4 + 3] = 255;
+        const x = i % w, y = (i / w) | 0;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+      const razao = transparentes / (w * h);
+      if (razao < 0.06 || razao > 0.94 || x1 <= x0 || y1 <= y0) return { img, recortou: false };
+      const mcv = document.createElement('canvas'); mcv.width = w; mcv.height = h;
+      const mc = mcv.getContext('2d'); mc.putImageData(mascara, 0, 0);
+      const suave = document.createElement('canvas'); suave.width = w; suave.height = h;
+      const sc = suave.getContext('2d');
+      try { sc.filter = 'blur(2px)'; } catch { /* sem blur: borda seca */ }
+      sc.drawImage(mcv, 0, 0);
+      c.globalCompositeOperation = 'destination-in';
+      c.drawImage(suave, 0, 0);
+      const pad = 12, cx0 = Math.max(0, x0 - pad), cy0 = Math.max(0, y0 - pad);
+      const corte = document.createElement('canvas');
+      corte.width = Math.min(w, x1 + pad + 1) - cx0; corte.height = Math.min(h, y1 + pad + 1) - cy0;
+      corte.getContext('2d').drawImage(cv, cx0, cy0, corte.width, corte.height, 0, 0, corte.width, corte.height);
+      return { img: corte, recortou: true };
+    } catch { return { img, recortou: false }; }
+  })());
+  return recortesEdu.get(img);
+}
+function estrelaEdu(ctx, cx, cy, r, cor) {
+  ctx.save(); ctx.strokeStyle = cor; ctx.lineWidth = r * 0.15; ctx.lineCap = 'round';
+  for (let i = 0; i < 12; i++) {
+    const ang = (i / 12) * Math.PI * 2, r2 = i % 2 ? r * 0.82 : r;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(ang) * r * 0.3, cy + Math.sin(ang) * r * 0.3);
+    ctx.lineTo(cx + Math.cos(ang) * r2, cy + Math.sin(ang) * r2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+async function slotEdu(ctx, foto, x, y, w, h, icone, azul) {
+  const rec = foto ? await recortarFotoEdu(foto) : null;
+  if (rec?.recortou) {
+    const im = rec.img, kw = im.naturalWidth || im.width, kh = im.naturalHeight || im.height;
+    const k = Math.min(w / kw, h / kh), dw = kw * k, dh = kh * k;
+    ctx.save(); ctx.shadowColor = 'rgba(22,33,62,.22)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 16;
+    ctx.drawImage(im, x + (w - dw) / 2, y + h - dh, dw, dh); ctx.restore();
+  } else if (foto) {
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, w, h, 32); ctx.clip();
+    cobrirImg(ctx, foto, x, y, w, h); ctx.restore();
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 32); ctx.strokeStyle = EDU.borda; ctx.lineWidth = 2; ctx.stroke();
+  } else {
+    ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, Math.min(w, h) * 0.42, 0, Math.PI * 2);
+    ctx.fillStyle = EDU.suave; ctx.fill();
+    const im = await iconeImg(icone || 'sparkles', azul, 1.4);
+    const tam = Math.min(w, h) * 0.46;
+    if (im) ctx.drawImage(im, x + (w - tam) / 2, y + (h - tam) / 2, tam, tam);
+  }
+}
+function pilulaEdu(ctx, txt, destaque, cx, y, corpo, azul) {
+  ctx.font = `700 31px ${corpo}`;
+  const wTxt = ctx.measureText(txt).width, wDest = destaque ? ctx.measureText(` ${destaque}`).width : 0;
+  const w = wTxt + wDest + 64, h = 62, x = cx - w / 2;
+  ctx.save(); ctx.shadowColor = 'rgba(22,33,62,.10)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.strokeStyle = EDU.borda; ctx.lineWidth = 2; ctx.stroke();
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = EDU.tinta; ctx.fillText(txt, x + 32, y + h / 2 + 2);
+  if (destaque) { ctx.fillStyle = azul; ctx.fillText(` ${destaque}`, x + 32 + wTxt, y + h / 2 + 2); }
+  return h;
+}
+function rotuloEdu(ctx, txt, x, y, cor, mono, alinhar = 'left') {
+  ctx.font = `600 25px ${mono}`; ctx.fillStyle = cor; ctx.textAlign = alinhar; ctx.textBaseline = 'top';
+  espacar(ctx, 5); ctx.fillText(maiusc(txt), x, y); espacar(ctx, 0);
+}
+function painelEdu(ctx, p, x, y, w, info, azul) {
+  const { corpo, mono } = info;
+  const ix = x + 44, iw = w - 88;
+  let alt = 36 + (p.rotulo ? 52 : 0);
+  const medidas = {};
+  if (p.variante === 'barras') alt += p.linhas.length * 62;
+  else if (p.variante === 'roteiro') {
+    medidas.linhas = p.linhas.map((l) => caber(ctx, l.texto, 600, corpo, 32, iw - 210, 120, 1.3));
+    alt += medidas.linhas.reduce((t, L) => t + Math.max(52, L.alt) + 24, -24);
+  } else if (p.variante === 'cards') {
+    medidas.cards = p.cards.map((c) => ({ tit: caber(ctx, c.titulo, 800, corpo, 35, iw / 2 - 76, 92, 1.15), txt: caber(ctx, c.texto, 600, corpo, 31, iw / 2 - 76, 120, 1.28) }));
+    alt += Math.max(...medidas.cards.map((c) => c.tit.alt + c.txt.alt)) + 68;
+  } else if (p.variante === 'matriz') {
+    medidas.intro = p.intro ? caber(ctx, p.intro, 600, corpo, 34, iw, 96, 1.3) : null;
+    alt += (medidas.intro ? medidas.intro.alt + 26 : 0) + p.linhas.length * 92 - 18;
+  }
+  medidas.conclusao = p.conclusao ? caber(ctx, p.conclusao, 600, corpo, 32, iw - 60, 110, 1.3) : null;
+  if (medidas.conclusao) alt += medidas.conclusao.alt + 70;
+  alt += 36;
+  // Painel alto demais encolhe inteiro para nunca invadir o rodapé.
+  const encolhe = y + alt > 1190 ? (1190 - y) / alt : 1;
+  if (encolhe < 1) { ctx.save(); ctx.translate(x + w / 2, y); ctx.scale(encolhe, encolhe); ctx.translate(-(x + w / 2), -y); }
+  ctx.save(); ctx.shadowColor = 'rgba(22,33,62,.10)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14;
+  ctx.beginPath(); ctx.roundRect(x, y, w, alt, 40); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.roundRect(x, y, w, alt, 40); ctx.strokeStyle = EDU.borda; ctx.lineWidth = 2; ctx.stroke();
+  let cy = y + 36;
+  if (p.rotulo) { rotuloEdu(ctx, p.rotulo, ix, cy, azul, mono); cy += 52; }
+  if (p.variante === 'barras') {
+    const max = Math.max(...p.linhas.map((l) => l.valor), 1);
+    for (const l of p.linhas) {
+      const nome = caber(ctx, l.nome, 700, corpo, 32, 280, 44, 1.15);
+      escrever(ctx, nome, ix, cy + 2, EDU.tinta, 700, corpo);
+      const tx = ix + 306, tw = iw - 306 - 84;
+      ctx.beginPath(); ctx.roundRect(tx, cy + 4, tw, 34, 17); ctx.fillStyle = EDU.suave; ctx.fill();
+      ctx.beginPath(); ctx.roundRect(tx, cy + 4, Math.max(34, tw * l.valor / max), 34, 17); ctx.fillStyle = azul; ctx.fill();
+      ctx.font = `800 36px ${corpo}`; ctx.fillStyle = azul; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+      ctx.fillText(String(l.valor), ix + iw, cy);
+      cy += 62;
+    }
+  } else if (p.variante === 'roteiro') {
+    p.linhas.forEach((l, k) => {
+      ctx.font = `700 27px ${mono}`;
+      const tw = ctx.measureText(l.tempo).width + 40;
+      ctx.beginPath(); ctx.roundRect(ix, cy, tw, 50, 14); ctx.fillStyle = EDU.suave; ctx.fill();
+      ctx.fillStyle = azul; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(l.tempo, ix + tw / 2, cy + 27);
+      escrever(ctx, medidas.linhas[k], ix + 210, cy + 4, EDU.tinta, 600, corpo);
+      cy += Math.max(52, medidas.linhas[k].alt) + 24;
+    });
+  } else if (p.variante === 'cards') {
+    const cw = (iw - 24) / 2, ch = alt - (cy - y) - 36 - (medidas.conclusao ? medidas.conclusao.alt + 70 : 0);
+    p.cards.forEach((c, k) => {
+      const cx = ix + k * (cw + 24);
+      ctx.beginPath(); ctx.roundRect(cx, cy, cw, ch, 26);
+      ctx.fillStyle = c.destaque ? EDU.suave : '#f1f4fa'; ctx.fill();
+      escrever(ctx, medidas.cards[k].tit, cx + cw / 2, cy + 28, c.destaque ? azul : EDU.tinta, 800, corpo, 'center');
+      escrever(ctx, medidas.cards[k].txt, cx + cw / 2, cy + 28 + medidas.cards[k].tit.alt + 12, '#2a3757', 600, corpo, 'center');
+    });
+    cy += ch;
+  } else if (p.variante === 'matriz') {
+    if (medidas.intro) { escrever(ctx, medidas.intro, ix, cy, EDU.tinta, 600, corpo); cy += medidas.intro.alt + 26; }
+    for (const l of p.linhas) {
+      const nome = caber(ctx, l.nome, 800, corpo, 34, 168, 46, 1.15);
+      escrever(ctx, nome, ix, cy + 16, EDU.tinta, 800, corpo);
+      const cw = (iw - 178 - 20) / 2;
+      l.celulas.forEach((cel, k) => {
+        const cx = ix + 178 + k * (cw + 20), dest = k === l.celulas.length - 1;
+        ctx.beginPath(); ctx.roundRect(cx, cy, cw, 74, 18);
+        ctx.fillStyle = dest ? EDU.suave : '#f1f4fa'; ctx.fill();
+        const t = caber(ctx, cel, dest ? 700 : 600, corpo, 30, cw - 32, 42, 1.15);
+        escrever(ctx, t, cx + cw / 2, cy + (74 - t.alt) / 2, dest ? azul : EDU.tinta, dest ? 700 : 600, corpo, 'center');
+      });
+      cy += 92;
+    }
+  }
+  if (medidas.conclusao) {
+    cy += 26;
+    ctx.beginPath(); ctx.roundRect(ix, cy, iw, medidas.conclusao.alt + 44, 22);
+    ctx.fillStyle = EDU.suave; ctx.fill();
+    escrever(ctx, medidas.conclusao, ix + 30, cy + 22, EDU.tinta, 600, corpo);
+  }
+  if (encolhe < 1) ctx.restore();
+  return alt * encolhe;
+}
+function rodapeEdu(ctx, info, azul) {
+  const { W, H, i, total, handle, logo, corpo } = info, M = 64, y = H - 46 - 72;
+  ctx.save(); ctx.beginPath(); ctx.arc(M + 29, y + 36, 29, 0, Math.PI * 2); ctx.clip();
+  if (logo) cobrirImg(ctx, logo, M, y + 7, 58, 58);
+  else { ctx.fillStyle = EDU.suave; ctx.fillRect(M, y + 7, 58, 58); }
+  ctx.restore();
+  if (!logo) {
+    ctx.font = `800 28px ${corpo}`; ctx.fillStyle = azul; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText((handle || '?').replace('@', '').charAt(0).toUpperCase(), M + 29, y + 38);
+  }
+  ctx.font = `700 31px ${corpo}`; ctx.fillStyle = EDU.tinta; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  let handleTxt = handle;
+  if (ctx.measureText(handleTxt).width > 330) ctx.font = `700 25px ${corpo}`;
+  while (handleTxt.length > 4 && ctx.measureText(handleTxt).width > 330) handleTxt = handleTxt.slice(0, -2).trimEnd() + '…';
+  ctx.fillText(handleTxt, M + 78, y + 38);
+  const fimHandle = M + 78 + ctx.measureText(handleTxt).width;
+  let px = Math.max(W / 2 - (total * 15 + (total - 1) * 12 + 43) / 2, fimHandle + 34);
+  for (let k = 0; k < total; k++) {
+    const w = k === i ? 58 : 15;
+    ctx.beginPath(); ctx.roundRect(px, y + 30, w, 13, 7);
+    ctx.fillStyle = k === i ? azul : '#c3d2ec'; ctx.fill();
+    px += w + 12;
+  }
+  if (i < total - 1) {
+    ctx.beginPath(); ctx.arc(W - M - 36, y + 36, 36, 0, Math.PI * 2); ctx.fillStyle = EDU.tinta; ctx.fill();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(W - M - 50, y + 36); ctx.lineTo(W - M - 24, y + 36);
+    ctx.moveTo(W - M - 36, y + 24); ctx.lineTo(W - M - 23, y + 36); ctx.lineTo(W - M - 36, y + 48); ctx.stroke();
+  }
+}
+async function desenharEducacional(ctx, info) {
+  const { r, s, i, total, W, H, corpo, disp, mono, foto } = info;
+  // Identidade aprovada do template fica fixa, como Editorial e
+  // Panorâmico: a paleta do formulário não repinta o educacional.
+  const azul = EDU.azul;
+  const M = 64, larg = W - 2 * M;
+  ctx.fillStyle = EDU.fundo; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#d5ddef';
+  for (let y = 13; y < H; y += 26) for (let x = 13; x < W; x += 26) { ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill(); }
+  if (s.tipo === 'capa') {
+    estrelaEdu(ctx, W / 2, 96, 48, EDU.estrela);
+    const tit = caber(ctx, s.titulo, 800, disp, 92, 940, 220, 1.05);
+    escrever(ctx, tit, W / 2, 168, EDU.tinta, 800, disp, 'center');
+    const sub = caber(ctx, s.subtitulo, 700, corpo, 52, 900, 130, 1.2);
+    escreverRico(ctx, sub, W / 2 - 450, 168 + tit.alt + 32, EDU.tinta, azul, s.destaque || '', 700, corpo, 'center');
+    const itens = r.slides || [], cols = itens.length <= 3 ? Math.max(1, itens.length) : 3;
+    const linhasGrade = Math.ceil(itens.length / cols);
+    const fotoH = linhasGrade > 2 ? 168 : 238, itemW = 296;
+    let gy = 168 + tit.alt + 32 + sub.alt + 56;
+    for (let k = 0; k < itens.length; k++) {
+      const linha = Math.floor(k / cols), naLinha = Math.min(cols, itens.length - linha * cols);
+      const x0 = W / 2 - (naLinha * itemW + (naLinha - 1) * 26) / 2;
+      const x = x0 + (k % cols) * (itemW + 26), y = gy + linha * (fotoH + 102);
+      const fotoItem = await fotoDoSlide(r, { tipo: 'miolo', ...itens[k] }, k + 1, info.m, null);
+      await slotEdu(ctx, fotoItem, x, y, itemW, fotoH, itens[k].icone, azul);
+      const nome = caber(ctx, itens[k].titulo, 700, corpo, 31, 230, 40, 1.1).linhas[0];
+      pilulaEdu(ctx, nome, itens[k].destaque, x + itemW / 2, y + fotoH + 18, corpo, azul);
+    }
+  } else if (s.tipo === 'miolo') {
+    const nome = s.destaque && s.titulo.toLowerCase().endsWith(s.destaque.toLowerCase()) ? s.titulo.slice(0, s.titulo.length - s.destaque.length).trim() : s.titulo;
+    ctx.font = `800 90px ${disp}`;
+    const wNome = ctx.measureText(nome).width, wDest = s.destaque ? ctx.measureText(` ${s.destaque}`).width : 0;
+    const escala = Math.min(1, 740 / Math.max(1, wNome + wDest));
+    const tamTit = Math.round(90 * escala);
+    estrelaEdu(ctx, W / 2 - (wNome + wDest) * escala / 2 - 72, 92, 44, EDU.estrela);
+    ctx.font = `800 ${tamTit}px ${disp}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    const xTit = W / 2 - (wNome + wDest) * escala / 2;
+    ctx.fillStyle = EDU.tinta; ctx.fillText(nome, xTit, 48);
+    if (s.destaque) { ctx.fillStyle = azul; ctx.fillText(` ${s.destaque}`, xTit + wNome * escala, 48); }
+    let y = 48 + tamTit + 26;
+    y += pilulaEdu(ctx, s.tag || r.formato || 'Exemplo', '', W / 2, y, corpo, azul) + 30;
+    const desc = caber(ctx, s.texto, 600, corpo, 38, 920, 120, 1.3);
+    escreverRico(ctx, desc, W / 2 - 460, y, '#2a3757', azul, s.destaque, 600, corpo, 'center');
+    y += desc.alt + 32;
+    const pedidoTxt = s.pedido || s.antes || s.texto;
+    const pedido = caber(ctx, pedidoTxt, 600, corpo, 35, larg - 398 - 18 - 80, 260, 1.32);
+    const balaoH = pedido.alt + 108, fotoH = Math.max(300, balaoH);
+    await slotEdu(ctx, foto, M, y, 398, fotoH, s.icone, azul);
+    const bx = M + 398 + 18, bw = larg - 398 - 18;
+    ctx.save(); ctx.shadowColor = 'rgba(22,33,62,.10)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14;
+    ctx.beginPath(); ctx.roundRect(bx, y + (fotoH - balaoH) / 2, bw, balaoH, 38); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.roundRect(bx, y + (fotoH - balaoH) / 2, bw, balaoH, 38); ctx.strokeStyle = EDU.borda; ctx.lineWidth = 2; ctx.stroke();
+    ctx.save(); ctx.translate(bx - 2, y + fotoH / 2); ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(-16, -16, 32, 32); ctx.restore();
+    rotuloEdu(ctx, s.pedido_rotulo || 'Teu pedido', bx + 40, y + (fotoH - balaoH) / 2 + 34, EDU.cinza, mono);
+    escrever(ctx, pedido, bx + 40, y + (fotoH - balaoH) / 2 + 78, EDU.tinta, 600, corpo);
+    y += fotoH + 30;
+    const painel = s.painel || (s.antes
+      ? { variante: 'cards', rotulo: 'Na prática', cards: [{ titulo: 'Antes', texto: s.antes }, { titulo: 'Agora', texto: s.texto, destaque: true }] }
+      : { variante: 'cards', rotulo: 'Na prática', cards: [{ titulo: s.titulo, texto: s.texto, destaque: true }, { titulo: 'Próximo passo', texto: r.final?.cta || 'Salva esse post' }] });
+    painelEdu(ctx, painel, M, y, larg, info, azul);
+  } else {
+    estrelaEdu(ctx, W / 2, 86, 40, EDU.estrela);
+    const tit = caber(ctx, s.titulo, 800, disp, 82, 940, 180, 1.05);
+    escrever(ctx, tit, W / 2, 142, EDU.tinta, 800, disp, 'center');
+    const linhas = r.slides || [];
+    const listaY = 142 + tit.alt + 34, linhaH = Math.min(124, Math.max(92, 620 / Math.max(1, linhas.length)));
+    ctx.save(); ctx.shadowColor = 'rgba(22,33,62,.10)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14;
+    ctx.beginPath(); ctx.roundRect(M, listaY, larg, linhas.length * linhaH + 36, 40); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.roundRect(M, listaY, larg, linhas.length * linhaH + 36, 40); ctx.strokeStyle = EDU.borda; ctx.lineWidth = 2; ctx.stroke();
+    for (let k = 0; k < linhas.length; k++) {
+      const ly = listaY + 18 + k * linhaH;
+      if (k) { ctx.beginPath(); ctx.moveTo(M + 44, ly); ctx.lineTo(W - M - 44, ly); ctx.strokeStyle = '#e6ecf7'; ctx.lineWidth = 2; ctx.stroke(); }
+      const fotoItem = await fotoDoSlide(r, { tipo: 'miolo', ...linhas[k] }, k + 1, info.m, null);
+      await slotEdu(ctx, fotoItem, M + 36, ly + 8, 128, linhaH - 16, linhas[k].icone, azul);
+      const nome = caber(ctx, linhas[k].titulo, 800, corpo, 36, 196, 88, 1.15);
+      escrever(ctx, nome, M + 192, ly + (linhaH - nome.alt) / 2, EDU.tinta, 800, corpo);
+      const desc = caber(ctx, linhas[k].tag || linhas[k].texto, 600, corpo, 33, larg - 192 - 196 - 72, linhaH - 24, 1.28);
+      escrever(ctx, desc, M + 416, ly + (linhaH - desc.alt) / 2, '#2a3757', 600, corpo);
+    }
+    const ctaY = listaY + linhas.length * linhaH + 36 + 34;
+    await slotEdu(ctx, foto, M, ctaY, 280, 250, s.icone || 'bookmark', azul);
+    ctx.font = `800 47px ${corpo}`;
+    const ctaTxt = s.cta || 'Salva esse post', bw = ctx.measureText(ctaTxt).width + 88;
+    ctx.save(); ctx.shadowColor = 'rgba(47,111,228,.36)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 16;
+    ctx.beginPath(); ctx.roundRect(M + 316, ctaY + 6, bw, 104, 30); ctx.fillStyle = azul; ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.roundRect(M + 316, ctaY + 6, bw, 104, 30); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 5; ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(ctaTxt, M + 316 + bw / 2, ctaY + 60);
+    const txt = caber(ctx, s.texto, 600, corpo, 34, larg - 316 - 20, 130, 1.32);
+    escrever(ctx, txt, M + 316, ctaY + 140, '#2a3757', 600, corpo);
+  }
+  rodapeEdu(ctx, info, azul);
+}
+
 async function desenharSlide2027(cv, r, i, m, fotoEscolhida, estilo) {
   const W = 1080, H = 1350, M = 88; cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
@@ -1998,10 +2320,11 @@ async function desenharSlide2027(cv, r, i, m, fotoEscolhida, estilo) {
     serif: "Georgia, 'Times New Roman', serif",
     marca: marcaDe(r), handle: handleDe(r),
     logo: await carregarImg(m.logo),
-    foto: await fotoDoSlide(r, s, i, m, fotoEscolhida),
+    foto: await fotoDoSlide(r, s, i, m, fotoEscolhida), m,
   };
   if (estilo === 'panoramico') await desenharPanoramico(ctx, info);
   else if (estilo === 'editorial') await desenharEditorial(ctx, info);
+  else if (estilo === 'educacional') await desenharEducacional(ctx, info);
   else await desenharBento(ctx, info);
   return cv;
 }
