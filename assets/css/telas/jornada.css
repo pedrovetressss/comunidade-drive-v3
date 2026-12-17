@@ -247,3 +247,11 @@
   .season-jornada-apice .linha-cert { padding: 16px; font-size: 1rem; }
   .season-jornada-apice .linha-cert .selo-linha { width: 72px; }
 }
+/* Etapa-ilha (17/12): fase é divisória no caminho; ilha atual pulsa e brilha */
+.fase-divisoria { display: flex; align-items: center; gap: 12px; max-width: 780px; margin: 36px auto 4px; padding: 0 8px; color: var(--texto-2); font-weight: 700; }
+.fase-divisoria::before, .fase-divisoria::after { content: ''; flex: 1; border-top: 1px dashed var(--borda-forte); }
+.fase-divisoria small { color: var(--texto-3); font-weight: 500; }
+@keyframes ilha-pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.ilha.atual .ilha-img { animation: ilha-pulso 1.8s ease-in-out infinite; }
+.ilha.atual .ilha-img::before { animation: ilha-pulso 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ilha.atual .ilha-img, .ilha.atual .ilha-img::before { animation: none; } }

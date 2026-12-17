@@ -1,13 +1,13 @@
 // Início: a pergunta do dia, os 4 cards da planta 1.4 (página de vendas, carrosséis,
 // vídeo e JARVIS), a missão do dia (com a sequência) e o insight do dia.
 // Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612170545';
-import * as C from '../conta.js?v=202612170545';
-import * as D from '../dados.js?v=202612170545';
-import * as F from './forbia.js?v=202612170545';
-import { doDia } from './aprenda.js?v=202612170545';
-import { desenhoIlhas, ligarRevelacao } from './jornada.js?v=202612170545';
-import { cssDaTela } from '../ui.js?v=202612170545';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612170555';
+import * as C from '../conta.js?v=202612170555';
+import * as D from '../dados.js?v=202612170555';
+import * as F from './forbia.js?v=202612170555';
+import { doDia } from './aprenda.js?v=202612170555';
+import { desenhoEtapas, ligarRevelacao } from './jornada.js?v=202612170555';
+import { cssDaTela } from '../ui.js?v=202612170555';
 await cssDaTela(import.meta.url);
 
 // Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência
@@ -56,7 +56,7 @@ export async function inicio() {
       <h1>${esc(zero.titulo)}</h1><p class="subtitulo">${esc(zero.subtitulo)}</p>
       <div class="acoes"><a class="btn acao" href="#/jornada/${zero.id}/${zeroProx.numero}">${zeroFeitas ? `Continuar na etapa ${zeroProx.numero}` : 'Começar'}${ic('arrow-right')}</a>
       <a class="btn fantasma" href="#/jornada">Ver todas as jornadas</a></div>
-      ${desenhoIlhas(zero)}</section>`
+      ${desenhoEtapas(zero)}</section>`
     : ''; // sem bloco de nível/botões no Início (Pedro, 17/12)
   return {
     titulo: 'Início',
