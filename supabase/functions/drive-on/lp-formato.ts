@@ -360,7 +360,10 @@ export function termoBuscaFoto(negocio: string, nome: string, textos: Record<str
   // Ambiente de LP (cozinha/quarto/sala) ajuda a busca; nome técnico de
   // espaço do cardápio/perfil (item-1-1, destaque, metodo) só polui.
   const ambiente = ['cozinha', 'quarto', 'sala'].includes(nome) ? nome : '';
-  return `${negocio} ${ambiente} ${titulo || ''}`.replace(/\s+/g, ' ').trim().slice(0, 120);
+  // Ambiente primeiro e sem o nome do negócio: "marcenaria cozinha" trazia
+  // foto de oficina; a seção pede o ambiente pronto, não quem faz.
+  if (ambiente) return `${ambiente} ${titulo || ''} ambiente pronto`.replace(/\s+/g, ' ').trim().slice(0, 120);
+  return `${negocio} ${titulo || ''}`.replace(/\s+/g, ' ').trim().slice(0, 120);
 }
 
 // candidatas_total do log: candidatas únicas entre os espaços. Somar as
