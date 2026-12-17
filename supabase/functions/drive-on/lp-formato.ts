@@ -421,7 +421,7 @@ export function contarCandidatasUnicas(listas: { id: number }[][]): number {
 // o aviso para a tela de entrega, ou '' quando a mídia veio completa.
 export function avisoMidiaParcial(
   estilo: string,
-  midia: { xray?: Record<string, unknown>; parallax?: Record<string, unknown>; video?: string; midiaBancoErro?: string | null },
+  midia: { xray?: Record<string, unknown>; parallax?: Record<string, unknown>; video?: string; midiaBancoErro?: string | null; fotosBancoPedidas?: number; fotosBancoVindas?: number },
 ): string {
   if (estilo === 'xray' && !(midia.xray?.base && midia.xray?.revelacao)) {
     return 'Aviso: sem o par alinhado completo (imagem base e revelada), a lanterna do Raio-X nasce da sua foto — a versão escura dela embaixo e a cor cheia revelada pela lente. Para o efeito cheio, envie as duas imagens do mesmo objeto ou escolha um conjunto do banco e gere de novo.';
@@ -434,6 +434,12 @@ export function avisoMidiaParcial(
   }
   if (midia.midiaBancoErro) {
     return 'Aviso: a mídia do banco não pôde ser baixada nesta geração, então o efeito nasceu da foto da página.';
+  }
+  // Qualquer estilo: foto do banco pedida e não vinda avisa quem gerou —
+  // página sem foto em silêncio parece defeito do estilo, não do banco.
+  const pedidas = midia.fotosBancoPedidas ?? 0, vindas = midia.fotosBancoVindas ?? pedidas;
+  if (pedidas > 0 && vindas < pedidas) {
+    return `Aviso: ${pedidas - vindas} de ${pedidas} fotos do banco de imagens não vieram nesta geração, então a página saiu ${vindas ? 'com menos fotos' : 'sem foto do banco'}. Gere de novo ou envie suas fotos para a página sair completa.`;
   }
   return '';
 }

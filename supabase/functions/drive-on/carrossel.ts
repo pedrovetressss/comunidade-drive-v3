@@ -12,7 +12,7 @@ import { arteBanco } from './midia.ts';
 const OBJETIVOS = ['Atrair seguidores', 'Ensinar', 'Vender'];
 // Estilos visuais aprovados pelo Pedro: a versão boa é o padrão e
 // panorâmico/editorial/bento são os desenhos novos. O front manda
-// briefing.estiloVisual, o resultado devolve o estilo aceito para ele
+// briefing.estilo_visual (o formulário) ou estiloVisual, o resultado devolve os dois nomes do estilo aceito para ele
 // desenhar os slides naquele desenho, e o registro grava o estilo na
 // chamada. Estilo ausente ou fora da lista cai na versão boa.
 export const ESTILOS_VISUAIS_CARROSSEL = ['versao-boa', 'panoramico', 'editorial', 'bento'] as const;
@@ -79,8 +79,10 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
   const paleta = paletaDoBriefing(briefing?.paleta);
   const objetivo = OBJETIVOS.includes(String(briefing?.objetivo)) ? String(briefing?.objetivo) : OBJETIVOS[0];
   const formato = FORMATOS_CAR.includes(String(briefing?.formato)) ? String(briefing?.formato) : FORMATOS_CAR[0];
-  const estiloVisualInformado = ehEstiloVisualCarrossel(briefing?.estiloVisual);
-  const estiloVisual: EstiloVisualCarrossel = ehEstiloVisualCarrossel(briefing?.estiloVisual) ? briefing.estiloVisual : 'versao-boa';
+  const estiloPedido = ehEstiloVisualCarrossel(briefing?.estilo_visual) ? briefing.estilo_visual
+    : ehEstiloVisualCarrossel(briefing?.estiloVisual) ? briefing.estiloVisual : null;
+  const estiloVisualInformado = estiloPedido !== null;
+  const estiloVisual: EstiloVisualCarrossel = estiloPedido ?? 'versao-boa';
   const n = Math.min(8, Math.max(3, Math.round(Number(briefing?.slides) || 5)));
   const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((x) => x.replace(/\./g, '').split(',')[0]));
   const sistema = await texto('carrossel.md');
@@ -160,7 +162,14 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
   slidesFoto.forEach((s, k) => { if (fotos[k]) s.imagem = fotos[k]; });
   for (const s of v.slides as Record<string, unknown>[]) { delete s.foto; delete s.busca; }
   await registrar(uid, 'carrossel', g, (arte ? 1 : 0) + fotos.filter(Boolean).length, { estilo: estiloVisual, fotosPor, custoExtraUsd: custoEmbeddingUsd, tokensExtraIn: tokensEmbedding, prazoFinal });
-  return { ...v, objetivo, formato, estiloVisual, imagem: arte, foto_usuario: v.arte.foto_usuario, paleta: paletaCarrossel(paleta), modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
+  // Foto do banco que não veio avisa quem gerou, em qualquer estilo: sem
+  // foto a capa cai na ilustração e o slide fica só com texto/ícone.
+  const fotosPedidas = (v.arte.foto_usuario >= 0 ? 0 : 1) + slidesFoto.length;
+  const fotosVindas = (arte ? 1 : 0) + fotos.filter(Boolean).length;
+  const avisoMidia = fotosVindas < fotosPedidas
+    ? `Aviso: ${fotosPedidas - fotosVindas} de ${fotosPedidas} fotos do banco de imagens não vieram nesta geração, então ${arte ? 'algum slide ficou sem foto' : 'a capa ficou com a ilustração da IA e algum slide pode ter ficado sem foto'}. Gere de novo ou envie suas fotos para o carrossel sair com foto real.`
+    : '';
+  return { ...v, objetivo, formato, estiloVisual, estilo_visual: estiloVisual, avisoMidia, imagem: arte, foto_usuario: v.arte.foto_usuario, paleta: paletaCarrossel(paleta), modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
 }
 
 // Toda manhã com aprovação (parte 3.5): o pg_cron chama a função com o segredo, 1 pessoa por chamada; o rascunho espera o "Aprovar"

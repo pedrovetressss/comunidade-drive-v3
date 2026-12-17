@@ -1860,6 +1860,12 @@ async function desenharSlide(cv, r, i, S, m, fotoEscolhida, estilo = 'versao-boa
     } else {
       const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, S.fundo); g.addColorStop(1, S.fundo2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       if (svg) ctx.drawImage(svg, 0, 0, W, H); else decorar(ctx, S, i, W, H);
+      // Mesmo fundo atrás do bloco de título que a capa com foto tem: sem
+      // ele, forma clara do SVG (lavanda) engole o subtítulo suave.
+      const g2 = ctx.createLinearGradient(0, Math.max(0, yTit - 280), 0, yTit + 30);
+      g2.addColorStop(0, S.fundo + '00'); g2.addColorStop(1, S.fundo);
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, yTit + 30);
+      ctx.fillStyle = S.fundo; ctx.fillRect(0, yTit + 30, W, H);
     }
     ctx.fillStyle = S.destaque; ctx.fillRect(M, yTit - 44, 120, 12);
     escrever(ctx, tit, M, yTit, S.texto, 800, disp);
@@ -1962,6 +1968,7 @@ function resultadoCarrossel(r, rascunho) {
       <div class="car-sets car-estilos" role="group" aria-label="Estilo visual do carrossel">${Object.entries(ESTILOS_CARROSSEL).map(([k, v]) => `<button class="btn pequeno" type="button" data-estilo-visual="${k}" aria-pressed="${k === estilo}">${esc(v)}</button>`).join('')}</div>
       <div class="car-sets" data-sets-row role="group" aria-label="Visual dos slides"${estilo === 'versao-boa' ? '' : ' hidden'}>${Object.entries(sets).map(([k, v]) => `<button class="btn pequeno car-set" type="button" data-set="${k}" aria-pressed="${k === set}"><i style="background:${v.fundo};box-shadow:inset -10px 0 0 ${v.destaque}"></i>${esc(v.nome)}</button>`).join('')}</div>
       <div class="car-slides" tabindex="0" aria-label="Slides do carrossel">${Array.from({ length: n }, (_, i) => `<canvas class="car-slide" width="1080" height="1350" aria-label="Slide ${i + 1} de ${n}"></canvas>`).join('')}</div>
+      ${r.avisoMidia ? `<p class="fraco">${esc(r.avisoMidia)}</p>` : ''}
       ${preencha ? '<p class="fraco">O que está marcado como <mark class="preencha">[preencha: …]</mark> você não contou nas respostas: troque em "Editar os textos" antes de postar.</p>' : ''}
       <details class="car-editar"><summary>${ic('square-pen')}Editar textos e imagens</summary>
         <div class="campo"><label>Marca e @ nos slides</label>

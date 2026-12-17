@@ -12,13 +12,21 @@ const PRAZO_MAGNIFIC_MS = 8000;
 // bem abaixo disso); o teto é conferido durante o download.
 const LIMITE_FOTO_BYTES = 3 * 1024 * 1024;
 
-export async function buscarFoto(termo: string, deitada: boolean, usados: Set<number>, prazoFinal?: number) {
+export async function buscarFoto(termo: string, deitada: boolean, usados: Set<number>, prazoFinal?: number, info?: { motivo?: string; status?: number | null }) {
   const q = new URLSearchParams({ term: termo, limit: '12', order: 'relevance', 'filters[content_type][photo]': '1', 'filters[license][freemium]': '1' });
   if (deitada) q.set('filters[orientation][landscape]', '1');
-  const d = await fetchComPrazo(`https://api.magnific.com/v1/resources?${q}`,
-    { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } },
-    { tetoMs: PRAZO_MAGNIFIC_MS, prazoFinal, rotulo: 'busca de foto' },
-    async (r) => (r.ok ? await r.json() : null));
+  let d: { data?: unknown[] } | null;
+  try {
+    const r = await fetchComPrazo(`https://api.magnific.com/v1/resources?${q}`,
+      { headers: { 'x-magnific-api-key': MAGNIFIC, 'Accept-Language': 'pt-BR' } },
+      { tetoMs: PRAZO_MAGNIFIC_MS, prazoFinal, rotulo: 'busca de foto' },
+      async (resp) => ({ status: resp.status, d: resp.ok ? await resp.json().catch(() => null) : null }));
+    if (info) { info.status = r.status; info.motivo = r.d ? 'ok' : `http_${r.status}`; }
+    d = r.d;
+  } catch (e) {
+    if (info) { info.status = null; info.motivo = erroDePrazo(e) ? 'timeout' : 'rede'; }
+    return null;
+  }
   if (!d) return null;
   const candidatas = (d.data || []).filter((it: Record<string, unknown>) => {
     const u = (it?.image as Record<string, unknown> | undefined)?.source as Record<string, unknown> | undefined;
@@ -31,7 +39,7 @@ export async function buscarFoto(termo: string, deitada: boolean, usados: Set<nu
     [candidatas[i], candidatas[j]] = [candidatas[j], candidatas[i]];
   }
   const it = candidatas[0];
-  if (!it) return null;
+  if (!it) { if (info) info.motivo = 'sem_candidata'; return null; }
   const u = ((it.image as Record<string, unknown>).source as Record<string, unknown>).url as string;
   usados.add(it.id as number);
   return { id: it.id as number, caminho: new URL(u).pathname, titulo: String(it.title || '') };
@@ -242,13 +250,26 @@ export function b64(bytes: Uint8Array) {
 // chamam em paralelo; o buscarFoto marca o id escolhido antes de devolver,
 // então a chamada seguinte já enxerga a marca). Sem conjunto, vale um novo.
 export async function arteBanco(busca: string, prazoFinal?: number, usados: Set<number> = new Set()) {
-  const achou = await buscarFoto(busca, false, usados, prazoFinal).catch(() => null);
-  const url = achou && (await linkSemMarca(achou.id, undefined, prazoFinal));
-  if (!url) return null;
+  // Falha do banco nunca some em silêncio: etapa, motivo e status HTTP vão
+  // para o log (sem a chave e sem o link de download) — foi assim que o
+  // 401 da chave atual ficou invisível enquanto as fotos sumiam.
+  const logar = (etapa: string, motivo: string, status: number | null) => {
+    try { console.error(JSON.stringify({ evento: 'foto_banco_falhou', nivel: 'erro', etapa, motivo, status, busca: busca.slice(0, 60), chave_configurada: Boolean(MAGNIFIC) })); } catch { /* log nunca quebra */ }
+  };
+  const infoBusca: { motivo?: string; status?: number | null } = {};
+  const achou = await buscarFoto(busca, false, usados, prazoFinal, infoBusca).catch(() => null);
+  if (!achou) { logar('busca', infoBusca.motivo || 'sem_candidata', infoBusca.status ?? null); return null; }
+  const infoLink: { motivo?: string; status?: number | null } = {};
+  const url = await linkSemMarca(achou.id, infoLink, prazoFinal);
+  if (!url) { logar('link', infoLink.motivo || 'sem_url', infoLink.status ?? null); return null; }
   try {
     const bytes = await baixarBytes(url, { limiteBytes: LIMITE_FOTO_BYTES, prazoFinal });
     return { b64: b64(bytes), tipo: 'image/jpeg', fonte: 'banco' };
-  } catch { return null; }
+  } catch (e) {
+    const status = (e as { status_http?: number }).status_http ?? null;
+    logar('download', status ? `http_${status}` : erroDePrazo(e) ? 'timeout' : String((e as Error).message || 'rede').slice(0, 80), status);
+    return null;
+  }
 }
 // Rede de segurança do item 27: ids diferentes podem apontar para o mesmo
 // arquivo no banco. Depois de baixar, foto com o mesmo conteúdo de uma já

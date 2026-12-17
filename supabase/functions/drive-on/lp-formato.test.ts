@@ -424,6 +424,9 @@ describe('aviso de mídia parcial do efeito', () => {
     expect(avisoMidiaParcial('follow-mouse', { video: '' })).toContain('sem o efeito');
     expect(avisoMidiaParcial('xray', { xray: { base: 'a', revelacao: 'b' } })).toBe('');
     expect(avisoMidiaParcial('apple', {})).toBe('');
+    expect(avisoMidiaParcial('apple', { fotosBancoPedidas: 4, fotosBancoVindas: 0 })).toContain('4 de 4 fotos do banco');
+    expect(avisoMidiaParcial('cardapio', { fotosBancoPedidas: 6, fotosBancoVindas: 4 })).toContain('2 de 6 fotos do banco');
+    expect(avisoMidiaParcial('veltra', { fotosBancoPedidas: 3, fotosBancoVindas: 3 })).toBe('');
   });
 });
 
