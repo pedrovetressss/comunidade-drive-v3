@@ -1,13 +1,13 @@
 // Início: a pergunta do dia, os 4 cards da planta 1.4 (página de vendas, carrosséis,
 // vídeo e JARVIS), a missão do dia (com a sequência) e o insight do dia.
 // Os cartões não mostram tempo (Pedro: "exclua aquele '20min' do card").
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612170508';
-import * as C from '../conta.js?v=202612170508';
-import * as D from '../dados.js?v=202612170508';
-import * as F from './forbia.js?v=202612170508';
-import { doDia } from './aprenda.js?v=202612170508';
-import { desenhoIlhas, ligarRevelacao } from './jornada.js?v=202612170508';
-import { cssDaTela } from '../ui.js?v=202612170508';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612170523';
+import * as C from '../conta.js?v=202612170523';
+import * as D from '../dados.js?v=202612170523';
+import * as F from './forbia.js?v=202612170523';
+import { doDia } from './aprenda.js?v=202612170523';
+import { desenhoIlhas, ligarRevelacao } from './jornada.js?v=202612170523';
+import { cssDaTela } from '../ui.js?v=202612170523';
 await cssDaTela(import.meta.url);
 
 // Missão do dia (parte 3.3): a próxima missão pelo que a pessoa já fez e onde parou, e o que ela faz pela sequência
@@ -25,7 +25,7 @@ function missaoDoDia(d, nome) {
 }
 
 export async function inicio() {
-  const [a, q, dia, jarvis, carrossel, video, zero, niveis] = await Promise.all([D.aprenda(), D.quiz(), F.proximaMissao(), D.jornada('jarvis'), D.jornada('carrosseis'), D.jornada('video-e-motion'), D.jornada('claude-do-zero'), D.niveis()]);
+  const [a, q, dia, jarvis, carrossel, video, zero] = await Promise.all([D.aprenda(), D.quiz(), F.proximaMissao(), D.jornada('jarvis'), D.jornada('carrosseis'), D.jornada('video-e-motion'), D.jornada('claude-do-zero')]);
   const p = C.E.perfil || {};
   const ins = doDia(a.cards);
   const nome = C.visitante() ? '' : primeiroNome(p.nome);
@@ -48,8 +48,7 @@ export async function inicio() {
   const grade = `<div class="ini-b">${cartoes.map(card).join('')}</div>`
 ;
   // Tela inicial por nível: iniciante (nível 1) abre na jornada inicial com o caminho;
-  // os demais abrem no nível deles, com a próxima etapa. Quiz da primeira vez vem antes (app.js).
-  const nivelAtual = niveis.niveis[C.nivel() - 1] || niveis.niveis[0];
+  // os demais abrem direto nas ferramentas e na etapa do dia. Quiz da primeira vez vem antes (app.js).
   const zeroFeitas = D.missoesDe(zero).filter((m) => C.feito('missao', m.id)).length;
   const zeroProx = D.missoesDe(zero).find((m) => !C.feito('missao', m.id));
   const abertura = C.nivel() <= 1 && zeroProx ? `<section class="secao ini-jornada" aria-label="Sua jornada inicial">
@@ -58,11 +57,7 @@ export async function inicio() {
       <div class="acoes"><a class="btn acao" href="#/jornada/${zero.id}/${zeroProx.numero}">${zeroFeitas ? `Continuar na etapa ${zeroProx.numero}` : 'Começar'}${ic('arrow-right')}</a>
       <a class="btn fantasma" href="#/jornada">Ver todas as jornadas</a></div>
       ${desenhoIlhas(zero)}</section>`
-    : `<section class="secao ini-nivel" aria-label="Seu nível">
-      <span class="rotulo">Nível ${nivelAtual.n} · ${esc(nivelAtual.nome)}</span>
-      <h1>${esc(nivelAtual.frase)}</h1>
-      <div class="acoes"><a class="btn acao" href="#/jornada">Continuar na Jornada${ic('arrow-right')}</a>
-      <a class="btn fantasma" href="#/em-alta">Ver o Em alta do mês</a></div></section>`;
+    : ''; // sem bloco de nível/botões no Início (Pedro, 17/12)
   return {
     titulo: 'Início',
     montar: (el, sinal) => ligarRevelacao(el, sinal),

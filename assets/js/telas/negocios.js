@@ -1,17 +1,17 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612170508';
-import * as D from '../dados.js?v=202612170508';
-import * as F from './forbia.js?v=202612170508';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612170508';
-import { abasNegocios } from './abas-negocios.js?v=202612170508';
-import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612170508';
+import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612170523';
+import * as D from '../dados.js?v=202612170523';
+import * as F from './forbia.js?v=202612170523';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612170523';
+import { abasNegocios } from './abas-negocios.js?v=202612170523';
+import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612170523';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
   // Primeira aba da área Negócios: só Negócios com IA — explicação e os modelos organizados
   // igual às categorias da Biblioteca: lista de escolha "Categoria", grade paginada (12) e o
   // mesmo card, com o tipo no lugar da categoria. Sem barra de busca aqui (pedido do Pedro);
-  // a busca continua na Biblioteca. Jornadas, projetos, Aprenda em 1 min e biblioteca nas abas próprias.
+  // a busca continua na Biblioteca. Projetos, Aprenda em 1 min e biblioteca nas abas próprias; Jornada vive no menu próprio.
   const r = await D.negocios();
   const nomeTipo = Object.fromEntries(r.filtros.map((f) => [f.id, f.nome]));
   const tipos = r.filtros.filter((f) => f.id !== 'todos');
@@ -36,26 +36,6 @@ export async function lista() {
       ${paginasHTML()}
       </section>`,
     montar: (el) => ligarLista(el, { porPagina: 12, lista: cards }),
-  };
-}
-
-// Aba Jornadas da área Negócios: os cards das jornadas, nos mesmos grupos e na mesma
-// ordem do mapa da Season. O mapa de ilhas continua na Season; aqui é a lista para abrir.
-export async function jornadas() {
-  const jor = await D.jornadas();
-  const destaque = jornadaDestaque(jor.jornadas);
-  // Quem terminou o Do zero e não tem jornada em andamento não tem destaque (null):
-  // a capa do cabeçalho cai para a do Do zero (ou a primeira), em vez de quebrar a aba.
-  const capa = destaque?.capa || jor.jornadas.find((x) => x.id === 'claude-do-zero')?.capa || jor.jornadas[0]?.capa;
-  return {
-    titulo: 'Jornadas',
-    html: `${abasNegocios('jornadas')}
-      <section class="secao jornadas-negocios" aria-label="Jornadas">
-      <header class="card largo explicacao"><div class="midia">${capa ? img(capa, v640(capa), 'Jornadas', { eager: true }) : ''}</div>
-        <div class="largo-corpo"><h1>Jornadas</h1><p class="subtitulo">As jornadas completas, na mesma ordem do mapa da Jornada. Toque numa para ver as ilhas e as etapas dela.</p></div></header>
-      ${jornadasAgrupadas(jor.jornadas).map((g) => `<h2 class="grupo-jornadas">${esc(g.nome)}</h2>
-        <div class="grade">${g.jornadas.map((x) => cardJornada(x, x === destaque ? (x.id === 'claude-do-zero' ? 'Primeiro passo' : 'Sua jornada') : '', 3)).join('')}</div>`).join('')}
-    </section>`,
   };
 }
 

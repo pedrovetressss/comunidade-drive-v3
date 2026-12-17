@@ -1,7 +1,7 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612170508';
-import { evento } from './uso.js?v=202612170508';
+import { sb } from './supabase.js?v=202612170523';
+import { evento } from './uso.js?v=202612170523';
 
 export const E = {
   usuario: null,
@@ -104,7 +104,7 @@ export async function carregar(usuario) {
   E.salvosErro = Boolean(salvos.error);
   if (salvos.error) console.error('Não deu para carregar os salvos:', salvos.error);
   E.salvos = salvos.error ? [] : salvos.data;
-  try { const v = Number(localStorage.getItem('drive-ver-como')); E.verComo = E.perfil.is_admin && v >= 1 && v <= 5 ? v : null; } catch { E.verComo = null; }
+  try { const v = Number(localStorage.getItem('drive-ver-como')); E.verComo = E.perfil.is_admin && v >= 1 && v <= 4 ? v : null; } catch { E.verComo = null; }
 }
 export const recarregar = () => carregar(E.usuario);
 

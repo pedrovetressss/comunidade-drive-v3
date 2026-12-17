@@ -6,10 +6,9 @@
 .ia-chat.vazio .ia-sugestoes { order: 3; }
 /* Parte 3.6: sem o header; o AI core é o topo da tela, grande no começo e sempre à vista durante a conversa */
 .ia-topo { display: grid; justify-items: center; }
-.ia-chat:not(.vazio) .ia-topo { position: sticky; top: 0; z-index: 4; background: linear-gradient(var(--fundo) 78%, transparent); }
+.ia-chat:not(.vazio) .ia-topo { position: sticky; top: 0; z-index: 4; background: var(--fundo); border-bottom: 1px solid var(--borda); padding: 4px 0 8px; }
+.ia-chat:not(.vazio) .ia-esfera { width: min(100%, 200px); height: 72px; }
 .ia-chat.vazio .ia-esfera { width: min(100%, 620px); height: clamp(260px, 44vh, 460px); }
-.ia-chat.vazio .ia-topo { background: radial-gradient(closest-side, rgba(0, 0, 0, .55), transparent); }
-[data-tema="claro"] .ia-chat.vazio .ia-topo { background: radial-gradient(closest-side, rgba(0, 0, 0, .14), transparent); }
 [data-tema="claro"] .ia-esfera { color: #0b0b10; }
 .ia-chat:not(.vazio) .ia-sugestoes, .ia-chat:not(.vazio) .ia-sub { display: none; }
 /* Sugestões: uma linha só, rola de lado no celular */
@@ -24,23 +23,23 @@
 .ia-criar { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 2px 2px; border-top: 1px solid var(--borda); }
 .ia-criar a .ic { width: 16px; height: 16px; color: var(--destaque); }
 .ia-criar a:hover { color: var(--texto); background: color-mix(in srgb, var(--destaque) 16%, var(--superficie-2)); text-decoration: none; }
-.ia-msgs { display: grid; gap: 12px; }
+.ia-msgs { display: grid; gap: 24px; max-width: 720px; padding: 8px 4px 16px; }
 .ia-msgs:empty { display: none; }
-.ia-msg { max-width: min(680px, 88%); padding: 12px 16px; border-radius: 16px; line-height: 1.55; overflow-wrap: anywhere; }
-.ia-msg.eu { justify-self: end; background: var(--superficie-2); border-bottom-right-radius: 6px; white-space: pre-wrap; }
-.ia-msg.ela { justify-self: start; background: var(--superficie); border: 1px solid var(--borda); border-bottom-left-radius: 6px; }
+.ia-msg { max-width: 100%; line-height: 1.6; overflow-wrap: anywhere; font-size: 1rem; }
+.ia-msg.eu { justify-self: end; max-width: min(560px, 82%); padding: 10px 16px; border-radius: 20px; background: var(--superficie-2); white-space: pre-wrap; }
+.ia-msg.ela { justify-self: stretch; padding: 2px 2px; }
 .ia-msg.ela.nova { animation: ia-entra .35s ease-out; }
-.ia-msg.erro-ia { border-color: var(--borda-forte); color: var(--texto-2); }
+.ia-msg.erro-ia { color: var(--texto-2); border: 1px solid var(--borda-forte); border-radius: 14px; padding: 12px 16px; }
 .ia-pontos { display: inline-flex; gap: 5px; padding: 4px 0; }
 .ia-pontos i:nth-child(2) { animation-delay: .15s; }
 .ia-pontos i:nth-child(3) { animation-delay: .3s; }
-.ia-entrada { position: sticky; bottom: 0; z-index: 5; order: 4; margin-top: auto; padding: 12px 0 16px; background: linear-gradient(transparent, var(--fundo) 24px); }
-.ia-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; padding: 10px; border-radius: 22px; background: var(--superficie); border: 1px solid var(--borda-forte); box-shadow: var(--sombra); }
+.ia-entrada { position: sticky; bottom: 0; z-index: 5; order: 4; margin-top: auto; padding: 12px 0 16px; background: var(--fundo); max-width: 720px; }
+.ia-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; padding: 8px 8px 8px 14px; border-radius: 26px; background: var(--superficie); border: 1px solid var(--borda-forte); }
 .ia-form textarea { width: 100%; min-height: 44px; max-height: 180px; resize: none; border: 0; background: transparent; color: var(--texto); font: inherit; padding: 10px 10px; }
 .ia-form textarea:focus { outline: none; }
 .ia-form textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--texto-3); }
 .ia-form:focus-within { border-color: var(--destaque); }
-.ia-form .btn { min-height: 44px; width: 48px; padding: 0; justify-content: center; border-radius: 12px; }
+.ia-form .btn { min-height: 40px; width: 40px; padding: 0; justify-content: center; border-radius: 50%; }
 .ia-aviso { margin-top: 6px; text-align: center; }
 .ia-porta { box-shadow: var(--sombra); }
 @media (max-width: 900px) {
@@ -50,15 +49,16 @@
     position: fixed; left: 0; right: 0;
     bottom: calc(60px + env(safe-area-inset-bottom));
     padding: 8px 16px 8px;
-    background: linear-gradient(transparent, var(--fundo) 18px);
+    background: var(--fundo); border-top: 1px solid var(--borda);
   }
   .ia-chat.teclado-aberto .ia-entrada { bottom: calc(var(--teclado, 0px) + 8px); }
   .ia-chat.vazio .ia-esfera { height: 240px; }
   .ia-sugestoes { justify-content: flex-start; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   .ia-criar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
   .ia-esfera { height: 150px; }
-  .ia-chat:not(.vazio) .ia-topo { top: var(--topo-movel, 57px); }
-  .ia-msg { max-width: 92%; }
+  .ia-chat:not(.vazio) .ia-topo { top: 0; } /* topo do app é estático: grudar em 57px deixava o texto vazar acima da barra */
+  .ia-msg.eu { max-width: 88%; }
+  .ia-chat:not(.vazio) .ia-esfera { height: 56px; width: min(100%, 160px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ia-msg.ela.nova, .ia-pontos i { animation: none; }

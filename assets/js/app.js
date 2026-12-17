@@ -1,16 +1,16 @@
 // Área do membro da v3: shell, rotas e travas (login, primeiro acesso).
-import { MARCA, marcaHTML } from './marca.js?v=202612170508';
-import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, src, primeiroNome, retentarCssQueFalhou } from './ui.js?v=202612170508';
-import * as C from './conta.js?v=202612170508';
-import * as D from './dados.js?v=202612170508';
-import { evento } from './uso.js?v=202612170508';
+import { MARCA, marcaHTML } from './marca.js?v=202612170523';
+import { esc, ic, $, $$, aplicarTema, temasHTML, toast, copiar, modal, img, src, primeiroNome, retentarCssQueFalhou } from './ui.js?v=202612170523';
+import * as C from './conta.js?v=202612170523';
+import * as D from './dados.js?v=202612170523';
+import { evento } from './uso.js?v=202612170523';
 // topo.js usa telas que importam este arquivo: carregar sob demanda evita o ciclo na abertura
-const atualizarTopo = () => import('./topo.js?v=202612170508').then((m) => m.atualizarTopo());
+const atualizarTopo = () => import('./topo.js?v=202612170523').then((m) => m.atualizarTopo());
 
 // Versão única do deploy: TODOS os módulos, CSS e JSONs usam este mesmo ?v=.
 // Quando ela muda, o navegador baixa tudo novo junto — sem mistura de versão velha
 // com versão nova, e o adiantar() abaixo aquece exatamente os módulos que as rotas pedem.
-const VERSAO = '202612170508';
+const VERSAO = '202612170523';
 aplicarTema();
 
 // ---------- Menu (ARQUITETURA 3.2): Início + 3 grupos. Ajustes 3 (1.4): entra "Salvos" e "Como funciona" vai para o fim ----------
@@ -52,56 +52,56 @@ const PROJETO_VIROU = { chicote: 'pagina-de-vendas/1', garimpo: 'venda-sites-loc
 const JORNADA_VIROU = { 'comece-aqui': 'jarvis', 'do-zero': 'claude-do-zero', 'vender-mais': 'pagina-de-vendas', 'atendimento-automatico': 'atendimento-whatsapp',
   'conteudo-que-traz-cliente': 'carrosseis', 'primeiro-dinheiro': 'venda-sites-locais', 'seu-software': 'crie-seu-app' };
 const ROTAS = [
-  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612170508').then((m) => m.inicio())],
+  [/^#\/inicio$/, () => import('./telas/inicio.js?v=202612170523').then((m) => m.inicio())],
   // Links antigos: #/mapas virou #/jornada (parte 3.3); mapa que virou outra jornada abre a jornada nova
   [/^#\/(?:mapas|jornada)\/(comece-aqui|do-zero|vender-mais|atendimento-automatico|conteudo-que-traz-cliente|primeiro-dinheiro|seu-software)(?:\/\d+)?$/, (id) => { location.replace(`#/jornada/${JORNADA_VIROU[id]}`); return null; }],
   [/^#\/mapas(\/[\w/-]+)?$/, (sub) => { location.replace(`#/jornada${sub || ''}`); return null; }],
-  [/^#\/temporada\/metodo$/, () => import('./telas/temporada.js?v=202612170508').then((m) => m.metodo())],
+  [/^#\/temporada\/metodo$/, () => import('./telas/temporada.js?v=202612170523').then((m) => m.metodo())],
   // Jornada é o mapa; Em alta é só a Season real do mês (pedido do Pedro, 17/12)
-  [/^#\/em-alta$/, () => import('./telas/temporada.js?v=202612170508').then((m) => m.telaEmAlta())],
+  [/^#\/em-alta$/, () => import('./telas/temporada.js?v=202612170523').then((m) => m.telaEmAlta())],
   [/^#\/season$/, () => { location.replace('#/em-alta'); return null; }],
-  [/^#\/jornada$/, () => import('./telas/jornada.js?v=202612170508').then((m) => m.lista())],
+  [/^#\/jornada$/, () => import('./telas/jornada.js?v=202612170523').then((m) => m.lista())],
   // Item 31: #/season/<jornada> (e a missão) leva à jornada certa, no endereço canônico
   [/^#\/season\/([\w-]+)(?:\/(\d+))?$/, (id, n) => { location.replace(`#/jornada/${id}${n ? `/${n}` : ''}`); return null; }],
-  [/^#\/jornada\/([\w-]+)$/, (id) => import('./telas/jornada.js?v=202612170508').then((m) => m.pagina(id))],
-  [/^#\/jornada\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/jornada.js?v=202612170508').then((m) => m.missao(id, Number(n)))],
+  [/^#\/jornada\/([\w-]+)$/, (id) => import('./telas/jornada.js?v=202612170523').then((m) => m.pagina(id))],
+  [/^#\/jornada\/([\w-]+)\/(\d+)$/, (id, n) => import('./telas/jornada.js?v=202612170523').then((m) => m.missao(id, Number(n)))],
   // O curso de Engenharia virou a jornada engenharia-de-ia (parte 3.3)
   [/^#\/engenharia(?:\/(e\d\d))?$/, async (estudo) => {
     const j = await D.jornada('engenharia-de-ia');
     const m = estudo && D.missoesDe(j).find((x) => x.estudo === estudo);
     location.replace(`#/jornada/engenharia-de-ia${m ? `/${m.numero}` : ''}`); return null;
   }],
-  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612170508').then((m) => m.aprenda(i))],
-  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612170508').then((m) => m.projetos())],
-  [/^#\/projetos\/([\w-]+)\/(\d+)$/, (s, n) => import('./telas/conteudos.js?v=202612170508').then((m) => m.projetoEtapa(s, Number(n)))],
-  [/^#\/projetos\/([\w-]+)$/, (s) => PROJETO_VIROU[s] ? (location.replace(`#/jornada/${PROJETO_VIROU[s]}`), null) : import('./telas/conteudos.js?v=202612170508').then((m) => m.projeto(s))],
+  [/^#\/1-minuto(?:\?i=([\w-]+))?$/, (i) => import('./telas/aprenda.js?v=202612170523').then((m) => m.aprenda(i))],
+  [/^#\/projetos$/, () => import('./telas/conteudos.js?v=202612170523').then((m) => m.projetos())],
+  [/^#\/projetos\/([\w-]+)\/(\d+)$/, (s, n) => import('./telas/conteudos.js?v=202612170523').then((m) => m.projetoEtapa(s, Number(n)))],
+  [/^#\/projetos\/([\w-]+)$/, (s) => PROJETO_VIROU[s] ? (location.replace(`#/jornada/${PROJETO_VIROU[s]}`), null) : import('./telas/conteudos.js?v=202612170523').then((m) => m.projeto(s))],
   [/^#\/guias$/, () => (location.replace('#/biblioteca'), null)],
-  [/^#\/guias\/([\w-]+)$/, (s) => s === 'chefe-de-gabinete-ia' ? (location.replace('#/guias/grok-bot'), null) : GUIA_VIROU[s] ? (location.replace(`#/jornada/${GUIA_VIROU[s]}`), null) : GUIA_SAIU.includes(s) ? (location.replace('#/biblioteca'), null) : import('./telas/conteudos.js?v=202612170508').then((m) => m.guia(s))],
-  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612170508').then((m) => m.biblioteca())],
-  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612170508').then((m) => m.ferramenta(s))],
-  [/^#\/negocios$/, () => import('./telas/negocios.js?v=202612170508').then((m) => m.lista())],
-  [/^#\/negocios\/jornadas$/, () => import('./telas/negocios.js?v=202612170508').then((m) => m.jornadas())],
-  [/^#\/negocios\/([\w-]+)\/([\w-]+)$/, (id, b) => import('./telas/negocios.js?v=202612170508').then((m) => m.etapa(id, b))],
-  [/^#\/negocios\/([\w-]+)$/, (id) => import('./telas/negocios.js?v=202612170508').then((m) => m.modelo(id))],
+  [/^#\/guias\/([\w-]+)$/, (s) => s === 'chefe-de-gabinete-ia' ? (location.replace('#/guias/grok-bot'), null) : GUIA_VIROU[s] ? (location.replace(`#/jornada/${GUIA_VIROU[s]}`), null) : GUIA_SAIU.includes(s) ? (location.replace('#/biblioteca'), null) : import('./telas/conteudos.js?v=202612170523').then((m) => m.guia(s))],
+  [/^#\/biblioteca$/, () => import('./telas/conteudos.js?v=202612170523').then((m) => m.biblioteca())],
+  [/^#\/biblioteca\/([\w.-]+)$/, (s) => import('./telas/conteudos.js?v=202612170523').then((m) => m.ferramenta(s))],
+  [/^#\/negocios$/, () => import('./telas/negocios.js?v=202612170523').then((m) => m.lista())],
+  [/^#\/negocios\/jornadas$/, () => (location.replace('#/jornada'), null)], // Jornada vive no menu próprio (Pedro, 17/12)
+  [/^#\/negocios\/([\w-]+)\/([\w-]+)$/, (id, b) => import('./telas/negocios.js?v=202612170523').then((m) => m.etapa(id, b))],
+  [/^#\/negocios\/([\w-]+)$/, (id) => import('./telas/negocios.js?v=202612170523').then((m) => m.modelo(id))],
   [/^#\/(?:renda|ganhar-dinheiro)(\/[\w-]+)?$/, (sub) => { location.replace(`#/negocios${sub || ''}`); return null; }], // nomes antigos
-  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612170508').then((m) => m.nivel())],
-  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612170508').then((m) => m.certificado())],
-  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612170508').then((m) => m.certificadoEngenharia())],
-  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612170508').then((m) => m.conquistas())],
-  [/^#\/planos$/, () => import('./telas/planos.js?v=202612170508').then((m) => m.planos())],
-  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612170508').then((m) => m.bemVindoPro())],
-  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612170508').then((m) => m.perfil())],
-  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612170508').then((m) => m.voce())],
-  [/^#\/como-funciona$/, () => import('./telas/perfil.js?v=202612170508').then((m) => m.comoFunciona())],
-  [/^#\/salvos$/, () => import('./telas/salvos.js?v=202612170508').then((m) => m.salvos())],
-  [/^#\/ia$/, () => import('./telas/ia.js?v=202612170508').then((m) => m.chat())],
-  [/^#\/ia\/pagina$/, () => import('./telas/ia.js?v=202612170508').then((m) => m.pagina())],
-  [/^#\/ia\/clonar-site$/, () => import('./telas/ia.js?v=202612170508').then((m) => m.clonarSite())],
-  [/^#\/ia\/posts$/, () => import('./telas/ia.js?v=202612170508').then((m) => m.posts())],
-  [/^#\/ia\/motion$/, () => import('./telas/ia.js?v=202612170508').then((m) => m.motion())], // Parte 3C
-  [/^#\/ia\/carrossel$/, () => import('./telas/ia.js?v=202612170508').then((m) => m.carrossel())], // parte 3.5
+  [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612170523').then((m) => m.nivel())],
+  [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612170523').then((m) => m.certificado())],
+  [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612170523').then((m) => m.certificadoEngenharia())],
+  [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612170523').then((m) => m.conquistas())],
+  [/^#\/planos$/, () => import('./telas/planos.js?v=202612170523').then((m) => m.planos())],
+  [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612170523').then((m) => m.bemVindoPro())],
+  [/^#\/perfil$/, () => import('./telas/perfil.js?v=202612170523').then((m) => m.perfil())],
+  [/^#\/voce$/, () => import('./telas/perfil.js?v=202612170523').then((m) => m.voce())],
+  [/^#\/como-funciona$/, () => import('./telas/perfil.js?v=202612170523').then((m) => m.comoFunciona())],
+  [/^#\/salvos$/, () => import('./telas/salvos.js?v=202612170523').then((m) => m.salvos())],
+  [/^#\/ia$/, () => import('./telas/ia.js?v=202612170523').then((m) => m.chat())],
+  [/^#\/ia\/pagina$/, () => import('./telas/ia.js?v=202612170523').then((m) => m.pagina())],
+  [/^#\/ia\/clonar-site$/, () => import('./telas/ia.js?v=202612170523').then((m) => m.clonarSite())],
+  [/^#\/ia\/posts$/, () => import('./telas/ia.js?v=202612170523').then((m) => m.posts())],
+  [/^#\/ia\/motion$/, () => import('./telas/ia.js?v=202612170523').then((m) => m.motion())], // Parte 3C
+  [/^#\/ia\/carrossel$/, () => import('./telas/ia.js?v=202612170523').then((m) => m.carrossel())], // parte 3.5
   [/^#\/criadores$/, () => { location.replace('#/jornada'); return null; }], // Criadores saiu do menu; link antigo cai na Jornada
-  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612170508').then((m) => m.creditos())],
+  [/^#\/creditos$/, () => import('./telas/perfil.js?v=202612170523').then((m) => m.creditos())],
 ];
 const TELAS_SEM_SHELL = /^#\/(entrar|cadastro|esqueci|nova-senha|quiz)/;
 const TELAS_ABERTAS = /^#\/(entrar|cadastro|esqueci)$/;
@@ -127,7 +127,7 @@ function saldoHTML() {
     const ate = C.proAte(); const hora = ate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     return `<a class="saldo" href="#/planos"><b>Pro até ${ate.toDateString() === new Date().toDateString() ? '' : 'amanhã, '}${hora}</b> sem limite</a>`;
   }
-  if (C.admin()) return `<label class="saldo admin-ver">${ic('key-round', 'p')}Admin · ver como <select data-ver-como aria-label="Ver o site como"><option value="">real (${C.nivelReal()})</option>${[1, 2, 3, 4, 5].map((n) =>
+  if (C.admin()) return `<label class="saldo admin-ver">${ic('key-round', 'p')}Admin · ver como <select data-ver-como aria-label="Ver o site como"><option value="">real (${C.nivelReal()})</option>${[1, 2, 3, 4].map((n) =>
     `<option value="${n}" ${C.E.verComo === n ? 'selected' : ''}>progresso ${n}</option>`).join('')}</select></label>`;
   if (C.pro()) return '<span class="saldo">Pro · sem limite</span>';
   // Ajustes 3 (1.5), pedido do Pedro: "exclua do menu o texto visivel '2/3 conteudos hoje'". O limite continua no servidor
@@ -216,15 +216,15 @@ export async function celebrar(r) {
   const todas = conq.grupos.flatMap((g) => g.badges);
   const novas = (r.badges || []).map((id) => todas.find((b) => b.id === id)).filter(Boolean);
   // Momento de intenção: subiu de nível → o cartão de sinal vem depois da festa
-  if (r.subiu) import('./sinal.js?v=202612170508').then((m) => m.mostrarSinal('nivel')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e));
+  if (r.subiu) import('./sinal.js?v=202612170523').then((m) => m.mostrarSinal('nivel')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e));
   // Ilha conquistada (parte 3.3): o baú; o cartão de sinal vem como recompensa depois dele
-  if (r.ilha_concluida && await import('./telas/bau.js?v=202612170508').then((m) => m.mostrarBau(r.ilha_concluida)).catch((e) => { console.error('Não deu para abrir o bônus:', e); return false; })) {
+  if (r.ilha_concluida && await import('./telas/bau.js?v=202612170523').then((m) => m.mostrarBau(r.ilha_concluida)).catch((e) => { console.error('Não deu para abrir o bônus:', e); return false; })) {
     for (const b of novas) toast(`Medalha nova: <b>${esc(b.nome)}</b>. ${esc(b.descricao)}`, b.icone);
-    import('./sinal.js?v=202612170508').then((m) => m.mostrarSinal('nivel')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e));
+    import('./sinal.js?v=202612170523').then((m) => m.mostrarSinal('nivel')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e));
     return;
   }
   if (r.subiu) {
-    const n = niv.niveis[r.nivel - 1];
+    const n = niv.niveis[Math.min(r.nivel, 4) - 1]; // 4 níveis na exibição (Pedro, 17/12)
     modal(`<div class="midia quadro-4x3">${img(n.capa, null, `Progresso ${n.n}: ${n.nome}`, { eager: true })}</div>
       <div class="modal-corpo"><span class="rotulo">Progresso ${n.n}</span><h2>Você agora é ${esc(n.nome)}</h2>
       <p class="mudo">${esc(n.frase)}</p>
@@ -318,7 +318,7 @@ export async function render() {
     // anterior se o módulo ou a montagem falhasse. Agora o erro vira a
     // mesma tela de saída do resto do app, com tentar de novo.
     try {
-      const m = await (hash.startsWith('#/quiz') ? import('./telas/quiz.js?v=202612170508') : import('./telas/entrada.js?v=202612170508'));
+      const m = await (hash.startsWith('#/quiz') ? import('./telas/quiz.js?v=202612170523') : import('./telas/entrada.js?v=202612170523'));
       if (id !== renderId) return;
       $('#conteudo')?._telaAbort?.abort();
       document.body.innerHTML = '';
@@ -407,7 +407,7 @@ function checarEntrada(login = false) {
   if (!login && Date.now() - ult < ENTRADA_MS) return;
   marcarTopoSujo(); // volta depois de um tempo fora: nível, sequência e novidades podem ter mudado
   evento('sessao', login ? 'login' : 'volta');
-  if (!C.pro()) setTimeout(() => import('./sinal.js?v=202612170508').then((m) => m.mostrarSinal('entrada')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 1200);
+  if (!C.pro()) setTimeout(() => import('./sinal.js?v=202612170523').then((m) => m.mostrarSinal('entrada')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 1200);
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checarEntrada(); else { ultimaMarca = 0; marcarAtividade(); } });
 document.addEventListener('pointerdown', marcarAtividade, { passive: true });

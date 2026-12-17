@@ -1,11 +1,11 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612170508';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612170508';
-import * as C from '../conta.js?v=202612170508';
-import * as D from '../dados.js?v=202612170508';
-import { render } from '../app.js?v=202612170508';
-import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612170508';
-import './planos.js?v=202612170508'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
+import { MARCA } from '../marca.js?v=202612170523';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612170523';
+import * as C from '../conta.js?v=202612170523';
+import * as D from '../dados.js?v=202612170523';
+import { render } from '../app.js?v=202612170523';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612170523';
+import './planos.js?v=202612170523'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
 await cssDaTela(import.meta.url);
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -113,7 +113,7 @@ export async function voce() {
           : `<a class="voce-bloco-link" href="#/planos"><span class="voce-txt"><b>Planos</b><small>O que o Pro libera</small></span>${ic('chevron-right')}</a>`}
         </section>
         <section class="card pad voce-card voce-progresso">
-          <a class="voce-bloco-link" href="#/nivel"><span class="voce-txt"><b>Seu progresso</b><small>Os 5 títulos, suas medalhas e o certificado</small></span>${ic('chevron-right')}</a>
+          <a class="voce-bloco-link" href="#/nivel"><span class="voce-txt"><b>Seu progresso</b><small>Os 4 títulos, suas medalhas e o certificado</small></span>${ic('chevron-right')}</a>
           ${nivelVisualHTML(L, { tamanho: 'm' })}
           ${linha('#/salvos', 'bookmark', 'Salvos', 'O que você guardou nos cards')}
         </section>

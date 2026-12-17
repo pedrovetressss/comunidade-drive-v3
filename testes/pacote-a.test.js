@@ -11,10 +11,10 @@ const app = ler('assets/js/app.js');
 const css = ler('assets/css/v3.css');
 const entrada = ler('app/index.html');
 
-describe('item 2: aba Jornadas sem jornada em destaque', () => {
-  test('a capa do cabeçalho não usa destaque nulo direto', () => {
-    expect(negocios).not.toContain('img(destaque.capa');
-    expect(negocios).toContain('destaque?.capa');
+describe('Jornadas fora de Negócios (Pedro, 17/12)', () => {
+  test('sem aba nem conteúdo de jornadas em Negócios; rota antiga cai na Jornada', () => {
+    expect(negocios).not.toContain('export async function jornadas');
+    expect(app).toContain("location.replace('#/jornada')");
   });
 });
 
