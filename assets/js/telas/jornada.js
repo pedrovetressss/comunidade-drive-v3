@@ -1,12 +1,13 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612170657';
-import * as C from '../conta.js?v=202612170657';
-import * as D from '../dados.js?v=202612170657';
-import * as F from './forbia.js?v=202612170657';
-import { cssDaTela } from '../ui.js?v=202612170657';
+import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612170703';
+import * as C from '../conta.js?v=202612170703';
+import * as D from '../dados.js?v=202612170703';
+import * as F from './forbia.js?v=202612170703';
+import { cssDaTela } from '../ui.js?v=202612170703';
 await cssDaTela(import.meta.url);
-import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612170657';
+import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612170703';
+import { NIVEIS_DO_MAPA, RAMO_DA_JORNADA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612170703';
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
 const proximaDe = (j) => D.missoesDe(j).find((m) => !C.feito('missao', m.id)) || null;
@@ -29,14 +30,16 @@ export function vemDoZero(js) {
   return (C.E.perfil?.quiz_v3?.p1 || []).includes('nenhuma') || feitasDe(z) > 0 ? z : null;
 }
 
-// Ajustes 3 (Parte 2): o que vem depois de uma jornada concluída. Do zero → JARVIS → a jornada do quiz; as outras → escolher
+// O que vem depois de uma jornada concluída segue o tronco do mapa (17/12):
+// claude-do-zero → jarvis → openbot → a jornada do quiz/ramo → escolher no mapa.
+// Candidato já concluído é pulado; jornada fora do tronco volta para escolher.
 export async function depoisDaJornada(j) {
   const { jornadas: js } = await D.jornadas();
-  const meu = C.E.perfil?.trilha_recomendada;
-  const alvo = j.id === 'claude-do-zero' ? js.find((x) => x.id === 'jarvis')
-    : j.id === 'jarvis' && meu && meu !== 'jarvis' ? js.find((x) => x.id === meu) : null;
-  const m = alvo && proximaDe(alvo);
-  if (m) return { href: hrefMissao(alvo, m), rotulo: `Próxima jornada: ${alvo.titulo}`, titulo: `${alvo.titulo}, etapa ${m.numero}: ${m.titulo}` };
+  for (const id of candidatosDepois(j.id, C.E.perfil)) {
+    const alvo = js.find((x) => x.id === id);
+    const m = alvo && proximaDe(alvo);
+    if (m) return { href: hrefMissao(alvo, m), rotulo: `Próxima jornada: ${alvo.titulo}`, titulo: `${alvo.titulo}, etapa ${m.numero}: ${m.titulo}` };
+  }
   return { href: '#/jornada', rotulo: 'Escolher a próxima jornada', titulo: 'escolher a próxima jornada' };
 }
 
@@ -48,29 +51,19 @@ async function linhaCertificado(j) {
   return `<p class="linha-cert">${selo('Com certificado', 'selo-linha')}<span><b>Certificado:</b> ${k === ms.length ? 'pronto para emitir.' : 'sai quando você concluir as ilhas do certificado.'} <a href="#/certificado/engenharia">Ver o certificado</a></span></p>`;
 }
 
-// ---------- Season: o mapa com todas as ilhas ----------
-// A ordem dos grupos é só apresentação, no mapa da Season e nos cards em Negócios (pedido do
-// Pedro, 14/12): não é regra de progressão. Desbloqueio, XP, baú, certificado e a ordem interna
-// das ilhas de cada jornada seguem exatamente como sempre.
-export const GRUPOS_DA_SEASON = [
-  { nome: 'Nível Aprendiz', jornadas: ['claude-do-zero'] },
-  { nome: 'Nível Praticante', jornadas: ['pagina-de-vendas', 'carrosseis', 'atendimento-whatsapp', 'video-e-motion'] },
-  { nome: 'Nível Profissional', jornadas: ['venda-sites-locais', 'anuncios-com-ia', 'grupo-de-ofertas'] },
-  { nome: 'Nível Especialista', jornadas: ['jarvis', 'openbot', 'crie-seu-app', 'crie-seu-jogo'] },
-  { nome: 'Nível Referência', jornadas: ['engenharia-de-ia'] },
-];
-// As jornadas nos grupos da Season; jornada nova que ainda não entrou num grupo aparece no fim,
-// em vez de sumir da tela
-export function jornadasAgrupadas(js) {
-  const porId = new Map(js.map((j) => [j.id, j]));
-  const grupos = GRUPOS_DA_SEASON
-    .map((g) => ({ nome: g.nome, jornadas: g.jornadas.map((id) => porId.get(id)).filter(Boolean) }))
-    .filter((g) => g.jornadas.length);
-  const agrupadas = new Set(GRUPOS_DA_SEASON.flatMap((g) => g.jornadas));
-  const resto = js.filter((j) => !agrupadas.has(j.id));
-  if (resto.length) grupos.push({ nome: 'Mais jornadas', jornadas: resto });
-  return grupos;
-}
+// ---------- Jornada: o mapa com todas as ilhas ----------
+// Mapa de execução aprovado (17/12): caminho único contínuo, tronco Jarvis em
+// 5 níveis e a ramificação da intenção do quiz entrando no ponto certo
+// (jornada-mapa.js). A ordem é só apresentação personalizada: desbloqueio, XP,
+// baú, certificado, ids e progresso seguem exatamente como sempre, e as 13
+// jornadas aparecem uma vez só, nenhuma some.
+// Grátis × Pro do trecho, lido das ilhas reais dele (ilha.pro), sem inventar.
+const acessoDoTrecho = (jornadas) => {
+  const ilhas = jornadas.flatMap((j) => j.ilhas);
+  const pro = ilhas.filter((i) => i.pro).length;
+  const texto = pro === 0 ? 'Grátis' : pro === ilhas.length ? 'Pro' : 'Começa grátis · continua no Pro';
+  return `<span class="marco-acesso${pro ? ' tem-pro' : ''}">${texto}</span>`;
+};
 // A jornada da pessoa (quiz ou Do zero), para o card dela ganhar o rótulo em Negócios.
 // "Sua jornada": a do quiz, enquanto está em andamento; quem nunca usou IA começa pelo Do zero.
 // O JARVIS não entra: ele já é o primeiro card do Início.
@@ -85,16 +78,28 @@ export async function lista() {
   const { jornadas: js } = await D.jornadas();
   const eng = js.find((x) => x.curso);
   const certificado = eng ? await linhaCertificado(eng).catch((erro) => { console.warn('Não deu para montar a linha do certificado.', erro); return ''; }) : '';
-  const grupos = jornadasAgrupadas(js);
+  const intencao = intencaoDoQuiz(C.E.perfil);
+  const blocos = blocosDoMapa(intencao);
+  const porId = new Map(js.map((j) => [j.id, j]));
+  // Jornada que ainda não entrou na estrutura aparece no nível 4, em vez de sumir
+  const conhecidas = new Set(ordemDoMapa(intencao));
+  const extras = js.filter((j) => !conhecidas.has(j.id)).map((j) => j.id);
+  if (extras.length) blocos.find((b) => b.nivel === 4).jornadas.push(...extras);
+  const ordenadas = blocos.flatMap((b) => b.jornadas.map((id) => porId.get(id)).filter(Boolean));
   const destaque = jornadaDestaque(js);
-  // Caminho único contínuo (correção do Pedro, 17/12): todas as etapas-ilhas em
-  // sequência, nível e jornada como marcos no caminho, sem blocos nem cards.
-  const emAndamento = grupos.flatMap((g) => g.jornadas).find((j) => feitasDe(j) > 0 && feitasDe(j) < totalDe(j));
-  const jornadaAtual = destaque || emAndamento || grupos[0]?.jornadas[0];
+  // Caminho único contínuo: todas as etapas-ilhas em sequência, nível, jornada
+  // e fase como marcos no caminho, sem blocos nem cards.
+  const emAndamento = ordenadas.find((j) => feitasDe(j) > 0 && feitasDe(j) < totalDe(j));
+  const jornadaAtual = destaque || emAndamento || ordenadas[0];
   const etapaAtual = jornadaAtual && D.missoesDe(jornadaAtual).find((m) => !C.feito('missao', m.id) && C.ilhaAberta(D.ilhaDe(jornadaAtual, m)));
   const itens = [];
-  grupos.forEach((g, gi) => {
-    g.jornadas.forEach((j, ji) => {
+  blocos.forEach((bloco) => {
+    const nivel = bloco.nivel && NIVEIS_DO_MAPA.find((n) => n.n === bloco.nivel);
+    let marcoDoNivel = nivel && { classe: 'marco-nivel', altura: 210,
+      html: `<span class="season-grupo-n" aria-hidden="true">${nivel.n}</span><h2>Nível ${nivel.n} · ${esc(nivel.nome)}</h2><p class="marco-criterio">${esc(nivel.criterio)}</p>${acessoDoTrecho(bloco.jornadas.map((id) => porId.get(id)).filter(Boolean))}` };
+    bloco.jornadas.forEach((id) => {
+      const j = porId.get(id);
+      if (!j) return;
       j.ilhas.forEach((fase, fi) => {
         const aberta = C.ilhaAberta(fase);
         fase.missoes.forEach((m, mi) => {
@@ -102,10 +107,13 @@ export async function lista() {
           const atual = etapaAtual && m.id === etapaAtual.id;
           const e = feita ? 'feita' : !aberta ? 'trancada' : atual ? 'atual' : 'aberta';
           const marcosAntes = [];
-          if (ji === 0 && fi === 0 && mi === 0) marcosAntes.push({ classe: 'marco-nivel', altura: 150,
-            html: `<span class="season-grupo-n" aria-hidden="true">${gi + 1}</span><h2>${esc(g.nome)}</h2>` });
-          if (fi === 0 && mi === 0) marcosAntes.push({ classe: 'marco-jornada', altura: 110,
-            html: `<a href="#/jornada/${j.id}"><h3>${esc(j.titulo)}</h3><small>${esc(j.subtitulo)}</small></a>${j.curso ? '<span class="selo-premium">Com certificado</span>' : ''}` });
+          if (marcoDoNivel && fi === 0 && mi === 0) { marcosAntes.push(marcoDoNivel); marcoDoNivel = null; }
+          if (fi === 0 && mi === 0) marcosAntes.push({ classe: 'marco-jornada', altura: 160,
+            html: `<span class="marco-ramo">${esc(RAMO_DA_JORNADA[j.id] || 'Mais jornadas')}</span><a href="#/jornada/${j.id}"><h3>${esc(j.titulo)}</h3><small>${esc(j.subtitulo)}</small></a>${acessoDoTrecho([j])}${j.curso ? '<span class="selo-premium">Com certificado</span>' : ''}` });
+          // Segurança antes da equipe: o marco entra antes da ilha da equipe no
+          // automático, com o texto do marco — sem ilha nova inventada
+          if (fase.id === 'openbot-3' && mi === 0) marcosAntes.push({ classe: 'marco-seguranca', altura: 130,
+            html: `<span class="marco-ramo">Segurança antes da equipe</span><p>Nada sai sem o seu ok: confira acessos e aprovações antes de deixar a equipe no automático.</p>` });
           if (mi === 0) marcosAntes.push({ classe: 'marco-fase', altura: 64,
             html: `<span>${esc(fase.titulo)}</span>${aberta ? '' : '<span class="selo-premium pequeno">Pro</span>'}` });
           itens.push({ e, marcosAntes, rotulo: `Etapa ${m.numero}`,
@@ -117,9 +125,14 @@ export async function lista() {
     });
   });
   const idxAtual = Math.max(0, itens.findIndex((i) => i.e === 'atual'));
+  const ramificacao = {
+    empresario: 'A sua ramificação é Empresário: página e atendimento logo depois do nível 1.',
+    criador: 'A sua ramificação é Criador: carrosséis depois do nível 1, edição e Motion Pro depois do nível 2.',
+    carreira: 'A sua ramificação é Carreira: app e jogo depois do nível 3, separados de criador.',
+  }[intencao] || 'Empresário, criador e carreira entram como ramificação no ponto certo: o quiz escolhe a sua.';
   return {
     titulo: 'Jornada',
-    html: `<header class="cab"><h1>Jornada</h1><p>Todas as ilhas num caminho só, do Aprendiz à Referência. Toque na ilha para entrar na etapa.</p></header>
+    html: `<header class="cab"><h1>Jornada</h1><p>Um caminho só: o tronco Jarvis sobe de nível por entrega, do Aprendiz à Referência. ${ramificacao} Toque na ilha para entrar na etapa.</p></header>
     <p class="aviso-quiz">${ic('trophy', 'p')}<span><b>Em alta:</b> o método do mês, com recompensas.</span><a class="btn pequeno" href="#/em-alta">Ver o Em alta</a></p>
     ${mapaIlhas(itens, idxAtual, 'Todas as etapas da Jornada', 'Etapa', { rolavel: true })}
     ${certificado}`,
@@ -145,7 +158,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612170657').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612170703').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha o pino e a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
