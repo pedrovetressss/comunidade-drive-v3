@@ -8,7 +8,7 @@
 // ======================================================================================================
 // Motor (vai como texto para dentro do iframe: não pode usar nada de fora desta função)
 // ======================================================================================================
-import { ICONES } from './icones.js?v=202612171639';
+import { ICONES } from './icones.js?v=202612171643';
 
 export function motor() {
   'use strict';
@@ -999,8 +999,10 @@ function templateProdutoHero() {
         const alvo = ato.tipo === 'abertura' ? tituloAbertura : ato.tipo === 'encerramento' ? ctaFinal : frases[ato.i].caixa;
         const texto = ato.tipo === 'abertura' ? tituloTexto : ato.tipo === 'encerramento' ? ctaTexto : meio[ato.i].texto;
         const r = alvo.getBoundingClientRect();
-        const k = W / palco.getBoundingClientRect().width;
-        const caixa = { T: texto, tam: Math.round(parseFloat(alvo.style.fontSize) || 0), dentro: true, noQuadro: r.left >= -1 && r.top >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 };
+        const palcoR = palco.getBoundingClientRect();
+        const k = W / palcoR.width;
+        // Dentro do quadro do vídeo (o palco), não da janela: a prévia pode estar fora da tela
+        const caixa = { T: texto, tam: Math.round(parseFloat(alvo.style.fontSize) || 0), dentro: true, noQuadro: r.left >= palcoR.left - 1 && r.top >= palcoR.top - 1 && r.right <= palcoR.right + 1 && r.bottom <= palcoR.bottom + 1 };
         caixa.dentro = caixa.noQuadro && r.width * k <= W;
         return { cena: ai, p: 0.85, caixas: [caixa] };
       });
