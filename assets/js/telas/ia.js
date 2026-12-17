@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612171612';
-import { sb } from '../supabase.js?v=202612171612';
-import { md } from '../markdown.js?v=202612171612';
-import * as C from '../conta.js?v=202612171612';
-import { esfera } from '../esfera.js?v=202612171612';
-import { voltarSimples } from './forbia.js?v=202612171612';
-import { ICONES } from '../icones.js?v=202612171612';
-import { cssDaTela } from '../ui.js?v=202612171612';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612171620';
+import { sb } from '../supabase.js?v=202612171620';
+import { md } from '../markdown.js?v=202612171620';
+import * as C from '../conta.js?v=202612171620';
+import { esfera } from '../esfera.js?v=202612171620';
+import { voltarSimples } from './forbia.js?v=202612171620';
+import { ICONES } from '../icones.js?v=202612171620';
+import { cssDaTela } from '../ui.js?v=202612171620';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612171612'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612171620'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -46,7 +46,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612171612').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
+  setTimeout(() => import('../sinal.js?v=202612171620').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
 }
 
 // =====================================================================================
@@ -882,6 +882,22 @@ function pintarGrade(form) {
     </div>`;
 }
 
+function sincronizarGrade(form) {
+  const grade = gradePilotoDe(form);
+  const salva = parsePaleta(form.elements.paleta.value);
+  const preset = String(salva.preset || '');
+  if (grade) {
+    const tomDaGrade = preset.startsWith(`tom-${grade.id}-`);
+    if (preset === 'ia' || preset === 'estilo' || (preset.startsWith('tom-') && !tomDaGrade)) {
+      atualizarPaleta(form, grade.presetPadrao, PALETAS_UI[grade.presetPadrao] || {});
+      return;
+    }
+    atualizarPaleta(form, preset || grade.presetPadrao, salva);
+  } else {
+    if (preset.startsWith('tom-')) atualizarPaleta(form, form.dataset.gerador === 'pagina' ? 'estilo' : 'ia', {});
+    else pintarGrade(form);
+  }
+}
 async function gerador(qual) {
   await prepararMidia();
   const G = GER[qual];
@@ -1048,17 +1064,14 @@ function montarGerador(el, qual, sinal) {
       atualizarDicaMidiaLP(form, estiloTipo);
       const midiaBloco = form.querySelector('[data-midia-bloco]');
       if (midiaBloco) midiaBloco.outerHTML = midiaHTML(qual, estiloTipo);
-      pintarGrade(form);
+      sincronizarGrade(form);
     }, { signal: sinal });
   }
   let atual = C.lembrado(`${G.chave}-resultado`);
   if (atual) ligarResultado(saida, qual, atual);
   // Grade piloto: pinta ao abrir e sincroniza o mapa de ajuste fino com o
   // padrão do estilo (sem trocar o que já estava salvo no briefing).
-  if (gradePilotoDe(form)) {
-    const salva = parsePaleta(form.elements.paleta.value);
-    atualizarPaleta(form, salva.preset || gradePilotoDe(form).presetPadrao, salva);
-  } else pintarGrade(form);
+  sincronizarGrade(form);
   form.addEventListener('click', (e) => {
     const grade = gradePilotoDe(form);
     if (!grade) return;
@@ -1091,9 +1104,9 @@ function montarGerador(el, qual, sinal) {
       atualizarDicaMidiaLP(form, e.target.value);
       const midiaBloco = form.querySelector('[data-midia-bloco]');
       if (midiaBloco) midiaBloco.outerHTML = midiaHTML(qual, e.target.value);
-      pintarGrade(form);
+      sincronizarGrade(form);
     }
-    if (e.target.name === 'estilo_visual') pintarGrade(form);
+    if (e.target.name === 'estilo_visual') sincronizarGrade(form);
     const preset = e.target.closest('[data-paleta-preset]');
     if (preset) {
       const atual = parsePaleta(form.elements.paleta.value);
@@ -2067,7 +2080,7 @@ async function desenharSlide(cv, r, i, S, m, fotoEscolhida, estilo = 'versao-boa
       // Sem foto: o ícone do slide em grande, apagado no fundo, e o selo no topo
       const marca = await iconeImg(s.icone || 'sparkles', alfa(S.destaque, 0.1), 1.2);
       if (marca) ctx.drawImage(marca, i % 2 ? -60 : W - 520, H - 640, 580, 580);
-      await selo(ctx, s.icone || 'sparkles', s.selo?.posicao === 'esquerda' ? M + 190 : W - M - 180, M - 10, 180, S.destaque, tinta(S.destaque), s.selo?.forma);
+      await selo(ctx, s.icone || 'sparkles', s.selo?.posicao === 'esquerda' ? M + 190 : W - M - 180, s.selo?.posicao === 'esquerda' ? M + 108 : M - 10, s.selo?.posicao === 'esquerda' ? 124 : 180, S.destaque, tinta(S.destaque), s.selo?.forma);
     }
     escreverRico(ctx, tit, M, y, S.texto, S.destaque, s.destaque, 800, disp, s.layout === 'centrado' ? 'center' : s.layout === 'espelhado' ? 'right' : 'left');
     y += tit.alt + 40;

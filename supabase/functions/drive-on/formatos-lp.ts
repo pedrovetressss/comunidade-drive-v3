@@ -13,7 +13,7 @@ export const HASHES_FORMATOS_LP: Record<string, string> = {
   "xray": '9be5e3079b2502982af46b9307c028de4d929f19d4efba93371c39be4317559b',
   "follow-mouse": 'e5842ff9f0efca577b0c478ad7c6aaab435681bd848f8c27a19b67f7b31ed66f',
   "parallax": 'caa6cc881f36af99367c9e87e5c1f4f0197ead8e9e34324531ca2fc36345b932',
-  "cardapio": 'be228d42f47308d38a54bc9cad61784a9a4b919072099b890438ff1ba9329f41',
+  "cardapio": 'c1b5869ec49df4e9f2bece240d627dcaabef3b6cab7c53903341030ed1414501',
   "perfil-expert": '2f059f1f6bf57476cb4f149baf40adbab8b2def8f486fb666992ce020d470abb',
   "veltra": 'fc008a2aa049d2fbf5ccbe76c8345b332233ef45fd04ad574a88f597e6887383',
   "popcorn": '5081b33186b79a038212239ce4472c02a7a4fc180cd3dc722b292d42561c9453',
