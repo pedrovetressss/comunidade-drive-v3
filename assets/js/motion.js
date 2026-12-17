@@ -8,7 +8,7 @@
 // ======================================================================================================
 // Motor (vai como texto para dentro do iframe: não pode usar nada de fora desta função)
 // ======================================================================================================
-import { ICONES } from './icones.js?v=202612171620';
+import { ICONES } from './icones.js?v=202612171639';
 
 export function motor() {
   'use strict';
@@ -625,6 +625,14 @@ const imagemSegura = (u) => (typeof u === 'string' && /^data:image\/(png|jpeg|we
 // mesmo protocolo de gravação (ping/quadro/fim/conferir), então prévia, HTML baixado e vídeo saem
 // do mesmo desenho. Cada quadro é função pura do tempo t: desenhar(t) posiciona o palco, e o quadro
 // do vídeo é a foto desse palco (SVG foreignObject), sem relógio nem aleatoriedade.
+//
+// Arco começo/meio/fim (correção de 2026-12-17): o template lê as cenas que o servidor já monta
+// (abertura, 1 cena por frase com tipo/ícone/foto, encerramento) em vez de só trocar a frase
+// embaixo do mesmo cartão. Abertura = gancho com o título e a revelação do produto; meio = cada
+// benefício muda o palco conforme o tipo da cena (manchete, número, cartão, produto, passo) e o
+// ícone/foto daquela frase; encerramento = cena própria de lockup (produto em medalhão, marca e
+// chamada em pílula), não a última frase disfarçada. O tempo do meio segue proporcional ao tempo
+// de leitura de cada frase que o servidor calculou (frase maior, mais tempo na tela).
 // ======================================================================================================
 function templateProdutoHero() {
   'use strict';
@@ -634,17 +642,17 @@ function templateProdutoHero() {
   const FUNDO = cor(P.fundo, '#1b0039'), FUNDO2 = cor(P.fundo2, '#3a0b78');
   const TEXTO = cor(P.texto, '#ffffff'), DESTAQUE = cor(P.destaque, '#dfff3f');
   const W = D.w, H = D.h, U = Math.min(W, H) / 100;
+  const DUR = Math.max(1, Number(D.duracao) || 12);
   const textos = (D.textos || []).filter((t) => String(t || '').trim());
   const N = Math.max(1, textos.length);
-  const pesos = textos.map((t) => Math.max(1.4, String(t).split(/\s+/).filter(Boolean).length * 0.42));
-  const totalPeso = pesos.reduce((a, b) => a + b, 0) || 1;
-  const SEGMENTOS = pesos.map((peso) => D.duracao * peso / totalPeso);
-  const INICIOS = SEGMENTOS.map((_, i) => SEGMENTOS.slice(0, i).reduce((a, b) => a + b, 0));
-  const SEG = D.duracao / N;
+  const frasesTexto = N > 1 ? textos.slice(0, -1) : [];
+  const ctaTexto = textos[N - 1] || '';
+  const tituloTexto = String(D.titulo || '').slice(0, 60);
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const faixa = (p, a, b) => clamp((p - a) / ((b - a) || 1e-6), 0, 1);
   const saida = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
   const mola = (x) => { x = clamp(x, 0, 1); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const mistura = (a, b, k) => a + (b - a) * k;
   const el = (tag, classe, pai, texto) => {
     const n = document.createElement(tag);
     if (classe) n.className = classe;
@@ -652,6 +660,31 @@ function templateProdutoHero() {
     if (pai) pai.appendChild(n);
     return n;
   };
+
+  // ---- Atos: abertura + 1 cena por frase + encerramento, a partir das cenas do servidor ----
+  const cenasServidor = Array.isArray(D.cenas) ? D.cenas : [];
+  const TIPOS = ['manchete', 'numero', 'cartao', 'produto', 'passo'];
+  const meio = frasesTexto.map((texto, i) => {
+    const c = cenasServidor.find((x) => x && x.frase === i && x.cena !== 'abertura' && x.cena !== 'encerramento') || {};
+    const durServidor = Number(c.fim) - Number(c.inicio);
+    const palavras = String(texto).split(/\s+/).filter(Boolean).length;
+    return {
+      texto, tipo: TIPOS.includes(c.cena) ? c.cena : 'produto',
+      icone: c.icone || null, iconeClaro: c.iconeClaro || null, foto: c.foto || null,
+      // Ritmo por tamanho da frase: o peso é o tempo de leitura do servidor; sem ele, as palavras
+      peso: durServidor > 0.2 ? durServidor : Math.max(1.4, palavras * 0.42),
+    };
+  });
+  const abreDur = clamp(DUR * 0.14, 1, 1.8);
+  const fechaDur = clamp(DUR * 0.24, 1.8, 3.2);
+  const meioTotal = Math.max(0.6, DUR - abreDur - fechaDur);
+  const pesoTotal = meio.reduce((a, c) => a + c.peso, 0) || 1;
+  const atos = [{ tipo: 'abertura', dur: abreDur }];
+  meio.forEach((c, i) => atos.push({ tipo: 'meio', i, dur: meioTotal * c.peso / pesoTotal }));
+  atos.push({ tipo: 'encerramento', dur: fechaDur });
+  let acumulado = 0;
+  atos.forEach((a) => { a.inicio = acumulado; acumulado += a.dur; a.fim = acumulado; });
+  const passoNumero = meio.map((c, i) => meio.slice(0, i + 1).filter((x) => x.tipo === 'passo').length);
 
   const palco = document.getElementById('palco');
   palco.style.width = `${W}px`; palco.style.height = `${H}px`;
@@ -662,96 +695,251 @@ function templateProdutoHero() {
   palco.style.setProperty('--fundo2', FUNDO2);
   palco.style.setProperty('--texto', TEXTO);
 
+  const fundoAbertura = el('div', 'fundo-ato abertura', palco);
+  const fundoFinal = el('div', 'fundo-ato final', palco);
   const auroraA = el('div', 'aurora a', palco);
   const auroraB = el('div', 'aurora b', palco);
   el('div', 'pontos', palco);
+  const halo = el('div', 'halo', palco);
   const anel = el('div', 'anel', palco);
 
   const topo = el('div', 'topo', palco);
   const marca = el('div', 'marca', topo);
   if (D.logo) { const im = el('img', 'logo', marca); im.src = D.logo; im.alt = ''; }
-  el('span', '', marca, String(D.titulo || '').slice(0, 42));
+  el('span', '', marca, tituloTexto.slice(0, 42));
   const contador = el('div', 'contador', topo, '');
 
+  // Gancho da abertura: o título/marca grande, palavra a palavra
+  const tituloAbertura = el('div', 'titulo-abertura', palco);
+  tituloAbertura.style.fontSize = `${U * (tituloTexto.length > 30 ? 6.4 : tituloTexto.length > 18 ? 7.8 : 9.2)}px`;
+  const palavrasTitulo = tituloTexto.split(/\s+/).filter(Boolean).map((palavra, k, todas) => {
+    const s = el('span', `palavra${k === todas.length - 1 && todas.length > 1 ? ' forte' : ''}`, tituloAbertura, palavra);
+    tituloAbertura.appendChild(document.createTextNode(' '));
+    return s;
+  });
+
+  // Cartão do produto: 1 camada por cena do meio (foto da cena, ou forma com o ícone da cena),
+  // cruzando de uma para outra; a abertura revela a primeira e o lockup guarda a última.
   const cartao = el('div', 'cartao', palco);
-  if (D.foto) { const im = el('img', 'foto', cartao); im.src = D.foto; im.alt = ''; }
-  else {
-    const forma = el('div', 'forma', cartao);
-    el('div', 'forma-brilho', forma);
-    if (D.iconeTexto || D.icone) { const im = el('img', 'forma-icone', forma); im.src = D.iconeTexto || D.icone; im.alt = ''; }
-  }
+  const camadasCaixa = el('div', 'camadas', cartao);
+  const camadas = (meio.length ? meio : [{ foto: D.foto, iconeClaro: D.iconeTexto }]).map((c, i) => {
+    const camada = el('div', 'camada', camadasCaixa);
+    const foto = c.foto || (i === 0 ? D.foto : null);
+    if (foto) { const im = el('img', 'foto', camada); im.src = foto; im.alt = ''; }
+    else {
+      const forma = el('div', 'forma', camada);
+      el('div', 'forma-brilho', forma);
+      const icone = c.iconeClaro || D.iconeTexto;
+      if (icone) { const im = el('img', 'forma-icone', forma); im.src = icone; im.alt = ''; }
+    }
+    return camada;
+  });
   const selo = el('div', 'selo', cartao);
-  if (D.icone) { const im = el('img', '', selo); im.src = D.icone; im.alt = ''; }
+  const selos = (meio.length ? meio : [{ icone: D.icone }]).map((c) => {
+    const icone = c.icone || D.icone;
+    if (!icone) return null;
+    const im = el('img', 'selo-icone', selo); im.src = icone; im.alt = '';
+    return im;
+  });
+
+  // Anel de progresso da cena "numero" e número grande da cena "passo"
+  const anelNumero = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  anelNumero.setAttribute('class', 'anel-numero');
+  anelNumero.setAttribute('viewBox', '0 0 100 100');
+  const circuloNumero = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  circuloNumero.setAttribute('cx', '50'); circuloNumero.setAttribute('cy', '50'); circuloNumero.setAttribute('r', '46');
+  circuloNumero.setAttribute('fill', 'none'); circuloNumero.setAttribute('stroke', DESTAQUE);
+  circuloNumero.setAttribute('stroke-width', '3.5'); circuloNumero.setAttribute('stroke-linecap', 'round');
+  circuloNumero.setAttribute('stroke-dasharray', '289');
+  anelNumero.appendChild(circuloNumero);
+  palco.appendChild(anelNumero);
+  const passoNum = el('div', 'passo-num', palco, '');
 
   const manchetes = el('div', 'manchetes', palco);
-  const frases = textos.map((texto, i) => {
-    const ultima = i === N - 1 && N > 1;
-    const caixa = el('div', `frase${ultima ? ' cta' : ''}`, manchetes);
-    const tam = U * (texto.length > 46 ? 6.8 : texto.length > 30 ? 8.2 : 9.8);
-    caixa.style.fontSize = `${ultima ? Math.min(tam, U * 8.6) : tam}px`;
-    const palavras = String(texto).split(/\s+/).filter(Boolean).map((palavra, k, todas) => {
-      const s = el('span', `palavra${k === todas.length - 1 && !ultima ? ' forte' : ''}`, caixa, palavra);
+  const frases = meio.map((c) => {
+    const caixa = el('div', `frase tipo-${c.tipo}`, manchetes);
+    const base = c.texto.length > 46 ? 6.8 : c.texto.length > 30 ? 8.2 : 9.8;
+    caixa.style.fontSize = `${U * (c.tipo === 'manchete' ? base * 1.16 : c.tipo === 'cartao' ? base * 0.86 : base)}px`;
+    const palavras = String(c.texto).split(/\s+/).filter(Boolean).map((palavra, k, todas) => {
+      const s = el('span', `palavra${k === todas.length - 1 ? ' forte' : ''}`, caixa, palavra);
       caixa.appendChild(document.createTextNode(' '));
       return s;
     });
     return { caixa, palavras };
   });
 
+  // Lockup do encerramento: marca (logo e/ou título) + chamada em pílula, cena própria
+  const lockup = el('div', 'lockup', palco);
+  if (D.logo) { const im = el('img', 'lockup-logo', lockup); im.src = D.logo; im.alt = ''; }
+  const lockupTitulo = el('div', 'lockup-titulo', lockup, tituloTexto);
+  lockupTitulo.style.fontSize = `${U * (tituloTexto.length > 30 ? 7 : tituloTexto.length > 18 ? 8.4 : 9.6)}px`;
+  const ctaFinal = el('div', 'cta-final', lockup, ctaTexto);
+  ctaFinal.style.fontSize = `${U * (ctaTexto.length > 34 ? 5.6 : ctaTexto.length > 22 ? 6.8 : 8)}px`;
+
   const progresso = el('div', 'progresso', palco);
-  const barras = textos.map(() => { const b = el('div', 'barra', progresso); return el('i', '', b); });
+  const barras = atos.map((a) => {
+    const b = el('div', 'barra', progresso);
+    b.style.flexGrow = String(Math.max(0.4, a.dur));
+    return el('i', '', b);
+  });
   const botao = document.getElementById('play');
 
-  let segAtual = -1;
-  function desenhar(t) {
-    let seg = N - 1;
-    for (let i = 0; i < N; i++) if (t < INICIOS[i] + SEGMENTOS[i]) { seg = i; break; }
-    const local = t - INICIOS[seg];
-    const segDur = SEGMENTOS[seg] || SEG;
-    const p = clamp(local / segDur, 0, 1);
-    if (seg !== segAtual) {
-      segAtual = seg;
-      contador.textContent = `${String(seg + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
+  // Pose do cartão por ato: o palco muda de verdade entre começo, cada benefício e o fim
+  const cartaoW = Math.min(W * 0.8, U * 84), cartaoH = Math.min(H * 0.46, U * 84);
+  const centroBaseY = H * 0.13 + cartaoH / 2;
+  function pose(ato) {
+    if (ato.tipo === 'abertura') return { x: 0, y: U * 11, escala: 0.97, raio: U * 6, rot: 0 };
+    if (ato.tipo === 'encerramento') return { x: 0, y: -U * 15, escala: 0.48, raio: U * 42, rot: 0 };
+    const lado = ato.i % 2 ? 1 : -1;
+    switch (meio[ato.i].tipo) {
+      case 'manchete': return { x: 0, y: -U * 13, escala: 0.38, raio: U * 42, rot: 0 };
+      case 'numero': return { x: 0, y: -U * 11, escala: 0.48, raio: U * 42, rot: 0 };
+      case 'cartao': return { x: lado * U * 1.6, y: -U * 13, escala: 0.54, raio: U * 6, rot: lado * -1.6 };
+      case 'passo': return { x: 0, y: -U * 12, escala: 0.42, raio: U * 42, rot: 0 };
+      default: return { x: lado * U * 2.2, y: 0, escala: 1, raio: U * 6, rot: lado * 1.4 };
     }
-    // Fundo vivo, mas determinístico: aurora deriva com o tempo, anel pulsa a cada frase
+  }
+  const fraseY = (tipo) => (tipo === 'manchete' ? -U * 21 : tipo === 'numero' ? -U * 11 : tipo === 'passo' ? -U * 10 : tipo === 'cartao' ? -U * 8 : 0);
+
+  let atoAtual = -1;
+  function desenhar(t) {
+    let ai = atos.length - 1;
+    for (let i = 0; i < atos.length; i++) if (t < atos[i].fim) { ai = i; break; }
+    const ato = atos[ai];
+    const local = t - ato.inicio;
+    const p = clamp(local / ato.dur, 0, 1);
+    if (ai !== atoAtual) {
+      atoAtual = ai;
+      contador.textContent = ato.tipo === 'meio' ? `${String(ato.i + 1).padStart(2, '0')} / ${String(meio.length).padStart(2, '0')}` : '';
+      if (ato.tipo === 'meio' && meio[ato.i].tipo === 'passo') passoNum.textContent = String(passoNumero[ato.i]);
+    }
+    const anterior = ai > 0 ? atos[ai - 1] : ato;
+
+    // Fundo vivo, mas determinístico; cada ato tem seu clima
     auroraA.style.transform = `translate(${Math.sin(t * 0.35) * U * 6}px, ${Math.cos(t * 0.28) * U * 5}px)`;
     auroraB.style.transform = `translate(${Math.cos(t * 0.3) * U * -7}px, ${Math.sin(t * 0.24) * U * 6}px)`;
+    fundoAbertura.style.opacity = String(ato.tipo === 'abertura' ? 0.5 : ato.tipo === 'meio' && ato.i === 0 ? 0.5 * (1 - saida(faixa(local, 0, 0.6))) : 0);
+    const eFinal = ato.tipo === 'encerramento' ? saida(faixa(local, 0, 0.8)) : 0;
+    fundoFinal.style.opacity = String(eFinal);
+    halo.style.opacity = String(0.5 * eFinal);
+    halo.style.transform = `translate(-50%, -50%) scale(${0.6 + 0.4 * eFinal})`;
+
+    // Topo (marca + contador) só no meio: abertura e lockup já são a marca
+    const eTopo = ato.tipo === 'meio' ? (ato.i === 0 ? saida(faixa(local, 0.15, 0.7)) : 1) : ato.tipo === 'encerramento' ? 1 - saida(faixa(local, 0, 0.45)) : 0;
+    topo.style.opacity = String(eTopo);
+    topo.style.transform = `translateY(${(1 - eTopo) * -U * 3}px)`;
+
+    // Gancho da abertura entra palavra a palavra e sai por cima na primeira frase
+    if (ato.tipo === 'abertura') {
+      tituloAbertura.style.opacity = '1';
+      tituloAbertura.style.transform = 'translateY(0)';
+      palavrasTitulo.forEach((palavra, k) => {
+        const e = saida(faixa(local, 0.08 + k * 0.09, 0.55 + k * 0.09));
+        palavra.style.opacity = String(e);
+        palavra.style.transform = `translateY(${(1 - e) * 0.55}em) rotate(${(1 - e) * 3}deg)`;
+      });
+    } else if (ato.tipo === 'meio' && ato.i === 0 && local < 0.55) {
+      const e = saida(faixa(local, 0, 0.55));
+      tituloAbertura.style.opacity = String(1 - e);
+      tituloAbertura.style.transform = `translateY(${-e * U * 5}px)`;
+      palavrasTitulo.forEach((palavra) => { palavra.style.opacity = '1'; palavra.style.transform = 'none'; });
+    } else {
+      tituloAbertura.style.opacity = '0';
+    }
+
+    // Cartão: revelação na abertura, pose nova a cada benefício, medalhão no lockup
+    const poseAtual = pose(ato), poseAntes = pose(anterior);
+    let kPose, opacidadeCartao = 1;
+    if (ato.tipo === 'abertura') {
+      kPose = mola(faixa(local, 0.05, Math.max(0.6, ato.dur * 0.78)));
+      opacidadeCartao = clamp(kPose, 0, 1);
+      const revela = saida(faixa(local, 0.1, Math.max(0.65, ato.dur * 0.85)));
+      camadasCaixa.style.clipPath = `inset(${(1 - revela) * 74}% 0 0 0 round ${U * 6}px)`;
+    } else {
+      kPose = saida(faixa(local, 0, ato.tipo === 'encerramento' ? 0.85 : 0.6));
+      camadasCaixa.style.clipPath = '';
+    }
+    const flutua = ato.tipo === 'meio' ? Math.sin(t * 0.9) * U * 0.6 : 0;
+    const cx = mistura(ato.tipo === 'abertura' ? 0 : poseAntes.x, poseAtual.x, kPose);
+    const cy = mistura(ato.tipo === 'abertura' ? U * 24 : poseAntes.y, poseAtual.y, kPose) + flutua;
+    const escala = mistura(ato.tipo === 'abertura' ? 0.76 : poseAntes.escala, poseAtual.escala, kPose)
+      * (ato.tipo === 'meio' ? 1 + 0.02 * Math.sin(p * Math.PI) : 1);
+    const rot = mistura(ato.tipo === 'abertura' ? -2 : poseAntes.rot, poseAtual.rot, kPose);
+    cartao.style.opacity = String(opacidadeCartao);
+    cartao.style.borderRadius = `${mistura(poseAntes.raio, poseAtual.raio, kPose)}px`;
+    cartao.style.transform = `translateX(-50%) translate(${cx}px, ${cy}px) rotate(${rot}deg) scale(${escala})`;
+    const centroY = centroBaseY + cy;
+
+    // Anel que abre a cada ato, centrado no cartão
     const pulsoAnel = faixa(local, 0, 1.1);
+    anel.style.top = `${centroY}px`;
     anel.style.opacity = String(0.55 * (1 - pulsoAnel));
     anel.style.transform = `translate(-50%, -50%) scale(${0.72 + 0.55 * saida(pulsoAnel)})`;
-    // Cartão do produto: entra com mola, alterna o lado a cada frase e recua na chamada final
-    const entrada = mola(faixa(t, 0.05, 0.95));
-    const troca = saida(faixa(local, 0, 0.55));
-    const lado = seg % 2 ? 1 : -1;
-    const ladoAntes = seg === 0 ? lado : -lado;
-    const x = (ladoAntes + (lado - ladoAntes) * troca) * U * 2.4;
-    const ultimo = seg === N - 1 && N > 1;
-    const escala = (0.82 + 0.18 * entrada) * (1 + 0.035 * Math.sin(p * Math.PI)) * (ultimo ? 0.94 : 1);
-    const y = (1 - entrada) * U * 16 + Math.sin(t * 0.9) * U * 0.7;
-    cartao.style.opacity = String(clamp(entrada, 0, 1));
-    cartao.style.transform = `translateX(-50%) translate(${x}px, ${y}px) rotate(${lado * 1.6 * troca - 1.6 * (1 - entrada)}deg) scale(${escala})`;
-    selo.style.transform = `scale(${mola(faixa(local, 0.35, 0.95))}) rotate(${-8 + 8 * saida(faixa(local, 0.35, 0.95))}deg)`;
-    // Frases: a atual entra palavra a palavra com máscara; a anterior sai por cima
+
+    // Camada (foto/ícone) e selo da cena atual cruzam com os da anterior
+    const camadaAtual = ato.tipo === 'abertura' ? 0 : ato.tipo === 'encerramento' ? camadas.length - 1 : ato.i;
+    const camadaAntes = anterior.tipo === 'abertura' ? 0 : anterior.tipo === 'encerramento' ? camadas.length - 1 : anterior.i;
+    const eCamada = ai === 0 ? 1 : saida(faixa(local, 0, 0.5));
+    camadas.forEach((camada, i) => {
+      camada.style.opacity = String(i === camadaAtual ? eCamada : i === camadaAntes ? 1 - eCamada : 0);
+    });
+    const seloVisivel = ato.tipo === 'abertura' || (ato.tipo === 'meio' && (meio[ato.i].tipo === 'produto' || meio[ato.i].tipo === 'cartao'));
+    const eSelo = mola(faixa(local, 0.3, 0.9));
+    selo.style.opacity = String(seloVisivel ? clamp(eSelo, 0, 1) : 0);
+    selo.style.transform = `scale(${Math.max(0.01, eSelo)}) rotate(${-8 + 8 * saida(faixa(local, 0.3, 0.9))}deg)`;
+    selos.forEach((im, i) => { if (im) im.style.opacity = String(i === camadaAtual ? eCamada : i === camadaAntes ? 1 - eCamada : 0); });
+
+    // Cena número: anel completa ao redor do medalhão; cena passo: número carimba
+    const ehNumero = ato.tipo === 'meio' && meio[ato.i].tipo === 'numero';
+    anelNumero.style.top = `${centroY}px`;
+    anelNumero.style.opacity = String(ehNumero ? saida(faixa(local, 0, 0.4)) : 0);
+    circuloNumero.setAttribute('stroke-dashoffset', String(289 * (1 - (ehNumero ? saida(faixa(p, 0.05, 0.85)) : 0))));
+    const ehPasso = ato.tipo === 'meio' && meio[ato.i].tipo === 'passo';
+    const ePasso = mola(faixa(local, 0.15, 0.75));
+    passoNum.style.top = `${centroY}px`;
+    passoNum.style.opacity = String(ehPasso ? clamp(ePasso, 0, 1) : 0);
+    passoNum.style.transform = `translate(-50%, -50%) scale(${Math.max(0.01, ePasso)}) rotate(${(1 - clamp(ePasso, 0, 1)) * -10}deg)`;
+
+    // Frases do meio: a atual entra palavra a palavra na posição do seu tipo; a anterior sai
     frases.forEach((f, i) => {
-      if (i === seg) {
+      const yBase = fraseY(meio[i].tipo);
+      if (ato.tipo === 'meio' && i === ato.i) {
         f.caixa.style.opacity = '1';
-        f.caixa.style.transform = 'translateY(0)';
+        f.caixa.style.transform = `translateY(${yBase + (1 - saida(faixa(local, 0, 0.5))) * U * 3}px)`;
         f.palavras.forEach((palavra, k) => {
-          const passoPalavra = Math.min(0.09, (segDur * 0.55) / Math.max(1, f.palavras.length)); const e = saida(faixa(local, 0.08 + k * passoPalavra, 0.08 + k * passoPalavra + Math.min(0.45, segDur * 0.35)));
+          const passoPalavra = Math.min(0.09, (ato.dur * 0.55) / Math.max(1, f.palavras.length));
+          const e = saida(faixa(local, 0.08 + k * passoPalavra, 0.08 + k * passoPalavra + Math.min(0.45, ato.dur * 0.35)));
           palavra.style.opacity = String(e);
           palavra.style.transform = `translateY(${(1 - e) * 0.55}em) rotate(${(1 - e) * 3}deg)`;
         });
-        if (i === N - 1 && N > 1) f.caixa.style.transform = `scale(${0.9 + 0.1 * mola(faixa(local, 0.1, 0.8))})`;
-      } else if (i === seg - 1 && local < 0.45) {
+      } else if ((ato.tipo === 'meio' && i === ato.i - 1 && local < 0.45) || (ato.tipo === 'encerramento' && i === frases.length - 1 && local < 0.45)) {
         const e = saida(faixa(local, 0, 0.45));
         f.caixa.style.opacity = String(1 - e);
-        f.caixa.style.transform = `translateY(${-e * U * 4}px)`;
+        f.caixa.style.transform = `translateY(${yBase - e * U * 4}px)`;
         f.palavras.forEach((palavra) => { palavra.style.opacity = '1'; palavra.style.transform = 'none'; });
       } else {
         f.caixa.style.opacity = '0';
-        f.caixa.style.transform = `translateY(${U * 4}px)`;
+        f.caixa.style.transform = `translateY(${yBase + U * 4}px)`;
       }
     });
-    barras.forEach((barra, i) => { barra.style.width = `${i < seg ? 100 : i === seg ? p * 100 : 0}%`; });
+
+    // Lockup final: marca entra da direita, chamada carimba em pílula e pulsa uma vez
+    if (ato.tipo === 'encerramento') {
+      const eMarca = saida(faixa(local, 0.25, 1.15));
+      lockup.style.opacity = '1';
+      lockupTitulo.style.opacity = String(eMarca);
+      lockupTitulo.style.transform = `translateX(${(1 - eMarca) * U * 26}px)`;
+      const logoFinal = lockup.querySelector('.lockup-logo');
+      if (logoFinal) { logoFinal.style.opacity = String(eMarca); logoFinal.style.transform = `translateX(${(1 - eMarca) * U * 26}px)`; }
+      const eCta = mola(faixa(local, 0.75, 1.55));
+      const pulso = 1 + 0.05 * Math.sin(faixa(local, 1.55, 2.3) * Math.PI);
+      ctaFinal.style.opacity = String(clamp(eCta, 0, 1));
+      ctaFinal.style.transform = `scale(${Math.max(0.01, eCta) * pulso})`;
+    } else {
+      lockup.style.opacity = '0';
+    }
+
+    barras.forEach((barra, i) => { barra.style.width = `${i < ai ? 100 : i === ai ? p * 100 : 0}%`; });
   }
 
   // Prévia: palco em tamanho de vídeo, encolhido para caber na tela; clique pausa
@@ -761,13 +949,14 @@ function templateProdutoHero() {
   }
   ajustar(); addEventListener('resize', ajustar);
   const parada = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let tocando = !parada, base = performance.now(), tPausa = parada ? Math.min(D.duracao - 0.01, SEG * 0.8) : 0, gravando = false;
+  const atoParada = atos[Math.min(1, atos.length - 1)];
+  let tocando = !parada, base = performance.now(), tPausa = parada ? atoParada.inicio + atoParada.dur * 0.8 : 0, gravando = false;
   function laco(agora) {
-    if (tocando && !gravando && !document.hidden) desenhar(((agora - base) / 1000) % D.duracao);
+    if (tocando && !gravando && !document.hidden) desenhar(((agora - base) / 1000) % DUR);
     requestAnimationFrame(laco);
   }
   function alternar() {
-    if (tocando) { tPausa = ((performance.now() - base) / 1000) % D.duracao; tocando = false; }
+    if (tocando) { tPausa = ((performance.now() - base) / 1000) % DUR; tocando = false; }
     else { base = performance.now() - tPausa * 1000; tocando = true; }
     botao.hidden = tocando;
   }
@@ -777,7 +966,7 @@ function templateProdutoHero() {
   // Quadro do vídeo: foto do palco no instante pedido (mesmo protocolo do motor clássico)
   const estiloTexto = document.querySelector('style').textContent;
   async function quadroCheio(i) {
-    desenhar(Math.min(D.duracao - 0.001, i / D.fps));
+    desenhar(Math.min(DUR - 0.001, i / D.fps));
     const clone = palco.cloneNode(true);
     clone.style.transform = 'none';
     clone.style.position = 'relative';
@@ -805,15 +994,16 @@ function templateProdutoHero() {
     }
     if (d.cmd === 'fim') { gravando = false; base = performance.now(); }
     if (d.cmd === 'conferir') {
-      const res = [];
-      for (let i = 0; i < N; i++) {
-        desenhar(Math.min(D.duracao - 0.001, INICIOS[i] + SEGMENTOS[i] * 0.85));
-        const r = frases[i].caixa.getBoundingClientRect();
+      const res = atos.map((ato, ai) => {
+        desenhar(Math.min(DUR - 0.001, ato.inicio + ato.dur * 0.85));
+        const alvo = ato.tipo === 'abertura' ? tituloAbertura : ato.tipo === 'encerramento' ? ctaFinal : frases[ato.i].caixa;
+        const texto = ato.tipo === 'abertura' ? tituloTexto : ato.tipo === 'encerramento' ? ctaTexto : meio[ato.i].texto;
+        const r = alvo.getBoundingClientRect();
         const k = W / palco.getBoundingClientRect().width;
-        const caixa = { T: textos[i], tam: Math.round(parseFloat(frases[i].caixa.style.fontSize)), dentro: true, noQuadro: r.left >= -1 && r.top >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 };
+        const caixa = { T: texto, tam: Math.round(parseFloat(alvo.style.fontSize) || 0), dentro: true, noQuadro: r.left >= -1 && r.top >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 };
         caixa.dentro = caixa.noQuadro && r.width * k <= W;
-        res.push({ cena: i, p: 0.85, caixas: [caixa] });
-      }
+        return { cena: ai, p: 0.85, caixas: [caixa] };
+      });
       const fora = res.flatMap((r) => r.caixas.filter((c) => !c.dentro).map((c) => ({ cena: r.cena, T: c.T }))); avisar({ cmd: 'conferir', res, fora, quebradas: fora, area: { x: 0, y: 0, w: W, h: H } });
     }
   });
@@ -829,15 +1019,30 @@ function templateProdutoHero() {
 }
 
 function montarHTMLProdutoHero(r, fonte = '', midia = {}) {
+  const corValida = (v, padrao) => (/^#[0-9a-f]{6}$/i.test(v || '') ? v : padrao);
+  const iconeSvg = (nome, cor, largura) => (nome && ICONES[nome]
+    ? `data:image/svg+xml;base64,${btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="${cor}" stroke-width="${largura}" stroke-linecap="round" stroke-linejoin="round">${ICONES[nome]}</svg>`)}`
+    : null);
+  const fotoDaCena = (c) => {
+    const fotoUsuario = Number.isInteger(c.foto_usuario) ? midia.imagens?.[c.foto_usuario] : null;
+    const fotoGerada = c.imagem?.b64 ? `data:${c.imagem.tipo || 'image/jpeg'};base64,${c.imagem.b64}` : null;
+    return imagemSegura(fotoUsuario || fotoGerada);
+  };
+  // As cenas do servidor viajam para o template: tipo, ícone e foto de cada frase
+  const cenas = (r.cenas || []).map((c) => ({
+    inicio: Number(c.inicio) || 0, fim: Number(c.fim) || 0, frase: c.frase, cena: c.cena || '',
+    icone: iconeSvg(c.icone, corValida(r.paleta?.fundo, '#000000'), 1.8),
+    iconeClaro: iconeSvg(c.icone, corValida(r.paleta?.texto, '#ffffff'), 1.5),
+    foto: fotoDaCena(c),
+  }));
   const cenaIcone = (r.cenas || []).find((c) => c.icone && ICONES[c.icone]);
-  const fotoCena = (r.cenas || []).find((c) => c.imagem?.b64);
   const dados = {
     formato: r.formato, w: r.w, h: r.h, fps: r.fps || 30, duracao: r.duracao,
-    paleta: r.paleta, textos: r.textos, titulo: r.titulo || '',
+    paleta: r.paleta, textos: r.textos, titulo: r.titulo || '', cenas,
     logo: imagemSegura(midia.logo),
-    foto: imagemSegura(midia.imagens?.[0]) || (fotoCena ? imagemSegura(`data:${fotoCena.imagem.tipo || 'image/jpeg'};base64,${fotoCena.imagem.b64}`) : null),
-    icone: cenaIcone ? `data:image/svg+xml;base64,${btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="${/^#[0-9a-f]{6}$/i.test(r.paleta?.fundo || '') ? r.paleta.fundo : '#000000'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONES[cenaIcone.icone]}</svg>`)}` : null,
-    iconeTexto: cenaIcone ? `data:image/svg+xml;base64,${btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="${/^#[0-9a-f]{6}$/i.test(r.paleta?.texto || '') ? r.paleta.texto : '#ffffff'}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICONES[cenaIcone.icone]}</svg>`)}` : null,
+    foto: imagemSegura(midia.imagens?.[0]) || cenas.find((c) => c.foto)?.foto || null,
+    icone: cenaIcone ? iconeSvg(cenaIcone.icone, corValida(r.paleta?.fundo, '#000000'), 1.8) : null,
+    iconeTexto: cenaIcone ? iconeSvg(cenaIcone.icone, corValida(r.paleta?.texto, '#ffffff'), 1.5) : null,
   };
   const json = JSON.stringify(dados).replace(/</g, '\\u003c');
   const u = Math.min(r.w, r.h) / 100;
@@ -851,27 +1056,44 @@ ${fonte ? `@font-face{font-family:"DriveM";src:url(data:font/woff2;base64,${font
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#0b0b10;overflow:hidden;font-family:"DriveM","Arial Black","Segoe UI",system-ui,sans-serif}
 #palco{position:absolute;left:50%;top:50%;overflow:hidden;cursor:pointer;transform-origin:center;font-family:"DriveM","Arial Black","Segoe UI",system-ui,sans-serif}
+.fundo-ato{position:absolute;inset:0;pointer-events:none;opacity:0}
+.fundo-ato.abertura{background:radial-gradient(circle at 50% 38%,transparent 0%,var(--fundo) 78%)}
+.fundo-ato.final{background:linear-gradient(200deg,var(--fundo2) 0%,var(--fundo) 72%)}
 .aurora{position:absolute;border-radius:50%;pointer-events:none}
 .aurora.a{width:${u * 95}px;height:${u * 95}px;left:${-u * 30}px;top:${-u * 34}px;background:radial-gradient(circle,var(--destaque) 0%,transparent 62%);opacity:.34}
 .aurora.b{width:${u * 85}px;height:${u * 85}px;right:${-u * 28}px;bottom:${-u * 30}px;background:radial-gradient(circle,var(--texto) 0%,transparent 62%);opacity:.16}
 .pontos{position:absolute;inset:0;background-image:radial-gradient(var(--texto) ${Math.max(2, u * 0.32)}px,transparent ${Math.max(2.6, u * 0.42)}px);background-size:${u * 5.2}px ${u * 5.2}px;opacity:.13;pointer-events:none}
+.halo{position:absolute;left:50%;top:42%;width:${u * 88}px;height:${u * 88}px;border-radius:50%;background:radial-gradient(circle,var(--destaque) 0%,transparent 62%);opacity:0;pointer-events:none}
 .anel{position:absolute;left:50%;top:42%;width:${u * 72}px;height:${u * 72}px;border:${Math.max(3, u * 0.55)}px solid var(--destaque);border-radius:50%;pointer-events:none}
 .topo{position:absolute;left:${u * 8}px;right:${u * 8}px;top:${u * 6.5}px;display:flex;align-items:center;justify-content:space-between;gap:${u * 3}px;z-index:3}
 .marca{display:flex;align-items:center;gap:${u * 2}px;font-size:${u * 3.9}px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
 .marca .logo{height:${u * 6}px;width:auto;max-width:${u * 22}px;object-fit:contain}
 .contador{font-size:${u * 3}px;font-weight:700;letter-spacing:.18em;opacity:.75;white-space:nowrap}
-.cartao{position:absolute;left:50%;top:14%;width:min(${r.w * 0.8}px,${u * 84}px);height:min(${r.h * 0.5}px,${u * 84}px);border-radius:${u * 6}px;background:linear-gradient(150deg,var(--texto) 0%,var(--destaque) 160%);box-shadow:0 ${u * 5}px ${u * 12}px rgba(0,0,0,.42);z-index:2}
-.cartao .foto{width:100%;height:100%;object-fit:cover;border-radius:${u * 6}px;display:block}
-.forma{position:absolute;inset:0;border-radius:${u * 6}px;overflow:hidden;background:radial-gradient(circle at 78% 16%,color-mix(in srgb,var(--destaque) 52%,transparent) 0%,transparent 48%),linear-gradient(150deg,var(--fundo2),var(--fundo) 135%)}
+.titulo-abertura{position:absolute;left:${u * 8}px;right:${u * 8}px;top:${u * 6.5}px;font-weight:800;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;z-index:3}
+.titulo-abertura .palavra{display:inline-block}
+.titulo-abertura .palavra.forte{color:var(--destaque)}
+.cartao{position:absolute;left:50%;top:13%;width:min(${r.w * 0.8}px,${u * 84}px);height:min(${r.h * 0.46}px,${u * 84}px);border-radius:${u * 6}px;background:linear-gradient(150deg,var(--texto) 0%,var(--destaque) 160%);box-shadow:0 ${u * 5}px ${u * 12}px rgba(0,0,0,.42);z-index:2}
+.camadas{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.camada{position:absolute;inset:0;opacity:0}
+.camada .foto{width:100%;height:100%;object-fit:cover;display:block}
+.forma{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 78% 16%,color-mix(in srgb,var(--destaque) 52%,transparent) 0%,transparent 48%),linear-gradient(150deg,var(--fundo2),var(--fundo) 135%)}
 .forma-brilho{position:absolute;width:64%;height:64%;left:18%;top:16%;border-radius:50%;background:radial-gradient(circle,var(--texto) 0%,transparent 64%);opacity:.28}
 .forma-icone{position:absolute;left:50%;top:50%;width:52%;height:52%;transform:translate(-50%,-50%);opacity:.92}
-.selo{position:absolute;right:${-u * 3.5}px;bottom:${-u * 3.5}px;width:${u * 15}px;height:${u * 15}px;border-radius:50%;background:var(--destaque);box-shadow:0 ${u * 2}px ${u * 5}px rgba(0,0,0,.35);display:grid;place-items:center;z-index:3}
-.selo img{width:58%;height:58%}
+.selo{position:absolute;right:${-u * 3.5}px;bottom:${-u * 3.5}px;width:${u * 15}px;height:${u * 15}px;border-radius:50%;background:var(--destaque);box-shadow:0 ${u * 2}px ${u * 5}px rgba(0,0,0,.35);z-index:3}
+.selo-icone{position:absolute;left:21%;top:21%;width:58%;height:58%}
+.anel-numero{position:absolute;left:50%;width:${u * 54}px;height:${u * 54}px;transform:translate(-50%,-50%) rotate(-90deg);opacity:0;z-index:3;pointer-events:none}
+.passo-num{position:absolute;left:50%;width:${u * 20}px;height:${u * 20}px;border-radius:50%;background:var(--destaque);color:var(--fundo);font-size:${u * 11}px;font-weight:800;display:grid;place-items:center;box-shadow:0 ${u * 2}px ${u * 6}px rgba(0,0,0,.35);opacity:0;z-index:3}
 .manchetes{position:absolute;left:${u * 8}px;right:${u * 8}px;bottom:${u * 13}px;height:${u * 34}px;z-index:3}
 .frase{position:absolute;left:0;right:0;bottom:0;font-weight:800;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
 .frase .palavra{display:inline-block}
 .frase .palavra.forte{color:var(--destaque)}
-.frase.cta{display:inline-block;right:auto;width:max-content;max-width:100%;background:var(--destaque);color:var(--fundo);border-radius:999px;padding:${u * 3.2}px ${u * 6}px;box-shadow:0 ${u * 3}px ${u * 8}px rgba(0,0,0,.35)}
+.frase.tipo-manchete,.frase.tipo-numero,.frase.tipo-passo{text-align:center}
+.frase.tipo-cartao{background:var(--texto);color:var(--fundo);border-radius:${u * 4.5}px;padding:${u * 4.5}px ${u * 5}px;box-shadow:0 ${u * 3}px ${u * 9}px rgba(0,0,0,.35)}
+.frase.tipo-cartao .palavra.forte{color:var(--fundo2)}
+.lockup{position:absolute;left:${u * 8}px;right:${u * 8}px;top:52%;text-align:center;z-index:3;opacity:0}
+.lockup-logo{height:${u * 15}px;width:auto;max-width:${u * 60}px;object-fit:contain}
+.lockup-titulo{font-weight:800;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+.cta-final{display:inline-block;margin-top:${u * 4.5}px;background:var(--destaque);color:var(--fundo);border-radius:999px;padding:${u * 3.4}px ${u * 6.5}px;font-weight:800;line-height:1.05;box-shadow:0 ${u * 3}px ${u * 8}px rgba(0,0,0,.35);max-width:100%}
 .progresso{position:absolute;left:${u * 8}px;right:${u * 8}px;bottom:${u * 7}px;display:flex;gap:${u * 1.6}px;z-index:3}
 .progresso .barra{flex:1;height:${Math.max(5, u * 0.9)}px;border-radius:999px;background:color-mix(in srgb,var(--texto) 28%,transparent);overflow:hidden}
 .progresso .barra i{display:block;height:100%;width:0;background:var(--destaque);border-radius:999px}
