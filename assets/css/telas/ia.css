@@ -172,3 +172,6 @@
 .ia-noticia-eyebrow { color: var(--texto-2); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .ia-noticia h2 { font-size: clamp(28px, 5vw, 44px); line-height: 1.12; letter-spacing: -.02em; max-width: 22ch; margin-inline: auto; }
 .ia-noticia-lead { color: var(--texto-2); font-size: 17px; line-height: 1.55; max-width: 58ch; margin-inline: auto; }
+
+/* Carrossel 2027: seletor de estilo visual; os sets de cor só valem na versão boa */
+.car-sets[hidden] { display: none; }

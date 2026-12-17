@@ -3,7 +3,7 @@
 // Por que embutir: o deploy da função drive-on (helper supabase.py) manda
 // RUNTIME_FILES + static_patterns ["*.md", "*.css", "*.js", "*.json"] —
 // .html não entra. O formato aprovado vira string num módulo .ts.
-// Item 65: antes os 6 formatos moravam num módulo só de 444 KB, carregado
+// Item 65: antes os formatos moravam num módulo só de 444 KB, carregado
 // em toda partida da função (chat, posts, motion e clone pagavam o peso
 // sem usar). Agora cada estilo é um arquivo formato-<estilo>.ts e o
 // registro formatos-lp.ts só traz os hashes e o import dinâmico do estilo
@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const origem = resolve(process.argv[2] || join(aqui, '../../../../formatos-lp'));
-const ESTILOS = ['apple', 'xray', 'follow-mouse', 'parallax', 'cardapio', 'perfil-expert'];
+const ESTILOS = ['apple', 'xray', 'follow-mouse', 'parallax', 'cardapio', 'perfil-expert', 'veltra', 'popcorn', 'sillage'];
 
 const hashes = {};
 for (const estilo of ESTILOS) {
@@ -40,8 +40,9 @@ export const FORMATO = ${JSON.stringify(html)};
 
 const registro = `// GERADO por gerar-formatos-lp.mjs — não editar na mão.
 // Registro leve dos formatos premium aprovados pelo Pedro (LP Apple
-// grátis; xray, follow-mouse e parallax Pro com o efeito-identidade
-// embutido; cardápio grátis com GSAP+Motion; perfil de expert Pro).
+// grátis; xray, follow-mouse, parallax, veltra, popcorn e sillage Pro
+// com a identidade embutida; cardápio preto giz grátis com GSAP+Motion;
+// perfil de expert Pro).
 // Item 65: este arquivo é o único que entra na partida da função — só os
 // hashes e o carregador. O HTML de cada estilo mora em
 // formato-<estilo>.ts e só é importado quando aquele estilo é o

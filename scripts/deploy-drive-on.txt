@@ -27,6 +27,9 @@ formato-follow-mouse.ts
 formato-parallax.ts
 formato-cardapio.ts
 formato-perfil-expert.ts
+formato-veltra.ts
+formato-popcorn.ts
+formato-sillage.ts
 persona.md
 posts-anuncios.md
 motion.md

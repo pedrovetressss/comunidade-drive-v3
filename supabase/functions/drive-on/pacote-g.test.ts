@@ -275,7 +275,7 @@ describe('item 65: formatos da LP leves na partida, com hash', () => {
     const formatos = await import('./formatos-lp.ts?pacote-g');
     const carregar = (formatos as Record<string, unknown>).carregarFormato as (e: string) => Promise<string>;
     const hashes = (formatos as Record<string, unknown>).HASHES_FORMATOS_LP as Record<string, string>;
-    expect(Object.keys(hashes).sort()).toEqual(['apple', 'cardapio', 'follow-mouse', 'parallax', 'perfil-expert', 'xray']);
+    expect(Object.keys(hashes).sort()).toEqual(['apple', 'cardapio', 'follow-mouse', 'parallax', 'perfil-expert', 'popcorn', 'sillage', 'veltra', 'xray']);
     for (const [estilo, hash] of Object.entries(hashes)) {
       const html = await carregar(estilo);
       expect(html).toContain('data-texto=');
