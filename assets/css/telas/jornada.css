@@ -17,7 +17,6 @@
 .ilha.atual .ilha-img::before { content: ''; position: absolute; inset: 8% 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(223, 255, 63, .38), transparent); filter: blur(10px); z-index: -1; }
 .ilha.trancada .ilha-img img { filter: grayscale(.85) drop-shadow(0 calc(1.2 * var(--u, 1cqw)) calc(1.6 * var(--u, 1cqw)) rgba(5, 0, 20, .55)); opacity: .55; }
 .ilha a:hover .ilha-img, .ilha a:focus-visible .ilha-img { filter: brightness(1.15); }
-.voce-pino::after { content: ''; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); border: 6px solid transparent; border-top: 7px solid var(--drive-sol); }
 .ilha.atual .ilha-status { color: var(--destaque); font-weight: 700; }
 /* Progresso da ilha em pontos, um por missão: cheio = feita. Sem contagem escrita
    (grupo/jornada/ilha com número empilhado confundia); a conta fica no aria-label. */
@@ -38,8 +37,8 @@
   .ilhas-3d { aspect-ratio: 360 / 1400; }
   .ilhas-3d .trilha.larga { display: none; }
   .ilhas-3d .trilha.estreita { display: block; }
-  .ilha.esq .ilha-txt { left: 24cqw; justify-items: start; text-align: left; }
-  .ilha.dir .ilha-txt { left: auto; right: 24cqw; justify-items: end; text-align: right; }
+  .jornada-ilhas.caminho-rolavel .ilha.esq .ilha-txt { left: 27cqw; width: 38cqw; justify-items: start; text-align: left; }
+  .jornada-ilhas.caminho-rolavel .ilha.dir .ilha-txt { left: auto; right: 27cqw; width: 38cqw; justify-items: end; text-align: right; }
 }
 /* Ilhas de uma jornada (parte 3.3): a capa da jornada recortada em círculo; altura no celular pelo número de ilhas (--h) */
 .jornada-ilhas { container-type: inline-size; overflow-x: clip; }
@@ -271,6 +270,8 @@
   display: grid; justify-items: center; gap: 6px; text-align: center; width: min(92%, 560px); pointer-events: none; }
 .caminho-marco a { pointer-events: auto; color: inherit; text-decoration: none; display: grid; gap: 4px; justify-items: center; }
 .marco-nivel h2 { font-size: 1.875rem; }
+.marco-jornada { text-align: left; }
+.marco-jornada .season-jornada-cab { width: 100%; box-sizing: border-box; }
 .marco-jornada h3 { font-size: 1.375rem; }
 .marco-jornada small { color: var(--texto-2); line-height: 1.45; max-width: 46ch; }
 .marco-fase { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--texto-2);

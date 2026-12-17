@@ -334,7 +334,7 @@ describe('lp() com progresso e mídia em paralelo', () => {
       const r = await lp('uid-teste', briefing, 0, '123e4567-e89b-12d3-a456-426614174000');
       expect(r).not.toBeNull();
       expect(r.titulo).toBe('Padaria Pão Dourado');
-      expect(r.modelo).toBe('gemini-3.8-flash');
+      expect(r.modelo).toBe('gemini-3.5-flash-lite');
       expect(r.fotosPor).toBe('relevancia');
       expect(r.imagens.length).toBe(4); // cozinha, quarto, sala e final do formato
       expect(String(r.html)).toContain('wa.me');

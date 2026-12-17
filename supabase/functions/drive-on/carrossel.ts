@@ -4,7 +4,7 @@ import { json, sb, texto } from './base.ts';
 import { gerar } from './modelos.ts';
 import { devolverCota, logErro, registrar } from './logs.ts';
 import { baixarBytes, briefingTexto, comPrazo, contraste, mensagemParaPessoa, fotosDoBriefing, ICONES_CAR, lerBriefing, limpo, nomeNegocio, norm, paletaDoBriefing, paletaSegura, partesComFotos, semInvencao, tempoRestanteMs, type PaletaUsuario } from './briefing.ts';
-import { arteBanco, b64, buscarCandidatas, embedsEmLote, escolherFotosPorSentido, linkSemMarca, semFotoRepetida } from './midia.ts';
+import { arteBanco } from './midia.ts';
 
 // ---- Carrossel (parte 3.5): o método da fábrica de conteúdo (@s4yonnara): pauta → estratégia → escrita → design → aprovação ----
 // O Gemini escreve o texto e descreve a arte da capa; a capa usa foto pronta do banco. Se o banco não achar nada, vale a ilustração em SVG que o Gemini desenhou.
@@ -12,95 +12,35 @@ import { arteBanco, b64, buscarCandidatas, embedsEmLote, escolherFotosPorSentido
 const OBJETIVOS = ['Atrair seguidores', 'Ensinar', 'Vender'];
 const FORMATOS_CAR = ['Lista', 'Erro x certo', 'Passo a passo', 'Mito x verdade', 'Antes e depois'];
 
-// Texto de um slide do carrossel para o embedding: busca/título do slide
-// mais um pedaço curto do texto dele, no padrão `${busca}. ${alt}` da LP.
-function textoEspacoCarrossel(s: { busca: string; titulo: string; texto: string }): string {
-  const partes = [s.busca || s.titulo];
-  if (s.titulo && s.titulo.toLowerCase() !== partes[0].toLowerCase()) partes.push(s.titulo);
-  const curto = String(s.texto || '').trim().slice(0, 120);
-  if (curto) partes.push(curto);
-  return partes.filter(Boolean).join('. ');
-}
-// Carrossel, embedding opção 1 — o mesmo mecanismo da LP, só para escolher
-// as fotos do banco da capa e dos slides. As candidatas de todos os espaços
-// são buscadas em paralelo e ranqueadas por sentido num lote só, com o
-// `usados` compartilhado entre capa e slides para não repetir foto. Se o
-// lote falhar, ou se não houver candidatas/vetores, volta EXATAMENTE ao
-// caminho antigo (arteBanco por espaço) e a geração continua. Só escolhe
-// foto, nunca escreve nada. Espaços sem busca e sem título ficam fora do
-// embedding e valem null, como no caminho antigo.
+// Fotos da capa e dos slides vêm do banco de imagens.
 export async function fotosCarrossel(
   capaBusca: string | null,
   slides: { busca: string; titulo: string; texto: string }[],
   prazoFinal?: number,
-): Promise<{ arte: { b64: string; tipo: string; fonte: string } | null; fotos: ({ b64: string; tipo: string; fonte: string } | null)[]; fotosPor: 'embedding' | 'relevancia'; custoEmbeddingUsd: number; tokensEmbedding: number }> {
-  // Item 26: o custo do embedding volta junto para entrar no registro da
-  // geração, mesmo quando o caminho antigo assume depois do lote.
-  let custoEmbeddingUsd = 0;
-  let tokensEmbedding = 0;
-  // Caminho antigo: um arteBanco por espaço, em paralelo — mas com o mesmo
-  // conjunto de usados entre capa e slides (item 27: antes cada espaço
-  // começava do zero e a mesma foto podia sair duas vezes).
-  const antigo = async () => {
-    const usadosAntigo = new Set<number>();
-    const [arteBruta, ...fotosBrutas] = await Promise.all([
-      capaBusca === null ? null : arteBanco(capaBusca, prazoFinal, usadosAntigo),
-      ...slides.map(async (s) => (s.busca || s.titulo ? await arteBanco(String(s.busca || s.titulo), prazoFinal, usadosAntigo) : null)),
-    ]);
-    const [arte, ...fotos] = semFotoRepetida([arteBruta, ...fotosBrutas]);
-    return { arte, fotos, fotosPor: 'relevancia' as const, custoEmbeddingUsd, tokensEmbedding };
-  };
-  const espacos: { busca: string; texto: string; capa: boolean; slide: number }[] = [];
-  if (capaBusca) espacos.push({ busca: capaBusca, texto: capaBusca, capa: true, slide: -1 });
-  slides.forEach((s, k) => {
-    const busca = s.busca || s.titulo;
-    if (!busca) return;
-    espacos.push({ busca, texto: textoEspacoCarrossel(s), capa: false, slide: k });
-  });
-  if (!espacos.length) return antigo();
+): Promise<{ arte: { b64: string; tipo: string; fonte: string } | null; fotos: ({ b64: string; tipo: string; fonte: string } | null)[]; fotosPor: 'relevancia'; custoEmbeddingUsd: number; tokensEmbedding: number }> {
+  // Banco de imagens, como funcionava bem: arteBanco sorteia entre as 12
+  // fotos mais relevantes de cada busca. O embedding determinístico fazia
+  // o mesmo briefing cair sempre nas mesmas fotos e matava a variedade.
+  // Sequencial de propósito: o conjunto de usados é compartilhado e cada
+  // espaço enxerga o que os anteriores já pegaram. Se uma foto repetir ou
+  // o download falhar, tenta a próxima candidata em vez de deixar buraco.
   const usados = new Set<number>();
-  const candidatasPorEspaco = await Promise.all(espacos.map((e) => buscarCandidatas(e.busca, false, usados, undefined, prazoFinal)));
-  if (!candidatasPorEspaco.some((lista) => lista.length)) return antigo();
-  const textosEspacos = espacos.map((e) => e.texto);
-  const textosCandidatas = candidatasPorEspaco.flatMap((lista, k) => lista.map((c) => c.texto || espacos[k].busca));
-  const lote = await embedsEmLote([...textosEspacos, ...textosCandidatas], prazoFinal);
-  custoEmbeddingUsd = lote.custoUsd;
-  tokensEmbedding = lote.custoUsd > 0 ? lote.tokensEstimados : 0;
-  const vetores = lote.vetores;
-  if (!vetores || vetores.length !== textosEspacos.length + textosCandidatas.length) return antigo();
-  let pos = textosEspacos.length;
-  const porEspaco = candidatasPorEspaco.map((candidatas) => {
-    const vetoresC = vetores.slice(pos, pos + candidatas.length);
-    pos += candidatas.length;
-    return { candidatas, vetores: vetoresC };
-  });
-  let escolhidas = escolherFotosPorSentido(vetores.slice(0, textosEspacos.length), porEspaco, usados);
-  if (!escolhidas.some(Boolean)) return antigo();
-  // Espaço sem escolha por sentido: primeira não usada em ordem de relevância.
-  for (const c of escolhidas) if (c) usados.add(c.id);
-  escolhidas = escolhidas.map((c, k) => {
-    if (c) return c;
-    const primeira = candidatasPorEspaco[k].find((x) => !usados.has(x.id)) || null;
-    if (primeira) usados.add(primeira.id);
-    return primeira;
-  });
-  // Baixar só as escolhidas, em paralelo — mesmo formato de retorno de hoje.
-  const baixadas = await Promise.all(escolhidas.map(async (c) => {
-    if (!c) return null;
-    const url = await linkSemMarca(c.id, undefined, prazoFinal);
-    if (!url) return null;
-    try {
-      const bytes = await baixarBytes(url, { limiteBytes: 3 * 1024 * 1024, prazoFinal });
-      return { b64: b64(bytes), tipo: 'image/jpeg', fonte: 'banco' };
-    } catch { return null; }
-  }));
-  let arte: { b64: string; tipo: string; fonte: string } | null = null;
-  const fotos: ({ b64: string; tipo: string; fonte: string } | null)[] = slides.map(() => null);
-  semFotoRepetida(baixadas).forEach((f, k) => {
-    const e = espacos[k];
-    if (e.capa) arte = f; else fotos[e.slide] = f;
-  });
-  return { arte, fotos, fotosPor: 'embedding', custoEmbeddingUsd, tokensEmbedding };
+  const conteudos = new Set<string>();
+  const pegar = async (busca: string | null) => {
+    if (!busca) return null;
+    for (let tentativa = 0; tentativa < 3; tentativa++) {
+      const foto = await arteBanco(busca, prazoFinal, usados);
+      if (!foto) continue;
+      if (conteudos.has(foto.b64)) continue;
+      conteudos.add(foto.b64);
+      return foto;
+    }
+    return null;
+  };
+  const arte = await pegar(capaBusca);
+  const fotos: ({ b64: string; tipo: string; fonte: string } | null)[] = [];
+  for (const slide of slides) fotos.push(await pegar(slide.busca || slide.titulo || null));
+  return { arte, fotos, fotosPor: 'relevancia', custoEmbeddingUsd: 0, tokensEmbedding: 0 };
 }
 // A ilustração em SVG que o Gemini escreve: só formas e gradientes (sem texto, imagem, link, script ou evento)
 const SVG_TAGS = new Set(['svg', 'g', 'defs', 'rect', 'circle', 'ellipse', 'path', 'polygon', 'polyline', 'line', 'linearGradient', 'radialGradient', 'stop']);
@@ -195,8 +135,7 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
     if (slidesFoto.includes(s) || Number(s.foto_usuario) >= 0) continue;
     s.foto = `editorial photo, ${s.titulo}, ${b.negocio}, natural light, no text, no letters, no logo`; slidesFoto.push(s);
   }
-  // Fotos do banco da capa e dos slides: embedding opção 1 (mesmo mecanismo
-  // da LP); se o lote falhar, fotosCarrossel volta ao caminho antigo.
+  // Fotos do banco da capa e dos slides, com variedade entre gerações.
   const { arte, fotos, fotosPor, custoEmbeddingUsd, tokensEmbedding } = await fotosCarrossel(
     v.arte.foto_usuario >= 0 ? null : v.arte.busca,
     slidesFoto.map((s) => ({ busca: String(s.busca || ''), titulo: String(s.titulo || ''), texto: String(s.texto || '') })),

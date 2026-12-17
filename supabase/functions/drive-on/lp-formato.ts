@@ -41,16 +41,16 @@ const esc = (t: string) => String(t || '').replace(/[&<>"]/g, (c) => ({ '&': '&a
 // Texto maior que isso quebra o desenho do formato, então a validação
 // rejeita e o roteamento tenta o próximo modelo.
 function limiteTexto(nome: string, exemplo: string): number {
-  const base = Math.ceil(exemplo.trim().length * 1.7);
+  const base = Math.ceil(exemplo.trim().length * 1.15);
   if (nome === 'garantia-valor') return Math.max(24, base);
   if (nome.endsWith('-preco')) return Math.max(24, base);
   if (nome === 'destaque-selo') return Math.max(32, base);
   if (nome === 'credencial' || nome === 'depoimento-autor' || nome === 'depoimento-cargo') return Math.min(90, Math.max(48, base));
   if (nome.endsWith('-valor')) return Math.max(18, base);
-  if (nome.endsWith('-eyebrow')) return Math.max(28, base);
-  if (nome.endsWith('-titulo') || nome === 'marca') return Math.min(90, Math.max(48, base));
-  if (nome.endsWith('-pergunta')) return Math.min(90, Math.max(56, base));
-  return Math.min(320, Math.max(140, base));
+  if (nome.endsWith('-eyebrow')) return Math.min(36, Math.max(24, base));
+  if (nome.endsWith('-titulo') || nome === 'marca') return Math.min(72, Math.max(40, base));
+  if (nome.endsWith('-pergunta')) return Math.min(72, Math.max(44, base));
+  return Math.min(220, Math.max(100, base));
 }
 
 export type EspacoTexto = { nome: string; limite: number };
