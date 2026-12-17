@@ -151,9 +151,9 @@ button.lp-ger-card { font: inherit; color: inherit; padding: 0; text-align: left
 /* a borda de baixo da arte some em transparente: no hover o Chrome desenhava ali 1px escuro, sob a 1a linha do titulo */
 #lp-dentro .ini-b-capa { -webkit-mask-image: linear-gradient(#000 calc(100% - 6px), transparent); mask-image: linear-gradient(#000 calc(100% - 6px), transparent); }
 #lp-dentro .ini-b-pe .btn .ic { margin-left: 4px; }
-/* Os 4 cards dividem as mesmas linhas: título, texto e botão alinhados entre eles, qualquer que seja o tamanho do título */
+/* Os 4 cards dividem as mesmas linhas: capa, título e botão alinhados entre eles, qualquer que seja o tamanho do título (sem subtítulo desde 17/12) */
 @media (min-width: 701px) {
-  #lp-dentro .ini-b-card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  #lp-dentro .ini-b-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
   #lp-dentro .ini-b-corpo, #lp-dentro .ini-b-txt { display: contents; }
   #lp-dentro .ini-b-txt h2 { position: relative; margin-top: -28px; padding: 4px 24px 0; }
   #lp-dentro .ini-b-txt p { margin-top: 10px; padding: 0 24px; }
@@ -1227,12 +1227,12 @@ body.lp .lp-dentro-abas, body.lp .lp-so-desktop { display: none; }
 @media (min-width: 761px) {
   /* ESCALA TIPOGRAFICA DO DESKTOP (design system, derivada do hero
      aprovado e conferida contra a Zero Code Lab em 2026-12-17):
-     titulo principal 72 - titulo de secao 48 - titulo interno 32 -
+     titulo principal 72 - titulo de secao 56 - titulo interno 32 -
      titulo de card 20 - subtitulo 18 - texto 16 - pequeno 15 -
      selo 12 - botao principal 17. Espacamentos: 24 titulo->
      subtitulo, 32 ate o conteudo, 12 no apoio. Toda edicao desktop
      usa estes tamanhos, nao inventa tamanho novo. */
-  body.lp .lp-in > h2 { font-size: 48px; line-height: 1.08; letter-spacing: -.02em; }
+  body.lp .lp-in > h2 { font-size: 56px; line-height: 1.08; letter-spacing: -.02em; }
   body.lp .lp-linha, body.lp .lp-parada-sub { font-size: 18px; line-height: 1.6; }
   body.lp .lp-season-selo, body.lp .lp-selo-avancado { font-size: 12px; }
   body.lp .btn.grande { font-size: 17px; }

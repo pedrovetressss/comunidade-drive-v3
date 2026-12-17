@@ -346,10 +346,10 @@ body.lp .lp-rodape nav {
   justify-content: center; column-gap: var(--tema-e2); row-gap: var(--tema-e2);
 }
 
-/* ---------- Card 02 desktop: caminho de 3 ilhas (pedido do Pedro) ----------
+/* ---------- Card 02 desktop: caminho de 5 ilhas (pedido do Pedro) ----------
    Só desktop. O mobile mantém a ilha única e o layout aprovados:
-   .lp-caminho-tres nasce oculta e só aparece a partir de 761px. */
-body.lp .lp-caminho-tres { display: none; }
+   .lp-caminho-cinco nasce oculta e só aparece a partir de 761px. */
+body.lp .lp-caminho-cinco { display: none; }
 @media (min-width: 761px) {
   body.lp .lp-unidade-2 .lp-parada {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
@@ -359,29 +359,32 @@ body.lp .lp-caminho-tres { display: none; }
   body.lp .lp-unidade-2 .lp-season-selo { margin-top: var(--tema-e8); }
   body.lp .lp-unidade-2 .lp-season-tema { margin-top: var(--tema-e4); }
   body.lp .lp-unidade-2 .lp-parada-sub { margin-top: var(--tema-e3); max-width: 36em; }
-  /* Caminho: 3 ilhas da Season ligadas pelo traço pontilhado do app,
-     sem nome, ocupando a coluna inteira em vez de flutuar no vazio. */
+  /* Caminho: 5 ilhas menores em sequência de evolução (tamanhos
+     crescendo ao longo do traço pontilhado do app), sem nome,
+     ocupando a coluna inteira em vez de flutuar no vazio. */
   body.lp .lp-unidade-2 .lp-caminho-uma {
     grid-area: caminho; align-self: stretch; padding: 0; background: none;
   }
   body.lp .lp-unidade-2 .lp-season-uma { display: none; }
-  body.lp .lp-unidade-2 .lp-caminho-tres {
-    display: block; position: relative; height: 100%; min-height: 560px;
+  body.lp .lp-unidade-2 .lp-caminho-cinco {
+    display: block; position: relative; height: 100%; min-height: 620px;
   }
   body.lp .lp-caminho-traco { position: absolute; inset: 0; width: 100%; height: 100%; }
   body.lp .lp-caminho-traco path {
     fill: none; stroke: rgba(201, 168, 255, .6); stroke-width: 4;
     stroke-linecap: round; stroke-dasharray: .1 14; vector-effect: non-scaling-stroke;
   }
-  body.lp .lp-caminho-ilha { position: absolute; width: 232px; }
+  body.lp .lp-caminho-ilha { position: absolute; width: 168px; }
   body.lp .lp-caminho-ilha img {
     width: 100%; height: auto; display: block;
     -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 54%, transparent 74%);
     mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 54%, transparent 74%);
   }
-  body.lp .lp-caminho-ilha.ilha-1 { left: 2%; top: 0; }
-  body.lp .lp-caminho-ilha.ilha-2 { right: 2%; top: 30%; }
-  body.lp .lp-caminho-ilha.ilha-3 { left: 2%; bottom: 0; width: 252px; }
+  body.lp .lp-caminho-ilha.ilha-1 { left: 3%; top: 0; width: 148px; }
+  body.lp .lp-caminho-ilha.ilha-2 { right: 4%; top: 17%; width: 164px; }
+  body.lp .lp-caminho-ilha.ilha-3 { left: 6%; top: 36%; width: 180px; }
+  body.lp .lp-caminho-ilha.ilha-4 { right: 2%; top: 55%; width: 196px; }
+  body.lp .lp-caminho-ilha.ilha-5 { left: 24%; bottom: 0; width: 212px; }
   /* Recompensas: condição embaixo do título, largura inteira da
      coluna, sem quebrar em coluna estreita ao lado. */
   body.lp .lp-unidade-2 .lp-season-premios li {
@@ -403,7 +406,28 @@ body.lp .lp-caminho-tres { display: none; }
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "selo" "tema" "sub" "caminho" "premios" "metodo";
   }
-  body.lp .lp-unidade-2 .lp-caminho-tres {
-    min-height: 480px; max-width: 520px; margin: var(--tema-e8) auto 0;
+  body.lp .lp-unidade-2 .lp-caminho-cinco {
+    min-height: 620px; max-width: 520px; margin: var(--tema-e8) auto 0;
   }
+}
+
+/* ---------- Ajustes do Pedro 17/12 (pacote 2), só desktop ---------- */
+@media (min-width: 761px) {
+  /* Títulos de seção um degrau acima na escala (48 -> 56), todos no
+     mesmo tamanho: Projetos e Perguntas estavam fora da escala (40)
+     e entram no padrão. Hero (72), títulos internos (32) e cabeças
+     das unidades (24) ficam: a hierarquia se mantém. */
+  body.lp .lp-in > h2, body.lp #projetos h2, body.lp #t-perguntas,
+  body.lp .lp-final h2 {
+    font-size: 56px; line-height: 1.05; letter-spacing: -.02em;
+  }
+  body.lp .lp-final h2 { max-width: 26ch; }
+  /* Pill "Nível avançado" do Harness menor, sem sair do fim do título. */
+  body.lp #t-curso .lp-selo-avancado {
+    font-size: 10px; padding: 3px 8px; letter-spacing: .12em;
+  }
+  /* Uma barra só antes do Começar: sai a divisória do último item da
+     lista de recompensas; fica a de largura total que separa a área
+     do botão do resto do card. */
+  body.lp .lp-unidade-2 .lp-season-premios li:last-child { border-bottom: 0; }
 }

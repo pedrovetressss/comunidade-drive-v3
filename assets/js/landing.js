@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170350';
-import { sb } from './supabase.js?v=202612170350';
-import * as D from './dados.js?v=202612170350';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170413';
+import { sb } from './supabase.js?v=202612170413';
+import * as D from './dados.js?v=202612170413';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -44,8 +44,9 @@ const SECOES = {
     ];
     // A mesma marcação dos cards do Início do app (assets/js/telas/inicio.js): capa,
     // corpo, título h2, texto e o botão no pé — o desenho vem das mesmas classes.
+    // Sem subtítulo nos cards (pedido do Pedro, 17/12): só capa, título e botão.
     const cardGer = (k) => `<span class="ini-b-capa">${img(k.capa, k.capa640, '')}</span>
-      <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
+      <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2></span>
       <span class="ini-b-pe"><span class="btn acao pequeno">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span>`;
     $('#lp-dentro').innerHTML = cartoes.map((k) => (k.id === 'jarvis'
       ? `<a class="ini-b-card k-${k.id} lp-ger-card" href="app/#/jornada/jarvis"${dest('#/jornada/jarvis/1')}>${cardGer(k)}</a>`
@@ -91,18 +92,24 @@ const SECOES = {
     // jornada real e à recompensa, sem clima gamer e sem etiqueta de Pro
     // tentando vender na seção. Só apresentação da LP; dado do app igual.
     const amostra = (resumo.ilhas_amostra || []).slice(-1);
-    // Desktop (pedido do Pedro, 17/12): caminho de 3 ilhas como no app,
-    // só as ilhas da Season vigente e o traço ligando, sem nome nenhum.
+    // Desktop (pedido do Pedro, 17/12): caminho de 5 ilhas menores em
+    // sequência de evolução, sem nome nenhum: começa no computador
+    // (Claude do zero, ilha 1), passa pelas 3 ilhas da Season vigente e
+    // fecha na torre com bandeira (Claude do zero, ilha 4, o topo).
     // O mobile segue com a ilha única de sempre, intocado.
-    const tresIlhas = [1, 2, 3].map((n) => `assets/midia/capas/ilhas/${j.id}-${n}.webp`);
+    const cincoIlhas = [
+      'assets/midia/capas/ilhas/claude-do-zero-1.webp',
+      ...[1, 2, 3].map((n) => `assets/midia/capas/ilhas/${j.id}-${n}.webp`),
+      'assets/midia/capas/ilhas/claude-do-zero-4.webp',
+    ];
     $('#lp-jornadas').innerHTML = `<article class="lp-season">
       <div class="lp-caminho lp-caminho-uma">
       <ol class="lp-season-trilha lp-season-uma">${amostra.map((i) => `<li><a class="lp-ilha lp-ilha-grande" href="app/#/cadastro"${dest(`#/jornada/${i.jornada_id}/${i.inicio}`)}>
         <span class="lp-ilha-arte">${img(i.capa, v640(i.capa), '')}</span>
         <span class="lp-ilha-txt"><small>Ilha 38 · o destino final</small><b>${esc(i.jornada_titulo === 'Vire engenheiro de IA' ? 'Aprenda Harness Engineering' : i.jornada_titulo)}</b><span class="lp-ilha-desc">É até aqui que a jornada te leva: agentes de IA funcionando de verdade, criados por você.</span></span></a></li>`).join('')}</ol>
-      <div class="lp-caminho-tres" aria-hidden="true">
-        <svg class="lp-caminho-traco" viewBox="0 0 400 560" preserveAspectRatio="none"><path d="M108 96 C 270 140, 288 200, 288 270 C 288 352, 150 382, 116 448"/></svg>
-        ${tresIlhas.map((capa, i) => `<span class="lp-caminho-ilha ilha-${i + 1}">${img(capa, v640(capa), '')}</span>`).join('')}
+      <div class="lp-caminho-cinco" aria-hidden="true">
+        <svg class="lp-caminho-traco" viewBox="0 0 470 620" preserveAspectRatio="none"><path d="M105 70 C 300 95, 355 140, 350 205 C 345 275, 150 290, 138 350 C 128 410, 330 425, 348 480 C 360 525, 285 555, 240 580"/></svg>
+        ${cincoIlhas.map((capa, i) => `<span class="lp-caminho-ilha ilha-${i + 1}">${img(capa, v640(capa), '')}</span>`).join('')}
       </div></div>
       <div class="lp-season-painel"><div class="lp-season-premios-bloco"><h4>Recompensas</h4>
       <ul class="lp-season-premios">
@@ -481,7 +488,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612170350');
+          const MO = await import('./motion.js?v=202612170413');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
