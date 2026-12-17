@@ -212,3 +212,150 @@ body.lp .lp-ger-card:hover { border-color: var(--tema-borda-forte); }
 @media (max-width: 760px) {
   body.lp #objetivos .lp-jornada-linha { padding: var(--tema-e4) 0; }
 }
+
+/* =====================================================================
+   Pacote aprovado pelo Pedro (2026-12-17), adaptado da LP 2.0 teste
+   (/v2-teste/) para a identidade escura da oficial. Só os itens
+   aprovados: 2 sem card dentro de card, 5 ação fixa na rolagem sem
+   CTA no topo, 6 marquee sem pontinhos e ícone num traço só,
+   9 perguntas com título fixo e CTA ao lado, 11 nomes (Drive AI /
+   Acesso Pro, no HTML/JS/dados). Rejeitados fora: abas interativas,
+   mini-interface nos geradores, planos em 2 colunas, final com
+   2 CTAs, capa nova do vídeo, fundo claro, gerador ao cadastro,
+   tirar a arte do hero. Item 1 (um lima, fundo sólido) mantido.
+   ===================================================================== */
+
+/* ---------- 6. Ícone: um conjunto (Tabler), um traço só (1,75) ---------- */
+/* .ic é o próprio <svg> (ui.js); a regra antiga ".ic svg" não pegava. */
+body.lp svg.ic { stroke-width: 1.75; }
+/* Garantias do final: sem glifo de texto, divisória no lugar do "✓" */
+body.lp .lp-final-garantias span::before { content: none; }
+body.lp .lp-final-garantias span + span {
+  border-left: 1px solid var(--tema-borda); padding-left: var(--tema-e6);
+}
+
+/* ---------- 6. Marquee sem pontinhos: item + barra lima ---------- */
+body.lp .lp-numeros-rola {
+  border-top: 1px solid var(--tema-borda);
+  border-bottom: 1px solid var(--tema-borda);
+  padding: var(--tema-e4) 0;
+}
+body.lp .lp-numeros-faixa { align-items: baseline; gap: var(--tema-e10); padding-right: var(--tema-e10); }
+body.lp .lp-numeros-faixa .lp-numeros-item {
+  font-family: var(--tema-fonte-titulo); font-weight: 700;
+  font-size: 1.125rem; color: var(--tema-texto); white-space: nowrap;
+}
+body.lp .lp-numeros-faixa .lp-numeros-sep { font-size: 1.125rem; color: var(--tema-lima); font-weight: 800; }
+@media (prefers-reduced-motion: reduce) {
+  body.lp .lp-numeros-faixa { animation: none; }
+}
+
+/* ---------- 2. Sem card dentro de card: lista com divisória ---------- */
+/* Minimapa dos 3 níveis: sem chip em volta, só divisória em cima */
+body.lp .lp-minimapa { gap: var(--tema-e8); }
+body.lp .lp-minimapa li {
+  background: transparent; border: 0; border-radius: 0;
+  border-top: 1px solid var(--tema-borda);
+  padding: var(--tema-e4) 0 0;
+}
+/* Recompensas da Season: divisória entre itens, ícone sem caixa redonda */
+body.lp .lp-unidade-2 .lp-season-premios li,
+body.lp .lp-season-painel .lp-season-premios li {
+  border-bottom: 1px solid var(--tema-borda);
+  padding: var(--tema-e3) 0;
+}
+body.lp .lp-season-painel .lp-season-premios .ic,
+body.lp .lp-unidade-2 .lp-season-premios .ic {
+  width: 20px; height: 20px; padding: 0;
+  background: transparent; border: 0; border-radius: 0;
+  color: var(--tema-lima);
+}
+/* Método da Season dentro da unidade: sem card, divisória e respiro */
+body.lp .lp-unidade .lp-season-metodo {
+  background: transparent; border: 0; border-radius: 0;
+  border-top: 1px solid var(--tema-borda);
+  padding-top: var(--tema-e5);
+}
+body.lp .lp-unidade .lp-season-metodo-arte img { border-radius: var(--tema-raio-2); }
+/* Harness: etapas em lista com divisória e selo do acesso à direita */
+body.lp #lp-ilhas { list-style: none; padding-left: 0; gap: 0 var(--tema-e6); counter-reset: lp-etapa; }
+body.lp #lp-ilhas li::before {
+  counter-increment: lp-etapa; content: counter(lp-etapa);
+  font-family: var(--tema-fonte-titulo); font-weight: 800;
+  color: var(--tema-lima); flex: none;
+}
+body.lp #lp-ilhas li {
+  display: flex; align-items: baseline; gap: var(--tema-e3);
+  border-bottom: 1px solid var(--tema-borda);
+  padding: var(--tema-e3) 0;
+}
+body.lp #lp-ilhas li::marker { content: none; }
+body.lp .lp-ilha-tag {
+  margin-left: auto; flex: none;
+  font-size: .6875rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap;
+  color: var(--tema-texto-2);
+  border: 1px solid var(--tema-borda); border-radius: var(--tema-raio-pilula);
+  padding: var(--tema-e1) var(--tema-e3);
+}
+body.lp .lp-ilha-tag.gratis {
+  background: var(--tema-lima); color: var(--tema-noite); border-color: transparent;
+}
+/* Níveis: sem caixa nem respiro de card; divisória em cima de cada degrau */
+body.lp #lp-niveis { gap: var(--tema-e5); }
+body.lp #lp-niveis .degrau {
+  padding: var(--tema-e4) 0 0;
+  border-top: 1px solid var(--tema-borda);
+}
+/* Planos: fora sem padding de card (alinha com o título da seção),
+   itens em lista com divisória; mensal/anual seguem um nível só de card */
+body.lp .lp-planos .plano { padding: 0; }
+body.lp .lp-planos .plano ul { gap: 0; }
+body.lp .lp-planos .plano li {
+  border-bottom: 1px solid var(--tema-borda);
+  padding: var(--tema-e3) 0;
+}
+body.lp .lp-planos .plano li:first-child { border-top: 1px solid var(--tema-borda); }
+body.lp .lp-planos .plano > p:last-child {
+  display: flex; gap: var(--tema-e3); align-items: flex-start;
+  color: var(--tema-texto-2);
+}
+body.lp .lp-planos .plano > p:last-child .ic { color: var(--tema-lima); margin-top: 2px; }
+
+/* ---------- 9. Perguntas: título fixo (sticky) e CTA ao lado ---------- */
+body.lp #perguntas .lp-perguntas-grid { display: grid; gap: var(--tema-e8); }
+body.lp #perguntas .lp-perguntas-cabeca h2 { text-align: left; }
+body.lp .lp-perguntas-cabeca .lp-linha { margin-bottom: var(--tema-e6); }
+body.lp #perguntas #lp-perguntas { margin-top: 0; }
+body.lp #perguntas details:first-child { border-top: 1px solid var(--tema-borda); }
+@media (min-width: 1001px) {
+  body.lp #perguntas .lp-perguntas-grid {
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: var(--tema-e16); align-items: start;
+  }
+  body.lp .lp-perguntas-cabeca { position: sticky; top: var(--tema-e24); }
+  body.lp #perguntas #lp-perguntas { max-width: none; margin: 0; }
+}
+
+/* ---------- 5. Ação fixa na rolagem, sem CTA no topo ---------- */
+/* O topo continua só marca + Entrar (absolute, some ao rolar).
+   A barra aparece onde falta saída e some perto de hero, planos,
+   perguntas e final (landing.js). */
+body.lp .lp-acao-fixa {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: max(var(--tema-e4), env(safe-area-inset-bottom));
+  z-index: 40; display: flex; gap: var(--tema-e2);
+  padding: var(--tema-e2);
+  background: rgba(18, 2, 46, .92);
+  border: 1px solid var(--tema-borda); border-radius: var(--tema-raio-pilula);
+  box-shadow: 0 24px 48px -24px rgba(5, 0, 20, .8);
+  backdrop-filter: blur(8px);
+}
+body.lp .lp-acao-fixa[hidden] { display: none; }
+body.lp .lp-acao-fixa .btn { min-height: 48px; padding: var(--tema-e3) var(--tema-e6); white-space: nowrap; }
+body.lp .lp-rodape { padding-bottom: calc(var(--tema-e16) + env(safe-area-inset-bottom)); }
+@media (max-width: 760px) {
+  body.lp .lp-acao-fixa {
+    left: var(--tema-e4); right: var(--tema-e4); transform: none;
+  }
+  body.lp .lp-acao-fixa .btn.acao { flex: 1; justify-content: center; }
+}

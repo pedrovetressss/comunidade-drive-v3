@@ -134,3 +134,60 @@ e o motivo, sem inventar uso que não aconteceu.
     Não instalado nem executado. Adaptado: o critério — cada cor de
     texto escolhida pelo contraste contra o fundo onde ela vive,
     não pelo olho.
+
+## Pacote aprovado aplicado (2026-12-17)
+
+Itens aprovados pelo Pedro a partir da LP 2.0 teste (`/v2-teste/`),
+adaptados à identidade escura da oficial. Implementação na camada
+`assets/css/tema-drive.css` (carregada minificada, depois de
+`landing-v3.min.css`), nomes no HTML/JS/`data/planos.json`.
+
+- **Item 1 mantido:** um lima só (`--tema-lima`) e fundo sólido
+  (`--tema-fundo`), sem reverter o PR #216.
+- **Item 2, sem card dentro de card:** dentro de painel/unidade, item
+  é linha de lista com divisória (`--tema-borda`), nunca outro card.
+  Vale para minimapa dos 3 níveis, jornadas do nível 1, recompensas
+  e método da Season, etapas do Harness, degraus dos níveis e itens
+  dos planos. Card só num nível: geradores, projetos, mensal/anual
+  dos planos e o painel da unidade/por dentro.
+- **Item 5, ação fixa na rolagem:** barra fixa embaixo
+  (`.lp-acao-fixa`, pílula no desktop, largura total no mobile com
+  `safe-area-inset-bottom`), com "Testar grátis agora" + "Entrar".
+  Sem CTA no topo: o topo segue só marca + Entrar e some ao rolar.
+  A barra só aparece onde falta saída: some quando hero, planos,
+  perguntas ou final estão na tela e quando o gerador está aberto
+  (IntersectionObserver + MutationObserver em `landing.js`).
+- **Item 6, marquee e ícones:** faixa de números sem pontinhos,
+  item em Bricolage com barra `/` lima entre itens, divisória em
+  cima e embaixo, pausa com `prefers-reduced-motion`. Ícone num
+  conjunto só (Tabler outline) e num traço só: `stroke-width: 1.75`
+  em `svg.ic` (a regra antiga `.ic svg` não pegava, `.ic` é o svg).
+  Sem glifo de texto como ícone (garantias do final sem "✓").
+- **Item 7, sistema documentado:** este documento + tokens em
+  `:root` de `tema-drive.css`. Contraste conferido de novo para os
+  pares do pacote (WCAG, cálculo a partir dos hex dos tokens):
+  branco/painel 19,6:1; lima/painel 17,2:1; noite/lima 16,7:1;
+  apoio/painel 12,5:1; apoio/card 12,2:1; legenda/painel 9,9:1;
+  branco/roxo 11,7:1. Todos acima de AA (4,5:1 texto, 3:1 grande).
+- **Item 9, perguntas:** título fixo (`position: sticky`) na coluna
+  da esquerda no desktop (380px + lista), com subtítulo e CTA
+  "Testar grátis agora" ao lado da lista; no mobile, título,
+  subtítulo e CTA empilham antes da lista. Lista com divisória em
+  cima e entre itens.
+- **Item 11, nomes:** comunidade/app é **Drive AI**; o nome do
+  acesso é **Acesso Pro** (nunca "Pro" solto nem "Acesso Premium"
+  na LP). Aplicado em título/OG/descrição, hero, vídeo, jornada,
+  por dentro, rodapé, recompensas, selos das etapas do Harness,
+  oferta pós-geração, limite do gerador, nome e perguntas dos
+  planos (`data/planos.json` + resumo regenerado). Dúvida registrada:
+  "Certificado Oficial Comunidade Drive" é nome de certificado
+  aprovado e ficou como estava, aguardando o Pedro confirmar se
+  vira "Certificado Oficial Drive AI". Textos só do app em
+  `planos.json` (linha, comparativo, bem-vindo) e `MARCA.nome`
+  ficaram fora: o pacote é da LP oficial.
+
+Rejeitados e não aplicados: abas interativas no por dentro,
+mini-interface nos geradores, planos em 2 colunas, final com
+2 CTAs, capa nova do vídeo, fundo claro editorial, gerador levando
+ao cadastro (gerar inline continua) e tirar a arte do hero.
+Sem linha lateral, sem pontinhos, sem WhatsApp flutuante.
