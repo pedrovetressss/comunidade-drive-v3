@@ -8,7 +8,9 @@ const url = process.argv[2]
 const destino = process.argv[3]
 if (!url || !destino) { console.error('uso: node tools/prints.mjs <url> <destino>'); process.exit(1) }
 const secoes = ['hero', 'video', 'teste-agora', 'projetos', 'jornada', 'por-dentro', 'planos', 'perguntas', 'final']
-const browser = await chromium.connectOverCDP('http://127.0.0.1:9223')
+let browser
+try { browser = await chromium.connectOverCDP('http://127.0.0.1:9223') }
+catch { browser = await chromium.launch({ args: ['--no-sandbox'] }) }
 for (const [nome, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
   mkdirSync(`${destino}/${nome}`, { recursive: true })
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 })
@@ -19,13 +21,15 @@ for (const [nome, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844
   const resp = await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 })
   console.log(nome, 'status', resp.status())
   await page.waitForTimeout(800)
-  await page.addStyleTag({ content: 'header{position:static !important}' })
+  await page.addStyleTag({ content: 'header{position:static !important} .fixed{display:none !important}' })
+  await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 140)) } scrollTo(0, 0) })
+  await page.waitForTimeout(700)
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
   console.log(nome, 'rolagem horizontal (px):', overflow)
   for (const s of secoes) {
     const el = page.locator(`[data-secao="${s}"]`)
     await el.scrollIntoViewIfNeeded()
-    await page.waitForTimeout(350)
+    await page.waitForTimeout(900)
     await el.screenshot({ path: `${destino}/${nome}/${s}.png` })
     console.log(nome, s, 'ok')
   }
