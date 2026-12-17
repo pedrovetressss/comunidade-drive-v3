@@ -8,7 +8,9 @@ html:has(body.lp) { scroll-padding-top: 84px; }
 .lp-nav { position: absolute; top: 0; left: 0; right: 0; z-index: 20; background: transparent; }
 .lp-nav-in { display: flex; align-items: center; gap: 28px; min-height: 80px; }
 .lp-nav .marca-link { display: inline-flex; align-items: center; gap: 12px; padding: 0; color: #fff; text-decoration: none; }
-.lp-nav .marca-link b { font-size: 1rem; }
+.lp-nav .marca-link b { font-size: 1.125rem; letter-spacing: -.01em; }
+.lp-nav .marca-link b span { color: #dfff3f; }
+.lp-nav .marca-link svg { height: 30px; width: 30px; flex: none; }
 
 /* Herói: a arte horizontal é o fundo, inteira na altura; o gradiente escurece o lado oposto, onde fica o texto */
 /* desktop: o herói ocupa a primeira tela inteira e o texto fica no meio da altura, como na referência */
