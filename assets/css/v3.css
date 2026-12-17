@@ -1,5 +1,5 @@
 /* =====================================================================
-   Comunidade DRIVE v3 · temas e componentes
+   Drive AI v3 · temas e componentes
    Os 3 temas (Marca, Escuro, Claro) saem dos tokens de tokens.css.
    Contraste AA conferido (08-revisao-v3/LOG-V3.md, Parte 3): menor par 5,65:1.
    Regra: limão só na ação principal da tela e no foco. Nenhum card com gradiente.
@@ -643,7 +643,7 @@ a.nivel-visual > .ic { color: var(--texto-3); }
     position: static; padding: 16px 16px 0; background: transparent; border-bottom: 0;
   }
   .topo-movel .marca-link { padding: 0; }
-  /* Pedro (10/12): no celular, só "Comunidade DRIVE" e os dois botões no topo — o Pro e a barra somem */
+  /* Pedro (10/12): no celular, só "Drive AI" e os dois botões no topo — o Pro e a barra somem */
   .topo-movel #saldo-mov { display: none; }
   .marca-link img, [data-tema] .marca-link img { display: none !important; }
   /* Pedro (08/12): "na versão mobile retire o logo da 2P" */
