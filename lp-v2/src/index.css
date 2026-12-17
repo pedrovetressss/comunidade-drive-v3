@@ -73,7 +73,38 @@ body { background: var(--background); color: var(--foreground); font-family: var
 h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
 ::selection { background: var(--primary); color: var(--primary-foreground); }
 .arte { filter: saturate(0.82) contrast(1.04); }
+
+/* Hero: papel editorial chapado, profundidade vem do aparelho e dos selos */
+.hero-fundo { background-color: var(--background); }
+
+/* Mini-interface dos geradores */
+.mock {
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: #fff;
+  min-height: 172px;
+  overflow: hidden;
+}
+.mock-barra {
+  display: flex; align-items: center; gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+  padding: 0.6rem 1rem;
+  font-size: 0.75rem; font-weight: 700; color: var(--muted-foreground);
+}
+
+/* Entrada ao rolar */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s var(--ease-out-3, ease-out), transform 0.6s var(--ease-out-3, ease-out); }
+.reveal-on { opacity: 1; transform: none; }
+
+/* Troca de tela das abas do app */
+@keyframes aba-troca { from { opacity: 0.25; transform: scale(0.992); } to { opacity: 1; transform: none; } }
+.aba-troca { animation: aba-troca 0.35s ease-out; }
+
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .animate-marquee-vertical { animation: none; }
+  .animate-marquee, .animate-marquee-vertical, .aba-troca { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
