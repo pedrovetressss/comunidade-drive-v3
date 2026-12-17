@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170336';
-import { sb } from './supabase.js?v=202612170336';
-import * as D from './dados.js?v=202612170336';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170350';
+import { sb } from './supabase.js?v=202612170350';
+import * as D from './dados.js?v=202612170350';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -91,11 +91,19 @@ const SECOES = {
     // jornada real e à recompensa, sem clima gamer e sem etiqueta de Pro
     // tentando vender na seção. Só apresentação da LP; dado do app igual.
     const amostra = (resumo.ilhas_amostra || []).slice(-1);
+    // Desktop (pedido do Pedro, 17/12): caminho de 3 ilhas como no app,
+    // só as ilhas da Season vigente e o traço ligando, sem nome nenhum.
+    // O mobile segue com a ilha única de sempre, intocado.
+    const tresIlhas = [1, 2, 3].map((n) => `assets/midia/capas/ilhas/${j.id}-${n}.webp`);
     $('#lp-jornadas').innerHTML = `<article class="lp-season">
       <div class="lp-caminho lp-caminho-uma">
       <ol class="lp-season-trilha lp-season-uma">${amostra.map((i) => `<li><a class="lp-ilha lp-ilha-grande" href="app/#/cadastro"${dest(`#/jornada/${i.jornada_id}/${i.inicio}`)}>
         <span class="lp-ilha-arte">${img(i.capa, v640(i.capa), '')}</span>
-        <span class="lp-ilha-txt"><small>Ilha 38 · o destino final</small><b>${esc(i.jornada_titulo === 'Vire engenheiro de IA' ? 'Aprenda Harness Engineering' : i.jornada_titulo)}</b><span class="lp-ilha-desc">É até aqui que a jornada te leva: agentes de IA funcionando de verdade, criados por você.</span></span></a></li>`).join('')}</ol></div>
+        <span class="lp-ilha-txt"><small>Ilha 38 · o destino final</small><b>${esc(i.jornada_titulo === 'Vire engenheiro de IA' ? 'Aprenda Harness Engineering' : i.jornada_titulo)}</b><span class="lp-ilha-desc">É até aqui que a jornada te leva: agentes de IA funcionando de verdade, criados por você.</span></span></a></li>`).join('')}</ol>
+      <div class="lp-caminho-tres" aria-hidden="true">
+        <svg class="lp-caminho-traco" viewBox="0 0 400 560" preserveAspectRatio="none"><path d="M108 96 C 270 140, 288 200, 288 270 C 288 352, 150 382, 116 448"/></svg>
+        ${tresIlhas.map((capa, i) => `<span class="lp-caminho-ilha ilha-${i + 1}">${img(capa, v640(capa), '')}</span>`).join('')}
+      </div></div>
       <div class="lp-season-painel"><div class="lp-season-premios-bloco"><h4>Recompensas</h4>
       <ul class="lp-season-premios">
         <li>${ic('zap','p')}<b>3 dias de Acesso Pro grátis</b><span>ao terminar a primeira ilha</span></li>
@@ -473,7 +481,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612170336');
+          const MO = await import('./motion.js?v=202612170350');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
