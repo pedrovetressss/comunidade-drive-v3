@@ -1232,8 +1232,16 @@ body.lp .lp-unidade-3 .lp-secao{padding-top:20px!important}body.lp .lp-iphone-se
   body.lp .lp-unidade-num { font-size: 2.5rem; }
   body.lp .lp-unidade-titulo { font-size: 1.5rem; }
 
-  /* Heroi: subtitulo nao atravessa o desenho rosa da arte. */
-  body.lp .lp-heroi .lp-sub { max-width: 520px; text-shadow: 0 2px 18px rgba(10, 0, 30, .8); }
+  /* Hero: titulo no meio-termo medido contra a Zero Code Lab
+     (teto 72px em vez de 68, letras um pouco mais juntas, 4 linhas)
+     e subtitulo travado em 18px, como o deles. Espacamentos do
+     bloco igualados aos deles: titulo->subtitulo 24 (era 32),
+     subtitulo->botoes 32 (ja era), botoes->texto 12 (era 16).
+     O subtitulo tambem nao atravessa o desenho rosa da arte. */
+  body.lp .lp-heroi h1 { font-size: clamp(50px, 5vw, 72px); letter-spacing: -.035em; }
+  body.lp .lp-heroi .lp-sub { max-width: 520px; font-size: 18px; margin-top: -8px;
+    text-shadow: 0 2px 18px rgba(10, 0, 30, .8); }
+  body.lp .lp-heroi .fraco { margin-top: -20px; }
 
   /* Projetos: card em pe, capa inteira em cima, texto respirando,
      seta no pe. */
