@@ -175,7 +175,7 @@ const SECOES = {
     $('#lp-perguntas').innerHTML = perguntasHTML([]);
     const pla = (await D.resumoLanding()).planos;
     PLANOS = pla;
-    // Pedido do Pedro: só "Ou libere tudo no Acesso Pro", sem o preço (o link para #planos continua no index.html)
+    // Pedido do Pedro: só "Ou libere tudo no Pro", sem o preço (o link para #planos continua no index.html)
     const o = pla.pro.opcoes;
     $('#lp-planos').innerHTML = `<div class="card plano"><h3>${esc(pla.pro.nome)}</h3><p class="mudo">${esc(pla.pro.resumo)}</p>
         <ul>${pla.pro.itens.map((x) => `<li>${ic('check', 'p')}<span>${x.texto ? `<b>${esc(x.titulo)}.</b> ${esc(x.texto)}` : esc(x.titulo)}</span></li>`).join('')}</ul>
