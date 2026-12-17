@@ -179,10 +179,8 @@ adaptados à identidade escura da oficial. Implementação na camada
   na LP). Aplicado em título/OG/descrição, hero, vídeo, jornada,
   por dentro, rodapé, recompensas, selos das etapas do Harness,
   oferta pós-geração, limite do gerador, nome e perguntas dos
-  planos (`data/planos.json` + resumo regenerado). Dúvida registrada:
-  "Certificado Oficial Comunidade Drive" é nome de certificado
-  aprovado e ficou como estava, aguardando o Pedro confirmar se
-  vira "Certificado Oficial Drive AI". Textos só do app em
+  planos (`data/planos.json` + resumo regenerado). O certificado virou "Certificado Oficial Drive AI" por
+  decisão do Pedro em 2026-12-17. Textos só do app em
   `planos.json` (linha, comparativo, bem-vindo) e `MARCA.nome`
   ficaram fora: o pacote é da LP oficial.
 
