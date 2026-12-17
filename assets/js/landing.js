@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170737';
-import { sb } from './supabase.js?v=202612170737';
-import * as D from './dados.js?v=202612170737';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612171320';
+import { sb } from './supabase.js?v=202612171320';
+import * as D from './dados.js?v=202612171320';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -394,19 +394,22 @@ function resultadoCarrossel(r) {
   const pal = r.paleta || {};
   const foto = (im) => (im?.b64 ? `data:${im.tipo || 'image/jpeg'};base64,${im.b64}` : null);
   const marcar = (s) => esc(s).replace(/\[preencha:[^\]]*\]/g, (m) => `<mark class="preencha">${m}</mark>`);
-  const slides = [{ titulo: r.capa?.titulo, texto: r.capa?.subtitulo, imagem: r.imagem },
-    ...(r.slides || []).map((s) => ({ titulo: s.titulo, texto: s.texto, imagem: s.imagem })),
-    { titulo: r.final?.titulo, texto: r.final?.texto, cta: r.final?.cta }];
+  const slides = [{ tipo: 'capa', titulo: r.capa?.titulo, texto: r.capa?.subtitulo, imagem: r.imagem },
+    ...(r.slides || []).map((s) => ({ tipo: 'miolo', titulo: s.titulo, texto: s.texto, imagem: s.imagem, antes: s.antes })),
+    { tipo: 'final', titulo: r.final?.titulo, texto: r.final?.texto, cta: r.final?.cta }];
+  const SETS_CAR = { marca: ['Roxo e limão', '#1b0039', '#3a0b78', '#ffffff', '#dfff3f', '#d9cdf0'], claro: ['Editorial claro', '#f6f3ee', '#ece6dc', '#17151a', '#e4572e', '#5d5a60'], escuro: ['Preto e branco', '#0f0f12', '#1d1d22', '#f6f6f6', '#ffffff', '#a6a6ae'], pastel: ['Pastel', '#fde9e4', '#f9d7cf', '#3a1d29', '#c2255c', '#76525e'] };
   const n = slides.length;
   const legenda = `${r.legenda || ''}\n\n${(r.hashtags || []).join(' ')}`.trim();
   return `<section class="card pad lp-resultado">
     ${cabResultado('Carrossel pronto', r.titulo, `${n} slides · ${esc(r.formato || '')}`)}
-    ${fone(`<div class="lp-car-faixa" tabindex="0" aria-label="Slides do carrossel">${slides.map((s, i) => {
+    <div class="car-sets" role="group" aria-label="Visual dos slides">${Object.entries(SETS_CAR).map(([k, v], i) => `<button class="btn pequeno car-set" type="button" data-car-set="${k}" aria-pressed="${i === 0}"><i style="background:${v[1]};box-shadow:inset -10px 0 0 ${v[4]}"></i>${v[0]}</button>`).join('')}</div>
+    ${fone(`<div class="lp-car-faixa" tabindex="0" aria-label="Slides do carrossel" style="--car-fundo:${esc(pal.fundo || '#1b0039')};--car-fundo2:${esc(pal.fundo2 || '#3a0b78')};--car-texto:${esc(pal.texto || '#ffffff')};--car-destaque:${esc(pal.destaque || '#dfff3f')};--car-suave:${esc(pal.suave || pal.texto || '#d9cdf0')}">${slides.map((s, i) => {
       const imgSrc = foto(s.imagem);
-      return `<div class="lp-car-slide" style="background:${esc(pal.fundo || '#1b0039')};color:${esc(pal.texto || '#ffffff')}">
+      return `<div class="lp-car-slide lp-car-${s.tipo}">
         ${imgSrc ? `<span class="lp-car-foto"><img src="${imgSrc}" alt=""></span>` : ''}
-        <b>${marcar(s.titulo || '')}</b><p style="color:${esc(pal.suave || pal.texto || '#ffffff')}">${marcar(s.texto || '')}</p>
-        ${s.cta ? `<span class="lp-car-cta" style="background:${esc(pal.destaque || '#dfff3f')}">${marcar(s.cta)}</span>` : ''}
+        ${s.tipo === 'miolo' ? `<span class="lp-car-num">${String(i).padStart(2, '0')}</span>` : ''}
+        <b>${marcar(s.titulo || '')}</b>${s.antes ? `<p class="lp-car-antes">${marcar(s.antes)}</p>` : ''}<p>${marcar(s.texto || '')}</p>
+        ${s.cta ? `<span class="lp-car-cta">${marcar(s.cta)}</span>` : s.tipo === 'capa' ? '<span class="lp-car-cta">Arraste →</span>' : ''}
         <small>${i + 1}/${n}</small></div>`;
     }).join('')}</div>`)}
     <p class="fraco">Arraste para o lado para ver os slides.</p>
@@ -488,7 +491,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612170737');
+          const MO = await import('./motion.js?v=202612171320');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
@@ -516,6 +519,8 @@ $('#lp-gerador').addEventListener('click', (e) => {
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     return;
   }
+  const setCar = e.target.closest('[data-car-set]');
+  if (setCar) { const SETS = { marca: ['#1b0039', '#3a0b78', '#ffffff', '#dfff3f', '#d9cdf0'], claro: ['#f6f3ee', '#ece6dc', '#17151a', '#e4572e', '#5d5a60'], escuro: ['#0f0f12', '#1d1d22', '#f6f6f6', '#ffffff', '#a6a6ae'], pastel: ['#fde9e4', '#f9d7cf', '#3a1d29', '#c2255c', '#76525e'] }; const v = SETS[setCar.dataset.carSet]; const faixa = document.querySelector('.lp-car-faixa'); if (v && faixa) { faixa.style.setProperty('--car-fundo', v[0]); faixa.style.setProperty('--car-fundo2', v[1]); faixa.style.setProperty('--car-texto', v[2]); faixa.style.setProperty('--car-destaque', v[3]); faixa.style.setProperty('--car-suave', v[4]); document.querySelectorAll('[data-car-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === setCar))); } return; }
   const leg = e.target.closest('[data-copiar-legenda]');
   if (leg) copiar(leg.dataset.copiarLegenda, leg);
 });
