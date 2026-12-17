@@ -8,7 +8,7 @@
 // ======================================================================================================
 // Motor (vai como texto para dentro do iframe: não pode usar nada de fora desta função)
 // ======================================================================================================
-import { ICONES } from './icones.js?v=202612171502';
+import { ICONES } from './icones.js?v=202612171612';
 
 export function motor() {
   'use strict';
@@ -617,7 +617,268 @@ const cenaSegura = (c) => typeof c === 'string' && c.trim() && !/<\/|<!--|<scrip
 
 // Logo e foto da pessoa (parte 3.5): só data URL de imagem, que a CSP do HTML aceita (img-src data:)
 const imagemSegura = (u) => (typeof u === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u) ? u : null);
+
+// ======================================================================================================
+// Piloto HTML "Produto hero" (fluxo aprovado, item 7): template determinístico em HTML/CSS/JS com
+// slots só de texto (título, frases e chamada que o briefing/IA já produzem) e as cores escolhidas
+// na grade. Não substitui o motor clássico: entra só quando r.template === 'produto-hero' e fala o
+// mesmo protocolo de gravação (ping/quadro/fim/conferir), então prévia, HTML baixado e vídeo saem
+// do mesmo desenho. Cada quadro é função pura do tempo t: desenhar(t) posiciona o palco, e o quadro
+// do vídeo é a foto desse palco (SVG foreignObject), sem relógio nem aleatoriedade.
+// ======================================================================================================
+function templateProdutoHero() {
+  'use strict';
+  const D = window.__M;
+  const P = D.paleta || {};
+  const cor = (v, padrao) => (/^#[0-9a-f]{6}$/i.test(String(v || '')) ? v : padrao);
+  const FUNDO = cor(P.fundo, '#1b0039'), FUNDO2 = cor(P.fundo2, '#3a0b78');
+  const TEXTO = cor(P.texto, '#ffffff'), DESTAQUE = cor(P.destaque, '#dfff3f');
+  const W = D.w, H = D.h, U = Math.min(W, H) / 100;
+  const textos = (D.textos || []).filter((t) => String(t || '').trim());
+  const N = Math.max(1, textos.length), SEG = D.duracao / N;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const faixa = (p, a, b) => clamp((p - a) / ((b - a) || 1e-6), 0, 1);
+  const saida = (x) => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+  const mola = (x) => { x = clamp(x, 0, 1); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const el = (tag, classe, pai, texto) => {
+    const n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (texto != null) n.textContent = texto;
+    if (pai) pai.appendChild(n);
+    return n;
+  };
+
+  const palco = document.getElementById('palco');
+  palco.style.width = `${W}px`; palco.style.height = `${H}px`;
+  palco.style.background = `linear-gradient(155deg, ${FUNDO} 0%, ${FUNDO2} 130%)`;
+  palco.style.color = TEXTO;
+  palco.style.setProperty('--destaque', DESTAQUE);
+  palco.style.setProperty('--fundo', FUNDO);
+  palco.style.setProperty('--fundo2', FUNDO2);
+  palco.style.setProperty('--texto', TEXTO);
+
+  const auroraA = el('div', 'aurora a', palco);
+  const auroraB = el('div', 'aurora b', palco);
+  el('div', 'pontos', palco);
+  const anel = el('div', 'anel', palco);
+
+  const topo = el('div', 'topo', palco);
+  const marca = el('div', 'marca', topo);
+  if (D.logo) { const im = el('img', 'logo', marca); im.src = D.logo; im.alt = ''; }
+  el('span', '', marca, String(D.titulo || '').slice(0, 42));
+  const contador = el('div', 'contador', topo, '');
+
+  const cartao = el('div', 'cartao', palco);
+  if (D.foto) { const im = el('img', 'foto', cartao); im.src = D.foto; im.alt = ''; }
+  else {
+    const forma = el('div', 'forma', cartao);
+    el('div', 'forma-brilho', forma);
+    if (D.iconeTexto || D.icone) { const im = el('img', 'forma-icone', forma); im.src = D.iconeTexto || D.icone; im.alt = ''; }
+  }
+  const selo = el('div', 'selo', cartao);
+  if (D.icone) { const im = el('img', '', selo); im.src = D.icone; im.alt = ''; }
+
+  const manchetes = el('div', 'manchetes', palco);
+  const frases = textos.map((texto, i) => {
+    const ultima = i === N - 1 && N > 1;
+    const caixa = el('div', `frase${ultima ? ' cta' : ''}`, manchetes);
+    const tam = U * (texto.length > 46 ? 6.8 : texto.length > 30 ? 8.2 : 9.8);
+    caixa.style.fontSize = `${ultima ? Math.min(tam, U * 8.6) : tam}px`;
+    const palavras = String(texto).split(/\s+/).filter(Boolean).map((palavra, k, todas) => {
+      const s = el('span', `palavra${k === todas.length - 1 && !ultima ? ' forte' : ''}`, caixa, palavra);
+      caixa.appendChild(document.createTextNode(' '));
+      return s;
+    });
+    return { caixa, palavras };
+  });
+
+  const progresso = el('div', 'progresso', palco);
+  const barras = textos.map(() => { const b = el('div', 'barra', progresso); return el('i', '', b); });
+  const botao = document.getElementById('play');
+
+  let segAtual = -1;
+  function desenhar(t) {
+    const seg = Math.min(N - 1, Math.floor(t / SEG));
+    const local = t - seg * SEG;
+    const p = clamp(local / SEG, 0, 1);
+    if (seg !== segAtual) {
+      segAtual = seg;
+      contador.textContent = `${String(seg + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
+    }
+    // Fundo vivo, mas determinístico: aurora deriva com o tempo, anel pulsa a cada frase
+    auroraA.style.transform = `translate(${Math.sin(t * 0.35) * U * 6}px, ${Math.cos(t * 0.28) * U * 5}px)`;
+    auroraB.style.transform = `translate(${Math.cos(t * 0.3) * U * -7}px, ${Math.sin(t * 0.24) * U * 6}px)`;
+    const pulsoAnel = faixa(local, 0, 1.1);
+    anel.style.opacity = String(0.55 * (1 - pulsoAnel));
+    anel.style.transform = `translate(-50%, -50%) scale(${0.72 + 0.55 * saida(pulsoAnel)})`;
+    // Cartão do produto: entra com mola, alterna o lado a cada frase e recua na chamada final
+    const entrada = mola(faixa(t, 0.05, 0.95));
+    const troca = saida(faixa(local, 0, 0.55));
+    const lado = seg % 2 ? 1 : -1;
+    const ladoAntes = seg === 0 ? lado : -lado;
+    const x = (ladoAntes + (lado - ladoAntes) * troca) * U * 2.4;
+    const ultimo = seg === N - 1 && N > 1;
+    const escala = (0.82 + 0.18 * entrada) * (1 + 0.035 * Math.sin(p * Math.PI)) * (ultimo ? 0.94 : 1);
+    const y = (1 - entrada) * U * 16 + Math.sin(t * 0.9) * U * 0.7;
+    cartao.style.opacity = String(clamp(entrada, 0, 1));
+    cartao.style.transform = `translateX(-50%) translate(${x}px, ${y}px) rotate(${lado * 1.6 * troca - 1.6 * (1 - entrada)}deg) scale(${escala})`;
+    selo.style.transform = `scale(${mola(faixa(local, 0.35, 0.95))}) rotate(${-8 + 8 * saida(faixa(local, 0.35, 0.95))}deg)`;
+    // Frases: a atual entra palavra a palavra com máscara; a anterior sai por cima
+    frases.forEach((f, i) => {
+      if (i === seg) {
+        f.caixa.style.opacity = '1';
+        f.caixa.style.transform = 'translateY(0)';
+        f.palavras.forEach((palavra, k) => {
+          const e = saida(faixa(local, 0.12 + k * 0.09, 0.62 + k * 0.09));
+          palavra.style.opacity = String(e);
+          palavra.style.transform = `translateY(${(1 - e) * 0.55}em) rotate(${(1 - e) * 3}deg)`;
+        });
+        if (i === N - 1 && N > 1) f.caixa.style.transform = `scale(${0.9 + 0.1 * mola(faixa(local, 0.1, 0.8))})`;
+      } else if (i === seg - 1 && local < 0.45) {
+        const e = saida(faixa(local, 0, 0.45));
+        f.caixa.style.opacity = String(1 - e);
+        f.caixa.style.transform = `translateY(${-e * U * 4}px)`;
+        f.palavras.forEach((palavra) => { palavra.style.opacity = '1'; palavra.style.transform = 'none'; });
+      } else {
+        f.caixa.style.opacity = '0';
+        f.caixa.style.transform = `translateY(${U * 4}px)`;
+      }
+    });
+    barras.forEach((barra, i) => { barra.style.width = `${i < seg ? 100 : i === seg ? p * 100 : 0}%`; });
+  }
+
+  // Prévia: palco em tamanho de vídeo, encolhido para caber na tela; clique pausa
+  function ajustar() {
+    const k = Math.min(innerWidth / W, innerHeight / H);
+    palco.style.transform = `translate(-50%, -50%) scale(${k})`;
+  }
+  ajustar(); addEventListener('resize', ajustar);
+  const parada = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tocando = !parada, base = performance.now(), tPausa = parada ? Math.min(D.duracao - 0.01, SEG * 0.8) : 0, gravando = false;
+  function laco(agora) {
+    if (tocando && !gravando && !document.hidden) desenhar(((agora - base) / 1000) % D.duracao);
+    requestAnimationFrame(laco);
+  }
+  function alternar() {
+    if (tocando) { tPausa = ((performance.now() - base) / 1000) % D.duracao; tocando = false; }
+    else { base = performance.now() - tPausa * 1000; tocando = true; }
+    botao.hidden = tocando;
+  }
+  palco.addEventListener('click', alternar); botao.addEventListener('click', alternar);
+  addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); alternar(); } });
+
+  // Quadro do vídeo: foto do palco no instante pedido (mesmo protocolo do motor clássico)
+  const estiloTexto = document.querySelector('style').textContent;
+  async function quadroCheio(i) {
+    desenhar(Math.min(D.duracao - 0.001, i / D.fps));
+    const clone = palco.cloneNode(true);
+    clone.style.transform = 'none';
+    clone.style.position = 'relative';
+    clone.style.left = '0'; clone.style.top = '0';
+    clone.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><style>${estiloTexto.replace(/]]>/g, '')}</style><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(clone)}</foreignObject></svg>`;
+    const img = new Image();
+    await new Promise((ok, falha) => { img.onload = ok; img.onerror = falha; img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`; });
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d', { alpha: false });
+    ctx.fillStyle = FUNDO; ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(img, 0, 0, W, H);
+    return createImageBitmap(cv);
+  }
+  let pronto = false;
+  const avisar = (msg, transf) => { if (window.parent !== window) window.parent.postMessage(Object.assign({ drive: 'motion' }, msg), '*', transf || []); };
+  addEventListener('message', async (e) => {
+    const d = e.data;
+    if (e.source !== window.parent || !d || d.drive !== 'motion') return;
+    if (d.cmd === 'ping' && pronto) avisar({ cmd: 'pronto', quebradas: [] });
+    if (d.cmd === 'quadro') {
+      gravando = true;
+      try { const bmp = await quadroCheio(d.i); avisar({ cmd: 'quadro', i: d.i, bmp }, [bmp]); }
+      catch (erro) { avisar({ cmd: 'erro', i: d.i, erro: String(erro && erro.message || erro) }); }
+    }
+    if (d.cmd === 'fim') { gravando = false; base = performance.now(); }
+    if (d.cmd === 'conferir') {
+      const res = [];
+      for (let i = 0; i < N; i++) {
+        desenhar(Math.min(D.duracao - 0.001, (i + 0.85) * SEG));
+        const r = frases[i].caixa.getBoundingClientRect();
+        const k = W / palco.getBoundingClientRect().width;
+        const caixa = { T: textos[i], tam: Math.round(parseFloat(frases[i].caixa.style.fontSize)), dentro: true, noQuadro: r.left >= -1 && r.top >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 };
+        caixa.dentro = caixa.noQuadro && r.width * k <= W;
+        res.push({ cena: i, p: 0.85, caixas: [caixa] });
+      }
+      avisar({ cmd: 'conferir', res, fora: [], quebradas: [], area: { x: 0, y: 0, w: W, h: H } });
+    }
+  });
+  const fonte = document.fonts && document.fonts.load ? document.fonts.load('800 60px "DriveM"').catch(() => null) : Promise.resolve();
+  const imagens = Promise.all([...palco.querySelectorAll('img')].map((im) => (im.decode ? im.decode().catch(() => null) : null)));
+  Promise.race([Promise.all([fonte, imagens]), new Promise((r) => setTimeout(r, 2500))]).then(() => {
+    pronto = true;
+    botao.hidden = tocando;
+    desenhar(tocando ? 0 : tPausa);
+    requestAnimationFrame(laco);
+    avisar({ cmd: 'pronto', quebradas: [] });
+  });
+}
+
+function montarHTMLProdutoHero(r, fonte = '', midia = {}) {
+  const cenaIcone = (r.cenas || []).find((c) => c.icone && ICONES[c.icone]);
+  const fotoCena = (r.cenas || []).find((c) => c.imagem?.b64);
+  const dados = {
+    formato: r.formato, w: r.w, h: r.h, fps: r.fps || 30, duracao: r.duracao,
+    paleta: r.paleta, textos: r.textos, titulo: r.titulo || '',
+    logo: imagemSegura(midia.logo),
+    foto: imagemSegura(midia.imagens?.[0]) || (fotoCena ? imagemSegura(`data:${fotoCena.imagem.tipo || 'image/jpeg'};base64,${fotoCena.imagem.b64}`) : null),
+    icone: cenaIcone ? `data:image/svg+xml;base64,${btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="${/^#[0-9a-f]{6}$/i.test(r.paleta?.fundo || '') ? r.paleta.fundo : '#000000'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONES[cenaIcone.icone]}</svg>`)}` : null,
+    iconeTexto: cenaIcone ? `data:image/svg+xml;base64,${btoa(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="${/^#[0-9a-f]{6}$/i.test(r.paleta?.texto || '') ? r.paleta.texto : '#ffffff'}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${ICONES[cenaIcone.icone]}</svg>`)}` : null,
+  };
+  const json = JSON.stringify(dados).replace(/</g, '\\u003c');
+  const u = Math.min(r.w, r.h) / 100;
+  return `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escH(r.titulo || 'Animação')}</title>
+<style>
+${fonte ? `@font-face{font-family:"DriveM";src:url(data:font/woff2;base64,${fonte}) format("woff2");font-weight:200 800;font-display:block}` : ''}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b0b10;overflow:hidden;font-family:"DriveM","Arial Black","Segoe UI",system-ui,sans-serif}
+#palco{position:absolute;left:50%;top:50%;overflow:hidden;cursor:pointer;transform-origin:center;font-family:"DriveM","Arial Black","Segoe UI",system-ui,sans-serif}
+.aurora{position:absolute;border-radius:50%;pointer-events:none}
+.aurora.a{width:${u * 95}px;height:${u * 95}px;left:${-u * 30}px;top:${-u * 34}px;background:radial-gradient(circle,var(--destaque) 0%,transparent 62%);opacity:.34}
+.aurora.b{width:${u * 85}px;height:${u * 85}px;right:${-u * 28}px;bottom:${-u * 30}px;background:radial-gradient(circle,var(--texto) 0%,transparent 62%);opacity:.16}
+.pontos{position:absolute;inset:0;background-image:radial-gradient(var(--texto) ${Math.max(2, u * 0.32)}px,transparent ${Math.max(2.6, u * 0.42)}px);background-size:${u * 5.2}px ${u * 5.2}px;opacity:.13;pointer-events:none}
+.anel{position:absolute;left:50%;top:42%;width:${u * 72}px;height:${u * 72}px;border:${Math.max(3, u * 0.55)}px solid var(--destaque);border-radius:50%;pointer-events:none}
+.topo{position:absolute;left:${u * 8}px;right:${u * 8}px;top:${u * 6.5}px;display:flex;align-items:center;justify-content:space-between;gap:${u * 3}px;z-index:3}
+.marca{display:flex;align-items:center;gap:${u * 2}px;font-size:${u * 3.9}px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.marca .logo{height:${u * 6}px;width:auto;max-width:${u * 22}px;object-fit:contain}
+.contador{font-size:${u * 3}px;font-weight:700;letter-spacing:.18em;opacity:.75;white-space:nowrap}
+.cartao{position:absolute;left:50%;top:14%;width:min(${r.w * 0.8}px,${u * 84}px);height:min(${r.h * 0.5}px,${u * 84}px);border-radius:${u * 6}px;background:linear-gradient(150deg,var(--texto) 0%,var(--destaque) 160%);box-shadow:0 ${u * 5}px ${u * 12}px rgba(0,0,0,.42);z-index:2}
+.cartao .foto{width:100%;height:100%;object-fit:cover;border-radius:${u * 6}px;display:block}
+.forma{position:absolute;inset:0;border-radius:${u * 6}px;overflow:hidden;background:radial-gradient(circle at 78% 16%,color-mix(in srgb,var(--destaque) 52%,transparent) 0%,transparent 48%),linear-gradient(150deg,var(--fundo2),var(--fundo) 135%)}
+.forma-brilho{position:absolute;width:64%;height:64%;left:18%;top:16%;border-radius:50%;background:radial-gradient(circle,var(--texto) 0%,transparent 64%);opacity:.28}
+.forma-icone{position:absolute;left:50%;top:50%;width:52%;height:52%;transform:translate(-50%,-50%);opacity:.92}
+.selo{position:absolute;right:${-u * 3.5}px;bottom:${-u * 3.5}px;width:${u * 15}px;height:${u * 15}px;border-radius:50%;background:var(--destaque);box-shadow:0 ${u * 2}px ${u * 5}px rgba(0,0,0,.35);display:grid;place-items:center;z-index:3}
+.selo img{width:58%;height:58%}
+.manchetes{position:absolute;left:${u * 8}px;right:${u * 8}px;bottom:${u * 13}px;height:${u * 34}px;z-index:3}
+.frase{position:absolute;left:0;right:0;bottom:0;font-weight:800;line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+.frase .palavra{display:inline-block}
+.frase .palavra.forte{color:var(--destaque)}
+.frase.cta{display:inline-block;right:auto;width:max-content;max-width:100%;background:var(--destaque);color:var(--fundo);border-radius:999px;padding:${u * 3.2}px ${u * 6}px;box-shadow:0 ${u * 3}px ${u * 8}px rgba(0,0,0,.35)}
+.progresso{position:absolute;left:${u * 8}px;right:${u * 8}px;bottom:${u * 7}px;display:flex;gap:${u * 1.6}px;z-index:3}
+.progresso .barra{flex:1;height:${Math.max(5, u * 0.9)}px;border-radius:999px;background:color-mix(in srgb,var(--texto) 28%,transparent);overflow:hidden}
+.progresso .barra i{display:block;height:100%;width:0;background:var(--destaque);border-radius:999px}
+#play{position:fixed;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:34px;cursor:pointer;z-index:5}
+#play[hidden]{display:none}
+</style></head>
+<body><main id="palco" aria-label="${escH(r.titulo || 'Animação')}"></main><button id="play" type="button" aria-label="Tocar" hidden>&#9654;</button>
+<script>window.__M=${json};</script>
+<script>(${templateProdutoHero.toString()})();</script>
+</body></html>`;
+}
+
 export function montarHTML(r, fonte = '', midia = {}) {
+  if (r.template === 'produto-hero') return montarHTMLProdutoHero(r, fonte, midia);
   const temMapaFotos = r.cenas.some((c) => Number.isInteger(c.foto_usuario));
   const dados = {
     formato: r.formato, w: r.w, h: r.h, fps: r.fps || 30, duracao: r.duracao, paleta: r.paleta, textos: r.textos,

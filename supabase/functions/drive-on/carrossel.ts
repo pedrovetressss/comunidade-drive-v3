@@ -21,6 +21,79 @@ export const ehEstiloVisualCarrossel = (v: unknown): v is EstiloVisualCarrossel 
   typeof v === 'string' && (ESTILOS_VISUAIS_CARROSSEL as readonly string[]).includes(v);
 const FORMATOS_CAR = ['Lista', 'Erro x certo', 'Passo a passo', 'Mito x verdade', 'Antes e depois'];
 
+// Versão boa (e os 2027, que leem os mesmos slides): texto interno curto
+// com e sem foto — o teto é único porque slide sem foto pode ganhar foto
+// do banco no preenchimento e slide com foto pode ficar sem. Corte em
+// fronteira de palavra, sem reticências e sem palavra partida.
+export function textoCurto(s: string, max: number) {
+  const t = String(s || '').replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const corte = t.slice(0, max + 1);
+  const espaco = corte.lastIndexOf(' ');
+  return (espaco > 0 ? corte.slice(0, espaco) : t.slice(0, max)).replace(/[\s,;:—–-]+$/, '');
+}
+// Ícone de cada slide sem repetir no carrossel: vale o que a IA escolheu
+// se for do ICONES_CAR e ainda não tiver aparecido; repetido ou fora da
+// lista troca por outro do ICONES_CAR ainda livre, andando a lista a
+// partir do título para a troca variar entre gerações. 'check'/'x' são os
+// selos de certo/erro do desenho e 'sparkles' é o genérico: só entram se
+// a IA os escolheu sem repetir, nunca como troca.
+const ICONES_TROCA = ICONES_CAR.filter((i) => !['check', 'x', 'sparkles'].includes(i));
+// Troca com sentido: o título do slide aponta candidatos do ICONES_CAR
+// antes de qualquer sorteio, para o ícone trocado continuar contando a
+// ideia do slide.
+const ICONES_POR_SENTIDO: [RegExp, string[]][] = [
+  [/garantia|segur|proteg|confianca/, ['shield', 'lock', 'badge-dollar-sign']],
+  [/whats|mensagem|chame|contato|convers|direct/, ['message-circle', 'send', 'mail']],
+  [/preco|parcela|pagamento|total|valor|custo|invest/, ['wallet', 'credit-card', 'badge-dollar-sign']],
+  [/depoimento|cliente|avalia|quem ja|indicac/, ['star', 'heart', 'users']],
+  [/inclu|mostre|lista|passo|etapa|como funciona/, ['list-checks', 'layers', 'package']],
+  [/tempo|prazo|rapid|agenda|horario|hoje/, ['clock', 'timer', 'calendar']],
+  [/erro|evite|cuidado|atencao|risco/, ['triangle-alert', 'eye', 'search']],
+  [/resultado|cresca|venda|meta|lucro/, ['trending-up', 'target', 'trophy']],
+  [/foto|imagem|visual|antes e depois/, ['camera', 'image', 'palette']],
+  [/casa|endereco|local|bairro|cidade/, ['map-pin', 'house', 'compass']],
+  [/saude|clinica|paciente|tratamento/, ['stethoscope', 'heart', 'shield']],
+  [/comida|cardapio|restaurante|sabor/, ['utensils', 'coffee', 'star']],
+  [/carro|entrega|frete|chega/, ['car', 'package', 'send']],
+  [/curso|aprenda|aula|estud/, ['graduation-cap', 'book-open', 'lightbulb']],
+  [/ideia|novidade|lancamento|novo/, ['lightbulb', 'rocket', 'zap']],
+];
+export function iconeSemRepetir(pedido: unknown, usados: Set<string>, indice: number, titulo = '') {
+  const quero = String(pedido || '');
+  if (ICONES_CAR.includes(quero) && !usados.has(quero)) { usados.add(quero); return quero; }
+  const sentido = norm(titulo);
+  for (const [padrao, candidatos] of ICONES_POR_SENTIDO) {
+    if (!padrao.test(sentido)) continue;
+    const livre = candidatos.find((c) => ICONES_CAR.includes(c) && !usados.has(c));
+    if (livre) { usados.add(livre); return livre; }
+  }
+  let semente = indice * 7;
+  for (const c of norm(titulo)) semente += c.charCodeAt(0);
+  for (let k = 0; k < ICONES_TROCA.length; k++) {
+    const candidato = ICONES_TROCA[(semente + k) % ICONES_TROCA.length];
+    if (!usados.has(candidato)) { usados.add(candidato); return candidato; }
+  }
+  usados.add('sparkles');
+  return 'sparkles';
+}
+// Selo e layout alternando por slide, para o desenho não repetir a mesma
+// cara no miolo inteiro: layout gira em 3, elemento de fundo em 5 e o
+// selo troca de lado e de forma a cada slide. São campos a mais no slide
+// (contrato preservado): quem desenha pode usar ou ignorar, e os estilos
+// Panorâmico/Editorial/Bento seguem lendo título/texto/ícone/foto como
+// antes.
+export const LAYOUTS_CARROSSEL = ['classico', 'espelhado', 'centrado'] as const;
+export const ELEMENTOS_CARROSSEL = ['aneis', 'pontos', 'arco', 'grade', 'onda'] as const;
+export function variacaoVisualSlide(indice: number) {
+  const i = Math.max(0, Math.floor(indice) || 0);
+  return {
+    layout: LAYOUTS_CARROSSEL[i % LAYOUTS_CARROSSEL.length],
+    elemento: ELEMENTOS_CARROSSEL[i % ELEMENTOS_CARROSSEL.length],
+    selo: { posicao: i % 2 ? 'esquerda' : 'direita', forma: i % 2 ? 'circulo' : 'quadrado' },
+  };
+}
+
 // Fotos da capa e dos slides vêm do banco de imagens.
 export async function fotosCarrossel(
   capaBusca: string | null,
@@ -93,7 +166,7 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
     : { negocio: 'Negócio e cidade', publico: 'Público e dor', tema: 'Tema', oferta: 'Oferta e preço', prova: 'Prova', cta: 'Chamada final', tom: 'Tom', briefing_extra: 'Briefing adicional sobre o que a pessoa quer', objetivo: 'Objetivo', formato: 'Formato', slides: 'Slides no miolo', paleta: 'Mapa de cores' };
   const corpo = {
     systemInstruction: { parts: [{ text: sistema }] },
-    contents: [{ role: 'user', parts: partesComFotos(`${briefingTexto({ ...dados, fotos: fotosUsuario.length ? fotosUsuario.map((f) => f.id).join(', ') : 'nenhuma' }, { ...rotulos, fotos: 'Fotos anexadas e seus índices' })}\nEm arte e em cada slide, foto_usuario deve ser o índice da imagem anexada que combina com aquele quadro, ou -1. Não repita uma foto. Escreva o carrossel.`, fotosUsuario) }],
+    contents: [{ role: 'user', parts: partesComFotos(`${briefingTexto({ ...dados, fotos: fotosUsuario.length ? fotosUsuario.map((f) => f.id).join(', ') : 'nenhuma' }, { ...rotulos, fotos: 'Fotos anexadas e seus índices' })}\nEm arte e em cada slide, foto_usuario deve ser o índice da imagem anexada que combina com aquele quadro, ou -1. Não repita uma foto. Texto interno curto, com e sem foto: título de slide até 6 palavras, texto até 22 palavras e antes até 12 palavras. Ícone diferente em cada slide, sem repetir ícone no carrossel. Escreva o carrossel.`, fotosUsuario) }],
     generationConfig: {
       temperature: 0.5, maxOutputTokens: 12000, thinkingConfig: { thinkingLevel: 'low' }, responseMimeType: 'application/json',
       responseJsonSchema: {
@@ -115,20 +188,35 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
     const fotosUsadas = indicesFoto.filter((i) => Number(i) >= 0);
     if (new Set(fotosUsadas).size !== fotosUsadas.length) throw new Error('foto repetida em mais de um slide');
     const fix = (s: unknown, max: number) => semInvencao(limpo(s, max), numeros);
+    // Texto interno menor que o teto antigo (título 80, texto 260, antes
+    // 140): quem desenha não precisa encolher a fonte para caber, com ou
+    // sem foto no slide.
+    const fixCurto = (s: unknown, max: number) => textoCurto(fix(s, 600), max);
     const slides = (d.slides || []).filter((s: Record<string, unknown>) => String(s?.titulo || '').trim() && String(s?.texto || '').trim()).slice(0, n);
     if (slides.length !== n) throw new Error(`${slides.length} de ${n} slides`);
     if (!d.capa?.titulo?.trim() || !d.final?.titulo?.trim()) throw new Error('sem capa ou final');
     const vistos = new Set<string>();
     for (const s of slides) { const k = norm(s.titulo); if (vistos.has(k)) throw new Error('slide repetido'); vistos.add(k); }
+    const iconesUsados = new Set<string>();
+    const slidesProntos = slides.map((s: Record<string, unknown>, i: number) => {
+      const titulo = fixCurto(String(s.titulo || '').replace(/^\s*\d+\s*[.)\-–:]\s*/, ''), 56), dest = limpo(s.destaque, 32);
+      return { titulo, texto: fixCurto(s.texto, 175), icone: iconeSemRepetir(s.icone, iconesUsados, i, titulo),
+        destaque: dest && norm(titulo).includes(norm(dest)) ? dest : '', antes: fixCurto(s.antes, 100), foto: limpo(s.foto, 300), busca: limpo(s.busca, 60), foto_usuario: Number(s.foto_usuario),
+        ...variacaoVisualSlide(i) };
+    });
+    // O selo do slide final também não repete ícone do miolo: o candidato
+    // segue a chamada (contato, salvar, seguir) e cai para outro livre do
+    // ICONES_CAR se já tiver aparecido.
+    const ctaFinal = fixCurto(d.final.cta, 32);
+    const candidatosFinal = /whats|chame|mensagem|contato/i.test(ctaFinal) ? ['message-circle', 'send', 'mail']
+      : /salv/i.test(ctaFinal) ? ['star', 'flag', 'list-checks']
+      : /segui|acompanhe/i.test(ctaFinal) ? ['users', 'bell', 'heart'] : ['rocket', 'target', 'flag'];
+    const iconeFinal = iconeSemRepetir(candidatosFinal.find((c) => !iconesUsados.has(c)), iconesUsados, slidesProntos.length, ctaFinal);
     return {
       pauta: limpo(d.pauta, 200), titulo: limpo(d.titulo, 60) || limpo(d.capa.titulo, 60),
-      capa: { titulo: fix(d.capa.titulo, 90), subtitulo: fix(d.capa.subtitulo, 120) },
-      slides: slides.map((s: Record<string, unknown>) => {
-        const titulo = fix(String(s.titulo || '').replace(/^\s*\d+\s*[.)\-–:]\s*/, ''), 80), dest = limpo(s.destaque, 40);
-        return { titulo, texto: fix(s.texto, 260), icone: ICONES_CAR.includes(String(s.icone)) ? String(s.icone) : 'sparkles',
-          destaque: dest && norm(titulo).includes(norm(dest)) ? dest : '', antes: fix(s.antes, 140), foto: limpo(s.foto, 300), busca: limpo(s.busca, 60), foto_usuario: Number(s.foto_usuario) };
-      }),
-      final: { titulo: fix(d.final.titulo, 80), texto: fix(d.final.texto, 200), cta: fix(d.final.cta, 40) },
+      capa: { titulo: fixCurto(d.capa.titulo, 72), subtitulo: fixCurto(d.capa.subtitulo, 96) },
+      slides: slidesProntos,
+      final: { titulo: fixCurto(d.final.titulo, 56), texto: fixCurto(d.final.texto, 140), cta: ctaFinal, icone: iconeFinal },
       legenda: semInvencao(String(d.legenda || '').replace(/[<>{}]/g, '').trim().slice(0, 900), numeros),
       hashtags: (d.hashtags || []).map((h: string) => `#${norm(String(h)).replace(/\s+/g, '')}`).filter((h: string) => h.length > 2).slice(0, 8),
       arte: { prompt: limpo(d.arte?.prompt, 400), busca: limpo(d.arte?.busca, 60) || b.negocio.split(/[,.-]/)[0], foto_usuario: Number(d.arte.foto_usuario) },
@@ -272,10 +360,17 @@ export async function carrosselManha(uid: string, id: number, prazoFinal?: numbe
   }
 }
 
-function paletaCarrossel(p: PaletaUsuario | null) {
+// A paleta devolvida leva todas as cores escolhidas, inclusive a
+// principal: os estilos 2027 (Panorâmico/Editorial/Bento) desenham selo,
+// rota e painéis com ela, e antes ela caía fora da resposta. Principal
+// ausente cai no destaque já seguro, para o campo nunca vir vazio quando
+// há paleta. Os ajustes de legibilidade de paletaSegura seguem valendo
+// para fundo/texto/destaque; a principal escolhida vai como veio.
+export function paletaCarrossel(p: PaletaUsuario | null) {
   if (!p) return null;
   const segura = paletaSegura(p);
   const suave = /^#[0-9a-f]{6}$/i.test(String(p.suave || '')) ? String(p.suave).toLowerCase() : segura.texto;
   const contrasteSuave = Math.min(contraste(suave, segura.fundo), contraste(suave, segura.fundo2));
-  return { ...segura, suave: contrasteSuave >= 4.5 ? suave : segura.texto, preset: p.preset };
+  const principal = /^#[0-9a-f]{6}$/i.test(String(p.principal || '')) ? String(p.principal).toLowerCase() : segura.destaque;
+  return { ...segura, suave: contrasteSuave >= 4.5 ? suave : segura.texto, principal, preset: p.preset };
 }

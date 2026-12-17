@@ -140,6 +140,28 @@
 /* Clonar Site: o botão fica no topo do card, à direita, para não ficar escondido abaixo da dobra */
 .clone-topo { display: flex; justify-content: flex-end; }
 .ia-paleta { display: grid; gap: 10px; }
+/* Grade de cores do estilo (piloto cardápio/bento/motion): padrão em
+   amostras, tons clicáveis e mini-prévia que repinta com a escolha */
+.ia-grade { display: grid; gap: 10px; }
+.ia-grade-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ia-grade-voltar { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--borda-forte); background: transparent; color: var(--texto-2); font: inherit; font-size: .8125rem; cursor: pointer; min-height: 36px; }
+.ia-grade-voltar:hover:not(:disabled) { color: var(--texto); border-color: var(--destaque); }
+.ia-grade-voltar:disabled { opacity: .45; cursor: default; }
+.ia-grade-previa { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--borda); transition: background .25s ease, color .25s ease; }
+.ia-grade-previa-titulo { font: 800 1.75rem/1 var(--drive-font-display, sans-serif); }
+.ia-grade-previa-linha { flex: 1; height: 8px; border-radius: 999px; opacity: .55; }
+.ia-grade-previa-pilula { width: 64px; height: 26px; border-radius: 999px; flex: none; }
+.ia-grade-padrao { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.ia-grade-amostra { display: inline-flex; align-items: center; gap: 7px; color: var(--texto-2); font-size: .8125rem; line-height: 1.15; }
+.ia-grade-amostra i { width: 22px; height: 22px; border-radius: 7px; border: 1px solid var(--borda-forte); flex: none; }
+.ia-grade-amostra small { display: block; color: var(--texto-3, var(--texto-2)); font-size: .6875rem; text-transform: uppercase; }
+.ia-grade-tons { display: flex; flex-wrap: wrap; gap: 8px; }
+.ia-grade-tom { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; border-radius: 999px; border: 1px solid var(--borda-forte); background: transparent; color: var(--texto-2); font: inherit; font-size: .8125rem; cursor: pointer; min-height: 44px; }
+.ia-grade-tom:hover { color: var(--texto); border-color: var(--destaque); }
+.ia-grade-tom:focus-visible, .ia-grade-voltar:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.ia-grade-tom.ativo { color: var(--texto); border-color: var(--destaque); background: var(--ativo-fundo, transparent); font-weight: 600; }
+.ia-grade-faixa { display: inline-flex; border-radius: 999px; overflow: hidden; border: 1px solid var(--borda); flex: none; }
+.ia-grade-faixa i { width: 14px; height: 22px; }
 .ia-paleta-mapa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .ia-paleta-mapa[hidden] { display: none; }
 .ia-paleta-mapa label { display: grid; gap: 4px; min-width: 0; color: var(--texto-2); font-size: .8125rem; }
