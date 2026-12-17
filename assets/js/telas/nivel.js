@@ -1,15 +1,15 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA, logoImg } from '../marca.js?v=202612170508';
-import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612170508';
-import * as C from '../conta.js?v=202612170508';
-import * as D from '../dados.js?v=202612170508';
-import * as F from './forbia.js?v=202612170508';
-import { cssDaTela } from '../ui.js?v=202612170508';
+import { MARCA, logoImg } from '../marca.js?v=202612170523';
+import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612170523';
+import * as C from '../conta.js?v=202612170523';
+import * as D from '../dados.js?v=202612170523';
+import * as F from './forbia.js?v=202612170523';
+import { cssDaTela } from '../ui.js?v=202612170523';
 await cssDaTela(import.meta.url);
 
 export async function linhaNivel() {
   const niv = await D.niveis();
-  const n = C.nivel();
+  const n = Math.min(C.nivel(), 4); // Jornada em 4 níveis (Pedro, 17/12); servidor/progresso intactos
   const atual = niv.niveis[n - 1];
   const prox = niv.niveis[n];
   // O nível sobe por missões concluídas (todas as jornadas), a mesma conta do servidor
@@ -40,7 +40,7 @@ export function nivelVisualHTML(L, { tamanho = 'm', href = '', titulo = false } 
   const nome = titulo ? `<h1 class="nivel-nome">${esc(L.atual.nome)}</h1>` : `<span class="nivel-nome">${esc(L.atual.nome)}</span>`;
   const corpo = `${seloNivelHTML(L.atual)}
     <span class="nivel-corpo">
-      <span class="nivel-rot">Progresso ${L.n} de 5${C.E.verComo ? ' · simulação do admin' : ''}</span>
+      <span class="nivel-rot">Progresso ${L.n} de 4${C.E.verComo ? ' · simulação do admin' : ''}</span>
       ${nome}
       <span class="barra nivel-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${L.prox ? L.alvoN : 1}" aria-valuenow="${L.prox ? L.feitos : 1}" aria-label="${esc(L.txt)}"><i style="width:${pct}%"></i></span>
       <span class="nivel-pe"><b class="nv-num">${L.total}</b> ${L.total === 1 ? 'etapa concluída' : 'etapas concluídas'}<span class="nivel-ponto" aria-hidden="true">·</span>${faltamTxt(L)}</span>
@@ -53,20 +53,20 @@ export function nivelVisualHTML(L, { tamanho = 'm', href = '', titulo = false } 
 export function nivelChipHTML(L) {
   return `<a class="nivel-chip" href="#/nivel" title="Seu progresso" aria-label="Progresso ${L.n}, ${esc(L.atual.nome)}. ${esc(L.txt)} Ver seu progresso">
     ${seloNivelHTML(L.atual, 'nv-chip-selo')}
-    <span class="nivel-chip-txt"><b>${esc(L.atual.nome)}</b><small>Progresso ${L.n} de 5${L.prox && L.faltam ? ` · faltam ${L.faltam}` : ''}</small></span></a>`;
+    <span class="nivel-chip-txt"><b>${esc(L.atual.nome)}</b><small>Progresso ${L.n} de 4${L.prox && L.faltam ? ` · faltam ${L.faltam}` : ''}</small></span></a>`;
 }
-// Escada compacta dos 5 títulos (Como funciona): número, nome e limiar, sem frase corrida
+// Escada compacta dos 4 títulos (Como funciona): número, nome e limiar, sem frase corrida
 export function escadaMiniHTML(L) {
-  return `<ol class="escada-mini" aria-label="Seu título no perfil sobe com 4, 7, 12 e 20 etapas concluídas">${L.niv.niveis.map((x) => `<li class="${x.n === L.atual.n ? 'atual' : ''} ${x.n < L.atual.n ? 'feito' : ''}">
+  return `<ol class="escada-mini" aria-label="Seu título no perfil sobe com 4, 7 e 12 etapas concluídas">${L.niv.niveis.slice(0, 4).map((x) => `<li class="${x.n === L.atual.n ? 'atual' : ''} ${x.n < L.atual.n ? 'feito' : ''}">
       <span class="escada-mini-n">${x.n}</span><b>${esc(x.nome)}</b>
       <small>${x.missoes_acumuladas ? `${x.missoes_acumuladas} etapas` : 'ao entrar'}</small></li>`).join('')}</ol>`;
 }
 
-// Os 5 títulos (parte 3.3): o nível é só título, pelo número de missões concluídas
+// Os 4 títulos (parte 3.3): o nível é só título, pelo número de missões concluídas
 function escada(L) {
   const { niv, atual } = L;
   return `<section class="secao">
-    <h2>Os 5 títulos</h2><div class="escada">${niv.niveis.map((x) => `<div class="card degrau ${x.n === atual.n ? 'atual' : ''} ${x.n > atual.n + 1 ? 'longe' : ''}">
+    <h2>Os 4 títulos</h2><div class="escada">${niv.niveis.slice(0, 4).map((x) => `<div class="card degrau ${x.n === atual.n ? 'atual' : ''} ${x.n > atual.n + 1 ? 'longe' : ''}">
         <div class="midia nv-arte-${x.n}">${img(x.capa, v640(x.capa), '')}<b class="degrau-n" aria-hidden="true">${x.n}</b></div>${x.n === atual.n ? '<span class="etiqueta-voce">Você está aqui</span>' : ''}<b>${esc(x.nome)}</b>
         <small class="fraco">${x.missoes_acumuladas ? `${x.missoes_acumuladas} etapas` : 'Ao entrar'}</small></div>`).join('')}</div></section>`;
 }
@@ -147,7 +147,7 @@ export async function certificado() {
   const [niv, { jornadas: js }] = await Promise.all([D.niveis(), D.jornadas()]);
   const cfg = niv.certificado;
   if (!C.pro()) return portaPro(cfg.titulo, cfg.texto);
-  const n = C.admin() ? C.nivel() : C.nivelReal();
+  const n = Math.min(C.admin() ? C.nivel() : C.nivelReal(), 4);
   const at = niv.niveis[n - 1];
   const feitas = C.missoesFeitas();
   const libera = niv.niveis[cfg.a_partir_do_nivel - 1];
@@ -162,7 +162,7 @@ export async function certificado() {
     classe: 'largo-cert',
     montar: montarCert,
     html: `${abasCert('drive')}${avisoNome()}
-      ${folha({ titulo: 'Progresso na comunidade', nome: nomeDoMembro() || 'Seu nome', texto, seloTxt: 'Certificado de progresso · Drive AI', info: ['Progresso', `${at.n} de 5 · ${at.nome}`], previa, admin: C.admin() })}
+      ${folha({ titulo: 'Progresso na comunidade', nome: nomeDoMembro() || 'Seu nome', texto, seloTxt: 'Certificado de progresso · Drive AI', info: ['Progresso', `${at.n} de 4 · ${at.nome}`], previa, admin: C.admin() })}
       ${anexo('O que comprova este certificado', grupos)}`,
   };
 }
