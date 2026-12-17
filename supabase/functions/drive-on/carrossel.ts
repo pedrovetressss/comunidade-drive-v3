@@ -117,7 +117,12 @@ export function limparPainelEducacional(p: unknown, numeros: Set<string>, fix: (
     .filter((c) => c.titulo && c.texto);
   if (variante === 'barras') {
     const comNumero = linhas.filter((l) => l.nome && l.valor > 0 && numeros.has(String(Math.round(l.valor))));
-    if (comNumero.length < 2) return null;
+    if (comNumero.length < 2) {
+      const convertidos = linhas.filter((l) => l.nome && l.texto).slice(0, 2)
+        .map((l, k) => ({ titulo: l.nome, texto: l.texto, destaque: k === 1 }));
+      if (convertidos.length < 2) return null;
+      return { variante: 'cards', rotulo: fix(painel.rotulo, 48), intro: '', conclusao: fix(painel.conclusao, 130), linhas: [], cards: convertidos };
+    }
     return { variante, rotulo: fix(painel.rotulo, 48), intro: '', conclusao: fix(painel.conclusao, 130), linhas: comNumero, cards: [] };
   }
   if (variante === 'cards' && cards.length < 2) return null;
@@ -195,7 +200,7 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
 - Capa vira grade dos itens: título da capa é a pergunta/tema que reúne os itens; subtítulo curto com o recorte (ex.: "do X ao Y").
 - Cada slide é UM item ensinado: titulo = nome curto do item (1–3 palavras); destaque = complemento curto do nome (versão, nível) ou vazio; tag = pílula curta de quando usar (até 5 palavras); texto = descrição de quando usar, 12–24 palavras, com a parte-chave repetida em destaque quando couber.
 - pedido_rotulo: "Teu pedido" ou "Uma dúvida comum"; pedido: o pedido/dúvida real que a pessoa faria sobre aquele item, entre aspas, até 28 palavras, usando só o briefing.
-- painel: exemplo concreto do item. variante "barras" só com números que estão no briefing (valor exato); sem número no briefing use "roteiro" (tempo + texto), "cards" (2 cards comparando, um com destaque:true) ou "matriz" (nome + 2 celulas). rotulo curto do painel, conclusao de 1 frase quando ajudar. Varie a variante entre slides.
+- painel: exemplo concreto do item, obrigatório em todo slide. Prefira "cards" (2 cards comparando, um com destaque:true), "roteiro" (tempo + texto) ou "matriz" (nome + 2 celulas). "barras" só quando o briefing traz os valores exatos da comparação; nunca estime número para barra. rotulo curto do painel, conclusao de 1 frase quando ajudar. Varie a variante entre slides.
 - busca/foto de cada slide: personagem, objeto ou produto único sobre fundo branco ou claro sólido, para recorte transparente (ex.: "personagem 3D laranja fundo branco"). Nunca cena com fundo complexo.
 - Final vira resumo: titulo = pergunta de escolha; texto = convite curto; cta = "Salva esse post" ou ação do briefing.` : sistemaBase;
   const str = { type: 'string' };
@@ -303,7 +308,9 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
   const fotosPedidas = (v.arte.foto_usuario >= 0 || estiloVisual === 'educacional' ? 0 : 1) + slidesFoto.length;
   const fotosVindas = (arte ? 1 : 0) + fotos.filter(Boolean).length;
   const avisoMidia = fotosVindas < fotosPedidas
-    ? `Aviso: ${fotosPedidas - fotosVindas} de ${fotosPedidas} fotos do banco de imagens não vieram nesta geração, então ${arte ? 'algum slide ficou sem foto' : 'a capa ficou com a ilustração da IA e algum slide pode ter ficado sem foto'}. Gere de novo ou envie suas fotos para o carrossel sair com foto real.`
+    ? estiloVisual === 'educacional'
+      ? `Aviso: ${fotosPedidas - fotosVindas} de ${fotosPedidas} imagens do banco não vieram nesta geração, então esses itens ficaram com ícone no lugar do personagem recortado. Gere de novo ou envie suas imagens para recortar.`
+      : `Aviso: ${fotosPedidas - fotosVindas} de ${fotosPedidas} fotos do banco de imagens não vieram nesta geração, então ${arte ? 'algum slide ficou sem foto' : 'a capa ficou com a ilustração da IA e algum slide pode ter ficado sem foto'}. Gere de novo ou envie suas fotos para o carrossel sair com foto real.`
     : '';
   return { ...v, objetivo, formato, estiloVisual, estilo_visual: estiloVisual, avisoMidia, imagem: arte, foto_usuario: v.arte.foto_usuario, paleta: paletaCarrossel(paleta), modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
 }
