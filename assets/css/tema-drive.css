@@ -216,9 +216,8 @@ body.lp .lp-ger-card:hover { border-color: var(--tema-borda-forte); }
 /* =====================================================================
    Pacote aprovado pelo Pedro (2026-12-17), adaptado da LP 2.0 teste
    (/v2-teste/) para a identidade escura da oficial. Só os itens
-   aprovados: 2 sem card dentro de card, 5 ação fixa na rolagem sem
-   CTA no topo, 6 marquee sem pontinhos e ícone num traço só,
-   9 perguntas com título fixo e CTA ao lado, 11 nomes (Drive AI /
+   aprovados: 2 sem card dentro de card, 6 marquee e ícone num traço só,
+   9 perguntas com título fixo, 11 nomes (Drive AI /
    Acesso Pro, no HTML/JS/dados). Rejeitados fora: abas interativas,
    mini-interface nos geradores, planos em 2 colunas, final com
    2 CTAs, capa nova do vídeo, fundo claro, gerador ao cadastro,
@@ -234,7 +233,7 @@ body.lp .lp-final-garantias span + span {
   border-left: 1px solid var(--tema-borda); padding-left: var(--tema-e6);
 }
 
-/* ---------- 6. Marquee sem pontinhos: item + barra lima ---------- */
+/* ---------- 6. Marquee: item + ponto lima ---------- */
 body.lp .lp-numeros-rola {
   border-top: 1px solid var(--tema-borda);
   border-bottom: 1px solid var(--tema-borda);
@@ -320,8 +319,9 @@ body.lp .lp-planos .plano > p:last-child {
   color: var(--tema-texto-2);
 }
 body.lp .lp-planos .plano > p:last-child .ic { color: var(--tema-lima); margin-top: 2px; }
+body.lp .lp-planos .plano > p.lp-garantia { margin-top: var(--tema-e6); line-height: 1.6; }
 
-/* ---------- 9. Perguntas: título fixo (sticky) e CTA ao lado ---------- */
+/* ---------- 9. Perguntas: título fixo (sticky) ---------- */
 body.lp #perguntas .lp-perguntas-grid { display: grid; gap: var(--tema-e8); }
 body.lp #perguntas .lp-perguntas-cabeca h2 { text-align: left; }
 body.lp .lp-perguntas-cabeca .lp-linha { margin-bottom: var(--tema-e6); }
@@ -336,26 +336,12 @@ body.lp #perguntas details:first-child { border-top: 1px solid var(--tema-borda)
   body.lp #perguntas #lp-perguntas { max-width: none; margin: 0; }
 }
 
-/* ---------- 5. Ação fixa na rolagem, sem CTA no topo ---------- */
-/* O topo continua só marca + Entrar (absolute, some ao rolar).
-   A barra aparece onde falta saída e some perto de hero, planos,
-   perguntas e final (landing.js). */
-body.lp .lp-acao-fixa {
-  position: fixed; left: 50%; transform: translateX(-50%);
-  bottom: max(var(--tema-e4), env(safe-area-inset-bottom));
-  z-index: 40; display: flex; gap: var(--tema-e2);
-  padding: var(--tema-e2);
-  background: rgba(18, 2, 46, .92);
-  border: 1px solid var(--tema-borda); border-radius: var(--tema-raio-pilula);
-  box-shadow: 0 24px 48px -24px rgba(5, 0, 20, .8);
-  backdrop-filter: blur(8px);
+/* ---------- Rodapé centralizado (ajuste do Pedro, 2026-12-17) ---------- */
+body.lp .lp-rodape-in {
+  display: grid; justify-items: center; justify-content: center;
+  gap: var(--tema-e3); text-align: center;
 }
-body.lp .lp-acao-fixa[hidden] { display: none; }
-body.lp .lp-acao-fixa .btn { min-height: 48px; padding: var(--tema-e3) var(--tema-e6); white-space: nowrap; }
-body.lp .lp-rodape { padding-bottom: calc(var(--tema-e16) + env(safe-area-inset-bottom)); }
-@media (max-width: 760px) {
-  body.lp .lp-acao-fixa {
-    left: var(--tema-e4); right: var(--tema-e4); transform: none;
-  }
-  body.lp .lp-acao-fixa .btn.acao { flex: 1; justify-content: center; }
+body.lp .lp-rodape-in p { margin: 0; }
+body.lp .lp-rodape nav {
+  justify-content: center; column-gap: var(--tema-e2); row-gap: var(--tema-e2);
 }

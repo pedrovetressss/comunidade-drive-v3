@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170303';
-import { sb } from './supabase.js?v=202612170303';
-import * as D from './dados.js?v=202612170303';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170336';
+import { sb } from './supabase.js?v=202612170336';
+import * as D from './dados.js?v=202612170336';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -103,9 +103,6 @@ const SECOES = {
         <li>${ic('sparkles','p')}<b>+1 uso das ferramentas automáticas por dia</b><span>ao completar 2 etapas</span></li>
       </ul></div>
       <div class="lp-season-metodo">
-        <a class="lp-season-metodo-link" href="app/#/cadastro"${dest('#/temporada/metodo')}>
-        <span class="lp-season-metodo-arte">${img('assets/midia/temporada/metodo.webp', 'assets/midia/temporada/metodo-640.webp', '')}</span>
-</a>
         <a class="btn acao lp-pilula grande lp-season-comecar" href="app/#/cadastro"${dest(`#/jornada/${j.id}/1`)}>Começar</a></div></div>
     </article>`;
   } },
@@ -148,7 +145,7 @@ const SECOES = {
     if (!eng) throw new Error('curso não encontrado nos dados');
     $('#lp-curso-arte').innerHTML = img(eng.capa, v640(eng.capa), eng.titulo);
     $('#lp-curso-linha').textContent = eng.subtitulo;
-    $('#lp-ilhas').innerHTML = eng.ilhas.map((i) => `<li><b>${esc(i.titulo)}</b><span class="lp-ilha-tag${i.pro ? '' : ' gratis'}">${i.pro ? 'Acesso Pro' : 'grátis'}</span></li>`).join('');
+    $('#lp-ilhas').innerHTML = eng.ilhas.map((i) => `<li><b>${esc(i.titulo)}</b><span class="lp-ilha-tag${i.pro ? '' : ' gratis'}">${i.pro ? 'Pro' : 'grátis'}</span></li>`).join('');
   }, aoFalhar: () => { $('#lp-curso-linha').textContent = ''; $('#lp-ilhas').innerHTML = ''; } },
   niveis: { alvo: '#lp-niveis', montar: async () => {
     const resumo = await D.resumoLanding();
@@ -185,7 +182,7 @@ const SECOES = {
         <div class="opcoes">${o.map((x) => `<div class="opcao opcao-${esc(x.id)} ${x.destaque ? 'destaque' : ''}"><b>${esc(x.nome)}</b>${x.selo ? `<span class="selo-economia">${esc(x.selo)}</span>` : ''}
           <p class="preco">${esc(x.preco)}<small>${esc(x.periodo.replace('por mês', '/mês').replace('por ano', '/ano'))}</small></p><p class="nota">${esc(x.nota.replace(/^R\$ [\d.,]+ (por mês|por ano), /, '').replace(/^./, (c) => c.toUpperCase()))}</p>
           <a class="btn largo" href="${esc(x.checkout)}" target="_blank" rel="noopener" data-plano="${x.id}">${esc(x.botao)}${ic('external-link')}</a></div>`).join('')}</div>
-        <p>${ic('shield', 'p')} ${esc(pla.pro.garantia)}</p></div>`;
+        <p class="lp-garantia">${ic('shield', 'p')} ${esc(pla.pro.garantia)}</p></div>`;
     $('#lp-perguntas').innerHTML = perguntasHTML(pla.perguntas);
   } },
 };
@@ -476,7 +473,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612170303');
+          const MO = await import('./motion.js?v=202612170336');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
@@ -529,27 +526,4 @@ document.querySelector('.lp-video-capa')?.addEventListener('click', (e) => {
   new IntersectionObserver((e) => { e[0].isIntersecting ? tocar() : v.pause(); }, { threshold: 0.35 }).observe(v);
   v.addEventListener('ended', () => { v.currentTime = 0; tocar(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tocar(); });
-})();
-
-// Ação fixa na rolagem (pacote aprovado, item 5): saída sempre à mão onde
-// a seção não tem botão próprio, sem CTA no topo. Some quando hero, planos,
-// perguntas ou final estão na tela (ali já há ação) e quando o gerador está
-// aberto (o formulário tem o botão dele e a barra cobriria o campo).
-(() => {
-  const barra = document.getElementById('lp-acao-fixa');
-  if (!barra || !('IntersectionObserver' in window)) return;
-  const comAcao = new Set();
-  const atualizar = () => {
-    const geradorAberto = document.querySelector('#lp-gerador form');
-    barra.hidden = comAcao.size > 0 || Boolean(geradorAberto);
-  };
-  const observador = new IntersectionObserver((entradas) => {
-    for (const e of entradas) e.isIntersecting ? comAcao.add(e.target) : comAcao.delete(e.target);
-    atualizar();
-  }, { threshold: 0.12 });
-  for (const seletor of ['.lp-heroi', '#planos', '#perguntas', '.lp-final']) {
-    const el = document.querySelector(seletor);
-    if (el) observador.observe(el);
-  }
-  new MutationObserver(atualizar).observe(document.getElementById('lp-gerador'), { childList: true });
 })();

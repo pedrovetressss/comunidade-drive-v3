@@ -92,7 +92,8 @@ describe('LP Season, projetos e espera', () => {
     expect(landing).toContain("timeZone: 'America/Sao_Paulo'");
     // Destinos gravados para cair no conteúdo depois do cadastro.
     expect(landing).toContain('dest(`#/jornada/${i.jornada_id}/${i.inicio}`)');
-    expect(landing).toContain("dest('#/temporada/metodo')");
+    // Imagem do método acima do Começar saiu a pedido do Pedro (17/12).
+    expect(landing).not.toContain('lp-season-metodo-arte');
     expect(landing).toContain('dest(`#/jornada/${j.id}/1`)');
     expect(landing).toContain('dest(`#/jornada/${x.id}/1`)');
     expect(landing).toContain('dest(`#/projetos/${x.slug}`)');
@@ -145,7 +146,8 @@ describe('LP ilhas com nome aprovado e espaçamento (pedido do Pedro)', () => {
   test('ilhas amostra 1, meio e última de todas, sem mini card de Pro vendendo', () => {
     expect(landing).toContain('resumo.ilhas_amostra');
     expect(landing).toContain('Ilha 38 · o destino final');
-    expect(landing).not.toContain("i.pro ? 'Pro' : 'grátis'");
+    // Bullets de engenharia: selo é "Pro" por exceção do Pedro (17/12).
+    expect(landing).toContain("i.pro ? 'Pro' : 'grátis'");
     expect(landing).not.toContain('Prêmio final · Pro');
   });
   test('Season AI na LP sem mês, data nem aviso de prazo (pedido do Pedro, 16/12)', () => {
