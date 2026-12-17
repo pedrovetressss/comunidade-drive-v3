@@ -515,7 +515,7 @@ export function montarFormatoLP(estilo: string, m: MontagemFormato): string {
   const altDe = (nome: string) => esc(m.textos[`${nome}-titulo`] || m.textos['hero-titulo'] || m.titulo);
   html = html.replace(/<figure\b[^>]*\bdata-foto="([^"]+)"[^>]*>[\s\S]*?<\/figure>/gi, (figura, nome) => {
     const src = m.fotos[nome];
-    if (!src) return estilo === 'apple' ? figura.replace(/<img\b[^>]*>/i, '').replace(/<figure\b/i, '<figure style="background:#f5f5f7"') : '';
+    if (!src) return ''; // sem foto, sem card vazio
     return figura
       .replace(/(<img\b[^>]*\bsrc=")[^"]*(")/i, (_todo, abre, fecha) => `${abre}${esc(src)}${fecha}`)
       .replace(/(<img\b[^>]*\balt=")[^"]*(")/i, (_todo, abre, fecha) => `${abre}${altDe(nome)}${fecha}`);
