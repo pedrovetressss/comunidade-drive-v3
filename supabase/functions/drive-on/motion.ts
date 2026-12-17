@@ -57,6 +57,11 @@ export async function motion(uid: string, briefing: Record<string, unknown>, fal
   const duracao = Math.min(20, Math.max(6, Math.round(Number(briefing?.duracao) || 12)));
   const quantidadeFrases = frasesManuais.length || Math.min(5, Math.max(3, Math.round(duracao / 3)));
   const estilo = ESTILOS.includes(String(briefing?.estilo)) ? String(briefing?.estilo) : ESTILOS[0];
+  // Piloto HTML "Produto hero": template determinístico do site, com slots
+  // só de texto e as cores escolhidas. A IA continua escrevendo só as
+  // frases/chamada (e as cenas do motor clássico, que segue intacto como
+  // caminho padrão); o servidor só valida e devolve o modelo escolhido.
+  const template = briefing?.template === 'produto-hero' ? 'produto-hero' : 'motor';
   const paletaEscolhida = paletaDoBriefing(briefing?.paleta);
   const ctaDoUsuario = b.cta === 'Use a chamada do briefing' ? '' : b.cta;
   let frases = frasesManuais;
@@ -143,6 +148,6 @@ export async function motion(uid: string, briefing: Record<string, unknown>, fal
   comFoto.forEach((c, k) => { if (fotos[k]) c.imagem = fotos[k]; });
   for (const c of v.cenas) delete c.foto;
   await registrar(uid, 'motion', g, fotos.filter(Boolean).length, { prazoFinal });
-  return { titulo: v.titulo, formato, w, h, fps: 30, duracao, estilo, paleta: v.paleta, textos, cenas: v.cenas, trocadas: v.motivos, biblioteca: true,
+  return { titulo: v.titulo, formato, w, h, fps: 30, duracao, estilo, template, paleta: v.paleta, textos, cenas: v.cenas, trocadas: v.motivos, biblioteca: true,
     modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length };
 }
