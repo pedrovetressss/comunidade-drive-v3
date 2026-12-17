@@ -1,13 +1,13 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612170726';
-import * as C from '../conta.js?v=202612170726';
-import * as D from '../dados.js?v=202612170726';
-import * as F from './forbia.js?v=202612170726';
-import { cssDaTela } from '../ui.js?v=202612170726';
+import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612170737';
+import * as C from '../conta.js?v=202612170737';
+import * as D from '../dados.js?v=202612170737';
+import * as F from './forbia.js?v=202612170737';
+import { cssDaTela } from '../ui.js?v=202612170737';
 await cssDaTela(import.meta.url);
-import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612170726';
-import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612170726';
+import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612170737';
+import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612170737';
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
 const proximaDe = (j) => D.missoesDe(j).find((m) => !C.feito('missao', m.id)) || null;
@@ -101,8 +101,8 @@ export async function lista() {
           const e = feita ? 'feita' : !aberta ? 'trancada' : atual ? 'atual' : 'aberta';
           const marcosAntes = [];
           if (marcoDoNivel && fi === 0 && mi === 0) { marcosAntes.push(marcoDoNivel); marcoDoNivel = null; }
-          if (fi === 0 && mi === 0) marcosAntes.push({ classe: 'marco-jornada', altura: 110,
-            html: `<a href="#/jornada/${j.id}"><h3>${esc(j.titulo)}</h3><small>${esc(j.subtitulo)}</small></a>${j.curso ? '<span class="selo-premium">Com certificado</span>' : ''}` });
+          if (fi === 0 && mi === 0) marcosAntes.push({ classe: 'marco-jornada', altura: 132,
+            html: `<a class="season-jornada-cab" href="#/jornada/${j.id}"><span class="season-jornada-capa">${img(j.capa, v640(j.capa), '')}</span><span class="season-jornada-txt"><h3>${esc(j.titulo)}</h3><small>${esc(j.subtitulo)}</small>${j.curso ? '<span class="selo-premium">Com certificado</span>' : ''}</span></a>` });
           if (mi === 0) marcosAntes.push({ classe: 'marco-fase', altura: 64,
             html: `<span>${esc(fase.titulo)}</span>${aberta ? '' : '<span class="selo-premium pequeno">Pro</span>'}` });
           itens.push({ e, marcosAntes, rotulo: `Etapa ${m.numero}`,
@@ -154,11 +154,11 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612170726').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612170737').then((m) => m.mostrarBau(b.dataset.bau));
 });
-// comPino: na página da jornada (padrão) a ilha atual ganha o pino e a etiqueta "Você está
+// comPino: na página da jornada (padrão) a ilha atual ganha a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
-// primeira ilha aberta fica acesa (.acesa), sem pino nem etiqueta. Só apresentação: estado,
+// primeira ilha aberta fica acesa (.acesa), sem etiqueta. Só apresentação: estado,
 // desbloqueio, link de cada ilha e a trilha acesa até a ilha atual não mudam.
 export function desenhoIlhas(j, { comPino = true } = {}) {
   const N = j.ilhas.length;
@@ -228,15 +228,13 @@ export function mapaIlhas(itens, atual, rotulo, nomeDaIlha = 'Ilha', { rolavel =
     return [k % 2 ? 252 : 108, y];
   });
   const ALTURA = cursor;
-  const p = C.E.perfil || {};
-  const inicial = esc(((C.visitante() ? 'V' : p.nome) || 'M').trim()[0] || 'M').toUpperCase();
   const lis = itens.map((i, k) => {
     const { e, status } = i;
     const [x, y] = LARGO[k], [mx, my] = ESTREITO[k];
     const arte = i.capa ? `<span class="ilha-img">${img(i.capa, v640(i.capa), '')}` : `<span class="ilha-img redonda">${img(i.capaRedonda, v640(i.capaRedonda), '')}`;
     return `<li class="ilha ${e}${i.classe ? ` ${esc(i.classe)}` : ''} ${k % 2 ? 'baixa' : 'alta'} ${k % 2 ? 'dir' : 'esq'}"${rolavel ? ' data-revelar' : ''} style="--x:${x / 10}%;--y:${(y / 540) * 100}%;--mx:${(mx / 360) * 100}%;--my:${(my / ALTURA) * 100}%;--ordem:${k};--atraso:${(k * 0.7) % 3}s">
       <a href="${esc(enderecoSeguro(i.href, { interno: true }))}" aria-label="${esc(i.rotulo || `${nomeDaIlha} ${k + 1}`)}: ${esc(i.titulo)}. ${e === 'atual' ? 'Você está aqui. ' : ''}${esc(i.aria || status.replace(/<[^>]+>/g, ''))}">
-        ${arte}${e === 'atual' ? `<span class="voce-pino" aria-hidden="true">${inicial}</span>` : ''}${e === 'trancada' ? `<span class="ilha-cadeado">${ic('lock')}</span>` : ''}${e === 'feita' ? `<span class="ilha-ok" aria-hidden="true">${ic('check')}</span>` : ''}</span>
+        ${arte}${e === 'trancada' ? `<span class="ilha-cadeado">${ic('lock')}</span>` : ''}${e === 'feita' ? `<span class="ilha-ok" aria-hidden="true">${ic('check')}</span>` : ''}</span>
         <span class="ilha-txt">${e === 'atual' ? '<span class="etiqueta-voce">Você está aqui</span>' : `<small>${esc(i.rotulo || `${nomeDaIlha} ${k + 1}`)}</small>`}
           <b>${esc(i.titulo)}</b><small class="ilha-status">${status}</small></span>
       </a></li>`;

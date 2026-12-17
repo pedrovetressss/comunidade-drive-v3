@@ -381,7 +381,7 @@ describe('lp() grava prompt e resposta crua em ia_prompt_resposta_v3 (F3/F4)', (
     try {
       const r = await lp('uid-teste', briefingComFoto, 0, '123e4567-e89b-12d3-a456-426614174000');
       expect(r).not.toBeNull();
-      expect(r?.modelo).toBe('gemini-3.8-flash');
+      expect(r?.modelo).toBe('gemini-3.5-flash-lite');
     } finally {
       globalThis.fetch = fetchOriginal;
     }
@@ -405,7 +405,7 @@ describe('lp() grava prompt e resposta crua em ia_prompt_resposta_v3 (F3/F4)', (
     expect(pr!.obj.resposta_texto).toBe(saidaIA);
     expect(pr!.obj.resposta_hash).toBe(await sha256Hex(saidaIA));
     expect(pr!.obj.resposta_chars).toBe(saidaIA.length);
-    expect(pr!.obj.modelo).toBe('gemini-3.8-flash');
+    expect(pr!.obj.modelo).toBe('gemini-3.5-flash-lite');
   });
 
   it('lp() que falha na IA insere prompt com resposta null', async () => {
@@ -622,7 +622,7 @@ describe('motivo de falha de foto do banco (F10)', () => {
         estilo: 'apple',
       }, 0, null);
       expect(r).not.toBeNull();
-      expect(r?.modelo).toBe('gemini-3.8-flash');
+      expect(r?.modelo).toBe('gemini-3.5-flash-lite');
       expect(r?.imagens).toEqual([]);
     } finally {
       globalThis.fetch = fetchOriginal;

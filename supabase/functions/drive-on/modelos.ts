@@ -11,12 +11,9 @@ import { tempoRestanteMs } from './briefing.ts';
 // como reserva, com o mesmo roteamento de hoje. chat, posts, motion e carrossel continuam começando no 3.5 Flash Lite.
 // `clonarSite` também usa gerar('lp', ...) e passa a começar no 3.8 — aceito: é geração de página, só de admin.
 const ORDEM = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'];
-const ORDEM_LP = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.1-flash-lite'];
-export const MODELOS: Record<string, string[]> = { chat: ORDEM, lp: ORDEM_LP, posts: ORDEM, motion: ORDEM, carrossel: ORDEM };
-// Anônimo (sem cadastro): SÓ os modelos leves — o 3.5 Flash Lite primeiro e o 3.1 Flash Lite de reserva.
-// Nunca o 3.6 nem o 3.8 Flash (20/dia cada no nível grátis): um visitante não pode esgotar a cota do dia.
-// Tem reserva de propósito: nunca travar numa IA só.
-export const ORDEM_ANON = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'];
+export const MODELOS: Record<string, string[]> = { chat: ORDEM, lp: ORDEM, posts: ORDEM, motion: ORDEM, carrossel: ORDEM };
+// MVP consistente: app, LP, logado e visitante usam a mesma ordem/modelo.
+export const ORDEM_ANON = ORDEM;
 
 // US$ por 1 milhão de tokens (entrada, saída com raciocínio, entrada em cache), tabela do Google AI Studio de 07/12/2026
 const PRECO: Record<string, [number, number, number]> = {
@@ -195,8 +192,8 @@ export async function gerar(tipo: string, corpo: unknown, validar: (t: string) =
     return c;
   };
   const usoDaTentativa = (uso?: Uso) => (uso && (uso.promptTokenCount || uso.candidatesTokenCount || uso.thoughtsTokenCount) ? uso : undefined);
-  // Anônimo: só os leves (ORDEM_ANON). Logado: a ordem do tipo, como antes.
-  const ordem = anon ? ORDEM_ANON : MODELOS[tipo];
+  // Mesmo modelo/ordem para todos: sem configuração separada por origem.
+  const ordem = MODELOS[tipo];
   const forcados = new Set(ordem.slice(0, falharN));
   const semCota = new Set<string>();
   for (let rodada = 0; rodada <= PAUSAS_MS.length; rodada++) {

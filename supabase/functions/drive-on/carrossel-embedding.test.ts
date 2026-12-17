@@ -1,6 +1,5 @@
-// Embedding opção 1 no carrossel: ranquear por sentido as fotos do banco da
-// capa e dos slides, sem repetir foto, com fallback para o caminho antigo
-// quando o lote falha. O index.ts é a função Deno, então o teste carrega ele
+// Fotos do carrossel vêm do banco de imagens: sorteio entre as mais
+// relevantes, sem repetir foto e substituindo falha/repetição. O index.ts é a função Deno, então o teste carrega ele
 // com um Deno mínimo e o cliente do Supabase mocado — só para importar a
 // função de escolha das fotos; nada aqui chama a geração de verdade.
 import { describe, expect, it, mock } from 'bun:test';
@@ -75,111 +74,48 @@ function mocarFetch(r: Roteador) {
   return { original, chamadas };
 }
 
-describe('escolha das fotos do carrossel por sentido', () => {
-  it('ranqueia capa + slides por cosseno, sem repetir foto entre os espaços', async () => {
+describe('fotos do carrossel no banco de imagens', () => {
+  it('pega capa e slides do banco, sem repetir e sem chamar embedding', async () => {
     const { original, chamadas } = mocarFetch({
       porTermo: {
-        'café aconchegante': [fotoBanco(1, 'Café aconchegante com sofá', ['café']), fotoBanco(2, 'Xícara de café na mesa'), fotoBanco(3, 'Salão vazio')],
-        'pão artesanal': [fotoBanco(1, 'Café aconchegante com sofá', ['café']), fotoBanco(4, 'Pão artesanal na mesa'), fotoBanco(5, 'Farinha e trigo')],
-        'barista café': [fotoBanco(6, 'Barista servindo café'), fotoBanco(2, 'Xícara de café na mesa'), fotoBanco(7, 'Cafeteria vazia')],
+        'café aconchegante': [fotoBanco(1, 'Café'), fotoBanco(2, 'Xícara')],
+        'pão artesanal': [fotoBanco(1, 'Café'), fotoBanco(4, 'Pão')],
+        'barista café': [fotoBanco(6, 'Barista'), fotoBanco(2, 'Xícara')],
       },
-      // Ordem dos textos: 3 espaços (capa, slide 1, slide 2) + 9 candidatas
-      // (3 da capa, 3 do slide 1, 3 do slide 2).
-      vetores: [
-        [1, 0], [0, 1], [1, 1],
-        [1, 0], [0, 1], [0.2, 0.1],
-        [1, 0], [0, 1], [0.1, 0.2],
-        [1, 1], [0, 1], [1, 0],
-      ],
     });
     try {
       const r = await fotosCarrossel('café aconchegante', [
-        { busca: 'pão artesanal', titulo: 'Pão artesanal', texto: 'Como fazer pão em casa' },
-        { busca: 'barista café', titulo: 'Barista', texto: 'O barista prepara o café' },
-      ]);
-      expect(r.fotosPor).toBe('embedding');
-      // Capa [1,0] pega o id 1; slide 1 [0,1] pega o id 4 (o id 1, melhor
-      // da capa, já está usado e não se repete); slide 2 [1,1] pega o id 6.
-      expect(idDaFoto(r.arte)).toBe('foto-1');
-      expect(r.fotos.map(idDaFoto)).toEqual(['foto-4', 'foto-6']);
-      // Uma só chamada de embedding com todos os textos juntos, no padrão
-      // `${busca}. ${titulo}. ${texto curto}` da LP.
-      expect(chamadas.gemini).toHaveLength(1);
-      const textos = (chamadas.gemini[0] as { requests: { content: { parts: { text: string }[] } }[] }).requests.map((x) => x.content.parts[0].text);
-      expect(textos.slice(0, 3)).toEqual([
-        'café aconchegante',
-        'pão artesanal. Como fazer pão em casa',
-        'barista café. Barista. O barista prepara o café',
-      ]);
-      expect(textos).toHaveLength(12);
-      expect(chamadas.banco.sort()).toEqual(['barista café', 'café aconchegante', 'pão artesanal']);
-    } finally {
-      globalThis.fetch = original;
-    }
-  });
-
-  it('capa com foto da pessoa não entra no embedding; slide sem busca e sem título vale null', async () => {
-    const { original, chamadas } = mocarFetch({
-      porTermo: {
-        pão: [fotoBanco(21, 'Pão artesanal na mesa')],
-      },
-      vetores: [[1, 0], [1, 0]],
-    });
-    try {
-      const r = await fotosCarrossel(null, [
-        { busca: 'pão', titulo: 'Pão', texto: 'Receita de pão' },
-        { busca: '', titulo: '', texto: 'sem assunto' },
-      ]);
-      expect(r.fotosPor).toBe('embedding');
-      expect(r.arte).toBeNull();
-      expect(r.fotos.map(idDaFoto)).toEqual(['foto-21', null]);
-      // Só 1 espaço no lote (o slide sem busca e sem título ficou fora):
-      // 1 texto de espaço + 1 de candidata.
-      const textos = (chamadas.gemini[0] as { requests: { content: { parts: { text: string }[] } }[] }).requests.map((x) => x.content.parts[0].text);
-      expect(textos).toEqual(['pão. Receita de pão', 'Pão artesanal na mesa']);
-    } finally {
-      globalThis.fetch = original;
-    }
-  });
-});
-
-describe('fallback do carrossel para o caminho antigo', () => {
-  it('quando o embedding retorna null, volta ao arteBanco por espaço e a geração continua', async () => {
-    const { original, chamadas } = mocarFetch({
-      porTermo: {
-        'café aconchegante': [fotoBanco(10, 'Café aconchegante')],
-        'pão artesanal': [fotoBanco(11, 'Pão artesanal')],
-        'barista café': [fotoBanco(12, 'Barista servindo café')],
-      },
-      geminiOk: false,
-    });
-    try {
-      const r = await fotosCarrossel('café aconchegante', [
-        { busca: 'pão artesanal', titulo: 'Pão artesanal', texto: 'Como fazer pão em casa' },
-        { busca: 'barista café', titulo: 'Barista', texto: 'O barista prepara o café' },
+        { busca: 'pão artesanal', titulo: 'Pão', texto: 'Receita' },
+        { busca: 'barista café', titulo: 'Barista', texto: 'Preparo' },
       ]);
       expect(r.fotosPor).toBe('relevancia');
-      expect(idDaFoto(r.arte)).toBe('foto-10');
-      expect(r.fotos.map(idDaFoto)).toEqual(['foto-11', 'foto-12']);
-      expect(chamadas.gemini).toHaveLength(1);
-    } finally {
-      globalThis.fetch = original;
-    }
+      const ids = [r.arte, ...r.fotos].map(idDaFoto);
+      expect(ids.every(Boolean)).toBe(true);
+      expect(new Set(ids).size).toBe(3);
+      expect(chamadas.gemini).toHaveLength(0);
+    } finally { globalThis.fetch = original; }
   });
 
-  it('sem candidatas no banco, não quebra: volta ao caminho antigo e devolve null', async () => {
-    const { original, chamadas } = mocarFetch({ porTermo: {} });
+  it('capa da pessoa fica fora e slide sem assunto vale null', async () => {
+    const { original, chamadas } = mocarFetch({ porTermo: { pão: [fotoBanco(21, 'Pão')] } });
     try {
-      const r = await fotosCarrossel('café aconchegante', [
-        { busca: 'pão artesanal', titulo: 'Pão artesanal', texto: 'Como fazer pão em casa' },
+      const r = await fotosCarrossel(null, [
+        { busca: 'pão', titulo: 'Pão', texto: 'Receita' },
+        { busca: '', titulo: '', texto: 'sem assunto' },
       ]);
+      expect(r.arte).toBeNull();
+      expect(r.fotos.map(idDaFoto)).toEqual(['foto-21', null]);
+      expect(chamadas.gemini).toHaveLength(0);
+    } finally { globalThis.fetch = original; }
+  });
+
+  it('sem candidatas devolve null sem quebrar', async () => {
+    const { original } = mocarFetch({ porTermo: {} });
+    try {
+      const r = await fotosCarrossel('café', [{ busca: 'pão', titulo: 'Pão', texto: 'Receita' }]);
       expect(r.fotosPor).toBe('relevancia');
       expect(r.arte).toBeNull();
       expect(r.fotos).toEqual([null]);
-      // Sem candidatas, nem tenta o lote de embedding.
-      expect(chamadas.gemini).toHaveLength(0);
-    } finally {
-      globalThis.fetch = original;
-    }
+    } finally { globalThis.fetch = original; }
   });
 });
