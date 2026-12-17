@@ -1428,9 +1428,10 @@ body.lp .lp-dentro-abas, body.lp .lp-so-desktop { display: none; }
   body.lp .lp-unidade-2 .lp-season-selo { margin-top: 8px; }
   body.lp .lp-unidade-2 .lp-secao { padding-top: 24px; padding-bottom: 24px; }
   body.lp .lp-unidade-2 .lp-caminho-uma { padding: 8px; background: none; }
-  body.lp .lp-unidade-2 .lp-ilha-grande { max-width: 480px; }
-  body.lp .lp-unidade-2 .lp-ilha-grande .lp-ilha-arte img { width: min(100%, 460px);
-}
+  body.lp .lp-unidade-2 .lp-ilha-grande { max-width: 540px; }
+  body.lp .lp-unidade-2 .lp-ilha-grande .lp-ilha-arte img { width: min(100%, 520px);
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 52%, transparent 72%);
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 52%, transparent 72%); }
   body.lp .lp-unidade-2 .lp-season-metodo::after { content: "Método novo todo mês, incluído no seu acesso.";
     font-size: 15px; color: #d9c6ff; margin-top: 12px; }
   /* 7 Nivel 03: escada alinhada */
