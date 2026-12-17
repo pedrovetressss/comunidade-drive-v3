@@ -1,9 +1,9 @@
 // Login, cadastro, esqueci a senha e criar nova senha. Padrão Discord (item 1 do pedido):
 // a arte de fundo em tela cheia, escura e calma, e um card neutro por cima. Sem enfeite além disso.
-import { MARCA, raiz, logoImg } from '../marca.js?v=202612170448';
-import { esc, ic, $ } from '../ui.js?v=202612170448';
-import * as C from '../conta.js?v=202612170448';
-import { cssDaTela } from '../ui.js?v=202612170448';
+import { MARCA, raiz, logoImg } from '../marca.js?v=202612170508';
+import { esc, ic, $ } from '../ui.js?v=202612170508';
+import * as C from '../conta.js?v=202612170508';
+import { cssDaTela } from '../ui.js?v=202612170508';
 await cssDaTela(import.meta.url);
 
 const fundo = () => `<style>
@@ -11,7 +11,7 @@ const fundo = () => `<style>
   @media (max-width:700px){.tela-cheia .fundo-arte{background-image:url('${raiz()}assets/midia/capas/telas/login-vertical.webp')}}
 </style><div class="fundo-arte" aria-hidden="true"></div>`;
 
-const logo = () => `<div class="marca-mini">${logoImg(30)}</div>`;
+const logo = () => `<div class="marca-mini"><b>Drive AI</b></div>`;
 const senhaCampo = (id, rotulo, auto) => `<div class="campo"><label for="${id}">${rotulo}</label>
   <div class="senha-campo"><input type="password" id="${id}" name="${id}" autocomplete="${auto}" required minlength="8">
   <button type="button" data-mostrar="${id}" aria-label="Mostrar a senha">${ic('eye')}</button></div></div>`;

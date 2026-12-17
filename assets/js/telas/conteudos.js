@@ -1,13 +1,13 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, enderecoSeguro, ic, img, video, v640 } from '../ui.js?v=202612170448';
-import * as C from '../conta.js?v=202612170448';
-import * as D from '../dados.js?v=202612170448';
-import * as F from './forbia.js?v=202612170448';
-import { cssDaTela } from '../ui.js?v=202612170448';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612170448';
-import { abasNegocios } from './abas-negocios.js?v=202612170448';
-import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612170448';
-import { textoBiblioteca } from '../busca.js?v=202612170448';
+import { esc, enderecoSeguro, ic, img, video, v640 } from '../ui.js?v=202612170508';
+import * as C from '../conta.js?v=202612170508';
+import * as D from '../dados.js?v=202612170508';
+import * as F from './forbia.js?v=202612170508';
+import { cssDaTela } from '../ui.js?v=202612170508';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612170508';
+import { abasNegocios } from './abas-negocios.js?v=202612170508';
+import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612170508';
+import { textoBiblioteca } from '../busca.js?v=202612170508';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
@@ -156,16 +156,62 @@ export async function guia(slug) {
 }
 
 // ---------- Biblioteca ----------
+// Título do card e da página é o nome fácil da ferramenta; a frase (nome_curto) vira a linha
+// do card e o o_que_e segue como descrição na página da ferramenta. Para repositório, o nome
+// é a parte depois da barra, humanizada; as exceções cobrem sigla, marca colada, título que
+// se repetiria (vários "Skills", dois "Manim"/"OpenBot") e site/guia sem barra.
+const TITULOS_BIBLIOTECA = {
+  'guia-grok-bot': 'Grok Bot',
+  'guia-muse': 'Muse',
+  'guia-nota-fiscal-automatica': 'Nota Fiscal Automática',
+  'guia-raspagem-web-para-ia': 'Raspagem Web para IA',
+  'modelcontextprotocol-ext-apps': 'MCP Apps',
+  'typesafe-ai-skills': 'Skills da TypeSafe',
+  'ibelick-skills': 'Skills do ibelick',
+  'emilkowalski-skills': 'Skills do Emil Kowalski',
+  'phaserjs-skills': 'Skills do Phaser',
+  'mattpocock-skills': 'Skills do Matt Pocock',
+  'anthropics-skills': 'Skills da Anthropic',
+  '3b1b-manim': 'Manim',
+  'manimcommunity-manim': 'Manim Community',
+  'copilotkit-openbot': 'OpenBot do CopilotKit',
+  'nightly-labs-openbot': 'OpenBot do nightly-labs',
+  'voltagent-awesome-design-md': 'Awesome Design.md',
+  'saifyxpro-ui-ux-design-pro-skill': 'UI/UX Design Pro Skill',
+  'nextlevelbuilder-ui-ux-pro-max-skill': 'UI/UX Pro Max Skill',
+  'mvanhorn-last30days-skill': 'Last 30 Days Skill',
+  'vps-gratis-na-oracle': 'Oracle Cloud',
+  'code-mode-para-mcp': 'Code Mode para MCP',
+};
+const PALAVRAS_BIBLIOTECA = {
+  mcp: 'MCP', cli: 'CLI', ui: 'UI', ux: 'UX', ia: 'IA', ai: 'AI', sdk: 'SDK', api: 'API',
+  tts: 'TTS', svg: 'SVG', gsap: 'GSAP', ecc: 'ECC', json: 'JSON', md: 'MD', ppt: 'PPT',
+  gsd: 'GSD', bmad: 'BMAD', adhd: 'ADHD', ugc: 'UGC', vps: 'VPS', tm: 'TM', jev: 'JEV',
+  a2ui: 'A2UI', gbrain: 'GBrain', openclaw: 'OpenClaw', openbot: 'OpenBot',
+  opencode: 'OpenCode', openjarvis: 'OpenJarvis', grokbot: 'GrokBot', agentcall: 'AgentCall',
+  magicui: 'Magic UI', animateicons: 'Animate Icons', myagents: 'My Agents',
+  marketingskills: 'Marketing Skills', hyperframes: 'HyperFrames', langgraph: 'LangGraph',
+  genoffice: 'GenOffice', zeroprep: 'ZeroPrep', markitdown: 'MarkItDown', crawl4ai: 'Crawl4AI',
+  genai: 'GenAI', xyflow: 'XYFlow', shadcn: 'shadcn', vibeconf: 'VibeConf', textbee: 'TextBee',
+  gstack: 'GStack', comfyui: 'ComfyUI', voicestudio: 'VoiceStudio', kittentts: 'KittenTTS',
+  adapttable: 'AdaptTable', method: 'Method',
+};
+const tituloBiblioteca = (x) => TITULOS_BIBLIOTECA[x.slug] || (x.nome.includes('/')
+  ? x.nome.split('/').pop().split(/[-_]+/).filter(Boolean)
+    .map((p) => PALAVRAS_BIBLIOTECA[p.toLowerCase()] || (/[A-Z]/.test(p) ? p : p[0].toUpperCase() + p.slice(1)))
+    .join(' ')
+  : x.nome);
+
 export async function biblioteca() {
   const b = await D.biblioteca();
   const cats = Object.keys(b.categorias);
-  // Os cards ficam como texto pronto numa lista; o montar desenha só a página atual (10) na grade.
+  // Os cards ficam como texto pronto numa lista; o montar desenha só a página atual (12) na grade.
   // Antes, os 134 cards eram montados de uma vez no HTML e a "paginação" só escondia os outros com hidden.
   const cards = b.itens.map((x) => ({
     grupo: x.categoria,
     texto: textoBiblioteca(x),
     html: `<div data-grupo="${esc(x.categoria)}">${F.card({
-      href: x.href || `#/biblioteca/${x.slug}`, capa: x.midia, capa640: x.midia_640, titulo: x.nome_curto || x.nome, linha: x.o_que_e,
+      href: x.href || `#/biblioteca/${x.slug}`, capa: x.midia, capa640: x.midia_640, titulo: tituloBiblioteca(x), linha: x.nome_curto || x.o_que_e,
       meta: [F.metaItem('layout-grid', x.categoria)], pe: 'Ver', salvar: { tipo: 'ferramenta', ref: x.slug } })}</div>`,
   }));
   return {
@@ -178,7 +224,7 @@ export async function biblioteca() {
       <p class="cab-estrelas">${ic('star', 'p')}<span>Juntos, <b>+${Math.floor(b.itens.reduce((t, x) => t + (x.estrelas || 0), 0) / 1e6)} milhões</b> de estrelas no GitHub</span></p></div>
       <div class="grade"></div>${nadaHTML()}
       ${paginasHTML()}`,
-    montar: (el) => ligarLista(el, { porPagina: 10, lista: cards }),
+    montar: (el) => ligarLista(el, { porPagina: 12, lista: cards }),
   };
 }
 
@@ -198,10 +244,10 @@ export async function ferramenta(slug) {
       ${acao ? `<div class="acoes">${acao}</div>` : ''}${F.comoSaber(p.como_saber)}</div></li>`;
   }).join('')}</ol>`;
   return {
-    titulo: f.nome_curto || f.nome,
+    titulo: tituloBiblioteca(f),
     html: `<div class="pagina"><div class="pagina-corpo">
-      ${F.capa({ voltarHTML: F.voltar('#/biblioteca', 'Biblioteca'), titulo: f.nome_curto || f.nome, objetivo: f.o_que_e,
-        midia: img(f.midia, f.midia_640, `Print de ${f.nome}`, { eager: true }),
+      ${F.capa({ voltarHTML: F.voltar('#/biblioteca', 'Biblioteca'), titulo: tituloBiblioteca(f), objetivo: f.o_que_e,
+        midia: img(f.midia, f.midia_640, `Capa de ${tituloBiblioteca(f)}`, { eager: true }),
         meta: [F.metaItem('layout-grid', f.categoria)],
         acoes: `<button class="btn acao" data-copiar="#${idp}">${ic('copy')}Copiar</button>${botoes.filter((a) => !F.ehGithub(a)).map((a) => F.botaoAcao(a)).join('')}` })}
       <div class="indice-movel"></div>

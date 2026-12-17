@@ -1,15 +1,15 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612170448';
-import * as D from '../dados.js?v=202612170448';
-import * as F from './forbia.js?v=202612170448';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612170448';
-import { abasNegocios } from './abas-negocios.js?v=202612170448';
-import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612170448';
+import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612170508';
+import * as D from '../dados.js?v=202612170508';
+import * as F from './forbia.js?v=202612170508';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa, cardJornada, jornadasAgrupadas, jornadaDestaque } from './jornada.js?v=202612170508';
+import { abasNegocios } from './abas-negocios.js?v=202612170508';
+import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612170508';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
   // Primeira aba da área Negócios: só Negócios com IA — explicação e os modelos organizados
-  // igual às categorias da Biblioteca: lista de escolha "Categoria", grade paginada (10) e o
+  // igual às categorias da Biblioteca: lista de escolha "Categoria", grade paginada (12) e o
   // mesmo card, com o tipo no lugar da categoria. Sem barra de busca aqui (pedido do Pedro);
   // a busca continua na Biblioteca. Jornadas, projetos, Aprenda em 1 min e biblioteca nas abas próprias.
   const r = await D.negocios();
@@ -35,7 +35,7 @@ export async function lista() {
       <div class="grade"></div>${nadaHTML()}
       ${paginasHTML()}
       </section>`,
-    montar: (el) => ligarLista(el, { porPagina: 10, lista: cards }),
+    montar: (el) => ligarLista(el, { porPagina: 12, lista: cards }),
   };
 }
 
@@ -52,7 +52,7 @@ export async function jornadas() {
     html: `${abasNegocios('jornadas')}
       <section class="secao jornadas-negocios" aria-label="Jornadas">
       <header class="card largo explicacao"><div class="midia">${capa ? img(capa, v640(capa), 'Jornadas', { eager: true }) : ''}</div>
-        <div class="largo-corpo"><h1>Jornadas</h1><p class="subtitulo">As jornadas completas, na mesma ordem do mapa da aba Em alta. Toque numa para ver as fases e as etapas dela.</p></div></header>
+        <div class="largo-corpo"><h1>Jornadas</h1><p class="subtitulo">As jornadas completas, na mesma ordem do mapa da Jornada. Toque numa para ver as ilhas e as etapas dela.</p></div></header>
       ${jornadasAgrupadas(jor.jornadas).map((g) => `<h2 class="grupo-jornadas">${esc(g.nome)}</h2>
         <div class="grade">${g.jornadas.map((x) => cardJornada(x, x === destaque ? (x.id === 'claude-do-zero' ? 'Primeiro passo' : 'Sua jornada') : '', 3)).join('')}</div>`).join('')}
     </section>`,
