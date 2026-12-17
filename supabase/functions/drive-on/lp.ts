@@ -260,8 +260,8 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   // Cores do usuário: principal vira --cor-usuario, destaque vira
   // --cor-usuario-clara. Preset "cores do estilo" (sem principal) mantém
   // as cores que nascem no formato.
-  const corUsuario = paleta?.principal || '';
-  const corUsuarioClara = paleta?.destaque || '';
+  const corUsuario = paleta?.principal || (estilo === 'apple' ? '#0066cc' : '');
+  const corUsuarioClara = paleta?.destaque || (estilo === 'apple' ? '#2997ff' : '');
   const link = b.whatsapp ? whatsappLink(b.whatsapp, moderno ? b.briefing : b.oferta || '', tipoFormato) : '';
   const instagram = moderno ? instagramLink(b.instagram) : '';
   const instagramArroba = instagram ? `@${instagram.replace(/\/$/, '').split('/').pop()}` : '';
@@ -359,7 +359,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   const usados = new Set<number>();
   const candidatasPorEspaco = await Promise.all(espacosBanco.map(async (nome) => {
     const infoBusca: { motivo?: string; ms?: number; status?: number | null } = {};
-    const lista = await buscarCandidatas(termoBuscaFoto(b.negocio, nome, textos), nome === 'hero' || nome === 'final', usados, infoBusca, prazoFotos);
+    const lista = await buscarCandidatas(termoBuscaFoto(b.negocio, nome, textos), estilo === 'apple' || nome === 'hero' || nome === 'final', usados, infoBusca, prazoFotos);
     if (!lista.length) espacosSemCandidata++;
     return lista;
   }));
@@ -393,6 +393,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     return primeira;
   });
   const escolhidaPorEspaco = new Map(espacosBanco.map((nome, k) => [nome, escolhidas[k]]));
+  const candidatasMap = new Map(espacosBanco.map((nome, k) => [nome, candidatasPorEspaco[k]]));
   await progresso('montando');
   // Download das fotos do banco em paralelo; cada espaço vira um item de
   // `imagens` no mesmo formato de antes (url reservada no HTML, arquivo no
@@ -403,15 +404,19 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     if (indiceUsuario !== undefined) {
       return { id: i + 1, espaco: nome, url, arquivo: `imagens/sua-foto-${indiceUsuario + 1}.jpg`, b64: '', kb: 0, minha: true, foto_usuario: indiceUsuario };
     }
-    const achou = escolhidaPorEspaco.get(nome) ?? null;
-    if (!achou) return null;
-    const infoLink: { motivo?: string; status?: number | null } = {};
-    const linkFoto = await linkSemMarca(achou.id, infoLink, prazoFotos);
-    if (!linkFoto) { linksNulos++; return null; }
-    try {
-      const bytes = await baixarBytes(linkFoto, { limiteBytes: 3 * 1024 * 1024, prazoFinal: prazoFotos });
-      return { id: i + 1, espaco: nome, url, arquivo: url, b64: b64(bytes), kb: Math.round(bytes.length / 1024) };
-    } catch { downloadsFalhados++; return null; }
+    const primeira = escolhidaPorEspaco.get(nome) ?? null;
+    const fila = [primeira, ...(candidatasMap.get(nome) || [])].filter((c, idx, arr) => c && arr.findIndex((x) => x?.id === c.id) === idx).slice(0, 3);
+    for (const achou of fila) {
+      if (!achou) continue;
+      const infoLink: { motivo?: string; status?: number | null } = {};
+      const linkFoto = await linkSemMarca(achou.id, infoLink, prazoFotos);
+      if (!linkFoto) { linksNulos++; continue; }
+      try {
+        const bytes = await baixarBytes(linkFoto, { limiteBytes: 3 * 1024 * 1024, prazoFinal: prazoFotos });
+        return { id: i + 1, espaco: nome, url, arquivo: url, b64: b64(bytes), kb: Math.round(bytes.length / 1024) };
+      } catch { downloadsFalhados++; }
+    }
+    return null;
   }));
   const fotosEspacos: Record<string, string> = {};
   for (const f of fotos) if (f) fotosEspacos[f.espaco] = f.url;
