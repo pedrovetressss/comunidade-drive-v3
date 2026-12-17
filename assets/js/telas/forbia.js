@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, enderecoSeguro, ic, img, src, $, $$, toast } from '../ui.js?v=202612170713';
-import { md } from '../markdown.js?v=202612170713';
-import * as C from '../conta.js?v=202612170713';
-import * as D from '../dados.js?v=202612170713';
-import { celebrar, render } from '../app.js?v=202612170713';
-import { cssDaTela } from '../ui.js?v=202612170713';
+import { esc, enderecoSeguro, ic, img, src, $, $$, toast } from '../ui.js?v=202612170726';
+import { md } from '../markdown.js?v=202612170726';
+import * as C from '../conta.js?v=202612170726';
+import * as D from '../dados.js?v=202612170726';
+import { celebrar, render } from '../app.js?v=202612170726';
+import { cssDaTela } from '../ui.js?v=202612170726';
 await cssDaTela(import.meta.url);
 
 let seq = 0;
@@ -186,7 +186,7 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612170713').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612170726').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
 }
 export function porta(estado) {
   if (estado === 'erro') return `<div class="card porta">${ic('triangle-alert', 'g')}<h3>Não deu para conferir o seu acesso agora</h3>
@@ -194,7 +194,7 @@ export function porta(estado) {
       <div class="acoes"><button class="btn acao" onclick="location.reload()">${ic('refresh-cw')}Tentar de novo</button></div></div>`;
   return estado === 'pro'
     ? `<div class="card porta">${ic('lock', 'g')}<h3>Este conteúdo abre no Pro</h3>
-      <p class="mudo">No Pro, abre agora, com todas as fases, projetos e conteúdos sem limite.</p>
+      <p class="mudo">No Pro, abre agora, com todas as ilhas, projetos e conteúdos sem limite.</p>
       <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>`
     : `<div class="card porta">${ic('lock', 'g')}<h3>Conteúdo fechado</h3></div>`;
 }
@@ -232,7 +232,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612170713').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612170726').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
     // Jornada (17/12): terminar a etapa volta ao mapa, próxima ilha pulsando.

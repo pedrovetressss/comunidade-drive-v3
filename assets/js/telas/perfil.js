@@ -1,11 +1,11 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612170713';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612170713';
-import * as C from '../conta.js?v=202612170713';
-import * as D from '../dados.js?v=202612170713';
-import { render } from '../app.js?v=202612170713';
-import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612170713';
-import './planos.js?v=202612170713'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
+import { MARCA } from '../marca.js?v=202612170726';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612170726';
+import * as C from '../conta.js?v=202612170726';
+import * as D from '../dados.js?v=202612170726';
+import { render } from '../app.js?v=202612170726';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612170726';
+import './planos.js?v=202612170726'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
 await cssDaTela(import.meta.url);
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -155,9 +155,9 @@ export async function comoFunciona() {
         ${passo(1, 'Escolha uma jornada', 'A Jornada mostra o mapa com todas as ilhas e a sua próxima etapa. Nunca usou IA? Comece por "Aprenda a usar o Claude".')}
         ${passo(2, 'Siga o passo a passo', 'Copie o prompt pronto, cole na IA e confira o resultado.')}
         ${passo(3, 'Clique em "Deu certo"', 'A etapa fica marcada e conta para o seu progresso.')}</ol></section>
-      <section class="secao"><h2>Fases, bônus e sequência</h2>
-        <p class="mudo">Cada jornada tem fases. Concluiu todas as etapas de uma fase, você a conquista e abre um bônus: escolhe um conteúdo Pro que fica liberado para sempre.</p>
-        <p class="mudo">Faça pelo menos 1 etapa por dia para não perder a sequência. Todo mês tem uma temporada nova, com o assunto de IA do momento.</p>
+      <section class="secao"><h2>Ilhas, bônus e sequência</h2>
+        <p class="mudo">Cada jornada tem ilhas. Concluiu todas as etapas de uma ilha, você a conquista e abre um bônus: escolhe um conteúdo Pro que fica liberado para sempre.</p>
+        <p class="mudo">Faça pelo menos 1 etapa por dia para não perder a sequência. Todo mês tem um método novo em alta, com o assunto de IA do momento.</p>
         ${escadaMiniHTML(L)}</section>
       <div class="acoes" style="margin-top:24px"><a class="btn acao" href="#/inicio">Ver o meu próximo passo${ic('arrow-right')}</a><a class="btn fantasma" href="#/nivel">Ver seu progresso</a></div>`,
   };

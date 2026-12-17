@@ -66,7 +66,7 @@
   "a_partir_do_nivel": 2,
   "engenharia": {
    "titulo": "Certificado da Engenharia de IA",
-   "texto": "Sai quando você conclui as fases 1 a 6 da jornada Engenharia de IA. Disponível no Pro.",
+   "texto": "Sai quando você conclui as ilhas 1 a 6 da jornada Engenharia de IA. Disponível no Pro.",
    "ilhas": [
     "engenharia-de-ia-1",
     "engenharia-de-ia-2",
@@ -109,6 +109,6 @@
  },
  "conquistas": {
   "onde": "conquistas.json",
-  "linha": "Medalhas contam fases, etapas e dias seguidos. Nunca pontos."
+  "linha": "Medalhas contam ilhas, etapas e dias seguidos. Nunca pontos."
  }
 }

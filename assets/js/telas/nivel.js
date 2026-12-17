@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA } from '../marca.js?v=202612170713';
-import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612170713';
-import * as C from '../conta.js?v=202612170713';
-import * as D from '../dados.js?v=202612170713';
-import * as F from './forbia.js?v=202612170713';
-import { cssDaTela } from '../ui.js?v=202612170713';
+import { MARCA } from '../marca.js?v=202612170726';
+import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612170726';
+import * as C from '../conta.js?v=202612170726';
+import * as D from '../dados.js?v=202612170726';
+import * as F from './forbia.js?v=202612170726';
+import { cssDaTela } from '../ui.js?v=202612170726';
 await cssDaTela(import.meta.url);
 
 export async function linhaNivel() {
@@ -175,7 +175,7 @@ export async function certificadoEngenharia() {
   const ms = ilhas.flatMap((i) => i.missoes);
   const feitas = ms.filter((m) => C.feito('missao', m.id)).length;
   const completo = feitas === ms.length;
-  const previa = !completo && !C.admin() ? `Prévia · sai quando você concluir as fases 1 a 6 (faltam ${ms.length - feitas} de ${ms.length} etapas)` : '';
+  const previa = !completo && !C.admin() ? `Prévia · sai quando você concluir as ilhas 1 a 6 (faltam ${ms.length - feitas} de ${ms.length} etapas)` : '';
   const sessoes = ilhas.reduce((a, i) => a + (i.sessoes || 0), 0);
   const texto = `concluiu a <b>Engenharia de IA</b>, o curso completo da Drive AI: ${ilhas.length} ilhas, de Fundamentos a Especialização, com ${ms.length} etapas e ${sessoes} sessões de estudo, construindo RAG, agentes, avaliação, segurança e produção.`;
   const grupos = j.ilhas.map((i) => ({ titulo: i.titulo, itens: i.missoes.map((m) => ({ ok: C.feito('missao', m.id), txt: `Etapa ${m.numero} · ${m.titulo}` })) }));

@@ -1,12 +1,12 @@
 // Temporada (parte 3.3, lote 6; planta 1.3): a jornada do mês, com o assunto de IA do momento, e a barra de prêmios grátis e Pro.
 // Também os prêmios da sequência (3, 7 e 30 dias). O servidor confere e entrega cada prêmio (schema-v3-temporada.sql);
 // a tela só mostra quanto falta e o botão de resgatar.
-import { esc, ic, img, toast } from '../ui.js?v=202612170713';
-import * as C from '../conta.js?v=202612170713';
-import * as D from '../dados.js?v=202612170713';
-import * as F from './forbia.js?v=202612170713';
-import { render, marcarTopoSujo } from '../app.js?v=202612170713';
-import { cssDaTela } from '../ui.js?v=202612170713';
+import { esc, ic, img, toast } from '../ui.js?v=202612170726';
+import * as C from '../conta.js?v=202612170726';
+import * as D from '../dados.js?v=202612170726';
+import * as F from './forbia.js?v=202612170726';
+import { render, marcarTopoSujo } from '../app.js?v=202612170726';
+import { cssDaTela } from '../ui.js?v=202612170726';
 await cssDaTela(import.meta.url);
 
 const hojeBR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
@@ -88,7 +88,7 @@ export async function blocoTemporada() {
   const proximoGatilho = proximo?.gatilho || 'no Passe Pro';
   // O Passe Pro: a arte do passe, o método do mês em destaque (com a própria arte) e as ilhas Pro
   const pro = `<div class="passe-linha pro"><div class="passe-rot com-arte">${img(`${M}passe-pro.webp`, `${M}passe-pro-640.webp`, '')}
-      <span><b>Passe Pro</b><small>${C.pro() ? 'Ativo: tudo da temporada aberto' : 'Vem em qualquer plano Pro'}</small></span>
+      <span><b>Passe Pro</b><small>${C.pro() ? 'Ativo: tudo do método do mês aberto' : 'Vem em qualquer plano Pro'}</small></span>
       ${C.pro() ? '' : `<a class="btn acao passe-cta" href="#/planos">${ic('lock-open')}Liberar o Passe Pro</a>`}</div>
       <ol>
       ${premioBloco({ estado: C.pro() ? 'ganho' : 'trancado', icone: 'map', titulo: pr.ilhas.titulo, texto: `${esc(pr.ilhas.texto)}<span class="pp-lista">${j.ilhas.map((i) => esc(i.titulo)).join(' · ')}</span>`, meta: 'Acesso Pro' })}</ol></div>`;
@@ -106,7 +106,7 @@ export async function blocoTemporada() {
           ${C.pro() ? `<a class="btn pequeno" href="#/temporada/metodo">Abrir o método${ic('arrow-right')}</a>`
             : `<span class="pp-tranca">${ic('lock', 'p')}Abre no Pro</span>`}</div>
         <div class="passe-progresso"><span>Próximo marco <b>${esc(proximoMarco)}</b> <small>${esc(proximoGatilho)}</small></span>
-          <div class="passe-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="${p.ms.length}" aria-valuenow="${p.feitas}" aria-label="Progresso da temporada"><span class="passe-segs" aria-hidden="true">${segs}</span></div></div>
+          <div class="passe-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="${p.ms.length}" aria-valuenow="${p.feitas}" aria-label="Progresso do método do mês"><span class="passe-segs" aria-hidden="true">${segs}</span></div></div>
         <div class="acoes"><a class="btn acao" href="#/jornada/${j.id}">${p.feitas ? 'Continuar' : 'Começar'}${ic('arrow-right')}</a></div>
       </div></div>
     <div class="passe-trilha-cab"><h3>Recompensas</h3></div><div class="passe-trilhas">${pro}${gratis}</div></section>`;
@@ -130,9 +130,9 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   const premio = b.dataset.premio;
   if (premio.startsWith('bau:')) {
-    const B = await import('./bau.js?v=202612170713');
+    const B = await import('./bau.js?v=202612170726');
     const jornada = b.dataset.jornada || (await F.proximaMissao())?.jornada?.id;
-    B.mostrarBauPremio(premio, premio.includes('temporada') ? 'Recompensa da temporada' : 'Recompensa da sequência · 7 dias', jornada);
+    B.mostrarBauPremio(premio, premio.includes('temporada') ? 'Recompensa do método do mês' : 'Recompensa da sequência · 7 dias', jornada);
     return;
   }
   b.disabled = true;
@@ -164,7 +164,7 @@ export async function metodo() {
   return {
     titulo,
     html: `<div class="pagina"><div class="pagina-corpo">
-      ${F.capa({ voltarHTML: F.voltar('#/em-alta', `Temporada ${t.n} · método do mês`), titulo, objetivo: mt.linha || n?.linha || '',
+      ${F.capa({ voltarHTML: F.voltar('#/em-alta', `Em alta · método do mês`), titulo, objetivo: mt.linha || n?.linha || '',
         midia: img(`${M}metodo.webp`, `${M}metodo-640.webp`, titulo, { eager: true }), acoes: F.botaoCopiarLink() })}
       ${mt.oferta ? F.bloco('oferta', `<p>${esc(mt.oferta)}</p>`, 'O que oferecer') : ''}
       ${F.bloco('quem', `<p>${esc(mt.quem_paga || n?.quem_paga || '')}</p>`, 'Para quem vender')}

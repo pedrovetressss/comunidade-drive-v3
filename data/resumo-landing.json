@@ -58,7 +58,7 @@
   {
    "id": "atendimento-whatsapp",
    "titulo": "Coloque uma IA pra atender seus clientes e marcar reuniões",
-   "subtitulo": "Ela responde no WhatsApp, cobra no Pix, marca o horário e organiza cada cliente na etapa certa da venda, com o ZapFlow, grátis e no seu computador.",
+   "subtitulo": "Ela responde no WhatsApp num número secundário, com risco de bloqueio declarado. Para rodar 24h, precisa de servidor.",
    "capa": "assets/midia/capas/jornadas/atendimento-automatico.webp",
    "missoes": 7
   },
@@ -72,7 +72,7 @@
   {
    "id": "crie-seu-app",
    "titulo": "Crie seu app de celular",
-   "subtitulo": "Crie um app de celular com IA, sem programar, e publique no Google Play e na App Store",
+   "subtitulo": "Crie um app de celular com IA, sem programar. Publicar nas lojas tem custo das lojas, declarado nas etapas.",
    "capa": "assets/midia/capas/jornadas/seu-software.webp",
    "missoes": 8
   },
