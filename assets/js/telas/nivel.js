@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA, logoImg } from '../marca.js?v=202612170303';
-import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612170303';
-import * as C from '../conta.js?v=202612170303';
-import * as D from '../dados.js?v=202612170303';
-import * as F from './forbia.js?v=202612170303';
-import { cssDaTela } from '../ui.js?v=202612170303';
+import { MARCA, logoImg } from '../marca.js?v=202612170336';
+import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612170336';
+import * as C from '../conta.js?v=202612170336';
+import * as D from '../dados.js?v=202612170336';
+import * as F from './forbia.js?v=202612170336';
+import { cssDaTela } from '../ui.js?v=202612170336';
 await cssDaTela(import.meta.url);
 
 export async function linhaNivel() {
@@ -139,7 +139,7 @@ function abasCert(atual) {
 const nomeDoMembro = () => (C.E.perfil?.nome || '').trim();
 const avisoNome = () => (nomeDoMembro() ? '' : `<p class="aviso-nome nao-imprime">${ic('info', 'p')} O certificado usa o nome do seu perfil. <a href="#/perfil">Coloque seu nome completo</a> antes de baixar.</p>`);
 async function portaPro(titulo, texto) {
-  return { titulo, html: `${F.voltarSimples('#/nivel')}<div class="card porta">${selo('Certificado · Comunidade DRIVE', 'porta-selo')}<h1 style="font-size:1.75rem">${esc(titulo)}</h1>
+  return { titulo, html: `${F.voltarSimples('#/nivel')}<div class="card porta">${selo('Certificado · Drive AI', 'porta-selo')}<h1 style="font-size:1.75rem">${esc(titulo)}</h1>
     <p class="mudo">${esc(texto)}</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>` };
 }
 
@@ -162,7 +162,7 @@ export async function certificado() {
     classe: 'largo-cert',
     montar: montarCert,
     html: `${abasCert('drive')}${avisoNome()}
-      ${folha({ titulo: 'Progresso na comunidade', nome: nomeDoMembro() || 'Seu nome', texto, seloTxt: 'Certificado de progresso · Comunidade DRIVE', info: ['Progresso', `${at.n} de 5 · ${at.nome}`], previa, admin: C.admin() })}
+      ${folha({ titulo: 'Progresso na comunidade', nome: nomeDoMembro() || 'Seu nome', texto, seloTxt: 'Certificado de progresso · Drive AI', info: ['Progresso', `${at.n} de 5 · ${at.nome}`], previa, admin: C.admin() })}
       ${anexo('O que comprova este certificado', grupos)}`,
   };
 }
@@ -184,7 +184,7 @@ export async function certificadoEngenharia() {
     classe: 'largo-cert',
     montar: montarCert,
     html: `${abasCert('eng')}${avisoNome()}
-      ${folha({ titulo: 'Engenharia de IA', nome: nomeDoMembro() || 'Seu nome', texto, seloTxt: 'Curso completo · Engenharia de IA · Comunidade DRIVE', info: ['Carga do curso', `${sessoes} sessões de estudo`], previa, admin: C.admin() })}
+      ${folha({ titulo: 'Engenharia de IA', nome: nomeDoMembro() || 'Seu nome', texto, seloTxt: 'Curso completo · Engenharia de IA · Drive AI', info: ['Carga do curso', `${sessoes} sessões de estudo`], previa, admin: C.admin() })}
       ${anexo('O que comprova este certificado', grupos)}`,
   };
 }
