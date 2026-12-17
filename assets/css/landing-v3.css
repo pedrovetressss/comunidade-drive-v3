@@ -1286,24 +1286,21 @@ body.lp .lp-unidade-3 .lp-secao{padding-top:20px!important}body.lp .lp-iphone-se
     width: 38px; height: 38px; padding: 9px; border-radius: 50%;
     background: rgba(200, 243, 29, .12); box-sizing: border-box; }
   body.lp .lp-unidade-2 .lp-season-premios li span { grid-column: auto; }
+  /* Pedido do Pedro: sem a imagem do fim do nivel 2 no desktop,
+     so o botao centralizado no tamanho ideal. */
   body.lp .lp-unidade-2 .lp-season-metodo {
-    grid-area: metodo; margin-top: 24px;
-    grid-template-columns: minmax(0, 1fr) 260px; align-items: stretch; }
-  body.lp .lp-unidade-2 .lp-season-metodo-arte img {
-    height: 340px; object-position: center 32%; }
+    grid-area: metodo; margin-top: 32px; background: none; border: 0;
+    grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  body.lp .lp-unidade-2 .lp-season-metodo-link { display: none; }
   body.lp .lp-unidade-2 .lp-season-comecar {
-    margin: 24px; align-self: center; justify-content: center;
-    min-height: 64px; font-size: 1.125rem; }
+    margin: 0; width: min(340px, 100%); justify-content: center;
+    min-height: 60px; font-size: 1.0625rem; }
 
-  /* Nivel 03: arte alinhada ao titulo, lista com divisoria e a
-     escada de niveis mais baixa, sem cortar o personagem. */
-  body.lp #curso .lp-duas { align-items: start; }
-  body.lp .lp-unidade-3 .lp-harness .midia { position: sticky; top: 32px; }
-  body.lp .lp-unidade-3 .lp-harness .midia img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  body.lp .lp-unidade-3 .lp-ilhas { gap: 0; }
-  body.lp .lp-unidade-3 .lp-ilhas li {
-    padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .09); font-size: 1.0625rem; }
-  body.lp .lp-unidade-3 .lp-ilhas li:last-child { border-bottom: 0; }
+  /* Nivel 03: Harness no desenho original (versao das 9:27, pedido
+     do Pedro) — duas colunas centradas, imagem chanfrada a esquerda,
+     etapas em lista numerada simples a direita. Sem regra nova aqui:
+     vale o desenho que ja estava na pagina antes do bloco desktop.
+     So a escada de niveis abaixo mantem o ajuste de altura. */
   body.lp .lp-niveis-bloco { margin-top: 56px; }
   body.lp #lp-niveis .degrau { padding: 16px; gap: 10px; transition: transform .2s, border-color .2s; }
   body.lp #lp-niveis .degrau:hover { transform: translateY(-3px); border-color: rgba(200, 243, 29, .5); }
@@ -1365,6 +1362,5 @@ body.lp .lp-unidade-3 .lp-secao{padding-top:20px!important}body.lp .lp-iphone-se
     grid-template-areas: "selo" "tema" "sub" "ilha" "premios" "metodo"; }
   body.lp .lp-unidade-2 .lp-caminho-uma { margin-top: 32px; }
   body.lp .lp-unidade-2 .lp-ilha-grande { max-width: 340px; }
-  body.lp .lp-unidade-2 .lp-season-metodo { grid-template-columns: minmax(0, 1fr) 220px; }
   body.lp #lp-niveis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
