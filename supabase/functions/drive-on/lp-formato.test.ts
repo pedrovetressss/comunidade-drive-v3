@@ -119,6 +119,8 @@ describe('montarFormatoLP', () => {
     expect(html).toContain('--cor-usuario:#123456');
     expect(html).toContain('--cor-usuario-clara:#abcdef');
     expect(html).toContain('src="imagens/foto-hero.jpg"');
+    expect(html).toContain('.foto-heroi{width:100%');
+    expect(html).toContain('.foto-tile{width:100%');
     expect(html).toContain('<title>Minha Loja</title>');
     expect(html).toContain('content="Descrição da loja"');
   });
