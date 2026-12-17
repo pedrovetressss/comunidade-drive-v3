@@ -8,7 +8,7 @@
 // escolhido; chat, posts, motion e clone não pagam os 444 KB dos formatos.
 // Para atualizar: aprovar o formato novo e rodar o gerador de novo.
 export const HASHES_FORMATOS_LP: Record<string, string> = {
-  "apple": '6306a647541c85c15511979a37d5a6f4896808c3e4f417106dbc5f7d190d4ff1',
+  "apple": '16a735508ac064613e3de7de0eb3c2e589dd56d049e4f1ffdcc45fd0fae49f4b',
   "xray": '9be5e3079b2502982af46b9307c028de4d929f19d4efba93371c39be4317559b',
   "follow-mouse": 'e5842ff9f0efca577b0c478ad7c6aaab435681bd848f8c27a19b67f7b31ed66f',
   "parallax": 'caa6cc881f36af99367c9e87e5c1f4f0197ead8e9e34324531ca2fc36345b932',
