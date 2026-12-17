@@ -24,7 +24,7 @@
     "botao": "Criar conta grátis"
   },
   "pro": {
-    "nome": "Acesso Premium",
+    "nome": "Acesso Pro",
     "resumo": "",
     "itens": [
       {
@@ -150,7 +150,7 @@
   "perguntas": [
     {
       "p": "O que acontece depois que eu pago?",
-      "r": "A Cakto confirma o pagamento e o seu Pro liga sozinho no e-mail que você usou na compra, em poucos minutos. Use o mesmo e-mail da sua conta na Comunidade DRIVE."
+      "r": "A Cakto confirma o pagamento e o seu Acesso Pro liga sozinho no e-mail que você usou na compra, em poucos minutos. Use o mesmo e-mail da sua conta na Drive AI."
     },
     {
       "p": "Comprei com outro e-mail. E agora?",
@@ -158,10 +158,10 @@
     },
     {
       "p": "Como cancelo o mensal ou o anual?",
-      "r": "Pelo link no e-mail da Cakto ou pelo suporte no WhatsApp. O Pro desliga quando a Cakto confirma o cancelamento, e a cobrança seguinte não acontece."
+      "r": "Pelo link no e-mail da Cakto ou pelo suporte no WhatsApp. O Acesso Pro desliga quando a Cakto confirma o cancelamento, e a cobrança seguinte não acontece."
     },
     {
-      "p": "Você avança mais rápido no Pro?",
+      "p": "Você avança mais rápido no Acesso Pro?",
       "r": "Não. Você avança com etapas concluídas, igual para todo mundo."
     }
   ],

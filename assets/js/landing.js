@@ -1,8 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { MARCA } from './marca.js?v=202612170230';
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170230';
-import { sb } from './supabase.js?v=202612170230';
-import * as D from './dados.js?v=202612170230';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170303';
+import { sb } from './supabase.js?v=202612170303';
+import * as D from './dados.js?v=202612170303';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -99,8 +98,8 @@ const SECOES = {
         <span class="lp-ilha-txt"><small>Ilha 38 · o destino final</small><b>${esc(i.jornada_titulo === 'Vire engenheiro de IA' ? 'Aprenda Harness Engineering' : i.jornada_titulo)}</b><span class="lp-ilha-desc">É até aqui que a jornada te leva: agentes de IA funcionando de verdade, criados por você.</span></span></a></li>`).join('')}</ol></div>
       <div class="lp-season-painel"><div class="lp-season-premios-bloco"><h4>Recompensas</h4>
       <ul class="lp-season-premios">
-        <li>${ic('zap','p')}<b>3 dias de Pro grátis</b><span>ao terminar a primeira ilha</span></li>
-        <li>${ic('gift','p')}<b>1 conteúdo Pro pra ficar pra sempre</b><span>ao completar 5 etapas</span></li>
+        <li>${ic('zap','p')}<b>3 dias de Acesso Pro grátis</b><span>ao terminar a primeira ilha</span></li>
+        <li>${ic('gift','p')}<b>1 conteúdo do Acesso Pro pra ficar pra sempre</b><span>ao completar 5 etapas</span></li>
         <li>${ic('sparkles','p')}<b>+1 uso das ferramentas automáticas por dia</b><span>ao completar 2 etapas</span></li>
       </ul></div>
       <div class="lp-season-metodo">
@@ -149,7 +148,7 @@ const SECOES = {
     if (!eng) throw new Error('curso não encontrado nos dados');
     $('#lp-curso-arte').innerHTML = img(eng.capa, v640(eng.capa), eng.titulo);
     $('#lp-curso-linha').textContent = eng.subtitulo;
-    $('#lp-ilhas').innerHTML = eng.ilhas.map((i) => `<li><b>${esc(i.titulo)}</b>${i.pro ? '<span class="fraco"> · Pro</span>' : '<span class="fraco"> · grátis</span>'}</li>`).join('');
+    $('#lp-ilhas').innerHTML = eng.ilhas.map((i) => `<li><b>${esc(i.titulo)}</b><span class="lp-ilha-tag${i.pro ? '' : ' gratis'}">${i.pro ? 'Acesso Pro' : 'grátis'}</span></li>`).join('');
   }, aoFalhar: () => { $('#lp-curso-linha').textContent = ''; $('#lp-ilhas').innerHTML = ''; } },
   niveis: { alvo: '#lp-niveis', montar: async () => {
     const resumo = await D.resumoLanding();
@@ -179,7 +178,7 @@ const SECOES = {
     $('#lp-perguntas').innerHTML = perguntasHTML([]);
     const pla = (await D.resumoLanding()).planos;
     PLANOS = pla;
-    // Pedido do Pedro: só "Ou libere tudo no Pro", sem o preço (o link para #planos continua no index.html)
+    // Pedido do Pedro: só "Ou libere tudo no Acesso Pro", sem o preço (o link para #planos continua no index.html)
     const o = pla.pro.opcoes;
     $('#lp-planos').innerHTML = `<div class="card plano"><h3>${esc(pla.pro.nome)}</h3><p class="mudo">${esc(pla.pro.resumo)}</p>
         <ul>${pla.pro.itens.map((x) => `<li>${ic('check', 'p')}<span>${x.texto ? `<b>${esc(x.titulo)}.</b> ${esc(x.texto)}` : esc(x.titulo)}</span></li>`).join('')}</ul>
@@ -214,7 +213,7 @@ async function montarSecao(nome) {
 
 async function montar() {
   // A logo já está no HTML (index.html), não é inserida por JS — o topo nunca fica vazio no mobile.
-  document.title = `${MARCA.nome} · IA no seu trabalho e no seu negócio`;
+  document.title = 'Drive AI · IA no seu trabalho e no seu negócio'; // nome da comunidade/app (item 11); MARCA.nome segue no app
   await Promise.all(Object.keys(SECOES).map((nome) => montarSecao(nome)));
 }
 // Tentar de novo numa seção: se ela voltar, as outras que falharam pelo
@@ -314,14 +313,14 @@ async function chamarIA(corpo) {
   }
   return data;
 }
-// A oferta retangular do Pro, com os dados reais de data/planos.json — preço e benefícios de verdade, nunca inventados.
+// A oferta retangular do Acesso Pro, com os dados reais de data/planos.json — preço e benefícios de verdade, nunca inventados.
 function ofertaProHTML() {
   const pla = PLANOS;
   if (!pla) return '';
   const mensal = pla.pro.opcoes.find((o) => o.id === 'mensal');
   const anual = pla.pro.opcoes.find((o) => o.id === 'anual');
   return `<aside class="card lp-oferta">
-    <div class="lp-oferta-texto"><span class="rotulo">Pro</span>
+    <div class="lp-oferta-texto"><span class="rotulo">Acesso Pro</span>
       <h3>${esc(pla.pro.resumo)}</h3>
       <p class="lp-oferta-preco">A partir de <b>${esc(pla.a_partir)}</b><small> por mês no plano anual</small></p>
       <ul>${pla.pro.itens.slice(0, 3).map((x) => `<li>${ic('check', 'p')}<span>${esc(x.titulo)}</span></li>`).join('')}</ul>
@@ -407,7 +406,7 @@ function limiteHTML(tipo, estilo) {
   const G = GER[tipo];
   const nome = tipo === 'pagina' && estilo === 'cardapio' ? 'cardápio' : G.nome;
   return `<div class="card pad lp-limite">${ic('lock', 'g')}<h3>Você já usou sua criação grátis de ${nome} de hoje</h3>
-    <p class="mudo">Volte amanhã ou libere mais criações agora com o Pro: até 10 por dia, entre páginas, carrosséis e animações.</p>
+    <p class="mudo">Volte amanhã ou libere mais criações agora com o Acesso Pro: até 10 por dia, entre páginas, carrosséis e animações.</p>
     <div class="acoes"><a class="btn acao" href="app/#/cadastro">Criar conta grátis</a></div>
     ${ofertaProHTML()}</div>`;
 }
@@ -477,7 +476,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612170230');
+          const MO = await import('./motion.js?v=202612170303');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
@@ -530,4 +529,27 @@ document.querySelector('.lp-video-capa')?.addEventListener('click', (e) => {
   new IntersectionObserver((e) => { e[0].isIntersecting ? tocar() : v.pause(); }, { threshold: 0.35 }).observe(v);
   v.addEventListener('ended', () => { v.currentTime = 0; tocar(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tocar(); });
+})();
+
+// Ação fixa na rolagem (pacote aprovado, item 5): saída sempre à mão onde
+// a seção não tem botão próprio, sem CTA no topo. Some quando hero, planos,
+// perguntas ou final estão na tela (ali já há ação) e quando o gerador está
+// aberto (o formulário tem o botão dele e a barra cobriria o campo).
+(() => {
+  const barra = document.getElementById('lp-acao-fixa');
+  if (!barra || !('IntersectionObserver' in window)) return;
+  const comAcao = new Set();
+  const atualizar = () => {
+    const geradorAberto = document.querySelector('#lp-gerador form');
+    barra.hidden = comAcao.size > 0 || Boolean(geradorAberto);
+  };
+  const observador = new IntersectionObserver((entradas) => {
+    for (const e of entradas) e.isIntersecting ? comAcao.add(e.target) : comAcao.delete(e.target);
+    atualizar();
+  }, { threshold: 0.12 });
+  for (const seletor of ['.lp-heroi', '#planos', '#perguntas', '.lp-final']) {
+    const el = document.querySelector(seletor);
+    if (el) observador.observe(el);
+  }
+  new MutationObserver(atualizar).observe(document.getElementById('lp-gerador'), { childList: true });
 })();
