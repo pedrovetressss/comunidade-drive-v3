@@ -10,6 +10,15 @@ import { arteBanco } from './midia.ts';
 // O Gemini escreve o texto e descreve a arte da capa; a capa usa foto pronta do banco. Se o banco não achar nada, vale a ilustração em SVG que o Gemini desenhou.
 // O site desenha os slides (o set visual, o logo e as fotos da pessoa ficam no navegador) e baixa os PNG.
 const OBJETIVOS = ['Atrair seguidores', 'Ensinar', 'Vender'];
+// Estilos visuais aprovados pelo Pedro: a versão boa é o padrão e
+// panorâmico/editorial/bento são os desenhos novos. O front manda
+// briefing.estiloVisual, o resultado devolve o estilo aceito para ele
+// desenhar os slides naquele desenho, e o registro grava o estilo na
+// chamada. Estilo ausente ou fora da lista cai na versão boa.
+export const ESTILOS_VISUAIS_CARROSSEL = ['versao-boa', 'panoramico', 'editorial', 'bento'] as const;
+export type EstiloVisualCarrossel = typeof ESTILOS_VISUAIS_CARROSSEL[number];
+export const ehEstiloVisualCarrossel = (v: unknown): v is EstiloVisualCarrossel =>
+  typeof v === 'string' && (ESTILOS_VISUAIS_CARROSSEL as readonly string[]).includes(v);
 const FORMATOS_CAR = ['Lista', 'Erro x certo', 'Passo a passo', 'Mito x verdade', 'Antes e depois'];
 
 // Fotos da capa e dos slides vêm do banco de imagens.
@@ -70,6 +79,8 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
   const paleta = paletaDoBriefing(briefing?.paleta);
   const objetivo = OBJETIVOS.includes(String(briefing?.objetivo)) ? String(briefing?.objetivo) : OBJETIVOS[0];
   const formato = FORMATOS_CAR.includes(String(briefing?.formato)) ? String(briefing?.formato) : FORMATOS_CAR[0];
+  const estiloVisualInformado = ehEstiloVisualCarrossel(briefing?.estiloVisual);
+  const estiloVisual: EstiloVisualCarrossel = ehEstiloVisualCarrossel(briefing?.estiloVisual) ? briefing.estiloVisual : 'versao-boa';
   const n = Math.min(8, Math.max(3, Math.round(Number(briefing?.slides) || 5)));
   const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((x) => x.replace(/\./g, '').split(',')[0]));
   const sistema = await texto('carrossel.md');
@@ -122,12 +133,17 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
       svg: svgSeguro(d.arte?.svg),
     };
   }, falhar, anon, prazoFinal ? prazoFinal - 3000 : undefined);
-  if (!g.valor) { await registrar(uid, 'carrossel', g, 0, { prazoFinal }); return null; }
+  if (!g.valor) { await registrar(uid, 'carrossel', g, 0, { estilo: estiloVisual, prazoFinal }); return null; }
   const v = g.valor as Record<string, unknown> & { arte: { prompt: string; busca: string; foto_usuario: number }; svg: string; slides: { foto_usuario: number }[] };
   // Com foto da pessoa ('minha'), a capa usa a foto dela. Sem ela: foto pronta do banco de imagens; se o banco não achar
   // nada, a ilustração em SVG que o Gemini desenhou (grátis, já veio na resposta)
-  // Até 3 slides do miolo (4 com 6 ou mais) ganham foto própria do banco (a IA escolhe quais)
-  const alvoFotos = n >= 6 ? 4 : 3, todos = v.slides as Record<string, unknown>[];
+  // Até 3 slides do miolo (4 com 6 ou mais) ganham foto própria do banco
+  // (a IA escolhe quais). Nos estilos visuais novos aprovados, foto real
+  // em todos os slides quando possível: o alvo sobe para n e cada slide
+  // sem foto da pessoa busca a sua no banco (slide com foto_usuario já
+  // tem foto real, a da pessoa). Sem estiloVisual informado, o caminho
+  // antigo não muda.
+  const alvoFotos = estiloVisualInformado ? n : n >= 6 ? 4 : 3, todos = v.slides as Record<string, unknown>[];
   const slidesFoto = todos.filter((s) => Number(s.foto_usuario) < 0 && (s.foto || s.busca)).slice(0, alvoFotos);
   // A IA marcou menos slides do que devia: os que faltam ganham foto do assunto do próprio slide, alternados
   for (const s of todos.filter((_, k) => k % 2 === 0).concat(todos)) {
@@ -143,8 +159,8 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
   );
   slidesFoto.forEach((s, k) => { if (fotos[k]) s.imagem = fotos[k]; });
   for (const s of v.slides as Record<string, unknown>[]) { delete s.foto; delete s.busca; }
-  await registrar(uid, 'carrossel', g, (arte ? 1 : 0) + fotos.filter(Boolean).length, { fotosPor, custoExtraUsd: custoEmbeddingUsd, tokensExtraIn: tokensEmbedding, prazoFinal });
-  return { ...v, objetivo, formato, imagem: arte, foto_usuario: v.arte.foto_usuario, paleta: paletaCarrossel(paleta), modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
+  await registrar(uid, 'carrossel', g, (arte ? 1 : 0) + fotos.filter(Boolean).length, { estilo: estiloVisual, fotosPor, custoExtraUsd: custoEmbeddingUsd, tokensExtraIn: tokensEmbedding, prazoFinal });
+  return { ...v, objetivo, formato, estiloVisual, imagem: arte, foto_usuario: v.arte.foto_usuario, paleta: paletaCarrossel(paleta), modelo: g.modelo, ms: g.ms, tentativas: g.tentativas.length, fotosPor };
 }
 
 // Toda manhã com aprovação (parte 3.5): o pg_cron chama a função com o segredo, 1 pessoa por chamada; o rascunho espera o "Aprovar"

@@ -1,6 +1,7 @@
 // Formatos premium (decisão do Pedro): LP Apple grátis; xray,
-// follow-mouse e parallax Pro, cada um com o efeito-identidade embutido;
-// cardápio grátis com GSAP+Motion; perfil de expert Pro. HTML pronto em
+// follow-mouse, parallax, veltra, popcorn e sillage Pro, cada um com a
+// identidade embutida; cardápio preto giz grátis com GSAP+Motion; perfil
+// de expert Pro. HTML pronto em
 // todos: a IA escreve só os textos dos espaços [data-texto], a partir do
 // briefing e da receita daquele estilo quando ela existe; estrutura, CSS,
 // ordem das seções e efeito não mudam. O servidor monta o HTML final a
@@ -13,7 +14,7 @@
 import { carregarFormato } from './formatos-lp.ts';
 
 // Item 65: o HTML de cada estilo só entra na memória quando aquele estilo
-// é o escolhido. Antes, importar este módulo carregava os 6 formatos
+// é o escolhido. Antes, importar este módulo carregava todos os formatos
 // (444 KB) em toda partida da função, inclusive chat/posts/motion/clone.
 // Quem usa as funções síncronas abaixo (espaços, validação, montagem)
 // chama garantirFormato(estilo) antes — a ação da LP faz isso ao começar.
@@ -25,7 +26,7 @@ export async function garantirFormato(estilo: string): Promise<void> {
 }
 const formatoCarregado = (estilo: string): string => formatosCarregados.get(estilo) || '';
 
-export const ESTILOS_FORMATO = ['apple', 'xray', 'follow-mouse', 'parallax', 'cardapio', 'perfil-expert'] as const;
+export const ESTILOS_FORMATO = ['apple', 'xray', 'follow-mouse', 'parallax', 'cardapio', 'perfil-expert', 'veltra', 'popcorn', 'sillage'] as const;
 // Tipo de cada formato na biblioteca: o servidor devolve junto da geração
 // para o front nomear a entrega (página, cardápio ou perfil) sem adivinhar.
 export const tipoDoFormato = (estilo: string): string =>
@@ -90,11 +91,15 @@ export function espacosFoto(estilo: string): string[] {
 // A garantia da LP é o grupo original; cardápio e perfil seguem a mesma
 // regra para item, categoria, oferta, destaque, prova e depoimento.
 export const ESPACOS_GARANTIA = ['garantia-valor', 'garantia-texto'] as const;
-const GRUPOS_OPCIONAIS: Record<string, Record<string, string[]>> = {
-  apple: { garantia: [...ESPACOS_GARANTIA] },
-  xray: { garantia: [...ESPACOS_GARANTIA] },
-  'follow-mouse': { garantia: [...ESPACOS_GARANTIA] },
-  parallax: { garantia: [...ESPACOS_GARANTIA] },
+// Cardápio e perfil têm grupos com dependência entre categorias/itens que
+// o nome do espaço não revela (categoria-2 carrega item-2-1), então os
+// grupos deles ficam explícitos. Os demais estilos — os atuais e os novos
+// (veltra, popcorn, sillage) — derivam os grupos do próprio formato
+// carregado, em gruposOpcionais(): garantia pelo par conhecido e qualquer
+// bloco data-opcional="grupo" pelos espaços grupo-* que ele contém.
+// Estilo novo que segue o padrão de espaços não precisa de código novo:
+// marcou data-opcional no HTML aprovado, o grupo já nasce opcional aqui.
+const GRUPOS_OPCIONAIS_EXPLICITOS: Record<string, Record<string, string[]>> = {
   cardapio: {
     'fato-1': ['fato-1-valor', 'fato-1-rotulo'],
     'fato-2': ['fato-2-valor', 'fato-2-rotulo'],
@@ -129,12 +134,48 @@ const GRUPOS_OPCIONAIS: Record<string, Record<string, string[]>> = {
 };
 // Espaços opcionais sozinhos: preço, selo, credencial e cargo só existem
 // se o briefing trouxer; ausentes, o elemento sai sem derrubar o bloco.
-const ESPACOS_OPCIONAIS_SOLO = (estilo: string, nome: string): boolean =>
-  (estilo === 'cardapio' && (nome.endsWith('-preco') || nome === 'destaque-selo' || nome === 'oferta-eyebrow'))
-  || (estilo === 'perfil-expert' && (nome === 'credencial' || nome === 'depoimento-cargo'));
+// Vale pelo nome do espaço, em qualquer estilo — estilo novo com
+// *-preco ou credencial herda a regra sem entrar numa lista.
+const ESPACOS_OPCIONAIS_SOLO = (nome: string): boolean =>
+  nome.endsWith('-preco') || nome === 'destaque-selo' || nome === 'oferta-eyebrow'
+  || nome === 'credencial' || nome === 'depoimento-cargo';
+
+// Grupos opcionais do estilo: explícitos no cardápio/perfil; nos outros,
+// derivados do formato carregado (garantia + blocos data-opcional).
+// Espaço solo (preço, selo…) nunca entra como campo obrigatório do grupo
+// que o contém: item sem preço continua item, só sai o preço.
+const cacheGrupos = new Map<string, Record<string, string[]>>();
+function gruposOpcionais(estilo: string): Record<string, string[]> {
+  const explicito = GRUPOS_OPCIONAIS_EXPLICITOS[estilo];
+  if (explicito) return explicito;
+  const achou = cacheGrupos.get(estilo);
+  if (achou) return achou;
+  const nomes = espacosTexto(estilo).map((e) => e.nome);
+  const grupos: Record<string, string[]> = {};
+  if (ESPACOS_GARANTIA.every((nome) => nomes.includes(nome))) {
+    grupos.garantia = [...ESPACOS_GARANTIA];
+  }
+  const html = formatoCarregado(estilo).replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+  const marcados = [...new Set([...html.matchAll(/data-opcional="([^"]+)"/g)].map((m) => m[1]))];
+  for (const grupo of marcados) {
+    if (grupos[grupo]) continue;
+    // Campo de grupo mais específico aninhado (oferta-item-2 dentro de
+    // oferta) pertence ao grupo dele, não ao de fora: omitir o item 2
+    // não pode derrubar a oferta inteira na validação.
+    const campos = nomes.filter((nome) =>
+      (nome === grupo || nome.startsWith(`${grupo}-`)) && !ESPACOS_OPCIONAIS_SOLO(nome)
+      && !marcados.some((outro) => outro !== grupo && outro.length > grupo.length
+        && (nome === outro || nome.startsWith(`${outro}-`))));
+    if (campos.length) grupos[grupo] = campos;
+  }
+  // Só grava no cache com o formato carregado: antes disso os espaços vêm
+  // vazios e o grupo derivado sairia errado para o resto da partida.
+  if (formatoCarregado(estilo)) cacheGrupos.set(estilo, grupos);
+  return grupos;
+}
 const ehOpcional = (estilo: string, nome: string): boolean =>
-  ESPACOS_OPCIONAIS_SOLO(estilo, nome)
-  || Object.values(GRUPOS_OPCIONAIS[estilo] || {}).some((grupo) => grupo.includes(nome));
+  ESPACOS_OPCIONAIS_SOLO(nome)
+  || Object.values(gruposOpcionais(estilo)).some((grupo) => grupo.includes(nome));
 
 // Validação nova da geração: JSON dos espaços, texto não vazio e dentro do
 // limite de cada espaço. Reparo local seguro antes de rejeitar: HTML é
@@ -152,7 +193,7 @@ export function validarTextosFormato(texto: string, estilo: string): Record<stri
     : '';
   const textos: Record<string, string> = {};
   const erros: string[] = [];
-  const grupos = GRUPOS_OPCIONAIS[estilo] || {};
+  const grupos = gruposOpcionais(estilo);
   const grupoAusente = new Set<string>();
   for (const [grupo, campos] of Object.entries(grupos)) {
     const presentes = campos.filter((nome) => limpo(nome));
@@ -169,7 +210,7 @@ export function validarTextosFormato(texto: string, estilo: string): Record<stri
     'item-2-2': ['categoria-2'], 'item-2-3': ['categoria-2', 'item-2-2'],
     'item-3-2': ['categoria-3'], 'item-3-3': ['categoria-3', 'item-3-2'],
     'prova-3': ['prova-2'], 'oferta-item-3': ['oferta-item-2'],
-    'passo-3': ['passo-2'], 'faq-3': ['faq-2'],
+    'passo-3': ['passo-2'], 'faq-3': ['faq-2'], 'faq-4': ['faq-3'],
   };
   for (const [grupo, pais] of Object.entries(DEPENDENCIAS)) {
     if (!grupos[grupo] || grupoAusente.has(grupo)) continue;
@@ -183,7 +224,7 @@ export function validarTextosFormato(texto: string, estilo: string): Record<stri
     Object.entries(grupos).some(([grupo, campos]) => grupoAusente.has(grupo) && campos.includes(nome));
   for (const { nome, limite } of espacosTexto(estilo)) {
     if (campoDeGrupoAusente(nome)) continue;
-    if (ESPACOS_OPCIONAIS_SOLO(estilo, nome) && !limpo(nome)) continue;
+    if (ESPACOS_OPCIONAIS_SOLO(nome) && !limpo(nome)) continue;
     let valor = limpo(nome);
     if (!valor) { erros.push(`texto faltando ou vazio: ${nome}`); continue; }
     if (valor.length > limite) {
@@ -249,6 +290,9 @@ export function instrucaoTextosFormato(estilo: string, receita: string, briefing
     '- A promessa descreve o trabalho e para quem ele é, sem promessa de resultado que o briefing não faz.',
   ] : [
     '- Garantia só existe se o briefing traz garantia: nesse caso preencha garantia-valor e garantia-texto com o que está lá. Sem garantia no briefing, omita os dois espaços do JSON — a seção sai da página em vez de inventar uma.',
+    ...(Object.keys(gruposOpcionais(estilo)).filter((g) => g !== 'garantia').length
+      ? [`- Grupos opcionais deste formato (${Object.keys(gruposOpcionais(estilo)).filter((g) => g !== 'garantia').join(', ')}): preencha só os que o briefing sustenta, sempre inteiros (título e texto juntos); grupo sem fato no briefing é omitido inteiro do JSON, nunca inventado para completar a página. Preço, selo e credencial só entram com o dado no briefing.`]
+      : []),
   ];
   return [
     `Você escreve só os textos de ${nomePagina}.`,
@@ -457,14 +501,12 @@ export function montarFormatoLP(estilo: string, m: MontagemFormato): string {
   // com o mesmo data-opcional), em vez de entregar o exemplo. Espaço
   // opcional sozinho ausente (preço, selo, credencial, cargo) remove só
   // o elemento. A garantia da LP segue o mesmo caminho.
-  const grupos = GRUPOS_OPCIONAIS[estilo] || {};
+  const grupos = gruposOpcionais(estilo);
   for (const [grupo, campos] of Object.entries(grupos)) {
     if (!campos.some((nome) => m.textos[nome])) html = removerBlocos(html, 'data-opcional', grupo);
   }
-  if (estilo === 'cardapio' || estilo === 'perfil-expert') {
-    for (const { nome } of espacosTexto(estilo)) {
-      if (ESPACOS_OPCIONAIS_SOLO(estilo, nome) && !m.textos[nome]) html = removerBlocos(html, 'data-texto', nome);
-    }
+  for (const { nome } of espacosTexto(estilo)) {
+    if (ESPACOS_OPCIONAIS_SOLO(nome) && !m.textos[nome]) html = removerBlocos(html, 'data-texto', nome);
   }
   if (!m.textos['garantia-valor']) {
     html = html.replace(/<section class="garantia"[^>]*>[\s\S]*?<\/section>/i, '');

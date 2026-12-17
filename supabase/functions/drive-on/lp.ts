@@ -20,11 +20,14 @@ const ESTILOS_LP: Record<string, EstiloLP> = {
   apple: estiloLP('Minimalista Premium · Apple', 'Galeria de produto: muito espaço, título grande e leve, foto protagonista, um único destaque de cor, sem sombras decorativas.', ['#ffffff', '#f5f5f7', '#1d1d1f', '#6e6e73', '#ffffff', '#e0e0e0'], '8px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'gallery', [], 'none'),
   'follow-mouse': estiloLP('Follow the Mouse · Pixel Perfect', 'Vídeo real de um personagem controlado pelo deslocamento horizontal do cursor, sem autoplay; começa no meio e fica estático no toque e com movimento reduzido.', ['#0b0d12', '#141820', '#f5f6f8', '#aeb3be', '#11151c', 'rgba(255,255,255,.12)'], '14px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'cinematic'),
   xray: estiloLP('Lanterna de Raio-X · Pixel Perfect', 'Duas imagens distintas e alinhadas: uma base e uma revelação real sobreposta por uma máscara radial suave, controlada por mouse ou toque.', ['#10131a', '#191e28', '#f7f8fb', '#b4bac5', '#151a22', 'rgba(255,255,255,.12)'], '16px', 'Inter,system-ui,sans-serif', 'cinematic'),
-  cardapio: estiloLP('Cardápio · Motion e GSAP', 'Cardápio premium pronto: foto protagonista, destaque do mais pedido, categorias com preço legível e pedido por item no WhatsApp, com GSAP e Motion embutidos.', ['#fff8ec', '#f7ead2', '#2a1503', '#7a5a3a', '#ffffff', '#e8d5b5'], '18px', 'Georgia,serif', 'cardapio'),
+  cardapio: estiloLP('Cardápio Preto Giz · Motion e GSAP', 'Cardápio premium pronto em quadro-negro: fundo preto total, escrita em giz, destaque âmbar do mais pedido, categorias com preço legível e pedido por item no WhatsApp, com GSAP e Motion embutidos.', ['#000000', '#000000', '#f7f3e8', '#cfc8b8', '#0a0a0a', 'rgba(247,243,232,.22)'], '18px', '"Cabin Sketch",Georgia,serif', 'cardapio'),
   'perfil-expert': estiloLP('Perfil de Expert · Pro', 'Perfil pessoal premium pronto: foto protagonista, autoridade só com fato do briefing, oferta, método em caderno de trabalho e chamada para WhatsApp/Instagram.', ['#faf7ff', '#f1eaff', '#24103d', '#6b5a8a', '#ffffff', '#ddd0f5'], '18px', 'Georgia,serif', 'perfil'),
   parallax: estiloLP('Paisagem em Camadas 3D · Pixel Perfect', 'Camadas separadas e alinhadas em fundo, meio e frente, com transparência preservada e parallax amortecido; texto e CTA ficam imóveis e legíveis.', ['#10191a', '#182526', '#f5f8f5', '#b1c0b9', '#172221', 'rgba(255,255,255,.12)'], '18px', 'system-ui,-apple-system,"Segoe UI",sans-serif', 'cinematic', ['reveal']),
+  veltra: estiloLP('Veltra · Campanha Esportiva Pro', 'Campanha esportiva pronta: foto protagonista em tela cheia, tipografia condensada inclinada de outdoor, laranja racing sobre grafite e branco, energia de pista sem poluir a oferta.', ['#fffefb', '#eeede9', '#151412', '#635d58', '#ffffff', '#e3e0d8'], '10px', 'Barlow,system-ui,sans-serif', 'veltra', [], '0 10px 30px rgba(21,20,18,.12)', '"Barlow Condensed",Barlow,sans-serif'),
+  popcorn: estiloLP('Popcorn · Loja Divertida Pro', 'Loja divertida pronta: vermelho cereja de fundo, letra gorda inclinada, foto protagonista gigante e clima de balcão de pipoca, com amarelo e creme nos destaques.', ['#d8132b', '#fff3cf', '#33060c', '#8e0d12', '#fff6dc', '#ffd23c'], '20px', '"Hind Madurai",system-ui,sans-serif', 'popcorn', [], '0 10px 30px rgba(51,6,12,.18)', 'Lemon,Georgia,serif'),
+  sillage: estiloLP('Sillage · Editorial Pro', 'Editorial premium pronto: preto e branco com cinzas, tipografia grande de revista, foto protagonista e respiro de agência criativa de luxo, beleza e moda.', ['#ffffff', '#0b0b0b', '#0b0b0b', '#676767', '#ffffff', '#cfcfcf'], '4px', '"Instrument Sans",system-ui,sans-serif', 'sillage', [], 'none', '"Mozilla Headline","Instrument Sans",sans-serif'),
 };
-const ESTILOS_PRO_LP = new Set(['follow-mouse', 'parallax', 'xray', 'perfil-expert']);
+const ESTILOS_PRO_LP = new Set(['follow-mouse', 'parallax', 'xray', 'perfil-expert', 'veltra', 'popcorn', 'sillage']);
 // Receita de cada estilo (Fase 2): só o arquivo do estilo escolhido entra no
 // contexto da IA, nunca os outros. Arquivo ausente no deploy = sem receita
 // (a instrução do formato segue sem receita), sem quebrar a geração.
@@ -242,8 +245,9 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
   const fotosUsuario = fotosDoBriefing(briefing?.fotos_usuario);
   const moderno = typeof briefing?.briefing === 'string';
   // Formato premium pronto (decisão do Pedro): LP Apple grátis; xray,
-  // follow-mouse e parallax Pro com o efeito-identidade embutido;
-  // cardápio grátis; perfil de expert Pro. Estilo fora dos 6 não gera
+  // follow-mouse, parallax, veltra, popcorn e sillage Pro com a
+  // identidade embutida; cardápio preto giz grátis; perfil de expert
+  // Pro. Estilo fora dos 9 não gera
   // mais — prepararBriefingLP já barra no handler; aqui o fallback é o
   // Apple, nunca um estilo removido da oferta.
   const estilo: EstiloFormato = ehEstiloFormato(briefing?.estilo) ? briefing.estilo : 'apple';
@@ -282,7 +286,7 @@ export async function lp(uid: string, briefing: Record<string, unknown>, falhar:
     return briefing;
   });
   // Item 65: só o formato deste estilo entra na memória, agora que ele foi
-  // escolhido — os outros 5 não pesam nesta geração nem nas outras ações.
+  // escolhido — os outros não pesam nesta geração nem nas outras ações.
   const [receitaInfo] = await Promise.all([receitaEstilo(estilo), garantirFormato(estilo)]);
   let embeddingOk = false;
   let embeddingMotivo: string | null = null;
