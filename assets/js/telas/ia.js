@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612171735';
-import { sb } from '../supabase.js?v=202612171735';
-import { md } from '../markdown.js?v=202612171735';
-import * as C from '../conta.js?v=202612171735';
-import { esfera } from '../esfera.js?v=202612171735';
-import { voltarSimples } from './forbia.js?v=202612171735';
-import { ICONES } from '../icones.js?v=202612171735';
-import { cssDaTela } from '../ui.js?v=202612171735';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612171738';
+import { sb } from '../supabase.js?v=202612171738';
+import { md } from '../markdown.js?v=202612171738';
+import * as C from '../conta.js?v=202612171738';
+import { esfera } from '../esfera.js?v=202612171738';
+import { voltarSimples } from './forbia.js?v=202612171738';
+import { ICONES } from '../icones.js?v=202612171738';
+import { cssDaTela } from '../ui.js?v=202612171738';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612171735'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612171738'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -46,7 +46,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612171735').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
+  setTimeout(() => import('../sinal.js?v=202612171738').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
 }
 
 // =====================================================================================
@@ -2240,7 +2240,9 @@ async function desenharEducacional(ctx, info) {
       const fotoItem = await fotoDoSlide(r, { tipo: 'miolo', ...itens[k] }, k + 1, info.m, null);
       await slotEdu(ctx, fotoItem, x, y, itemW, fotoH, itens[k].icone, azul);
       const nome = caber(ctx, itens[k].titulo, 700, corpo, 31, 230, 40, 1.1).linhas[0];
-      pilulaEdu(ctx, nome, itens[k].destaque, x + itemW / 2, y + fotoH + 18, corpo, azul);
+      ctx.font = `700 31px ${corpo}`;
+      const destPill = itens[k].destaque && ctx.measureText(`${nome} ${itens[k].destaque}`).width <= 262 ? itens[k].destaque : '';
+      pilulaEdu(ctx, nome, destPill, x + itemW / 2, y + fotoH + 18, corpo, azul);
     }
   } else if (s.tipo === 'miolo') {
     const nome = s.destaque && s.titulo.toLowerCase().endsWith(s.destaque.toLowerCase()) ? s.titulo.slice(0, s.titulo.length - s.destaque.length).trim() : s.titulo;
