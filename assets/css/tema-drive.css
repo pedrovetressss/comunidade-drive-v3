@@ -431,3 +431,13 @@ body.lp .lp-caminho-cinco { display: none; }
      do botão do resto do card. */
   body.lp .lp-unidade-2 .lp-season-premios li:last-child { border-bottom: 0; }
 }
+
+/* ---------- Barras do card 02 e pill do Harness (pedido do Pedro) ----------
+   A regra de uma barra só valia só no desktop; no mobile sobravam duas
+   antes do Começar: a divisória do último item de recompensas e a da
+   área do botão. Agora vale em qualquer largura. */
+body.lp .lp-unidade-2 .lp-season-premios li:last-child { border-bottom: 0; }
+/* Pill "Nível avançado" menor ainda, desktop e mobile, no fim do título. */
+body.lp #t-curso .lp-selo-avancado {
+  font-size: 9px; padding: 2px 7px; letter-spacing: .1em;
+}
