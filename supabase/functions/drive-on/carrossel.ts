@@ -10,12 +10,14 @@ import { arteBanco } from './midia.ts';
 // O Gemini escreve o texto e descreve a arte da capa; a capa usa foto pronta do banco. Se o banco não achar nada, vale a ilustração em SVG que o Gemini desenhou.
 // O site desenha os slides (o set visual, o logo e as fotos da pessoa ficam no navegador) e baixa os PNG.
 const OBJETIVOS = ['Atrair seguidores', 'Ensinar', 'Vender'];
-// Estilos visuais aprovados pelo Pedro: a versão boa é o padrão e
-// panorâmico/editorial/bento são os desenhos novos. O front manda
+// Estilos visuais aprovados pelo Pedro: a versão boa é o padrão,
+// panorâmico/editorial/bento são os desenhos 2027 e educacional é o
+// template de personagens recortados com painéis de exemplo (aprovado
+// em 2026-12-17; a IA preenche tag, pedido e painel de cada slide). O front manda
 // briefing.estilo_visual (o formulário) ou estiloVisual, o resultado devolve os dois nomes do estilo aceito para ele
 // desenhar os slides naquele desenho, e o registro grava o estilo na
 // chamada. Estilo ausente ou fora da lista cai na versão boa.
-export const ESTILOS_VISUAIS_CARROSSEL = ['versao-boa', 'panoramico', 'editorial', 'bento'] as const;
+export const ESTILOS_VISUAIS_CARROSSEL = ['versao-boa', 'panoramico', 'editorial', 'bento', 'educacional'] as const;
 export type EstiloVisualCarrossel = typeof ESTILOS_VISUAIS_CARROSSEL[number];
 export const ehEstiloVisualCarrossel = (v: unknown): v is EstiloVisualCarrossel =>
   typeof v === 'string' && (ESTILOS_VISUAIS_CARROSSEL as readonly string[]).includes(v);
@@ -94,6 +96,35 @@ export function variacaoVisualSlide(indice: number) {
   };
 }
 
+// Painel de exemplo do estilo educacional: a IA escolhe a variante e
+// preenche os slots; aqui só entra o que cabe no desenho e não inventa
+// número (barra só com valor que estava no briefing).
+export const VARIANTES_PAINEL_EDUCACIONAL = ['barras', 'roteiro', 'cards', 'matriz'] as const;
+export function limparPainelEducacional(p: unknown, numeros: Set<string>, fix: (s: unknown, max: number) => string) {
+  const painel = (p && typeof p === 'object' ? p : {}) as Record<string, unknown>;
+  const variante = (VARIANTES_PAINEL_EDUCACIONAL as readonly string[]).includes(String(painel.variante)) ? String(painel.variante) : '';
+  if (!variante) return null;
+  const linhasBrutas = Array.isArray(painel.linhas) ? painel.linhas.slice(0, 4) as Record<string, unknown>[] : [];
+  const linhas = linhasBrutas.map((l) => ({
+    nome: fix(l?.nome, 42),
+    valor: Number(l?.valor) || 0,
+    tempo: fix(l?.tempo, 16),
+    texto: fix(l?.texto, 150),
+    celulas: (Array.isArray(l?.celulas) ? l.celulas.slice(0, 2) : []).map((c) => fix(c, 36)),
+  })).filter((l) => l.nome || l.texto);
+  const cards = (Array.isArray(painel.cards) ? painel.cards.slice(0, 2) as Record<string, unknown>[] : [])
+    .map((c) => ({ titulo: fix(c?.titulo, 42), texto: fix(c?.texto, 90), destaque: c?.destaque === true }))
+    .filter((c) => c.titulo && c.texto);
+  if (variante === 'barras') {
+    const comNumero = linhas.filter((l) => l.nome && l.valor > 0 && numeros.has(String(Math.round(l.valor))));
+    if (comNumero.length < 2) return null;
+    return { variante, rotulo: fix(painel.rotulo, 48), intro: '', conclusao: fix(painel.conclusao, 130), linhas: comNumero, cards: [] };
+  }
+  if (variante === 'cards' && cards.length < 2) return null;
+  if ((variante === 'roteiro' || variante === 'matriz') && linhas.length < 2) return null;
+  return { variante, rotulo: fix(painel.rotulo, 48), intro: fix(painel.intro, 130), conclusao: fix(painel.conclusao, 130), linhas, cards };
+}
+
 // Fotos da capa e dos slides vêm do banco de imagens.
 export async function fotosCarrossel(
   capaBusca: string | null,
@@ -158,7 +189,15 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
   const estiloVisual: EstiloVisualCarrossel = estiloPedido ?? 'versao-boa';
   const n = Math.min(8, Math.max(3, Math.round(Number(briefing?.slides) || 5)));
   const numeros = new Set((Object.values(b).join(' ').match(/\d[\d.]*(?:,\d+)?/g) || []).map((x) => x.replace(/\./g, '').split(',')[0]));
-  const sistema = await texto('carrossel.md');
+  const sistemaBase = await texto('carrossel.md');
+  const sistema = estiloVisual === 'educacional' ? sistemaBase + `
+## Estilo educacional (template aprovado)
+- Capa vira grade dos itens: título da capa é a pergunta/tema que reúne os itens; subtítulo curto com o recorte (ex.: "do X ao Y").
+- Cada slide é UM item ensinado: titulo = nome curto do item (1–3 palavras); destaque = complemento curto do nome (versão, nível) ou vazio; tag = pílula curta de quando usar (até 5 palavras); texto = descrição de quando usar, 12–24 palavras, com a parte-chave repetida em destaque quando couber.
+- pedido_rotulo: "Teu pedido" ou "Uma dúvida comum"; pedido: o pedido/dúvida real que a pessoa faria sobre aquele item, entre aspas, até 28 palavras, usando só o briefing.
+- painel: exemplo concreto do item. variante "barras" só com números que estão no briefing (valor exato); sem número no briefing use "roteiro" (tempo + texto), "cards" (2 cards comparando, um com destaque:true) ou "matriz" (nome + 2 celulas). rotulo curto do painel, conclusao de 1 frase quando ajudar. Varie a variante entre slides.
+- busca/foto de cada slide: personagem, objeto ou produto único sobre fundo branco ou claro sólido, para recorte transparente (ex.: "personagem 3D laranja fundo branco"). Nunca cena com fundo complexo.
+- Final vira resumo: titulo = pergunta de escolha; texto = convite curto; cta = "Salva esse post" ou ação do briefing.` : sistemaBase;
   const str = { type: 'string' };
   const dados = moderno ? { ...(negocioSeparado ? { negocio: b.negocio } : {}), briefing: b.briefing, tom: b.tom, objetivo, formato, slides: String(n), paleta: JSON.stringify(paleta || {}) }
     : { ...b, objetivo, formato, slides: String(n), paleta: JSON.stringify(paleta || {}) };
@@ -173,7 +212,11 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
         type: 'object', required: ['pauta', 'titulo', 'capa', 'slides', 'final', 'legenda', 'hashtags', 'arte'], properties: {
           pauta: str, titulo: str,
           capa: { type: 'object', required: ['titulo', 'subtitulo'], properties: { titulo: str, subtitulo: str } },
-          slides: { type: 'array', minItems: n, maxItems: n, items: { type: 'object', required: ['titulo', 'texto', 'icone', 'destaque', 'foto_usuario'], properties: { titulo: str, texto: str, icone: { type: 'string', enum: ICONES_CAR }, destaque: str, antes: str, foto: str, busca: str, foto_usuario: { type: 'integer', minimum: -1, maximum: 2 } } } },
+          slides: { type: 'array', minItems: n, maxItems: n, items: { type: 'object', required: ['titulo', 'texto', 'icone', 'destaque', 'foto_usuario'], properties: { titulo: str, texto: str, icone: { type: 'string', enum: ICONES_CAR }, destaque: str, antes: str, foto: str, busca: str, foto_usuario: { type: 'integer', minimum: -1, maximum: 2 },
+                tag: str, pedido_rotulo: str, pedido: str,
+                painel: { type: 'object', properties: { variante: { type: 'string', enum: [...VARIANTES_PAINEL_EDUCACIONAL] }, rotulo: str, intro: str, conclusao: str,
+                  linhas: { type: 'array', items: { type: 'object', properties: { nome: str, valor: { type: 'number' }, tempo: str, texto: str, celulas: { type: 'array', items: str } } } },
+                  cards: { type: 'array', items: { type: 'object', properties: { titulo: str, texto: str, destaque: { type: 'boolean' } } } } } } } } },
           final: { type: 'object', required: ['titulo', 'texto', 'cta'], properties: { titulo: str, texto: str, cta: str } },
           legenda: str, hashtags: { type: 'array', minItems: 3, maxItems: 8, items: str },
           arte: { type: 'object', required: ['prompt', 'busca', 'svg', 'foto_usuario'], properties: { prompt: str, busca: str, svg: str, foto_usuario: { type: 'integer', minimum: -1, maximum: 2 } } },
@@ -201,7 +244,12 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
     const slidesProntos = slides.map((s: Record<string, unknown>, i: number) => {
       const titulo = fixCurto(String(s.titulo || '').replace(/^\s*\d+\s*[.)\-–:]\s*/, ''), 56), dest = limpo(s.destaque, 32);
       return { titulo, texto: fixCurto(s.texto, 175), icone: iconeSemRepetir(s.icone, iconesUsados, i, titulo),
-        destaque: dest && norm(titulo).includes(norm(dest)) ? dest : '', antes: fixCurto(s.antes, 100), foto: limpo(s.foto, 300), busca: limpo(s.busca, 60), foto_usuario: Number(s.foto_usuario),
+        destaque: estiloVisual === 'educacional' ? limpo(s.destaque, 24) : dest && norm(titulo).includes(norm(dest)) ? dest : '',
+        antes: fixCurto(s.antes, 100), foto: limpo(s.foto, 300), busca: limpo(s.busca, 60), foto_usuario: Number(s.foto_usuario),
+        ...(estiloVisual === 'educacional' ? {
+          tag: fixCurto(s.tag, 48), pedido_rotulo: fixCurto(s.pedido_rotulo, 32) || 'Teu pedido',
+          pedido: fixCurto(s.pedido, 220), painel: limparPainelEducacional(s.painel, numeros, fix),
+        } : {}),
         ...variacaoVisualSlide(i) };
     });
     // O selo do slide final também não repete ícone do miolo: o candidato
@@ -243,7 +291,7 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
   }
   // Fotos do banco da capa e dos slides, com variedade entre gerações.
   const { arte, fotos, fotosPor, custoEmbeddingUsd, tokensEmbedding } = await fotosCarrossel(
-    v.arte.foto_usuario >= 0 ? null : v.arte.busca,
+    v.arte.foto_usuario >= 0 || estiloVisual === 'educacional' ? null : v.arte.busca,
     slidesFoto.map((s) => ({ busca: String(s.busca || ''), titulo: String(s.titulo || ''), texto: String(s.texto || '') })),
     prazoFinal ? prazoFinal - 5000 : undefined,
   );
@@ -252,7 +300,7 @@ export async function carrossel(uid: string, briefing: Record<string, unknown>, 
   await registrar(uid, 'carrossel', g, (arte ? 1 : 0) + fotos.filter(Boolean).length, { estilo: estiloVisual, fotosPor, custoExtraUsd: custoEmbeddingUsd, tokensExtraIn: tokensEmbedding, prazoFinal });
   // Foto do banco que não veio avisa quem gerou, em qualquer estilo: sem
   // foto a capa cai na ilustração e o slide fica só com texto/ícone.
-  const fotosPedidas = (v.arte.foto_usuario >= 0 ? 0 : 1) + slidesFoto.length;
+  const fotosPedidas = (v.arte.foto_usuario >= 0 || estiloVisual === 'educacional' ? 0 : 1) + slidesFoto.length;
   const fotosVindas = (arte ? 1 : 0) + fotos.filter(Boolean).length;
   const avisoMidia = fotosVindas < fotosPedidas
     ? `Aviso: ${fotosPedidas - fotosVindas} de ${fotosPedidas} fotos do banco de imagens não vieram nesta geração, então ${arte ? 'algum slide ficou sem foto' : 'a capa ficou com a ilustração da IA e algum slide pode ter ficado sem foto'}. Gere de novo ou envie suas fotos para o carrossel sair com foto real.`
