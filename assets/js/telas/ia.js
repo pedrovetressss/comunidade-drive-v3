@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612170526';
-import { sb } from '../supabase.js?v=202612170526';
-import { md } from '../markdown.js?v=202612170526';
-import * as C from '../conta.js?v=202612170526';
-import { esfera } from '../esfera.js?v=202612170526';
-import { voltarSimples } from './forbia.js?v=202612170526';
-import { ICONES } from '../icones.js?v=202612170526';
-import { cssDaTela } from '../ui.js?v=202612170526';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612170545';
+import { sb } from '../supabase.js?v=202612170545';
+import { md } from '../markdown.js?v=202612170545';
+import * as C from '../conta.js?v=202612170545';
+import { esfera } from '../esfera.js?v=202612170545';
+import { voltarSimples } from './forbia.js?v=202612170545';
+import { ICONES } from '../icones.js?v=202612170545';
+import { cssDaTela } from '../ui.js?v=202612170545';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612170526'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612170545'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -46,7 +46,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612170526').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
+  setTimeout(() => import('../sinal.js?v=202612170545').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
 }
 
 // =====================================================================================
@@ -231,7 +231,7 @@ function montarChat(el, usoInicial, sinal) {
 // =====================================================================================
 const ESTILOS_LP_UI = {
   apple: 'Grátis. Galeria limpa de produto: foto protagonista, título grande e um único destaque de cor.',
-  cardapio: 'Grátis. Cardápio premium com movimento: foto protagonista, destaque do mais pedido, categorias com preço legível e pedido por item no WhatsApp.',
+  cardapio: 'Grátis. Cardápio com movimento: foto protagonista, destaque do mais pedido, categorias com preço legível e pedido por item no WhatsApp.',
   'perfil-expert': 'Pro. Perfil pessoal de expert: foto protagonista, autoridade só com fato do seu briefing, oferta, método e chamada para WhatsApp e Instagram.',
   xray: 'Pro. Uma lanterna revela outra imagem alinhada do mesmo objeto; sem o par alinhado, o efeito nasce da sua foto.',
   'follow-mouse': 'Pro. O cursor avança e volta o seu vídeo curto; sem vídeo enviado, o herói fica na foto.',
@@ -256,7 +256,7 @@ function atualizarDicaMidiaLP(form, estilo) {
   bloco.hidden = !bloco.innerHTML;
 }
 const ESTILOS_LP_GRUPOS = [
-  { nome: 'Formato grátis', opcoes: [['apple', 'Minimalista Premium · Apple · grátis']] },
+  { nome: 'Formato grátis', opcoes: [['apple', 'Minimalista · Apple · grátis']] },
   { nome: 'Formatos Pro (efeito embutido)', opcoes: [
     ['xray', 'Lanterna de Raio-X · Pro'],
     ['follow-mouse', 'Follow the Mouse · Pro'],
@@ -282,7 +282,7 @@ const FORMATOS_POR_TIPO = {
     rotuloBriefing: 'Briefing do cardápio', maxBriefing: 3000,
     exemploBriefing: 'Ex.: [restaurante/lanchonete e cidade]. [Prato] com [ingredientes] por R$ [preço]; é o mais pedido. [Outro prato] por R$ [preço]. Combo [itens] por R$ [preço] de [dias]. Entrega em [bairros]; retirada no balcão. Pedidos pelo WhatsApp.',
     rotuloEstilo: 'Formato do cardápio',
-    grupos: [{ nome: 'Formato grátis', opcoes: [['cardapio', 'Cardápio Premium · Motion e GSAP · grátis']] }],
+    grupos: [{ nome: 'Formato grátis', opcoes: [['cardapio', 'Cardápio · Motion e GSAP · grátis']] }],
     padrao: 'cardapio',
   },
   'perfil-pessoal': {

@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, enderecoSeguro, ic, img, src, $, $$, toast } from '../ui.js?v=202612170526';
-import { md } from '../markdown.js?v=202612170526';
-import * as C from '../conta.js?v=202612170526';
-import * as D from '../dados.js?v=202612170526';
-import { celebrar, render } from '../app.js?v=202612170526';
-import { cssDaTela } from '../ui.js?v=202612170526';
+import { esc, enderecoSeguro, ic, img, src, $, $$, toast } from '../ui.js?v=202612170545';
+import { md } from '../markdown.js?v=202612170545';
+import * as C from '../conta.js?v=202612170545';
+import * as D from '../dados.js?v=202612170545';
+import { celebrar, render } from '../app.js?v=202612170545';
+import { cssDaTela } from '../ui.js?v=202612170545';
 await cssDaTela(import.meta.url);
 
 let seq = 0;
@@ -186,7 +186,7 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612170526').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612170545').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
 }
 export function porta(estado) {
   if (estado === 'erro') return `<div class="card porta">${ic('triangle-alert', 'g')}<h3>Não deu para conferir o seu acesso agora</h3>
@@ -232,7 +232,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612170526').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612170545').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
   } catch (erro) { b.disabled = false; toast(esc(erro.message), 'triangle-alert'); }
@@ -312,6 +312,50 @@ export function card({ href, capa, capa640, titulo, linha, meta = [], pe = 'Abri
   return salvar ? salvavel(a, { titulo, href, ...salvar }) : a;
 }
 export const barra = (feitos, total) => `<div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${feitos}" aria-label="${feitos} de ${total}"><i style="width:${total ? Math.round((feitos / total) * 100) : 0}%"></i></div>`;
+
+// Título da biblioteca é o nome fácil da ferramenta; a frase (nome_curto) é a linha.
+const TITULOS_BIBLIOTECA = {
+  'guia-grok-bot': 'Grok Bot',
+  'guia-muse': 'Muse',
+  'guia-nota-fiscal-automatica': 'Nota Fiscal Automática',
+  'guia-raspagem-web-para-ia': 'Raspagem Web para IA',
+  'modelcontextprotocol-ext-apps': 'MCP Apps',
+  'typesafe-ai-skills': 'Skills da TypeSafe',
+  'ibelick-skills': 'Skills do ibelick',
+  'emilkowalski-skills': 'Skills do Emil Kowalski',
+  'phaserjs-skills': 'Skills do Phaser',
+  'mattpocock-skills': 'Skills do Matt Pocock',
+  'anthropics-skills': 'Skills da Anthropic',
+  '3b1b-manim': 'Manim',
+  'manimcommunity-manim': 'Manim Community',
+  'copilotkit-openbot': 'OpenBot do CopilotKit',
+  'nightly-labs-openbot': 'OpenBot do nightly-labs',
+  'voltagent-awesome-design-md': 'Awesome Design.md',
+  'saifyxpro-ui-ux-design-pro-skill': 'UI/UX Design Pro Skill',
+  'nextlevelbuilder-ui-ux-pro-max-skill': 'UI/UX Pro Max Skill',
+  'mvanhorn-last30days-skill': 'Last 30 Days Skill',
+  'vps-gratis-na-oracle': 'Oracle Cloud',
+  'code-mode-para-mcp': 'Code Mode para MCP',
+};
+const PALAVRAS_BIBLIOTECA = {
+  mcp: 'MCP', cli: 'CLI', ui: 'UI', ux: 'UX', ia: 'IA', ai: 'AI', sdk: 'SDK', api: 'API',
+  tts: 'TTS', svg: 'SVG', gsap: 'GSAP', ecc: 'ECC', json: 'JSON', md: 'MD', ppt: 'PPT',
+  gsd: 'GSD', bmad: 'BMAD', adhd: 'ADHD', ugc: 'UGC', vps: 'VPS', tm: 'TM', jev: 'JEV',
+  a2ui: 'A2UI', gbrain: 'GBrain', openclaw: 'OpenClaw', openbot: 'OpenBot',
+  opencode: 'OpenCode', openjarvis: 'OpenJarvis', grokbot: 'GrokBot', agentcall: 'AgentCall',
+  magicui: 'Magic UI', animateicons: 'Animate Icons', myagents: 'My Agents',
+  marketingskills: 'Marketing Skills', hyperframes: 'HyperFrames', langgraph: 'LangGraph',
+  genoffice: 'GenOffice', zeroprep: 'ZeroPrep', markitdown: 'MarkItDown', crawl4ai: 'Crawl4AI',
+  genai: 'GenAI', xyflow: 'XYFlow', shadcn: 'shadcn', vibeconf: 'VibeConf', textbee: 'TextBee',
+  gstack: 'GStack', comfyui: 'ComfyUI', voicestudio: 'VoiceStudio', kittentts: 'KittenTTS',
+  adapttable: 'AdaptTable', method: 'Method',
+};
+export const tituloBiblioteca = (x) => TITULOS_BIBLIOTECA[x.slug] || (x.nome.includes('/')
+  ? x.nome.split('/').pop().split(/[-_]+/).filter(Boolean)
+    .map((p) => PALAVRAS_BIBLIOTECA[p.toLowerCase()] || (/[A-Z]/.test(p) ? p : p[0].toUpperCase() + p.slice(1)))
+    .join(' ')
+  : x.nome);
+
 
 // Links relacionados (biblioteca, projetos, guias), pelo que cada um faz
 export async function relacionados(links = {}) {

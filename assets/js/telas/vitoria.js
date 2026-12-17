@@ -1,9 +1,9 @@
 // Tela de vitória da missão (parte 3.3, planta 1.3 prêmios): o resultado que a pessoa fez (o print ou o link dela)
 // e um card para compartilhar, gerado no navegador. Nada é enviado ao servidor.
-import { esc, ic, modal, primeiroNome } from '../ui.js?v=202612170526';
-import * as C from '../conta.js?v=202612170526';
-import * as D from '../dados.js?v=202612170526';
-import { cssDaTela } from '../ui.js?v=202612170526';
+import { esc, ic, modal, primeiroNome } from '../ui.js?v=202612170545';
+import * as C from '../conta.js?v=202612170545';
+import * as D from '../dados.js?v=202612170545';
+import { cssDaTela } from '../ui.js?v=202612170545';
 await cssDaTela(import.meta.url);
 
 const COR = { fundo: '#1b0039', card: '#26004F', sol: '#dfff3f', lilas: '#C9A8FF', branco: '#ffffff' };
@@ -31,7 +31,7 @@ async function desenhar(cv, m, foto, link) {
   await document.fonts.ready;
   const ctx = cv.getContext('2d'); const W = 1080; const H = 1350; const P = 84;
   ctx.fillStyle = COR.fundo; ctx.fillRect(0, 0, W, H);
-  try { const logo = await carregar('../assets/img/logo-2p.webp'); ctx.drawImage(logo, P, P, 96, 96 * (logo.height / logo.width)); } catch { /* sem logo, segue */ }
+  ctx.fillStyle = COR.branco; ctx.font = "800 44px 'Bricolage Grotesque', sans-serif"; ctx.fillText('Drive AI', P, P + 44);
   ctx.fillStyle = COR.sol; ctx.font = "700 30px 'DM Sans', sans-serif"; ctx.fillText('ETAPA CONCLUÍDA', P, 260);
   ctx.fillStyle = COR.branco; ctx.font = "800 72px 'Bricolage Grotesque', sans-serif";
   let y = 350;

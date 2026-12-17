@@ -58,7 +58,7 @@
   .ia-esfera { height: 150px; }
   .ia-chat:not(.vazio) .ia-topo { top: 0; } /* topo do app é estático: grudar em 57px deixava o texto vazar acima da barra */
   .ia-msg.eu { max-width: 88%; }
-  .ia-chat:not(.vazio) .ia-esfera { height: 56px; width: min(100%, 160px); }
+  .ia-chat:not(.vazio) .ia-topo { display: none; } /* mobile: AI core sai da tela após a 1ª mensagem (pedido do Pedro, 17/12); desktop mantém */
 }
 @media (prefers-reduced-motion: reduce) {
   .ia-msg.ela.nova, .ia-pontos i { animation: none; }

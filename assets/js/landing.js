@@ -1,7 +1,7 @@
 // Landing pública da v3 (ARQUITETURA 3.13): lê os mesmos JSON do app, para os números e as capas nunca divergirem.
-import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170526';
-import { sb } from './supabase.js?v=202612170526';
-import * as D from './dados.js?v=202612170526';
+import { esc, ic, img, v640, $, copiar } from './ui.js?v=202612170545';
+import { sb } from './supabase.js?v=202612170545';
+import * as D from './dados.js?v=202612170545';
 
 const pe = (t) => `<div class="item-pe"><span>${esc(t)}</span>${ic('arrow-right', 'p')}</div>`;
 // O card leva ao cadastro e grava o destino (parte 3.1): depois de criar a conta, a pessoa cai no conteúdo que clicou (app.js)
@@ -245,13 +245,13 @@ document.addEventListener('click', async (e) => {
 let PLANOS = null;
 let ULTIMO_HTML = null;
 let ULTIMO_NOME_HTML = 'minha-pagina.html';
-// Formatos grátis: Minimalista Premium (Apple) e Cardápio Premium. Os
+// Formatos grátis: Minimalista (Apple) e Cardápio. Os
 // formatos Pro (Lanterna de Raio-X, Follow the Mouse, Paisagem em
 // Camadas e Perfil de Expert) vivem no app, para quem é Pro — aqui fora
 // só entra o grátis.
 const ESTILOS_LP = [
-  ['apple', 'Minimalista Premium · Apple · grátis'],
-  ['cardapio', 'Cardápio Premium · Motion e GSAP · grátis'],
+  ['apple', 'Minimalista · Apple · grátis'],
+  ['cardapio', 'Cardápio · Motion e GSAP · grátis'],
 ];
 const BRIEFING_POR_ESTILO = {
   apple: { rotulo: 'Briefing da página', max: 1200, exemplo: 'Ex.: [negócio e cidade]. Vendo [oferta e preço] para [público]. Meu diferencial é [fato real]. Quero destacar [benefício] e levar a pessoa a [ação]. Prova real, se houver: [dado].', titulo: 'Monte sua página de vendas', sub: 'Conte do seu negócio e receba a página pronta, com fotos e botão de contato.', botao: 'Criar minha página' },
@@ -488,7 +488,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
       if (tipo === 'video') {
         const ifr = sec.querySelector('iframe');
         try {
-          const MO = await import('./motion.js?v=202612170526');
+          const MO = await import('./motion.js?v=202612170545');
           const fonte = await MO.carregarFonte().catch(() => '');
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
