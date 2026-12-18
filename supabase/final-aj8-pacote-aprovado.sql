@@ -96,7 +96,7 @@ alter table public.certificados_v3 enable row level security;
 revoke all on public.certificados_v3 from public, anon, authenticated;
 
 create table if not exists public.conteudo_fechado_v3 (
-  tipo text not null check (tipo in ('negocio', 'projeto')),
+  tipo text not null check (tipo in ('negocio', 'projeto', 'metodo')),
   ref text not null,
   conteudo jsonb not null,
   primary key (tipo, ref));
@@ -407,7 +407,7 @@ grant execute on function public.reivindicar_creditos_bau_v3() to authenticated;
 create or replace function public.bau_opcoes_lista_v3(p_classe text, p_marco text)
 returns table (tipo text, ref text, titulo text, de text, ordem int)
 language sql stable security definer set search_path = '' as $$
-  select * from (values
+  select t.tipo, t.ref, t.titulo, t.de, t.ordem from (values
     -- comum: conteúdos comuns
     ('comum', null, 'ilha', 'jarvis-3', 'JARVIS com memória', 'Crie seu JARVIS', 1),
     ('comum', null, 'ilha', 'pagina-de-vendas-2', 'Página montada', 'Monte sua página de vendas', 2),
