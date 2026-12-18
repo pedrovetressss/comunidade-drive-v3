@@ -1,12 +1,12 @@
 // Temporada (parte 3.3, lote 6; planta 1.3): a jornada do mês, com o assunto de IA do momento, e a barra de prêmios grátis e Pro.
 // Também os prêmios da sequência (3, 7 e 30 dias). O servidor confere e entrega cada prêmio (schema-v3-temporada.sql);
 // a tela só mostra quanto falta e o botão de resgatar.
-import { esc, ic, img, toast } from '../ui.js?v=202612180602';
-import * as C from '../conta.js?v=202612180602';
-import * as D from '../dados.js?v=202612180602';
-import * as F from './forbia.js?v=202612180602';
-import { render, marcarTopoSujo } from '../app.js?v=202612180602';
-import { cssDaTela } from '../ui.js?v=202612180602';
+import { esc, ic, img, toast } from '../ui.js?v=202612180607';
+import * as C from '../conta.js?v=202612180607';
+import * as D from '../dados.js?v=202612180607';
+import * as F from './forbia.js?v=202612180607';
+import { render, marcarTopoSujo } from '../app.js?v=202612180607';
+import { cssDaTela } from '../ui.js?v=202612180607';
 await cssDaTela(import.meta.url);
 
 const hojeBR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
@@ -77,9 +77,9 @@ export async function blocoTemporada() {
   const M = 'assets/midia/temporada/';
   const gratis = C.pro() ? '' : `<div class="passe-linha gratis"><div class="passe-rot com-arte">${img(`${M}bau-gratis.webp`, `${M}bau-gratis-640.webp`, '')}<span><b>Recompensas das etapas</b><small>Grátis: faça as etapas e ganhe</small></span></div>
       <ol>${fases.map((f, k) => premioBloco({ ...f, estado: f.ok ? 'ganho' : k === prox ? 'proximo' : 'aberto' })).join('')}</ol></div>`;
-  // Apresentação aprovada pelo Pedro (14/12): o destaque da temporada é o Pro, e dentro dele o
-  // método do mês — a vantagem mais útil na vida real (nesta temporada, vender vídeos animados
-  // para empresas). Hero e Passe Pro vendem o método com os textos que já estão nos dados;
+  // Conceito do Pedro (18/12): o Em alta é a temporada — todo mês um método novo, e a
+  // recompensa é DA TEMPORADA (como a season do Fortnite), não recompensa final nem prêmio
+  // do plano Pro. Hero e Passe Pro mostram o método com os textos que já estão nos dados;
   // a trilha grátis continua igual por dentro, só entra depois e menor. Prêmio e resgate: os mesmos.
   const metodoTitulo = t.metodo?.titulo || pr.metodo.titulo;
   const metodoLinha = t.metodo?.linha || pr.metodo.texto;
@@ -101,10 +101,10 @@ export async function blocoTemporada() {
           <span class="passe-tempo">${ic('timer', 'p')}<span class="passe-periodo">${esc(periodo)} · </span><span class="passe-faltam">${dias === 1 ? 'último dia' : `faltam ${dias} dias`}</span><span class="passe-faltam-curto">${dias === 1 ? 'Último dia' : 'Faltam poucos dias'}</span></span></div>
         <h2>${esc(t.titulo)}</h2><p>${esc(j.subtitulo)}</p>
         <div class="passe-metodo"><span class="passe-metodo-arte">${img(`${M}metodo.webp`, `${M}metodo-640.webp`, '')}</span>
-          <span class="passe-metodo-txt"><span class="passe-metodo-rot">${ic('lock-open', 'p')}Recompensa final · Pro</span>
+          <span class="passe-metodo-txt"><span class="passe-metodo-rot">${ic('lock-open', 'p')}Recompensa da temporada</span>
           <b>${esc(metodoTitulo)}</b><small>${esc(metodoLinha)}</small></span>
           ${C.pro() ? `<a class="btn pequeno" href="#/temporada/metodo">Abrir o método${ic('arrow-right')}</a>`
-            : `<span class="pp-tranca">${ic('lock', 'p')}Abre no Pro</span>`}</div>
+            : ''}</div>
         <div class="passe-progresso"><span>Próximo marco <b>${esc(proximoMarco)}</b> <small>${esc(proximoGatilho)}</small></span>
           <div class="passe-nivel" role="progressbar" aria-valuemin="0" aria-valuemax="${p.ms.length}" aria-valuenow="${p.feitas}" aria-label="Progresso do método do mês"><span class="passe-segs" aria-hidden="true">${segs}</span></div></div>
         <div class="acoes"><a class="btn acao" href="#/jornada/${j.id}">${p.feitas ? 'Continuar' : 'Começar'}${ic('arrow-right')}</a></div>
@@ -130,7 +130,7 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   const premio = b.dataset.premio;
   if (premio.startsWith('bau:')) {
-    const B = await import('./bau.js?v=202612180602');
+    const B = await import('./bau.js?v=202612180607');
     const jornada = b.dataset.jornada || (await F.proximaMissao())?.jornada?.id;
     B.mostrarBauPremio(premio, premio.includes('temporada') ? 'Recompensa do método do mês' : 'Recompensa da sequência · 7 dias', jornada);
     return;
