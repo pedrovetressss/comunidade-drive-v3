@@ -1,7 +1,7 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612180607';
-import { evento } from './uso.js?v=202612180607';
+import { sb } from './supabase.js?v=202612181012';
+import { evento } from './uso.js?v=202612181012';
 
 export const E = {
   usuario: null,
@@ -9,6 +9,8 @@ export const E = {
   feitos: new Set(),       // "missao:jarvis-1-2", "guia:slug", "projeto:slug"
   badges: new Map(),       // id -> data
   acessos: { refs: [], liberados: [], baus: [] },
+  uso: null,               // ia_uso_hoje_v3 (criações, mensagens e posts restantes de hoje)
+  feitosEm: {},            // "missao:id" -> feito_em (ritmo da semana no Início)
   verComo: null,           // admin: "ver como nível X"
   salvos: [],              // Ajustes 3 (1.4): { tipo, ref, titulo, href, criado_em }, o mais novo primeiro
   salvosErro: false,       // a lista de salvos falhou ao carregar: a tela avisa em vez de dizer "nada salvo" (item 54)
@@ -87,7 +89,7 @@ function ler({ data, error }, oque) { if (error) throw new Error(`Falha ao carre
 
 export async function carregar(usuario) {
   E.usuario = usuario || null;
-  if (!usuario) { Object.assign(E, { perfil: null, feitos: new Set(), badges: new Map(), salvos: [], salvosErro: false }); return; }
+  if (!usuario) { Object.assign(E, { perfil: null, feitos: new Set(), feitosEm: {}, badges: new Map(), salvos: [], salvosErro: false, uso: null }); return; }
   const [perfil, feitos, badges, acessos, salvos] = await Promise.all([
     sb.from('profiles').select('*').eq('id', usuario.id).single(),
     sb.from('progresso_v3').select('tipo,ref,feito_em'),
@@ -96,7 +98,9 @@ export async function carregar(usuario) {
     sb.from('salvos_v3').select('tipo,ref,titulo,href,criado_em').order('criado_em', { ascending: false }),
   ]);
   E.perfil = ler(perfil, 'o perfil');
-  E.feitos = new Set(ler(feitos, 'o progresso').map((f) => `${f.tipo}:${f.ref}`));
+  const listaFeitos = ler(feitos, 'o progresso');
+  E.feitos = new Set(listaFeitos.map((f) => `${f.tipo}:${f.ref}`));
+  E.feitosEm = Object.fromEntries(listaFeitos.map((f) => [`${f.tipo}:${f.ref}`, f.feito_em]));
   E.badges = new Map(ler(badges, 'as badges').map((b) => [b.badge, b.ganho_em]));
   E.acessos = ler(acessos, 'os acessos do dia');
   // Sem a lista de salvos, o resto do app segue — mas a falha fica marcada
@@ -104,6 +108,7 @@ export async function carregar(usuario) {
   E.salvosErro = Boolean(salvos.error);
   if (salvos.error) console.error('Não deu para carregar os salvos:', salvos.error);
   E.salvos = salvos.error ? [] : salvos.data;
+  rpcUso().catch((erro) => console.warn('Não deu para ler o uso de IA de hoje.', erro));
   try { const v = Number(localStorage.getItem('drive-ver-como')); E.verComo = E.perfil.is_admin && v >= 1 && v <= 5 ? v : null; } catch { E.verComo = null; }
 }
 export const recarregar = () => carregar(E.usuario);
@@ -132,6 +137,21 @@ export const liberado = (tipo, ref) => (E.acessos.liberados || []).includes(`${t
 export const bauAberto = (ilha) => (E.acessos.baus || []).includes(ilha);
 export const premiado = (premio) => (E.acessos.premios || []).includes(premio);
 export const primeiraSemana = () => Date.now() - Date.parse(E.perfil?.criado_em || 0) < 7 * 86400000;
+// Pro pago × Pro temporário: quem está nos 3 dias/24 h continua abrindo baú
+// (o prêmio fica para sempre); só o Pro pago não precisa de baú.
+export const proPago = () => E.perfil?.plano === 'pro' || admin();
+// Créditos do baú (acessos_hoje_v3): comum = ilha grátis conquistada, especial
+// = marcos de começo/meio/fim da Jornada. Sem o campo (backend antigo), zero.
+export const creditosBau = () => E.acessos?.creditos_bau || { comum: 0, especial: 0, marcos_disponiveis: [], marcos_usados: [], proximo_marco: null, pendente_prova: false };
+export const premiosConquistados = () => E.acessos?.premios_conquistados || [];
+// Prêmio guardado do visitante: resgatar sem conta leva ao Perfil e volta ao
+// Em alta depois de criar a conta (o prêmio não se perde no caminho).
+const PREMIO_PENDENTE = 'drive-premio-pendente';
+export function guardarPremioPendente(premio) { try { localStorage.setItem(PREMIO_PENDENTE, JSON.stringify({ premio, em: Date.now() })); } catch { /* sem armazenamento */ } }
+export function premioPendente() {
+  try { const d = JSON.parse(localStorage.getItem(PREMIO_PENDENTE) || 'null'); return d && Date.now() - d.em < 7 * 86400000 ? d.premio : null; } catch { return null; }
+}
+export function limparPremioPendente() { try { localStorage.removeItem(PREMIO_PENDENTE); } catch { /* sem armazenamento */ } }
 
 // ---------- Ações (servidor) ----------
 async function rpc(nome, args) {
@@ -149,16 +169,46 @@ export async function abrir(tipo, ref) {
     .catch((erro) => console.warn('Não deu para atualizar os acessos do dia.', erro));
   return r;
 }
-export async function abrirBau(ilha, escolhas) {
-  const r = await rpc('abrir_bau_v3', { p_ilha: ilha, p_escolhas: escolhas });
-  E.acessos = await rpc('acessos_hoje_v3');
-  return r;
-}
 // Prêmio da temporada ou da sequência (schema-v3-temporada.sql): o servidor confere se a pessoa ganhou e entrega
 export async function resgatarPremio(premio, escolha = null) {
   const r = await rpc('resgatar_premio_v3', { p_premio: premio, p_escolha: escolha });
   await recarregar();
   return r;
+}
+// ---------- Contrato do pacote aprovado (backend novo; fallback gracioso) ----------
+async function rpcUso() {
+  const { data, error } = await sb.rpc('ia_uso_hoje_v3');
+  if (error) throw error;
+  E.uso = data;
+  return data;
+}
+export const usoHoje = () => rpcUso().catch((erro) => { console.warn('Não deu para ler o uso de IA de hoje.', erro); return E.uso; });
+// Baú por classe: as opções vêm do servidor (opcoes_bau_v3); sem a função
+// nova, quem chama cai para as opções dos dados (bau.js).
+export const opcoesBau = (classe, marco = null) => rpc('opcoes_bau_v3', { p_classe: classe, p_marco: marco });
+export async function abrirBauClasse(classe, escolha, marco = null) {
+  const r = await rpc('abrir_bau_v3', { p_classe: classe, p_escolha: escolha, p_marco: marco });
+  E.acessos = await rpc('acessos_hoje_v3');
+  return r;
+}
+// Depois de gerar no Agente, a prova libera os créditos que estavam pendentes.
+export async function reivindicarCreditosBau() {
+  const r = await rpc('reivindicar_creditos_bau_v3');
+  if (r?.creditos_bau) E.acessos = { ...E.acessos, creditos_bau: r.creditos_bau };
+  return r;
+}
+// Execução fechada (negócio, projeto, método da temporada): vitrine é aberta,
+// o passo a passo só vem do servidor para Pro ou quem liberou no baú.
+export async function conteudoFechado(tipo, ref) {
+  try { return await rpc('conteudo_fechado_v3', { p_tipo: tipo, p_ref: ref }); }
+  catch (erro) { console.warn('Não deu para conferir o conteúdo fechado.', erro); return { permitido: false, motivo: 'erro' }; }
+}
+// Certificado emitido pelo servidor, com código verificável sem conta.
+export const emitirCertificado = (tipo) => rpc('emitir_certificado_v3', { p_tipo: tipo });
+export async function verificarCertificado(codigo) {
+  const { data, error } = await sb.rpc('verificar_certificado_v3', { p_codigo: codigo });
+  if (error) throw traduzir(error);
+  return data;
 }
 export async function concluir(tipo, ref) {
   const r = await rpc('concluir_v3', { p_tipo: tipo, p_ref: ref });

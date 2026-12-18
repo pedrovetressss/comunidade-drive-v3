@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, enderecoSeguro, ic, img, src, $, $$, toast } from '../ui.js?v=202612180607';
-import { md } from '../markdown.js?v=202612180607';
-import * as C from '../conta.js?v=202612180607';
-import * as D from '../dados.js?v=202612180607';
-import { celebrar, render } from '../app.js?v=202612180607';
-import { cssDaTela } from '../ui.js?v=202612180607';
+import { esc, enderecoSeguro, ic, img, src, $, $$, toast } from '../ui.js?v=202612181012';
+import { md } from '../markdown.js?v=202612181012';
+import * as C from '../conta.js?v=202612181012';
+import * as D from '../dados.js?v=202612181012';
+import { celebrar, render } from '../app.js?v=202612181012';
+import { cssDaTela } from '../ui.js?v=202612181012';
 await cssDaTela(import.meta.url);
 
 let seq = 0;
@@ -42,6 +42,15 @@ export function capa({ titulo, objetivo, midia = '', meta = [], acoes = '', volt
     ${midia ? `<figure class="fb-midia" data-midia><div class="midia">${midia}</div></figure>` : ''}`;
 }
 export const metaItem = (icone, texto) => (texto ? `<span>${ic(icone)}${esc(texto)}</span>` : '');
+// Selo "precisa de computador/conta externa" com a alternativa fazível no celular.
+export function seloPrecisa(m) {
+  if (!m?.precisa_de) return '';
+  const alt = m.alternativa_celular;
+  const link = alt?.href ? (alt.href.startsWith('http')
+    ? ` <a href="${esc(alt.href)}" target="_blank" rel="noopener">Abrir no celular</a>`
+    : ` <a href="${esc(alt.href)}">Fazer no celular agora</a>`) : '';
+  return `<p class="selo-precisa">${ic('cpu', 'p')}<span><b>${esc(m.precisa_de)}</b>${alt ? ` ${esc(alt.texto)}` : ''}${link}</span></p>`;
+}
 
 // Quem nunca usou o terminal: quando o passo a passo pede um comando, uma caixa curta diz o que é e como abrir
 const TERMINAL = `<div class="terminal-ajuda">${ic('app-window', 'g')}<div><b>Nunca usou o terminal?</b> É a janela onde você cola comandos para o computador. Copie, cole e aperte Enter.
@@ -134,7 +143,7 @@ export function montarIndice(raizEl, sinal) {
 }
 
 // ---------- Trava do Free (parte 3.1) ----------
-// Conteúdos gratuitos abrem sem limite diário; o servidor continua conferindo os conteúdos Pro.
+// Conteúdos gratuitos abrem sem trava diária; o servidor continua conferindo os conteúdos Pro.
 // Vereditos negados pelo servidor (conteúdo Pro no catálogo, mesmo com a flag do cliente dizendo
 // grátis): guardados aqui para a remontagem fechar sem perguntar de novo — sem isso, o redesenho
 // dispararia outro RPC e voltaria a abrir.
@@ -177,7 +186,7 @@ export async function abrirDireto(tipo, ref, { pro = false } = {}) {
 }
 // Só explica um bloqueio real; não exibe aviso preventivo de acesso diário.
 export function avisoLimite(estado = '') {
-  const linha = (icone, t, link = 'No Pro, sem limite.') => `<p class="aviso-limite">${ic(icone, 'p')}<span>${t} <a href="#/planos">${link}</a></span></p>`;
+  const linha = (icone, t, link = 'Ver o Pro.') => `<p class="aviso-limite">${ic(icone, 'p')}<span>${t} <a href="#/planos">${link}</a></span></p>`;
   if (estado === 'pro') return linha('lock', 'O passo a passo deste conteúdo abre no Pro.', 'Ver o Pro.');
   return '';
 }
@@ -186,7 +195,7 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612180607').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612181012').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
 }
 export function porta(estado) {
   if (estado === 'erro') return `<div class="card porta">${ic('triangle-alert', 'g')}<h3>Não deu para conferir o seu acesso agora</h3>
@@ -194,7 +203,7 @@ export function porta(estado) {
       <div class="acoes"><button class="btn acao" onclick="location.reload()">${ic('refresh-cw')}Tentar de novo</button></div></div>`;
   return estado === 'pro'
     ? `<div class="card porta">${ic('lock', 'g')}<h3>Este conteúdo abre no Pro</h3>
-      <p class="mudo">No Pro, abre agora, com todas as ilhas, projetos e conteúdos sem limite.</p>
+      <p class="mudo">No Pro, abre agora: todas as ilhas, a execução dos negócios e projetos e o método da temporada, com 30 criações e 100 mensagens por dia.</p>
       <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>`
     : `<div class="card porta">${ic('lock', 'g')}<h3>Conteúdo fechado</h3></div>`;
 }
@@ -232,7 +241,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612180607').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612181012').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
     // Jornada (17/12): terminar a etapa volta ao mapa, próxima ilha pulsando.

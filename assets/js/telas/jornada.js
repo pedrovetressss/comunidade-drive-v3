@@ -1,13 +1,13 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612180607';
-import * as C from '../conta.js?v=202612180607';
-import * as D from '../dados.js?v=202612180607';
-import * as F from './forbia.js?v=202612180607';
-import { cssDaTela } from '../ui.js?v=202612180607';
+import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612181012';
+import * as C from '../conta.js?v=202612181012';
+import * as D from '../dados.js?v=202612181012';
+import * as F from './forbia.js?v=202612181012';
+import { cssDaTela } from '../ui.js?v=202612181012';
 await cssDaTela(import.meta.url);
-import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612180607';
-import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612180607';
+import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612181012';
+import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612181012';
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
 const proximaDe = (j) => D.missoesDe(j).find((m) => !C.feito('missao', m.id)) || null;
@@ -132,6 +132,7 @@ export async function lista() {
     titulo: 'Jornada',
     html: `<header class="cab"><h1>Jornada</h1><p>Todas as ilhas num caminho só, do Aprendiz à Referência. Toque na ilha para entrar na etapa.</p></header>
     ${cardAtual}
+    ${marcadorMarco()}
     ${mapaIlhas(itens, idxAtual, 'Todas as etapas da Jornada', 'Etapa', { rolavel: true })}
     ${certificado}`,
     montar: (el, sinal) => ligarRevelacao(el, sinal),
@@ -149,14 +150,41 @@ function trilha(P, ate, vertical) {
 }
 // Baú de ilha conquistada que a pessoa deixou para depois
 function bauPendente(j) {
-  if (C.pro()) return '';
+  // Pro temporário abre baú; só o Pro pago não precisa. O botão reflete os
+  // créditos reais do servidor (comum/especial), não só a ilha conquistada.
+  if (C.proPago()) return '';
+  const cred = C.creditosBau();
+  const total = (cred.comum || 0) + (cred.especial || 0);
+  if (cred.pendente_prova && !total) {
+    return `<button class="card bau-pendente" data-bau-prova>${ic('gift', 'g')}<span><b>Seu bônus está quase liberado</b><small>Falta uma criação conferida no Agente para ele abrir.</small></span>${ic('chevron-right')}</button>`;
+  }
+  if (total) {
+    const classe = cred.especial > 0 ? 'especial' : 'comum';
+    const marco = classe === 'especial' ? (cred.marcos_disponiveis?.[0] || '') : '';
+    return `<button class="card bau-pendente" data-bau-classe="${classe}" data-bau-marco="${esc(marco)}">${ic('gift', 'g')}<span><b>${total === 1 ? 'Seu bônus está esperando' : `Você tem ${total} bônus esperando`}</b><small>Escolha o conteúdo Pro que ele libera para sempre.</small></span>${ic('chevron-right')}</button>`;
+  }
   const i = j.ilhas.find((x) => !C.bauAberto(x.id) && x.missoes.every((m) => C.feito('missao', m.id)));
   if (!i || !(j.bau || []).some((o) => !C.liberado(o.tipo, o.ref))) return '';
   return `<button class="card bau-pendente" data-bau="${esc(i.id)}">${ic('gift', 'g')}<span><b>Seu bônus está esperando</b><small>Você conquistou a ilha ${esc(i.titulo)}. Escolha o conteúdo Pro que ele libera.</small></span>${ic('chevron-right')}</button>`;
 }
+// Marcador discreto do próximo marco especial (começo/meio/fim): linha curta
+// fora do mapa, sem mudar altura de ilha nenhuma.
+function marcadorMarco() {
+  if (C.proPago()) return '';
+  const cred = C.creditosBau();
+  const pm = cred.proximo_marco;
+  if (!pm) return '';
+  const falta = Math.max(0, (pm.meta || 0) - (pm.feitas || 0));
+  const nome = { comeco: 'começo', meio: 'meio', fim: 'fim' }[pm.marco] || pm.marco;
+  return `<p class="marcador-marco">${ic('gift', 'p')} Bônus especial do ${esc(nome)} da Jornada: ${falta === 1 ? 'falta 1 etapa' : `faltam ${falta} etapas`}${pm.marco === 'fim' ? ' · é nele que a Engenharia de IA entra nas opções' : ''}.</p>`;
+}
 document.addEventListener('click', (e) => {
+  const prova = e.target.closest('[data-bau-prova]');
+  if (prova) { import('./bau.js?v=202612181012').then((m) => m.explicarPendenteProva()); return; }
+  const bc = e.target.closest('[data-bau-classe]');
+  if (bc) { import('./bau.js?v=202612181012').then((m) => m.mostrarBauClasse(bc.dataset.bauClasse, { marco: bc.dataset.bauMarco || null })); return; }
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612180607').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612181012').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
@@ -473,6 +501,7 @@ export async function missao(id, n) {
         midia: j.capa ? img(j.capa, v640(j.capa), j.titulo, { eager: true }) : '',
         meta: [F.metaItem('map', ilha.titulo), C.feito('missao', m.id) ? F.metaItem('circle-check', 'Concluída') : ''],
         acoes: `${F.botaoPDF()}${F.botaoCopiarLink()}` })}
+      ${F.seloPrecisa(m)}
       <div class="indice-movel"></div>
       ${estudo}
       ${F.bloco('passo_a_passo', fechado ? F.porta(fechado) : passos, estudo && !(c.passos || []).length ? 'Fechar a etapa' : undefined)}

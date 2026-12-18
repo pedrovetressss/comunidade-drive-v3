@@ -214,3 +214,12 @@
 /* Tema Drive: ai core e título abaixo dele brancos (Pedro, 18/12) */
 html[data-tema="marca"] .ia-esfera { color: #fff; }
 html[data-tema="marca"] .ia-sub { color: #fff; }
+
+/* Pacote aprovado: tela vazia do Agente com geradores nomeados e exemplos */
+.ia-vazia { display: grid; gap: 14px; margin: 18px 0; }
+.ia-geradores { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ia-exemplos { display: grid; gap: 8px; }
+.ia-exemplo { text-align: left; padding: 12px 16px; border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie); color: var(--texto-2); font: inherit; cursor: pointer; }
+.ia-exemplo:hover { border-color: var(--borda-forte); color: var(--texto); }
+.ia-apaga { text-align: center; margin: 0; }
+.ia-restantes { margin: 12px 0 0; }

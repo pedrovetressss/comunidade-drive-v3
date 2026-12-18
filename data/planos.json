@@ -1,63 +1,68 @@
 {
   "versao": 3,
   "titulo": "Planos",
-  "linha": "Comece grátis. No Pro, abra todos os conteúdos e crie mais com IA.",
+  "linha": "Comece grátis. No Pro, o fechamento das jornadas, o método do mês e muito mais criação com IA por dia.",
   "capa": {
     "src": "assets/midia/capas/telas/planos.webp",
     "src_640": "assets/midia/capas/telas/planos-640.webp",
-    "legenda": "Jornadas, projetos e Negócios com IA: tudo isso abre no Pro."
+    "legenda": "Jornadas, projetos e Negócios com IA: a vitrine é aberta, a execução abre no Pro."
   },
-  "o_que_conta_no_limite": "Conteúdos gratuitos abrem sem limite diário. No grátis, as criações com IA têm limite diário; bônus de sequência e temporada liberam extras.",
+  "o_que_conta_no_limite": "Sem conta, 1 criação na página inicial. Com conta grátis: 3 criações por dia (mais bônus de sequência e da temporada), 8 mensagens no Agente e até 8 gerações de posts por dia. No Pro: 30 criações, 100 mensagens e até 30 posts por dia.",
   "free": {
     "nome": "Grátis",
     "preco": "R$ 0",
     "periodo": "Para criar grátis hoje, sem cartão",
     "resumo": "Sem prazo para acabar.",
     "itens": [
-      "15 ilhas liberadas",
-      "Página, carrosséis e animações com IA",
-      "Prompts prontos pra copiar e colar",
+      "15 ilhas liberadas, com as etapas grátis completas",
+      "3 criações com IA por dia, mais bônus",
+      "Agente: 8 mensagens por dia",
+      "Posts e anúncios com IA: até 8 gerações por dia, liberado no grátis",
       "Biblioteca: 144 ferramentas, +8 milhões de estrelas no GitHub",
-      "12 formas de ganhar dinheiro com IA",
+      "12 negócios com IA para ver: para quem vender, faixa de preço e por que cresce",
       "Plano personalizado em 5 perguntas"
     ],
     "botao": "Criar conta grátis"
   },
   "pro": {
     "nome": "Acesso Pro",
-    "resumo": "",
+    "resumo": "O fechamento que transforma habilidade em dinheiro, com volume para criar todo dia.",
     "itens": [
       {
-        "titulo": "4 ferramentas de IA prontas",
-        "texto": ""
+        "titulo": "O fechamento das jornadas",
+        "texto": "as ilhas Pro nomeadas: página que vende e publica, feche e entregue o site, do contato à venda no WhatsApp, app nas lojas e a Engenharia de IA completa."
       },
       {
-        "titulo": "38 ilhas em 13 jornadas, tudo liberado",
-        "texto": ""
+        "titulo": "30 criações com IA por dia",
+        "texto": "páginas, carrosséis e animações somando 30 por dia, com os 7 estilos Pro de página."
       },
       {
-        "titulo": "1K skills e projetos do GitHub com +8 mi de estrelas",
-        "texto": ""
+        "titulo": "Agente com 100 mensagens por dia",
+        "texto": "no grátis são 8. No Pro, conversa longa para montar, revisar e decidir."
       },
       {
-        "titulo": "Claude Code, MCP, design, vídeo e automação",
-        "texto": ""
+        "titulo": "Carrossel pronto toda manhã",
+        "texto": "o rascunho do dia chega montado; você só aprova e posta."
       },
       {
-        "titulo": "11 projetos + 87 prompts pra copiar e usar",
-        "texto": ""
+        "titulo": "Posts e anúncios: até 30 por dia",
+        "texto": "no grátis já são até 8; no Pro, volume para vários produtos e campanhas."
       },
       {
-        "titulo": "Método novo todo mês, sem pagar curso avulso",
-        "texto": ""
+        "titulo": "Método da temporada, todo mês",
+        "texto": "como vender o tema do mês como serviço: o que oferecer, para quem, quanto cobrar e o primeiro cliente."
       },
       {
-        "titulo": "Engenharia de IA completa + certificado oficial",
-        "texto": ""
+        "titulo": "Execução dos negócios e projetos",
+        "texto": "o passo a passo do primeiro cliente, a mensagem pronta e a instalação dos projetos prontos."
       },
       {
-        "titulo": "Sem fidelidade, cancele quando quiser",
-        "texto": ""
+        "titulo": "199 prompts para copiar e usar",
+        "texto": "o pacote completo, mais o PDF das etapas e dos guias e o certificado com código de verificação."
+      },
+      {
+        "titulo": "Sem fidelidade",
+        "texto": "cancele quando quiser."
       }
     ],
     "garantia": "7 dias de garantia. Se não gostar, peça sua garantia em até 7 dias depois da compra e o valor volta inteiro.",
@@ -87,62 +92,67 @@
   },
   "comparativo": [
     [
-      "Jornadas, projetos, Biblioteca e Negócios com IA",
-      "Dá para ver tudo",
-      "Dá para ver tudo"
-    ],
-    [
       "Ilhas liberadas",
       "15",
       "Todas as 38"
     ],
     [
-      "As outras fases e os conteúdos Pro",
+      "O fechamento das jornadas (ilhas Pro)",
       "Não",
       "Sim"
-    ],
-    [
-      "Projetos e conteúdos",
-      "Sem limite em conteúdos não Pro",
-      "Sem limite"
     ],
     [
       "Criações com IA por dia",
-      "Limite diário",
-      "Até 10"
+      "3, mais bônus",
+      "30"
     ],
     [
-      "5 perguntas e seu plano",
+      "Agente (mensagens por dia)",
+      "8",
+      "100"
+    ],
+    [
+      "Posts e anúncios por dia",
+      "Até 8, liberado no grátis",
+      "Até 30"
+    ],
+    [
+      "Estilos Pro de página (7) e carrossel toda manhã",
+      "Não",
+      "Sim"
+    ],
+    [
+      "Método da temporada",
+      "Não",
+      "Sim, todo mês"
+    ],
+    [
+      "Negócios com IA",
+      "Vitrine: para quem vender, faixa e por que cresce",
+      "Execução: primeiro cliente, mensagem e cuidados"
+    ],
+    [
+      "Projetos prontos",
+      "Vitrine",
+      "Execução e instalação"
+    ],
+    [
+      "Biblioteca de 144 ferramentas",
       "Sim",
       "Sim"
     ],
     [
-      "Progresso por etapas concluídas",
-      "Sim",
-      "Sim"
-    ],
-    [
-      "Engenharia de IA",
-      "Fase 1",
-      "Todas as 7 fases"
-    ],
-    [
-      "PDF de etapas, projetos e conteúdos",
+      "PDF de etapas e guias",
       "Não",
       "Sim"
     ],
     [
-      "Certificados de progresso e de Engenharia de IA",
+      "Certificado com código de verificação",
       "Não",
       "Sim"
     ],
     [
-      "Pacote com os 87 prompts",
-      "Não",
-      "Sim"
-    ],
-    [
-      "Selo Pro",
+      "Pacote com os 199 prompts",
       "Não",
       "Sim"
     ]
@@ -171,7 +181,7 @@
   },
   "bem_vindo_pro": {
     "titulo": "Seu Pro está ligado",
-    "texto": "O limite do dia saiu. Agora você pode baixar os PDFs, emitir o Certificado de progresso e o do curso de Engenharia de IA e baixar o pacote de prompts.",
+    "texto": "Agora são 30 criações e 100 mensagens por dia, todas as ilhas abertas e o método da temporada liberado. Baixe os PDFs das etapas, emita o certificado e pegue o pacote de prompts.",
     "esperando": "Estamos confirmando o seu pagamento com a Cakto. Isso costuma levar menos de 1 minuto. Esta tela atualiza sozinha.",
     "nao_chegou": "Passou de 10 minutos? Confira se a conta usa o mesmo e-mail da compra ou fale com o suporte.",
     "botao": "Voltar para o meu plano",

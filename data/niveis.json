@@ -61,7 +61,7 @@
  },
  "certificado": {
   "titulo": "Certificado de progresso",
-  "texto": "Cada título mostra o que você já cria com IA. No Pro, vira certificado para mostrar ao cliente e cobrar mais pelo serviço.",
+  "texto": "Cada título mostra o que você já cria com IA. No Pro, vira certificado com código de verificação para mostrar ao cliente.",
   "pro": true,
   "a_partir_do_nivel": 2,
   "engenharia": {

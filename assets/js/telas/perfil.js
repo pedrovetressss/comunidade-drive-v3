@@ -1,11 +1,11 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612180607';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612180607';
-import * as C from '../conta.js?v=202612180607';
-import * as D from '../dados.js?v=202612180607';
-import { render } from '../app.js?v=202612180607';
-import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612180607';
-import './planos.js?v=202612180607'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
+import { MARCA } from '../marca.js?v=202612181012';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612181012';
+import * as C from '../conta.js?v=202612181012';
+import * as D from '../dados.js?v=202612181012';
+import { render } from '../app.js?v=202612181012';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612181012';
+import './planos.js?v=202612181012'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
 await cssDaTela(import.meta.url);
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -22,7 +22,8 @@ export async function perfil() {
     classe: 'estreito',
     html: `<header class="cab"><h1>Perfil</h1><p>${vis ? 'Você está explorando sem conta. Crie a sua para não perder o que já fez.' : 'Seus dados, o tema, a senha e o plano.'}</p>
         ${nivelVisualHTML(L, { tamanho: 'p', href: '#/nivel' })}</header>
-      ${C.admin() ? `<p class="card pad">${ic('key-round', 'p')} <b>Conta de administrador.</b> Tudo liberado e sem limite. O progresso real começa no 1, como o de todo mundo; use "Ver como" no topo para simular outro.</p>` : ''}
+      ${C.admin() ? `<p class="card pad">${ic('key-round', 'p')} <b>Conta de administrador.</b> Tudo liberado. O progresso real começa no 1, como o de todo mundo; use "Ver como" no topo para simular outro.</p>` : ''}
+      ${vis && C.premioPendente() ? `<p class="card pad">${ic('gift', 'p')} <b>Seu prêmio está guardado.</b> Crie a conta abaixo e você volta ao Em alta para resgatar.</p>` : ''}
       ${vis ? `<section class="secao card pad"><h2>Criar a sua conta</h2><p class="mudo">O que você fez até aqui continua na conta nova.</p>
         <form id="f-conta" novalidate style="display:grid;gap:14px;margin-top:12px">
           <div class="campo"><label for="c-nome">Como quer ser chamado</label><input type="text" id="c-nome" maxlength="60" autocomplete="name"></div>
@@ -42,7 +43,7 @@ export async function perfil() {
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Plano</h2>
         ${C.pro() ? `<p>${C.admin() ? 'Administrador: tudo liberado.' : `<span class="selo-pro">PRO</span> Seu Pro está ligado.`}</p>
           <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de progresso</a></div>`
-        : `<p>Grátis · 15 ilhas liberadas e conteúdos grátis sem limite diário.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
+        : `<p>Grátis · 15 ilhas liberadas, 3 criações com IA por dia, 8 mensagens no Agente e até 8 posts por dia. No Pro: 30 criações e 100 mensagens por dia.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
       ${p.onboarding_ok ? '' : `<section class="secao card pad" style="display:grid;gap:10px"><h2>Seu plano de estudo</h2>
         <p class="mudo">Responda as 5 perguntas para ter o seu plano.</p>
         <div class="acoes"><a class="btn" href="#/quiz">${ic('repeat')}Responder as 5 perguntas</a></div></section>`}
@@ -83,7 +84,10 @@ export async function perfil() {
         if (s.length < 8) throw new Error('A senha precisa ter pelo menos 8 caracteres.');
         await C.criarContaDoVisitante(n, em, s);
         toast('Conta criada. Se pedirmos confirmação, o link chega no seu e-mail.', 'mail', 7000);
-        await C.recarregar(); render();
+        await C.recarregar();
+        // Prêmio guardado do visitante: volta ao Em alta para resgatar.
+        if (C.premioPendente()) { C.limparPremioPendente(); location.hash = '#/em-alta'; return; }
+        render();
       });
     },
   };
@@ -121,7 +125,7 @@ export async function voce() {
           <a class="card pad voce-card voce-mini" href="#/conquistas">${ic('trophy', 'g')}<span class="voce-txt"><b>Conquistas</b><small>Medalhas e dias seguidos</small></span></a>
           <section class="card pad voce-card voce-mini">${ic('award', 'g')}<span class="voce-txt"><b>Certificado</b>
             ${C.pro() ? `<small><a href="#/certificado">Certificado de progresso</a></small><small><a href="#/certificado/engenharia">Certificado de Engenharia de IA</a></small>`
-            : `<small><a href="#/planos">Certificados no Pro</a></small>`}</span></section>
+            : `<small><a href="#/planos">Certificados no Pro</a></small>`}<small><a href="#/verificar">Verificar um certificado</a></small></span></section>
         </div>
         <section class="card voce-config" aria-label="Perfil">
           ${linha('#/jornada', 'map', 'Jornada', 'Seu caminho de ilhas e etapas')}
@@ -171,7 +175,7 @@ export async function creditos() {
     html: `<header class="cab"><h1>Créditos</h1><p>O que a ${MARCA.nome} usa e de quem é.</p></header>
       <section class="secao card pad texto-md">
         <h3>Projetos prontos</h3><p>Código aberto de terceiros. Cada um mantém a licença e o aviso de copyright do autor:</p>
-        <ul>${p.itens.map((x) => `<li>${esc(x.detalhes_tecnicos?.codinome || x.slug)} · ${esc(x.detalhes_tecnicos?.autor || '')} · licença ${esc(x.detalhes_tecnicos?.licenca || 'ver o repositório')} · <a href="${esc(x.detalhes_tecnicos?.repositorio || '#')}" target="_blank" rel="noopener">GitHub</a></li>`).join('')}</ul>
+        <ul>${p.itens.map((x) => `<li>${esc(x.credito?.codinome || x.slug)} · ${esc(x.credito?.autor || '')} · licença ${esc(x.credito?.licenca || 'ver o repositório')} · <a href="${esc(x.credito?.repositorio || '#')}" target="_blank" rel="noopener">GitHub</a></li>`).join('')}</ul>
         <h3>Biblioteca</h3><p>${b.itens.length} ferramentas abertas, cada uma com o link do repositório na própria página.</p>
         <h3>Engenharia de IA</h3><p>Baseado no AI Engineering Roadmap da CampusX, adaptado para o português.</p>
         <h3>Ícones e fontes</h3><p>Ícones Tabler (licença MIT). Fontes Bricolage Grotesque e DM Sans (SIL Open Font License), servidas pelo Google Fonts.</p>

@@ -1,10 +1,10 @@
 // As 5 perguntas do primeiro acesso (ARQUITETURA 3.4). Uma por tela, com voltar, "Pular por agora"
 // e a linha "Isso muda". O resultado sai dos dados (níveis, jornadas, projetos, guias, negócios, insights).
-import { MARCA, marcaHTML } from '../marca.js?v=202612180607';
-import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612180607';
-import * as C from '../conta.js?v=202612180607';
-import * as D from '../dados.js?v=202612180607';
-import { cssDaTela } from '../ui.js?v=202612180607';
+import { MARCA, marcaHTML } from '../marca.js?v=202612181012';
+import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612181012';
+import * as C from '../conta.js?v=202612181012';
+import * as D from '../dados.js?v=202612181012';
+import { cssDaTela } from '../ui.js?v=202612181012';
 await cssDaTela(import.meta.url);
 
 // Monta o plano a partir das respostas (a mesma conta do servidor para o nível)
@@ -21,11 +21,11 @@ export async function plano(r) {
   const resolver = async (x) => {
     if (!x) return null;
     if (x.tipo === 'negocio_da_jornada') { const m = await D.modeloNegocio(negocioId); return m && { ...x, href: `#/negocios/${m.id}`, titulo: m.nome, capa: m.capa }; }
-    if (x.tipo === 'missao') { const e = await D.missao(x.id); return e && { ...x, href: `#/jornada/${e.jornada.id}/${e.missao.numero}`, titulo: e.missao.titulo, capa: e.jornada.capa }; }
+    if (x.tipo === 'missao') { const e = await D.missao(x.id); return e && { ...x, href: `#/jornada/${e.jornada.id}/${e.missao.numero}`, titulo: e.missao.titulo, capa: e.jornada.capa, missao: e.missao }; }
     // Ajustes 3 (Parte 2): a 1ª missão da jornada escolhida na P2
     if (x.tipo === 'jornada_do_quiz') {
       const m1 = D.missoesDe(j)[0];
-      return m1 && { ...x, href: `#/jornada/${j.id}/${m1.numero}`, titulo: m1.titulo, capa: j.capa };
+      return m1 && { ...x, href: `#/jornada/${j.id}/${m1.numero}`, titulo: m1.titulo, capa: j.capa, missao: m1 };
     }
     if (x.tipo === 'guia') { const g = await D.guia(x.id); return g && { ...x, href: `#/guias/${g.slug}`, titulo: g.titulo, capa: g.capa }; }
     if (x.tipo === 'projeto') { const p = await D.projeto(x.id); return p && { ...x, href: `#/projetos/${p.slug}`, titulo: p.titulo, capa: p.capa }; }
@@ -45,6 +45,8 @@ export async function plano(r) {
     // a indicação igual ao primeiro passo não aparece duas vezes no resultado
     indicacao: indicacao && passo && indicacao.href === passo.href ? null : indicacao,
     ritmo: o5?.ritmo || null,
+    respostaP4: o4?.texto || null,
+    objetivo: o2?.texto || null,
   };
 }
 
@@ -124,6 +126,13 @@ export async function tela(hash, { aoTerminar }) {
     const R = q.resultado;
     const [nivelTitulo] = R.nivel.split('{frase}');
     const nivelTexto = nivelTitulo.replace('{nivel}', pl.nivel.nome).trim().replace(/\.$/, '');
+    // Um próximo passo: o primeiro passo é o único botão principal, com a
+    // frase de ligação à resposta; jornada e indicação viram linhas abaixo.
+    const ligacao = pl.respostaP4
+      ? `Seu primeiro passo é este porque você disse: “${esc(pl.respostaP4)}”. Depois dele, sua jornada é ${esc(pl.jornada.titulo)}.`
+      : `Depois deste passo, sua jornada é ${esc(pl.jornada.titulo)}.`;
+    const seloPasso = pl.passo?.missao?.precisa_de
+      ? `<p class="selo-precisa">${ic('cpu', 'p')}<span><b>${esc(pl.passo.missao.precisa_de)}</b>${pl.passo.missao.alternativa_celular ? ` ${esc(pl.passo.missao.alternativa_celular.texto)}` : ''}</span></p>` : '';
     raizEl.innerHTML = `${topo()}
       <div class="resultado-quiz">
         ${pl.jornada?.capa ? `<div class="midia chanfro">${img(pl.jornada.capa, v640(pl.jornada.capa), pl.jornada.titulo, { eager: true })}</div>` : ''}
@@ -131,13 +140,15 @@ export async function tela(hash, { aoTerminar }) {
         <h1>${esc(nivelTexto)}</h1><p class="mudo" style="font-size:1.0625rem;margin-top:-8px">${esc(pl.nivel.frase)}</p>
         ${pl.passo ? `<section class="card pad" style="display:grid;gap:10px"><span class="rotulo">${esc(R.primeiro_passo)}</span>
           <h2>${esc(pl.passo.titulo)}</h2>
+          <p class="mudo">${ligacao}</p>
+          ${seloPasso}
+          ${pl.ritmo ? `<p class="isso-muda">${ic('clock', 'p')}<span>No seu ritmo: <b>${esc(pl.ritmo.texto)}</b> A etapa de hoje é esta.</span></p>` : ''}
           <div class="acoes"><a class="btn acao" href="${pl.passo.href}" data-sair>${esc(R.acao)}${ic('arrow-right')}</a></div></section>` : ''}
-        <div class="grade dois">
-          ${pl.jornada ? `<a class="card item" href="${pl.jornada.href}" data-sair><div class="item-corpo"><span class="rotulo">${esc(R.jornada)}</span><h3>${esc(pl.jornada.titulo)}</h3>${pl.jornada.resultado ? `<p>${esc(pl.jornada.resultado)}</p>` : ''}<div class="item-pe"><span>Ver a jornada</span>${ic('arrow-right', 'p')}</div></div></a>` : ''}
-          ${pl.indicacao ? `<a class="card item" href="${pl.indicacao.href}" data-sair><div class="item-corpo"><span class="rotulo">${esc(R.indicacao)}</span><h3>${esc(pl.indicacao.texto)}</h3>${pl.indicacao.titulo !== pl.indicacao.texto ? `<p>${esc(pl.indicacao.titulo)}</p>` : ''}<div class="item-pe"><span>Abrir</span>${ic('arrow-right', 'p')}</div></div></a>` : ''}
+        <div class="quiz-secundarias">
+          ${pl.jornada ? `<a class="quiz-linha" href="${pl.jornada.href}" data-sair><span><small class="rotulo">${esc(R.jornada)}</small><b>${esc(pl.jornada.titulo)}</b></span>${ic('arrow-right', 'p')}</a>` : ''}
+          ${pl.indicacao ? `<a class="quiz-linha" href="${pl.indicacao.href}" data-sair><span><small class="rotulo">${esc(R.indicacao)}</small><b>${esc(pl.indicacao.texto)}</b></span>${ic('arrow-right', 'p')}</a>` : ''}
         </div>
-        ${pl.ritmo ? `<p class="isso-muda">${ic('clock', 'p')}<span><b>${esc(R.ritmo)}:</b> ${esc(pl.ritmo.texto)}</span></p>` : ''}
-        <div class="acoes"><a class="btn fantasma" href="#/jornada" data-sair>Ver minha jornada</a><button class="btn fantasma" id="refazer">${ic('repeat')}${esc(R.refazer)}</button></div>
+        <p class="quiz-refazer"><button type="button" class="link-discreto" id="refazer">${esc(R.refazer)}</button></p>
       </div>`;
     $$('[data-sair]', raizEl).forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault();

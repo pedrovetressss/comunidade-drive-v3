@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA } from '../marca.js?v=202612180607';
-import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612180607';
-import * as C from '../conta.js?v=202612180607';
-import * as D from '../dados.js?v=202612180607';
-import * as F from './forbia.js?v=202612180607';
-import { cssDaTela } from '../ui.js?v=202612180607';
+import { MARCA } from '../marca.js?v=202612181012';
+import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612181012';
+import * as C from '../conta.js?v=202612181012';
+import * as D from '../dados.js?v=202612181012';
+import * as F from './forbia.js?v=202612181012';
+import { cssDaTela } from '../ui.js?v=202612181012';
 await cssDaTela(import.meta.url);
 
 export async function linhaNivel() {
@@ -99,7 +99,7 @@ export async function nivel() {
 // Arte do Magnific (fundo com moldura guilhochê e o selo dourado, sem texto); todo o texto é HTML, para sair nítido no PDF.
 const dataLonga = (d = new Date()) => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 const FUNDO = 'assets/midia/certificado/fundo.webp';
-function folha({ titulo, nome, texto, seloTxt, info, previa, admin }) {
+function folha({ titulo, nome, texto, seloTxt, info, previa, admin, emitido = null }) {
   return `<article class="cert${previa ? ' previa' : ''}${admin ? ' do-admin' : ''}" aria-label="${esc(titulo)}">
     <img class="cert-fundo" src="${src(FUNDO.replace('.webp', '-900.webp'))}" srcset="${src(FUNDO.replace('.webp', '-900.webp'))} 900w, ${src(FUNDO)} 1800w" sizes="(max-width: 1000px) 100vw, 960px" alt="" decoding="async">
     <div class="cert-corpo">
@@ -111,10 +111,11 @@ function folha({ titulo, nome, texto, seloTxt, info, previa, admin }) {
       <p class="cert-nome">${esc(nome)}</p>
       <p class="cert-texto">${texto}</p>
       <div class="cert-pe">
-        <div class="cert-dado"><span>Emitido em</span><b>${dataLonga()}</b></div>
+        <div class="cert-dado"><span>Emitido em</span><b>${emitido ? dataLonga(new Date(emitido.emitido_em)) : '—'}</b></div>
         ${selo(seloTxt, 'cert-selo')}
         <div class="cert-dado"><span>${esc(info[0])}</span><b>${esc(info[1])}</b></div>
       </div>
+      ${emitido ? `<p class="cert-codigo">Código de verificação: <b>${esc(emitido.codigo)}</b> · Confira em ${esc(urlVerificacao(emitido.codigo))}</p>` : ''}
     </div>
     ${previa ? `<span class="cert-previa">${esc(previa)}</span>` : ''}${admin ? '<span class="cert-admin nao-imprime">Prévia do admin</span>' : ''}
   </article>`;
@@ -131,11 +132,24 @@ function anexo(titulo, grupos) {
   return `<section class="card pad cert-anexo"><h2>${esc(titulo)}</h2>
     <div class="cert-anexo-grade">${grupos.map((g) => `<div><h3>${esc(g.titulo)}</h3><ul>${g.itens.map((x) => `<li class="${x.ok ? 'ok' : ''}">${ic(x.ok ? 'circle-check' : 'circle-dot', 'p')}${esc(x.txt)}</li>`).join('')}</ul></div>`).join('')}</div></section>`;
 }
-function abasCert(atual) {
+const urlVerificacao = (codigo) => `${location.origin}${location.pathname}#/verificar/${encodeURIComponent(codigo)}`;
+function abasCert(atual, podeBaixar = false) {
   const a = (h, t, k) => `<a class="btn ${k === atual ? 'acao' : 'fantasma'}" href="${h}"${k === atual ? ' aria-current="page"' : ''}>${t}</a>`;
   return `<div class="acoes nao-imprime cert-acoes">${F.voltarSimples('#/nivel')}${a('#/certificado', 'Progresso', 'drive')}${a('#/certificado/engenharia', 'Engenharia de IA', 'eng')}
-    <button class="btn" onclick="window.print()">${ic('download')}Baixar em PDF</button></div>`;
+    ${podeBaixar ? `<button class="btn" onclick="window.print()">${ic('download')}Baixar em PDF</button>` : ''}
+    <a class="btn fantasma" href="#/verificar">Verificar um código</a></div>`;
 }
+// Emissão pelo servidor quando elegível: nome, data e código vêm da emissão.
+// Sem emissão (prévia ou falha), a folha não baixa como se fosse emitida.
+async function emitirSeElegivel(tipo, elegivel) {
+  if (!elegivel || C.admin()) return { emitido: null, erro: null };
+  try { return { emitido: await C.emitirCertificado(tipo), erro: null }; }
+  catch (erro) { console.warn('Não deu para emitir o certificado agora.', erro); return { emitido: null, erro }; }
+}
+const avisoEmissao = (emitido, erro, previa) => emitido
+  ? `<p class="ok-msg nao-imprime">${ic('circle-check', 'p')} Certificado emitido. Código <b>${esc(emitido.codigo)}</b> — qualquer pessoa confere em <a href="#/verificar/${esc(encodeURIComponent(emitido.codigo))}">#/verificar/${esc(emitido.codigo)}</a>.</p>`
+  : erro ? `<p class="aviso-nome nao-imprime">${ic('triangle-alert', 'p')} Não deu para emitir agora. A folha abaixo é só prévia e não baixa como certificado emitido. Tente de novo em instantes.</p>`
+  : previa ? `<p class="aviso-nome nao-imprime">${ic('info', 'p')} ${esc(previa)}. A prévia não baixa como certificado emitido.</p>` : '';
 const nomeDoMembro = () => (C.E.perfil?.nome || '').trim();
 const avisoNome = () => (nomeDoMembro() ? '' : `<p class="aviso-nome nao-imprime">${ic('info', 'p')} O certificado usa o nome do seu perfil. <a href="#/perfil">Coloque seu nome completo</a> antes de baixar.</p>`);
 async function portaPro(titulo, texto) {
@@ -151,8 +165,10 @@ export async function certificado() {
   const at = niv.niveis[n - 1];
   const feitas = C.missoesFeitas();
   const libera = niv.niveis[cfg.a_partir_do_nivel - 1];
-  const previa = n < cfg.a_partir_do_nivel && !C.admin()
+  const elegivel = n >= cfg.a_partir_do_nivel;
+  const previa = !elegivel && !C.admin()
     ? `Prévia · sai quando você chegar a ${libera.nome} (faltam ${Math.max(0, libera.missoes_acumuladas - feitas)} etapas)` : '';
+  const { emitido, erro } = await emitirSeElegivel('progresso', elegivel);
   const texto = `chegou ao <b>progresso ${at.n} · ${esc(at.nome)}</b> na Drive AI: ${esc(at.frase.charAt(0).toLowerCase() + at.frase.slice(1))} Foram ${feitas} ${feitas === 1 ? 'etapa prática concluída' : 'etapas práticas concluídas'} com IA.`;
   const grupos = [
     { titulo: 'Jornadas', itens: js.map((j) => { const ms = D.missoesDe(j); const f = ms.filter((m) => C.feito('missao', m.id)).length; return { ok: f === ms.length, txt: `${j.titulo}: ${f} de ${ms.length} etapas` }; }) },
@@ -161,8 +177,8 @@ export async function certificado() {
     titulo: cfg.titulo,
     classe: 'largo-cert',
     montar: montarCert,
-    html: `${abasCert('drive')}${avisoNome()}
-      ${folha({ titulo: 'Progresso na comunidade', nome: nomeDoMembro() || 'Seu nome', texto, seloTxt: 'Certificado de progresso · Drive AI', info: ['Progresso', `${at.n} de 5 · ${at.nome}`], previa, admin: C.admin() })}
+    html: `${abasCert('drive', Boolean(emitido))}${avisoNome()}${avisoEmissao(emitido, erro, previa)}
+      ${folha({ titulo: emitido?.titulo || 'Progresso na comunidade', nome: emitido?.nome || nomeDoMembro() || 'Seu nome', texto: emitido?.detalhe ? esc(emitido.detalhe) : texto, seloTxt: 'Certificado de progresso · Drive AI', info: ['Progresso', `${at.n} de 5 · ${at.nome}`], previa: emitido ? '' : (previa || 'Prévia · ainda não emitido'), admin: C.admin(), emitido })}
       ${anexo('O que comprova este certificado', grupos)}`,
   };
 }
@@ -176,6 +192,7 @@ export async function certificadoEngenharia() {
   const feitas = ms.filter((m) => C.feito('missao', m.id)).length;
   const completo = feitas === ms.length;
   const previa = !completo && !C.admin() ? `Prévia · sai quando você concluir as ilhas 1 a 6 (faltam ${ms.length - feitas} de ${ms.length} etapas)` : '';
+  const { emitido, erro } = await emitirSeElegivel('engenharia', completo);
   const sessoes = ilhas.reduce((a, i) => a + (i.sessoes || 0), 0);
   const texto = `concluiu a <b>Engenharia de IA</b>, o curso completo da Drive AI: ${ilhas.length} ilhas, de Fundamentos a Especialização, com ${ms.length} etapas e ${sessoes} sessões de estudo, construindo RAG, agentes, avaliação, segurança e produção.`;
   const grupos = j.ilhas.map((i) => ({ titulo: i.titulo, itens: i.missoes.map((m) => ({ ok: C.feito('missao', m.id), txt: `Etapa ${m.numero} · ${m.titulo}` })) }));
@@ -183,8 +200,44 @@ export async function certificadoEngenharia() {
     titulo: cfg.titulo,
     classe: 'largo-cert',
     montar: montarCert,
-    html: `${abasCert('eng')}${avisoNome()}
-      ${folha({ titulo: 'Engenharia de IA', nome: nomeDoMembro() || 'Seu nome', texto, seloTxt: 'Curso completo · Engenharia de IA · Drive AI', info: ['Carga do curso', `${sessoes} sessões de estudo`], previa, admin: C.admin() })}
+    html: `${abasCert('eng', Boolean(emitido))}${avisoNome()}${avisoEmissao(emitido, erro, previa)}
+      ${folha({ titulo: emitido?.titulo || 'Engenharia de IA', nome: emitido?.nome || nomeDoMembro() || 'Seu nome', texto: emitido?.detalhe ? esc(emitido.detalhe) : texto, seloTxt: 'Curso completo · Engenharia de IA · Drive AI', info: ['Carga do curso', `${sessoes} sessões de estudo`], previa: emitido ? '' : (previa || 'Prévia · ainda não emitido'), admin: C.admin(), emitido })}
       ${anexo('O que comprova este certificado', grupos)}`,
+  };
+}
+
+// Verificação pública: sem conta, pelo código do link ou digitado na tela.
+export async function verificar(codigo = '') {
+  let resultado = '';
+  if (codigo) {
+    try {
+      const r = await C.verificarCertificado(codigo);
+      resultado = r && (r.codigo || r.nome)
+        ? `<div class="card pad"><p class="ok-msg">${ic('circle-check', 'p')} Certificado válido.</p>
+            <p><b>${esc(r.nome || '')}</b> · ${esc(r.titulo || r.tipo || '')}</p>
+            <p class="mudo">Emitido em ${r.emitido_em ? dataLonga(new Date(r.emitido_em)) : '—'} · código <b>${esc(r.codigo || codigo)}</b>${r.detalhe ? `<br>${esc(r.detalhe)}` : ''}</p></div>`
+        : `<div class="card pad"><p class="erro" role="alert">Código não encontrado. Confira se digitou igual ao do certificado.</p></div>`;
+    } catch (erro) {
+      console.warn('Verificação de certificado indisponível.', erro);
+      resultado = `<div class="card pad"><p class="erro" role="alert">Não deu para verificar agora. Confira a conexão e tente de novo.</p></div>`;
+    }
+  }
+  return {
+    titulo: 'Verificar certificado',
+    classe: 'estreito',
+    html: `<header class="cab"><h1>Verificar certificado</h1><p>Digite o código que está na folha do certificado. Não precisa de conta.</p></header>
+      <form class="card pad" id="f-verificar" style="display:grid;gap:14px">
+        <div class="campo"><label for="v-codigo">Código de verificação</label>
+        <input type="text" id="v-codigo" value="${esc(codigo || '')}" autocomplete="off" placeholder="Ex.: DRIVE-2026-XXXXXX"></div>
+        <div class="acoes"><button class="btn acao" type="submit">Verificar</button></div>
+      </form>
+      <div style="margin-top:16px">${resultado}</div>`,
+    montar: (el, sinal) => {
+      el.querySelector('#f-verificar')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = el.querySelector('#v-codigo').value.trim();
+        if (v) location.hash = `#/verificar/${encodeURIComponent(v)}`;
+      }, { signal: sinal });
+    },
   };
 }
