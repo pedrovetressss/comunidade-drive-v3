@@ -118,3 +118,23 @@
 .hj-ritmo, .hj-selo { display: block; }
 .faixa-visitante { margin-bottom: 16px; }
 @media (max-width: 700px) { .temporada-inicio { grid-template-columns: minmax(0, 1fr) 36px; padding: 16px 18px; } }
+
+/* Mobile: card da etapa do dia — as pílulas descem para a largura toda do
+   card em vez de espremer o texto numa coluna estreita ao lado da miniatura
+   (o texto quebrava em muitas linhas e o card esticava na vertical, com
+   vazio ao redor da arte). */
+@media (max-width: 700px) {
+  .hoje-seguir .missao-dia { grid-template-columns: 64px minmax(0, 1fr) 36px; column-gap: 12px; row-gap: 0; padding: 16px;
+    grid-template-areas: "capa rotulo seta" "capa titulo seta" "capa jornada seta" "capa ritmo seta" "capa selo seta" "pilulas pilulas pilulas"; }
+  .hoje-seguir .missao-dia.semana-cumprida { grid-template-areas: "capa rotulo rotulo" "capa titulo titulo" "capa jornada jornada" "pilulas pilulas pilulas"; }
+  .hoje-seguir .missao-dia > img { grid-area: capa; width: 64px; height: 100%; min-height: 64px; border-radius: 14px; object-fit: cover; }
+  .hoje-seguir .missao-dia small:not(.rotulo) { font-size: .875rem; }
+  .hoje-seguir .missao-dia > span:not(.hj-seta) { display: contents; }
+  .hoje-seguir .missao-dia .rotulo { grid-area: rotulo; }
+  .hoje-seguir .missao-dia .hj-titulo { grid-area: titulo; }
+  .hoje-seguir .missao-dia .hj-jornada { grid-area: jornada; }
+  .hoje-seguir .missao-dia .hj-ritmo { grid-area: ritmo; }
+  .hoje-seguir .missao-dia .hj-selo { grid-area: selo; }
+  .hoje-seguir .missao-dia .hj-pilulas { grid-area: pilulas; margin-top: 12px; }
+  .hoje-seguir .missao-dia .hj-seta { grid-area: seta; align-self: center; }
+}

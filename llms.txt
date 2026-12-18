@@ -37,7 +37,7 @@ Entrar: https://pedrovetressss.github.io/comunidade-drive-v3/app/#/cadastro
 - [Veja um bot usar o navegador por você](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/openbot/3/): bot pesquisando ou preenchendo num site pelo navegador embutido (Monte sua equipe de IA que trabalha por você)
 - [Gere seu primeiro loop animado](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/1/): animação rodando no navegador a partir do prompt inicial (Crie vídeos e animações com Claude)
 - [Renderize o MP4 sem travar](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/2/): vídeo MP4 quadro a quadro, conferido sem congelamento (Crie vídeos e animações com Claude)
-- [Exporte pronto para o X e o Reels](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/3/): arquivo no formato certo para postar (Crie vídeos e animações com Claude)
+- [Exporte pronto para o TikTok e o Reels](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/3/): arquivo no formato certo para postar (Crie vídeos e animações com Claude)
 - [Faça o vídeo da sua marca](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/video-e-motion/4/): um loop com a sua marca, trocando o bloco da marca no prompt pronto (Crie vídeos e animações com Claude)
 - [Ache negócios sem site na sua cidade](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/venda-sites-locais/1/): lista de negócios sem site do Google Maps no Garimpo (Venda sites para negócios locais)
 - [Gere uma prévia com o nome de cada negócio](https://pedrovetressss.github.io/comunidade-drive-v3/jornada/venda-sites-locais/2/): site de prévia com nome, telefone e endereço de cada um (Venda sites para negócios locais)
