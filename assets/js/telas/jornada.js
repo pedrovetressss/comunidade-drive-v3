@@ -1,13 +1,13 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612180522';
-import * as C from '../conta.js?v=202612180522';
-import * as D from '../dados.js?v=202612180522';
-import * as F from './forbia.js?v=202612180522';
-import { cssDaTela } from '../ui.js?v=202612180522';
+import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612180539';
+import * as C from '../conta.js?v=202612180539';
+import * as D from '../dados.js?v=202612180539';
+import * as F from './forbia.js?v=202612180539';
+import { cssDaTela } from '../ui.js?v=202612180539';
 await cssDaTela(import.meta.url);
-import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612180522';
-import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612180522';
+import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612180539';
+import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612180539';
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
 const proximaDe = (j) => D.missoesDe(j).find((m) => !C.feito('missao', m.id)) || null;
@@ -130,7 +130,7 @@ export async function lista() {
       <p class="subtitulo">${esc(jornadaAtual.subtitulo)}</p></div></a>` : '';
   return {
     titulo: 'Jornada',
-    html: `<header class="cab"><h1>Jornada</h1><p>Todas as ilhas num caminho só, do Aprendiz à Referência. Toque na ilha para entrar na etapa.</p></header>
+    html: `<header class="cab"><h1>Jornada</h1><p>Do Aprendiz à Referência. Toque numa ilha para entrar.</p></header>
     ${cardAtual}
     ${mapaIlhas(itens, idxAtual, 'Todas as etapas da Jornada', 'Etapa', { rolavel: true })}
     ${certificado}`,
@@ -156,7 +156,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612180522').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612180539').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a

@@ -91,7 +91,7 @@ describe('mapa da Jornada: tronco + ramificação', () => {
     expect(tela).not.toContain('marco-acesso');
     expect(tela).not.toContain('marco-ramo');
     expect(tela).not.toContain('Segurança antes da equipe');
-    expect(tela).toContain('Todas as ilhas num caminho só, do Aprendiz à Referência. Toque na ilha para entrar na etapa.');
+    expect(tela).toContain('Do Aprendiz à Referência. Toque numa ilha para entrar.');
     expect(tela).toContain('<h2>Nível ${esc(nivel.nome)}</h2>');
     // nenhuma ilha parcial/vaga da revisão entra como jornada nova
     for (const fora of ['hooks', 'meio-do-funil', 'portfolio', 'recepcionista', 'metodo-do-mes']) {

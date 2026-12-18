@@ -459,3 +459,29 @@
   .passe-metodo b { display: inline; font-size: .94rem; font-weight: 600; line-height: 1.45; }
   .passe-progresso small { display: none; }
 }
+
+/* Redesenho Taste 18/12: hero plano, selos sem caixa-alta rastreada, recompensa sem card dentro do card */
+.passe-hero { border-radius: 24px; border-color: var(--borda); box-shadow: none; }
+.passe-corpo { padding: 40px; gap: 16px; }
+.passe-selo, .passe-tempo { padding: 6px 12px; font-size: .8125rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.passe-selo { background: var(--drive-sol, #dfff3f); color: #1b0039; } /* pill Em alta verde, decisão do Pedro */
+.passe-tempo { background: transparent; border-color: rgba(255,255,255,.28); backdrop-filter: none; }
+.passe-corpo h2 { letter-spacing: -.03em; }
+.passe-corpo > p { font-size: 1.0625rem; line-height: 1.55; color: rgba(255,255,255,.82); }
+.passe-metodo { padding: 16px 0 0; border: 0; border-top: 1px solid rgba(255,255,255,.16); border-radius: 0; background: transparent; }
+.passe-metodo-rot { letter-spacing: .02em; text-transform: none; font-size: .8125rem; }
+.passe-segs i { height: 6px; }
+.passe-segs i.ok { box-shadow: none; }
+.passe-linha { border-radius: 20px; }
+.passe-linha.pro { box-shadow: none; border-color: var(--borda-forte); }
+.passe-linha.pro .passe-rot { background: var(--superficie-2); color: var(--texto); }
+.passe-linha.pro .passe-rot.com-arte { box-shadow: none; }
+.passe-premio { border-radius: 16px; }
+.passe-premio.proximo { box-shadow: none; }
+.pp-meta { letter-spacing: .02em; text-transform: none; font-size: .8125rem; }
+@media (max-width: 720px) {
+  .passe-hero { border-radius: 24px; }
+  .passe-corpo { padding: 120px 24px 24px; gap: 12px; }
+  .passe-metodo { padding-top: 14px; }
+}
+.passe-metodo-rot { color: rgba(255,255,255,.66); }

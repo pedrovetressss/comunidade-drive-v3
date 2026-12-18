@@ -1166,3 +1166,201 @@ body.pub { min-height: 100vh; background: var(--fundo); color: var(--texto); }
 .passo.quadro .prompt-rotulo, .passo.quadro .prompt-volta { color: #3d2b5c; }
 .passo-feito { display: flex; align-items: center; gap: 10px; margin-top: 16px; min-height: 48px; padding: 10px 14px; border: 1px solid #d9c6ff; border-radius: 12px; font-weight: 700; color: #1b0039; cursor: pointer; }
 .passo-feito input { width: 22px; height: 22px; accent-color: #500397; }
+
+/* =====================================================================
+   Redesenho Taste + direção Astryx (18/12/2026, versão final aprovada pelo Pedro) — camada de sistema
+   Núcleo anti-slop da tasteskill adaptado a app: um sistema só, bordas
+   alinhadas, hierarquia por contraste (não por cor), lima só na ação
+   principal da tela, card sem card dentro, raio em escala 12/16/24,
+   espaçamento na escala de 4. Identidade Drive intacta: roxo/noite/
+   lilás/gelo, Bricolage + DM Sans, artes e mascote como estão.
+   (A skill proíbe violeta; a marca é roxa e ganha — registrado.)
+   ===================================================================== */
+[data-tema="marca"], :root:not([data-tema]) {
+  --superficie: #150338;
+  --superficie-2: #1e0550;
+  --borda: rgba(255, 255, 255, .09);
+  --borda-forte: rgba(255, 255, 255, .2);
+  --ativo-fundo: rgba(255, 255, 255, .07);
+  --hover-fundo: rgba(255, 255, 255, .04);
+  --sombra: 0 24px 48px -24px rgba(5, 0, 20, .8);
+}
+::selection { background: var(--drive-lilas); color: var(--drive-noite); }
+body { letter-spacing: -.002em; }
+h1 { letter-spacing: -.028em; }
+h2 { font-size: 1.5rem; letter-spacing: -.022em; }
+h3 { letter-spacing: -.008em; }
+
+/* Botões: um par só, pílula; lima só na ação principal */
+.btn { min-height: 52px; padding: 12px 24px; border-radius: 999px; font-size: .9375rem; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(.985); }
+.btn.pequeno { min-height: 44px; padding: 10px 18px; border-radius: 999px; }
+.btn.fantasma { padding-inline: 14px; }
+
+/* Shell desktop: lateral mais estreita e quieta; ativo por contraste */
+.shell { grid-template-columns: 236px minmax(0, 1fr); }
+.lateral { padding: 20px 16px 16px; border-right-color: var(--borda); }
+.lateral .marca-link { padding: 2px 12px 20px; }
+.marca-link b { font-size: 1.3125rem; letter-spacing: -.02em; }
+.lateral .menu-item { min-height: 48px; padding: 12px; border-radius: 12px; font-size: .9375rem; }
+.menu-item .ic { color: var(--texto-3); transition: color var(--drive-dur-rapida); }
+.menu-item:hover .ic, .menu-item[aria-current="page"] .ic { color: var(--texto); }
+.menu-item[aria-current="page"] { background: var(--ativo-fundo); box-shadow: inset 0 0 0 1px var(--borda); }
+.menu-item[aria-current="page"]::before { display: none; }
+.menu-item.menu-ia .ic { color: var(--texto-3); }
+.menu-item.menu-ia[aria-current="page"] .ic { color: var(--destaque); }
+.lateral .menu-sep { margin: 14px 12px; }
+/* Planos deixa de ser bloco lima em toda tela: superfície com fio, lima só no ícone */
+.lateral #btn-planos { background: var(--superficie-2); color: var(--texto); border: 1px solid var(--borda);
+  min-height: 44px; border-radius: 12px; justify-content: flex-start; padding-inline: 14px; }
+.lateral #btn-planos .ic { color: var(--destaque); }
+.lateral #btn-planos:hover { background: var(--superficie-2); border-color: var(--borda-forte); transform: none; }
+.temas { border-radius: 12px; background: transparent; }
+.temas button { border-radius: 8px; }
+.conta { border-radius: 12px; }
+.avatar { background: transparent; border-color: var(--borda-forte); }
+
+/* Topo: chip e sino planos, sem círculo roxo preenchido */
+.topo-app { padding: 20px 40px 0; }
+.jogo-chip { background: transparent; border-color: var(--borda); padding: 5px 16px 5px 6px; }
+.jogo-chip:hover { border-color: var(--borda-forte); text-decoration: none; }
+.jogo-fogo { background: transparent; border: 1px solid var(--borda); }
+.sino { width: 44px; height: 44px; background: transparent; border-color: var(--borda); }
+.sino:hover, .sino[aria-expanded="true"] { background: var(--hover-fundo); border-color: var(--borda-forte); }
+
+/* Conteúdo: uma coluna, bordas iguais, respiro na escala */
+.conteudo { max-width: 1120px; padding: 36px 40px 104px; }
+.topo-app ~ .conteudo { padding-top: 28px; }
+.cab { gap: 10px; margin-bottom: 36px; }
+.cab h1 { font-size: clamp(2.25rem, 1.6rem + 2vw, 3rem); line-height: 1.02; }
+.cab p, .subtitulo { font-size: 1.0625rem; line-height: 1.55; max-width: 62ch; }
+.secao { margin-top: 64px; }
+.secao > h2, .secao-cab { margin-bottom: 20px; }
+
+/* Superfícies: planas, fio fino, raio 16 (card) / 24 (destaque) */
+.card { border-radius: 16px; }
+.card.pad { padding: 24px; }
+.midia { border-radius: 16px; }
+.grade { gap: 20px; }
+.item { border-radius: 16px; transition: border-color var(--drive-dur-rapida), transform var(--drive-dur-rapida); }
+.item:hover { transform: translateY(-2px); }
+.item .midia img { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.item:hover .midia img { transform: scale(1.03); }
+.item-corpo { gap: 8px; padding: 20px; }
+.item h3 { font-size: 1.0625rem; line-height: 1.32; }
+.item p { font-size: .9375rem; line-height: 1.55; }
+.meta { font-size: .8125rem; gap: 4px 16px; }
+.item-pe { padding-top: 14px; color: var(--texto); font-size: .875rem; }
+.item-pe .ic { transition: transform var(--drive-dur-rapida); }
+.item:hover .item-pe .ic { transform: translateX(3px); }
+.estrelas { color: #e8b93e; }
+.salvar { width: 38px; height: 38px; top: 12px; right: 12px; background: rgba(11, 2, 29, .55); border-color: rgba(255, 255, 255, .18); backdrop-filter: none; }
+.salvar:hover { transform: translateY(-1px); }
+
+/* Abas de Negócios: ativa por contraste, sem bloco lima */
+.abas-negocios { padding: 0; border: 0; border-radius: 0; background: transparent; gap: 8px; margin-bottom: 28px; }
+.abas-negocios a { min-height: 56px; border-radius: 12px; border: 1px solid transparent; font-size: .875rem; }
+.abas-negocios a:hover { background: var(--hover-fundo); }
+.abas-negocios a[aria-current="page"] { background: var(--ativo-fundo); color: var(--texto); border-color: var(--borda); }
+.abas-negocios a[aria-current="page"] .ic { color: var(--destaque); }
+.largo.explicacao { border-radius: 20px; margin-bottom: 32px; }
+.largo.explicacao .largo-corpo { padding: 32px; gap: 10px; }
+.filtro-lista { margin-bottom: 24px; }
+.filtro-lista select { min-height: 44px; border-radius: 999px; padding: 8px 16px; background: transparent; }
+.filtros { gap: 8px; }
+.filtro { min-height: 48px; padding: 12px 20px; }
+.busca { border-radius: 999px; padding: 0 16px; background: transparent; }
+
+/* Jornada: card do topo respirando, marco sem vazio exagerado */
+.jornada-atual { border-radius: 20px; margin-bottom: 40px; }
+.jornada-atual-txt { gap: 8px; padding: 28px 32px; }
+.jornada-atual h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); letter-spacing: -.022em; }
+.marco-nivel h2 { font-size: 2rem; letter-spacing: -.025em; }
+.marco-fase-txt small { font-size: .8125rem; letter-spacing: 0; }
+
+/* Você: ícones quietos, linhas com fio em vez de caixas empilhadas */
+.voce-grade { gap: 16px; }
+.voce-grade .card.pad { padding: 20px; }
+.voce-mini > .ic, .voce-linha > .ic:first-child { color: var(--texto-3); }
+.voce-avatar { border: 1px solid var(--borda-forte); background: transparent; }
+.voce-config { padding: 8px 20px; }
+.voce-linha { min-height: 56px; padding: 12px 0; border-radius: 0; }
+.voce-linha + .voce-linha { border-top: 1px solid var(--borda); }
+a.voce-linha:hover, button.voce-linha:hover { background: transparent; }
+a.voce-linha:hover .voce-txt b, button.voce-linha:hover .voce-txt b { color: var(--texto); }
+.nivel-rot { letter-spacing: .02em; text-transform: none; font-size: .8125rem; font-weight: 700; }
+.nivel-selo { border: 1px solid var(--borda-forte); }
+
+/* Celular */
+@media (max-width: 900px) {
+  .topo-movel { padding: 20px 20px 4px; }
+  .topo-movel .sino { width: 40px; height: 40px; }
+  .jogo-chip { border: 0; padding: 0; }
+  .jogo-fogo { border: 0; }
+  .conteudo { padding: 24px 20px calc(76px + env(safe-area-inset-bottom) * .35); }
+  .cab { margin-bottom: 28px; }
+  .cab h1 { font-size: 2.25rem; }
+  .secao { margin-top: 48px; }
+  .abas-negocios { gap: 4px; margin-bottom: 20px; }
+  .abas-negocios a { min-height: 60px; font-size: .75rem; padding: 8px 2px; }
+  .largo.explicacao .largo-corpo { padding: 20px; }
+  .jornada-atual-txt { padding: 20px; }
+  .abas-movel { background: var(--fundo); box-shadow: none; padding: 8px 12px calc(4px + env(safe-area-inset-bottom) * .35); }
+  .abas-movel a { min-height: 56px; font-size: .6875rem; }
+  .abas-movel a[aria-current="page"] .ic { color: var(--texto); }
+  [data-tema="claro"] .abas-movel a[aria-current="page"] .ic { color: var(--drive-branco); }
+}
+@media (max-width: 900px) { .shell { grid-template-columns: minmax(0, 1fr); } }
+/* Correções da conferência dos prints do redesenho */
+.abas-negocios { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lateral-pe { min-width: 0; }
+.lateral #btn-planos { width: 100%; }
+.temas { min-width: 0; }
+.temas button { min-width: 0; padding-inline: 2px; font-size: .75rem; gap: 4px; }
+
+/* =====================================================================
+   Direção Astryx da Meta (18/12/2026, pedido do Pedro) — adaptação.
+   Fonte oficial consultada: astryx.atmeta.com/docs/tokens e o repo
+   facebook/astryx. O Astryx é React 19 + StyleX: NÃO foi instalado no
+   app (HTML/CSS/JS vanilla; enfiar React seria peso e risco sem
+   benefício). O que entrou é a direção dele como camada de tokens
+   semânticos com os nomes oficiais (color, spacing base 4px,
+   radius, duration, ease, text), mapeados para a
+   identidade Drive. Componentes grandes, menos texto, hierarquia
+   visual, nenhum foco automático abrindo teclado.
+   ===================================================================== */
+body:not(.lp) {
+  --spacing-1: 4px; --spacing-2: 8px; --spacing-3: 12px; --spacing-4: 16px;
+  --spacing-5: 20px; --spacing-6: 24px; --spacing-8: 32px; --spacing-10: 40px; --spacing-12: 48px;
+  --radius-inner: 8px; --radius-element: 12px; --radius-container: 16px;
+  --radius-page: 24px; --radius-full: 9999px;
+  --duration-fast: 175ms; --duration-medium: 410ms;
+  --ease-standard: cubic-bezier(0.24, 1, 0.4, 1);
+  --text-body-size: 1rem; --text-supporting-size: .875rem;
+  --color-background-body: var(--fundo);
+  --color-background-card: var(--superficie);
+  --color-background-surface: var(--superficie-2);
+  --color-text-primary: var(--texto);
+  --color-text-secondary: var(--texto-2);
+  --color-icon-secondary: var(--texto-3);
+  --color-border: var(--borda);
+  --color-border-emphasized: var(--borda-forte);
+  --color-accent: var(--acao);
+  --color-on-accent: var(--acao-texto);
+}
+/* Lilás legível (Pedro: texto/ícone apagado). Contraste medido:
+   marca texto-2 12,95→15,32:1 no fundo, texto-3 10,27→12,17:1;
+   escuro 10,42→13,02 e 6,93→9,72; claro escurece p/ 11,06 e 8,18. */
+body:not(.lp)[data-tema="marca"], body:not(.lp):not([data-tema]) {
+  --texto-2: #e6dbff; --texto-3: #d3bfff; --link: #e0d0ff;
+}
+body:not(.lp)[data-tema="escuro"] { --texto-2: #d8d5e4; --texto-3: #bcb8cc; --link: #d3c4ff; }
+body:not(.lp)[data-tema="claro"] { --texto-2: #3d2c5c; --texto-3: #52406e; }
+/* Componentes grandes: ação, campo e linha com presença de toque */
+body:not(.lp) .btn { border-radius: var(--radius-full); transition: transform var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard); }
+body:not(.lp) .card { border-radius: var(--radius-container); }
+body:not(.lp) input, body:not(.lp) select, body:not(.lp) textarea { min-height: 52px; border-radius: var(--radius-element); }
+body:not(.lp) textarea { min-height: 0; }
+body:not(.lp) .voce-linha { min-height: 64px; }
+body:not(.lp) .menu-item, body:not(.lp) .abas-negocios a { border-radius: var(--radius-element); }
