@@ -1,11 +1,11 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612180539';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612180539';
-import * as C from '../conta.js?v=202612180539';
-import * as D from '../dados.js?v=202612180539';
-import { render } from '../app.js?v=202612180539';
-import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612180539';
-import './planos.js?v=202612180539'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
+import { MARCA } from '../marca.js?v=202612180552';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612180552';
+import * as C from '../conta.js?v=202612180552';
+import * as D from '../dados.js?v=202612180552';
+import { render } from '../app.js?v=202612180552';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612180552';
+import './planos.js?v=202612180552'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
 await cssDaTela(import.meta.url);
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -20,7 +20,7 @@ export async function perfil() {
   return {
     titulo: 'Perfil',
     classe: 'estreito',
-    html: `<header class="cab"><h1>Perfil</h1><p>${vis ? 'Sem conta por enquanto. Crie a sua para não perder o que já fez.' : 'Seus dados, o tema, a senha e o plano.'}</p>
+    html: `<header class="cab"><h1>Perfil</h1><p>${vis ? 'Você está explorando sem conta. Crie a sua para não perder o que já fez.' : 'Seus dados, o tema, a senha e o plano.'}</p>
         ${nivelVisualHTML(L, { tamanho: 'p', href: '#/nivel' })}</header>
       ${C.admin() ? `<p class="card pad">${ic('key-round', 'p')} <b>Conta de administrador.</b> Tudo liberado e sem limite. O progresso real começa no 1, como o de todo mundo; use "Ver como" no topo para simular outro.</p>` : ''}
       ${vis ? `<section class="secao card pad"><h2>Criar a sua conta</h2><p class="mudo">O que você fez até aqui continua na conta nova.</p>
@@ -34,11 +34,11 @@ export async function perfil() {
           <div class="campo"><label for="p-nome">Nome</label><input type="text" id="p-nome" maxlength="60" value="${esc(p.nome || '')}" autocomplete="name"></div>
           <div class="campo"><label>E-mail</label><input type="email" value="${esc(email)}" disabled><small>Para trocar o e-mail, fale com o suporte.</small></div>
           <p class="erro" role="alert" hidden></p><div class="acoes"><button class="btn" type="submit">${ic('check')}Salvar o nome</button></div></form></section>
-      <section class="secao card pad" id="seguranca"><h2>Segurança</h2><p class="mudo">A nova senha vale no próximo login.</p>
+      <section class="secao card pad" id="seguranca"><h2>Segurança</h2><p class="mudo">Troque a senha quando quiser. A nova vale no próximo login.</p>
         <form id="f-senha" novalidate style="display:grid;gap:14px;margin-top:12px">
           ${senhaCampo('s1', 'Senha nova (mínimo 8 caracteres)')}${senhaCampo('s2', 'Repita a senha nova')}
           <p class="erro" role="alert" hidden></p><div class="acoes"><button class="btn" type="submit">${ic('key-round')}Trocar a senha</button></div></form></section>`}
-      <section class="secao card pad"><h2>Tema</h2><p class="mudo">Salvo neste navegador.</p><div style="margin-top:12px">${temasHTML()}</div></section>
+      <section class="secao card pad"><h2>Tema</h2><p class="mudo">Fica salvo neste navegador.</p><div style="margin-top:12px">${temasHTML()}</div></section>
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Plano</h2>
         ${C.pro() ? `<p>${C.admin() ? 'Administrador: tudo liberado.' : `<span class="selo-pro">PRO</span> Seu Pro está ligado.`}</p>
           <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de progresso</a></div>`

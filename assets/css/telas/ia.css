@@ -19,10 +19,19 @@
 }
 .ia-sugestoes button { flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--borda); background: transparent; color: var(--texto-2); font: 500 .875rem var(--drive-font-body); cursor: pointer; }
 .ia-sugestoes button:hover { color: var(--texto); border-color: var(--borda-forte); background: var(--superficie); }
-/* Criar com a IA: os 4 geradores dentro da caixa de mensagem, embaixo do campo (um bloco só) */
-.ia-criar { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 2px 2px; border-top: 1px solid var(--borda); }
-.ia-criar a .ic { width: 16px; height: 16px; color: var(--destaque); }
-.ia-criar a:hover { color: var(--texto); background: color-mix(in srgb, var(--destaque) 16%, var(--superficie-2)); text-decoration: none; }
+/* Criar com a IA: os 4 geradores como opções do botão "+" ao lado do enviar (Pedro, 18/12) */
+.ia-mais { position: relative; display: grid; }
+.ia-form .ia-mais-btn { border: 1px solid var(--borda); background: transparent; color: var(--texto-2); }
+.ia-form .ia-mais-btn:hover { color: var(--texto); border-color: var(--borda-forte); }
+.ia-mais-btn .ic { transition: transform .18s ease; }
+.ia-mais-btn[aria-expanded="true"] .ic { transform: rotate(45deg); }
+.ia-criar { position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 6; display: grid; min-width: 196px;
+  padding: 6px; border-radius: 16px; background: var(--superficie-2); border: 1px solid var(--borda-forte); box-shadow: var(--sombra); }
+.ia-criar[hidden] { display: none; }
+.ia-criar a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px;
+  color: var(--texto-2); font: 500 .9375rem var(--drive-font-body); text-decoration: none; }
+.ia-criar a .ic { width: 18px; height: 18px; color: var(--texto-3); }
+.ia-criar a:hover { color: var(--texto); background: var(--hover-fundo); text-decoration: none; }
 .ia-msgs { display: grid; gap: 24px; max-width: 720px; padding: 8px 4px 16px; }
 .ia-msgs:empty { display: none; }
 .ia-msg { max-width: 100%; line-height: 1.6; overflow-wrap: anywhere; font-size: 1rem; }
@@ -34,7 +43,7 @@
 .ia-pontos i:nth-child(2) { animation-delay: .15s; }
 .ia-pontos i:nth-child(3) { animation-delay: .3s; }
 .ia-entrada { position: sticky; bottom: 0; z-index: 5; order: 4; margin-top: auto; padding: 12px 0 16px; background: var(--fundo); max-width: 720px; }
-.ia-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; padding: 8px 8px 8px 14px; border-radius: 26px; background: var(--superficie); border: 1px solid var(--borda-forte); }
+.ia-form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: end; padding: 8px 8px 8px 14px; border-radius: 26px; background: var(--superficie); border: 1px solid var(--borda-forte); }
 .ia-form textarea { width: 100%; min-height: 44px; max-height: 180px; resize: none; border: 0; background: transparent; color: var(--texto); font: inherit; padding: 10px 10px; }
 .ia-form textarea:focus { outline: none; }
 .ia-form textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--texto-3); }
@@ -54,7 +63,6 @@
   .ia-chat.teclado-aberto .ia-entrada { bottom: calc(var(--teclado, 0px) + 8px); }
   .ia-chat.vazio .ia-esfera { height: 240px; }
   .ia-sugestoes { justify-content: flex-start; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
-  .ia-criar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
   .ia-esfera { height: 150px; }
   .ia-chat:not(.vazio) .ia-topo { top: 0; } /* topo do app é estático: grudar em 57px deixava o texto vazar acima da barra */
   .ia-msg.eu { max-width: 88%; }
@@ -201,13 +209,9 @@
 /* Redesenho Taste 18/12: compositor plano, modos sem preenchimento roxo (esfera original mantida, decisão do Pedro) */
 .ia-sub { font-size: 1.125rem; line-height: 1.55; max-width: 44ch; }
 .ia-sugestoes { gap: 8px; padding-inline: 4px; }
-.ia-sugestoes button { min-height: 48px; padding: 12px 20px; }
+.ia-sugestoes button { min-height: 40px; padding: 8px 16px; }
 .ia-form { border-radius: 24px; background: var(--superficie); border-color: var(--borda); padding: 10px 10px 10px 20px; }
 .ia-form:focus-within { border-color: var(--borda-forte); }
-.ia-criar { gap: 8px; padding: 10px 2px 2px; }
-.ia-criar a { min-height: 48px; padding: 12px 18px; background: transparent; border: 1px solid var(--borda); color: var(--texto-2); }
-.ia-criar a .ic { color: var(--texto-3); }
-.ia-criar a:hover { background: var(--hover-fundo); color: var(--texto); border-color: var(--borda-forte); }
 .ia-msg.eu { border-radius: 20px; background: var(--superficie-2); }
 .ia-sugestoes { max-width: 760px; flex-wrap: nowrap; }
 @media (max-width: 900px) {
@@ -220,3 +224,9 @@
   .ia-entrada { padding: 8px 0 8px; }
 }
 @media (max-width: 900px) { .ia-entrada { padding: 8px 16px; } }
+
+/* Tema Drive: ai core, título abaixo dele e pills brancos (Pedro, 18/12) */
+html[data-tema="marca"] .ia-esfera { color: #fff; }
+html[data-tema="marca"] .ia-sub { color: #fff; }
+html[data-tema="marca"] .ia-sugestoes button { color: #fff; border-color: rgba(255, 255, 255, .4); }
+html[data-tema="marca"] .ia-sugestoes button:hover { color: #fff; border-color: rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .08); }
