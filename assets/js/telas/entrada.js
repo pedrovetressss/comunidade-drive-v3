@@ -1,9 +1,9 @@
 // Login, cadastro, esqueci a senha e criar nova senha. Padrão Discord (item 1 do pedido):
 // a arte de fundo em tela cheia, escura e calma, e um card neutro por cima. Sem enfeite além disso.
-import { MARCA, raiz } from '../marca.js?v=202612180539';
-import { esc, ic, $ } from '../ui.js?v=202612180539';
-import * as C from '../conta.js?v=202612180539';
-import { cssDaTela } from '../ui.js?v=202612180539';
+import { MARCA, raiz } from '../marca.js?v=202612180552';
+import { esc, ic, $ } from '../ui.js?v=202612180552';
+import * as C from '../conta.js?v=202612180552';
+import { cssDaTela } from '../ui.js?v=202612180552';
 await cssDaTela(import.meta.url);
 
 const fundo = () => `<style>
@@ -75,7 +75,7 @@ export async function tela(hash, { aoTerminar }) {
   });
   const f = $('#f');
   if (!f) return;
-  // Sem foco automático: abrir a tela não abre o teclado (direção Astryx, Pedro 18/12).
+  $('input', f)?.focus();
   f.addEventListener('submit', async (e) => {
     e.preventDefault();
     const msg = $('#msg');
