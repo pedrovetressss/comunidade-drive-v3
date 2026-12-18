@@ -4,11 +4,11 @@
 // As opções vêm do servidor (opcoes_bau_v3); sem o backend novo, cai para as
 // opções dos dados. Quem está em Pro temporário abre baú normalmente: o
 // conteúdo liberado fica para sempre. Só o Pro pago não precisa de baú.
-import { esc, ic, modal, toast } from '../ui.js?v=202612180607';
-import * as C from '../conta.js?v=202612180607';
-import * as D from '../dados.js?v=202612180607';
-import { render } from '../app.js?v=202612180607';
-import { cssDaTela } from '../ui.js?v=202612180607';
+import { esc, ic, modal, toast } from '../ui.js?v=202612181012';
+import * as C from '../conta.js?v=202612181012';
+import * as D from '../dados.js?v=202612181012';
+import { render } from '../app.js?v=202612181012';
+import { cssDaTela } from '../ui.js?v=202612181012';
 await cssDaTela(import.meta.url);
 
 const ROTULO_CLASSE = { comum: 'Bônus de ilha conquistada', especial: 'Bônus especial da Jornada' };
@@ -85,15 +85,7 @@ export async function mostrarBauClasse(classe, { marco = null, premio = null, jo
   escolher({
     rotulo: rotulo || ROTULO_CLASSE[classe] || 'Seu bônus',
     opcoes, texto,
-    liberar: async (escolha) => {
-      try { await C.abrirBauClasse(classe, escolha, marco); }
-      catch (erro) {
-        // Backend antigo: o prêmio da temporada/sequência ainda resgata pelo caminho de antes.
-        if (!premio) throw erro;
-        console.warn('abrir_bau_v3 novo indisponível; resgatando o prêmio pelo caminho antigo.', erro);
-        await C.resgatarPremio(premio, escolha);
-      }
-    },
+    liberar: async (escolha) => { await C.abrirBauClasse(classe, escolha, marco); },
   });
   return true;
 }
@@ -111,7 +103,13 @@ export async function mostrarBau(ilhaId) {
 // Prêmio da temporada ou da sequência: mesmo baú comum, com o prêmio guardado
 // para o visitante voltar depois de criar a conta.
 export async function mostrarBauPremio(premio, rotulo, jornadaId) {
-  if (C.proPago() || C.premiado(premio)) return false;
+  if (C.proPago()) return false;
+  if (C.visitante()) return pedirConta(premio);
+  // O prêmio primeiro vira crédito comum no servidor (com prova); só então abre a escolha.
+  if (!C.premiado(premio)) {
+    try { await C.resgatarPremio(premio); }
+    catch (erro) { toast(esc(erro.message), 'triangle-alert'); return true; }
+  }
   return mostrarBauClasse('comum', { premio, jornadaId, rotulo });
 }
 

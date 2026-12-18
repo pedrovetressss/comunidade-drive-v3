@@ -2,13 +2,13 @@
 // topo (com o ritmo da semana do quiz), o card da temporada logo abaixo e os
 // geradores como atalhos menores. Quem não começou vê os cards de criação.
 // Nada some de rota: muda a hierarquia, não o destino.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612180607';
-import * as C from '../conta.js?v=202612180607';
-import * as D from '../dados.js?v=202612180607';
-import * as F from './forbia.js?v=202612180607';
-import { doDia } from './aprenda.js?v=202612180607';
-import { cardTemporadaInicio } from './temporada.js?v=202612180607';
-import { cssDaTela } from '../ui.js?v=202612180607';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612181012';
+import * as C from '../conta.js?v=202612181012';
+import * as D from '../dados.js?v=202612181012';
+import * as F from './forbia.js?v=202612181012';
+import { doDia } from './aprenda.js?v=202612181012';
+import { cardTemporadaInicio } from './temporada.js?v=202612181012';
+import { cssDaTela } from '../ui.js?v=202612181012';
 await cssDaTela(import.meta.url);
 
 // Ritmo do quiz (1, 4 ou 8 etapas por semana): a meta é teto de empurrão,

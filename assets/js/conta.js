@@ -1,7 +1,7 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612180607';
-import { evento } from './uso.js?v=202612180607';
+import { sb } from './supabase.js?v=202612181012';
+import { evento } from './uso.js?v=202612181012';
 
 export const E = {
   usuario: null,
@@ -167,11 +167,6 @@ export async function abrir(tipo, ref) {
   // lista de acessos do dia atualiza em segundo plano, sem segurar a tela.
   rpc('acessos_hoje_v3').then((a) => { E.acessos = a; })
     .catch((erro) => console.warn('Não deu para atualizar os acessos do dia.', erro));
-  return r;
-}
-export async function abrirBau(ilha, escolhas) {
-  const r = await rpc('abrir_bau_v3', { p_ilha: ilha, p_escolhas: escolhas });
-  E.acessos = await rpc('acessos_hoje_v3');
   return r;
 }
 // Prêmio da temporada ou da sequência (schema-v3-temporada.sql): o servidor confere se a pessoa ganhou e entrega
