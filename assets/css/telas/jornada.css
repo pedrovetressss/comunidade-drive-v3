@@ -289,9 +289,6 @@ a.jornada-atual { text-decoration: none; color: inherit; }
 .marco-jornada small { color: var(--texto-2); line-height: 1.45; max-width: 46ch; }
 .marco-fase { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--texto-2);
   font-weight: 700; font-size: .9375rem; }
-.marco-fase-txt { display: grid; justify-items: center; gap: 2px; text-align: center; }
-.marco-fase-txt small { font-size: .75rem; font-weight: 600; color: var(--texto-3); }
-.fase-divisoria .marco-fase-txt { justify-items: start; text-align: left; }
 .marco-fase::before, .marco-fase::after { content: ''; height: 1px; flex: 1; max-width: 120px; background: var(--borda); }
 @media (max-width: 560px) {
   .marco-nivel h2 { font-size: 1.5rem; }
