@@ -1,6 +1,7 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
 import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612180607';
 import * as D from '../dados.js?v=202612180607';
+import * as C from '../conta.js?v=202612180607';
 import * as F from './forbia.js?v=202612180607';
 import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612180607';
 import { abasNegocios } from './abas-negocios.js?v=202612180607';
@@ -56,8 +57,9 @@ export async function modelo(id) {
       ${F.capa({ voltarHTML: F.voltar('#/negocios', 'Negócios com IA'), titulo: m.nome, objetivo: m.linha,
         meta: [F.metaItem('list-checks', `${etapas.length} etapas`), feitas ? F.metaItem('circle-check', `${feitas} de ${etapas.length} feitas`) : ''],
         acoes: `<a class="btn acao" href="${(prox || etapas[0]).href}">${feitas ? (prox ? 'Continuar' : 'Rever a etapa 1') : 'Começar'}${ic('arrow-right')}</a>${j ? `<a class="btn fantasma" href="#/jornada/${j.id}">${ic('map')}Ver a jornada</a>` : ''}${F.botaoCopiarLink()}` })}
+      ${F.bloco('quem', `<p>${esc(m.quem_paga)}</p>${m.faixa ? `<p class="faixa">${esc(m.faixa)}</p>` : ''}<p class="mudo">${esc(m.por_que_cresce || '')}</p>`, 'Para quem vender')}
       ${mapaEtapas(grupo, etapas, `As etapas de ${m.nome}`)}
-      ${F.bloco('passo_a_passo', listaEtapas(grupo, etapas), 'As etapas')}
+      ${F.bloco('passo_a_passo', listaEtapas(grupo, etapas), 'As etapas de execução (Pro ou bônus)')}
     </div></div>`,
   };
 }
@@ -67,35 +69,40 @@ function blocosDe(m) {
   return [
     { id: 'o-que-precisa', titulo: 'O que você precisa' },
     { id: 'primeiro-cliente', titulo: 'O primeiro cliente, em passos' },
-    m.prompt && { id: 'prompt', titulo: 'A mensagem do primeiro contato' },
-    m.cuidados?.length && { id: 'cuidados', titulo: 'Cuidados' },
-  ].filter(Boolean);
+    { id: 'prompt', titulo: 'A mensagem do primeiro contato' },
+    { id: 'cuidados', titulo: 'Cuidados' },
+  ];
 }
 
 export async function etapa(id, bloco) {
-  const [m, pro] = await Promise.all([D.modeloNegocio(id), D.projetos()]);
-  if (!m) return null;
-  const bs = blocosDe(m), k = bs.findIndex((b) => b.id === bloco);
+  const [vitrine, pro] = await Promise.all([D.modeloNegocio(id), D.projetos()]);
+  if (!vitrine) return null;
+  const bs = blocosDe(vitrine), k = bs.findIndex((b) => b.id === bloco);
   if (k < 0) return null;
-  const b = bs[k], ant = bs[k - 1], seg = bs[k + 1], mapa = `#/negocios/${m.id}`;
-  const projetos = m.projetos.map((s) => pro.itens.find((x) => x.slug === s)).filter(Boolean);
+  const b = bs[k], ant = bs[k - 1], seg = bs[k + 1], mapa = `#/negocios/${vitrine.id}`;
+  // Execução só do servidor: sem permissão, a etapa mostra a vitrine e a porta.
+  const r = await C.conteudoFechado('negocio', vitrine.id);
+  const m = { ...vitrine, ...(r?.permitido ? (r.conteudo || {}) : {}) };
+  const fechado = r?.permitido ? '' : (r?.motivo === 'erro' ? 'erro' : 'pro');
+  const projetos = (m.projetos || []).map((s) => pro.itens.find((x) => x.slug === s)).filter(Boolean);
   const corpo = {
     'o-que-precisa': () => `${F.bloco('quem', `<p>${esc(m.quem_paga)}</p>`, 'Para quem vender')}
       ${F.bloco('preco', `${m.faixa ? `<p class="faixa" style="font-size:1.125rem">${esc(m.faixa)}</p>` : ''}
-        <ul class="fontes">${m.preco.map((f) => `<li>${esc(f.texto)}</li>`).join('')}</ul>`, 'Quanto se cobra')}
+        ${(m.preco || []).length ? `<ul class="fontes">${m.preco.map((f) => `<li>${esc(f.texto)}</li>`).join('')}</ul>` : ''}`, 'Quanto se cobra')}
       ${F.bloco('cresce', `<p>${esc(m.por_que_cresce)}</p>`, 'Por que cresce em 2027')}
-      <h2>O que você precisa</h2><ul>${m.o_que_precisa.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      ${(m.o_que_precisa || []).length ? `<h2>O que você precisa</h2><ul>${m.o_que_precisa.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       ${projetos.length ? `<div class="grade" style="margin-top:16px">${projetos.map((p) => F.card({ href: `#/projetos/${p.slug}`, capa: p.capa, capa640: p.capa_640, titulo: p.titulo, linha: p.linha, pe: 'Ver', salvar: { tipo: 'projeto', ref: p.slug } })).join('')}</div>` : ''}`,
-    'primeiro-cliente': () => `<ol class="passos-num">${m.primeiro_cliente.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`,
-    prompt: () => F.prompt({ texto: m.prompt, resultado: 'A mensagem curta para mandar, pronta para ajustar os colchetes.', rotulo: 'Mensagem do primeiro contato, para a IA escrever' }),
-    cuidados: () => `<ul>${m.cuidados.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`,
+    'primeiro-cliente': () => `<ol class="passos-num">${(m.primeiro_cliente || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`,
+    prompt: () => F.prompt({ texto: m.prompt || '', resultado: 'A mensagem curta para mandar, pronta para ajustar os colchetes.', rotulo: 'Mensagem do primeiro contato, para a IA escrever' }),
+    cuidados: () => `<ul>${(m.cuidados || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`,
   }[b.id]();
   return {
     titulo: `${b.titulo} · ${m.nome}`,
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar(mapa, `${m.nome} · etapa ${k + 1} de ${bs.length}`), titulo: b.titulo, objetivo: k ? '' : m.linha,
         meta: [etapaFeita(`negocio:${m.id}`, b.id) ? F.metaItem('circle-check', 'Etapa feita') : ''], acoes: F.botaoCopiarLink() })}
-      ${F.bloco('etapa', corpo, '')}
+      ${fechado && b.id !== 'o-que-precisa' ? F.porta(fechado) : F.bloco('etapa', corpo, '')}
+      ${fechado && b.id === 'o-que-precisa' ? F.porta(fechado) : ''}
       ${navEtapas({ grupo: `negocio:${m.id}`, n: b.id, mapa,
         ant: ant && { href: `${mapa}/${ant.id}`, rotulo: ant.titulo }, seg: seg && { href: `${mapa}/${seg.id}`, rotulo: seg.titulo } })}
     </div></div>`,

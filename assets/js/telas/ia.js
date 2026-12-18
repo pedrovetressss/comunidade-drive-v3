@@ -36,10 +36,13 @@ const usoHoje = async () => {
 function limiteHTML(uso, tipo) {
   const msg = tipo === 'mensagem';
   const gerador = { pagina: 'página', cardapio: 'cardápio', perfil: 'perfil', carrossel: 'carrossel', motion: 'animação' }[tipo] || 'geração';
-  if (uso?.pro) return `<div class="card porta ia-porta">${ic('clock', 'g')}<h3>Você usou ${msg ? `as ${uso.lim_mensagens} mensagens` : `as ${uso.lim_geracoes} gerações`} de hoje</h3>
+  if (uso?.pro) return `<div class="card porta ia-porta">${ic('clock', 'g')}<h3>Você usou ${msg ? `as ${uso.lim_mensagens} mensagens` : `as ${uso.lim_geracoes} criações`} de hoje</h3>
     <p class="mudo">O limite volta amanhã, à meia-noite de Brasília.</p></div>`;
-  return `<div class="card porta ia-porta">${ic('lock', 'g')}<h3>${msg ? `Suas ${uso?.lim_mensagens || 5} mensagens grátis de hoje acabaram` : `Sua geração grátis de ${gerador} de hoje já foi`}</h3>
-    <p class="mudo">Volta amanhã, ou agora com o Pro: até 10 criações por dia de páginas, carrosséis e animações.</p>
+  if (uso?.anonimo || C.visitante()) return `<div class="card porta ia-porta">${ic('lock', 'g')}<h3>Crie sua conta grátis para criar no app</h3>
+    <p class="mudo">Sem conta, dá para criar 1 vez na página inicial. Com conta grátis: 3 criações por dia, 8 mensagens no Agente e até 8 posts por dia.</p>
+    <div class="acoes"><a class="btn acao" href="#/perfil">Criar conta grátis</a></div></div>`;
+  return `<div class="card porta ia-porta">${ic('lock', 'g')}<h3>${msg ? `Suas ${uso?.lim_mensagens || 8} mensagens grátis de hoje acabaram` : `Suas criações grátis de hoje acabaram`}</h3>
+    <p class="mudo">Volta amanhã, ou agora com o Pro: 30 criações por dia, 100 mensagens no Agente e até 30 posts por dia.</p>
     <div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div></div>`;
 }
 function semLimite(tipo) {
@@ -54,6 +57,28 @@ function semLimite(tipo) {
 // =====================================================================================
 // Os 4 geradores como opções do botão "+" ao lado do enviar (Pedro, 18/12: não embaixo)
 const CRIAR = [['#/ia/pagina', 'app-window', 'Página'], ['#/ia/carrossel', 'layers', 'Carrossel'], ['#/ia/motion', 'play', 'Vídeo'], ['#/ia/posts', 'flame', 'Posts']];
+const EXEMPLOS_CHAT = [
+  'Monte uma página de vendas para a minha clínica de estética em Goiânia',
+  'Crie um carrossel sobre os erros que espantam cliente no WhatsApp',
+  'Escreva 10 ganchos de vídeo para vender meu curso de inglês',
+  'Como respondo um cliente que achou caro, sem dar desconto?',
+];
+// No app, gerador e Agente pedem conta: sem conta, só 1 criação na página inicial.
+const portaVisitante = () => `<section class="card porta ia-porta">${ic('lock', 'g')}<h3>Crie sua conta grátis para criar no app</h3>
+  <p class="mudo">Sem conta, dá para criar 1 vez na página inicial. Com conta grátis: 3 criações por dia, 8 mensagens no Agente e até 8 posts por dia.</p>
+  <div class="acoes"><a class="btn acao" href="#/perfil">Criar conta grátis</a></div></section>`;
+// Depois de gerar: sequência atualizada na tela e prova do baú reivindicada.
+async function depoisDeGerar(r) {
+  if (r?.dia?.novo_dia) toast(`Criação feita. Sequência: <b>${r.dia.streak} ${r.dia.streak === 1 ? 'dia seguido' : 'dias seguidos'}</b>${r.dia.ganhou_escudo ? ' · você ganhou uma folga' : ''}.`, 'flame', 6000);
+  try {
+    const rev = await C.reivindicarCreditosBau();
+    if (rev?.novos > 0) {
+      toast('Sua criação liberou o bônus que estava esperando.', 'gift', 6000);
+      const B = await import('./bau.js?v=202612180607');
+      await B.mostrarBauClasse(rev.creditos_bau?.especial > 0 ? 'especial' : 'comum');
+    }
+  } catch (erro) { console.warn('Sem créditos de baú para reivindicar agora.', erro); }
+}
 
 // A conversa só dura enquanto a pessoa está nesta tela (Pedro, 08/12: "quando o usuario sair a conversa limpa"):
 // ao abrir, apaga o que sobrou (fechou a aba no meio); ao trocar de tela, apaga na hora. O RLS só deixa apagar as próprias linhas.
@@ -63,6 +88,7 @@ const limparConversa = () => sb.from('chat_v3').delete().gte('id', 0).then(
 );
 let vigiaSaida = false;
 export function chat() {
+  if (C.visitante()) return { titulo: 'DRIVE AI', classe: 'estreito ia-tela', html: portaVisitante() };
   if (!vigiaSaida) {
     vigiaSaida = true;
     let naTela = true;
@@ -83,6 +109,11 @@ export function chat() {
     classe: 'estreito ia-tela',
     html: `<section class="ia-chat${msgs.length ? '' : ' vazio'}" data-ia>
         <div class="ia-topo"><h1 class="sr">DRIVE AI</h1><canvas class="ia-esfera" aria-hidden="true"></canvas><p class="ia-sub">Converse com a IA e peça a página de vendas, o carrossel, o vídeo animado ou os posts do seu negócio.</p></div>
+        <div class="ia-vazia" data-ia-vazia>
+          <nav class="ia-geradores" aria-label="Geradores">${CRIAR.map(([h, i, t]) => `<a class="ini-atalho" href="${h}">${ic(i, 'p')}${t}</a>`).join('')}</nav>
+          <div class="ia-exemplos">${EXEMPLOS_CHAT.map((x) => `<button type="button" class="ia-exemplo" data-exemplo="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+          <p class="fraco ia-apaga">${ic('info', 'p')} A conversa apaga quando você sai desta tela.</p>
+        </div>
         <div class="ia-msgs" aria-live="polite">${msgs.map(bolha).join('')}</div>
         <div class="ia-entrada">${formHTML(uso)}</div>
       </section>`,
@@ -100,7 +131,7 @@ function formHTML(uso) {
       </div>
       <button class="btn acao" type="submit" aria-label="Enviar">${ic('send')}</button>
     </form>
-    ${uso && !uso.pro && resta <= 2 ? `<p class="fraco ia-aviso">${resta === 1 ? 'Resta 1 mensagem grátis hoje.' : `Restam ${resta} mensagens grátis hoje.`} <a href="#/planos">No Pro, são 100 por dia.</a></p>` : ''}`;
+    ${uso ? `<p class="fraco ia-aviso">${resta === 1 ? 'Resta 1 mensagem hoje.' : `Restam ${Math.max(0, resta)} mensagens hoje.`}${uso.pro ? '' : ' <a href="#/planos">No Pro, são 100 por dia.</a>'}</p>` : ''}`;
 }
 // Aviso curto quando a IA não respondeu (Parte 3D): a pessoa não vê o fallback, só o "Tentar de novo" se tudo cair
 const erroChat = (msg, texto) => `<div class="ia-msg ela erro-ia"><p>${esc(msg)}</p><button class="btn fantasma" type="button" data-tentar="${esc(texto)}">${ic('refresh-cw')}Tentar de novo</button></div>`;
@@ -118,6 +149,7 @@ function montarChat(el, usoInicial, sinal) {
     if (!texto || ocupado) return;
     ocupado = true;
     raiz.classList.remove('vazio');
+    raiz.querySelector('[data-ia-vazia]')?.remove();
     core.medir();
     lista.insertAdjacentHTML('beforeend', `<div class="ia-msg eu"><p>${esc(texto)}</p></div><div class="ia-msg ela pensando" role="status"><span class="ia-pontos"><i></i><i></i><i></i></span><span class="sr">A DRIVE AI está pensando</span></div>`);
     rolar();
@@ -127,13 +159,14 @@ function montarChat(el, usoInicial, sinal) {
     if (bt) bt.disabled = true;
     const espera = lista.querySelector('.pensando');
     try {
-      const r = await chamar({ acao: 'chat', texto });
+      const r = await chamar({ acao: 'chat', texto, origem: 'app' });
       espera.remove();
       if (r.ok) {
         core.estado('respondendo');
         lista.insertAdjacentHTML('beforeend', `<div class="ia-msg ela nova"><div class="ia-md">${md(r.resposta)}</div></div>`);
         // Item 33: histórico que não leu ou não salvou avisa, não some em silêncio
         if (r.aviso) toast(r.aviso, 'info');
+        depoisDeGerar(r);
         rolar();
         setTimeout(() => core.estado('repouso'), 1800);
       } else if (r.motivo === 'limite') {
@@ -226,6 +259,8 @@ function montarChat(el, usoInicial, sinal) {
   sinal?.addEventListener('abort', () => document.removeEventListener('click', cliqueFora), { once: true });
   raiz.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharMais(); });
   raiz.addEventListener('click', (e) => {
+    const ex = e.target.closest('[data-exemplo]');
+    if (ex) { const ta = raiz.querySelector('.ia-form textarea'); if (ta) { ta.value = ex.dataset.exemplo; ta.focus(); ta.dispatchEvent(new Event('input')); } return; }
     // Parte 3D: os 4 modelos caíram. "Tentar de novo" reenvia a mesma mensagem (a vaga do limite já voltou no servidor)
     const t = e.target.closest('[data-tentar]');
     if (t && !ocupado) { const bolha = t.closest('.erro-ia'); if (bolha.previousElementSibling?.classList.contains('eu')) bolha.previousElementSibling.remove(); bolha.remove(); enviar(t.dataset.tentar); }
@@ -907,6 +942,7 @@ function sincronizarGrade(form) {
   }
 }
 async function gerador(qual) {
+  if (C.visitante()) return { titulo: 'Criar com IA', classe: 'estreito ia-tela', html: `${voltarSimples('#/ia')}${portaVisitante()}` };
   await prepararMidia();
   const G = GER[qual];
   const salvoOriginal = C.lembrado(`${G.chave}-briefing`) || {};
@@ -969,6 +1005,7 @@ async function gerador(qual) {
         <div class="ia-campos">${G.campos.map(campo).join('')}</div>
         ${qual === 'pagina' ? '<aside class="ia-midia-dica" data-estilo-dica hidden></aside>' : ''}
         ${G.midia ? midiaHTML(qual, qual === 'pagina' ? estiloAntigoLP(salvo.estilo) : salvo.estilo || 'apple') : ''}
+        <p class="fraco ia-restantes" data-restantes aria-live="polite"></p>
         <div class="acoes"><button class="btn acao" type="submit">${ic('sparkles')}<span data-gerador-botao>${esc(configTipo ? configTipo.botao : G.botao)}</span></button></div>
       </form>
       <div class="ia-resultado" aria-live="polite">${ultimo ? resultado(qual, ultimo) : ''}</div>
@@ -1026,6 +1063,18 @@ function montarClonador(el, ultimo, sinal) {
 }
 
 function montarGerador(el, qual, sinal) {
+  // Criações restantes visíveis antes de gerar (uso do servidor, com fallback declarado).
+  usoHoje().then((uso) => {
+    const alvo = el.querySelector('[data-restantes]');
+    if (!alvo || !uso) return;
+    if (qual === 'posts') {
+      const rest = uso.restantes_posts ?? Math.max(0, (uso.lim_posts || 0) - (uso.posts || 0));
+      alvo.innerHTML = `${ic('flame', 'p')} Posts hoje: restam <b>${rest}</b> de ${uso.lim_posts} gerações${uso.pro ? '' : ' · liberado no grátis, até 8 por dia'}.`;
+    } else {
+      const rest = uso.restantes_criacoes ?? Math.max(0, (uso.lim_geracoes || 0) - (uso.geracoes || 0));
+      alvo.innerHTML = `${ic('sparkles', 'p')} Hoje restam <b>${rest}</b> ${rest === 1 ? 'criação' : 'criações'} com IA${uso.bonus ? ` (com +${uso.bonus} de bônus)` : ''}${uso.pro ? '' : ' · no Pro são 30 por dia'}.`;
+    }
+  }).catch((erro) => console.warn('Não deu para ler as criações restantes.', erro));
   const G = GER[qual];
   const form = el.querySelector('[data-gerador]');
   const saida = el.querySelector('.ia-resultado');
@@ -1239,7 +1288,7 @@ function montarGerador(el, qual, sinal) {
       vigiaProgresso = setInterval(consultarProgresso, 2000);
     }
     try {
-      const r = await chamar({ acao: G.acao, briefing, ...(progressoId ? { progresso_id: progressoId } : {}) });
+      const r = await chamar({ acao: G.acao, briefing, origem: 'app', ...(progressoId ? { progresso_id: progressoId } : {}) });
       core.parar();
       if (r.ok) {
         if (qual === 'carrossel' && r.paleta) C.lembrar('ia-carrossel-set', 'sua');
@@ -1252,6 +1301,7 @@ function montarGerador(el, qual, sinal) {
         saida.innerHTML = resultado(qual, atual);
         ligarResultado(saida, qual, atual);
         saida.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        depoisDeGerar(r);
       } else if (r.motivo === 'limite') {
         saida.innerHTML = limiteHTML(r.uso, qual === 'pagina' ? ({ cardapio: 'cardapio', 'perfil-pessoal': 'perfil' }[form.dataset.tipoFormato] || 'pagina') : qual); semLimite('geracao');
       } else {

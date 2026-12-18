@@ -4,7 +4,7 @@
  "intro": "Cada medalha marca algo que você fez de verdade.",
  "regras": [
   "Não existe ponto nem placar em lugar nenhum.",
-  "Medalhas contam fases conquistadas, etapas concluídas, dias seguidos e temporadas concluídas.",
+  "Medalhas contam ilhas conquistadas, etapas concluídas, dias seguidos e temporadas concluídas.",
   "O servidor confere cada medalha antes de gravar.",
   "Medalha não muda o progresso. Você avança com etapas concluídas."
  ],
@@ -15,8 +15,8 @@
    "badges": [
     {
      "id": "ilha-1",
-     "nome": "Primeira fase",
-     "descricao": "Concluiu todas as etapas de uma fase.",
+     "nome": "Primeira ilha",
+     "descricao": "Concluiu todas as etapas de uma ilha.",
      "icone": "flag",
      "conta": {
       "tipo": "ilhas",
@@ -25,8 +25,8 @@
     },
     {
      "id": "ilhas-5",
-     "nome": "Cinco fases",
-     "descricao": "5 fases conquistadas, em qualquer jornada.",
+     "nome": "Cinco ilhas",
+     "descricao": "5 ilhas conquistadas, em qualquer jornada.",
      "icone": "map",
      "conta": {
       "tipo": "ilhas",
@@ -35,8 +35,8 @@
     },
     {
      "id": "ilhas-10",
-     "nome": "Dez fases",
-     "descricao": "10 fases conquistadas, em qualquer jornada.",
+     "nome": "Dez ilhas",
+     "descricao": "10 ilhas conquistadas, em qualquer jornada.",
      "icone": "mountain",
      "conta": {
       "tipo": "ilhas",
@@ -140,7 +140,7 @@
  },
  "sequencia": {
   "rotulo": "{n} dias seguidos",
-  "conta_o_dia": "O dia conta quando você conclui uma etapa, um projeto ou um conteúdo.",
+  "conta_o_dia": "O dia conta quando você conclui uma etapa, um projeto ou um conteúdo, ou cria com IA no app.",
   "escudo": {
    "nome": "Folga",
    "regra": "7 dias seguidos valem 1 folga (até 2). Se faltar um dia, a folga cobre.",

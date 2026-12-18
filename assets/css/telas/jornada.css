@@ -306,3 +306,6 @@ a.jornada-atual { text-decoration: none; color: inherit; }
   .jornada-atual.largo.explicacao .largo-corpo { padding: 16px; }
   .jornada-atual h2 { font-size: 1.125rem; }
 }
+
+/* Marcador discreto do próximo marco especial, fora do mapa */
+.marcador-marco { margin: 4px 0 0; color: var(--texto-2); font-size: .9375rem; }

@@ -485,3 +485,9 @@
   .passe-metodo { padding-top: 14px; }
 }
 .passe-metodo-rot { color: rgba(255,255,255,.66); }
+
+/* Pacote aprovado: escada escrita, expiração e resgate tardio */
+.passe-escada { margin: 2px 0 0; font-weight: 600; font-size: .9375rem; line-height: 1.45; color: rgba(255,255,255,.92); }
+.passe-expira { margin: 2px 0 0; color: rgba(255,255,255,.85); font-size: .9375rem; }
+.premio-conquistado { cursor: default; }
+.premio-conquistado .btn { justify-self: end; }
