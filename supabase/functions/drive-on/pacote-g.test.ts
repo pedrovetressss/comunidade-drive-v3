@@ -169,7 +169,7 @@ describe('item 61: posts', () => {
     angulo, titulo: `Anúncio de ${angulo}`, texto: `Texto do anúncio de ${angulo} da padaria.`, cta: 'Chamar no WhatsApp',
   }));
 
-  it('devolve 10 ganchos e 5 anúncios, um por ângulo, sem consumir cota de geração', async () => {
+  it('devolve 10 ganchos e 5 anúncios, um por ângulo, no teto próprio de posts', async () => {
     reiniciar();
     mocarIA(JSON.stringify({ ganchos, anuncios }));
     try {
@@ -181,8 +181,9 @@ describe('item 61: posts', () => {
       expect(corpo.ok).toBe(true);
       expect(corpo.ganchos).toHaveLength(10);
       expect(corpo.anuncios.map((a: Linha) => a.angulo)).toEqual(['dor', 'desejo', 'prova', 'objeção', 'oferta']);
-      // Posts não têm cota (decisão registrada; item 6 fora do pacote).
-      expect(estado.rpc.filter((c) => c.args.p_delta === 1)).toHaveLength(0);
+      // Pacote aprovado: posts têm teto próprio (8 grátis / 30 Pro), sem consumir criação.
+      expect(estado.rpc.filter((c) => c.nome === 'ia_consumir_v3').map((c) => c.args.p_tipo)).toEqual(['posts']);
+      expect(estado.rpc.some((c) => c.nome === 'registrar_prova_geracao_v3')).toBe(true);
     } finally { globalThis.fetch = fetchOriginal; }
   });
 
