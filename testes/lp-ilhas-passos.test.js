@@ -123,10 +123,11 @@ describe('LP Season, projetos e espera', () => {
     expect(landing).not.toContain('Trilha de recompensas');
     expect(landing).toContain('Método do mês · aberto no Pro');
     expect(landing).not.toContain('Recompensa final');
-    expect(temporada).toContain('Recompensa final · Pro');
+    expect(temporada).not.toContain('Recompensa final');
+    expect(temporada).toContain('Recompensa da temporada');
     expect(temporada).toContain('Próximo marco');
     // Card do Em alta pelo mapa: sem chamar de trilha também no app, meta
-    // numa linha só no mobile e recompensa final sem parágrafo competindo.
+    // numa linha só no mobile e recompensa da temporada sem parágrafo competindo.
     expect(temporada).not.toContain('Trilha de recompensas');
     expect(temporada).toContain('<h3>Recompensas</h3>');
     expect(temporada).toContain('passe-faltam');
