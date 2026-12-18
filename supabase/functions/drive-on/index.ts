@@ -6,9 +6,9 @@
 // O pg_cron também chama a função, com o segredo CARROSSEL_MANHA_SEGREDO, para o rascunho de carrossel de toda manhã.
 // Regras do servidor:
 // - exige sessão (visitante também) e confere mensagens e cotas de geração no banco antes de chamar a IA;
-// - anônimo (login anônimo do Supabase, sem cadastro): só os 3 geradores (lp, carrossel, motion), com a MESMA
-//   cota do grátis (1/dia por tipo — página, cardápio e perfil contam separados, como carrossel e animação —
-//   conferida no RPC ia_consumir_v3) e SÓ os modelos leves (ORDEM_ANON) —
+// - anônimo (login anônimo do Supabase, sem cadastro): só os 3 geradores (lp, carrossel, motion), só
+//   vindos da landing (origem='lp' no corpo) e só 1 criação NA VIDA (soma de todos os dias, conferida
+//   no RPC ia_consumir_v3), e SÓ os modelos leves (ORDEM_ANON) —
 //   nunca o 3.8 nem o 3.6 Flash, que têm só 20/dia no nível grátis. O chat, os posts, o clone e o lp-assets
 //   continuam exigindo conta. O logado não muda nada: mesma ordem de modelos, mesma cota.
 // - 1 chamada ao Gemini por pedido. Só se a chamada cair entra o fallback (Parte 3D): 6 s sem nenhum pedaço da resposta,
@@ -114,9 +114,13 @@ async function atenderInterno(req: Request, orcamentoMs: number): Promise<Respon
   // válido, a geração continua igual e o app mostra o texto fixo de antes.
   const progressoId = acao === 'lp' && progressoIdValido(corpo.progresso_id) ? String(corpo.progresso_id) : null;
   if (!['chat', 'lp', 'lp-assets', 'clone-site', 'posts', 'motion', 'carrossel'].includes(acao)) return json(400, { erro: 'Ação inválida.' });
-  // Anônimo: só os 3 geradores, com a cota do grátis (1/dia por tipo, conferida no RPC abaixo) e só os modelos
-  // leves (a trava está em gerar()). Chat, posts, clone e lp-assets pedem conta grátis.
+  // Anônimo: só os 3 geradores, só com origem='lp' (a landing) e só 1 criação na vida
+  // (cota no RPC abaixo); modelos leves (a trava está em gerar()). Chat, posts, clone e
+  // lp-assets pedem conta grátis.
   if (anon && !ACOES_ANONIMO.includes(acao)) return json(403, { erro: 'Crie uma conta grátis para usar o chat e os posts.' });
+  if (anon && corpo.origem !== 'lp') {
+    return json(403, { ok: false, motivo: 'conta', erro: 'Crie sua conta grátis para gerar.' });
+  }
   if (acao === 'lp-assets') {
     const b = corpo.briefing && typeof corpo.briefing === 'object' && !Array.isArray(corpo.briefing)
       ? corpo.briefing as Record<string, unknown> : {};
@@ -164,12 +168,13 @@ async function atenderInterno(req: Request, orcamentoMs: number): Promise<Respon
     if (p?.is_admin) falhar = corpo.forcar_falha === true ? 1 : Math.min(3, Math.max(0, Math.round(Number(corpo.forcar_falha)) || 0));
   }
 
-  // Cota por tipo (decisão do Pedro, item 72): página, cardápio e perfil são
-  // tipos separados — gerar a página não consome o cardápio do dia. O clone
-  // conta como página. Carrossel e animação já contavam separados.
+  // Cota (pacote aprovado): criações somam página/cardápio/perfil/carrossel/motion
+  // (grátis 3/dia + bônus, Pro 30/dia, anônimo 1 na vida); posts têm teto próprio
+  // (8 grátis / 30 Pro) sem consumir criação; chat 8 grátis / 100 Pro. O clone
+  // conta como página. Os contadores por tipo seguem no uso para a tela mostrar.
   const estiloLP = String(briefingLP?.estilo || '');
   const tipoLimite = acao === 'chat' ? 'mensagem'
-    : acao === 'posts' ? null
+    : acao === 'posts' ? 'posts'
     : acao === 'clone-site' ? 'geracao_pagina'
     : acao === 'lp' ? (estiloLP === 'cardapio' ? 'geracao_cardapio' : estiloLP === 'perfil-expert' ? 'geracao_perfil' : 'geracao_pagina')
     : `geracao_${acao}`;
@@ -223,7 +228,24 @@ async function atenderInterno(req: Request, orcamentoMs: number): Promise<Respon
       const usoFinal = (tipoLimite ? await devolverCota(uid, tipoLimite, prazoFinalizacao) : null) || uso;
       return json(200, { ok: false, motivo: 'fora', ...(usoFinal ? { uso: usoFinal } : {}), erro: 'A IA está cheia agora. Não contou no seu limite.', ms_funcao: Date.now() - t0 });
     }
-    return json(200, { ok: true, ...(uso ? { uso } : {}), ...r, ms_funcao: Date.now() - t0 });
+    // Prova + sequência: sucesso de lp/carrossel/motion/posts grava a prova e o dia
+    // (chat e clone não contam). p_ref é o id do pedido do front (idempotente no
+    // banco); sem ele, um id novo por sucesso. Falha aqui nunca derruba a resposta.
+    let dia: unknown;
+    if (['lp', 'carrossel', 'motion', 'posts'].includes(acao)) {
+      const pedidoId = typeof corpo.pedido === 'string' && corpo.pedido.length >= 1 && corpo.pedido.length <= 120
+        ? corpo.pedido : crypto.randomUUID();
+      try {
+        const prova = await comPrazo(
+          sb.rpc('registrar_prova_geracao_v3', { p_uid: uid, p_acao: acao, p_ref: pedidoId }),
+          restante(10000), 'prova de geração');
+        if (prova.error) logErro(acao, 'prova', { erro: String((prova.error as { message?: string }).message || prova.error).slice(0, 200) });
+        else dia = (prova.data as { dia?: unknown } | null)?.dia;
+      } catch (e) {
+        logErro(acao, 'prova', { erro: String((e as Error).message || e).slice(0, 200) });
+      }
+    }
+    return json(200, { ok: true, ...(uso ? { uso } : {}), ...r, ...(dia ? { dia } : {}), ms_funcao: Date.now() - t0 });
   } catch (e) {
     // Item 28: detalhe interno só no log; progresso e resposta levam a
     // mensagem escrita para a pessoa (ou a genérica).

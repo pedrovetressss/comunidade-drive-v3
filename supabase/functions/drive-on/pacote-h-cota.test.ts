@@ -54,6 +54,9 @@ mock.module('npm:@supabase/supabase-js@2', () => ({
     from: (tabela: string) => elo(tabela),
     rpc: async (nome: string, args: Linha) => {
       estado.rpc.push({ nome, args });
+      if (nome === 'registrar_prova_geracao_v3') {
+        return { data: { prova: true, nova: true, dia: { streak: 3, novo_dia: true, ganhou_escudo: false } }, error: null };
+      }
       return { data: { permitido: estado.permitido, pro: false }, error: null };
     },
     auth: { getUser: async () => ({ data: { user: estado.usuario } }) },
@@ -101,7 +104,7 @@ describe('item 72: cota por tipo (página, cardápio, perfil)', () => {
       const r = await atender(pedido(briefingLP(estilo)));
       const corpo = await r.json();
       expect(corpo.motivo).toBe('limite');
-      expect(estado.rpc.map((x) => x.args.p_tipo)).toEqual([tipo]);
+      expect(estado.rpc.filter((x) => x.nome === 'ia_consumir_v3').map((x) => x.args.p_tipo)).toEqual([tipo]);
     }
     // Perfil é Pro: com perfil Pro, a cota pedida é a do perfil.
     estado.perfil = { ...estado.perfil, plano: 'pro' };
@@ -110,12 +113,12 @@ describe('item 72: cota por tipo (página, cardápio, perfil)', () => {
     expect((await r.json()).motivo).toBe('limite');
     expect(estado.rpc.map((x) => x.args.p_tipo)).toEqual(['geracao_perfil']);
   });
-  it('carrossel e animação seguem nos tipos deles; posts sem cota', async () => {
+  it('carrossel e animação seguem nos tipos deles; posts com teto próprio', async () => {
     reiniciar(); estado.permitido = false;
     for (const [acao, tipo] of [['carrossel', 'geracao_carrossel'], ['motion', 'geracao_motion']] as const) {
       estado.rpc = [];
       await atender(pedido({ acao, briefing: {} }));
-      expect(estado.rpc.map((x) => x.args.p_tipo)).toEqual([tipo]);
+      expect(estado.rpc.filter((x) => x.nome === 'ia_consumir_v3').map((x) => x.args.p_tipo)).toEqual([tipo]);
     }
   });
   it('a migration separa os contadores: grátis 1/tipo e Pro 10/dia no total', () => {
@@ -138,5 +141,56 @@ describe('item 72: cota por tipo (página, cardápio, perfil)', () => {
     expect(ia).not.toContain('lim_geracoes_por_tipo');
     // Função antiga no ar durante a publicação não quebra: tipo velho vira página.
     expect(sql).toContain("p_tipo in ('geracao_lp', 'geracao')");
+  });
+});
+
+describe('pacote aprovado: anônimo, posts e prova', () => {
+  it('anônimo sem origem=lp é recusado antes da cota; com origem, passa pela cota', async () => {
+    reiniciar(); estado.usuario = { id: 'anon-1', is_anonymous: true }; estado.permitido = false;
+    const sem = await atender(pedido({ acao: 'lp', briefing: { estilo: 'apple', briefing: 'Negócio de teste em São Paulo, oferta real por R$ 10.', tom: 'Direto' } }));
+    expect(sem.status).toBe(403);
+    expect((await sem.json()).motivo).toBe('conta');
+    expect(estado.rpc).toHaveLength(0);
+    const outra = await atender(pedido({ acao: 'carrossel', origem: 'app', briefing: {} }));
+    expect(outra.status).toBe(403);
+    expect(estado.rpc).toHaveLength(0);
+    const com = await atender(pedido({ acao: 'carrossel', origem: 'lp', briefing: {} }));
+    expect((await com.json()).motivo).toBe('limite');
+    expect(estado.rpc.map((x) => x.args.p_tipo)).toEqual(['geracao_carrossel']);
+  });
+  it('posts consome o teto de posts (não o de criações) e devolve uso no limite', async () => {
+    reiniciar(); estado.permitido = false;
+    const r = await atender(pedido({ acao: 'posts', briefing: { briefing: 'Padaria em Goiânia.', rede: 'Instagram', tom: 'Direto' } }));
+    const corpo = await r.json();
+    expect(corpo.motivo).toBe('limite');
+    expect(corpo.uso).toBeDefined();
+    expect(estado.rpc.map((x) => [x.nome, x.args.p_tipo])).toEqual([['ia_consumir_v3', 'posts']]);
+  });
+  it('sucesso de posts grava prova com o id do pedido e inclui o dia na resposta', async () => {
+    reiniciar();
+    const ganchos = Array.from({ length: 10 }, (_, i) => ({
+      formato: `Formato ${i}`, gancho: `Gancho número ${i} para a padaria`, primeira_frase: `Primeira frase ${i} do post`,
+    }));
+    const anuncios = ['dor', 'desejo', 'prova', 'objeção', 'oferta'].map((angulo) => ({
+      angulo, titulo: `Anúncio de ${angulo}`, texto: `Texto do anúncio de ${angulo} da padaria.`, cta: 'Chamar no WhatsApp',
+    }));
+    mocarIA(JSON.stringify({ ganchos, anuncios }));
+    try {
+      const r = await atender(pedido({
+        acao: 'posts', pedido: 'pedido-teste-1',
+        briefing: { briefing: 'Padaria em Goiânia que vende pão francês para famílias do bairro.', rede: 'Instagram', tom: 'Direto e simples' },
+      }));
+      const corpo = await r.json();
+      expect(corpo.ok).toBe(true);
+      expect(corpo.dia).toEqual({ streak: 3, novo_dia: true, ganhou_escudo: false });
+      const prova = estado.rpc.find((x) => x.nome === 'registrar_prova_geracao_v3');
+      expect(prova?.args).toEqual({ p_uid: 'uid-teste', p_acao: 'posts', p_ref: 'pedido-teste-1' });
+    } finally { globalThis.fetch = fetchOriginal; }
+  });
+  it('chat não grava prova', async () => {
+    reiniciar(); estado.permitido = false;
+    await atender(pedido({ acao: 'chat', texto: 'oi' }));
+    expect(estado.rpc.map((x) => x.nome)).toEqual(['ia_consumir_v3']);
+    expect(estado.rpc[0].args.p_tipo).toBe('mensagem');
   });
 });
