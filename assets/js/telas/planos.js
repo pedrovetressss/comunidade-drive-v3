@@ -21,7 +21,11 @@ export async function baixarPacote() {
   L.push('## Guias', '');
   for (const gg of g.guias) for (const p of gg.passos) for (const x of p.prompts) { n += 1; L.push(`### ${n}. ${gg.titulo} · passo ${p.n}${x.titulo ? `: ${x.titulo}` : ''}`, '', '```', x.texto, '```', ''); }
   L.push('## Negócios com IA', '');
-  for (const md of r.modelos.filter((x) => x.prompt)) { n += 1; L.push(`### ${n}. ${md.nome}`, '', '```', md.prompt, '```', ''); }
+  for (const md of r.modelos) {
+    const fechado = await C.conteudoFechado('negocio', md.id);
+    const prompt = fechado?.permitido ? fechado.conteudo?.prompt : null;
+    if (prompt) { n += 1; L.push(`### ${n}. ${md.nome}`, '', '```', prompt, '```', ''); }
+  }
   const blob = new Blob([L.join('\n')], { type: 'text/markdown;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = 'pacote-de-prompts-comunidade-drive.md';
@@ -53,8 +57,10 @@ export async function planos() {
           <div class="opcoes">${p.pro.opcoes.map((o) => `<div class="opcao ${o.destaque ? 'destaque' : ''}">
             <b>${esc(o.nome)}</b>${o.selo ? `<span class="selo-economia">${esc(o.selo)}</span>` : ''}
             <p class="preco">${esc(o.preco)}<small>${esc(o.periodo)}</small></p><p class="nota">${esc(o.nota)}</p>
-            <a class="btn ${o.destaque ? 'acao' : ''} largo" href="${esc(enderecoSeguro(o.checkout))}" target="_blank" rel="noopener" data-plano="${o.id}">${esc(o.botao)}${ic('external-link')}</a></div>`).join('')}</div>
-          <p class="fraco">${esc(p.pro.iguais)} Use no checkout o mesmo e-mail da sua conta: assim o Pro ativa nela.</p>
+            ${C.visitante()
+              ? `<a class="btn ${o.destaque ? 'acao' : ''} largo" href="#/perfil" data-plano-conta="${o.id}">${esc(o.botao)}${ic('arrow-right')}</a><p class="nota">Primeiro crie sua conta grátis: assim o Pro ativa nela, sem se perder.</p>`
+              : `<a class="btn ${o.destaque ? 'acao' : ''} largo" href="${esc(enderecoSeguro(o.checkout))}${C.E.usuario?.email ? `?email=${encodeURIComponent(C.E.usuario.email)}` : ''}" target="_blank" rel="noopener" data-plano="${o.id}">${esc(o.botao)}${ic('external-link')}</a>`}</div>`).join('')}</div>
+          <p class="fraco">${esc(p.pro.iguais)} ${C.visitante() ? 'Depois de criar a conta, volte aqui: o checkout já vai com o seu e-mail preenchido.' : 'O checkout já vai com o e-mail da sua conta preenchido: assim o Pro ativa nela.'}</p>
           <p>${ic('shield', 'p')} ${esc(p.pro.garantia)}</p></section>
       </div>
       <section class="secao"><h2>Grátis × Pro</h2><div class="card" style="overflow-x:auto"><table class="tabela"><thead><tr><th>O que</th><th>Grátis</th><th>Pro</th></tr></thead>

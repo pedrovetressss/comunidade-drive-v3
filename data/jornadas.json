@@ -75,7 +75,12 @@
         ]
        },
        "numero": 1,
-       "ilha": "jarvis-1"
+       "ilha": "jarvis-1",
+       "precisa_de": "Precisa de computador e conta externa (chave de API ou plano).",
+       "alternativa_celular": {
+        "texto": "No celular, comece pelo Agente: peça uma tarefa real do seu trabalho e veja a IA responder. O JARVIS por voz entra quando você estiver no computador.",
+        "href": "#/ia"
+       }
       },
       {
        "id": "jarvis-1-2",
@@ -294,7 +299,7 @@
     {
      "tipo": "ilha",
      "ref": "claude-do-zero-3",
-     "titulo": "Claude Code configurado",
+     "titulo": "Claude Code no seu computador",
      "de": "Aprenda a usar o Claude, do zero ao avançado"
     }
    ]
@@ -627,7 +632,12 @@
         ]
        },
        "numero": 1,
-       "ilha": "carrosseis-1"
+       "ilha": "carrosseis-1",
+       "precisa_de": "Precisa de computador para instalar a skill de pesquisa.",
+       "alternativa_celular": {
+        "texto": "No celular, gere o carrossel de hoje no gerador de carrossel, com o assunto do seu nicho.",
+        "href": "#/ia/carrossel"
+       }
       },
       {
        "id": "carrosseis-1-2",
@@ -1211,7 +1221,12 @@
         "como_saber": "O OpenBot roda na sua VPS 24h, as rotinas não pulam mais quando o PC desliga e você usa a equipe pelo celular."
        },
        "numero": 10,
-       "ilha": "openbot-3"
+       "ilha": "openbot-3",
+       "precisa_de": "Servidor pago (VPS) para a equipe ficar ligada 24h.",
+       "alternativa_celular": {
+        "texto": "Sem servidor, a equipe roda com o seu computador ligado. No celular, acompanhe pelo Agente.",
+        "href": "#/ia"
+       }
       },
       {
        "id": "openbot-3-4",
@@ -1327,7 +1342,12 @@
         "como_saber": "O film.html roda em loop no navegador e cada ajuste que você pediu mudou só o que você nomeou."
        },
        "numero": 1,
-       "ilha": "video-e-motion-1"
+       "ilha": "video-e-motion-1",
+       "precisa_de": "Precisa de computador, com terminal.",
+       "alternativa_celular": {
+        "texto": "No celular, gere uma animação pronta no gerador de vídeo da Drive AI, com o seu logo.",
+        "href": "#/ia/motion"
+       }
       },
       {
        "id": "video-e-motion-1-2",
@@ -1484,7 +1504,12 @@
         "como_saber": "O seu mascote existe em 3D no Blender, aprovado numa imagem parada, pronto para animar."
        },
        "numero": 5,
-       "ilha": "video-e-motion-2"
+       "ilha": "video-e-motion-2",
+       "precisa_de": "Precisa de computador, com Blender e Node instalados. É a etapa mais pesada da temporada.",
+       "alternativa_celular": {
+        "texto": "No celular, gere a animação com o seu logo no gerador de vídeo enquanto prepara o computador.",
+        "href": "#/ia/motion"
+       }
       },
       {
        "id": "video-e-motion-2-2",
@@ -1561,7 +1586,12 @@
         "como_saber": "Você tem o vídeo 3D do seu mascote em MP4 Full HD, com logo de vidro e som no volume certo."
        },
        "numero": 7,
-       "ilha": "video-e-motion-2"
+       "ilha": "video-e-motion-2",
+       "precisa_de": "Precisa de computador. A renderização pode levar horas.",
+       "alternativa_celular": {
+        "texto": "Deixe renderizando e, no celular, monte os posts de divulgação no gerador de posts.",
+        "href": "#/ia/posts"
+       }
       }
      ],
      "capa": "assets/midia/capas/ilhas/video-e-motion-2.webp"
@@ -1768,7 +1798,12 @@
         "como_saber": "Você tem na Esteira do Garimpo uma lista de negócios da sua cidade que não têm site, com telefone e endereço de cada um."
        },
        "numero": 1,
-       "ilha": "venda-sites-locais-1"
+       "ilha": "venda-sites-locais-1",
+       "precisa_de": "Precisa de computador para instalar as ferramentas.",
+       "alternativa_celular": {
+        "texto": "No celular, monte a página de um negócio no gerador de página e mostre a prévia ao dono.",
+        "href": "#/ia/pagina"
+       }
       },
       {
        "id": "venda-sites-locais-1-2",
@@ -2186,7 +2221,12 @@
         "como_saber": "Você manda uma pergunta de outro celular e a IA responde no WhatsApp, usando o perfil da sua empresa."
        },
        "numero": 1,
-       "ilha": "atendimento-whatsapp-1"
+       "ilha": "atendimento-whatsapp-1",
+       "precisa_de": "Precisa de computador e de um número de WhatsApp para conectar.",
+       "alternativa_celular": {
+        "texto": "No celular, escreva as respostas do atendimento no Agente e deixe o texto pronto para ligar depois.",
+        "href": "#/ia"
+       }
       },
       {
        "id": "atendimento-whatsapp-1-2",
@@ -2270,7 +2310,7 @@
         "passos": [
          {
           "texto": "Abra o menu **Funil & Pedidos**. Todo contato novo que chega pelo WhatsApp entra como card na coluna **Novo**. As outras colunas são **Em análise**, **Proposta**, **Reunião** e **Fechado**.",
-          "como_saber": "Os contatos que mandaram mensagem nas missões anteriores aparecem em Novo."
+          "como_saber": "Os contatos que mandaram mensagem nas etapas anteriores aparecem em Novo."
          },
          {
           "texto": "Crie a coluna do funil que mostra quem sumiu: clique em **Etapas** (o lápis), escreva \"Pediu o preço\" em **Nova etapa** e crie. Use as setas para colocar a coluna logo depois de Em análise."
@@ -2383,7 +2423,12 @@
         "como_saber": "Você desliga o computador, manda mensagem de outro celular e a IA responde, com o ZapFlow abrindo em https://seu-dominio."
        },
        "numero": 7,
-       "ilha": "atendimento-whatsapp-2"
+       "ilha": "atendimento-whatsapp-2",
+       "precisa_de": "Servidor pago (VPS) para o atendimento ficar ligado 24h.",
+       "alternativa_celular": {
+        "texto": "Sem servidor, o atendimento roda com o seu computador ligado.",
+        "href": "#/ia"
+       }
       }
      ],
      "capa": "assets/midia/capas/ilhas/atendimento-whatsapp-2.webp"
@@ -2678,7 +2723,12 @@
         "como_saber": "Você tem o vídeo vertical em 480p do seu avatar falando o roteiro do produto, com a boca acompanhando a fala."
        },
        "numero": 8,
-       "ilha": "anuncios-com-ia-3"
+       "ilha": "anuncios-com-ia-3",
+       "precisa_de": "Custo por vídeo: cerca de US$ 4–5 na ferramenta de UGC.",
+       "alternativa_celular": {
+        "texto": "No celular, gere os ganchos e anúncios em texto no gerador de posts antes de pagar o vídeo.",
+        "href": "#/ia/posts"
+       }
       },
       {
        "id": "anuncios-com-ia-3-3",
@@ -2795,7 +2845,12 @@
         "como_saber": "A primeira oferta com o seu link de afiliado está no grupo de teste. Da próxima vez, abra tudo com npm run tudo dentro da pasta pega-oferta."
        },
        "numero": 1,
-       "ilha": "grupo-de-ofertas-1"
+       "ilha": "grupo-de-ofertas-1",
+       "precisa_de": "Precisa de computador e conta externa para ligar a fonte de ofertas.",
+       "alternativa_celular": {
+        "texto": "No celular, monte os posts das ofertas no gerador de posts e poste na mão hoje.",
+        "href": "#/ia/posts"
+       }
       },
       {
        "id": "grupo-de-ofertas-1-2",
@@ -3081,7 +3136,12 @@
         "como_saber": "Segundos depois de o agente terminar, o app no seu celular recarrega sozinho: tela escura com \"Home screen\" em branco no meio. Se algo vier diferente, diga ao agente o que você vê e o que esperava; erro em tela vermelha, copie a mensagem inteira e cole para ele."
        },
        "numero": 1,
-       "ilha": "crie-seu-app-1"
+       "ilha": "crie-seu-app-1",
+       "precisa_de": "Precisa de computador para montar e testar o app.",
+       "alternativa_celular": {
+        "texto": "No celular, desenhe a ideia do app no Agente: telas, botões e o que ele faz. A montagem entra no computador.",
+        "href": "#/ia"
+       }
       },
       {
        "id": "crie-seu-app-1-2",
@@ -3264,7 +3324,12 @@
         "como_saber": "O teste fechado está publicado e o Play Console mostra 12 ou mais testadores inscritos. Conte 14 dias a partir do 12º: quem sair antes não conta, e quem sai e volta recomeça a contagem."
        },
        "numero": 6,
-       "ilha": "crie-seu-app-2"
+       "ilha": "crie-seu-app-2",
+       "precisa_de": "Espera de calendário: o teste fechado pede 12 testadores por 14 dias.",
+       "alternativa_celular": {
+        "texto": "Enquanto espera, monte os posts de lançamento no gerador de posts.",
+        "href": "#/ia/posts"
+       }
       },
       {
        "id": "crie-seu-app-2-3",
@@ -3339,7 +3404,12 @@
         "como_saber": "O app está no App Store Connect, enviado para a revisão da Apple."
        },
        "numero": 8,
-       "ilha": "crie-seu-app-2"
+       "ilha": "crie-seu-app-2",
+       "precisa_de": "Conta externa paga: Apple Developer, US$ 99 por ano.",
+       "alternativa_celular": {
+        "texto": "Sem a conta, o app já roda no Android. No celular, monte a página de apresentação no gerador de página.",
+        "href": "#/ia/pagina"
+       }
       }
      ],
      "capa": "assets/midia/capas/ilhas/crie-seu-app-2.webp"
@@ -3361,7 +3431,7 @@
     {
      "tipo": "ilha",
      "ref": "claude-do-zero-3",
-     "titulo": "Claude Code configurado",
+     "titulo": "Claude Code no seu computador",
      "de": "Aprenda a usar o Claude, do zero ao avançado"
     }
    ]
@@ -3427,7 +3497,12 @@
         "como_saber": "O seu jogo abre em localhost:4173 e você consegue jogar do começo ao fim."
        },
        "numero": 1,
-       "ilha": "crie-seu-jogo-1"
+       "ilha": "crie-seu-jogo-1",
+       "precisa_de": "Precisa de computador para criar e testar o jogo.",
+       "alternativa_celular": {
+        "texto": "No celular, peça ao Agente a ideia jogável: regras, telas e como ganha. O jogo entra no computador.",
+        "href": "#/ia"
+       }
       },
       {
        "id": "crie-seu-jogo-1-2",
@@ -3534,13 +3609,13 @@
     {
      "tipo": "ilha",
      "ref": "claude-do-zero-3",
-     "titulo": "Claude Code configurado",
+     "titulo": "Claude Code no seu computador",
      "de": "Aprenda a usar o Claude, do zero ao avançado"
     },
     {
      "tipo": "ilha",
      "ref": "claude-do-zero-4",
-     "titulo": "Avançado",
+     "titulo": "Criar com o Claude",
      "de": "Aprenda a usar o Claude, do zero ao avançado"
     }
    ]
@@ -3628,7 +3703,12 @@
         "como_saber": "O arquivo com as 3 respostas está na sua pasta e abre normal."
        },
        "numero": 2,
-       "ilha": "claude-do-zero-1"
+       "ilha": "claude-do-zero-1",
+       "precisa_de": "Precisa de computador, com o Claude Code instalado.",
+       "alternativa_celular": {
+        "texto": "No celular, use o claude.ai para a mesma tarefa de texto e instale o Claude Code quando estiver no computador.",
+        "href": "https://claude.ai"
+       }
       },
       {
        "id": "claude-do-zero-1-3",
@@ -4056,13 +4136,13 @@
     {
      "tipo": "ilha",
      "ref": "claude-do-zero-3",
-     "titulo": "Claude Code configurado",
+     "titulo": "Claude Code no seu computador",
      "de": "Aprenda a usar o Claude, do zero ao avançado"
     },
     {
      "tipo": "ilha",
      "ref": "claude-do-zero-4",
-     "titulo": "Avançado",
+     "titulo": "Criar com o Claude",
      "de": "Aprenda a usar o Claude, do zero ao avançado"
     },
     {
@@ -4079,7 +4159,7 @@
    "titulo": "Vire engenheiro de IA",
    "subtitulo": "Do fundamento à produção: a habilidade que separa quem usa IA de quem constrói com ela.",
    "capa": "assets/midia/capas/jornadas/engenharia-de-ia.webp",
-   "fonte_principal": "CampusX (módulos-projeto de cada missão)",
+   "fonte_principal": "CampusX (módulos-projeto de cada etapa)",
    "negocio": "automacao-empresas",
    "bau_opcoes": [
     "engenharia-de-ia: Busca em documentos",
@@ -4118,7 +4198,12 @@
         "M0.7",
         "P0.1"
        ],
-       "abre_estudo": true
+       "abre_estudo": true,
+       "precisa_de": "Precisa de computador. Esta ilha é fundação de software: quem não programa trava aqui sem aviso.",
+       "alternativa_celular": {
+        "texto": "No celular, comece pela etapa de prompt no claude.ai e volte para a fundação no computador.",
+        "href": "https://claude.ai"
+       }
       },
       {
        "id": "engenharia-de-ia-1-2",
@@ -4710,13 +4795,13 @@
     {
      "tipo": "ilha",
      "ref": "claude-do-zero-4",
-     "titulo": "Avançado",
+     "titulo": "Criar com o Claude",
      "de": "Aprenda a usar o Claude, do zero ao avançado"
     }
    ],
    "demo": [
     "Você começa pela engenharia de software e por como um LLM funciona.",
-    "Constrói busca em documentos, agentes e avaliação, um projeto por missão.",
+    "Constrói busca em documentos, agentes e avaliação, um projeto por etapa.",
     "Publica, protege e opera em produção, e treina para a entrevista."
    ],
    "faz_por_voce": [

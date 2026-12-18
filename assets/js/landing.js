@@ -84,7 +84,7 @@ const SECOES = {
     $('#lp-objetivos').innerHTML = lista;
     if (!season) { $('#lp-jornadas').innerHTML = ''; return; }
     const j = season.jornada;
-    const marco = { ia: (x) => `${x.meta} etapas`, pro: () => 'fase 1', bau: (x) => `${x.meta} etapas` };
+    const marco = { ia: (x) => `${x.meta} etapas`, pro: () => 'ilha grátis', bau: (x) => `${x.meta} etapas` };
     const iconePremio = { ia: 'sparkles', pro: 'zap', bau: 'gift' };
     // Traço curvado do app (jornada.css: .trilha), em duas versões porque o
     // caminho muda de direção: deitado no desktop, em pé no celular.
@@ -113,9 +113,9 @@ const SECOES = {
       </div></div>
       <div class="lp-season-painel"><div class="lp-season-premios-bloco"><h4>Recompensas</h4>
       <ul class="lp-season-premios">
-        <li>${ic('zap','p')}<b>3 dias de Acesso Pro grátis</b><span>ao terminar a primeira ilha</span></li>
-        <li>${ic('gift','p')}<b>1 conteúdo do Acesso Pro pra ficar pra sempre</b><span>ao completar 5 etapas</span></li>
-        <li>${ic('sparkles','p')}<b>+1 uso das ferramentas automáticas por dia</b><span>ao completar 2 etapas</span></li>
+        <li>${ic('sparkles','p')}<b>+1 criação com IA por dia</b><span>ao completar 2 etapas</span></li>
+        <li>${ic('zap','p')}<b>3 dias de Acesso Pro grátis</b><span>ao terminar a ilha grátis (4 etapas)</span></li>
+        <li>${ic('gift','p')}<b>1 conteúdo do Acesso Pro pra ficar pra sempre</b><span>na 5ª etapa, que abre com os seus 3 dias de Pro</span></li>
       </ul></div>
       <div class="lp-season-metodo">
         <a class="btn acao lp-pilula grande lp-season-comecar" href="app/#/cadastro"${dest(`#/jornada/${j.id}/1`)}>Começar</a></div></div>
@@ -303,7 +303,7 @@ function formGerador(tipo) {
   return `<form class="card pad lp-form" data-gerador="${tipo}" novalidate>
     <header><h3 data-lp-titulo>${esc(G.titulo)}</h3><p class="mudo" data-lp-sub>${esc(G.sub)}</p></header>
     <div class="lp-campos">${campos}</div>
-    <p class="fraco">Grátis e sem cadastro. O contato só entra na página se você escrever — nada é forçado.</p>
+    <p class="fraco">1 criação grátis sem conta, aqui na página inicial. Com conta grátis são 3 por dia. O contato só entra na página se você escrever — nada é forçado.</p>
     <div class="acoes"><button class="btn acao" type="submit" data-lp-botao>${esc(G.botao)}</button></div>
     <div class="lp-status" role="status"></div>
   </form>`;
@@ -324,6 +324,28 @@ async function chamarIA(corpo) {
     throw new Error(msg);
   }
   return data;
+}
+// Assinar sem conta não liga o Pro: quem não tem conta cria a conta antes;
+// quem já tem vai ao checkout com o e-mail preenchido.
+async function contaParaCheckout() {
+  try {
+    const { data } = await sb.auth.getSession();
+    const u = data.session?.user;
+    return u && !u.is_anonymous && u.email ? u.email : null;
+  } catch { return null; }
+}
+let EMAIL_CONTA = undefined;
+async function prepararCheckout(raiz = document) {
+  if (EMAIL_CONTA === undefined) EMAIL_CONTA = await contaParaCheckout();
+  raiz.querySelectorAll('a[href*="pay.cakto.com.br"]').forEach((a) => {
+    if (EMAIL_CONTA) {
+      if (!a.href.includes('email=')) a.href += `${a.href.includes('?') ? '&' : '?'}email=${encodeURIComponent(EMAIL_CONTA)}`;
+    } else {
+      a.href = 'app/#/cadastro';
+      a.removeAttribute('target');
+      a.title = 'Crie sua conta grátis primeiro: assim o Pro ativa nela';
+    }
+  });
 }
 // A oferta retangular do Acesso Pro, com os dados reais de data/planos.json — preço e benefícios de verdade, nunca inventados.
 function ofertaProHTML() {
@@ -420,8 +442,8 @@ function resultadoCarrossel(r) {
 function limiteHTML(tipo, estilo) {
   const G = GER[tipo];
   const nome = tipo === 'pagina' && estilo === 'cardapio' ? 'cardápio' : G.nome;
-  return `<div class="card pad lp-limite">${ic('lock', 'g')}<h3>Você já usou sua criação grátis de ${nome} de hoje</h3>
-    <p class="mudo">Volte amanhã ou libere mais criações agora com o Acesso Pro: até 10 por dia, entre páginas, carrosséis e animações.</p>
+  return `<div class="card pad lp-limite">${ic('lock', 'g')}<h3>Você já usou sua criação grátis sem conta</h3>
+    <p class="mudo">Crie a conta grátis e ganhe 3 criações por dia, 8 mensagens no Agente e até 8 posts por dia. No Acesso Pro são 30 criações e 100 mensagens por dia.</p>
     <div class="acoes"><a class="btn acao" href="app/#/cadastro">Criar conta grátis</a></div>
     ${ofertaProHTML()}</div>`;
 }
@@ -479,7 +501,7 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
   statusEl.innerHTML = `<p class="lp-espera" role="status"><span class="lp-pontos" aria-hidden="true"><i></i><i></i><i></i></span> ${esc(G.esperando)}</p>`;
   try {
     await sessaoParaGerar();
-    const r = await chamarIA({ acao: G.acao, briefing });
+    const r = await chamarIA({ acao: G.acao, briefing, origem: 'lp' });
     if (r.ok) {
       const html = tipo === 'pagina' ? resultadoLP(r) : tipo === 'carrossel' ? resultadoCarrossel(r) : resultadoMotion(r);
       statusEl.innerHTML = html;
@@ -496,9 +518,11 @@ $('#lp-gerador').addEventListener('submit', async (e) => {
           if (ifr?.isConnected) ifr.srcdoc = MO.montarHTML(r, fonte, {});
         } catch (erro) { console.warn('Sem a prévia animada; o cartão e a oferta continuam.', erro); }
       }
+      prepararCheckout(sec);
       sec.scrollIntoView({ block: 'start', behavior: 'smooth' });
     } else if (r.motivo === 'limite') {
       statusEl.innerHTML = limiteHTML(tipo, briefing.estilo);
+      prepararCheckout(statusEl);
       statusEl.scrollIntoView({ block: 'start', behavior: 'smooth' });
     } else {
       statusEl.innerHTML = `<div class="card pad erro-ia"><p>${esc(r.erro || 'Não deu certo agora.')}</p>
@@ -525,7 +549,7 @@ $('#lp-gerador').addEventListener('click', (e) => {
   if (leg) copiar(leg.dataset.copiarLegenda, leg);
 });
 
-montar(); // cada seção trata o próprio erro (item 11)
+montar().then(() => prepararCheckout()); // cada seção trata o próprio erro (item 11)
 
 // Vídeo da LP: troca a capa pelo player só no clique (o arquivo de 24 MB não pesa no carregamento da página)
 document.querySelector('.lp-video-capa')?.addEventListener('click', (e) => {

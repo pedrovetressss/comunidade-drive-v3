@@ -87,6 +87,8 @@ const ROTAS = [
   [/^#\/nivel$/, () => import('./telas/nivel.js?v=202612180607').then((m) => m.nivel())],
   [/^#\/certificado$/, () => import('./telas/nivel.js?v=202612180607').then((m) => m.certificado())],
   [/^#\/certificado\/engenharia$/, () => import('./telas/nivel.js?v=202612180607').then((m) => m.certificadoEngenharia())],
+  // Verificação pública do certificado: abre sem conta, com o código do link ou digitado.
+  [/^#\/verificar(?:\/([\w-]+))?$/, (codigo) => import('./telas/nivel.js?v=202612180607').then((m) => m.verificar(codigo))],
   [/^#\/conquistas$/, () => import('./telas/conquistas.js?v=202612180607').then((m) => m.conquistas())],
   [/^#\/planos$/, () => import('./telas/planos.js?v=202612180607').then((m) => m.planos())],
   [/^#\/bem-vindo-pro$/, () => import('./telas/planos.js?v=202612180607').then((m) => m.bemVindoPro())],
@@ -125,11 +127,11 @@ function saldoHTML() {
   if (!C.E.perfil) return '';
   if (C.proTemporario()) {
     const ate = C.proAte(); const hora = ate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-    return `<a class="saldo" href="#/planos"><b>Pro até ${ate.toDateString() === new Date().toDateString() ? '' : 'amanhã, '}${hora}</b> sem limite</a>`;
+    return `<a class="saldo" href="#/planos"><b>Pro até ${ate.toDateString() === new Date().toDateString() ? '' : 'amanhã, '}${hora}</b> · 30 criações/dia</a>`;
   }
   if (C.admin()) return `<label class="saldo admin-ver">${ic('key-round', 'p')}Admin · ver como <select data-ver-como aria-label="Ver o site como"><option value="">real (${C.nivelReal()})</option>${[1, 2, 3, 4, 5].map((n) =>
     `<option value="${n}" ${C.E.verComo === n ? 'selected' : ''}>progresso ${n}</option>`).join('')}</select></label>`;
-  if (C.pro()) return '<span class="saldo">Pro · sem limite</span>';
+  if (C.pro()) return '<span class="saldo">Pro · 30 criações/dia</span>';
   // Ajustes 3 (1.5), pedido do Pedro: "exclua do menu o texto visivel '2/3 conteudos hoje'". O limite continua no servidor
   // e o aviso aparece quando a pessoa bate nele (forbia.js, porta)
   return '';
@@ -234,6 +236,18 @@ export async function celebrar(r) {
   }
   for (const b of novas) toast(`Medalha nova: <b>${esc(b.nome)}</b>. ${esc(b.descricao)}`, b.icone);
   if (r.dia?.ganhou_escudo) toast('Você ganhou uma folga: ela cobre um dia perdido da sequência.', 'shield');
+  // Prêmio com prova: a etapa comum não trava; o crédito espera uma criação no Agente.
+  if (r.pendente_prova) {
+    await import('./telas/bau.js?v=202612180607').then((m) => m.explicarPendenteProva()).catch((e) => console.error(e));
+    return;
+  }
+  if (r.credito_bau) {
+    const classe = r.credito_bau.especial ? 'especial' : 'comum';
+    toast('Você ganhou um crédito de bônus. <a href="#/em-alta">Abrir agora</a>', 'gift', 7000);
+    await import('./telas/bau.js?v=202612180607').then((m) => m.mostrarBauClasse(classe)).catch((e) => console.error(e));
+    return;
+  }
+  for (const x of r.premios_conquistados || []) toast('Prêmio conquistado esperando resgate no <a href="#/em-alta">Em alta</a>.', 'gift', 7000);
   if (r.jornada_concluida && !novas.length) toast('Jornada concluída. Veja a medalha em Conquistas.', 'flag'); // com medalha nova, o aviso dela já basta
 }
 
@@ -310,7 +324,7 @@ export async function render() {
     if (!TELAS_ABERTAS.test(hash) && hash !== '#/nova-senha') { if (hash !== '#/inicio') guardarDestino(hash); location.replace('#/entrar'); return; }
   } else if (TELAS_ABERTAS.test(hash)) { const d = lerDestino(); if (d) veioDeCard(d); location.replace(d || '#/inicio'); return; }
   // primeiro acesso: as 5 perguntas (com "Pular por agora"), também para quem veio de um card da LP; no fim, ela segue para o card
-  if (C.logado() && !recuperando && !C.E.perfil?.onboarding_ok && !C.admin() && !C.lembrado('quiz-depois') && !hash.startsWith('#/quiz') && hash !== '#/bem-vindo-pro' && !(C.visitante() && /^#\/ia(\/|$)/.test(hash))) {
+  if (C.logado() && !recuperando && !C.E.perfil?.onboarding_ok && !C.admin() && !C.lembrado('quiz-depois') && !hash.startsWith('#/quiz') && hash !== '#/bem-vindo-pro' && !hash.startsWith('#/verificar') && !(C.visitante() && /^#\/ia(\/|$)/.test(hash))) {
     location.replace('#/quiz'); return;
   }
   if (TELAS_SEM_SHELL.test(hash)) {
@@ -322,7 +336,7 @@ export async function render() {
       if (id !== renderId) return;
       $('#conteudo')?._telaAbort?.abort();
       document.body.innerHTML = '';
-      await m.tela(hash, { aoTerminar: () => { recuperando = false; const d = veioDeCard(); veioDeCard(null); history.replaceState(null, '', location.pathname + (d || (hash.startsWith('#/quiz') ? '#/jornada' : '#/inicio'))); render(); } });
+      await m.tela(hash, { aoTerminar: () => { recuperando = false; const d = veioDeCard() || lerDestino(); veioDeCard(null); history.replaceState(null, '', location.pathname + (d || (hash.startsWith('#/quiz') ? '#/inicio' : '#/inicio'))); render(); } });
     } catch (erro) {
       console.error(erro);
       if (id !== renderId) return;
