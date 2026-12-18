@@ -1,13 +1,11 @@
 /* Estilo só da tela jornada (assets/js/telas/jornada.js carrega este arquivo antes de desenhar). O que é comum fica no v3.css. */
-/* Card do topo da Jornada: horizontal como o topo da Biblioteca (capa sangrando à
-   esquerda na altura toda, um subtítulo só e botão pequeno ao lado do rótulo) */
+/* Card do topo da Jornada: horizontal igual ao topo de Negócios com IA
+   (largo explicacao: capa sangrando à esquerda na altura toda, título e
+   subtítulo à direita, sem botão nem "Começar" — Pedro, 18/12) */
 .jornada-atual { display: grid; grid-template-columns: 260px minmax(0, 1fr); padding: 0; overflow: hidden; margin-bottom: 24px; }
 .jornada-atual .midia { aspect-ratio: auto; height: 100%; min-width: 0; border-radius: 0; background: var(--superficie-2); }
 .jornada-atual .midia > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .jornada-atual-txt { display: grid; gap: 6px; min-width: 0; padding: 20px 24px; align-content: center; }
-.jornada-atual-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.jornada-atual-acao { flex: none; display: inline-flex; align-items: center; gap: 4px;
-  color: var(--lima); font-weight: 700; font-size: .875rem; }
 a.jornada-atual { text-decoration: none; color: inherit; }
 .jornada-atual h2 { margin: 0; font-size: clamp(1.375rem, 1.15rem + .8vw, 1.625rem); line-height: 1.15; }
 .jornada-atual .subtitulo { margin: 0; color: var(--texto-2); line-height: 1.45; max-width: 62ch;
@@ -17,7 +15,6 @@ a.jornada-atual { text-decoration: none; color: inherit; }
   .jornada-atual-txt { padding: 14px 16px 14px 14px; gap: 4px; }
   .jornada-atual h2 { font-size: 1.125rem; }
   .jornada-atual .subtitulo { font-size: .875rem; }
-  .jornada-atual-topo .rotulo { font-size: .6875rem; white-space: nowrap; }
 }
 .ilhas-3d .trilha { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ilhas-3d .trilha.estreita { display: none; }
@@ -295,12 +292,17 @@ a.jornada-atual { text-decoration: none; color: inherit; }
   .marco-jornada h3 { font-size: 1.1875rem; }
 }
 
-/* Redesenho Taste 18/12: card do topo com respiro igual dos dois lados, também no celular */
+/* Card do topo igual ao de Negócios: mesmo respiro do largo explicacao.
+   A mídia não herda o aspect-ratio dele (esticava além da coluna no desktop):
+   capa sangrando na altura toda, como já era. Título no tamanho de antes,
+   porque o título da jornada é longo e no tamanho do Negócios o card
+   ficava bem mais alto que o de referência (medido nos prints). */
 .jornada-atual { border-radius: 20px; }
-.jornada-atual-txt { padding: 28px 32px; }
+.jornada-atual.largo.explicacao .midia { aspect-ratio: auto; height: 100%; width: 100%; min-height: 0; }
+.jornada-atual.largo.explicacao .largo-corpo { gap: 6px; }
+.jornada-atual h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); line-height: 1.12; }
 .selo-premium { background: #f5c542; letter-spacing: .04em; }
 @media (max-width: 700px) {
-  .jornada-atual { grid-template-columns: 112px minmax(0, 1fr); }
-  .jornada-atual-txt { padding: 20px; gap: 8px; }
-  .jornada-atual-topo { flex-wrap: wrap; }
+  .jornada-atual.largo.explicacao .largo-corpo { padding: 16px; }
+  .jornada-atual h2 { font-size: 1.125rem; }
 }

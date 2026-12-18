@@ -3,22 +3,13 @@
 .conteudo.ia-tela:has(> .ia-chat) { padding-bottom: 0; }
 .ia-entrada, .ia-form { width: 100%; }
 .ia-chat.vazio .ia-topo { flex: 1; align-content: center; }
-.ia-chat.vazio .ia-sugestoes { order: 3; }
 /* Parte 3.6: sem o header; o AI core é o topo da tela, grande no começo e sempre à vista durante a conversa */
 .ia-topo { display: grid; justify-items: center; }
 .ia-chat:not(.vazio) .ia-topo { position: sticky; top: 0; z-index: 4; background: var(--fundo); border-bottom: 1px solid var(--borda); padding: 4px 0 8px; }
 .ia-chat:not(.vazio) .ia-esfera { width: min(100%, 200px); height: 72px; }
 .ia-chat.vazio .ia-esfera { width: min(100%, 620px); height: clamp(260px, 44vh, 460px); }
 [data-tema="claro"] .ia-esfera { color: #0b0b10; }
-.ia-chat:not(.vazio) .ia-sugestoes, .ia-chat:not(.vazio) .ia-sub { display: none; }
-/* Sugestões: uma linha só, rola de lado no celular */
-.ia-sugestoes { display: flex; gap: 8px; justify-content: safe center; overflow-x: auto; scrollbar-width: none; width: 100%; max-width: 680px; justify-self: center; }
-.ia-sugestoes::-webkit-scrollbar { display: none; }
-@media (min-width: 901px) {
-  .ia-sugestoes { flex-wrap: wrap; justify-content: center; overflow: visible; }
-}
-.ia-sugestoes button { flex: none; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--borda); background: transparent; color: var(--texto-2); font: 500 .875rem var(--drive-font-body); cursor: pointer; }
-.ia-sugestoes button:hover { color: var(--texto); border-color: var(--borda-forte); background: var(--superficie); }
+.ia-chat:not(.vazio) .ia-sub { display: none; }
 /* Criar com a IA: os 4 geradores como opções do botão "+" ao lado do enviar (Pedro, 18/12) */
 .ia-mais { position: relative; display: grid; }
 .ia-form .ia-mais-btn { border: 1px solid var(--borda); background: transparent; color: var(--texto-2); }
@@ -62,7 +53,6 @@
   }
   .ia-chat.teclado-aberto .ia-entrada { bottom: calc(var(--teclado, 0px) + 8px); }
   .ia-chat.vazio .ia-esfera { height: 240px; }
-  .ia-sugestoes { justify-content: flex-start; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   .ia-esfera { height: 150px; }
   .ia-chat:not(.vazio) .ia-topo { top: 0; } /* topo do app é estático: grudar em 57px deixava o texto vazar acima da barra */
   .ia-msg.eu { max-width: 88%; }
@@ -208,16 +198,12 @@
 
 /* Redesenho Taste 18/12: compositor plano, modos sem preenchimento roxo (esfera original mantida, decisão do Pedro) */
 .ia-sub { font-size: 1.125rem; line-height: 1.55; max-width: 44ch; }
-.ia-sugestoes { gap: 8px; padding-inline: 4px; }
-.ia-sugestoes button { min-height: 40px; padding: 8px 16px; }
 .ia-form { border-radius: 24px; background: var(--superficie); border-color: var(--borda); padding: 10px 10px 10px 20px; }
 .ia-form:focus-within { border-color: var(--borda-forte); }
 .ia-msg.eu { border-radius: 20px; background: var(--superficie-2); }
-.ia-sugestoes { max-width: 760px; flex-wrap: nowrap; }
 @media (max-width: 900px) {
   .ia-sub { font-size: 1.0625rem; }
   .ia-chat, .ia-chat.vazio { gap: 12px; }
-  .ia-sugestoes { justify-content: flex-start; padding-bottom: 4px; }
 }
 @media (max-width: 900px) {
   .ia-chat, .ia-chat.vazio { min-height: calc(100dvh - 176px); }
@@ -225,8 +211,6 @@
 }
 @media (max-width: 900px) { .ia-entrada { padding: 8px 16px; } }
 
-/* Tema Drive: ai core, título abaixo dele e pills brancos (Pedro, 18/12) */
+/* Tema Drive: ai core e título abaixo dele brancos (Pedro, 18/12) */
 html[data-tema="marca"] .ia-esfera { color: #fff; }
 html[data-tema="marca"] .ia-sub { color: #fff; }
-html[data-tema="marca"] .ia-sugestoes button { color: #fff; border-color: rgba(255, 255, 255, .4); }
-html[data-tema="marca"] .ia-sugestoes button:hover { color: #fff; border-color: rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .08); }
