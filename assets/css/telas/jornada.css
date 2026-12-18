@@ -6,7 +6,9 @@
 .jornada-atual .midia > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .jornada-atual-txt { display: grid; gap: 6px; min-width: 0; padding: 20px 24px; align-content: center; }
 .jornada-atual-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.jornada-atual-topo .btn { flex: none; }
+.jornada-atual-acao { flex: none; display: inline-flex; align-items: center; gap: 4px;
+  color: var(--lima); font-weight: 700; font-size: .875rem; }
+a.jornada-atual { text-decoration: none; color: inherit; }
 .jornada-atual h2 { margin: 0; font-size: clamp(1.375rem, 1.15rem + .8vw, 1.625rem); line-height: 1.15; }
 .jornada-atual .subtitulo { margin: 0; color: var(--texto-2); line-height: 1.45; max-width: 62ch;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
