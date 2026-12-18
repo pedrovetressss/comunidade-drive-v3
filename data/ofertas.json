@@ -106,7 +106,7 @@
   }
  },
  "motivos": {
-  "boas_vindas": "Você começou bem: {feito}.",
+  "boas_vindas": "Vimos que começou bem, pega um desconto anual!",
   "intencao": "{feito} em 14 dias.",
   "verde": "{feito} nos últimos 14 dias.",
   "sumiu": "Você voltou depois de {volta} dias. Já tem {feitas} {missoes_feitas} no seu progresso.",

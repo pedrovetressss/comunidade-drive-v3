@@ -68,6 +68,12 @@ begin
                   when v_pct >= coalesce((v_cfg #>> '{cortes,verde_a_partir}')::int, 67) then 'verde' else 'amarelo' end;
   end if;
 
+  -- Sinal verde só depois do cadastro (e-mail confirmado) e da primeira geração (Pedro, 18/12)
+  if v_cor = 'verde' and (not v_conta_ok
+      or not exists (select 1 from public.ia_uso_v3 where user_id = v_uid and geracoes > 0)) then
+    return jsonb_build_object('mostrar', false);
+  end if;
+
   select count(*) into v_minhas from public.progresso_v3 where user_id = v_uid and tipo in ('etapa', 'eng_etapa');
   select count(*) into v_coorte from public.profiles q join auth.users u on u.id = q.id and not coalesce(u.is_anonymous, false)
    where not q.is_admin and q.id <> v_uid and q.criado_em between v_p.criado_em - interval '15 days' and v_p.criado_em + interval '15 days';

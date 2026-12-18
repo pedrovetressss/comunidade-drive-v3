@@ -1,13 +1,24 @@
 /* Estilo só da tela jornada (assets/js/telas/jornada.js carrega este arquivo antes de desenhar). O que é comum fica no v3.css. */
-/* Card horizontal da jornada atual: imagem contida na coluna, sem vazar sobre o texto */
-.jornada-atual { grid-template-columns: minmax(260px, 300px) minmax(0, 1fr); }
-.card.largo.explicacao.jornada-atual .midia { min-width: 0; min-height: 0; height: 100%; aspect-ratio: auto; overflow: hidden; }
-.card.largo.explicacao.jornada-atual .midia > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.jornada-atual .largo-corpo { min-width: 0; }
-.jornada-atual h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.12; }
+/* Card do topo da Jornada: retangular horizontal no padrão do topo da Biblioteca
+   (capa sangrando na borda esquerda, ocupando a altura toda; texto, progresso e botão à direita) */
+.jornada-atual { display: grid; grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-areas: "midia txt" "midia pe"; padding: 0; overflow: hidden; margin-bottom: 24px; }
+.jornada-atual .midia { grid-area: midia; aspect-ratio: auto; height: 100%; min-width: 0; border-radius: 0; background: var(--superficie-2); }
+.jornada-atual .midia > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.jornada-atual-txt { grid-area: txt; display: grid; gap: 4px; min-width: 0; padding: 20px 24px 0; align-content: start; }
+.jornada-atual h2 { margin: 0; font-size: clamp(1.375rem, 1.15rem + .8vw, 1.75rem); line-height: 1.15; }
+.jornada-atual .subtitulo { margin: 0; color: var(--texto-2); line-height: 1.45; max-width: 62ch;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.jornada-atual-pe { grid-area: pe; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 14px 24px 20px; }
+.jornada-atual-pe p { margin: 0; }
+.jornada-atual-pe .btn { flex: none; }
 @media (max-width: 700px) {
-  .jornada-atual { grid-template-columns: 132px minmax(0, 1fr); }
-  .jornada-atual h2 { font-size: 1.375rem; }
+  .jornada-atual { grid-template-columns: 104px minmax(0, 1fr); margin-bottom: 20px; }
+  .jornada-atual-txt { padding: 16px 16px 0 14px; }
+  .jornada-atual h2 { font-size: 1.1875rem; }
+  .jornada-atual .subtitulo { font-size: .9375rem; }
+  .jornada-atual-pe { padding: 12px 16px 16px 14px; gap: 10px; }
+  .jornada-atual-pe p { font-size: .875rem; }
 }
 .ilhas-3d .trilha { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ilhas-3d .trilha.estreita { display: none; }
@@ -37,8 +48,11 @@
   .ilhas-3d { aspect-ratio: 360 / 1400; }
   .ilhas-3d .trilha.larga { display: none; }
   .ilhas-3d .trilha.estreita { display: block; }
-  .jornada-ilhas.caminho-rolavel .ilha.esq .ilha-txt { left: 27cqw; width: 38cqw; justify-items: start; text-align: left; }
-  .jornada-ilhas.caminho-rolavel .ilha.dir .ilha-txt { left: auto; right: 27cqw; width: 38cqw; justify-items: end; text-align: right; }
+  .jornada-ilhas.caminho-rolavel .ilha.esq .ilha-txt { left: 20cqw; width: 50cqw; justify-items: start; text-align: left; }
+  .jornada-ilhas.caminho-rolavel .ilha.dir .ilha-txt { left: auto; right: 20cqw; width: 50cqw; justify-items: end; text-align: right; }
+  .jornada-ilhas.caminho-rolavel .ilha-txt b { font-size: .85rem; line-height: 1.3; }
+  .jornada-ilhas.caminho-rolavel .ilha-img:not(.redonda) { width: 34cqw; }
+  .jornada-ilhas.caminho-rolavel .ilha-img.redonda { width: 30cqw; }
 }
 /* Ilhas de uma jornada (parte 3.3): a capa da jornada recortada em círculo; altura no celular pelo número de ilhas (--h) */
 .jornada-ilhas { container-type: inline-size; overflow-x: clip; }
@@ -95,15 +109,15 @@
    até o final em qualquer largura, aparecendo conforme a pessoa rola. Só apresentação. */
 .jornada-ilhas.caminho-rolavel .ilhas-3d { aspect-ratio: auto; height: calc(var(--h) * 1px); max-width: 780px; margin-inline: auto; margin-bottom: 0; }
 /* teto na imagem: abaixo de 560px ela é proporcional (44cqw) e passaria do espaçamento de 200px entre ilhas */
-.jornada-ilhas.caminho-rolavel .ilha-img:not(.redonda) { max-width: 190px; }
+.jornada-ilhas.caminho-rolavel .ilha-img:not(.redonda) { max-width: 184px; }
 .jornada-ilhas.caminho-rolavel .ilha-img.redonda { max-width: 168px; }
 .jornada-ilhas.caminho-rolavel .trilha.larga { display: none; }
 .jornada-ilhas.caminho-rolavel .trilha.estreita { display: block; }
 .jornada-ilhas.caminho-rolavel .ilha { left: var(--mx); top: var(--my); }
 @container (min-width: 560px) {
   /* seletores reforçados: as regras antigas de 560–700px (mapa lado a lado) não podem vencer o caminho */
-  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilha .ilha-img:not(.redonda) { width: 200px; }
-  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilha .ilha-img.redonda { width: 168px; }
+  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilha .ilha-img:not(.redonda) { width: 184px; }
+  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilha .ilha-img.redonda { width: 156px; }
   .jornada-ilhas.caminho-rolavel .ilhas-3d .ilha a::before { width: 190px; height: 170px; }
   .jornada-ilhas.caminho-rolavel .ilhas-3d .ilhas .ilha .ilha-txt { top: 0; bottom: auto; width: 250px; transform: translateY(-50%); }
   .jornada-ilhas.caminho-rolavel .ilhas-3d .ilhas .ilha:has(.ilha-img:not(.redonda)) .ilha-txt { top: 0; }
@@ -271,7 +285,7 @@
 .caminho-marco a { pointer-events: auto; color: inherit; text-decoration: none; display: grid; gap: 4px; justify-items: center; }
 .marco-nivel h2 { font-size: 1.875rem; }
 .marco-jornada { text-align: left; }
-.marco-jornada .season-jornada-cab { width: 100%; box-sizing: border-box; }
+.marco-jornada .season-jornada-cab { display: flex; align-items: center; justify-items: normal; width: 100%; box-sizing: border-box; }
 .marco-jornada h3 { font-size: 1.375rem; }
 .marco-jornada small { color: var(--texto-2); line-height: 1.45; max-width: 46ch; }
 .marco-fase { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--texto-2);
