@@ -294,3 +294,13 @@ a.jornada-atual { text-decoration: none; color: inherit; }
   .marco-nivel h2 { font-size: 1.5rem; }
   .marco-jornada h3 { font-size: 1.1875rem; }
 }
+
+/* Redesenho Taste 18/12: card do topo com respiro igual dos dois lados, também no celular */
+.jornada-atual { border-radius: 20px; }
+.jornada-atual-txt { padding: 28px 32px; }
+.selo-premium { background: #f5c542; letter-spacing: .04em; }
+@media (max-width: 700px) {
+  .jornada-atual { grid-template-columns: 112px minmax(0, 1fr); }
+  .jornada-atual-txt { padding: 20px; gap: 8px; }
+  .jornada-atual-topo { flex-wrap: wrap; }
+}

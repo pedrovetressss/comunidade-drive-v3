@@ -49,3 +49,14 @@ a.voce-linha:hover, button.voce-linha:hover { background: var(--hover-fundo); te
   .voce-tema { grid-template-columns: auto minmax(0, 1fr); }
   .voce-tema .temas { grid-column: 1 / -1; min-width: 0; }
 }
+
+/* Redesenho Taste 18/12: ícones quietos, configurações em linhas com fio */
+.voce-grade { gap: 16px; }
+.voce-grade .card.pad { padding: 20px; }
+.voce-mini > .ic, .voce-linha > .ic:first-child { color: var(--texto-3); }
+.voce-avatar { border: 1px solid var(--borda-forte); background: transparent; }
+.voce-config { padding: 8px 20px; }
+.voce-linha { min-height: 56px; padding: 12px 0; border-radius: 0; }
+.voce-linha + .voce-linha { border-top: 1px solid var(--borda); }
+a.voce-linha:hover, button.voce-linha:hover { background: transparent; }
+@media (max-width: 560px) { .voce-grade .card.pad { padding: 20px; } .voce-config { padding: 8px 20px; } }

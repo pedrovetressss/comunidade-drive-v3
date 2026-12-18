@@ -1,7 +1,7 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612180522';
-import { raiz } from './marca.js?v=202612180522';
-export { enderecoSeguro } from './endereco.js?v=202612180522';
+import { ICONES } from './icones.js?v=202612180539';
+import { raiz } from './marca.js?v=202612180539';
+export { enderecoSeguro } from './endereco.js?v=202612180539';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);
@@ -96,7 +96,7 @@ export async function copiar(texto, botao) {
 export function modal(html, { classe = '', aoFechar = null } = {}) {
   const f = document.createElement('div');
   f.className = 'modal-fundo';
-  f.innerHTML = `<div class="card modal ${classe}" role="dialog" aria-modal="true">${html}</div>`;
+  f.innerHTML = `<div class="card modal ${classe}" role="dialog" aria-modal="true" tabindex="-1">${html}</div>`;
   const quemAbriu = document.activeElement;
   const focaveis = () => [...f.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
     .filter((el) => !el.disabled && el.offsetParent !== null);
@@ -120,7 +120,8 @@ export function modal(html, { classe = '', aoFechar = null } = {}) {
   f.addEventListener('click', (e) => { if (e.target === f || e.target.closest('[data-fechar]')) fechar(); });
   document.addEventListener('keydown', tecla);
   document.body.append(f);
-  (focaveis()[0] || f.querySelector('button, a'))?.focus();
+  // Foco inicial nunca num campo (não abrir teclado sozinho): botão/link ou o próprio modal.
+  (f.querySelector('button, a[href]') || f.querySelector('.modal'))?.focus();
   return fechar;
 }
 
