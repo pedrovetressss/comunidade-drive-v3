@@ -477,9 +477,7 @@ a.nivel-visual > .ic { color: var(--texto-3); }
 /* Etiqueta "Você está aqui" */
 .etiqueta-voce { display: inline-block; font-size: .8125rem; line-height: 1.25; font-weight: 800; letter-spacing: .01em; color: var(--acao-texto); background: var(--acao); padding: 5px 11px; border-radius: 99px; text-shadow: none; box-shadow: 0 2px 10px rgba(5, 0, 20, .45), 0 0 0 2px var(--fundo); white-space: nowrap; }
 /* Ilhas de uma jornada flutuando na própria página (cores do tema) */
-.ilhas-3d { position: relative; aspect-ratio: 1000 / 540; color: var(--texto); margin: 8px 0 0;
-  /* sem card: as ilhas ficam soltas na própria página, com só um brilho suave atrás, sem borda */
-  background: radial-gradient(58% 52% at 50% 50%, color-mix(in srgb, var(--drive-roxo) 20%, transparent), transparent 78%); }
+.ilhas-3d { position: relative; aspect-ratio: 1000 / 540; color: var(--texto); margin: 8px 0 0; }
 .ilhas { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
 .ilha { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
 .ilha a { color: inherit; text-decoration: none; }
@@ -1152,9 +1150,6 @@ body.pub { min-height: 100vh; background: var(--fundo); color: var(--texto); }
 /* Sincronia LP 17/12: marca só texto, abertura por nível, execução quadro branco */
 .marca-link b { font-size: 1.25rem; }
 .marca-mini b { font: 800 1.5rem/1.1 var(--drive-font-display); }
-.ini-jornada, .ini-nivel { display: grid; gap: 12px; margin-bottom: 32px; }
-.ini-jornada h1, .ini-nivel h1 { margin: 0; max-width: 18ch; }
-.ini-jornada .subtitulo { margin: 0; color: var(--texto-2); max-width: 62ch; }
 .progresso-passos { display: grid; gap: 8px; margin-bottom: 16px; padding: 16px; border: 1px solid var(--borda); border-radius: 16px; background: var(--superficie); }
 .progresso-passos small { display: block; color: var(--texto-3); }
 .progresso-passos .pp-barra { display: block; height: 8px; border-radius: 999px; background: var(--apagado); overflow: hidden; }

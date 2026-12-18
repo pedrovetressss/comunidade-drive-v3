@@ -1,7 +1,7 @@
 // Conta e estado do membro na v3: login, perfil, progresso, medalhas e limite do dia.
 // Tudo que muda nível, badge ou sequência passa por funções do servidor (schema-v3.sql); o navegador só lê.
-import { sb } from './supabase.js?v=202612171752';
-import { evento } from './uso.js?v=202612171752';
+import { sb } from './supabase.js?v=202612180502';
+import { evento } from './uso.js?v=202612180502';
 
 export const E = {
   usuario: null,
@@ -170,6 +170,13 @@ export async function salvarQuiz(respostas) {
   const r = await rpc('salvar_quiz_v3', { p: respostas });
   await recarregar();
   return r;
+}
+
+// Primeira geração já feita (qualquer dia): o sinal verde só aparece depois dela e do cadastro (Pedro, 18/12)
+export async function jaGerou() {
+  const { data, error } = await sb.from('ia_uso_v3').select('geracoes').gt('geracoes', 0).limit(1);
+  if (error) { console.warn('Não deu para conferir a primeira geração:', error); return false; }
+  return data.length > 0;
 }
 
 // Sinais (final-sinais.sql): o servidor decide a cor e a oferta; o resgate do Pro por 24 h confere tudo no servidor

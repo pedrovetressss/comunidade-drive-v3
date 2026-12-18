@@ -1,10 +1,10 @@
 // As 5 perguntas do primeiro acesso (ARQUITETURA 3.4). Uma por tela, com voltar, "Pular por agora"
 // e a linha "Isso muda". O resultado sai dos dados (níveis, jornadas, projetos, guias, negócios, insights).
-import { MARCA, marcaHTML } from '../marca.js?v=202612171752';
-import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612171752';
-import * as C from '../conta.js?v=202612171752';
-import * as D from '../dados.js?v=202612171752';
-import { cssDaTela } from '../ui.js?v=202612171752';
+import { MARCA, marcaHTML } from '../marca.js?v=202612180502';
+import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612180502';
+import * as C from '../conta.js?v=202612180502';
+import * as D from '../dados.js?v=202612180502';
+import { cssDaTela } from '../ui.js?v=202612180502';
 await cssDaTela(import.meta.url);
 
 // Monta o plano a partir das respostas (a mesma conta do servidor para o nível)
@@ -137,7 +137,7 @@ export async function tela(hash, { aoTerminar }) {
           ${pl.indicacao ? `<a class="card item" href="${pl.indicacao.href}" data-sair><div class="item-corpo"><span class="rotulo">${esc(R.indicacao)}</span><h3>${esc(pl.indicacao.texto)}</h3>${pl.indicacao.titulo !== pl.indicacao.texto ? `<p>${esc(pl.indicacao.titulo)}</p>` : ''}<div class="item-pe"><span>Abrir</span>${ic('arrow-right', 'p')}</div></div></a>` : ''}
         </div>
         ${pl.ritmo ? `<p class="isso-muda">${ic('clock', 'p')}<span><b>${esc(R.ritmo)}:</b> ${esc(pl.ritmo.texto)}</span></p>` : ''}
-        <div class="acoes"><a class="btn fantasma" href="#/inicio" data-sair>Ir para o Início</a><button class="btn fantasma" id="refazer">${ic('repeat')}${esc(R.refazer)}</button></div>
+        <div class="acoes"><a class="btn fantasma" href="#/jornada" data-sair>Ver minha jornada</a><button class="btn fantasma" id="refazer">${ic('repeat')}${esc(R.refazer)}</button></div>
       </div>`;
     $$('[data-sair]', raizEl).forEach((a) => a.addEventListener('click', (e) => {
       e.preventDefault();
