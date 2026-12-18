@@ -1392,32 +1392,32 @@
       },
       {
        "id": "video-e-motion-1-3",
-       "titulo": "Exporte pronto para o X e o Reels",
+       "titulo": "Exporte pronto para o TikTok e o Reels",
        "resultado": "arquivo no formato certo para postar",
        "problema": "vídeo que a rede comprime e estraga",
        "fonte": "#136 passo 6 e regras de exportação; versão vertical: pedido montado com as regras do #136 (a fonte não fala de Reels)",
        "conteudo": {
         "passos": [
          {
-          "texto": "Converta para o formato que o X aceita sem estragar: H.264 High, `yuv420p`, até 60 fps, som AAC e `faststart` (o vídeo começa a tocar antes de baixar inteiro). Na pasta do loop:",
-          "comando": "ffmpeg -i film.mp4 -c:v libx264 -profile:v high -pix_fmt yuv420p -r 60 -crf 18 -c:a aac -b:a 192k -movflags +faststart film_x.mp4",
-          "como_saber": "Apareceu o film_x.mp4 na pasta."
+          "texto": "Converta para o formato que o TikTok e o Reels aceitam sem estragar: H.264 High, `yuv420p`, até 60 fps, som AAC e `faststart` (o vídeo começa a tocar antes de baixar inteiro). Na pasta do loop:",
+          "comando": "ffmpeg -i film.mp4 -c:v libx264 -profile:v high -pix_fmt yuv420p -r 60 -crf 18 -c:a aac -b:a 192k -movflags +faststart film_pronto.mp4",
+          "como_saber": "Apareceu o film_pronto.mp4 na pasta."
          },
          {
           "texto": "Se o vídeo tem som, meça o volume **no arquivo final**, depois da conversão para AAC, porque a conversão muda o volume. O alvo é -14 LUFS com pico de no máximo -2 dBTP. Se passar, peça ao agente para ajustar e meça de novo.",
-          "comando": "ffmpeg -i film_x.mp4 -af ebur128=peak=true -f null -",
-          "prompt": "Ajuste o som do film_x.mp4 para -14 LUFS, com pico de no máximo -2 dBTP medido no arquivo final, depois do AAC.",
+          "comando": "ffmpeg -i film_pronto.mp4 -af ebur128=peak=true -f null -",
+          "prompt": "Ajuste o som do film_pronto.mp4 para -14 LUFS, com pico de no máximo -2 dBTP medido no arquivo final, depois do AAC.",
           "rotulo": "Prompt para colar no Claude Code (ou no agy)",
           "como_saber": "No resumo do fim da saída, I fica perto de -14 LUFS e o Peak não passa de -2."
          },
          {
-          "texto": "Para o **Reels**, o vídeo precisa ficar em pé (1080x1920). Peça a versão vertical ao agente. Depois, no `render.py`, troque `film.html` por `film_vertical.html`, `1920, 1080` por `1080, 1920` e `film.mp4` por `film_vertical.mp4`, rode `python render.py` e passe pelo mesmo comando de conversão, com a saída `film_reels.mp4`.",
+          "texto": "Para o **TikTok** e o **Reels**, o vídeo precisa ficar em pé (1080x1920). Peça a versão vertical ao agente. Depois, no `render.py`, troque `film.html` por `film_vertical.html`, `1920, 1080` por `1080, 1920` e `film.mp4` por `film_vertical.mp4`, rode `python render.py` e passe pelo mesmo comando de conversão, com a saída `film_vertical_pronto.mp4`.",
           "prompt": "Faça o film_vertical.html: o mesmo filme em 1080x1920, com o mesmo contrato renderAt(t). Reenquadre cada plano para a vertical; o mascote continua com pelo menos 170 px de largura. Não mude o resto.",
           "rotulo": "Prompt para colar no Claude Code (ou no agy)",
-          "como_saber": "O film_reels.mp4 abre no celular em tela cheia, em pé."
+          "como_saber": "O film_vertical_pronto.mp4 abre no celular em tela cheia, em pé, pronto para o TikTok e o Reels."
          }
         ],
-        "como_saber": "Você tem o film_x.mp4 para o X e o film_reels.mp4 para o Reels, os dois abrindo no celular sem perder qualidade."
+        "como_saber": "Você tem o film_pronto.mp4 e a versão em pé film_vertical_pronto.mp4, prontos para o TikTok e o Reels, abrindo no celular sem perder qualidade."
        },
        "numero": 3,
        "ilha": "video-e-motion-1"

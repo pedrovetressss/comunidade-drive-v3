@@ -2,13 +2,13 @@
 // topo (com o ritmo da semana do quiz), o card da temporada logo abaixo e os
 // geradores como atalhos menores. Quem não começou vê os cards de criação.
 // Nada some de rota: muda a hierarquia, não o destino.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612181012';
-import * as C from '../conta.js?v=202612181012';
-import * as D from '../dados.js?v=202612181012';
-import * as F from './forbia.js?v=202612181012';
-import { doDia } from './aprenda.js?v=202612181012';
-import { cardTemporadaInicio } from './temporada.js?v=202612181012';
-import { cssDaTela } from '../ui.js?v=202612181012';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612181703';
+import * as C from '../conta.js?v=202612181703';
+import * as D from '../dados.js?v=202612181703';
+import * as F from './forbia.js?v=202612181703';
+import { doDia } from './aprenda.js?v=202612181703';
+import { cardTemporadaInicio } from './temporada.js?v=202612181703';
+import { cssDaTela } from '../ui.js?v=202612181703';
 await cssDaTela(import.meta.url);
 
 // Ritmo do quiz (1, 4 ou 8 etapas por semana): a meta é teto de empurrão,
@@ -35,7 +35,7 @@ function missaoDoDia(d, nome) {
   if (ritmo?.meta === 1 && ritmo.cumprida) {
     return `<div class="card seguir-nivel missao-dia semana-cumprida">${img(v640(d.jornada.capa), null, '')}
       <span><small class="rotulo">Seu ritmo: 1 etapa por semana</small>
-        <b>Semana cumprida ✓</b><small>A próxima etapa entra na segunda. Quer adiantar? <a href="${d.href}">Abrir a próxima etapa</a></small>
+        <b class="hj-titulo">Semana cumprida ✓</b><small class="hj-jornada">A próxima etapa entra na segunda. Quer adiantar? <a href="${d.href}">Abrir a próxima etapa</a></small>
         <span class="hj-pilulas"><small class="hj-seq">${ic('flame', 'p')}<span>${seq}</span></small></span></span></div>`;
   }
   const linhaRitmo = !ritmo ? ''
@@ -46,7 +46,7 @@ function missaoDoDia(d, nome) {
     ? `<small class="hj-selo">${ic('cpu', 'p')} ${esc(d.missao.precisa_de)}${d.missao.alternativa_celular ? ` <span>${esc(d.missao.alternativa_celular.texto)}</span>` : ''}</small>` : '';
   return `<a class="card seguir-nivel missao-dia" href="${d.href}">${img(v640(d.jornada.capa), null, '')}
     <span><small class="rotulo">${d.ondeParou ? 'Continue de onde parou' : nome ? `${esc(nome)}, sua etapa de hoje` : 'Sua etapa de hoje'}</small>
-      <b>${esc(d.titulo)}</b><small>${esc(d.jornada.titulo)} · ${esc(d.ilha.titulo)}</small>
+      <b class="hj-titulo">${esc(d.titulo)}</b><small class="hj-jornada">${esc(d.jornada.titulo)} · ${esc(d.ilha.titulo)}</small>
       ${linhaRitmo}${selo}
       <span class="hj-pilulas"><small class="hj-seq">${ic('flame', 'p')}<span>${seq}</span></small>${feitas ? `<small class="hj-feitas" aria-label="Você já fez ${feitas} ${feitas === 1 ? 'etapa' : 'etapas'}">${ic('target', 'p')}<span><b>${feitas}</b>&nbsp;${feitas === 1 ? 'etapa&nbsp;feita' : 'etapas&nbsp;feitas'}</span></small>` : ''}</span></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
 }
