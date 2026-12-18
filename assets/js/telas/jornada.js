@@ -1,13 +1,13 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612180552';
-import * as C from '../conta.js?v=202612180552';
-import * as D from '../dados.js?v=202612180552';
-import * as F from './forbia.js?v=202612180552';
-import { cssDaTela } from '../ui.js?v=202612180552';
+import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612180602';
+import * as C from '../conta.js?v=202612180602';
+import * as D from '../dados.js?v=202612180602';
+import * as F from './forbia.js?v=202612180602';
+import { cssDaTela } from '../ui.js?v=202612180602';
 await cssDaTela(import.meta.url);
-import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612180552';
-import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612180552';
+import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612180602';
+import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612180602';
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
 const proximaDe = (j) => D.missoesDe(j).find((m) => !C.feito('missao', m.id)) || null;
@@ -119,13 +119,13 @@ export async function lista() {
   const idxAtual = Math.max(0, itens.findIndex((i) => i.e === 'atual'));
   // Card horizontal da jornada atual da pessoa (imagem que já era da jornada),
   // no lugar do banner do Em alta, que não tem a ver com esta tela (Pedro, 17/12).
-  const feitasAtual = jornadaAtual ? feitasDe(jornadaAtual) : 0;
-  const totalAtual = jornadaAtual ? totalDe(jornadaAtual) : 0;
-  const cardAtual = jornadaAtual ? `<a class="card jornada-atual" href="${etapaAtual ? hrefMissao(jornadaAtual, etapaAtual) : `#/jornada/${jornadaAtual.id}`}">
+  // Card horizontal igual ao topo de Negócios com IA (largo explicacao): imagem à
+  // esquerda na altura toda, título e subtítulo à direita, sem botão nem "Começar"
+  // (Pedro, 18/12); o card inteiro leva à etapa atual. Sem rótulo de status:
+  // com ele o card ficava bem mais alto que o de Negócios (medido nos prints).
+  const cardAtual = jornadaAtual ? `<a class="card largo explicacao jornada-atual" href="${etapaAtual ? hrefMissao(jornadaAtual, etapaAtual) : `#/jornada/${jornadaAtual.id}`}">
     <div class="midia">${img(jornadaAtual.capa, v640(jornadaAtual.capa), jornadaAtual.titulo, { eager: true })}</div>
-    <div class="jornada-atual-txt">
-      <div class="jornada-atual-topo"><span class="rotulo">${feitasAtual ? 'Continue de onde parou' : 'Sua jornada'} · ${feitasAtual} de ${totalAtual}</span>
-      <span class="jornada-atual-acao">${etapaAtual ? (feitasAtual ? 'Continuar' : 'Começar') : 'Ver'}${ic('arrow-right', 'p')}</span></div>
+    <div class="largo-corpo jornada-atual-txt">
       <h2>${esc(jornadaAtual.titulo)}</h2>
       <p class="subtitulo">${esc(jornadaAtual.subtitulo)}</p></div></a>` : '';
   return {
@@ -156,7 +156,7 @@ function bauPendente(j) {
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612180552').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612180602').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a

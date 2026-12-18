@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612180552';
-import { sb } from '../supabase.js?v=202612180552';
-import { md } from '../markdown.js?v=202612180552';
-import * as C from '../conta.js?v=202612180552';
-import { esfera } from '../esfera.js?v=202612180552';
-import { voltarSimples } from './forbia.js?v=202612180552';
-import { ICONES } from '../icones.js?v=202612180552';
-import { cssDaTela } from '../ui.js?v=202612180552';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612180602';
+import { sb } from '../supabase.js?v=202612180602';
+import { md } from '../markdown.js?v=202612180602';
+import * as C from '../conta.js?v=202612180602';
+import { esfera } from '../esfera.js?v=202612180602';
+import { voltarSimples } from './forbia.js?v=202612180602';
+import { ICONES } from '../icones.js?v=202612180602';
+import { cssDaTela } from '../ui.js?v=202612180602';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612180552'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612180602'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -46,18 +46,12 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612180552').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
+  setTimeout(() => import('../sinal.js?v=202612180602').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
 }
 
 // =====================================================================================
 // Chat
 // =====================================================================================
-// Sugestões: o rótulo curto aparece no chip; o texto inteiro é o que vai para a IA
-const SUGESTOES = [
-  ['Por onde começo com IA?', 'Por onde eu começo, se nunca usei IA?'],
-  ['3 serviços com IA para vender', 'Me dá 3 ideias de serviço com IA para vender ainda este mês'],
-  ['Trazer cliente antigo de volta', 'Escreve uma mensagem de WhatsApp para trazer cliente antigo de volta'],
-];
 // Os 4 geradores como opções do botão "+" ao lado do enviar (Pedro, 18/12: não embaixo)
 const CRIAR = [['#/ia/pagina', 'app-window', 'Página'], ['#/ia/carrossel', 'layers', 'Carrossel'], ['#/ia/motion', 'play', 'Vídeo'], ['#/ia/posts', 'flame', 'Posts']];
 
@@ -90,7 +84,6 @@ export function chat() {
     html: `<section class="ia-chat${msgs.length ? '' : ' vazio'}" data-ia>
         <div class="ia-topo"><h1 class="sr">DRIVE AI</h1><canvas class="ia-esfera" aria-hidden="true"></canvas><p class="ia-sub">Converse com a IA e peça a página de vendas, o carrossel, o vídeo animado ou os posts do seu negócio.</p></div>
         <div class="ia-msgs" aria-live="polite">${msgs.map(bolha).join('')}</div>
-        <div class="ia-sugestoes" aria-label="Sugestões para começar">${SUGESTOES.map(([r, t]) => `<button type="button" data-sugestao="${esc(t)}">${esc(r)}</button>`).join('')}</div>
         <div class="ia-entrada">${formHTML(uso)}</div>
       </section>`,
     montar: (el, sinal) => montarChat(el, uso, sinal),
@@ -233,7 +226,6 @@ function montarChat(el, usoInicial, sinal) {
   sinal?.addEventListener('abort', () => document.removeEventListener('click', cliqueFora), { once: true });
   raiz.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharMais(); });
   raiz.addEventListener('click', (e) => {
-    const s = e.target.closest('[data-sugestao]'); if (s) enviar(s.dataset.sugestao);
     // Parte 3D: os 4 modelos caíram. "Tentar de novo" reenvia a mesma mensagem (a vaga do limite já voltou no servidor)
     const t = e.target.closest('[data-tentar]');
     if (t && !ocupado) { const bolha = t.closest('.erro-ia'); if (bolha.previousElementSibling?.classList.contains('eu')) bolha.previousElementSibling.remove(); bolha.remove(); enviar(t.dataset.tentar); }
