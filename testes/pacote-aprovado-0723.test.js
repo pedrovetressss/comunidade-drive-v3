@@ -79,9 +79,10 @@ describe('card da temporada e um próximo passo no Início', () => {
     expect(temporada).toContain('href="#/em-alta"');
     expect(inicio).toContain('cardTemporadaInicio');
   });
-  test('missão do dia no topo para quem começou, geradores como atalhos', () => {
-    expect(inicio).toContain('comecou ? `${caminho}${atalhos}');
-    expect(inicio).toContain('ini-atalhos');
+  test('4 cards grandes das ferramentas no topo para todo mundo (Pedro, 18/12)', () => {
+    expect(inicio).toContain('${grade}${comecou ? `${caminho}');
+    expect(inicio).not.toContain('ini-atalhos');
+    expect(inicio).not.toContain('hj-titulo">${esc(d.titulo)}</b><small class="hj-jornada">');
     expect(inicio).toContain('faixaVisitante');
     expect(inicio).toContain('restantes_criacoes');
   });

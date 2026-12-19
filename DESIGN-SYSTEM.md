@@ -189,3 +189,20 @@ mini-interface nos geradores, planos em 2 colunas, final com
 2 CTAs, capa nova do vídeo, fundo claro editorial, gerador levando
 ao cadastro (gerar inline continua) e tirar a arte do hero.
 Sem linha lateral, sem pontinhos, sem WhatsApp flutuante.
+
+## App inteiro nos modos Claro e Escuro (2026-12-18)
+
+Pedro aprovou o piloto de Início, Jornada e Negócios e mandou aplicar no
+app inteiro. Implementação: camada final de `assets/css/v3.css`, escopada
+em `html[data-tema="claro"|"escuro"] body:not(.lp)`, mais ajustes pontuais
+nos CSS de cada tela. LP e tema Marca não mudam.
+
+- Claro: fundo `#f2f2f5`, card branco, ação roxa e ativo do menu em roxo
+  bem claro com texto/ícone roxos.
+- Escuro: fundo `#0f0f13`, card `#1a1a21`, ação e ativo do menu em lima
+  com texto noite.
+- Componentes grandes, raio 20–28 nos cards, sombra macia, botões em
+  pílula, filtros/abas segmentados e menu inferior flutuante no mobile.
+- Os 4 cards grandes das ferramentas no Início ficam como antes do piloto;
+  só o design ao redor muda. Subtítulo da jornada no card da etapa saiu.
+- Função, copy, rotas, progresso e gamificação não mudam nesta camada.

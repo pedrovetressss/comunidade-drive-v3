@@ -22,3 +22,8 @@
 }
 
 .cert-codigo { margin: 14px 0 0; text-align: center; font-size: .8125rem; color: var(--texto-2); }
+
+/* Design Drive AI 2: progresso no mesmo sistema; certificado em si intacto. */
+:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .nivel-visual, :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .linha-cert, :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .cert-admin {
+  border-color: transparent; border-radius: 24px; box-shadow: var(--sombra);
+}

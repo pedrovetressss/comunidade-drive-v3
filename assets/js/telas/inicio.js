@@ -1,14 +1,13 @@
-// Início: um próximo passo principal. Quem já começou vê a etapa de hoje no
-// topo (com o ritmo da semana do quiz), o card da temporada logo abaixo e os
-// geradores como atalhos menores. Quem não começou vê os cards de criação.
-// Nada some de rota: muda a hierarquia, não o destino.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612181703';
-import * as C from '../conta.js?v=202612181703';
-import * as D from '../dados.js?v=202612181703';
-import * as F from './forbia.js?v=202612181703';
-import { doDia } from './aprenda.js?v=202612181703';
-import { cardTemporadaInicio } from './temporada.js?v=202612181703';
-import { cssDaTela } from '../ui.js?v=202612181703';
+// Início: os 4 cards grandes das ferramentas ficam no topo para todo mundo
+// (Pedro, 18/12). Abaixo vêm etapa de hoje, temporada e insight, sem atalhos
+// pequenos substituindo os cards. Nada some de rota.
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612182157';
+import * as C from '../conta.js?v=202612182157';
+import * as D from '../dados.js?v=202612182157';
+import * as F from './forbia.js?v=202612182157';
+import { doDia } from './aprenda.js?v=202612182157';
+import { cardTemporadaInicio } from './temporada.js?v=202612182157';
+import { cssDaTela } from '../ui.js?v=202612182157';
 await cssDaTela(import.meta.url);
 
 // Ritmo do quiz (1, 4 ou 8 etapas por semana): a meta é teto de empurrão,
@@ -46,7 +45,7 @@ function missaoDoDia(d, nome) {
     ? `<small class="hj-selo">${ic('cpu', 'p')} ${esc(d.missao.precisa_de)}${d.missao.alternativa_celular ? ` <span>${esc(d.missao.alternativa_celular.texto)}</span>` : ''}</small>` : '';
   return `<a class="card seguir-nivel missao-dia" href="${d.href}">${img(v640(d.jornada.capa), null, '')}
     <span><small class="rotulo">${d.ondeParou ? 'Continue de onde parou' : nome ? `${esc(nome)}, sua etapa de hoje` : 'Sua etapa de hoje'}</small>
-      <b class="hj-titulo">${esc(d.titulo)}</b><small class="hj-jornada">${esc(d.jornada.titulo)} · ${esc(d.ilha.titulo)}</small>
+      <b class="hj-titulo">${esc(d.titulo)}</b>
       ${linhaRitmo}${selo}
       <span class="hj-pilulas"><small class="hj-seq">${ic('flame', 'p')}<span>${seq}</span></small>${feitas ? `<small class="hj-feitas" aria-label="Você já fez ${feitas} ${feitas === 1 ? 'etapa' : 'etapas'}">${ic('target', 'p')}<span><b>${feitas}</b>&nbsp;${feitas === 1 ? 'etapa&nbsp;feita' : 'etapas&nbsp;feitas'}</span></small>` : ''}</span></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
 }
@@ -87,10 +86,6 @@ export async function inicio() {
         <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
         <span class="ini-b-pe"><span class="btn acao${i ? ' pequeno' : ''}">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span></a>`;
   const grade = `<div class="ini-b">${cartoes.map(card).join('')}</div>`;
-  // Quem já começou: geradores viram atalhos nomeados, menores que a etapa do dia.
-  const atalhos = `<nav class="ini-atalhos" aria-label="Criar com IA"><span class="rotulo">Criar com IA</span>
-    ${[['#/ia/pagina', 'app-window', 'Página'], ['#/ia/carrossel', 'layers', 'Carrossel'], ['#/ia/motion', 'play', 'Vídeo'], ['#/ia/posts', 'flame', 'Posts'], ['#/jornada/jarvis', 'robot', 'JARVIS']]
-      .map(([h, i, t]) => `<a class="ini-atalho" href="${h}">${ic(i, 'p')}${t}</a>`).join('')}</nav>`;
   const insight = ins ? `<a class="card hoje-insight${comecou ? ' discreto' : ''}" href="#/1-minuto">${ins.arte ? `<span class="hj-ic arte" aria-hidden="true">${img(ins.arte, ins.arte_640 || null, '')}</span>` : `<span class="hj-ic" aria-hidden="true">${ic('timer')}</span>`}<span><small class="rotulo">${ic('timer', 'p')} Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b>${ins.o_que_e && !comecou ? `<small class="hj-linha">${esc(ins.o_que_e)}</small>` : ''}</span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>` : '';
   const caminho = `<section class="secao hoje-seguir" aria-label="Seu caminho">
         ${dia ? missaoDoDia(dia, nome) : ''}
@@ -107,7 +102,7 @@ export async function inicio() {
         <p>Você segue o passo a passo e sai com o resultado pronto.</p>
       </header>
       </div>
-      ${comecou ? `${caminho}${atalhos}${linhaRestantes()}` : `${grade}${linhaRestantes()}${caminho}`}
+      ${grade}${comecou ? `${caminho}${linhaRestantes()}` : `${linhaRestantes()}${caminho}`}
       ${C.admin() ? '<p class="fraco" style="margin-top:32px">Só o administrador vê: "Casos reais" volta para o Início quando houver caso em <code>data/casos.json</code>.</p>' : ''}`,
   };
 }

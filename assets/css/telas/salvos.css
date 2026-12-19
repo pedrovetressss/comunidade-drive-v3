@@ -2,3 +2,6 @@
 .salvo-linha > .salvar { top: 50%; transform: translateY(-50%); right: 14px; }
 .salvo-linha > .salvar:hover { transform: translateY(-50%) scale(1.08); }
 .salvo-linha > a > .ic:last-child { display: none; }
+
+/* Design Drive AI 2: Salvos no mesmo sistema. */
+:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .salvo-linha { border-color: transparent; border-radius: 22px; box-shadow: var(--sombra); }

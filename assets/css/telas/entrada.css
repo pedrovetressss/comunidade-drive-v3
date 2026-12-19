@@ -18,3 +18,8 @@
 /* O card do login é sempre escuro: lá a logo branca vale em qualquer tema */
 [data-tema="claro"] .cartao-login .logo-claro { display: none !important; }
 [data-tema="claro"] .cartao-login .logo-escuro { display: inline-block !important; }
+
+/* Design Drive AI 2: entrada com card macio; arte e card escuro preservados. */
+:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .cartao-login { border-radius: 28px; padding: 36px; }
+:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .cartao-login .campo input { min-height: 54px; border-radius: 16px; }
+@media (max-width: 520px) { :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .cartao-login { padding: 26px 20px; } }
