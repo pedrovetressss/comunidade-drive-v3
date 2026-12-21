@@ -1,13 +1,13 @@
 // Início: os 4 cards grandes das ferramentas ficam no topo para todo mundo
 // (Pedro, 18/12). Abaixo vêm etapa de hoje, temporada e insight, sem atalhos
 // pequenos substituindo os cards. Nada some de rota.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612211238';
-import * as C from '../conta.js?v=202612211238';
-import * as D from '../dados.js?v=202612211238';
-import * as F from './forbia.js?v=202612211238';
-import { doDia } from './aprenda.js?v=202612211238';
-import { cardTemporadaInicio } from './temporada.js?v=202612211238';
-import { cssDaTela } from '../ui.js?v=202612211238';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612211240';
+import * as C from '../conta.js?v=202612211240';
+import * as D from '../dados.js?v=202612211240';
+import * as F from './forbia.js?v=202612211240';
+import { doDia } from './aprenda.js?v=202612211240';
+import { cardTemporadaInicio } from './temporada.js?v=202612211240';
+import { cssDaTela } from '../ui.js?v=202612211240';
 await cssDaTela(import.meta.url);
 
 // Ritmo do quiz (1, 4 ou 8 etapas por semana): a meta é teto de empurrão,
@@ -78,8 +78,8 @@ export async function inicio() {
     { id: 'carrossel', titulo: carrossel.titulo, texto: 'Carrossel pronto pra postar. Você só aprova.',
       capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', href: '#/ia/carrossel', cta: 'Montar meus carrosséis' },
     { id: 'video', titulo: 'Seu vídeo animado pronto', texto: 'Com seu logo, pronto pra postar. Sem editar.', capa: video.capa, href: '#/ia/motion', cta: 'Gerar minha animação' },
-    { id: 'jarvis', titulo: 'Seu assistente pessoal com IA', texto: 'Um assistente seu, montado sem programar.',
-      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis', cta: 'Criar meu assistente' },
+    { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
+      capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis', cta: 'Criar meu JARVIS' },
   ];
   const card = (k, i) => `<a class="ini-b-card k-${k.id}${i ? '' : ' destaque'}" href="${k.href}">
         ${k.capa ? `<span class="ini-b-capa">${img(k.capa, k.capa640 || null, '')}</span>` : ''}

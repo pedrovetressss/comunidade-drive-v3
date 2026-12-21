@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, enderecoSeguro, ic, img, src, $, $$, toast } from '../ui.js?v=202612211238';
-import { md } from '../markdown.js?v=202612211238';
-import * as C from '../conta.js?v=202612211238';
-import * as D from '../dados.js?v=202612211238';
-import { celebrar, render } from '../app.js?v=202612211238';
-import { cssDaTela } from '../ui.js?v=202612211238';
+import { esc, enderecoSeguro, ic, img, src, $, $$, toast } from '../ui.js?v=202612211240';
+import { md } from '../markdown.js?v=202612211240';
+import * as C from '../conta.js?v=202612211240';
+import * as D from '../dados.js?v=202612211240';
+import { celebrar, render } from '../app.js?v=202612211240';
+import { cssDaTela } from '../ui.js?v=202612211240';
 await cssDaTela(import.meta.url);
 
 let seq = 0;
@@ -195,7 +195,7 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612211238').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612211240').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
 }
 export function porta(estado) {
   if (estado === 'erro') return `<div class="card porta">${ic('triangle-alert', 'g')}<h3>Não deu para conferir o seu acesso agora</h3>
@@ -241,7 +241,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612211238').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612211240').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
     // Jornada (17/12): terminar a etapa volta ao mapa, próxima ilha pulsando.
