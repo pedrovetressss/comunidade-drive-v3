@@ -8,7 +8,7 @@
    "nome": "Aprendiz",
    "frase": "Você está começando a usar IA nas suas tarefas.",
    "escopo": "Você",
-   "capa": "assets/midia/capas/niveis/nivel-1.webp",
+   "capa": "../assets/midia/capas/niveis/nivel-1.webp",
    "missoes_acumuladas": 0
   },
   {
@@ -16,7 +16,7 @@
    "nome": "Praticante",
    "frase": "A IA já faz parte do seu trabalho toda semana.",
    "escopo": "Sua rotina",
-   "capa": "assets/midia/capas/niveis/nivel-2.webp",
+   "capa": "../assets/midia/capas/niveis/nivel-2.webp",
    "missoes_acumuladas": 4
   },
   {
@@ -24,7 +24,7 @@
    "nome": "Profissional",
    "frase": "Uma tarefa sua roda sozinha com IA.",
    "escopo": "Um processo ou um cliente",
-   "capa": "assets/midia/capas/niveis/nivel-3.webp",
+   "capa": "../assets/midia/capas/niveis/nivel-3.webp",
    "missoes_acumuladas": 7
   },
   {
@@ -32,7 +32,7 @@
    "nome": "Especialista",
    "frase": "Outras pessoas usam um sistema de IA que você fez.",
    "escopo": "Cliente, equipe",
-   "capa": "assets/midia/capas/niveis/nivel-4.webp",
+   "capa": "../assets/midia/capas/niveis/nivel-4.webp",
    "missoes_acumuladas": 12
   },
   {
@@ -40,7 +40,7 @@
    "nome": "Referência",
    "frase": "Outras pessoas aprendem com você ou pagam pelo que você faz com IA.",
    "escopo": "Um negócio ou uma comunidade",
-   "capa": "assets/midia/capas/niveis/nivel-5.webp",
+   "capa": "../assets/midia/capas/niveis/nivel-5.webp",
    "missoes_acumuladas": 20
   }
  ],

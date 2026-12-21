@@ -3,8 +3,8 @@
  "titulo": "Negócios com IA",
  "linha": "12 maneiras de ganhar dinheiro usando IA",
  "capa": {
-  "src": "assets/midia/capas/telas/negocios.webp",
-  "src_640": "assets/midia/capas/telas/negocios-640.webp"
+  "src": "../assets/midia/capas/telas/negocios.webp",
+  "src_640": "../assets/midia/capas/telas/negocios-640.webp"
  },
  "intro": "A vitrine é aberta: o serviço, para quem vender, a faixa que o mercado cobra e por que cresce. A execução — primeiro cliente, mensagem pronta e cuidados — abre no Pro ou com bônus.",
  "filtros": [
@@ -31,7 +31,7 @@
    "ordem": 1,
    "nome": "Site para negócio local",
    "linha": "Faça o site do negócio com IA e botão de WhatsApp. Preço sugerido: R$ 500 a R$ 3.000.",
-   "capa": "assets/midia/capas/negocios/site-negocio-local.webp",
+   "capa": "../assets/midia/capas/negocios/site-negocio-local.webp",
    "tipos": [
     "servico",
     "mensalidade"
@@ -46,7 +46,7 @@
    "ordem": 2,
    "nome": "Atendente de WhatsApp com IA",
    "linha": "Ligue uma IA que atende e marca horário no WhatsApp. Preço sugerido: R$ 89 a R$ 199 por mês.",
-   "capa": "assets/midia/capas/negocios/atendente-whatsapp.webp",
+   "capa": "../assets/midia/capas/negocios/atendente-whatsapp.webp",
    "tipos": [
     "mensalidade",
     "servico"
@@ -61,7 +61,7 @@
    "ordem": 3,
    "nome": "Sistema para clínica",
    "linha": "Instale agenda com Pix, lembrete no WhatsApp e TV que chama o paciente.",
-   "capa": "assets/midia/capas/negocios/sistema-clinica.webp",
+   "capa": "../assets/midia/capas/negocios/sistema-clinica.webp",
    "tipos": [
     "mensalidade",
     "servico"
@@ -76,7 +76,7 @@
    "ordem": 4,
    "nome": "Ganhe comissão com um grupo de ofertas",
    "linha": "Um robô garimpa ofertas, põe seu link e posta no grupo. Você ganha por venda.",
-   "capa": "assets/midia/capas/negocios/grupo-de-ofertas.webp",
+   "capa": "../assets/midia/capas/negocios/grupo-de-ofertas.webp",
    "tipos": [
     "produto"
    ],
@@ -90,7 +90,7 @@
    "ordem": 5,
    "nome": "Atendente de voz no telefone",
    "linha": "Nenhuma ligação perdida: a IA atende e marca a reunião na sua agenda.",
-   "capa": "assets/midia/capas/negocios/agente-de-voz.webp",
+   "capa": "../assets/midia/capas/negocios/agente-de-voz.webp",
    "tipos": [
     "mensalidade",
     "servico"
@@ -105,7 +105,7 @@
    "ordem": 6,
    "nome": "Criativos e carrosséis para marcas",
    "linha": "Entregue posts e carrosséis feitos com IA na cara da marca. Carrossel de R$ 80 a R$ 250.",
-   "capa": "assets/midia/capas/negocios/criativos-carrosseis.webp",
+   "capa": "../assets/midia/capas/negocios/criativos-carrosseis.webp",
    "tipos": [
     "servico",
     "mensalidade"
@@ -120,7 +120,7 @@
    "ordem": 7,
    "nome": "Vídeo curto e anúncio com IA",
    "linha": "Entregue vídeos curtos e anúncios feitos com IA, sem estúdio e sem gravar produto.",
-   "capa": "assets/midia/capas/negocios/video-curto-ugc.webp",
+   "capa": "../assets/midia/capas/negocios/video-curto-ugc.webp",
    "tipos": [
     "servico",
     "mensalidade"
@@ -135,7 +135,7 @@
    "ordem": 8,
    "nome": "Marque reuniões de venda para outras empresas",
    "linha": "Marque reuniões para empresas que vendem caro e cobre de R$ 300 a R$ 1.200 por reunião.",
-   "capa": "assets/midia/capas/negocios/prospeccao-servico.webp",
+   "capa": "../assets/midia/capas/negocios/prospeccao-servico.webp",
    "tipos": [
     "mensalidade",
     "servico"
@@ -150,7 +150,7 @@
    "ordem": 9,
    "nome": "Automatize a tarefa que mais toma tempo das empresas",
    "linha": "Ache a tarefa que mais toma tempo da empresa e faça a IA cuidar dela.",
-   "capa": "assets/midia/capas/negocios/automacao-empresas.webp",
+   "capa": "../assets/midia/capas/negocios/automacao-empresas.webp",
    "tipos": [
     "servico",
     "mensalidade"
@@ -165,7 +165,7 @@
    "ordem": 10,
    "nome": "Seu negócio achado no Google e nas respostas das IAs",
    "linha": "Arrume o perfil no Google e o site para o negócio aparecer no Maps e nas IAs.",
-   "capa": "assets/midia/capas/negocios/google-maps-e-ias.webp",
+   "capa": "../assets/midia/capas/negocios/google-maps-e-ias.webp",
    "tipos": [
     "mensalidade",
     "servico"
@@ -180,7 +180,7 @@
    "ordem": 11,
    "nome": "Crie sistemas e automações sob encomenda com o Claude Code",
    "linha": "Entregue sistemas e automações prontos, feitos com o Claude Code. Hora de R$ 100 a R$ 200.",
-   "capa": "assets/midia/capas/negocios/freelancer-claude-code.webp",
+   "capa": "../assets/midia/capas/negocios/freelancer-claude-code.webp",
    "tipos": [
     "servico"
    ],
@@ -194,7 +194,7 @@
    "ordem": 12,
    "nome": "Venda templates e prompts prontos feitos com IA",
    "linha": "Empacote algo que você já usa, como um template ou um prompt, e venda pronto.",
-   "capa": "assets/midia/capas/negocios/produto-digital.webp",
+   "capa": "../assets/midia/capas/negocios/produto-digital.webp",
    "tipos": [
     "produto"
    ],

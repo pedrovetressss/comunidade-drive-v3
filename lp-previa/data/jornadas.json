@@ -6,7 +6,7 @@
    "ordem": 1,
    "titulo": "Crie seu JARVIS",
    "subtitulo": "Crie seu assistente pessoal com IA, com memória das suas notas. Precisa instalar no seu computador e conectar uma chave ou plano.",
-   "capa": "assets/midia/capas/jornadas/jarvis-robo.svg",
+   "capa": "../assets/midia/capas/jornadas/jarvis-robo.svg",
    "bau_opcoes": [
     "jarvis: JARVIS com memória",
     "openbot: Bots que você controla",
@@ -128,7 +128,7 @@
        "ilha": "jarvis-1"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/jarvis-1.webp"
+     "capa": "../assets/midia/capas/ilhas/jarvis-1.webp"
     },
     {
      "id": "jarvis-2",
@@ -179,7 +179,7 @@
        "ilha": "jarvis-2"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/jarvis-2.webp"
+     "capa": "../assets/midia/capas/ilhas/jarvis-2.webp"
     },
     {
      "id": "jarvis-3",
@@ -279,7 +279,7 @@
        "ilha": "jarvis-3"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/jarvis-3.webp"
+     "capa": "../assets/midia/capas/ilhas/jarvis-3.webp"
     }
    ],
    "fonte_principal": "matheustillimt-tech/jarvis (criador); kepano/kepano-obsidian e obsidianmd/obsidian-skills (CEO do Obsidian, #261, #174); Antigravity CLI (doc oficial do Google)",
@@ -309,7 +309,7 @@
    "ordem": 2,
    "titulo": "Monte sua página de vendas",
    "subtitulo": "Crie a página do seu negócio no ar, com botão para o cliente chamar no WhatsApp.",
-   "capa": "assets/midia/capas/jornadas/vender-mais.webp",
+   "capa": "../assets/midia/capas/jornadas/vender-mais.webp",
    "fonte_principal": "matheusmongarde/chicote (SKILL.md, referências 01, 02, 04, 15 e 19, scripts); GitHub Pages (doc oficial)",
    "negocio": "google-maps-e-ias",
    "guias": [],
@@ -397,7 +397,7 @@
        "ilha": "pagina-de-vendas-1"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/pagina-de-vendas-1.webp"
+     "capa": "../assets/midia/capas/ilhas/pagina-de-vendas-1.webp"
     },
     {
      "id": "pagina-de-vendas-2",
@@ -484,7 +484,7 @@
        "ilha": "pagina-de-vendas-2"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/pagina-de-vendas-2.webp"
+     "capa": "../assets/midia/capas/ilhas/pagina-de-vendas-2.webp"
     },
     {
      "id": "pagina-de-vendas-3",
@@ -555,7 +555,7 @@
        "ilha": "pagina-de-vendas-3"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/pagina-de-vendas-3.webp"
+     "capa": "../assets/midia/capas/ilhas/pagina-de-vendas-3.webp"
     }
    ],
    "bau": [
@@ -584,7 +584,7 @@
    "ordem": 3,
    "titulo": "Carrosséis automáticos com IA",
    "subtitulo": "Monte um time de IA que pesquisa o que bombou, escreve na sua voz e prepara os carrosséis toda manhã: você só aprova.",
-   "capa": "assets/midia/capas/jornadas/conteudo-que-traz-cliente.webp",
+   "capa": "../assets/midia/capas/jornadas/conteudo-que-traz-cliente.webp",
    "fonte_principal": "@s4yonnara (#247): last30days-skill, social-media-research-skills, marketingskills, social-media-skills, Whisper, Activepieces, PostSider",
    "negocio": "criativos-carrosseis",
    "guias": [],
@@ -723,7 +723,7 @@
        "ilha": "carrosseis-1"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/carrosseis-1.webp"
+     "capa": "../assets/midia/capas/ilhas/carrosseis-1.webp"
     },
     {
      "id": "carrosseis-2",
@@ -844,7 +844,7 @@
        "ilha": "carrosseis-2"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/carrosseis-2.webp"
+     "capa": "../assets/midia/capas/ilhas/carrosseis-2.webp"
     }
    ],
    "bau": [
@@ -873,7 +873,7 @@
    "ordem": 4,
    "titulo": "Monte sua equipe de IA que trabalha por você",
    "subtitulo": "Monte no OpenBot uma equipe de bots que fazem tarefas por você, com sua aprovação, e rodam sozinhos todo dia.",
-   "capa": "assets/midia/capas/jornadas/openbot.webp",
+   "capa": "../assets/midia/capas/jornadas/openbot.webp",
    "fonte_principal": "OpenBot da nightly-labs (github.com/nightly-labs/openbot, openbot.run; README, docs e textos do app em português lidos no repositório). Passo a passo: @luanzeraAI #147 (Bot Builder, especialista, fluxo com aprovação, rotina), @zshotdev #149 (modelos grátis e modelo por bot), @offthedavid #148 (bots por área e VPS), @soareso #90 (memória), #9 (instalação e servidor).",
    "insight": "passo a passo brasileiro: @luanzeraAI #147, @offthedavid #148, @zshotdev #149, @soareso #90",
    "bau_opcoes": [
@@ -985,7 +985,7 @@
        "ilha": "openbot-1"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/openbot-1.webp"
+     "capa": "../assets/midia/capas/ilhas/openbot-1.webp"
     },
     {
      "id": "openbot-2",
@@ -1124,7 +1124,7 @@
        "ilha": "openbot-2"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/openbot-2.webp"
+     "capa": "../assets/midia/capas/ilhas/openbot-2.webp"
     },
     {
      "id": "openbot-3",
@@ -1259,7 +1259,7 @@
        "ilha": "openbot-3"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/openbot-3.webp"
+     "capa": "../assets/midia/capas/ilhas/openbot-3.webp"
     }
    ],
    "bau": [
@@ -1288,7 +1288,7 @@
    "ordem": 5,
    "titulo": "Crie vídeos e animações com Claude",
    "subtitulo": "Crie com o Claude animações em vídeo, um mascote 3D da sua marca e a edição dos seus Reels, sem After Effects.",
-   "capa": "assets/midia/capas/guias/motion-com-ia-vocabulario-arte.webp",
+   "capa": "../assets/midia/capas/guias/motion-com-ia-vocabulario-arte.webp",
    "bau_opcoes": [
     "video-e-motion: Mascote 3D no Blender",
     "video-e-motion: Vídeo gravado editado pela IA",
@@ -1457,7 +1457,7 @@
        "ilha": "video-e-motion-1"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/video-e-motion-1.webp"
+     "capa": "../assets/midia/capas/ilhas/video-e-motion-1.webp"
     },
     {
      "id": "video-e-motion-2",
@@ -1594,7 +1594,7 @@
        }
       }
      ],
-     "capa": "assets/midia/capas/ilhas/video-e-motion-2.webp"
+     "capa": "../assets/midia/capas/ilhas/video-e-motion-2.webp"
     },
     {
      "id": "video-e-motion-3",
@@ -1707,7 +1707,7 @@
        "ilha": "video-e-motion-3"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/video-e-motion-3.webp"
+     "capa": "../assets/midia/capas/ilhas/video-e-motion-3.webp"
     }
    ],
    "fonte_principal": "@flxrnc, The Fable 5.2 Motion Playbook (#136); @ogabezim, vídeo 3D no Blender (#60) + EL4CTEO/blender-skills (#271); gabrielgreco1/skills, diretor-de-edicao e motion-designer (#8); @magdiel_rb (#123); dicionário de efeitos de @douglasjanuario (#280)",
@@ -1737,7 +1737,7 @@
    "ordem": 6,
    "titulo": "Venda sites para negócios locais",
    "subtitulo": "Ache no Google Maps os negócios da sua cidade sem site, mande uma prévia pronta com o nome de cada um pelo WhatsApp e receba no Pix.",
-   "capa": "assets/midia/capas/jornadas/primeiro-dinheiro.webp",
+   "capa": "../assets/midia/capas/jornadas/primeiro-dinheiro.webp",
    "fonte_principal": "@mongarde_ (#240): github.com/matheusmongarde/garimpo (README, skills 00, 01 e 03 da pasta skills/) e github.com/matheusmongarde/pagecraft. Ilha 3: @bloggersarvesh (#257), artigo do X sobre o perfil do Google.",
    "negocio": "site-negocio-local",
    "guias": [
@@ -1899,7 +1899,7 @@
        "ilha": "venda-sites-locais-1"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/venda-sites-locais-1.webp"
+     "capa": "../assets/midia/capas/ilhas/venda-sites-locais-1.webp"
     },
     {
      "id": "venda-sites-locais-2",
@@ -2009,7 +2009,7 @@
        "ilha": "venda-sites-locais-2"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/venda-sites-locais-2.webp"
+     "capa": "../assets/midia/capas/ilhas/venda-sites-locais-2.webp"
     },
     {
      "id": "venda-sites-locais-3",
@@ -2130,7 +2130,7 @@
        "ilha": "venda-sites-locais-3"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/venda-sites-locais-3.webp"
+     "capa": "../assets/midia/capas/ilhas/venda-sites-locais-3.webp"
     }
    ],
    "bau": [
@@ -2159,7 +2159,7 @@
    "ordem": 7,
    "titulo": "Coloque uma IA pra atender seus clientes e marcar reuniões",
    "subtitulo": "Ela responde no WhatsApp num número secundário, com risco de bloqueio declarado. Para rodar 24h, precisa de servidor.",
-   "capa": "assets/midia/capas/jornadas/atendimento-automatico.webp",
+   "capa": "../assets/midia/capas/jornadas/atendimento-automatico.webp",
    "fonte_principal": "Matheus Mongarde (@mongarde_), #114: ZapFlow OS, github.com/matheusmongarde/zapflow (README e código lidos em 08/12/2026)",
    "negocio": "atendente-whatsapp",
    "guias": [
@@ -2292,7 +2292,7 @@
        "ilha": "atendimento-whatsapp-1"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/atendimento-whatsapp-1.webp"
+     "capa": "../assets/midia/capas/ilhas/atendimento-whatsapp-1.webp"
     },
     {
      "id": "atendimento-whatsapp-2",
@@ -2431,7 +2431,7 @@
        }
       }
      ],
-     "capa": "assets/midia/capas/ilhas/atendimento-whatsapp-2.webp"
+     "capa": "../assets/midia/capas/ilhas/atendimento-whatsapp-2.webp"
     }
    ],
    "bau": [
@@ -2460,7 +2460,7 @@
    "ordem": 8,
    "titulo": "Crie e analise seus anúncios com IA",
    "subtitulo": "Conecte o Claude à sua conta da Meta para ler e ajustar campanhas, e crie anúncios estáticos e vídeos de pessoa falando com IA.",
-   "capa": "assets/midia/capas/jornadas/anuncios-com-ia.webp",
+   "capa": "../assets/midia/capas/jornadas/anuncios-com-ia.webp",
    "bau_opcoes": [
     "anuncios-com-ia: 5 anúncios estáticos",
     "anuncios-com-ia: Vídeo UGC com IA",
@@ -2557,7 +2557,7 @@
        "ilha": "anuncios-com-ia-1"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/anuncios-com-ia-1.webp"
+     "capa": "../assets/midia/capas/ilhas/anuncios-com-ia-1.webp"
     },
     {
      "id": "anuncios-com-ia-2",
@@ -2656,7 +2656,7 @@
        "ilha": "anuncios-com-ia-2"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/anuncios-com-ia-2.webp"
+     "capa": "../assets/midia/capas/ilhas/anuncios-com-ia-2.webp"
     },
     {
      "id": "anuncios-com-ia-3",
@@ -2769,7 +2769,7 @@
        "ilha": "anuncios-com-ia-3"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/anuncios-com-ia-3.webp"
+     "capa": "../assets/midia/capas/ilhas/anuncios-com-ia-3.webp"
     }
    ],
    "fonte_principal": "Ilha 1: MCP oficial da Meta (mcp.facebook.com/ads; developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server: get started, tools de reporting, ad creation, activity logs, rules). Ilhas 2 e 3: @codyschneider #15 e #16, skills static-ads e ugc-video de github.com/graphed-inc/marketing-skills (SKILL.md, generate.sh, make_ugc.py, fix_words.py, spoken.py, resize-grain.sh, prompts/seedance.txt).",
@@ -2799,7 +2799,7 @@
    "ordem": 9,
    "titulo": "Monte um grupo de ofertas que roda sozinho",
    "subtitulo": "Um robô no seu computador acha ofertas, troca o link pelo seu e posta com travas e limites para reduzir o risco de bloqueio.",
-   "capa": "assets/midia/capas/negocios/grupo-de-ofertas.webp",
+   "capa": "../assets/midia/capas/negocios/grupo-de-ofertas.webp",
    "bau_opcoes": [
     "grupo-de-ofertas: Grupo enchendo",
     "anuncios-com-ia: 5 anúncios estáticos",
@@ -2913,7 +2913,7 @@
        "ilha": "grupo-de-ofertas-1"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/grupo-de-ofertas-1.webp"
+     "capa": "../assets/midia/capas/ilhas/grupo-de-ofertas-1.webp"
     },
     {
      "id": "grupo-de-ofertas-2",
@@ -3039,7 +3039,7 @@
        "ilha": "grupo-de-ofertas-2"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/grupo-de-ofertas-2.webp"
+     "capa": "../assets/midia/capas/ilhas/grupo-de-ofertas-2.webp"
     }
    ],
    "fonte_principal": "Matheus Mongarde (@mongarde_, #111): github.com/matheusmongarde/pega-oferta (README e histórico de versões até a 1.4.0). Tráfego: @williammelor (#167), passos 1 a 6.",
@@ -3069,7 +3069,7 @@
    "ordem": 10,
    "titulo": "Crie seu app de celular",
    "subtitulo": "Crie um app de celular com IA, sem programar. Publicar nas lojas tem custo das lojas, declarado nas etapas.",
-   "capa": "assets/midia/capas/jornadas/seu-software.webp",
+   "capa": "../assets/midia/capas/jornadas/seu-software.webp",
    "fonte_principal": "Expo: tutorial \"Build an app with an AI agent\" (docs.expo.dev/tutorial/build-with-ai, cap. 1 a 6), Expo Build (build/setup, tutorial/eas/internal-distribution-builds), Expo Submit (submit/android, submit/android-manual, submit/ios, expo.fyi/creating-google-service-account) e Google Play Console Help (answer 14151465 e 9845334). Sem salvos do X.",
    "negocio": "freelancer-claude-code",
    "guias": [
@@ -3240,7 +3240,7 @@
        "ilha": "crie-seu-app-1"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/crie-seu-app-1.webp"
+     "capa": "../assets/midia/capas/ilhas/crie-seu-app-1.webp"
     },
     {
      "id": "crie-seu-app-2",
@@ -3412,7 +3412,7 @@
        }
       }
      ],
-     "capa": "assets/midia/capas/ilhas/crie-seu-app-2.webp"
+     "capa": "../assets/midia/capas/ilhas/crie-seu-app-2.webp"
     }
    ],
    "bau": [
@@ -3441,7 +3441,7 @@
    "ordem": 11,
    "titulo": "Crie seu jogo",
    "subtitulo": "Crie um jogo de navegador com IA, teste com um robô e mande o link para qualquer pessoa jogar no celular ou no computador.",
-   "capa": "assets/midia/capas/jornadas/crie-seu-jogo.webp",
+   "capa": "../assets/midia/capas/jornadas/crie-seu-jogo.webp",
    "fonte_principal": "Phaser AE CLI, a ferramenta oficial da Phaser Studio (criadores do Phaser) para criar jogo com agente de IA: phaser.io/cli, phaser.io/cli/guide, phaser.io/cli/claude-code, phaser.io/cli/antigravity-cli e o README do pacote npm @phaser-ae/cli (versão 0.8.1). Sem post salvo do X.",
    "bau_opcoes": [
     "crie-seu-app: App nas lojas",
@@ -3596,7 +3596,7 @@
        "ilha": "crie-seu-jogo-1"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/crie-seu-jogo-1.webp"
+     "capa": "../assets/midia/capas/ilhas/crie-seu-jogo-1.webp"
     }
    ],
    "bau": [
@@ -3625,7 +3625,7 @@
    "ordem": 12,
    "titulo": "Aprenda a usar o Claude, do zero ao avançado",
    "subtitulo": "Comece usando o Claude numa tarefa do seu trabalho e termine com ele criando, testando e revisando projetos para você.",
-   "capa": "assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
+   "capa": "../assets/midia/capas/guias/kit-inicial-claude-code-arte.webp",
    "guias": [],
    "bau_opcoes": [
     "claude-do-zero: Claude Code configurado",
@@ -3744,7 +3744,7 @@
        "ilha": "claude-do-zero-1"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/claude-do-zero-1.webp"
+     "capa": "../assets/midia/capas/ilhas/claude-do-zero-1.webp"
     },
     {
      "id": "claude-do-zero-2",
@@ -3845,7 +3845,7 @@
        "ilha": "claude-do-zero-2"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/claude-do-zero-2.webp"
+     "capa": "../assets/midia/capas/ilhas/claude-do-zero-2.webp"
     },
     {
      "id": "claude-do-zero-3",
@@ -4003,7 +4003,7 @@
        "ilha": "claude-do-zero-3"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/claude-do-zero-3.webp"
+     "capa": "../assets/midia/capas/ilhas/claude-do-zero-3.webp"
     },
     {
      "id": "claude-do-zero-4",
@@ -4128,7 +4128,7 @@
        "ilha": "claude-do-zero-4"
       }
      ],
-     "capa": "assets/midia/capas/ilhas/claude-do-zero-4.webp"
+     "capa": "../assets/midia/capas/ilhas/claude-do-zero-4.webp"
     }
    ],
    "fonte_principal": "Docs oficiais da Anthropic: platform.claude.com (Prompting best practices: Be clear and direct, Use examples effectively; Reduce hallucinations) e code.claude.com (setup, best-practices, memory, discover-plugins, hooks-guide, sub-agents, costs). Hooks: #259 (@martynov014, artigo 'Hooks: how to turn your CLAUDE.md rules into checks the agent can't skip').",
@@ -4158,7 +4158,7 @@
    "ordem": 13,
    "titulo": "Vire engenheiro de IA",
    "subtitulo": "Do fundamento à produção: a habilidade que separa quem usa IA de quem constrói com ela.",
-   "capa": "assets/midia/capas/jornadas/engenharia-de-ia.webp",
+   "capa": "../assets/midia/capas/jornadas/engenharia-de-ia.webp",
    "fonte_principal": "CampusX (módulos-projeto de cada etapa)",
    "negocio": "automacao-empresas",
    "bau_opcoes": [
@@ -4287,7 +4287,7 @@
        "abre_estudo": true
       }
      ],
-     "capa": "assets/midia/capas/engenharia/ilha-1.webp",
+     "capa": "../assets/midia/capas/engenharia/ilha-1.webp",
      "linha": "Para quem escolheu construir a fundo ter por onde começar no primeiro dia.",
      "sessoes": 67
     },
@@ -4359,7 +4359,7 @@
        ]
       }
      ],
-     "capa": "assets/midia/capas/engenharia/ilha-2.webp",
+     "capa": "../assets/midia/capas/engenharia/ilha-2.webp",
      "linha": "Você já usa IA toda semana; agora ela passa a responder com os seus documentos.",
      "sessoes": 27
     },
@@ -4437,7 +4437,7 @@
        "abre_estudo": true
       }
      ],
-     "capa": "assets/midia/capas/engenharia/ilha-3.webp",
+     "capa": "../assets/midia/capas/engenharia/ilha-3.webp",
      "linha": "Ensina a fazer algo que roda sozinho, que é o que o título Profissional pede.",
      "sessoes": 35
     },
@@ -4513,7 +4513,7 @@
        "abre_estudo": true
       }
      ],
-     "capa": "assets/midia/capas/engenharia/ilha-4.webp",
+     "capa": "../assets/midia/capas/engenharia/ilha-4.webp",
      "linha": "Quem já tem algo rodando precisa testar e proteger.",
      "sessoes": 32
     },
@@ -4603,7 +4603,7 @@
        "abre_estudo": true
       }
      ],
-     "capa": "assets/midia/capas/engenharia/ilha-5.webp",
+     "capa": "../assets/midia/capas/engenharia/ilha-5.webp",
      "linha": "Ensina a pôr o sistema na mão de outras pessoas, que é o que o título Especialista pede.",
      "sessoes": 57
     },
@@ -4707,7 +4707,7 @@
        ]
       }
      ],
-     "capa": "assets/midia/capas/engenharia/ilha-6.webp",
+     "capa": "../assets/midia/capas/engenharia/ilha-6.webp",
      "linha": "Seu sistema já roda para outras pessoas; agora vira projeto público.",
      "sessoes": 52
     },
@@ -4774,7 +4774,7 @@
        ]
       }
      ],
-     "capa": "assets/midia/capas/engenharia/ilha-7.webp",
+     "capa": "../assets/midia/capas/engenharia/ilha-7.webp",
      "linha": "Para quem quer um emprego de engenharia de IA. É opcional.",
      "sessoes": 16
     }

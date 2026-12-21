@@ -3,8 +3,8 @@
   "titulo": "Planos",
   "linha": "Comece grátis. No Pro, o fechamento das jornadas, o método do mês e muito mais criação com IA por dia.",
   "capa": {
-    "src": "assets/midia/capas/telas/planos.webp",
-    "src_640": "assets/midia/capas/telas/planos-640.webp",
+    "src": "../assets/midia/capas/telas/planos.webp",
+    "src_640": "../assets/midia/capas/telas/planos-640.webp",
     "legenda": "Jornadas, projetos e Negócios com IA: a vitrine é aberta, a execução abre no Pro."
   },
   "o_que_conta_no_limite": "Sem conta, 1 criação na página inicial. Com conta grátis: 3 criações por dia (mais bônus de sequência e da temporada), 8 mensagens no Agente e até 8 gerações de posts por dia. No Pro: 30 criações, 100 mensagens e até 30 posts por dia.",
@@ -186,8 +186,8 @@
     "nao_chegou": "Passou de 10 minutos? Confira se a conta usa o mesmo e-mail da compra ou fale com o suporte.",
     "botao": "Voltar para o meu plano",
     "capa": {
-      "src": "assets/midia/capas/telas/bem-vindo-pro.webp",
-      "src_640": "assets/midia/capas/telas/bem-vindo-pro-640.webp"
+      "src": "../assets/midia/capas/telas/bem-vindo-pro.webp",
+      "src_640": "../assets/midia/capas/telas/bem-vindo-pro-640.webp"
     }
   },
   "a_partir": "R$ 24,83",

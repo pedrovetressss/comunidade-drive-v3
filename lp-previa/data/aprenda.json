@@ -5,8 +5,8 @@
  "linha": "",
  "midia_topo": {
   "tipo": "imagem",
-  "src": "assets/midia/capas/telas/aprenda-1-min.webp",
-  "src_640": "assets/midia/capas/telas/aprenda-1-min-640.webp",
+  "src": "../assets/midia/capas/telas/aprenda-1-min.webp",
+  "src_640": "../assets/midia/capas/telas/aprenda-1-min-640.webp",
   "legenda": "Ampulheta de estrelas do Claude: o que levou meses cabe em 1 minuto."
  },
  "filtros": [
@@ -25,8 +25,8 @@
    "frase": "O cérebro por trás do ChatGPT, do Claude e do Gemini",
    "o_que_e": "Um programa que leu uma parte enorme da internet e aprendeu a escrever como gente.",
    "pensa_assim": "Um aluno que leu tudo até uma data. O que aconteceu depois, ele não sabe, a não ser que pesquise.",
-   "arte": "assets/midia/aprenda/base-llm.webp?v=4",
-   "arte_640": "assets/midia/aprenda/base-llm-640.webp?v=4"
+   "arte": "../assets/midia/aprenda/base-llm.webp?v=4",
+   "arte_640": "../assets/midia/aprenda/base-llm-640.webp?v=4"
   },
   {
    "id": "base-open-source",
@@ -37,8 +37,8 @@
    "frase": "Código aberto, de graça para usar",
    "o_que_e": "Um programa que o autor publica para qualquer pessoa usar e adaptar. Quase sempre fica no GitHub.",
    "pensa_assim": "Uma receita publicada: em vez de inventar o bolo do zero, você segue a que já deu certo.",
-   "arte": "assets/midia/aprenda/base-open-source.webp?v=4",
-   "arte_640": "assets/midia/aprenda/base-open-source-640.webp?v=4"
+   "arte": "../assets/midia/aprenda/base-open-source.webp?v=4",
+   "arte_640": "../assets/midia/aprenda/base-open-source-640.webp?v=4"
   },
   {
    "id": "base-cli",
@@ -49,8 +49,8 @@
    "frase": "A IA trabalhando no terminal",
    "o_que_e": "Um programa que roda na tela de comandos do computador. Claude Code, Codex e Gemini CLI são IAs assim.",
    "pensa_assim": "No chat, a IA só vê o que você cola. Na CLI, ela entra na sua pasta e mexe nos arquivos.",
-   "arte": "assets/midia/aprenda/base-cli.webp?v=4",
-   "arte_640": "assets/midia/aprenda/base-cli-640.webp?v=4"
+   "arte": "../assets/midia/aprenda/base-cli.webp?v=4",
+   "arte_640": "../assets/midia/aprenda/base-cli-640.webp?v=4"
   },
   {
    "id": "base-mcp",
@@ -61,8 +61,8 @@
    "frase": "A tomada que liga a IA nas suas ferramentas",
    "o_que_e": "Um padrão para conectar a IA no Drive, no Gmail, no Notion ou na sua planilha.",
    "pensa_assim": "Uma tomada universal: ligou o conector, a IA lê e mexe na ferramenta de verdade.",
-   "arte": "assets/midia/aprenda/base-mcp.webp?v=4",
-   "arte_640": "assets/midia/aprenda/base-mcp-640.webp?v=4"
+   "arte": "../assets/midia/aprenda/base-mcp.webp?v=4",
+   "arte_640": "../assets/midia/aprenda/base-mcp-640.webp?v=4"
   },
   {
    "id": "base-api",
@@ -73,8 +73,8 @@
    "frase": "A porta para um programa falar com outro",
    "o_que_e": "O jeito de o seu site, planilha ou WhatsApp usar a IA sozinho, sem você copiar e colar.",
    "pensa_assim": "O chat é você pedindo no balcão. A API é o pedido que chega sozinho pelo aplicativo.",
-   "arte": "assets/midia/aprenda/base-api.webp?v=4",
-   "arte_640": "assets/midia/aprenda/base-api-640.webp?v=4"
+   "arte": "../assets/midia/aprenda/base-api.webp?v=4",
+   "arte_640": "../assets/midia/aprenda/base-api-640.webp?v=4"
   },
   {
    "id": "base-agente",
@@ -85,8 +85,8 @@
    "frase": "A IA que faz, não só responde",
    "o_que_e": "Uma IA que usa ferramentas e segue vários passos sozinha até terminar a tarefa.",
    "pensa_assim": "O chatbot te explica como marcar a consulta. O agente abre a agenda e marca.",
-   "arte": "assets/midia/aprenda/base-agente.webp?v=4",
-   "arte_640": "assets/midia/aprenda/base-agente-640.webp?v=4"
+   "arte": "../assets/midia/aprenda/base-agente.webp?v=4",
+   "arte_640": "../assets/midia/aprenda/base-agente-640.webp?v=4"
   },
   {
    "id": "base-langgraph",
@@ -97,8 +97,8 @@
    "frase": "Kits para montar agentes",
    "o_que_e": "Bibliotecas de código que montam um agente em passos, com controle de cada um.",
    "pensa_assim": "Peças de Lego: em vez de um prompt gigante, você encaixa passo por passo e sabe onde quebrou.",
-   "arte": "assets/midia/aprenda/base-langgraph.webp?v=4",
-   "arte_640": "assets/midia/aprenda/base-langgraph-640.webp?v=4"
+   "arte": "../assets/midia/aprenda/base-langgraph.webp?v=4",
+   "arte_640": "../assets/midia/aprenda/base-langgraph-640.webp?v=4"
   },
   {
    "id": "base-tokens",
@@ -109,8 +109,8 @@
    "frase": "O pedaço de texto que a IA lê e cobra",
    "o_que_e": "A IA não lê palavra inteira: lê pedaços de palavra. É por eles que ela conta o limite e o preço.",
    "pensa_assim": "Como os minutos do celular: tudo o que entra e sai gasta. Texto maior gasta mais.",
-   "arte": "assets/midia/aprenda/base-tokens.webp?v=4",
-   "arte_640": "assets/midia/aprenda/base-tokens-640.webp?v=4"
+   "arte": "../assets/midia/aprenda/base-tokens.webp?v=4",
+   "arte_640": "../assets/midia/aprenda/base-tokens-640.webp?v=4"
   },
   {
    "id": "texto-na-imagem",
@@ -131,8 +131,8 @@
     "Palavra comprida e com acento, como \"Promoção\", é a que mais sai torta.",
     "No Canva, no Figma ou num HTML, o texto é texto de verdade: sai exato, e você troca o preço sem gerar outra imagem."
    ],
-   "arte": "assets/midia/aprenda/texto-na-imagem.webp?v=3",
-   "arte_640": "assets/midia/aprenda/texto-na-imagem-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/texto-na-imagem.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/texto-na-imagem-640.webp?v=3"
   },
   {
    "id": "prompt-ruim-bom",
@@ -154,8 +154,8 @@
     "Um post seu de exemplo pesa mais que qualquer adjetivo como \"tom descontraído\": ela imita o que vê.",
     "Dizer o que você não quer (\"sem descubra\") corta os vícios que mais denunciam texto de IA."
    ],
-   "arte": "assets/midia/aprenda/prompt-ruim-bom.webp?v=3",
-   "arte_640": "assets/midia/aprenda/prompt-ruim-bom-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/prompt-ruim-bom.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/prompt-ruim-bom-640.webp?v=3"
   },
   {
    "id": "entenda-antes-de-pedir",
@@ -177,8 +177,8 @@
     "Ela não avisa que chutou: o texto inventado sai com a mesma confiança do verdadeiro.",
     "Colando a transcrição, o conteúdo passa a estar na conversa. Pedir o minuto de cada ponto deixa você conferir em segundos."
    ],
-   "arte": "assets/midia/aprenda/entenda-antes-de-pedir.webp?v=3",
-   "arte_640": "assets/midia/aprenda/entenda-antes-de-pedir-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/entenda-antes-de-pedir.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/entenda-antes-de-pedir-640.webp?v=3"
   },
   {
    "id": "formula-planilha",
@@ -199,8 +199,8 @@
     "No Excel em português, a mesma fórmula é SOMASES e separa com ponto e vírgula. Por isso a que ela deu dá erro.",
     "Dizer o programa, o idioma, onde estão os dados e em qual célula vai o resultado tira todo o chute."
    ],
-   "arte": "assets/midia/aprenda/formula-planilha.webp?v=3",
-   "arte_640": "assets/midia/aprenda/formula-planilha-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/formula-planilha.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/formula-planilha-640.webp?v=3"
   },
   {
    "id": "cliente-chato",
@@ -221,8 +221,8 @@
     "Pergunta aberta, como \"o que acha?\", deixa ela escolher o caminho mais agradável.",
     "Um papel cético e um pedido fechado (\"5 motivos para dar errado\") obrigam a resposta crítica."
    ],
-   "arte": "assets/midia/aprenda/cliente-chato.webp?v=3",
-   "arte_640": "assets/midia/aprenda/cliente-chato-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/cliente-chato.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/cliente-chato-640.webp?v=3"
   },
   {
    "id": "clonar-pagina",
@@ -244,8 +244,8 @@
     "HTML num arquivo só é o formato que o navegador lê direto: abre com dois cliques, a IA edita sem quebrar outras partes e você publica arrastando a pasta no Netlify.",
     "Use a estrutura como base e troque texto, foto e marca pelos seus. Copiar o conteúdo dos outros não vale."
    ],
-   "arte": "assets/midia/aprenda/clonar-pagina.webp?v=3",
-   "arte_640": "assets/midia/aprenda/clonar-pagina-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/clonar-pagina.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/clonar-pagina-640.webp?v=3"
   },
   {
    "id": "contexto-demais",
@@ -267,8 +267,8 @@
     "Quando não acha, ela completa com o que costuma aparecer em contratos parecidos, e escreve com a mesma certeza.",
     "Pedindo o trecho entre aspas e a página, você troca \"confie em mim\" por \"veja aqui\". E ela ganha permissão para dizer que não achou."
    ],
-   "arte": "assets/midia/aprenda/contexto-demais.webp?v=3",
-   "arte_640": "assets/midia/aprenda/contexto-demais-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/contexto-demais.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/contexto-demais-640.webp?v=3"
   },
   {
    "id": "pedir-tudo-loop",
@@ -290,8 +290,8 @@
     "Quando 4 partes quebram juntas, ela não sabe qual causou o erro. Cada correção mexe em outra parte e quebra o que funcionava: é o loop que come os créditos.",
     "Uma parte com o \"pronto\" definido deixa o erro num lugar só. A próxima começa em cima de algo que já funciona."
    ],
-   "arte": "assets/midia/aprenda/pedir-tudo-loop.webp?v=3",
-   "arte_640": "assets/midia/aprenda/pedir-tudo-loop-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/pedir-tudo-loop.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/pedir-tudo-loop-640.webp?v=3"
   },
   {
    "id": "peca-a-prova",
@@ -312,8 +312,8 @@
     "Agentes como o Claude Code conseguem rodar o teste de verdade, mas só fazem isso quando você pede.",
     "A prova (print, link, e-mail recebido) separa o que funcionou do que só parece pronto."
    ],
-   "arte": "assets/midia/aprenda/peca-a-prova.webp?v=3",
-   "arte_640": "assets/midia/aprenda/peca-a-prova-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/peca-a-prova.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/peca-a-prova-640.webp?v=3"
   },
   {
    "id": "resuma-e-recomece",
@@ -334,8 +334,8 @@
     "Passou do limite, o começo é cortado ou perde força: a regra que você deu no primeiro dia some.",
     "O resumo guarda só o que importa e abre uma conversa limpa, com as regras de volta no topo."
    ],
-   "arte": "assets/midia/aprenda/resuma-e-recomece.webp?v=3",
-   "arte_640": "assets/midia/aprenda/resuma-e-recomece-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/resuma-e-recomece.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/resuma-e-recomece-640.webp?v=3"
   },
   {
    "id": "corrija-com-o-erro",
@@ -356,8 +356,8 @@
     "A mensagem de erro aponta o arquivo e a linha. O print mostra o que você vê. Os dois juntos acabam com o chute.",
     "Se a segunda tentativa falhar, peça 3 causas possíveis antes de outra correção, em vez de insistir."
    ],
-   "arte": "assets/midia/aprenda/corrija-com-o-erro.webp?v=3",
-   "arte_640": "assets/midia/aprenda/corrija-com-o-erro-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/corrija-com-o-erro.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/corrija-com-o-erro-640.webp?v=3"
   },
   {
    "id": "salve-antes-de-mudar",
@@ -378,8 +378,8 @@
     "O commit do Git é um ponto de salvamento do projeto inteiro, como no videogame.",
     "Com um commit antes de cada mudança grande, voltar é um comando, e você pode deixar o agente arriscar."
    ],
-   "arte": "assets/midia/aprenda/salve-antes-de-mudar.webp?v=3",
-   "arte_640": "assets/midia/aprenda/salve-antes-de-mudar-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/salve-antes-de-mudar.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/salve-antes-de-mudar-640.webp?v=3"
   },
   {
    "id": "regras-num-arquivo",
@@ -400,8 +400,8 @@
     "O Projeto do Claude e o CLAUDE.md são lidos sozinhos no começo de toda conversa, antes do seu pedido. No ChatGPT, um Projeto faz o mesmo.",
     "Regra num arquivo não depende da sua memória: mudou o preço, você muda num lugar e vale para tudo."
    ],
-   "arte": "assets/midia/aprenda/regras-num-arquivo.webp?v=3",
-   "arte_640": "assets/midia/aprenda/regras-num-arquivo-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/regras-num-arquivo.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/regras-num-arquivo-640.webp?v=3"
   },
   {
    "id": "plano-antes-do-codigo",
@@ -422,8 +422,8 @@
     "No plano, essas decisões aparecem em linguagem simples, antes de virar código.",
     "No Claude Code, o modo de plano (Shift+Tab) faz isso: ele pesquisa e propõe, mas não mexe em nada até você aprovar."
    ],
-   "arte": "assets/midia/aprenda/plano-antes-do-codigo.webp?v=3",
-   "arte_640": "assets/midia/aprenda/plano-antes-do-codigo-640.webp?v=3"
+   "arte": "../assets/midia/aprenda/plano-antes-do-codigo.webp?v=3",
+   "arte_640": "../assets/midia/aprenda/plano-antes-do-codigo-640.webp?v=3"
   }
  ]
 }
