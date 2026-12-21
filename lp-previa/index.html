@@ -29,10 +29,6 @@ body{background:#160a2e}
 .lp-secao{padding-block:clamp(48px,9vw,96px)}
 h1,h2{letter-spacing:-.02em;line-height:1.04}
 .lp-linha{max-width:42ch}
-.selo-mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--lima);font-size:.7rem;margin-bottom:16px;position:relative;z-index:2}
-.lp-heroi-texto{position:relative}
-.fantasma{position:absolute;right:0;top:-18px;font:800 clamp(56px,14vw,110px)/1 'Bricolage Grotesque',sans-serif;color:transparent;-webkit-text-stroke:1px rgba(198,245,66,.32);pointer-events:none;z-index:0}
-.lp-heroi-texto h1,.lp-heroi-texto .lp-sub,.lp-heroi-texto .acoes{position:relative;z-index:1}
 .faixa-cinetica{overflow:hidden;white-space:nowrap;border-block:1px solid rgba(198,245,66,.35);padding:12px 0;font-family:ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--lima);font-size:.72rem;background:#160a2e}
 .faixa-cinetica span{display:inline-block;will-change:transform}
 .lp-minimapa{position:relative}
@@ -46,10 +42,7 @@ h1,h2{letter-spacing:-.02em;line-height:1.04}
 </style><style>/* correcao bugs previa */
 html,body{overflow-x:hidden!important;max-width:100%}
 img,video{max-width:100%!important;height:auto}
-.fantasma{top:34px!important;opacity:.5;z-index:0!important}
-.selo-mono{position:relative;z-index:3}
 .fraco,small,.lp-sub{color:#e6dcff!important}
-.lp-heroi-arte img{object-fit:cover;width:100%;height:100%}
 [class*=estat],[class*=numero],[class*=stats]{color:#f4f1ff!important;background:#241547!important}
 #lp-planos *{max-width:100%;overflow-wrap:anywhere}
 footer *{color:#d9c6ff}
@@ -73,8 +66,7 @@ footer *{color:#d9c6ff}
       </picture>
     </div>
     <div class="lp-in lp-heroi-in">
-      <div class="lp-heroi-texto"><p class="selo-mono">Comunidade de IA • Sem programar</p><span class="fantasma" aria-hidden="true">DRIVE</span>
-      <h1>A IA cria seus conteúdos virais, sites e programas. Você só aprova.</h1>
+      <div class="lp-heroi-texto"><h1>A IA cria seus conteúdos virais, sites e programas. Você só aprova.</h1>
       <p class="lp-sub">Você escolhe o que quer criar. A IA faz o trabalho enquanto você avança pelas ilhas e ganha habilidades.</p>
       <div class="acoes">
         <a class="btn acao lp-pilula grande" href="../app/#/cadastro">Testar grátis agora</a>
