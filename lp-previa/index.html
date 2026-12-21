@@ -1,109 +1,214 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Drive AI — Comunidade de IA</title>
+<meta name="description" content="Comunidade de IA e editor de vídeo automático. Métodos prontos, sem programar, grátis pra entrar.">
+<meta name="theme-color" content="#160a2e">
 <style>
-*{box-sizing:border-box;margin:0}body{background:#160a2e;color:#f4f1ff;font-family:system-ui,sans-serif;overflow-x:hidden}
-.wrap{max-width:520px;margin:0 auto;padding:0 20px}
-.selo{font-family:ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#c6f542;font-size:.7rem}
-.hero{position:relative;padding:56px 0 40px;overflow:hidden}
-.ghost{position:absolute;right:-10px;top:24px;font-size:88px;font-weight:800;color:transparent;-webkit-text-stroke:1px rgba(198,245,66,.3);line-height:1}
-h1{font-size:2.7rem;line-height:1.02;letter-spacing:-.02em;position:relative}
-h1 em{color:#c6f542;font-style:normal}
-.sub{color:#d9c6ff;margin:16px 0 24px;font-size:1.05rem;line-height:1.5;position:relative}
-.cta{display:block;text-align:center;background:#c6f542;color:#160a2e;font-weight:800;padding:18px;border-radius:999px;text-decoration:none;font-size:1.05rem}
-.diag{height:10px;background:linear-gradient(90deg,#c6f542 0 38%,#500397 38%);transform:skewY(-1.5deg);margin:36px -20px}
-.capa{width:100%;border-radius:24px;border:1px solid rgba(201,168,255,.3);display:block}
-h2{font-size:2rem;line-height:1.05;letter-spacing:-.02em;margin:10px 0 14px}
-h2 em{color:#c6f542;font-style:normal}
-.sec{padding:36px 0}
-.ilhas{display:grid;gap:12px;margin-top:20px}
-.ilha{display:flex;align-items:center;gap:14px;background:#241547;border:1px solid rgba(201,168,255,.22);border-radius:18px;padding:16px}
-.ilha b{width:40px;height:40px;border-radius:50%;background:#500397;display:grid;place-items:center;color:#c6f542;flex:none}
-.ilha.on{border-color:#c6f542}
-.cards{display:grid;gap:14px;margin-top:20px}
-.card{background:#241547;border-radius:22px;padding:22px;border:1px solid rgba(201,168,255,.22)}
-.card p{color:#d9c6ff;line-height:1.5;margin-top:8px}
-.preco{font-size:2.4rem;font-weight:800}.preco span{font-size:1rem;color:#d9c6ff}
-footer{padding:40px 0 60px;text-align:center;color:#d9c6ff}
-@keyframes sobe{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.hero>*{animation:sobe .7s ease both}.hero>*:nth-child(3){animation-delay:.1s}.hero>*:nth-child(4){animation-delay:.2s}
-</style><style>/* evolucao lp */
-:root{--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px}
-.sec{padding:var(--s5) 0}
-h2{font-size:2.15rem}
-.card{padding:var(--s3)}
-.ilha{padding:var(--s2) var(--s3)}
-.faixa{overflow:hidden;white-space:nowrap;border-block:1px solid rgba(198,245,66,.35);padding:12px 0;font-family:ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#c6f542;font-size:.75rem;margin:0 -20px}
-.faixa span{display:inline-block;animation:anda 18s linear infinite}
-@keyframes anda{to{transform:translateX(-50%)}}
-.rev{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
-.rev.on{opacity:1;transform:none}
-#prog{position:fixed;top:0;left:0;height:3px;background:#c6f542;width:0;z-index:9}
-</style><style>/* gesto por secao */
-.capa{transform:perspective(900px) rotateX(4deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.ilhas{position:relative;padding-left:22px}
-.ilhas::before{content:'';position:absolute;left:41px;top:12px;bottom:12px;width:3px;background:linear-gradient(#c6f542,#500397);border-radius:99px}
-.ilha{position:relative;transition:transform .35s ease,border-color .35s ease}
-.ilha:hover,.ilha.on{transform:translateX(6px)}
-.card{transition:transform .35s ease,border-color .35s ease}
-.card:hover{transform:translateY(-4px);border-color:rgba(198,245,66,.55)}
-.sec:nth-of-type(odd) .card:first-child{background:linear-gradient(135deg,#2c1660,#241547)}
-.cta{transition:transform .2s ease}.cta:active{transform:scale(.98)}
-</style></head><body><div id="prog"></div><div class="wrap">
-<section class="hero"><div class="ghost">DRIVE</div>
-<p class="selo">Comunidade de IA • Sem programar</p>
-<h1>Use IA no seu negócio. <em>Sem programar.</em></h1>
-<p class="sub">Métodos prontos, passo a passo e prompt pra copiar e colar. Grátis pra entrar.</p>
-<a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/app/">Começar grátis</a>
+@font-face{font-family:Bricolage;font-weight:700 800;font-display:swap;src:url(../app-previa/assets/fonts/bricolage-latin-3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInE.woff2) format('woff2')}
+@font-face{font-family:DMSans;font-weight:400 700;font-display:swap;src:url(../app-previa/assets/fonts/dm-latin-rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K4.woff2) format('woff2')}
+:root{--campo:#160a2e;--campo2:#241547;--roxo:#500397;--lima:#c6f542;--branco:#f4f1ff;--lilas:#d9c6ff;--linha:rgba(201,168,255,.22);--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;--display:Bricolage,system-ui,sans-serif;--body:DMSans,system-ui,sans-serif;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--campo);color:var(--branco);font-family:var(--body);overflow-x:hidden;line-height:1.5}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px;position:relative}
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--lima);width:0;z-index:50}
+.selo{font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lima);font-size:.68rem;font-weight:700}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.02}
+h1{font-size:clamp(2.6rem,11vw,3.4rem)}h2{font-size:clamp(2rem,8.5vw,2.6rem);margin:var(--s2) 0}
+h1 em,h2 em{color:var(--lima);font-style:normal}
+.lead{color:var(--lilas);font-size:1.05rem}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--lima);color:var(--campo);font-family:var(--display);font-weight:800;font-size:1.05rem;padding:18px 24px;border-radius:999px;text-decoration:none;transition:transform .2s ease}
+.cta:active{transform:scale(.98)}.cta small{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.diag{height:12px;background:linear-gradient(90deg,var(--lima) 0 38%,var(--roxo) 38% 100%);transform:skewY(-1.4deg);margin:0 -20px}
+.sec{padding:var(--s6) 0}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}.rev.on{opacity:1;transform:none}
+.hero{position:relative;padding:64px 0 var(--s5);overflow:hidden}
+.ghost{position:absolute;right:-14px;top:36px;font-family:var(--display);font-weight:800;font-size:96px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(198,245,66,.32);pointer-events:none;white-space:nowrap}
+.hero h1{position:relative;margin:var(--s2) 0}.hero .lead{position:relative;max-width:34ch;margin-bottom:var(--s3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--s2)}
+.chip{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--linha);color:var(--lilas);padding:7px 12px;border-radius:999px}.chip b{color:var(--lima)}
+.fone{margin-top:var(--s4);position:relative}
+.fone img{width:100%;display:block;border-radius:28px;border:1px solid var(--linha);transform:perspective(1000px) rotateX(5deg) rotateY(-3deg);box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.fone figcaption{position:absolute;left:14px;bottom:14px;background:rgba(22,10,46,.88);border:1px solid rgba(198,245,66,.45);font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.fone figcaption b{color:var(--lima)}
+.faixa{overflow:hidden;white-space:nowrap;border-block:1px solid rgba(198,245,66,.35);padding:14px 0;margin:0 -20px;background:rgba(80,3,151,.25)}
+.faixa span{display:inline-block;font-family:var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lima);font-size:.75rem;will-change:transform}
+.editor{background:linear-gradient(180deg,var(--campo2),var(--campo));border:1px solid var(--linha);border-radius:28px;padding:var(--s3);margin-top:var(--s4)}
+.editor-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lilas)}
+#status{color:var(--lima)}
+.trilha{margin-top:var(--s3);display:grid;gap:10px}
+.clip{height:44px;border-radius:12px;background:rgba(80,3,151,.35);border:1px solid var(--linha);display:flex;align-items:center;padding:0 14px;font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lilas);opacity:.35;transform:translateX(-10px);transition:all .45s ease}
+.clip.on{opacity:1;transform:none;background:var(--roxo);color:var(--branco);border-color:rgba(198,245,66,.5)}.clip.on b{color:var(--lima)}
+.onda{display:flex;align-items:flex-end;gap:3px;height:36px;margin-top:var(--s2)}
+.onda i{flex:1;background:var(--lilas);border-radius:99px;opacity:.35;transition:all .3s ease}.onda i.on{background:var(--lima);opacity:1}
+.render{height:8px;border-radius:99px;background:rgba(201,168,255,.18);margin-top:var(--s3);overflow:hidden}
+.render i{display:block;height:100%;width:0;background:var(--lima);border-radius:99px}
+.render-lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lilas);margin-top:8px}
+.caminho{position:relative;margin-top:var(--s4);padding-left:56px;display:grid;gap:var(--s4)}
+.caminho::before{content:'';position:absolute;left:19px;top:8px;bottom:8px;width:3px;background:rgba(201,168,255,.18);border-radius:99px}
+#caminho-fill{position:absolute;left:19px;top:8px;width:3px;height:0;background:linear-gradient(var(--lima),var(--roxo));border-radius:99px}
+.ilha{position:relative;opacity:.4;transform:translateX(12px);transition:all .5s ease}.ilha.on{opacity:1;transform:none}
+.ilha .n{position:absolute;left:-56px;top:0;width:40px;height:40px;border-radius:50%;background:var(--campo2);border:1px solid var(--linha);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--lilas);transition:all .4s ease}
+.ilha.on .n{background:var(--lima);color:var(--campo);border-color:var(--lima)}
+.ilha h3{font-family:var(--display);font-size:1.35rem;font-weight:800}.ilha p{color:var(--lilas);margin-top:4px;max-width:36ch}
+.season{position:relative;background:linear-gradient(135deg,#2c1660,var(--campo2) 60%);border:1px solid rgba(198,245,66,.4);border-radius:28px;padding:var(--s4) var(--s3);overflow:hidden;margin-top:var(--s4)}
+.season::after{content:'SEASON';position:absolute;right:-8px;bottom:-18px;font-family:var(--display);font-weight:800;font-size:72px;color:transparent;-webkit-text-stroke:1px rgba(198,245,66,.25);line-height:1}
+.season img{width:100%;border-radius:20px;display:block;margin-top:var(--s3);border:1px solid var(--linha)}
+.season p{color:var(--lilas);max-width:38ch;position:relative;z-index:1}
+.metodos{margin-top:var(--s4);border-top:1px solid var(--linha)}
+.metodo{display:grid;grid-template-columns:52px 1fr;gap:var(--s2);padding:var(--s3) 0;border-bottom:1px solid var(--linha)}
+.metodo .num{font-family:var(--mono);color:var(--lima);font-size:.8rem;padding-top:6px}
+.metodo h3{font-family:var(--display);font-size:1.3rem;font-weight:800;line-height:1.1}
+.metodo p{color:var(--lilas);margin-top:6px;max-width:40ch}
+.metodo .tag{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lima)}
+.planos{display:grid;gap:var(--s2);margin-top:var(--s4)}
+.plano{border:1px solid var(--linha);border-radius:24px;padding:var(--s3)}
+.plano.pro{background:var(--lima);color:var(--campo);border-color:var(--lima)}
+.plano .preco{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1;margin:var(--s2) 0}
+.plano ul{list-style:none;display:grid;gap:8px;color:var(--lilas)}.plano.pro ul{color:rgba(22,10,46,.78)}
+.plano li::before{content:'→ ';color:var(--lima);font-weight:800}.plano.pro li::before{color:var(--campo)}
+.plano .cta{margin-top:var(--s3)}.plano.pro .cta{background:var(--campo);color:var(--lima)}
+.plano:not(.pro) .cta{background:transparent;border:1px solid rgba(198,245,66,.6);color:var(--lima)}
+.faq{margin-top:var(--s4);border-top:1px solid var(--linha)}
+details{border-bottom:1px solid var(--linha);padding:var(--s3) 0}
+summary{font-family:var(--display);font-weight:800;font-size:1.15rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:'+';color:var(--lima)}details[open] summary::after{content:'–'}
+details p{color:var(--lilas);margin-top:10px;max-width:42ch}
+.final{position:relative;padding:var(--s6) 0;overflow:hidden}.final .ghost{top:auto;bottom:8px;font-size:80px}
+footer{padding:var(--s4) 0 56px;color:var(--lilas);font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:16px}
+@media(min-width:900px){.wrap{max-width:980px}.hero{padding-top:96px}.fone img{max-width:640px}.planos{grid-template-columns:1fr 1fr}.caminho{max-width:640px}}
+@media(prefers-reduced-motion:reduce){.rev,.ilha,.clip{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div class="wrap">
+<header class="hero">
+ <div class="ghost" aria-hidden="true">DRIVE</div>
+ <p class="selo">Comunidade de IA • Sem programar</p>
+ <h1>Use IA no seu negócio. <em>Sem programar.</em></h1>
+ <p class="lead">Métodos prontos, passo a passo e prompt pra copiar e colar. Você entra grátis e sai com resultado pronto.</p>
+ <a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/app/">Começar grátis <small>→ app</small></a>
+ <div class="chips"><span class="chip"><b>Grátis</b> pra entrar</span><span class="chip">Métodos prontos</span><span class="chip">Season do mês</span></div>
+ <figure class="fone"><img src="../app-previa/assets/midia/capas/telas/inicio.webp" alt="App Drive AI aberto na tela inicial"><figcaption><b>●</b> App Drive AI — tudo num lugar só</figcaption></figure>
+</header>
+<div class="faixa" aria-hidden="true"><span id="faixa-txt">Comunidade de IA • Sem programar • Métodos prontos • Editor automático • Season do mês • Comunidade de IA • Sem programar • Métodos prontos • Editor automático • Season do mês •&nbsp;</span></div>
+
+<section class="sec rev" id="editor-sec">
+ <p class="selo">01 · Editor de vídeo automático</p>
+ <h2>O Chatão aprende qualquer estilo e <em>edita por você.</em></h2>
+ <p class="lead">Manda o vídeo bruto e a referência. Ele aprende o estilo dela e monta o seu igual: corte, motion, legenda e som.</p>
+ <div class="editor" aria-label="Timeline do editor montando">
+  <div class="editor-top"><span>Chatão Edita</span><span id="status">● Aguardando</span></div>
+  <div class="trilha">
+   <div class="clip"><span><b>01</b>&nbsp; Referência recebida</span></div>
+   <div class="clip"><span><b>02</b>&nbsp; Estilo aprendido</span></div>
+   <div class="clip"><span><b>03</b>&nbsp; Corte montado</span></div>
+   <div class="clip"><span><b>04</b>&nbsp; Motion + legenda</span></div>
+   <div class="clip"><span><b>05</b>&nbsp; Som mixado</span></div>
+  </div>
+  <div class="onda" id="onda" aria-hidden="true"></div>
+  <div class="render"><i id="render-fill"></i></div>
+  <div class="render-lbl"><span>Render</span><span id="render-pct">0%</span></div>
+ </div>
 </section>
-<img class="capa" src="../app-previa/assets/midia/capas/telas/inicio.webp" alt="App Drive AI">
-<div class="faixa"><span>Comunidade de IA • Sem programar • Métodos prontos • Season do mês • Comunidade de IA • Sem programar • Métodos prontos • Season do mês • </span></div>
-<section class="sec rev"><p class="selo">Sua jornada</p><h2>De aprendiz a <em>referência.</em></h2>
-<div class="ilhas">
-<div class="ilha on"><b>1</b><div><strong>Aprendiz</strong><br><small>Primeiros resultados com IA</small></div></div>
-<div class="ilha"><b>2</b><div><strong>Praticante</strong><br><small>IA na rotina do negócio</small></div></div>
-<div class="ilha"><b>3</b><div><strong>Profissional</strong><br><small>Automações que vendem</small></div></div>
-<div class="ilha"><b>4</b><div><strong>Especialista</strong><br><small>Apps e sistemas próprios</small></div></div>
-<div class="ilha"><b>5</b><div><strong>Referência</strong><br><small>Quem domina o jogo</small></div></div>
-</div></section>
 <div class="diag"></div>
-<section class="sec rev"><p class="selo">Season do mês</p><h2>Todo mês, um método <em>novo.</em></h2>
-<div class="cards">
-<div class="card"><strong>Métodos prontos</strong><p>Não é aula solta. É o passo a passo que sai com resultado pronto.</p></div>
-<div class="card"><strong>Editor automático</strong><p>Chatão Edita aprende qualquer estilo e edita seu vídeo sozinho.</p></div>
-<div class="card"><strong>Tudo num app só</strong><p>Jornada, métodos, Season e ferramentas no mesmo lugar.</p></div>
-</div></section>
-<section class="sec rev"><p class="selo">Planos</p><h2>Comece <em>grátis.</em></h2>
-<div class="cards">
-<div class="card"><div class="preco">R$ 0</div><p>Entrada gratuita, jornada e métodos pra começar hoje.</p></div>
-<div class="card"><div class="preco">Pro</div><p>Mais criações por dia e tudo liberado pra produzir sem travar.</p></div>
+
+<section class="sec rev" id="jornada-sec">
+ <p class="selo">02 · Sua jornada</p>
+ <h2>De aprendiz a <em>referência.</em></h2>
+ <p class="lead">Cinco ilhas, um caminho. Cada etapa termina com algo pronto na sua mão.</p>
+ <div class="caminho"><div id="caminho-fill"></div>
+  <div class="ilha"><span class="n">1</span><h3>Aprendiz</h3><p>Primeiros resultados com IA, sem travar no começo.</p></div>
+  <div class="ilha"><span class="n">2</span><h3>Praticante</h3><p>IA na rotina do negócio: conteúdo, atendimento, venda.</p></div>
+  <div class="ilha"><span class="n">3</span><h3>Profissional</h3><p>Automações que trabalham enquanto você vende.</p></div>
+  <div class="ilha"><span class="n">4</span><h3>Especialista</h3><p>Apps e sistemas próprios, montados sem programar.</p></div>
+  <div class="ilha"><span class="n">5</span><h3>Referência</h3><p>Quem domina o jogo e é procurado por isso.</p></div>
+ </div>
+</section>
+
+<section class="sec rev">
+ <p class="selo">03 · Season do mês</p>
+ <h2>Todo mês, um método <em>novo.</em></h2>
+ <div class="season">
+  <p>A habilidade em alta vira método pronto todo mês. Você não fica pra trás e não precisa caçar novidade sozinho.</p>
+  <img src="../app-previa/assets/midia/capas/telas/biblioteca.webp" alt="Biblioteca de métodos da Drive AI">
+ </div>
+</section>
+<div class="diag"></div>
+
+<section class="sec rev">
+ <p class="selo">04 · Aqui ninguém fica só assistindo</p>
+ <h2>Método pronto, <em>resultado hoje.</em></h2>
+ <div class="metodos">
+  <div class="metodo"><span class="num">/01</span><div><span class="tag">Fazer junto</span><h3>Você constrói, não anota</h3><p>Cada método termina com algo pronto: página, carrossel, automação, app.</p></div></div>
+  <div class="metodo"><span class="num">/02</span><div><span class="tag">Copiar e colar</span><h3>Prompt pronto pra usar</h3><p>Copia, cola e adapta pro seu negócio. Sem programar, sem adivinhar.</p></div></div>
+  <div class="metodo"><span class="num">/03</span><div><span class="tag">Sem enrolação</span><h3>Primeiro passo no dia um</h3><p>Nada de terminar curso pra começar. Entrou, fez, postou, vendeu.</p></div></div>
+ </div>
+</section>
+
+<section class="sec rev">
+ <p class="selo">05 · Planos</p>
+ <h2>Comece <em>grátis.</em></h2>
+ <div class="planos">
+  <div class="plano"><p class="selo">Entrada</p><div class="preco">R$ 0</div>
+   <ul><li>Jornada completa liberada</li><li>Métodos prontos pra começar</li><li>Season do mês</li></ul>
+   <a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/app/">Entrar grátis</a></div>
+  <div class="plano pro"><p class="selo" style="color:#160a2e">Pro</p><div class="preco">Produzir</div>
+   <ul><li>Mais criações com IA por dia</li><li>Editor automático sem travar</li><li>Tudo liberado pra escalar</li></ul>
+   <a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/app/">Quero o Pro</a></div>
+ </div>
+</section>
+
+<section class="sec rev">
+ <p class="selo">06 · Perguntas</p>
+ <h2>Antes de <em>entrar.</em></h2>
+ <div class="faq">
+  <details><summary>Preciso saber programar?</summary><p>Não. Tudo é passo a passo sem programar, com prompt pronto pra copiar e colar.</p></details>
+  <details><summary>É grátis mesmo?</summary><p>Entrar é grátis, com jornada e métodos liberados. O Pro é pra quem quer produzir mais por dia.</p></details>
+  <details><summary>Serve pro meu negócio?</summary><p>Feita pra empresário e microempresário usar IA pra vender mais, criar automações, programas e apps.</p></details>
+  <details><summary>O editor edita qualquer estilo?</summary><p>Sim. Você manda a referência, o Chatão aprende o estilo dela e edita o seu vídeo igual.</p></details>
+ </div>
+</section>
+
+<section class="final rev">
+ <div class="ghost" aria-hidden="true">DRIVE</div>
+ <p class="selo">Comece hoje</p>
+ <h2>Sua primeira etapa é <em>hoje.</em></h2>
+ <p class="lead" style="margin-bottom:24px">Grátis pra entrar. Sem programar. Resultado pronto.</p>
+ <a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/app/">Começar grátis <small>→ app</small></a>
+</section>
+<footer><span>Drive AI</span><span>Comunidade de IA</span></footer>
 </div>
-<p style="margin-top:22px"><a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/app/">Entrar na Drive AI</a></p>
-</section>
-<div class="diag"></div>
-<section class="sec rev"><p class="selo">Tudo num lugar só</p><h2>Aqui ninguém fica <em>só assistindo.</em></h2>
-<div class="cards">
-<div class="card"><strong>Você faz junto</strong><p>Cada método termina com algo pronto na sua mão, não com anotação.</p></div>
-<div class="card"><strong>Prompt pronto</strong><p>Copia, cola e adapta pro seu negócio. Sem programar.</p></div>
-<div class="card"><strong>Resultado hoje</strong><p>Primeiro passo no dia que entra, não depois de terminar curso.</p></div>
-</div></section>
-<section class="sec rev"><p class="selo">Como é a Drive AI</p><h2>Comunidade, método e <em>app.</em></h2>
-<img class="capa" src="../app-previa/assets/midia/capas/telas/biblioteca.webp" alt="Biblioteca Drive AI">
-<div class="cards">
-<div class="card"><strong>Biblioteca viva</strong><p>Guias e métodos organizados pelo que você quer construir.</p></div>
-<div class="card"><strong>Season mensal</strong><p>A habilidade em alta vira método novo todo mês.</p></div>
-</div></section>
-<div class="diag"></div>
-<section class="sec rev"><p class="selo">Perguntas</p><h2>Antes de <em>entrar.</em></h2>
-<div class="cards">
-<div class="card"><strong>Preciso saber programar?</strong><p>Não. Tudo é passo a passo sem programar.</p></div>
-<div class="card"><strong>É grátis mesmo?</strong><p>Entrar é grátis. Pro libera mais criações por dia.</p></div>
-<div class="card"><strong>Serve pro meu negócio?</strong><p>Feita pra empresário usar IA pra vender mais e automatizar.</p></div>
-</div></section>
-<section class="sec rev"><p class="selo">Comece hoje</p><h2>Sua primeira etapa é <em>hoje.</em></h2>
-<p style="margin-top:18px"><a class="cta" href="https://pedrovetressss.github.io/comunidade-drive-v3/app/">Começar grátis</a></p></section>
-<footer>Drive AI — comunidade de IA</footer>
-</div><script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.15});
-document.querySelectorAll('.rev').forEach(el=>io.observe(el));
-addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-</script></body></html>
+<script>
+const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const onda=document.getElementById('onda');
+for(let i=0;i<36;i++){const b=document.createElement('i');b.style.height=(8+Math.abs(Math.sin(i*.7))*26)+'px';onda.appendChild(b)}
+const barras=[...onda.children],clips=[...document.querySelectorAll('.clip')],ilhas=[...document.querySelectorAll('.ilha')];
+const status=document.getElementById('status'),faixa=document.getElementById('faixa-txt');
+const rotulos=['● Lendo referência','● Aprendendo estilo','● Cortando','● Legendando','● Mixando som'];
+const clamp=v=>Math.max(0,Math.min(1,v));
+const progresso=el=>{const r=el.getBoundingClientRect();return clamp((innerHeight*.85-r.top)/(r.height*.9))};
+function tick(){
+ const h=document.documentElement;
+ document.getElementById('prog').style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';
+ faixa.style.transform='translateX('+(-(h.scrollTop*.35)%420)+'px)';
+ const pe=progresso(document.getElementById('editor-sec')),ativos=Math.round(pe*clips.length);
+ clips.forEach((c,i)=>c.classList.toggle('on',i<ativos));
+ barras.forEach((b,i)=>b.classList.toggle('on',i/barras.length<pe));
+ document.getElementById('render-fill').style.width=(pe*100)+'%';
+ document.getElementById('render-pct').textContent=Math.round(pe*100)+'%';
+ status.textContent=pe>=1?'● Pronto pra postar':(ativos?rotulos[Math.min(ativos-1,4)]:'● Aguardando');
+ const pj=progresso(document.getElementById('jornada-sec'));
+ document.getElementById('caminho-fill').style.height=(pj*100)+'%';
+ ilhas.forEach((il,i)=>il.classList.toggle('on',pj>=(i+.4)/ilhas.length));
+}
+if(reduz){clips.forEach(c=>c.classList.add('on'));ilhas.forEach(i=>i.classList.add('on'));document.querySelectorAll('.rev').forEach(e=>e.classList.add('on'))}
+else{addEventListener('scroll',()=>requestAnimationFrame(tick),{passive:true});addEventListener('resize',tick);tick();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+ document.querySelectorAll('.rev').forEach(el=>io.observe(el));}
+</script>
+</body>
+</html>
