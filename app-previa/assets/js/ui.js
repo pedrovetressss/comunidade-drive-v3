@@ -126,7 +126,6 @@ export function modal(html, { classe = '', aoFechar = null } = {}) {
 
 // ---------- Tema (Drive é o padrão, hierarquia da LP; a escolha fica no navegador) ----------
 export const TEMAS = [
-  { id: 'escuro', nome: 'Escuro', icone: 'moon' },
   { id: 'marca', nome: 'Drive', icone: 'palette' },
   { id: 'claro', nome: 'Claro', icone: 'sun' },
 ];

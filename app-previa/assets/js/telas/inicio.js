@@ -52,7 +52,7 @@ function missaoDoDia(d, nome) {
 
 function faixaVisitante() {
   if (!C.visitante()) return '';
-  return `<p class="aviso-quiz faixa-visitante">${ic('info', 'p')}<span>Você está <b>sem conta</b>: o progresso pode se perder e os geradores do app pedem conta. Sem conta, dá para criar 1 vez na página inicial.</span><a class="btn pequeno" href="#/perfil">Criar conta grátis</a></p>`;
+  return `<p class="aviso-quiz faixa-visitante">${ic('info', 'p')}<span>Sem conta, seu progresso pode se perder.</span><a class="btn pequeno" href="#/perfil">Criar conta grátis</a></p>`;
 }
 function linhaRestantes() {
   if (C.visitante()) return '';
@@ -86,7 +86,7 @@ export async function inicio() {
         <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
         <span class="ini-b-pe"><span class="btn acao${i ? ' pequeno' : ''}">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span></a>`;
   const grade = `<div class="ini-b">${cartoes.map(card).join('')}</div>`;
-  const insight = ins ? `<a class="card hoje-insight${comecou ? ' discreto' : ''}" href="#/1-minuto">${ins.arte ? `<span class="hj-ic arte" aria-hidden="true">${img(ins.arte, ins.arte_640 || null, '')}</span>` : `<span class="hj-ic" aria-hidden="true">${ic('timer')}</span>`}<span><small class="rotulo">${ic('timer', 'p')} Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b>${ins.o_que_e && !comecou ? `<small class="hj-linha">${esc(ins.o_que_e)}</small>` : ''}</span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>` : '';
+  const insight = ins ? `<a class="card hoje-insight discreto" href="#/1-minuto">${ins.arte ? `<span class="hj-ic arte" aria-hidden="true">${img(ins.arte, ins.arte_640 || null, '')}</span>` : `<span class="hj-ic" aria-hidden="true">${ic('timer')}</span>`}<span><small class="rotulo">${ic('timer', 'p')} Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b>${ins.o_que_e && !comecou ? `<small class="hj-linha">${esc(ins.o_que_e)}</small>` : ''}</span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>` : '';
   const caminho = `<section class="secao hoje-seguir" aria-label="Seu caminho">
         ${dia ? missaoDoDia(dia, nome) : ''}
         ${temporada}

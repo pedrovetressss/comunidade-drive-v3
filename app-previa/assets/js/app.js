@@ -341,7 +341,7 @@ export async function render() {
       console.error(erro);
       if (id !== renderId) return;
       document.body.innerHTML = `<div class="card vazio" role="alert" style="margin:24px">${ic('triangle-alert', 'g')}<h2>Não carregou</h2>
-        <p>Algo falhou ao abrir esta tela. Confira a conexão e tente de novo.</p>
+        <p>Esta tela não abriu. Confira a conexão e toque em tentar de novo. Seu progresso está salvo.</p>
         <button class="btn" onclick="location.reload()">${ic('refresh-cw')}Tentar de novo</button></div>`;
     }
     return;
@@ -400,7 +400,7 @@ export async function render() {
     console.error(erro);
     if (id !== renderId) return;
     main.innerHTML = `<div class="card vazio" role="alert">${ic('triangle-alert', 'g')}<h2>Não carregou</h2>
-      <p>Algo falhou ao abrir esta tela. Confira a conexão e tente de novo.</p>
+      <p>Esta tela não abriu. Confira a conexão e toque em tentar de novo. Seu progresso está salvo.</p>
       <button class="btn" onclick="location.reload()">${ic('refresh-cw')}Tentar de novo</button></div>`;
   } finally {
     // Item 16: o "carregando" para leitor de tela desliga em todo caminho
