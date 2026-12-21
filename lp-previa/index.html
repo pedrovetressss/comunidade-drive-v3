@@ -38,6 +38,16 @@ h2{font-size:2.15rem}
 .rev{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
 .rev.on{opacity:1;transform:none}
 #prog{position:fixed;top:0;left:0;height:3px;background:#c6f542;width:0;z-index:9}
+</style><style>/* gesto por secao */
+.capa{transform:perspective(900px) rotateX(4deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.ilhas{position:relative;padding-left:22px}
+.ilhas::before{content:'';position:absolute;left:41px;top:12px;bottom:12px;width:3px;background:linear-gradient(#c6f542,#500397);border-radius:99px}
+.ilha{position:relative;transition:transform .35s ease,border-color .35s ease}
+.ilha:hover,.ilha.on{transform:translateX(6px)}
+.card{transition:transform .35s ease,border-color .35s ease}
+.card:hover{transform:translateY(-4px);border-color:rgba(198,245,66,.55)}
+.sec:nth-of-type(odd) .card:first-child{background:linear-gradient(135deg,#2c1660,#241547)}
+.cta{transition:transform .2s ease}.cta:active{transform:scale(.98)}
 </style></head><body><div id="prog"></div><div class="wrap">
 <section class="hero"><div class="ghost">DRIVE</div>
 <p class="selo">Comunidade de IA • Sem programar</p>
