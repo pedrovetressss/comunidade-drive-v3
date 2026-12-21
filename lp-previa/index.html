@@ -43,6 +43,16 @@ h1,h2{letter-spacing:-.02em;line-height:1.04}
 #lp-planos .card:last-child,#lp-planos>*:last-child{outline:2px solid rgba(198,245,66,.6);outline-offset:-2px}
 .btn.acao{background:var(--lima);color:#160a2e}
 @media (prefers-reduced-motion:reduce){.faixa-cinetica span{transform:none!important}}
+</style><style>/* correcao bugs previa */
+html,body{overflow-x:hidden!important;max-width:100%}
+img,video{max-width:100%!important;height:auto}
+.fantasma{top:34px!important;opacity:.5;z-index:0!important}
+.selo-mono{position:relative;z-index:3}
+.fraco,small,.lp-sub{color:#e6dcff!important}
+.lp-heroi-arte img{object-fit:cover;width:100%;height:100%}
+[class*=estat],[class*=numero],[class*=stats]{color:#f4f1ff!important;background:#241547!important}
+#lp-planos *{max-width:100%;overflow-wrap:anywhere}
+footer *{color:#d9c6ff}
 </style></head>
 <body class="lp">
 <a class="sr pular" href="#principal">Pular para o conteúdo</a>
@@ -213,14 +223,14 @@ h1,h2{letter-spacing:-.02em;line-height:1.04}
 
 <footer class="lp-rodape">
   <div class="lp-in lp-rodape-in">
-    <p>2027 DriveAi Pro. Todos os direitos reservados.</p>
+    <p>2026 Drive AI. Todos os direitos reservados.</p>
     <nav aria-label="Rodapé">
       <a href="../privacidade.html">Política de Privacidade</a> · <a href="../termos.html">Termos de Serviço</a>
     </nav>
   </div>
 </footer>
 
-<script type="module" src="landing.js?v=202612211651"></script>
+<script type="module" src="landing.js?v=202612211654"></script>
 <script>
 addEventListener('scroll',()=>{
  const f=document.querySelector('.faixa-cinetica span');
