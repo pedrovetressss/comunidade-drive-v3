@@ -1,0 +1,7 @@
+{
+ "versao": 3,
+ "titulo": "Casos reais",
+ "linha": "Resultados de verdade, com número e print.",
+ "regra": "Só entra caso real, com autorização do cliente. Lista vazia: o usuário não vê o bloco; o admin vê um espaço tracejado.",
+ "casos": []
+}
