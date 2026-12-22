@@ -1,41 +1,41 @@
 /* Estilo só da tela Você/perfil (assets/js/telas/perfil.js carrega este arquivo antes de desenhar).
    Organização aprovada pelo Pedro (14/12): perfil, plano, progresso, conquistas, certificados
    e configurações, nessa hierarquia, com cards compactos e espaçamento consistente (mobile primeiro). */
-.voce-grade { display: grid; gap: 10px; }
-.voce-grade .card.pad { padding: 16px; }
-.voce-card { display: grid; gap: 8px; align-content: start; }
+.voce-grade { display: grid; gap: var(--esp-12); }
+.voce-grade .card.pad { padding: var(--esp-16); }
+.voce-card { display: grid; gap: var(--esp-8); align-content: start; }
 a.voce-card { text-decoration: none; color: var(--texto); }
 a.voce-card:hover { border-color: var(--borda-forte); text-decoration: none; }
-.voce-txt { display: grid; gap: 2px; min-width: 0; }
-.voce-txt b { font-size: 1rem; line-height: 1.25; }
-.voce-txt small { color: var(--texto-2); font-size: .875rem; line-height: 1.4; }
+.voce-txt { display: grid; gap: var(--esp-4); min-width: 0; }
+.voce-txt b { font-size: var(--fonte-16); line-height: 1.25; }
+.voce-txt small { color: var(--texto-2); font-size: var(--fonte-14); line-height: 1.4; }
 .voce-perfil { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
 .voce-avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; flex: none;
   background: color-mix(in srgb, var(--drive-roxo) 30%, transparent); color: var(--texto);
   border: 2px solid color-mix(in srgb, var(--destaque) 55%, transparent);
-  font: 800 1.25rem/1 var(--drive-font-display); }
-.voce-perfil .voce-txt b { font-size: 1.125rem; }
-.voce-bloco-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center;
+  font: 800 var(--fonte-20)/1 var(--drive-font-display); }
+.voce-perfil .voce-txt b { font-size: var(--fonte-18); }
+.voce-bloco-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--esp-12); align-items: center;
   text-decoration: none; color: var(--texto); }
 .voce-bloco-link:hover { text-decoration: none; }
-.voce-plano h2 { font-size: 1rem; }
-.voce-dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.voce-mini { gap: 6px; }
+.voce-plano h2 { font-size: var(--fonte-16); }
+.voce-dupla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--esp-12); }
+.voce-mini { gap: var(--esp-8); }
 .voce-mini > .ic { width: 24px; height: 24px; color: var(--destaque); }
 .voce-mini .voce-txt small a { font-weight: 700; }
-.voce-config { padding: 4px; display: grid; }
-.voce-linha { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center;
-  min-height: 48px; padding: 8px 10px; border-radius: var(--raio-m); text-decoration: none; color: var(--texto);
+.voce-config { padding: var(--esp-4); display: grid; }
+.voce-linha { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--esp-12); align-items: center;
+  min-height: 48px; padding: var(--esp-8) var(--esp-12); border-radius: var(--raio-m); text-decoration: none; color: var(--texto);
   background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer; width: 100%; }
 a.voce-linha:hover, button.voce-linha:hover { background: var(--hover-fundo); text-decoration: none; }
 .voce-linha > .ic:first-child { color: var(--destaque); }
-.voce-linha span { display: grid; gap: 1px; min-width: 0; }
-.voce-linha small { color: var(--texto-3); font-size: .8125rem; line-height: 1.35; }
+.voce-linha span { display: grid; gap: var(--esp-4); min-width: 0; }
+.voce-linha small { color: var(--texto-3); font-size: var(--fonte-13); line-height: 1.35; }
 .voce-tema { cursor: default; }
 .voce-tema .temas { min-width: 230px; }
 /* Salvos mora no bloco do nível, mas é outro destino: linha de separação para não
    parecer parte do visual de nível */
-.voce-progresso .voce-linha { padding-inline: 0; border-top: 1px solid var(--borda); border-radius: 0; padding-top: 10px; min-height: 0; }
+.voce-progresso .voce-linha { padding-inline: 0; border-top: 1px solid var(--borda); border-radius: 0; padding-top: var(--esp-12); min-height: 0; }
 @media (min-width: 901px) {
   /* Desktop: perfil e a lista final ocupam a largura; plano/progresso e conquistas/certificados lado a lado */
   /* align start: o card Planos não estica até a altura do bloco do nível (vazio enorme) */
@@ -44,26 +44,26 @@ a.voce-linha:hover, button.voce-linha:hover { background: var(--hover-fundo); te
   .voce-dupla { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
-  .voce-grade .card.pad { padding: 14px; }
+  .voce-grade .card.pad { padding: var(--esp-16); }
   .voce-avatar { width: 44px; height: 44px; }
   .voce-tema { grid-template-columns: auto minmax(0, 1fr); }
   .voce-tema .temas { grid-column: 1 / -1; min-width: 0; }
 }
 
 /* Redesenho Taste 18/12: ícones quietos, configurações em linhas com fio */
-.voce-grade { gap: 16px; }
-.voce-grade .card.pad { padding: 20px; }
+.voce-grade { gap: var(--esp-16); }
+.voce-grade .card.pad { padding: var(--esp-24); }
 .voce-mini > .ic, .voce-linha > .ic:first-child { color: var(--texto-3); }
 .voce-avatar { border: 1px solid var(--borda-forte); background: transparent; }
-.voce-config { padding: 8px 20px; }
-.voce-linha { min-height: 56px; padding: 12px 0; border-radius: 0; }
+.voce-config { padding: var(--esp-8) var(--esp-24); }
+.voce-linha { min-height: 56px; padding: var(--esp-12) 0; border-radius: 0; }
 .voce-linha + .voce-linha { border-top: 1px solid var(--borda); }
 a.voce-linha:hover, button.voce-linha:hover { background: transparent; }
-@media (max-width: 560px) { .voce-grade .card.pad { padding: 20px; } .voce-config { padding: 8px 20px; } }
+@media (max-width: 560px) { .voce-grade .card.pad { padding: var(--esp-24); } .voce-config { padding: var(--esp-8) var(--esp-24); } }
 
 /* Design Drive AI 2: Você/Perfil com cards e linhas grandes. */
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-grade { gap: 18px; }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-grade .card.pad { padding: 24px; }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-linha { min-height: 62px; padding-block: 14px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-grade { gap: var(--esp-16); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-grade .card.pad { padding: var(--esp-24); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-linha { min-height: 62px; padding-block: var(--esp-16); }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-avatar { width: 54px; height: 54px; }
-@media (max-width: 560px) { :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-grade .card.pad { padding: 20px; } }
+@media (max-width: 560px) { :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-grade .card.pad { padding: var(--esp-24); } }

@@ -3,8 +3,8 @@
 /* Cards do Início. Escala de tipo: h1 72 → destaque 44 → card 28 → texto 16 → meta 13.
    A página de vendas é o destaque (largo, arte à direita); os 3 de baixo têm a mesma proporção, com a arte de ponta a ponta
    que se funde na superfície do card. O brilho de cada card usa a cor dominante da arte dele (--k). */
-.ini-b { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.ini-limite { display: block; margin: 10px 0 0; text-align: right; font-size: .75rem; }
+.ini-b { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-24); }
+.ini-limite { display: block; margin: var(--esp-12) 0 0; text-align: right; font-size: var(--fonte-12); }
 .ini-b-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--k) 70%, var(--borda)); box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--k) 60%, transparent); text-decoration: none; }
 .ini-b-card.k-jarvis { --k: #c8f53c; }
 .ini-b-card.k-pagina { --k: #8b5cf6; }
@@ -22,38 +22,38 @@
 @media (min-width: 701px) {
   .ini-b-card:not(.destaque) { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
   .ini-b-card:not(.destaque) .ini-b-corpo, .ini-b-card:not(.destaque) .ini-b-txt { display: contents; }
-  .ini-b-card:not(.destaque) .ini-b-txt h2 { position: relative; margin-top: -28px; padding: 4px 24px 0; }
-  .ini-b-card:not(.destaque) .ini-b-txt p { margin-top: 10px; padding: 0 24px; }
-  .ini-b-card:not(.destaque) .ini-b-pe { margin-top: 0; padding: 20px 24px 24px; flex-direction: column; align-items: flex-start; gap: 12px; align-self: start; }
+  .ini-b-card:not(.destaque) .ini-b-txt h2 { position: relative; margin-top: -28px; padding: var(--esp-4) var(--esp-24) 0; }
+  .ini-b-card:not(.destaque) .ini-b-txt p { margin-top: var(--esp-12); padding: 0 var(--esp-24); }
+  .ini-b-card:not(.destaque) .ini-b-pe { margin-top: 0; padding: var(--esp-24) var(--esp-24) var(--esp-24); flex-direction: column; align-items: flex-start; gap: var(--esp-12); align-self: start; }
   .ini-b-card:not(.destaque) .ini-b-pe small { flex: none; }
 }
-.ini-b-pe .btn .ic { margin-left: 4px; }
+.ini-b-pe .btn .ic { margin-left: var(--esp-4); }
 .ini-b-card.destaque .ini-b-capa { grid-column: 2; grid-row: 1; aspect-ratio: auto; height: 100%; }
 .ini-b-card.destaque .ini-b-capa::after { inset: 0 auto 0 0; width: 40%; height: auto; background: linear-gradient(90deg, var(--superficie), transparent); }
-.ini-b-card.destaque .ini-b-corpo { grid-column: 1; grid-row: 1; margin: 0; padding: 40px; justify-content: center; }
+.ini-b-card.destaque .ini-b-corpo { grid-column: 1; grid-row: 1; margin: 0; padding: var(--esp-40); justify-content: center; }
 .ini-b-card.destaque .ini-b-txt h2 { font-size: clamp(2rem, 1.3rem + 1.8vw, 2.75rem); }
-.ini-b-card.destaque .ini-b-txt p { font-size: 1.125rem; }
-.ini-b-card.destaque .ini-b-pe { margin-top: 8px; }
+.ini-b-card.destaque .ini-b-txt p { font-size: var(--fonte-18); }
+.ini-b-card.destaque .ini-b-pe { margin-top: var(--esp-8); }
 @media (max-width: 1100px) {
   .ini-b { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ini-b-card.k-video { grid-column: 1 / -1; }
   .ini-b-card.k-video .ini-b-capa { aspect-ratio: 21 / 9; }
 }
 @media (max-width: 700px) {
-  .ini-b { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ini-b { grid-template-columns: minmax(0, 1fr); gap: var(--esp-16); }
   .ini-b-card { border-radius: var(--raio-card); }
   .ini-b-card.destaque .ini-b-capa { aspect-ratio: 16 / 9; height: auto; }
   .ini-b-card.destaque .ini-b-capa::after { inset: auto 0 0; width: auto; height: 45%; background: linear-gradient(transparent, var(--superficie)); }
-  .ini-b-card.destaque .ini-b-corpo { padding: 4px 20px 22px; margin-top: -28px; }
+  .ini-b-card.destaque .ini-b-corpo { padding: var(--esp-4) var(--esp-24) var(--esp-24); margin-top: -28px; }
   .ini-b-card.k-video .ini-b-capa { aspect-ratio: 16 / 10; }
-  .ini-b-corpo { padding: 4px 20px 22px; }
+  .ini-b-corpo { padding: var(--esp-4) var(--esp-24) var(--esp-24); }
 }
 .hoje-cab .hoje { margin: 0; }
 @media (max-width: 1100px) {
-  .hoje-cab { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 28px; }
+  .hoje-cab { grid-template-columns: minmax(0, 1fr); gap: var(--esp-24); margin-bottom: var(--esp-32); }
 }
-.hoje-seguir { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
-.seguir-nivel { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 20px; text-decoration: none; color: var(--texto); }
+.hoje-seguir { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--esp-16); align-items: stretch; }
+.seguir-nivel { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: var(--esp-16); align-items: center; padding: var(--esp-24); text-decoration: none; color: var(--texto); }
 .seguir-nivel:hover { border-color: var(--borda-forte); text-decoration: none; }
 .hoje-insight:hover { border-color: var(--borda-forte); text-decoration: none; }
 @media (max-width: 900px) {
@@ -69,15 +69,15 @@
 [data-tema="claro"] .ini-b-card.destaque { --superficie: var(--drive-noite); --texto: #fff; --texto-2: #d9ccf5; --texto-3: #b3a3d6; color: var(--texto); }
 
 /* Missão de hoje e Insight do dia: mesma altura, arte e ícone grandes, título forte e a seta como botão */
-.hoje-seguir .seguir-nivel, .hoje-seguir .hoje-insight { grid-template-columns: 96px minmax(0, 1fr) 44px; gap: 20px; padding: 22px 24px; min-height: 148px; align-items: center; border-radius: var(--raio-card); }
+.hoje-seguir .seguir-nivel, .hoje-seguir .hoje-insight { grid-template-columns: 96px minmax(0, 1fr) 44px; gap: var(--esp-24); padding: var(--esp-24) var(--esp-24); min-height: 148px; align-items: center; border-radius: var(--raio-card); }
 .hoje-seguir .seguir-nivel img { width: 96px; height: 96px; border-radius: var(--raio-g); }
-.hoje-seguir .rotulo { display: inline-block; margin: 0 0 6px; color: var(--destaque); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.hoje-seguir b { display: block; font-size: 1.25rem; line-height: 1.2; letter-spacing: -.01em; }
-.hoje-seguir .seguir-nivel small:not(.rotulo), .hoje-seguir .hoje-insight small:not(.rotulo) { font-size: .9375rem; color: var(--texto-2); margin: 6px 0 0; }
+.hoje-seguir .rotulo { display: inline-block; margin: 0 0 var(--esp-8); color: var(--destaque); font-size: var(--fonte-12); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.hoje-seguir b { display: block; font-size: var(--fonte-20); line-height: 1.2; letter-spacing: -.01em; }
+.hoje-seguir .seguir-nivel small:not(.rotulo), .hoje-seguir .hoje-insight small:not(.rotulo) { font-size: var(--fonte-15); color: var(--texto-2); margin: var(--esp-8) 0 0; }
 /* Pílulas do cartão da missão: sequência e missões já feitas, número em destaque como no nível */
-.hj-pilulas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.hoje-seguir .hj-seq, .hoje-seguir .hj-feitas { display: inline-flex !important; align-items: center; gap: 6px; margin: 0 !important; padding: 5px 12px; border-radius: var(--raio-g);
-  max-width: 100%; line-height: 1.35; color: var(--texto) !important; font-size: .875rem !important; }
+.hj-pilulas { display: flex; flex-wrap: wrap; gap: var(--esp-8); margin-top: var(--esp-12); }
+.hoje-seguir .hj-seq, .hoje-seguir .hj-feitas { display: inline-flex !important; align-items: center; gap: var(--esp-8); margin: 0 !important; padding: var(--esp-4) var(--esp-12); border-radius: var(--raio-g);
+  max-width: 100%; line-height: 1.35; color: var(--texto) !important; font-size: var(--fonte-14) !important; }
 .hoje-seguir .hj-seq { background: color-mix(in srgb, var(--destaque) 12%, transparent); }
 .hoje-seguir .hj-feitas { background: color-mix(in srgb, var(--texto) 7%, transparent); white-space: nowrap; }
 .hoje-seguir .hj-seq > span { text-wrap: balance; }
@@ -91,84 +91,84 @@
 .hj-seta .ic { width: 20px; height: 20px; }
 .hoje-seguir a:hover .hj-seta { transform: translateX(3px); }
 @media (max-width: 700px) {
-  .hoje-seguir .seguir-nivel, .hoje-seguir .hoje-insight { grid-template-columns: 72px minmax(0, 1fr) 36px; gap: 14px; padding: 18px; min-height: 0; }
+  .hoje-seguir .seguir-nivel, .hoje-seguir .hoje-insight { grid-template-columns: 72px minmax(0, 1fr) 36px; gap: var(--esp-16); padding: var(--esp-16); min-height: 0; }
   .hoje-seguir .seguir-nivel img, .hj-ic { width: 72px; height: 72px; }
   .hj-ic .ic { width: 32px; height: 32px; }
   .hj-seta { width: 36px; height: 36px; }
-  .hoje-seguir b { font-size: 1.0625rem; }
+  .hoje-seguir b { font-size: var(--fonte-17); }
 }
 
 .hj-ic.arte { overflow: hidden; padding: 0; background: var(--superficie); }
 .hj-ic.arte img { width: 100%; height: 100%; object-fit: cover; }
 .hoje-seguir .rotulo .ic { width: 14px; height: 14px; vertical-align: -2px; }
 .hj-linha { display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.hoje-seguir .hj-seq, .hoje-seguir .hj-feitas { font-size: .8125rem !important; padding: 5px 10px; }
-.hoje-seguir .hj-seq b, .hoje-seguir .hj-feitas b { display: inline; font-size: .9375rem; }
+.hoje-seguir .hj-seq, .hoje-seguir .hj-feitas { font-size: var(--fonte-13) !important; padding: var(--esp-4) var(--esp-12); }
+.hoje-seguir .hj-seq b, .hoje-seguir .hj-feitas b { display: inline; font-size: var(--fonte-15); }
 
 /* Pacote aprovado: card da temporada, atalhos menores, ritmo e selo */
-.temporada-inicio { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 16px; align-items: center; padding: 18px 24px; border-radius: var(--raio-card); margin-top: 12px; }
-.temporada-inicio b { display: block; font-size: 1.125rem; margin: 4px 0; }
-.temporada-inicio small:not(.rotulo) { color: var(--texto-2); font-size: .9375rem; }
+.temporada-inicio { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: var(--esp-16); align-items: center; padding: var(--esp-16) var(--esp-24); border-radius: var(--raio-card); margin-top: var(--esp-12); }
+.temporada-inicio b { display: block; font-size: var(--fonte-18); margin: var(--esp-4) 0; }
+.temporada-inicio small:not(.rotulo) { color: var(--texto-2); font-size: var(--fonte-15); }
 .temporada-inicio:hover { border-color: var(--borda-forte); text-decoration: none; }
-.hoje-insight.discreto { min-height: 0; padding: 14px 18px; }
+.hoje-insight.discreto { min-height: 0; padding: var(--esp-16) var(--esp-16); }
 .hj-ritmo, .hj-selo { display: block; }
-.faixa-visitante { margin-bottom: 16px; }
-@media (max-width: 700px) { .temporada-inicio { grid-template-columns: minmax(0, 1fr) 36px; padding: 16px 18px; } }
+.faixa-visitante { margin-bottom: var(--esp-16); }
+@media (max-width: 700px) { .temporada-inicio { grid-template-columns: minmax(0, 1fr) 36px; padding: var(--esp-16) var(--esp-16); } }
 
 /* Mobile: card da etapa do dia — as pílulas descem para a largura toda do
    card em vez de espremer o texto numa coluna estreita ao lado da miniatura
    (o texto quebrava em muitas linhas e o card esticava na vertical, com
    vazio ao redor da arte). */
 @media (max-width: 700px) {
-  .hoje-seguir .missao-dia { grid-template-columns: 64px minmax(0, 1fr) 36px; column-gap: 12px; row-gap: 0; padding: 16px;
+  .hoje-seguir .missao-dia { grid-template-columns: 64px minmax(0, 1fr) 36px; column-gap: var(--esp-12); row-gap: 0; padding: var(--esp-16);
     grid-template-areas: "capa rotulo seta" "capa titulo seta" "capa jornada seta" "capa ritmo seta" "capa selo seta" "pilulas pilulas pilulas"; }
   .hoje-seguir .missao-dia.semana-cumprida { grid-template-areas: "capa rotulo rotulo" "capa titulo titulo" "capa jornada jornada" "pilulas pilulas pilulas"; }
   .hoje-seguir .missao-dia > img { grid-area: capa; width: 64px; height: 100%; min-height: 64px; border-radius: var(--raio-m); object-fit: cover; }
-  .hoje-seguir .missao-dia small:not(.rotulo) { font-size: .875rem; }
+  .hoje-seguir .missao-dia small:not(.rotulo) { font-size: var(--fonte-14); }
   .hoje-seguir .missao-dia > span:not(.hj-seta) { display: contents; }
   .hoje-seguir .missao-dia .rotulo { grid-area: rotulo; }
   .hoje-seguir .missao-dia .hj-titulo { grid-area: titulo; }
   .hoje-seguir .missao-dia .hj-jornada { grid-area: jornada; }
   .hoje-seguir .missao-dia .hj-ritmo { grid-area: ritmo; }
   .hoje-seguir .missao-dia .hj-selo { grid-area: selo; }
-  .hoje-seguir .missao-dia .hj-pilulas { grid-area: pilulas; margin-top: 12px; }
+  .hoje-seguir .missao-dia .hj-pilulas { grid-area: pilulas; margin-top: var(--esp-12); }
   .hoje-seguir .missao-dia .hj-seta { grid-area: seta; align-self: center; }
 }
 
 
 /* Piloto Drive AI 2: design ao redor. Os 4 cards das ferramentas (.ini-b)
    ficam exatamente como antes do piloto: tamanho, layout, arte e texto. */
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje { gap: 10px; margin: 4px 0 18px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje { gap: var(--esp-12); margin: var(--esp-4) 0 var(--esp-16); }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje h2 { font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.75rem); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje h2 em { font-style: normal; color: var(--destaque); }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje p { font-size: .9375rem; color: var(--texto-2); }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .aviso-quiz { border-color: transparent; border-radius: var(--raio-card); box-shadow: var(--sombra); font-size: .875rem; line-height: 1.45; padding: 14px 16px; margin-bottom: 18px; }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir { gap: 14px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje p { font-size: var(--fonte-15); color: var(--texto-2); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .aviso-quiz { border-color: transparent; border-radius: var(--raio-card); box-shadow: var(--sombra); font-size: var(--fonte-14); line-height: 1.45; padding: var(--esp-16) var(--esp-16); margin-bottom: var(--esp-16); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir { gap: var(--esp-16); }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .seguir-nivel, :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight, :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .temporada-inicio {
   border-color: transparent; border-radius: var(--raio-card); box-shadow: var(--sombra);
 }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) { display: flex; flex-direction: column; }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .aviso-quiz { order: 0; }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .hoje-cab { order: 1; }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .ini-b { order: 2; margin-bottom: 22px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .ini-b { order: 2; margin-bottom: var(--esp-24); }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .hoje-seguir { order: 3; }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .ini-limite { order: 4; }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > p.fraco { order: 5; }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia { min-height: 0; padding: 18px 20px; }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-titulo { font-size: 1.125rem; line-height: 1.25; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia { min-height: 0; padding: var(--esp-16) var(--esp-24); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-titulo { font-size: var(--fonte-18); line-height: 1.25; }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-ritmo,
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-selo {
   display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical;
-  overflow: hidden; font-size: .8125rem; line-height: 1.35; margin-top: 4px;
+  overflow: hidden; font-size: var(--fonte-13); line-height: 1.35; margin-top: var(--esp-4);
 }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-pilulas { margin-top: 8px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-pilulas { margin-top: var(--esp-8); }
 @media (max-width: 700px) {
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje h2 { font-size: 2.375rem; }
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia {
     grid-template-areas: "capa rotulo seta" "capa titulo seta" "capa ritmo seta" "capa selo seta" "pilulas pilulas pilulas";
-    padding: 14px 16px;
+    padding: var(--esp-16) var(--esp-16);
   }
-  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-titulo { font-size: 1rem; }
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-titulo { font-size: var(--fonte-16); }
 }
 
 /* Botões das ferramentas padronizados (pedido do Pedro, 2026-12-21): os 4
@@ -176,7 +176,7 @@
    raio e largura total do pé do card — no mobile e no desktop. Antes o
    destaque tinha botão de 46px e os outros de 38px, com largura variando
    pelo tamanho do texto. */
-html[data-tema] body:not(.lp) .ini-b-pe .btn, html:not([data-tema]) body:not(.lp) .ini-b-pe .btn { width: 100%; min-height: 46px; height: 46px; padding: 10px 22px; font-size: .9375rem; border-radius: var(--raio-pill); justify-content: center; }
+html[data-tema] body:not(.lp) .ini-b-pe .btn, html:not([data-tema]) body:not(.lp) .ini-b-pe .btn { width: 100%; min-height: 46px; height: 46px; padding: var(--esp-12) var(--esp-24); font-size: var(--fonte-15); border-radius: var(--raio-pill); justify-content: center; }
 /* Cards das ferramentas no mobile com a mesma altura: título e texto
    reservam sempre 2 linhas, então card de título curto não fica menor
    que o vizinho de título longo. O destaque segue maior por hierarquia. */
