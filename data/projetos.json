@@ -6,21 +6,62 @@
  "total": 11,
  "itens": [
   {
-   "slug": "painel",
-   "titulo": "TV da recepção que chama clientes",
-   "linha": "Fotos, avisos e chamada por voz na TV. Use na sua recepção ou venda para clínicas.",
-   "o_que_faz": "Sua recepção chama o cliente na TV, com a voz, sem papel. Você sobe fotos, vídeos e avisos pelo computador e eles aparecem na TV, mesmo se a internet cair.",
-   "ganho": "Tira da recepção o trabalho de gritar nome e trocar cartaz. Vende como serviço de instalação para clínicas e lojas.",
-   "capa": "assets/midia/projetos/painel/capa.webp",
-   "capa_640": "assets/midia/projetos/painel/capa-640.webp",
-   "categoria": "Operação e atendimento",
+   "slug": "zapflow",
+   "titulo": "Atenda, venda e feche contratos pelo WhatsApp com IA",
+   "linha": "A IA atende, a proposta vira contrato e cada funcionário vê só os clientes dele.",
+   "o_que_faz": "O cliente fala no WhatsApp e a IA responde; a conversa vira card no funil, a proposta aceita vira contrato e o contrato vira processo com prazos. Cada funcionário vê só os clientes e tarefas dele, e várias empresas ou unidades cabem num painel só, sem mensalidade.",
+   "ganho": "Atendimento, vendas, contratos e equipe no mesmo lugar, sem mensalidade. Vende como central de atendimento e operação para negócios.",
+   "capa": "assets/midia/projetos/zapflow/capa.webp",
+   "capa_640": "assets/midia/projetos/zapflow/capa-640.webp",
+   "categoria": "Vendas e prospecção",
+   "nivel": "Praticante",
+   "midia": [],
+   "etapas": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto"
+    },
+    {
+     "n": 2,
+     "titulo": "Instale"
+    },
+    {
+     "n": 3,
+     "titulo": "Ligue"
+    },
+    {
+     "n": 4,
+     "titulo": "Configure a empresa"
+    },
+    {
+     "n": 5,
+     "titulo": "Conecte o WhatsApp de teste"
+    }
+   ],
+   "credito": {
+    "codinome": "ZapFlow",
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "repositorio": "https://github.com/matheusmongarde/zapflow"
+   },
+   "presente": false
+  },
+  {
+   "slug": "garimpo",
+   "titulo": "Ache negócios sem site no Google",
+   "linha": "Acha negócios sem site, manda uma prévia pronta pelo WhatsApp e cobra no Pix.",
+   "o_que_faz": "Busca negócios no Google Maps (por exemplo, os que não têm site), gera uma prévia de site para cada um, conversa no WhatsApp, mostra quem abriu a prévia e cobra por link ou Pix.",
+   "ganho": "A prospecção do primeiro contato ao pagamento num lugar só, para quem vende site ou serviço para negócio local.",
+   "capa": "assets/midia/projetos/garimpo/capa.webp",
+   "capa_640": "assets/midia/projetos/garimpo/capa-640.webp",
+   "categoria": "Vendas e prospecção",
    "nivel": "Praticante",
    "midia": [
     {
      "tipo": "imagem",
-     "src": "assets/midia/projetos/painel/tv-chamando.webp",
-     "src_640": "assets/midia/projetos/painel/tv-chamando-640.webp",
-     "legenda": "A TV da recepção chamando o próximo da fila"
+     "src": "assets/midia/projetos/garimpo/inicio.webp",
+     "src_640": "assets/midia/projetos/garimpo/inicio-640.webp",
+     "legenda": "Visão geral dos negócios em andamento"
     }
    ],
    "etapas": [
@@ -34,23 +75,24 @@
     },
     {
      "n": 3,
-     "titulo": "Ligue o painel"
+     "titulo": "Configure"
     },
     {
      "n": 4,
-     "titulo": "Instale o app na TV"
+     "titulo": "Ligue tudo"
     },
     {
      "n": 5,
-     "titulo": "Aceite a TV e publique"
+     "titulo": "Crie a conta"
     }
    ],
    "credito": {
-    "codinome": "Painel Digital",
+    "codinome": "Garimpo",
     "autor": "Matheus Mongarde",
     "licenca": "MIT",
-    "repositorio": "https://github.com/matheusmongarde/painel"
-   }
+    "repositorio": "https://github.com/matheusmongarde/garimpo"
+   },
+   "presente": true
   },
   {
    "slug": "pulse",
@@ -121,202 +163,8 @@
     "autor": "Matheus Mongarde",
     "licenca": "MIT",
     "repositorio": "https://github.com/matheusmongarde/pulse"
-   }
-  },
-  {
-   "slug": "scroll-video",
-   "titulo": "Faça a página em que o vídeo avança com a rolagem",
-   "linha": "O vídeo do imóvel anda conforme a pessoa rola. Venda para imobiliárias.",
-   "o_que_faz": "Converte o vídeo do imóvel, do carro ou do produto numa página em que o vídeo avança com a rolagem, no estilo das páginas da Apple. Você pede ao Claude Code e ele converte o vídeo, monta a página e testa.",
-   "ganho": "Uma página que prende o olho para quem vende imóvel, carro ou produto bonito. Vende como landing premium.",
-   "capa": "assets/midia/projetos/scroll-video/capa.webp",
-   "capa_640": "assets/midia/projetos/scroll-video/capa-640.webp",
-   "categoria": "LP e criativos",
-   "nivel": "Praticante",
-   "midia": [
-    {
-     "tipo": "video",
-     "src": "assets/midia/video/scrollvideo-landing-rolagem.mp4",
-     "poster": "assets/midia/video/scrollvideo-landing-rolagem-poster.webp",
-     "legenda": "A página rolando: o vídeo anda junto"
-    },
-    {
-     "tipo": "video",
-     "src": "assets/midia/video/scrollvideo-casa-mirante.mp4",
-     "poster": "assets/midia/video/scrollvideo-casa-mirante-poster.webp",
-     "legenda": "Tour de apartamento"
-    },
-    {
-     "tipo": "video",
-     "src": "assets/midia/video/scrollvideo-rosso.mp4",
-     "poster": "assets/midia/video/scrollvideo-rosso-poster.webp",
-     "legenda": "Carro com a velocidade ligada à rolagem"
-    }
-   ],
-   "etapas": [
-    {
-     "n": 1,
-     "titulo": "Baixe o projeto"
-    },
-    {
-     "n": 2,
-     "titulo": "Instale a skill"
-    },
-    {
-     "n": 3,
-     "titulo": "Veja os exemplos"
-    },
-    {
-     "n": 4,
-     "titulo": "Faça a sua página"
-    }
-   ],
-   "credito": {
-    "codinome": "Scroll Video",
-    "autor": "Matheus Mongarde",
-    "licenca": "MIT",
-    "repositorio": "https://github.com/matheusmongarde/scroll-video"
-   }
-  },
-  {
-   "slug": "garimpo",
-   "titulo": "Ache negócios sem site no Google",
-   "linha": "Acha negócios sem site, manda uma prévia pronta pelo WhatsApp e cobra no Pix.",
-   "o_que_faz": "Busca negócios no Google Maps (por exemplo, os que não têm site), gera uma prévia de site para cada um, conversa no WhatsApp, mostra quem abriu a prévia e cobra por link ou Pix.",
-   "ganho": "A prospecção do primeiro contato ao pagamento num lugar só, para quem vende site ou serviço para negócio local.",
-   "capa": "assets/midia/projetos/garimpo/capa.webp",
-   "capa_640": "assets/midia/projetos/garimpo/capa-640.webp",
-   "categoria": "Vendas e prospecção",
-   "nivel": "Praticante",
-   "midia": [
-    {
-     "tipo": "imagem",
-     "src": "assets/midia/projetos/garimpo/inicio.webp",
-     "src_640": "assets/midia/projetos/garimpo/inicio-640.webp",
-     "legenda": "Visão geral dos negócios em andamento"
-    }
-   ],
-   "etapas": [
-    {
-     "n": 1,
-     "titulo": "Baixe o projeto"
-    },
-    {
-     "n": 2,
-     "titulo": "Instale"
-    },
-    {
-     "n": 3,
-     "titulo": "Configure"
-    },
-    {
-     "n": 4,
-     "titulo": "Ligue tudo"
-    },
-    {
-     "n": 5,
-     "titulo": "Crie a conta"
-    }
-   ],
-   "credito": {
-    "codinome": "Garimpo",
-    "autor": "Matheus Mongarde",
-    "licenca": "MIT",
-    "repositorio": "https://github.com/matheusmongarde/garimpo"
-   }
-  },
-  {
-   "slug": "zapflow",
-   "titulo": "Atenda, venda e feche contratos pelo WhatsApp com IA",
-   "linha": "A IA atende, a proposta vira contrato e cada funcionário vê só os clientes dele.",
-   "o_que_faz": "O cliente fala no WhatsApp e a IA responde; a conversa vira card no funil, a proposta aceita vira contrato e o contrato vira processo com prazos. Cada funcionário vê só os clientes e tarefas dele, e várias empresas ou unidades cabem num painel só, sem mensalidade.",
-   "ganho": "Atendimento, vendas, contratos e equipe no mesmo lugar, sem mensalidade. Vende como central de atendimento e operação para negócios.",
-   "capa": "assets/midia/projetos/zapflow/capa.webp",
-   "capa_640": "assets/midia/projetos/zapflow/capa-640.webp",
-   "categoria": "Vendas e prospecção",
-   "nivel": "Praticante",
-   "midia": [],
-   "etapas": [
-    {
-     "n": 1,
-     "titulo": "Baixe o projeto"
-    },
-    {
-     "n": 2,
-     "titulo": "Instale"
-    },
-    {
-     "n": 3,
-     "titulo": "Ligue"
-    },
-    {
-     "n": 4,
-     "titulo": "Configure a empresa"
-    },
-    {
-     "n": 5,
-     "titulo": "Conecte o WhatsApp de teste"
-    }
-   ],
-   "credito": {
-    "codinome": "ZapFlow",
-    "autor": "Matheus Mongarde",
-    "licenca": "MIT",
-    "repositorio": "https://github.com/matheusmongarde/zapflow"
-   }
-  },
-  {
-   "slug": "pega-oferta",
-   "titulo": "Grupo de ofertas no automático",
-   "linha": "Garimpa ofertas, põe seu link e posta nos grupos. Você ganha comissão.",
-   "o_que_faz": "Garimpa promoções, troca o link pela sua tag de afiliado e posta no WhatsApp, no Telegram e nas redes, respeitando limite e horário. Mostra de qual grupo veio cada comissão.",
-   "ganho": "O trabalho diário de um grupo de ofertas sai das suas mãos. Liga direto ao modelo Grupo de ofertas.",
-   "capa": "assets/midia/projetos/pega-oferta/capa.webp",
-   "capa_640": "assets/midia/projetos/pega-oferta/capa-640.webp",
-   "categoria": "Afiliados e ofertas",
-   "nivel": "Praticante",
-   "midia": [
-    {
-     "tipo": "imagem",
-     "src": "assets/midia/projetos/pega-oferta/acesso.webp",
-     "src_640": "assets/midia/projetos/pega-oferta/acesso-640.webp",
-     "legenda": "Os módulos: espelho de grupos, trocador de links, cupons e monitor de preço"
-    },
-    {
-     "tipo": "imagem",
-     "src": "assets/midia/projetos/pega-oferta/inicio.webp",
-     "src_640": "assets/midia/projetos/pega-oferta/inicio-640.webp",
-     "legenda": "A tela inicial do painel"
-    }
-   ],
-   "etapas": [
-    {
-     "n": 1,
-     "titulo": "Baixe o projeto"
-    },
-    {
-     "n": 2,
-     "titulo": "Instale e ligue"
-    },
-    {
-     "n": 3,
-     "titulo": "Siga o assistente"
-    },
-    {
-     "n": 4,
-     "titulo": "Teste sem enviar"
-    },
-    {
-     "n": 5,
-     "titulo": "Nas próximas vezes"
-    }
-   ],
-   "credito": {
-    "codinome": "Pega Oferta",
-    "autor": "Matheus Mongarde",
-    "licenca": "MIT",
-    "repositorio": "https://github.com/matheusmongarde/pega-oferta"
-   }
+   },
+   "presente": false
   },
   {
    "slug": "central",
@@ -375,7 +223,8 @@
     "autor": "Matheus Mongarde",
     "licenca": "MIT",
     "repositorio": "https://github.com/matheusmongarde/central"
-   }
+   },
+   "presente": false
   },
   {
    "slug": "skill-prospeccao",
@@ -407,7 +256,8 @@
     "autor": "Matheus Mongarde",
     "licenca": "MIT",
     "repositorio": "https://github.com/matheusmongarde/skill-prospeccao"
-   }
+   },
+   "presente": false
   },
   {
    "slug": "pagecraft",
@@ -439,7 +289,8 @@
     "autor": "Matheus Mongarde",
     "licenca": "MIT",
     "repositorio": "https://github.com/matheusmongarde/pagecraft"
-   }
+   },
+   "presente": false
   },
   {
    "slug": "chicote",
@@ -504,7 +355,64 @@
     "autor": "Matheus Mongarde",
     "licenca": "MIT",
     "repositorio": "https://github.com/matheusmongarde/chicote"
-   }
+   },
+   "presente": false
+  },
+  {
+   "slug": "scroll-video",
+   "titulo": "Faça a página em que o vídeo avança com a rolagem",
+   "linha": "O vídeo do imóvel anda conforme a pessoa rola. Venda para imobiliárias.",
+   "o_que_faz": "Converte o vídeo do imóvel, do carro ou do produto numa página em que o vídeo avança com a rolagem, no estilo das páginas da Apple. Você pede ao Claude Code e ele converte o vídeo, monta a página e testa.",
+   "ganho": "Uma página que prende o olho para quem vende imóvel, carro ou produto bonito. Vende como landing premium.",
+   "capa": "assets/midia/projetos/scroll-video/capa.webp",
+   "capa_640": "assets/midia/projetos/scroll-video/capa-640.webp",
+   "categoria": "LP e criativos",
+   "nivel": "Praticante",
+   "midia": [
+    {
+     "tipo": "video",
+     "src": "assets/midia/video/scrollvideo-landing-rolagem.mp4",
+     "poster": "assets/midia/video/scrollvideo-landing-rolagem-poster.webp",
+     "legenda": "A página rolando: o vídeo anda junto"
+    },
+    {
+     "tipo": "video",
+     "src": "assets/midia/video/scrollvideo-casa-mirante.mp4",
+     "poster": "assets/midia/video/scrollvideo-casa-mirante-poster.webp",
+     "legenda": "Tour de apartamento"
+    },
+    {
+     "tipo": "video",
+     "src": "assets/midia/video/scrollvideo-rosso.mp4",
+     "poster": "assets/midia/video/scrollvideo-rosso-poster.webp",
+     "legenda": "Carro com a velocidade ligada à rolagem"
+    }
+   ],
+   "etapas": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto"
+    },
+    {
+     "n": 2,
+     "titulo": "Instale a skill"
+    },
+    {
+     "n": 3,
+     "titulo": "Veja os exemplos"
+    },
+    {
+     "n": 4,
+     "titulo": "Faça a sua página"
+    }
+   ],
+   "credito": {
+    "codinome": "Scroll Video",
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "repositorio": "https://github.com/matheusmongarde/scroll-video"
+   },
+   "presente": false
   },
   {
    "slug": "cara-propria",
@@ -549,7 +457,110 @@
     "autor": "Matheus Mongarde",
     "licenca": "MIT",
     "repositorio": "https://github.com/matheusmongarde/cara-propria"
-   }
+   },
+   "presente": false
+  },
+  {
+   "slug": "pega-oferta",
+   "titulo": "Grupo de ofertas no automático",
+   "linha": "Garimpa ofertas, põe seu link e posta nos grupos. Você ganha comissão.",
+   "o_que_faz": "Garimpa promoções, troca o link pela sua tag de afiliado e posta no WhatsApp, no Telegram e nas redes, respeitando limite e horário. Mostra de qual grupo veio cada comissão.",
+   "ganho": "O trabalho diário de um grupo de ofertas sai das suas mãos. Liga direto ao modelo Grupo de ofertas.",
+   "capa": "assets/midia/projetos/pega-oferta/capa.webp",
+   "capa_640": "assets/midia/projetos/pega-oferta/capa-640.webp",
+   "categoria": "Afiliados e ofertas",
+   "nivel": "Praticante",
+   "midia": [
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/pega-oferta/acesso.webp",
+     "src_640": "assets/midia/projetos/pega-oferta/acesso-640.webp",
+     "legenda": "Os módulos: espelho de grupos, trocador de links, cupons e monitor de preço"
+    },
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/pega-oferta/inicio.webp",
+     "src_640": "assets/midia/projetos/pega-oferta/inicio-640.webp",
+     "legenda": "A tela inicial do painel"
+    }
+   ],
+   "etapas": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto"
+    },
+    {
+     "n": 2,
+     "titulo": "Instale e ligue"
+    },
+    {
+     "n": 3,
+     "titulo": "Siga o assistente"
+    },
+    {
+     "n": 4,
+     "titulo": "Teste sem enviar"
+    },
+    {
+     "n": 5,
+     "titulo": "Nas próximas vezes"
+    }
+   ],
+   "credito": {
+    "codinome": "Pega Oferta",
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "repositorio": "https://github.com/matheusmongarde/pega-oferta"
+   },
+   "presente": false
+  },
+  {
+   "slug": "painel",
+   "titulo": "TV da recepção que chama clientes",
+   "linha": "Fotos, avisos e chamada por voz na TV. Use na sua recepção ou venda para clínicas.",
+   "o_que_faz": "Sua recepção chama o cliente na TV, com a voz, sem papel. Você sobe fotos, vídeos e avisos pelo computador e eles aparecem na TV, mesmo se a internet cair.",
+   "ganho": "Tira da recepção o trabalho de gritar nome e trocar cartaz. Vende como serviço de instalação para clínicas e lojas.",
+   "capa": "assets/midia/projetos/painel/capa.webp",
+   "capa_640": "assets/midia/projetos/painel/capa-640.webp",
+   "categoria": "Operação e atendimento",
+   "nivel": "Praticante",
+   "midia": [
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/painel/tv-chamando.webp",
+     "src_640": "assets/midia/projetos/painel/tv-chamando-640.webp",
+     "legenda": "A TV da recepção chamando o próximo da fila"
+    }
+   ],
+   "etapas": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto"
+    },
+    {
+     "n": 2,
+     "titulo": "Instale"
+    },
+    {
+     "n": 3,
+     "titulo": "Ligue o painel"
+    },
+    {
+     "n": 4,
+     "titulo": "Instale o app na TV"
+    },
+    {
+     "n": 5,
+     "titulo": "Aceite a TV e publique"
+    }
+   ],
+   "credito": {
+    "codinome": "Painel Digital",
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "repositorio": "https://github.com/matheusmongarde/painel"
+   },
+   "presente": false
   }
  ]
 }

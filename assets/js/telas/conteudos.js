@@ -1,13 +1,13 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, enderecoSeguro, ic, img, video, v640 } from '../ui.js?v=202612220120';
-import * as C from '../conta.js?v=202612220120';
-import * as D from '../dados.js?v=202612220120';
-import * as F from './forbia.js?v=202612220120';
-import { cssDaTela } from '../ui.js?v=202612220120';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612220120';
-import { abasNegocios } from './abas-negocios.js?v=202612220120';
-import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612220120';
-import { textoBiblioteca } from '../busca.js?v=202612220120';
+import { esc, enderecoSeguro, ic, img, video, v640 } from '../ui.js?v=202612220125';
+import * as C from '../conta.js?v=202612220125';
+import * as D from '../dados.js?v=202612220125';
+import * as F from './forbia.js?v=202612220125';
+import { cssDaTela } from '../ui.js?v=202612220125';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612220125';
+import { abasNegocios } from './abas-negocios.js?v=202612220125';
+import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612220125';
+import { textoBiblioteca } from '../busca.js?v=202612220125';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
@@ -23,7 +23,7 @@ export async function projetos() {
         <div class="largo-corpo"><h1>${esc(p.titulo)}</h1><p class="subtitulo">${esc(p.linha)}</p></div></header>
       <div class="grade">${p.itens.map((x) => `<div>${F.card({
         href: `#/projetos/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.linha,
-        pe: 'Ver', feito: C.feito('projeto', x.slug), salvar: { tipo: 'projeto', ref: x.slug } })}</div>`).join('')}</div>`,
+        meta: x.presente ? [F.metaItem('gift', 'Presente do baú')] : [], pe: 'Ver', feito: C.feito('projeto', x.slug), salvar: { tipo: 'projeto', ref: x.slug } })}</div>`).join('')}</div>`,
   };
 }
 

@@ -40,3 +40,8 @@ html[data-tema="claro"] body:not(.lp) .paginas .pag[aria-current] { background: 
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .abas-negocios) .largo.explicacao .largo-corpo { padding: var(--esp-16) var(--esp-16); }
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .abas-negocios) .largo.explicacao .subtitulo { font-size: var(--fonte-14); }
 }
+
+/* Selo de acesso nas abas de Negocios (Pedro, 22/12): Biblioteca e
+   Aprenda em 1 min gratis; Projetos prontos e Negocios com IA Pro. */
+.abas-negocios .aba-acesso { font: 700 var(--fonte-11)/1 var(--drive-font-body); letter-spacing: .04em; text-transform: uppercase; color: var(--texto-3); }
+.abas-negocios a[aria-current="page"] .aba-acesso { color: inherit; opacity: .75; }

@@ -4,11 +4,11 @@
 // As opções vêm do servidor (opcoes_bau_v3); sem o backend novo, cai para as
 // opções dos dados. Quem está em Pro temporário abre baú normalmente: o
 // conteúdo liberado fica para sempre. Só o Pro pago não precisa de baú.
-import { esc, ic, modal, toast } from '../ui.js?v=202612220120';
-import * as C from '../conta.js?v=202612220120';
-import * as D from '../dados.js?v=202612220120';
-import { render } from '../app.js?v=202612220120';
-import { cssDaTela } from '../ui.js?v=202612220120';
+import { esc, ic, modal, toast } from '../ui.js?v=202612220125';
+import * as C from '../conta.js?v=202612220125';
+import * as D from '../dados.js?v=202612220125';
+import { render } from '../app.js?v=202612220125';
+import { cssDaTela } from '../ui.js?v=202612220125';
 await cssDaTela(import.meta.url);
 
 const ROTULO_CLASSE = { comum: 'Bônus de ilha conquistada', especial: 'Bônus especial da Jornada' };
@@ -56,14 +56,22 @@ function pedirConta(premio) {
 }
 
 async function opcoesDosDados(jornadaId) {
+  // Presentes da gamificacao primeiro: alto desejo, porta de entrada
+  // (Negocios: achado no Google/IAs; Projetos: Garimpo). Liberam pelo bau,
+  // pelo mesmo credito de ilha conquistada; o resto continua Pro.
+  const presentes = [
+    { tipo: 'negocio', ref: 'google-maps-e-ias', titulo: 'Seu negócio achado no Google e nas respostas das IAs', de: 'Presente · Negócios com IA' },
+    { tipo: 'projeto', ref: 'garimpo', titulo: 'Ache negócios sem site no Google', de: 'Presente · Projetos prontos' },
+  ].filter((o) => !C.liberado(o.tipo, o.ref));
   const { jornadas } = await D.jornadas();
   const ordem = [...jornadas.filter((j) => j.id === jornadaId), ...jornadas.filter((j) => j.id !== jornadaId)];
   const vistos = new Set();
-  return ordem.flatMap((j) => j.bau || []).filter((o) => {
+  const resto = ordem.flatMap((j) => j.bau || []).filter((o) => {
     const k = `${o.tipo}:${o.ref}`;
     if (vistos.has(k) || C.liberado(o.tipo, o.ref)) return false;
     vistos.add(k); return true;
-  }).slice(0, 3);
+  }).filter((o) => !presentes.some((x) => x.tipo === o.tipo && x.ref === o.ref));
+  return [...presentes, ...resto].slice(0, 3);
 }
 
 // Abre o baú de uma classe usando os créditos reais do servidor.
