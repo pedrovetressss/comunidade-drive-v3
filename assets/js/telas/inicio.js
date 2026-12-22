@@ -1,13 +1,13 @@
 // Início: os 4 cards grandes das ferramentas ficam no topo para todo mundo
 // (Pedro, 18/12). Abaixo vêm etapa de hoje, temporada e insight, sem atalhos
 // pequenos substituindo os cards. Nada some de rota.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612182157';
-import * as C from '../conta.js?v=202612182157';
-import * as D from '../dados.js?v=202612182157';
-import * as F from './forbia.js?v=202612182157';
-import { doDia } from './aprenda.js?v=202612182157';
-import { cardTemporadaInicio } from './temporada.js?v=202612182157';
-import { cssDaTela } from '../ui.js?v=202612182157';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612212311';
+import * as C from '../conta.js?v=202612212311';
+import * as D from '../dados.js?v=202612212311';
+import * as F from './forbia.js?v=202612212311';
+import { doDia } from './aprenda.js?v=202612212311';
+import { cardTemporadaInicio } from './temporada.js?v=202612212311';
+import { cssDaTela } from '../ui.js?v=202612212311';
 await cssDaTela(import.meta.url);
 
 // Ritmo do quiz (1, 4 ou 8 etapas por semana): a meta é teto de empurrão,
@@ -52,7 +52,7 @@ function missaoDoDia(d, nome) {
 
 function faixaVisitante() {
   if (!C.visitante()) return '';
-  return `<p class="aviso-quiz faixa-visitante">${ic('info', 'p')}<span>Você está <b>sem conta</b>: o progresso pode se perder e os geradores do app pedem conta. Sem conta, dá para criar 1 vez na página inicial.</span><a class="btn pequeno" href="#/perfil">Criar conta grátis</a></p>`;
+  return `<p class="aviso-quiz faixa-visitante">${ic('info', 'p')}<span>Sem conta, seu progresso pode se perder.</span><a class="btn pequeno" href="#/perfil">Criar conta grátis</a></p>`;
 }
 function linhaRestantes() {
   if (C.visitante()) return '';
@@ -73,11 +73,11 @@ export async function inicio() {
   const nome = C.visitante() ? '' : primeiroNome(p.nome);
   const comecou = C.missoesFeitas() > 0 || Boolean(p.onboarding_ok);
   const cartoes = [
-    { id: 'pagina', titulo: 'Crie sua página de vendas', texto: 'Diga como quer seu site e a IA monta em 30 segundos.',
+    { id: 'pagina', titulo: 'Sua página de vendas pronta', texto: 'Descreve seu negócio. A IA monta a página, sem programar.',
       capa: 'assets/midia/capas/negocios/site-negocio-local.webp', capa640: 'assets/midia/capas/negocios/site-negocio-local-640.webp', href: '#/ia/pagina', cta: 'Criar minha página' },
-    { id: 'carrossel', titulo: carrossel.titulo, texto: 'Um time de IA que monta seus carrosséis virais, você só aprova.',
+    { id: 'carrossel', titulo: carrossel.titulo, texto: 'Carrossel pronto pra postar. Você só aprova.',
       capa: 'assets/midia/capas/guias/time-social-media-agentes-arte.webp', capa640: 'assets/midia/capas/guias/time-social-media-agentes-arte-640.webp', href: '#/ia/carrossel', cta: 'Montar meus carrosséis' },
-    { id: 'video', titulo: 'Sua animação pronta em segundos', texto: 'A IA monta um vídeo com seu logo pronto pra você postar.', capa: video.capa, href: '#/ia/motion', cta: 'Gerar minha animação' },
+    { id: 'video', titulo: 'Seu vídeo animado pronto', texto: 'Com seu logo, pronto pra postar. Sem editar.', capa: video.capa, href: '#/ia/motion', cta: 'Gerar minha animação' },
     { id: 'jarvis', titulo: 'Crie seu JARVIS', texto: 'Crie seu próprio Assistente Pessoal com IA estilo do HOMEM DE FERRO',
       capa: 'assets/midia/capas/jornadas/jarvis.webp', capa640: 'assets/midia/capas/jornadas/jarvis-640.webp', href: '#/jornada/jarvis', cta: 'Criar meu JARVIS' },
   ];
@@ -86,7 +86,7 @@ export async function inicio() {
         <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
         <span class="ini-b-pe"><span class="btn acao${i ? ' pequeno' : ''}">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span></a>`;
   const grade = `<div class="ini-b">${cartoes.map(card).join('')}</div>`;
-  const insight = ins ? `<a class="card hoje-insight${comecou ? ' discreto' : ''}" href="#/1-minuto">${ins.arte ? `<span class="hj-ic arte" aria-hidden="true">${img(ins.arte, ins.arte_640 || null, '')}</span>` : `<span class="hj-ic" aria-hidden="true">${ic('timer')}</span>`}<span><small class="rotulo">${ic('timer', 'p')} Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b>${ins.o_que_e && !comecou ? `<small class="hj-linha">${esc(ins.o_que_e)}</small>` : ''}</span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>` : '';
+  const insight = ins ? `<a class="card hoje-insight discreto" href="#/1-minuto">${ins.arte ? `<span class="hj-ic arte" aria-hidden="true">${img(ins.arte, ins.arte_640 || null, '')}</span>` : `<span class="hj-ic" aria-hidden="true">${ic('timer')}</span>`}<span><small class="rotulo">${ic('timer', 'p')} Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b>${ins.o_que_e && !comecou ? `<small class="hj-linha">${esc(ins.o_que_e)}</small>` : ''}</span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>` : '';
   const caminho = `<section class="secao hoje-seguir" aria-label="Seu caminho">
         ${dia ? missaoDoDia(dia, nome) : ''}
         ${temporada}
@@ -96,12 +96,6 @@ export async function inicio() {
     titulo: 'Início',
     html: `${faixaVisitante()}
       ${!p.onboarding_ok && !C.admin() ? `<p class="aviso-quiz">${ic('info', 'p')}<span>${esc(q.pulou.aviso)}</span><a class="btn pequeno" href="#/quiz">Responder agora</a></p>` : ''}
-      <div class="hoje-cab">
-      <header class="hoje">
-        <h2>Em que a IA pode te ajudar&nbsp;<em>hoje</em>?</h2>
-        <p>Você segue o passo a passo e sai com o resultado pronto.</p>
-      </header>
-      </div>
       ${grade}${comecou ? `${caminho}${linhaRestantes()}` : `${linhaRestantes()}${caminho}`}
       ${C.admin() ? '<p class="fraco" style="margin-top:32px">Só o administrador vê: "Casos reais" volta para o Início quando houver caso em <code>data/casos.json</code>.</p>' : ''}`,
   };

@@ -3,19 +3,19 @@
 // Carrossel: os slides são desenhados aqui (canvas 1080×1350) e baixados em PNG. Logo e fotos ficam só na memória da sessão.
 // Tudo passa pela Edge Function `drive-on`: ela confere a sessão e o limite do dia, guarda o histórico e chama o Gemini.
 // O navegador só apaga a própria conversa (chat_v3) e lê o próprio uso (ia_uso_hoje_v3), pelo RLS.
-import { esc, ic, toast, copiar } from '../ui.js?v=202612182157';
-import { sb } from '../supabase.js?v=202612182157';
-import { md } from '../markdown.js?v=202612182157';
-import * as C from '../conta.js?v=202612182157';
-import { esfera } from '../esfera.js?v=202612182157';
-import { voltarSimples } from './forbia.js?v=202612182157';
-import { ICONES } from '../icones.js?v=202612182157';
-import { cssDaTela } from '../ui.js?v=202612182157';
+import { esc, ic, toast, copiar } from '../ui.js?v=202612212311';
+import { sb } from '../supabase.js?v=202612212311';
+import { md } from '../markdown.js?v=202612212311';
+import * as C from '../conta.js?v=202612212311';
+import { esfera } from '../esfera.js?v=202612212311';
+import { voltarSimples } from './forbia.js?v=202612212311';
+import { ICONES } from '../icones.js?v=202612212311';
+import { cssDaTela } from '../ui.js?v=202612212311';
 await cssDaTela(import.meta.url);
 // O motor de vídeo (motion.js, 51 KB) só é baixado quando alguém abre a tela de vídeo:
 // antes ele vinha junto com o chat em toda entrada na IA, mesmo sem ninguém gravar nada.
 let _motion = null;
-const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612182157'));
+const carregarMotion = () => _motion || (_motion = import('../motion.js?v=202612212311'));
 
 async function chamar(corpo) {
   const { data, error } = await sb.functions.invoke('drive-on', { body: corpo });
@@ -49,7 +49,7 @@ function semLimite(tipo) {
   const hoje = new Date().toDateString();
   if (C.pro() || C.lembrado(`sinal-ia-${tipo}`) === hoje) return;
   C.lembrar(`sinal-ia-${tipo}`, hoje);
-  setTimeout(() => import('../sinal.js?v=202612182157').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
+  setTimeout(() => import('../sinal.js?v=202612212311').then((m) => m.mostrarSinal('limite')).catch((e) => console.error('Não deu para mostrar o cartão de sinal:', e)), 600);
 }
 
 // =====================================================================================
@@ -74,7 +74,7 @@ async function depoisDeGerar(r) {
     const rev = await C.reivindicarCreditosBau();
     if (rev?.novos > 0) {
       toast('Sua criação liberou o bônus que estava esperando.', 'gift', 6000);
-      const B = await import('./bau.js?v=202612182157');
+      const B = await import('./bau.js?v=202612212311');
       await B.mostrarBauClasse(rev.creditos_bau?.especial > 0 ? 'especial' : 'comum');
     }
   } catch (erro) { console.warn('Sem créditos de baú para reivindicar agora.', erro); }
