@@ -2127,3 +2127,22 @@ html[data-tema="marca"] body:not(.lp) .abas-negocios a[aria-current="page"] .ic 
     padding-top: max(calc(16px + env(safe-area-inset-top, 0px)), 56px);
   }
 }
+/* Menu inferior perto da base + fundo uniforme (prints reais do Pedro, 22/12):
+   antes bottom calc(10px + safe-area*.35) = ~22px no iPhone (inset 34px),
+   vao grande no navegador embutido. Agora navegador 8px fixos; instalado
+   calc(6px + inset*.2) = ~13px, respiro pequeno sem colar no indicador home.
+   Faixa de dois tons na Jornada: html sem fundo, so body pintado; area fora
+   do body (overscroll/abaixo da viewport) mostrava outro tom. html passa a
+   ter o mesmo fundo do tema, so no app. */
+html[data-tema="claro"]:has(body:not(.lp)) { background: #f2f2f5; }
+html[data-tema="marca"]:has(body:not(.lp)), html:not([data-tema]):has(body:not(.lp)) { background: #160a2e; }
+@media (max-width: 900px) {
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
+    bottom: 8px;
+  }
+}
+@media (max-width: 900px) and (display-mode: standalone) {
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px) * .2);
+  }
+}
