@@ -170,3 +170,17 @@
   }
   :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .hoje-seguir .missao-dia .hj-titulo { font-size: 1rem; }
 }
+
+/* Botões das ferramentas padronizados (pedido do Pedro, 2026-12-21): os 4
+   cards de Criar com IA usam o mesmo botão — mesma altura, padding, fonte,
+   raio e largura total do pé do card — no mobile e no desktop. Antes o
+   destaque tinha botão de 46px e os outros de 38px, com largura variando
+   pelo tamanho do texto. */
+body:not(.lp) .ini-b-pe .btn { width: 100%; min-height: 46px; padding: 10px 22px; font-size: .9375rem; border-radius: 999px; justify-content: center; }
+/* Cards das ferramentas no mobile com a mesma altura: título e texto
+   reservam sempre 2 linhas, então card de título curto não fica menor
+   que o vizinho de título longo. O destaque segue maior por hierarquia. */
+@media (max-width: 700px) {
+  body:not(.lp) .ini-b-card:not(.destaque) .ini-b-txt h2 { min-height: 2.16em; }
+  body:not(.lp) .ini-b-card:not(.destaque) .ini-b-txt p { min-height: 3em; }
+}
