@@ -20,6 +20,6 @@
 [data-tema="claro"] .cartao-login .logo-escuro { display: inline-block !important; }
 
 /* Design Drive AI 2: entrada com card macio; arte e card escuro preservados. */
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .cartao-login { border-radius: 28px; padding: 36px; }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .cartao-login .campo input { min-height: 54px; border-radius: 16px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .cartao-login { border-radius: var(--raio-xl); padding: 36px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .cartao-login .campo input { min-height: 54px; border-radius: var(--raio-g); }
 @media (max-width: 520px) { :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .cartao-login { padding: 26px 20px; } }

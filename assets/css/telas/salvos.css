@@ -4,4 +4,4 @@
 .salvo-linha > a > .ic:last-child { display: none; }
 
 /* Design Drive AI 2: Salvos no mesmo sistema. */
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .salvo-linha { border-color: transparent; border-radius: 22px; box-shadow: var(--sombra); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .salvo-linha { border-color: transparent; border-radius: var(--raio-card); box-shadow: var(--sombra); }

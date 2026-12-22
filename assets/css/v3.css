@@ -1556,6 +1556,14 @@ body:not(.lp) {
   --drive-texto-sobre-noite: #e2d9f7;
   --drive-foco: 3px solid #c6f542;
   font-family: 'Archivo', system-ui, sans-serif;
+  /* Fase 2 (21/12): escala fechada a partir dos tokens da LP do perfil.
+     Raio, fonte e espacamento do app so nestes degraus; cor so via variavel. */
+  --raio-p: 8px; --raio-m: 12px; --raio-g: 16px; --raio-card: 22px; --raio-xl: 28px; --raio-pill: 999px;
+  --fonte-10: .625rem; --fonte-11: .6875rem; --fonte-12: .75rem; --fonte-13: .8125rem;
+  --fonte-14: .875rem; --fonte-15: .9375rem; --fonte-16: 1rem; --fonte-17: 1.0625rem;
+  --fonte-18: 1.125rem; --fonte-20: 1.25rem; --fonte-22: 1.375rem; --fonte-24: 1.5rem;
+  --esp-4: 4px; --esp-8: 8px; --esp-12: 12px; --esp-16: 16px; --esp-24: 24px; --esp-32: 32px; --esp-40: 40px;
+  --drive-card: #1b1233; --pro-ouro: #ffd66b; --pro-ambar: #f5a623; --pro-laranja: #ff8a3d;
 }
 body:not(.lp) h1, body:not(.lp) h2, body:not(.lp) h4 { font-family: 'Archivo', system-ui, sans-serif; font-weight: 800; }
 body:not(.lp) .marca-link b { font-family: 'Archivo', system-ui, sans-serif; font-weight: 800; }

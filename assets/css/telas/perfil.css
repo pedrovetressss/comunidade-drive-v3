@@ -25,7 +25,7 @@ a.voce-card:hover { border-color: var(--borda-forte); text-decoration: none; }
 .voce-mini .voce-txt small a { font-weight: 700; }
 .voce-config { padding: 4px; display: grid; }
 .voce-linha { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center;
-  min-height: 48px; padding: 8px 10px; border-radius: 12px; text-decoration: none; color: var(--texto);
+  min-height: 48px; padding: 8px 10px; border-radius: var(--raio-m); text-decoration: none; color: var(--texto);
   background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer; width: 100%; }
 a.voce-linha:hover, button.voce-linha:hover { background: var(--hover-fundo); text-decoration: none; }
 .voce-linha > .ic:first-child { color: var(--destaque); }

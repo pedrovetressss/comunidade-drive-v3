@@ -41,7 +41,7 @@
 }
 @media (max-width: 700px) {
   .ini-b { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .ini-b-card { border-radius: 20px; }
+  .ini-b-card { border-radius: var(--raio-card); }
   .ini-b-card.destaque .ini-b-capa { aspect-ratio: 16 / 9; height: auto; }
   .ini-b-card.destaque .ini-b-capa::after { inset: auto 0 0; width: auto; height: 45%; background: linear-gradient(transparent, var(--superficie)); }
   .ini-b-card.destaque .ini-b-corpo { padding: 4px 20px 22px; margin-top: -28px; }
@@ -66,28 +66,28 @@
   .hoje-seguir { grid-template-columns: minmax(0, 1fr); }
 }
 /* Tema claro: o card de destaque do Início fica escuro, como palco da arte (sem faixa cinza entre o branco e a arte) */
-[data-tema="claro"] .ini-b-card.destaque { --superficie: #12052a; --texto: #fff; --texto-2: #d9ccf5; --texto-3: #b3a3d6; color: var(--texto); }
+[data-tema="claro"] .ini-b-card.destaque { --superficie: var(--drive-noite); --texto: #fff; --texto-2: #d9ccf5; --texto-3: #b3a3d6; color: var(--texto); }
 
 /* Missão de hoje e Insight do dia: mesma altura, arte e ícone grandes, título forte e a seta como botão */
-.hoje-seguir .seguir-nivel, .hoje-seguir .hoje-insight { grid-template-columns: 96px minmax(0, 1fr) 44px; gap: 20px; padding: 22px 24px; min-height: 148px; align-items: center; border-radius: 22px; }
-.hoje-seguir .seguir-nivel img { width: 96px; height: 96px; border-radius: 18px; }
+.hoje-seguir .seguir-nivel, .hoje-seguir .hoje-insight { grid-template-columns: 96px minmax(0, 1fr) 44px; gap: 20px; padding: 22px 24px; min-height: 148px; align-items: center; border-radius: var(--raio-card); }
+.hoje-seguir .seguir-nivel img { width: 96px; height: 96px; border-radius: var(--raio-g); }
 .hoje-seguir .rotulo { display: inline-block; margin: 0 0 6px; color: var(--destaque); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .hoje-seguir b { display: block; font-size: 1.25rem; line-height: 1.2; letter-spacing: -.01em; }
 .hoje-seguir .seguir-nivel small:not(.rotulo), .hoje-seguir .hoje-insight small:not(.rotulo) { font-size: .9375rem; color: var(--texto-2); margin: 6px 0 0; }
 /* Pílulas do cartão da missão: sequência e missões já feitas, número em destaque como no nível */
 .hj-pilulas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.hoje-seguir .hj-seq, .hoje-seguir .hj-feitas { display: inline-flex !important; align-items: center; gap: 6px; margin: 0 !important; padding: 5px 12px; border-radius: 16px;
+.hoje-seguir .hj-seq, .hoje-seguir .hj-feitas { display: inline-flex !important; align-items: center; gap: 6px; margin: 0 !important; padding: 5px 12px; border-radius: var(--raio-g);
   max-width: 100%; line-height: 1.35; color: var(--texto) !important; font-size: .875rem !important; }
 .hoje-seguir .hj-seq { background: color-mix(in srgb, var(--destaque) 12%, transparent); }
 .hoje-seguir .hj-feitas { background: color-mix(in srgb, var(--texto) 7%, transparent); white-space: nowrap; }
 .hoje-seguir .hj-seq > span { text-wrap: balance; }
 .hoje-seguir .hj-seq .ic, .hoje-seguir .hj-feitas .ic { width: 18px; height: 18px; flex: none; }
-.hoje-seguir .hj-seq .ic { color: #ff8a3d; }
+.hoje-seguir .hj-seq .ic { color: var(--pro-laranja); }
 .hoje-seguir .hj-feitas .ic { color: var(--destaque); }
-.hj-ic { width: 96px; height: 96px; border-radius: 18px; display: grid; place-items: center;
+.hj-ic { width: 96px; height: 96px; border-radius: var(--raio-g); display: grid; place-items: center;
   background: linear-gradient(145deg, color-mix(in srgb, var(--destaque) 30%, var(--superficie)), var(--superficie)); border: 1px solid color-mix(in srgb, var(--destaque) 35%, transparent); }
 .hj-ic .ic { width: 42px; height: 42px; color: var(--destaque); }
-.hj-seta { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--destaque); color: #1b0039; transition: transform .2s; }
+.hj-seta { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--destaque); color: var(--drive-noite); transition: transform .2s; }
 .hj-seta .ic { width: 20px; height: 20px; }
 .hoje-seguir a:hover .hj-seta { transform: translateX(3px); }
 @media (max-width: 700px) {
@@ -106,7 +106,7 @@
 .hoje-seguir .hj-seq b, .hoje-seguir .hj-feitas b { display: inline; font-size: .9375rem; }
 
 /* Pacote aprovado: card da temporada, atalhos menores, ritmo e selo */
-.temporada-inicio { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 16px; align-items: center; padding: 18px 24px; border-radius: 22px; margin-top: 12px; }
+.temporada-inicio { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 16px; align-items: center; padding: 18px 24px; border-radius: var(--raio-card); margin-top: 12px; }
 .temporada-inicio b { display: block; font-size: 1.125rem; margin: 4px 0; }
 .temporada-inicio small:not(.rotulo) { color: var(--texto-2); font-size: .9375rem; }
 .temporada-inicio:hover { border-color: var(--borda-forte); text-decoration: none; }
@@ -123,7 +123,7 @@
   .hoje-seguir .missao-dia { grid-template-columns: 64px minmax(0, 1fr) 36px; column-gap: 12px; row-gap: 0; padding: 16px;
     grid-template-areas: "capa rotulo seta" "capa titulo seta" "capa jornada seta" "capa ritmo seta" "capa selo seta" "pilulas pilulas pilulas"; }
   .hoje-seguir .missao-dia.semana-cumprida { grid-template-areas: "capa rotulo rotulo" "capa titulo titulo" "capa jornada jornada" "pilulas pilulas pilulas"; }
-  .hoje-seguir .missao-dia > img { grid-area: capa; width: 64px; height: 100%; min-height: 64px; border-radius: 14px; object-fit: cover; }
+  .hoje-seguir .missao-dia > img { grid-area: capa; width: 64px; height: 100%; min-height: 64px; border-radius: var(--raio-m); object-fit: cover; }
   .hoje-seguir .missao-dia small:not(.rotulo) { font-size: .875rem; }
   .hoje-seguir .missao-dia > span:not(.hj-seta) { display: contents; }
   .hoje-seguir .missao-dia .rotulo { grid-area: rotulo; }
@@ -142,10 +142,10 @@
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje h2 { font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.75rem); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje h2 em { font-style: normal; color: var(--destaque); }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje p { font-size: .9375rem; color: var(--texto-2); }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .aviso-quiz { border-color: transparent; border-radius: 20px; box-shadow: var(--sombra); font-size: .875rem; line-height: 1.45; padding: 14px 16px; margin-bottom: 18px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .aviso-quiz { border-color: transparent; border-radius: var(--raio-card); box-shadow: var(--sombra); font-size: .875rem; line-height: 1.45; padding: 14px 16px; margin-bottom: 18px; }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir { gap: 14px; }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .seguir-nivel, :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight, :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .temporada-inicio {
-  border-color: transparent; border-radius: 24px; box-shadow: var(--sombra);
+  border-color: transparent; border-radius: var(--raio-card); box-shadow: var(--sombra);
 }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) { display: flex; flex-direction: column; }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .aviso-quiz { order: 0; }
@@ -176,7 +176,7 @@
    raio e largura total do pé do card — no mobile e no desktop. Antes o
    destaque tinha botão de 46px e os outros de 38px, com largura variando
    pelo tamanho do texto. */
-html[data-tema] body:not(.lp) .ini-b-pe .btn, html:not([data-tema]) body:not(.lp) .ini-b-pe .btn { width: 100%; min-height: 46px; height: 46px; padding: 10px 22px; font-size: .9375rem; border-radius: 999px; justify-content: center; }
+html[data-tema] body:not(.lp) .ini-b-pe .btn, html:not([data-tema]) body:not(.lp) .ini-b-pe .btn { width: 100%; min-height: 46px; height: 46px; padding: 10px 22px; font-size: .9375rem; border-radius: var(--raio-pill); justify-content: center; }
 /* Cards das ferramentas no mobile com a mesma altura: título e texto
    reservam sempre 2 linhas, então card de título curto não fica menor
    que o vizinho de título longo. O destaque segue maior por hierarquia. */
@@ -192,7 +192,7 @@ html[data-tema] body:not(.lp) .ini-b-pe .btn, html:not([data-tema]) body:not(.lp
    parte inferior branca desconectada da arte no tema Claro.
    O destaque continua maior; borda e estrutura, nao. */
 body:not(.lp) .ini-b-card {
-  --superficie: #1b1233; --texto: #f4f1ff; --texto-2: #e2d9f7; --texto-3: #c9bdf0;
+  --superficie: var(--drive-card); --texto: #f4f1ff; --texto-2: #e2d9f7; --texto-3: #c9bdf0;
   background: var(--superficie); color: var(--texto);
   border: 1px solid rgba(244, 241, 255, .16); outline: none;
 }

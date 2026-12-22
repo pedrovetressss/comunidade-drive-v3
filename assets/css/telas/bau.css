@@ -4,5 +4,5 @@
 .bau-op:has(input:disabled) { opacity: .5; cursor: default; }
 
 /* Design Drive AI 2: opções do bônus como componentes grandes. */
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .bau-op { border-color: transparent; border-radius: 22px; box-shadow: var(--sombra); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .bau-op { border-color: transparent; border-radius: var(--raio-card); box-shadow: var(--sombra); }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .bau-op:has(input:checked) { outline: 3px solid var(--destaque); outline-offset: 2px; }

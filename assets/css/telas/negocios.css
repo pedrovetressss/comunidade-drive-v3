@@ -5,8 +5,8 @@
 .card-etiquetas { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 /* Selo Premium (o mesmo de jornada.css): o card da Engenharia em Negócios usa, então a regra
    mora aqui também, sem depender do CSS da Season ter carregado antes */
-.selo-premium { display: inline-block; font: 800 .6875rem/1 var(--drive-font-body); letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 6px;
-  background: linear-gradient(135deg, #ffd66b, #f5a623); color: #2a1600; white-space: nowrap; }
+.selo-premium { display: inline-block; font: 800 .6875rem/1 var(--drive-font-body); letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: var(--raio-p);
+  background: linear-gradient(135deg, var(--pro-ouro), var(--pro-ambar)); color: #2a1600; white-space: nowrap; }
 .selo-premium.pequeno { font-size: .625rem; padding: 3px 6px; }
 /* Título do card das jornadas fica sob o grupo (h2) */
 .jornadas-negocios .item h3 { font: 700 1.0625rem/1.3 var(--drive-font-body); letter-spacing: 0;
@@ -17,12 +17,12 @@
    depender do CSS da Biblioteca ter carregado antes (o mesmo do selo Premium acima). */
 .cab-linha .filtros { margin: 0; }
 .cab-linha .filtro { min-height: 44px; padding: 8px 16px; }
-.paginas .pag { min-width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); font: inherit; font-weight: 700; cursor: pointer; }
-.paginas .pag[aria-current] { background: #c8f53c; color: #12052a; border-color: transparent; }
+.paginas .pag { min-width: 44px; height: 44px; border-radius: var(--raio-m); border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); font: inherit; font-weight: 700; cursor: pointer; }
+.paginas .pag[aria-current] { background: #c8f53c; color: var(--drive-noite); border-color: transparent; }
 .cab-linha .filtro-lista { margin: 0; flex: 1 1 280px; }
 
 /* Redesenho Taste 18/12: um lima só; página atual por contraste */
-.paginas .pag { border-radius: 999px; background: transparent; }
+.paginas .pag { border-radius: var(--raio-pill); background: transparent; }
 .paginas .pag[aria-current] { background: var(--ativo-fundo); color: var(--texto); border-color: var(--borda-forte); }
 .selo-premium { background: #f5c542; letter-spacing: .04em; }
 

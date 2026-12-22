@@ -34,7 +34,7 @@ body:not(.lp) .ilha.atual .ilha-img::before {
 /* Hierarquia da etapa (proposta C): rotulo mono pequeno e apagado, titulo forte.
    Sem "Abrir" no JS: clicar na ilha ja entra. */
 body:not(.lp) .ilha-txt .ilha-rotulo { font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-3); }
+  font-size: .625rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-3); }
 body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: 1rem; font-weight: 800; line-height: 1.3; }
 .ilha.trancada .ilha-img img { filter: brightness(.94) saturate(1.06) drop-shadow(0 calc(1.2 * var(--u, 1cqw)) calc(1.6 * var(--u, 1cqw)) rgba(5, 0, 20, .55)); }
 .ilha a:hover .ilha-img, .ilha a:focus-visible .ilha-img { filter: brightness(1.15); }
@@ -60,7 +60,7 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: 1rem; font-weight: 800; li
   .ilhas-3d .trilha.estreita { display: block; }
   .jornada-ilhas.caminho-rolavel .ilha.esq .ilha-txt { left: 21cqw; width: 48cqw; justify-items: start; text-align: left; }
   .jornada-ilhas.caminho-rolavel .ilha.dir .ilha-txt { left: auto; right: 21cqw; width: 48cqw; justify-items: end; text-align: right; }
-  .jornada-ilhas.caminho-rolavel .ilha-txt b { font-size: .85rem; line-height: 1.3; }
+  .jornada-ilhas.caminho-rolavel .ilha-txt b { font-size: .875rem; line-height: 1.3; }
   .jornada-ilhas.caminho-rolavel .ilha-img:not(.redonda) { width: 38cqw; }
   .jornada-ilhas.caminho-rolavel .ilha-img.redonda { width: 34cqw; }
 }
@@ -101,8 +101,8 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: 1rem; font-weight: 800; li
 .ilha.feita .ilha-img img { filter: drop-shadow(0 0 1.1cqw rgba(223, 255, 63, .4)) drop-shadow(0 1.2cqw 1.6cqw rgba(5, 0, 20, .55)); }
 /* ---------- Ajustes 3 · Parte 1 ---------- */
 /* Selo Premium das ilhas Pro (mesmo formato do selo PRO) */
-.selo-premium { display: inline-block; font: 800 .6875rem/1 var(--drive-font-body); letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: 6px;
-  background: linear-gradient(135deg, #ffd66b, #f5a623); color: #2a1600; white-space: nowrap; }
+.selo-premium { display: inline-block; font: 800 .6875rem/1 var(--drive-font-body); letter-spacing: .08em; text-transform: uppercase; padding: 4px 8px; border-radius: var(--raio-p);
+  background: linear-gradient(135deg, var(--pro-ouro), var(--pro-ambar)); color: #2a1600; white-space: nowrap; }
 .selo-premium.pequeno { font-size: .625rem; padding: 3px 6px; }
 .salvavel .carimbo { top: 58px; }
 @media (max-width: 700px) {
@@ -142,7 +142,7 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: 1rem; font-weight: 800; li
 }
 /* Botão premium discreto da ilha trancada: só contorno dourado fino, sem brilho nem preenchimento —
    o cadeado já está sobre a ilha, então o botão não repete o ícone */
-.btn-premium-ilha { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 99px;
+.btn-premium-ilha { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: var(--raio-pill);
   font: 800 .625rem/1 var(--drive-font-body); letter-spacing: .14em; text-transform: uppercase;
   color: #d9b45c; border: 1px solid color-mix(in srgb, #d9b45c 55%, transparent);
   background: color-mix(in srgb, #d9b45c 8%, transparent); }
@@ -161,10 +161,10 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: 1rem; font-weight: 800; li
   border: 1px solid color-mix(in srgb, var(--drive-roxo) 55%, transparent); }
 .season-grupo-cab h2 { font-size: 1.625rem; }
 .season-jornada { margin-top: 28px; }
-.season-jornada-cab { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 16px;
+.season-jornada-cab { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: var(--raio-g);
   border: 1px solid var(--borda); background: var(--superficie); color: inherit; text-decoration: none; }
 .season-jornada-cab:hover { border-color: var(--borda-forte); text-decoration: none; }
-.season-jornada-capa { flex: none; width: 76px; height: 76px; border-radius: 14px; overflow: hidden; background: var(--superficie-2); }
+.season-jornada-capa { flex: none; width: 76px; height: 76px; border-radius: var(--raio-m); overflow: hidden; background: var(--superficie-2); }
 .season-jornada-capa img { width: 100%; height: 100%; object-fit: cover; }
 .season-jornada-txt { display: grid; gap: 3px; min-width: 0; }
 .season-jornada-txt h3 { font-size: 1.1875rem; }
@@ -188,7 +188,7 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: 1rem; font-weight: 800; li
      sem roubar largura dele. */
   .season-jornada-cab { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto;
     column-gap: 12px; padding: 12px; }
-  .season-jornada-capa { align-self: center; width: 56px; height: 56px; border-radius: 12px; }
+  .season-jornada-capa { align-self: center; width: 56px; height: 56px; border-radius: var(--raio-m); }
   .season-jornada-txt h3 { font-size: 1.0625rem; }
   .season-jornada-meta { margin-left: 0; font-size: .8125rem; }
 }
@@ -197,21 +197,21 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: 1rem; font-weight: 800; li
    mesmos. O grupo ganha cabeçalho maior e desejável, as ilhas crescem de escala até a última,
    bem maior, com brilho dourado/lima contido, e a ilha bloqueada continua mostrando a arte
    (sem apagar a ponto de virar um cadeado comum). O certificado fecha o caminho como recompensa. */
-.season-grupo-apice { border-top: 1px solid color-mix(in srgb, #f5a623 45%, transparent); padding-top: 52px;
+.season-grupo-apice { border-top: 1px solid color-mix(in srgb, var(--pro-ambar) 45%, transparent); padding-top: 52px;
   background: radial-gradient(62% 340px at 50% 0, rgba(255, 214, 107, .10), transparent 72%),
     radial-gradient(40% 260px at 82% 120px, rgba(223, 255, 63, .05), transparent 70%); }
 .season-grupo-apice .season-grupo-cab { gap: 16px; margin-bottom: 20px; }
 .season-grupo-apice .season-grupo-n { width: 54px; height: 54px; font-size: 1.375rem; color: #2a1600;
-  background: linear-gradient(135deg, #ffd66b, #f5a623); border-color: transparent;
+  background: linear-gradient(135deg, var(--pro-ouro), var(--pro-ambar)); border-color: transparent;
   box-shadow: 0 0 26px rgba(245, 166, 35, .35); }
 .season-grupo-apice .season-grupo-cab h2 { font-size: 2.375rem; }
-.season-jornada-apice .season-jornada-cab { gap: 20px; padding: 22px 24px; border-radius: 20px;
-  border-color: color-mix(in srgb, #f5a623 42%, transparent);
-  background: linear-gradient(135deg, color-mix(in srgb, #f5a623 13%, var(--superficie)), var(--superficie) 58%);
+.season-jornada-apice .season-jornada-cab { gap: 20px; padding: 22px 24px; border-radius: var(--raio-card);
+  border-color: color-mix(in srgb, var(--pro-ambar) 42%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pro-ambar) 13%, var(--superficie)), var(--superficie) 58%);
   box-shadow: var(--sombra), 0 0 34px rgba(245, 166, 35, .12); }
-.season-jornada-apice .season-jornada-cab:hover { border-color: color-mix(in srgb, #f5a623 65%, transparent); }
-.season-jornada-apice .season-jornada-capa { width: 112px; height: 112px; border-radius: 18px;
-  border: 1px solid color-mix(in srgb, #ffd66b 38%, transparent);
+.season-jornada-apice .season-jornada-cab:hover { border-color: color-mix(in srgb, var(--pro-ambar) 65%, transparent); }
+.season-jornada-apice .season-jornada-capa { width: 112px; height: 112px; border-radius: var(--raio-g);
+  border: 1px solid color-mix(in srgb, var(--pro-ouro) 38%, transparent);
   box-shadow: 0 10px 28px rgba(5, 0, 20, .45), 0 0 22px rgba(245, 166, 35, .18); }
 .season-jornada-apice .season-jornada-txt { gap: 6px; flex: 1; }
 .season-jornada-apice .season-jornada-txt small { display: block; -webkit-line-clamp: unset; overflow: visible; }
@@ -249,13 +249,13 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: 1rem; font-weight: 800; li
     drop-shadow(0 calc(1.2 * var(--u, 1cqw)) calc(1.6 * var(--u, 1cqw)) rgba(5, 0, 20, .55)); }
 .season-jornada-apice .ilha.trancada .ilha-txt b { color: var(--texto); }
 .season-jornada-apice .ilha-cadeado .ic { width: 32px; height: 32px; padding: 7px; box-sizing: border-box;
-  border-radius: 50%; color: #ffd66b; background: rgba(20, 8, 40, .72);
-  border: 1px solid color-mix(in srgb, #ffd66b 55%, transparent); }
+  border-radius: 50%; color: var(--pro-ouro); background: rgba(20, 8, 40, .72);
+  border: 1px solid color-mix(in srgb, var(--pro-ouro) 55%, transparent); }
 .season-jornada-apice .ilha:nth-child(7) .ilha-cadeado .ic { width: 22px; height: 22px; padding: 5px; transform: translate(64%, -72%); }
 /* O certificado fecha o caminho como recompensa do ápice: moeda maior, moldura dourada e brilho */
-.season-jornada-apice .linha-cert { gap: 18px; padding: 20px 22px; border-radius: 18px; font-size: 1.0625rem;
-  border-color: color-mix(in srgb, #f5a623 52%, transparent);
-  background: linear-gradient(135deg, color-mix(in srgb, #f5a623 15%, var(--superficie)), var(--superficie) 62%);
+.season-jornada-apice .linha-cert { gap: 18px; padding: 20px 22px; border-radius: var(--raio-g); font-size: 1.0625rem;
+  border-color: color-mix(in srgb, var(--pro-ambar) 52%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pro-ambar) 15%, var(--superficie)), var(--superficie) 62%);
   box-shadow: var(--sombra), 0 0 30px rgba(245, 166, 35, .14); }
 .season-jornada-apice .linha-cert .selo-linha { width: 88px; }
 @container (min-width: 560px) {
@@ -269,8 +269,8 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: 1rem; font-weight: 800; li
   .season-grupo-apice .season-grupo-n { width: 46px; height: 46px; font-size: 1.1875rem; }
   .season-grupo-apice .season-grupo-cab h2 { font-size: 1.875rem; }
   .season-jornada-apice .season-jornada-cab { grid-template-columns: 72px minmax(0, 1fr) auto; column-gap: 14px; padding: 16px; }
-  .season-jornada-apice .season-jornada-capa { width: 72px; height: 72px; border-radius: 14px; }
-  .season-jornada-apice .season-jornada-txt h3 { font-size: 1.3125rem; }
+  .season-jornada-apice .season-jornada-capa { width: 72px; height: 72px; border-radius: var(--raio-m); }
+  .season-jornada-apice .season-jornada-txt h3 { font-size: 1.375rem; }
   .season-jornada-apice .season-jornada-txt small { font-size: .9375rem; }
   /* No celular a última ilha cresce menos que no desktop, para a arte não sair da tela */
   .season-jornada-apice .ilha:nth-child(6) { --escala: 1.2; }
@@ -317,7 +317,7 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: 1rem; font-weight: 800; li
    capa sangrando na altura toda, como já era. Título no tamanho de antes,
    porque o título da jornada é longo e no tamanho do Negócios o card
    ficava bem mais alto que o de referência (medido nos prints). */
-.jornada-atual { border-radius: 20px; }
+.jornada-atual { border-radius: var(--raio-card); }
 .jornada-atual.largo.explicacao .midia { aspect-ratio: auto; height: 100%; width: 100%; min-height: 0; }
 .jornada-atual.largo.explicacao .largo-corpo { gap: 6px; }
 .jornada-atual h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); line-height: 1.12; }
@@ -332,12 +332,12 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: 1rem; font-weight: 800; li
 
 
 /* Piloto Drive AI 2: topo e marcos como cards macios, mapa intacto. */
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual { border-color: transparent; border-radius: 28px; box-shadow: var(--sombra); margin-bottom: 32px; }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .season-jornada-cab { border-color: transparent; border-radius: 22px; box-shadow: var(--sombra); padding: 16px; }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .season-jornada-capa { border-radius: 16px; }
-:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .etiqueta-voce { border-radius: 999px; box-shadow: var(--sombra); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual { border-color: transparent; border-radius: var(--raio-xl); box-shadow: var(--sombra); margin-bottom: 32px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .season-jornada-cab { border-color: transparent; border-radius: var(--raio-card); box-shadow: var(--sombra); padding: 16px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .season-jornada-capa { border-radius: var(--raio-g); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .etiqueta-voce { border-radius: var(--raio-pill); box-shadow: var(--sombra); }
 @media (max-width: 700px) {
-  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual { border-radius: 24px; }
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual { border-radius: var(--raio-card); }
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual-txt { padding: 16px; }
 }
 
