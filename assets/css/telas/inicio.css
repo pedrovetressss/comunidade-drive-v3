@@ -201,3 +201,57 @@ body:not(.lp) .ini-b-card:hover, body:not(.lp) .ini-b-card:active {
 }
 body:not(.lp) .ini-b-txt h2 { color: var(--texto); }
 body:not(.lp) .ini-b-txt p { color: var(--texto-2); }
+
+/* 3 cards do Início no token da LP do perfil (print real do Pedro, 22/12):
+   etapa de hoje, Em alta e Insight com mesma estrutura. Antes: selo 12px
+   letter-spacing .08em fora do mono, capa da missão height:100% sobrepondo
+   a pílula, hj-selo cortado em 1 linha com reticências, temporada padding
+   16/24 e título 18px sem coluna de arte, seta 36px no mobile. */
+body:not(.lp) .hoje-seguir { gap: var(--esp-16); }
+body:not(.lp) .hoje-seguir .missao-dia,
+body:not(.lp) .hoje-seguir .temporada-inicio,
+body:not(.lp) .hoje-seguir .hoje-insight {
+  padding: var(--esp-16); margin-top: 0; border-radius: var(--raio-card);
+  border: 1px solid var(--borda); background: var(--superficie); box-shadow: var(--sombra);
+}
+body:not(.lp) .hoje-seguir .rotulo {
+  font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: var(--fonte-11);
+  font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  line-height: 1.5; margin: 0 0 var(--esp-8); text-wrap: balance;
+}
+body:not(.lp) .hoje-seguir .hj-titulo,
+body:not(.lp) .hoje-seguir .temporada-inicio b,
+body:not(.lp) .hoje-seguir .hoje-insight b {
+  font-family: Archivo, sans-serif; font-size: var(--fonte-17); font-weight: 800; line-height: 1.25;
+}
+body:not(.lp) .hoje-seguir .hj-ritmo,
+body:not(.lp) .hoje-seguir .hj-selo,
+body:not(.lp) .hoje-seguir .temporada-inicio small:not(.rotulo),
+body:not(.lp) .hoje-seguir .hoje-insight small:not(.rotulo) {
+  display: block; font-size: var(--fonte-14); line-height: 1.45; color: var(--texto-2);
+  margin-top: var(--esp-8); overflow: visible; -webkit-line-clamp: none;
+}
+body:not(.lp) .hoje-seguir .hj-seta { width: 44px; height: 44px; flex: none; align-self: center; }
+body:not(.lp) .hoje-seguir .temporada-inicio { grid-template-columns: minmax(0, 1fr) 44px; gap: var(--esp-16); align-items: center; }
+@media (max-width: 700px) {
+  body:not(.lp) .hoje-seguir .missao-dia {
+    grid-template-columns: 72px minmax(0, 1fr) 44px; column-gap: var(--esp-16); row-gap: 0;
+    grid-template-areas: "capa rotulo seta" "capa titulo seta" "capa ritmo seta" "capa selo seta" "pilulas pilulas pilulas";
+  }
+  body:not(.lp) .hoje-seguir .missao-dia > img {
+    grid-area: capa; width: 72px; height: 72px; min-height: 0; align-self: start;
+    border-radius: var(--raio-g); object-fit: cover;
+  }
+  body:not(.lp) .hoje-seguir .missao-dia .hj-pilulas { grid-area: pilulas; margin-top: var(--esp-12); }
+  body:not(.lp) .hoje-seguir .hoje-insight { grid-template-columns: 72px minmax(0, 1fr) 44px; gap: var(--esp-16); }
+  body:not(.lp) .hoje-seguir .hj-ic { width: 72px; height: 72px; border-radius: var(--raio-g); }
+}
+/* Ajuste pos-print: especificidade da regra antiga cortava o hj-selo e o
+   selo mono 11px/.14em quebrava feio nos rotulos longos. */
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .rotulo {
+  font-size: var(--fonte-10); letter-spacing: .12em; white-space: nowrap;
+}
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-selo,
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-ritmo {
+  display: block; overflow: visible; -webkit-line-clamp: none; white-space: normal;
+}
