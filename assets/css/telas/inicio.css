@@ -255,3 +255,110 @@ body:not(.lp) .hoje-seguir .temporada-inicio { grid-template-columns: minmax(0, 
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-ritmo {
   display: block; overflow: visible; -webkit-line-clamp: none; white-space: normal;
 }
+
+/* 3 cards do Início como sistema só (Pedro rejeitou a versão anterior,
+   22/12: subtítulo gigante, anatomias diferentes, genérico). Mesma
+   anatomia nos 3 — painel roxo token nos dois temas, miniatura 72x72,
+   selo mono, título 17/800, subtítulo 14 muted em no máximo 2 linhas,
+   seta 44 no mesmo lugar. Composição muda por conteúdo: etapa com selo
+   lima e pílula de sequência, Em alta com arte do troféu e selo dourado,
+   Insight com selo lilás. */
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .temporada-inicio,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight {
+  --superficie: var(--drive-card); --texto: #f4f1ff; --texto-2: #e2d9f7; --texto-3: #c9bdf0;
+  display: grid; grid-template-columns: 72px minmax(0, 1fr) 44px;
+  column-gap: var(--esp-16); row-gap: 0; align-items: center;
+  padding: var(--esp-16); margin-top: 0; min-height: 0;
+  background: var(--superficie); color: var(--texto);
+  border: 1px solid rgba(244, 241, 255, .16); border-radius: var(--raio-card);
+  box-shadow: var(--sombra); text-decoration: none;
+}
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia:hover,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .temporada-inicio:hover,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight:hover { border-color: rgba(198, 245, 66, .45); }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia > img,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-ic {
+  width: 72px; height: 72px; min-height: 0; align-self: center;
+  border-radius: var(--raio-g); object-fit: cover; overflow: hidden; flex: none;
+}
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-ic.arte { padding: 0; background: var(--superficie); }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-ic.arte img { width: 100%; height: 100%; object-fit: cover; display: block; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .temporada-inicio .hj-ic { box-shadow: 0 0 0 1px rgba(240, 194, 74, .5); }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight .hj-ic { box-shadow: 0 0 0 1px rgba(167, 139, 250, .55); }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia > img { box-shadow: 0 0 0 1px rgba(198, 245, 66, .45); }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .rotulo {
+  display: block; font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; line-height: 1.5; margin: 0 0 var(--esp-8);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #c6f542;
+}
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .temporada-inicio .rotulo { color: #f0c24a; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight .rotulo { color: #a78bfa; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-titulo,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .temporada-inicio b,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight b {
+  display: block; font-family: Archivo, sans-serif; font-size: 17px;
+  font-weight: 800; line-height: 1.25; letter-spacing: -.01em; color: var(--texto);
+  display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-ritmo,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-selo,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-jornada,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .temporada-inicio small:not(.rotulo),
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight small:not(.rotulo) {
+  display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 14px; line-height: 1.45; color: var(--texto-2); margin-top: var(--esp-8);
+}
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-ritmo { -webkit-line-clamp: 1; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-pilulas { display: flex; flex-wrap: wrap; gap: var(--esp-8); margin-top: var(--esp-12); }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-seq, :is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-feitas {
+  display: inline-flex; align-items: center; gap: var(--esp-8); width: fit-content; max-width: 100%;
+  padding: var(--esp-4) var(--esp-12); border-radius: var(--raio-pill);
+  background: rgba(198, 245, 66, .14); color: var(--texto);
+  font-size: 13px; line-height: 1.35;
+}
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-seta {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: #c6f542; color: #160a2e; align-self: center; flex: none;
+}
+@media (max-width: 700px) {
+  :is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia { grid-template-areas: none; }
+  :is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia > img { grid-area: auto; align-self: center; }
+  :is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia > span:not(.hj-seta) { display: block; min-width: 0; }
+  :is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-pilulas { grid-area: auto; }
+}
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia { grid-template-areas: "capa texto seta"; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia > img { grid-area: capa; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia > span:not(.hj-seta) { grid-area: texto; display: block; min-width: 0; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-seta { grid-area: seta; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .rotulo,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-titulo,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-ritmo,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-selo,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-pilulas { grid-area: auto; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-titulo,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .temporada-inicio b,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight b { font-size: 17px !important; -webkit-line-clamp: 2 !important; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-selo,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-ritmo,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .temporada-inicio small:not(.rotulo),
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight small:not(.rotulo) {
+  font-size: 14px !important; display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical; overflow: hidden;
+}
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-ritmo { -webkit-line-clamp: 1 !important; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-titulo,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .temporada-inicio b,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight b { -webkit-line-clamp: 3 !important; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-seq,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-feitas {
+  background: rgba(198, 245, 66, .14) !important; color: #f4f1ff !important;
+  border-radius: var(--raio-pill); padding: var(--esp-4) var(--esp-12);
+}
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .rotulo { letter-spacing: .08em !important; }
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-seq,
+:is(html[data-tema], html:not([data-tema])) body:not(.lp) .hoje-seguir .hj-feitas {
+  display: inline-flex !important; width: fit-content !important;
+  background: rgba(198, 245, 66, .2) !important;
+}
