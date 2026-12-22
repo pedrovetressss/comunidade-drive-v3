@@ -1,13 +1,13 @@
 // Início: os 4 cards grandes das ferramentas ficam no topo para todo mundo
 // (Pedro, 18/12). Abaixo vêm etapa de hoje, temporada e insight, sem atalhos
 // pequenos substituindo os cards. Nada some de rota.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612220100';
-import * as C from '../conta.js?v=202612220100';
-import * as D from '../dados.js?v=202612220100';
-import * as F from './forbia.js?v=202612220100';
-import { doDia } from './aprenda.js?v=202612220100';
-import { cardTemporadaInicio } from './temporada.js?v=202612220100';
-import { cssDaTela } from '../ui.js?v=202612220100';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612220110';
+import * as C from '../conta.js?v=202612220110';
+import * as D from '../dados.js?v=202612220110';
+import * as F from './forbia.js?v=202612220110';
+import { doDia } from './aprenda.js?v=202612220110';
+import { cardTemporadaInicio } from './temporada.js?v=202612220110';
+import { cssDaTela } from '../ui.js?v=202612220110';
 await cssDaTela(import.meta.url);
 
 // Ritmo do quiz (1, 4 ou 8 etapas por semana): a meta é teto de empurrão,
@@ -24,10 +24,6 @@ export function ritmoSemana() {
 }
 
 function missaoDoDia(d, nome) {
-  const s = C.sequencia();
-  const fezHoje = C.E.perfil?.ultimo_dia_streak === new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
-  const seq = fezHoje ? `<b>${s}</b>&nbsp;${s === 1 ? 'dia&nbsp;seguido' : 'dias&nbsp;seguidos'} · feito&nbsp;hoje`
-    : s ? `Faça&nbsp;hoje: <b>${s + 1}</b>&nbsp;dias&nbsp;seguidos` : 'Faça hoje e comece a sua&nbsp;sequência';
   const feitas = C.missoesFeitas();
   const ritmo = ritmoSemana();
   // Semana cumprida no ritmo de 1: não empurra outra etapa (adiantar é escolha).
@@ -35,7 +31,7 @@ function missaoDoDia(d, nome) {
     return `<div class="card seguir-nivel missao-dia semana-cumprida">${img(v640(d.jornada.capa), null, '')}
       <span><small class="rotulo">Seu ritmo: 1 etapa por semana</small>
         <b class="hj-titulo">Semana cumprida ✓</b><small class="hj-jornada">A próxima etapa entra na segunda. Quer adiantar? <a href="${d.href}">Abrir a próxima etapa</a></small>
-        <span class="hj-pilulas"><small class="hj-seq">${ic('flame', 'p')}<span>${seq}</span></small></span></span></div>`;
+        </span></div>`;
   }
   const linhaRitmo = !ritmo ? ''
     : ritmo.meta === 1 ? '<small class="hj-ritmo">Sua etapa desta semana (ritmo: 1 por semana). Feita ela, semana cumprida.</small>'
@@ -47,7 +43,7 @@ function missaoDoDia(d, nome) {
     <span><small class="rotulo">${d.ondeParou ? 'Continue de onde parou' : nome ? `${esc(nome)}, sua etapa de hoje` : 'Sua etapa de hoje'}</small>
       <b class="hj-titulo">${esc(d.titulo)}</b>
       ${linhaRitmo}${selo}
-      <span class="hj-pilulas"><small class="hj-seq">${ic('flame', 'p')}<span>${seq}</span></small>${feitas ? `<small class="hj-feitas" aria-label="Você já fez ${feitas} ${feitas === 1 ? 'etapa' : 'etapas'}">${ic('target', 'p')}<span><b>${feitas}</b>&nbsp;${feitas === 1 ? 'etapa&nbsp;feita' : 'etapas&nbsp;feitas'}</span></small>` : ''}</span></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
+      <span class="hj-pilulas">${feitas ? `<small class="hj-feitas" aria-label="Você já fez ${feitas} ${feitas === 1 ? 'etapa' : 'etapas'}">${ic('target', 'p')}<span><b>${feitas}</b>&nbsp;${feitas === 1 ? 'etapa&nbsp;feita' : 'etapas&nbsp;feitas'}</span></small>` : ''}</span></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
 }
 
 function faixaVisitante() {
