@@ -1,13 +1,13 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612220115';
-import * as C from '../conta.js?v=202612220115';
-import * as D from '../dados.js?v=202612220115';
-import * as F from './forbia.js?v=202612220115';
-import { cssDaTela } from '../ui.js?v=202612220115';
+import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612220120';
+import * as C from '../conta.js?v=202612220120';
+import * as D from '../dados.js?v=202612220120';
+import * as F from './forbia.js?v=202612220120';
+import { cssDaTela } from '../ui.js?v=202612220120';
 await cssDaTela(import.meta.url);
-import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612220115';
-import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612220115';
+import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612220120';
+import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612220120';
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
 const proximaDe = (j) => D.missoesDe(j).find((m) => !C.feito('missao', m.id)) || null;
@@ -106,7 +106,7 @@ export async function lista() {
           if (fi === 0 && mi === 0 && !(primeiraJornada && jornadaAtual && j.id === jornadaAtual.id)) marcosAntes.push({ classe: 'marco-jornada', altura: 132,
             html: `<a class="season-jornada-cab" href="#/jornada/${j.id}"><span class="season-jornada-capa">${img(j.capa, v640(j.capa), '')}</span><span class="season-jornada-txt"><h3>${esc(j.titulo)}</h3><small>${esc(j.subtitulo)}</small>${j.curso ? '<span class="selo-premium">Com certificado</span>' : ''}</span></a>` });
           if (mi === 0) marcosAntes.push({ classe: 'marco-fase', altura: 52,
-            html: `<span>${esc(fase.titulo)}</span>${aberta ? '' : '<span class="selo-premium pequeno">Pro</span>'}` });
+            html: `<span>${esc(fase.titulo)}</span>` });
           itens.push({ e, marcosAntes, rotulo: `Etapa ${m.numero}`,
             status: e === 'feita' ? `${ic('check', 'p')}Feita` : e === 'trancada' ? '<span class="btn-premium-ilha">Pro</span><span class="sr">, trancada, conteúdo Pro</span>' : '',
             aria: e === 'feita' ? 'concluída' : e === 'trancada' ? 'trancada, conteúdo Pro' : e === 'atual' ? 'você está aqui' : 'aberta',
@@ -180,11 +180,11 @@ function marcadorMarco() {
 }
 document.addEventListener('click', (e) => {
   const prova = e.target.closest('[data-bau-prova]');
-  if (prova) { import('./bau.js?v=202612220115').then((m) => m.explicarPendenteProva()); return; }
+  if (prova) { import('./bau.js?v=202612220120').then((m) => m.explicarPendenteProva()); return; }
   const bc = e.target.closest('[data-bau-classe]');
-  if (bc) { import('./bau.js?v=202612220115').then((m) => m.mostrarBauClasse(bc.dataset.bauClasse, { marco: bc.dataset.bauMarco || null })); return; }
+  if (bc) { import('./bau.js?v=202612220120').then((m) => m.mostrarBauClasse(bc.dataset.bauClasse, { marco: bc.dataset.bauMarco || null })); return; }
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612220115').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612220120').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a
@@ -234,7 +234,7 @@ export function desenhoEtapas(j, { comPino = true } = {}) {
     });
     const idxAtual = itens.findIndex((i) => i.e === 'atual' || i.classe === 'acesa');
     const feitas = fase.missoes.filter((m) => C.feito('missao', m.id)).length;
-    return `<div class="fase-divisoria"><span>${esc(fase.titulo)}</span>${aberta ? '' : '<span class="selo-premium pequeno">Pro</span>'}<small>${feitas} de ${fase.missoes.length} etapas</small></div>
+    return `<div class="fase-divisoria"><span>${esc(fase.titulo)}</span><small>${feitas} de ${fase.missoes.length} etapas</small></div>
       ${mapaIlhas(itens, idxAtual >= 0 ? idxAtual : Math.max(0, feitas - 1), `Etapas de ${fase.titulo}`, 'Etapa', { rolavel: true })}`;
   }).join('');
 }

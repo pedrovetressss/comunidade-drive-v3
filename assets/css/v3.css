@@ -2146,3 +2146,15 @@ html[data-tema="marca"]:has(body:not(.lp)), html:not([data-tema]):has(body:not(.
     bottom: calc(6px + env(safe-area-inset-bottom, 0px) * .2);
   }
 }
+
+/* Desktop proporcional (Pedro, 22/12): as melhorias mobile deixaram a
+   lateral gigante no desktop (236px, item 52px, icone 22px, h1 ate 56px).
+   So >=901px; mobile aprovado nao muda. */
+@media (min-width: 901px) {
+  body:not(.lp) .shell { grid-template-columns: 208px minmax(0, 1fr); }
+  body:not(.lp) .lateral { padding: var(--esp-16) var(--esp-12); }
+  body:not(.lp) .lateral .menu-item { min-height: 44px; padding: var(--esp-8) var(--esp-12); font-size: var(--fonte-14); }
+  body:not(.lp) .lateral .menu-item .ic { width: 20px; height: 20px; }
+  body:not(.lp) .conteudo { max-width: 1120px; padding: var(--esp-32) var(--esp-40) 104px; }
+  body:not(.lp) .cab h1 { font-size: clamp(2rem, 1.6rem + 1vw, 2.5rem); }
+}

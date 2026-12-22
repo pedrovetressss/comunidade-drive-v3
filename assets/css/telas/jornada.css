@@ -368,3 +368,15 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: var(--fonte-16); font-weig
   .jornada-ilhas.caminho-rolavel .ilha.atual,
   .jornada-ilhas.caminho-rolavel .ilha.acesa { --escala: 1; }
 }
+
+/* Divisoria de fase sem barras laterais e sem selo Pro (Pedro, 22/12):
+   so a frase central, com a trilha respirando atras do rotulo. */
+.marco-fase::before, .marco-fase::after,
+.fase-divisoria::before, .fase-divisoria::after { content: none; }
+.fase-divisoria { justify-content: center; text-align: center; }
+/* Desktop: espaco interior da Jornada com respiro proporcional (22/12). */
+@media (min-width: 901px) {
+  .jornada-ilhas.caminho-rolavel .ilhas-3d { max-width: 860px; }
+  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilha .ilha-img:not(.redonda) { width: 168px; }
+  .jornada-ilhas.caminho-rolavel .ilhas-3d .ilha .ilha-img.redonda { width: 144px; }
+}
