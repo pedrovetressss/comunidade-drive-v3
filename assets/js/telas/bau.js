@@ -4,11 +4,11 @@
 // As opções vêm do servidor (opcoes_bau_v3); sem o backend novo, cai para as
 // opções dos dados. Quem está em Pro temporário abre baú normalmente: o
 // conteúdo liberado fica para sempre. Só o Pro pago não precisa de baú.
-import { esc, ic, modal, toast } from '../ui.js?v=202612220135';
-import * as C from '../conta.js?v=202612220135';
-import * as D from '../dados.js?v=202612220135';
-import { render } from '../app.js?v=202612220135';
-import { cssDaTela } from '../ui.js?v=202612220135';
+import { esc, ic, modal, toast } from '../ui.js?v=202612220140';
+import * as C from '../conta.js?v=202612220140';
+import * as D from '../dados.js?v=202612220140';
+import { render } from '../app.js?v=202612220140';
+import { cssDaTela } from '../ui.js?v=202612220140';
 await cssDaTela(import.meta.url);
 
 const ROTULO_CLASSE = { comum: 'Bônus de ilha conquistada', especial: 'Bônus especial da Jornada' };
@@ -84,6 +84,12 @@ export async function mostrarBauClasse(classe, { marco = null, premio = null, jo
   try { opcoes = await C.opcoesBau(classe, marco); }
   catch (erro) { console.warn('Opções do baú pelo servidor indisponíveis; usando os dados.', erro); }
   if (!Array.isArray(opcoes) || !opcoes.length) opcoes = await opcoesDosDados(jornadaId);
+  // Presentes primeiro tambem quando as opcoes vem do servidor.
+  const presentes = [
+    { tipo: 'negocio', ref: 'google-maps-e-ias', titulo: 'Seu negócio achado no Google e nas respostas das IAs', de: 'Presente · Negócios com IA' },
+    { tipo: 'projeto', ref: 'garimpo', titulo: 'Ache negócios sem site no Google', de: 'Presente · Projetos prontos' },
+  ].filter((o) => !C.liberado(o.tipo, o.ref));
+  opcoes = [...presentes, ...opcoes.filter((o) => !presentes.some((x) => x.tipo === o.tipo && x.ref === o.ref))];
   opcoes = opcoes.filter((o) => !C.liberado(o.tipo, o.ref));
   if (!opcoes.length) { toast('Você já liberou tudo o que este bônus tem.', 'gift'); return false; }
   const creditos = cred[classe] || 0;
