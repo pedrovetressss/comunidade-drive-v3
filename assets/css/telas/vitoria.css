@@ -6,4 +6,4 @@
 .vit-meu input[type="url"] { flex: 1 1 200px; min-width: 0; }
 
 /* Design Drive AI 2: vitória com mídia macia; celebração intacta. */
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .vit-card canvas { border-color: transparent; border-radius: 24px; box-shadow: var(--sombra); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .vit-card canvas { border-color: transparent; border-radius: 24px; box-shadow: var(--sombra); }

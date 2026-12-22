@@ -28,16 +28,15 @@
 
 
 /* Piloto Drive AI 2: escolha segmentada e cards macios. */
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .paginas .pag { min-width: 46px; height: 46px; border-color: transparent; background: var(--superficie); box-shadow: var(--sombra); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .paginas .pag { min-width: 46px; height: 46px; border-color: transparent; background: var(--superficie); box-shadow: var(--sombra); }
 html[data-tema="claro"] body:not(.lp) .paginas .pag[aria-current] { background: var(--drive-roxo); color: #fff; }
-html[data-tema="escuro"] body:not(.lp) .paginas .pag[aria-current] { background: var(--drive-sol); color: #1b0039; }
 
 /* Correção do piloto (Pedro, 18/12): card de Negócios sem subtítulo gigante —
    texto menor sem cortar copy, título e ação mandam na hierarquia. */
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .abas-negocios) .largo.explicacao .largo-corpo { padding: 24px 28px; gap: 8px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .abas-negocios) .largo.explicacao h1 { font-size: clamp(1.625rem, 1.3rem + 1vw, 2rem); line-height: 1.05; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .abas-negocios) .largo.explicacao .subtitulo { font-size: .9375rem; line-height: 1.5; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .abas-negocios) .largo.explicacao .largo-corpo { padding: 24px 28px; gap: 8px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .abas-negocios) .largo.explicacao h1 { font-size: clamp(1.625rem, 1.3rem + 1vw, 2rem); line-height: 1.05; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .abas-negocios) .largo.explicacao .subtitulo { font-size: .9375rem; line-height: 1.5; }
 @media (max-width: 700px) {
-  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .abas-negocios) .largo.explicacao .largo-corpo { padding: 16px 18px; }
-  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .abas-negocios) .largo.explicacao .subtitulo { font-size: .875rem; }
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .abas-negocios) .largo.explicacao .largo-corpo { padding: 16px 18px; }
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .abas-negocios) .largo.explicacao .subtitulo { font-size: .875rem; }
 }

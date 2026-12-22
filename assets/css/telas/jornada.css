@@ -332,23 +332,23 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: 1rem; font-weight: 800; li
 
 
 /* Piloto Drive AI 2: topo e marcos como cards macios, mapa intacto. */
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual { border-color: transparent; border-radius: 28px; box-shadow: var(--sombra); margin-bottom: 32px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .season-jornada-cab { border-color: transparent; border-radius: 22px; box-shadow: var(--sombra); padding: 16px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .season-jornada-capa { border-radius: 16px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .etiqueta-voce { border-radius: 999px; box-shadow: var(--sombra); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual { border-color: transparent; border-radius: 28px; box-shadow: var(--sombra); margin-bottom: 32px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .season-jornada-cab { border-color: transparent; border-radius: 22px; box-shadow: var(--sombra); padding: 16px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .season-jornada-capa { border-radius: 16px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .etiqueta-voce { border-radius: 999px; box-shadow: var(--sombra); }
 @media (max-width: 700px) {
-  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual { border-radius: 24px; }
-  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual-txt { padding: 16px; }
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual { border-radius: 24px; }
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual-txt { padding: 16px; }
 }
 
 /* Correção do piloto (Pedro, 18/12): subtítulo da Jornada numa linha só no
    desktop largo, sem quebrar "etapa." sozinho e sem estourar desktop estreito. */
 @media (min-width: 1200px) {
-  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .jornada-atual) .cab { max-width: none; }
-  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .jornada-atual) .cab p { font-size: .9375rem; white-space: nowrap; }
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .jornada-atual) .cab { max-width: none; }
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .jornada-atual) .cab p { font-size: .9375rem; white-space: nowrap; }
 }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .jornada-atual) .cab { margin-bottom: 22px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .jornada-atual) .cab p { font-size: .9375rem; line-height: 1.5; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .jornada-atual) .cab { margin-bottom: 22px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .jornada-atual) .cab p { font-size: .9375rem; line-height: 1.5; }
 
 /* Divisórias do caminho respirando (Pedro, 21/12): a trilha tracejada passa
    por trás dos marcos centralizados (nível e fase); sem fundo sólido no

@@ -32,7 +32,7 @@
 }
 .insight-post { position: relative; }
 .post-canto { position: absolute; top: calc(var(--u) * 5); right: calc(var(--u) * 5.4); z-index: 2; display: flex; align-items: center; gap: 10px; }
-.post-canto .salvar { position: static; width: 32px; height: 32px; }
+.post-canto .salvar { position: static; width: 44px; height: 44px; }
 .insight-post .post-cab { padding-right: 132px; }
 @container (max-width: 440px) {
   .insight-post .post-cab { padding-right: 0; }
@@ -46,9 +46,8 @@
 .filtro-termos[aria-pressed="true"] { border-style: solid; }
 
 /* Design Drive AI 2: Aprenda em 1 min no mesmo sistema, arte do post intacta. */
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .insight-post { border-radius: 28px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .insight-pe { padding: 14px 16px; border-top-color: transparent; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .post-abas { display: flex; gap: 6px; padding: 5px; border-radius: 16px; background: var(--superficie-2); }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .post-abas button { min-height: 42px; padding: 8px 14px; border-color: transparent; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .insight-post { border-radius: 28px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .insight-pe { padding: 14px 16px; border-top-color: transparent; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .post-abas { display: flex; gap: 6px; padding: 5px; border-radius: 16px; background: var(--superficie-2); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .post-abas button { min-height: 44px; padding: 8px 14px; border-color: transparent; }
 html[data-tema="claro"] body:not(.lp) .post-abas button[aria-selected="true"] { background: var(--ativo-fundo); color: var(--drive-roxo); }
-html[data-tema="escuro"] body:not(.lp) .post-abas button[aria-selected="true"] { background: var(--drive-sol); color: #1b0039; }

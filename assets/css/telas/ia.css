@@ -39,7 +39,7 @@
 .ia-form textarea:focus { outline: none; }
 .ia-form textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--texto-3); }
 .ia-form:focus-within { border-color: var(--destaque); }
-.ia-form .btn { min-height: 40px; width: 40px; padding: 0; justify-content: center; border-radius: 50%; }
+.ia-form .btn { min-height: 44px; width: 44px; padding: 0; justify-content: center; border-radius: 50%; }
 .ia-aviso { margin-top: 6px; text-align: center; }
 .ia-porta { box-shadow: var(--sombra); }
 @media (max-width: 900px) {
@@ -71,7 +71,7 @@
 .ia-gerando .ia-esfera { width: 100%; height: 180px; }
 .erro-ia { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .erro-ia > p { flex: 1 1 180px; }
-.erro-ia > .btn { flex: none; min-height: 40px; }
+.erro-ia > .btn { flex: none; min-height: 44px; }
 /* Parte 3D: "Tentar de novo" quando os 4 modelos caem */
 .ia-lp { display: grid; gap: 16px; }
 .ia-lp-cab { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; justify-content: space-between; }
@@ -225,28 +225,28 @@ html[data-tema="marca"] .ia-sub { color: #fff; }
 .ia-restantes { margin: 12px 0 0; }
 
 /* Design Drive AI 2: Agente e geradores no mesmo sistema; esfera intacta. */
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-form {
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-form {
   border-color: transparent; border-radius: 28px; box-shadow: var(--sombra);
   padding: 10px 10px 10px 20px;
 }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-criar { padding: 8px; border-color: transparent; border-radius: 22px; background: var(--superficie); }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-criar a { min-height: 48px; border-radius: 15px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-msg.eu { padding: 12px 18px; border-radius: 22px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-exemplo, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-item, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-midia-dica, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-banco-pacote, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .car-legenda {
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-criar { padding: 8px; border-color: transparent; border-radius: 22px; background: var(--superficie); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-criar a { min-height: 48px; border-radius: 15px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-msg.eu { padding: 12px 18px; border-radius: 22px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-exemplo, :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-item, :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-midia-dica, :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-banco-pacote, :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .car-legenda {
   border-color: transparent; border-radius: 22px; box-shadow: var(--sombra);
 }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-exemplo { min-height: 52px; padding: 14px 18px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-previa, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-palco { border-color: transparent; border-radius: 24px; box-shadow: var(--sombra); }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .car-slide { border-radius: 20px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-grade-previa { border-color: transparent; border-radius: 20px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-exemplo { min-height: 52px; padding: 14px 18px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-previa, :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-palco { border-color: transparent; border-radius: 24px; box-shadow: var(--sombra); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .car-slide { border-radius: 20px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-grade-previa { border-color: transparent; border-radius: 20px; }
 @media (max-width: 900px) {
-  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-entrada {
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-entrada {
     left: 12px; right: 12px;
     bottom: calc(92px + env(safe-area-inset-bottom) * .35);
     padding: 8px; border-top: 0; border-radius: 28px;
     background: color-mix(in srgb, var(--fundo) 94%, transparent);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   }
-  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-chat.teclado-aberto .ia-entrada { bottom: calc(var(--teclado, 0px) + 8px); }
-  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-chat, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-chat.vazio { padding-bottom: calc(214px + env(safe-area-inset-bottom) * .35); }
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-chat.teclado-aberto .ia-entrada { bottom: calc(var(--teclado, 0px) + 8px); }
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-chat, :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .ia-chat.vazio { padding-bottom: calc(214px + env(safe-area-inset-bottom) * .35); }
 }

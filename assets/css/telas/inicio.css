@@ -138,37 +138,37 @@
 
 /* Piloto Drive AI 2: design ao redor. Os 4 cards das ferramentas (.ini-b)
    ficam exatamente como antes do piloto: tamanho, layout, arte e texto. */
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje { gap: 10px; margin: 4px 0 18px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje h2 { font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.75rem); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje h2 em { font-style: normal; color: var(--destaque); }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje p { font-size: .9375rem; color: var(--texto-2); }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .aviso-quiz { border-color: transparent; border-radius: 20px; box-shadow: var(--sombra); font-size: .875rem; line-height: 1.45; padding: 14px 16px; margin-bottom: 18px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir { gap: 14px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .seguir-nivel, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .temporada-inicio {
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje { gap: 10px; margin: 4px 0 18px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje h2 { font-size: clamp(2.5rem, 1.8rem + 2.4vw, 3.75rem); line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje h2 em { font-style: normal; color: var(--destaque); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje p { font-size: .9375rem; color: var(--texto-2); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .aviso-quiz { border-color: transparent; border-radius: 20px; box-shadow: var(--sombra); font-size: .875rem; line-height: 1.45; padding: 14px 16px; margin-bottom: 18px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir { gap: 14px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .seguir-nivel, :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .hoje-insight, :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .temporada-inicio {
   border-color: transparent; border-radius: 24px; box-shadow: var(--sombra);
 }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) { display: flex; flex-direction: column; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .aviso-quiz { order: 0; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .hoje-cab { order: 1; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .ini-b { order: 2; margin-bottom: 22px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .hoje-seguir { order: 3; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .ini-limite { order: 4; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > p.fraco { order: 5; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia { min-height: 0; padding: 18px 20px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-titulo { font-size: 1.125rem; line-height: 1.25; }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-ritmo,
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-selo {
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) { display: flex; flex-direction: column; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .aviso-quiz { order: 0; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .hoje-cab { order: 1; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .ini-b { order: 2; margin-bottom: 22px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .hoje-seguir { order: 3; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > .ini-limite { order: 4; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) #conteudo:has(.hoje) > p.fraco { order: 5; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia { min-height: 0; padding: 18px 20px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-titulo { font-size: 1.125rem; line-height: 1.25; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-ritmo,
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-selo {
   display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical;
   overflow: hidden; font-size: .8125rem; line-height: 1.35; margin-top: 4px;
 }
-:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-pilulas { margin-top: 8px; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-pilulas { margin-top: 8px; }
 @media (max-width: 700px) {
-  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje h2 { font-size: 2.375rem; }
-  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia {
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje h2 { font-size: 2.375rem; }
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia {
     grid-template-areas: "capa rotulo seta" "capa titulo seta" "capa ritmo seta" "capa selo seta" "pilulas pilulas pilulas";
     padding: 14px 16px;
   }
-  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-titulo { font-size: 1rem; }
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .hoje-seguir .missao-dia .hj-titulo { font-size: 1rem; }
 }
 
 /* Botões das ferramentas padronizados (pedido do Pedro, 2026-12-21): os 4
