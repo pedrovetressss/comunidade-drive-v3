@@ -1294,7 +1294,10 @@ a.voce-linha:hover .voce-txt b, button.voce-linha:hover .voce-txt b { color: var
 
 /* Celular */
 @media (max-width: 900px) {
-  .topo-movel { padding: 20px 20px 4px; }
+  /* Respiro no topo no iPhone (Pedro, 21/12): o app roda viewport-fit=cover
+     com status bar translúcida, então sem a área segura o "Drive AI", o
+     nível e o sino colavam na área superior do aparelho. */
+  .topo-movel { padding: calc(20px + env(safe-area-inset-top)) 20px 4px; }
   .topo-movel .sino { width: 40px; height: 40px; }
   .jogo-chip { border: 0; padding: 0; }
   .jogo-fogo { border: 0; }

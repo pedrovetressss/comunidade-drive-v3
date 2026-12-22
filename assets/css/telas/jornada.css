@@ -270,9 +270,15 @@ a.jornada-atual { text-decoration: none; color: inherit; }
 .fase-divisoria { display: flex; align-items: center; gap: 12px; max-width: 780px; margin: 36px auto 4px; padding: 0 8px; color: var(--texto-2); font-weight: 700; }
 .fase-divisoria::before, .fase-divisoria::after { content: ''; flex: 1; border-top: 1px dashed var(--borda-forte); }
 .fase-divisoria small { color: var(--texto-3); font-weight: 500; }
-@keyframes ilha-pulso { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+/* O pulso preserva o translate(-50%,-50%) que centraliza a arte no ponto da
+   trilha: sem ele a animação substituía o transform base e a ilha atual
+   deslocava meia arte para a direita e para baixo, brigando com o texto
+   "Você está aqui" e saindo do começo do traçado (Pedro, 21/12). */
+@keyframes ilha-pulso { 0%, 100% { transform: translate(-50%, -50%) scale(var(--escala, 1)); }
+  50% { transform: translate(-50%, -50%) scale(calc(var(--escala, 1) * 1.07)); } }
+@keyframes ilha-pulso-brilho { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
 .ilha.atual .ilha-img { animation: ilha-pulso 1.8s ease-in-out infinite; }
-.ilha.atual .ilha-img::before { animation: ilha-pulso 1.8s ease-in-out infinite; }
+.ilha.atual .ilha-img::before { animation: ilha-pulso-brilho 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .ilha.atual .ilha-img, .ilha.atual .ilha-img::before { animation: none; } }
 
 /* Marcos do caminho único da Jornada: nível, jornada e fase como placas no caminho */
@@ -329,3 +335,13 @@ a.jornada-atual { text-decoration: none; color: inherit; }
 }
 :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp):has(#conteudo .jornada-atual) .cab { margin-bottom: 22px; }
 :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp):has(#conteudo .jornada-atual) .cab p { font-size: .9375rem; line-height: 1.5; }
+
+/* Divisórias do caminho respirando (Pedro, 21/12): a trilha tracejada passa
+   por trás dos marcos centralizados (nível e fase); sem fundo sólido no
+   rótulo ela cortava o texto e parecia mau acabamento. O fundo na cor da
+   página interrompe o traço atrás da frase, com respiro dos dois lados. */
+.marco-nivel h2 { background: var(--fundo); padding: 2px 18px; }
+.marco-nivel .season-grupo-n { box-shadow: 0 0 0 10px var(--fundo); }
+.marco-fase > span { background: var(--fundo); padding: 4px 14px; }
+.marco-fase .selo-premium { box-shadow: 0 0 0 8px var(--fundo); }
+.fase-divisoria > span, .fase-divisoria > small { background: var(--fundo); padding-inline: 10px; }
