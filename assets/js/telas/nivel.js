@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA } from '../marca.js?v=202612220130';
-import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612220130';
-import * as C from '../conta.js?v=202612220130';
-import * as D from '../dados.js?v=202612220130';
-import * as F from './forbia.js?v=202612220130';
-import { cssDaTela } from '../ui.js?v=202612220130';
+import { MARCA } from '../marca.js?v=202612220135';
+import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612220135';
+import * as C from '../conta.js?v=202612220135';
+import * as D from '../dados.js?v=202612220135';
+import * as F from './forbia.js?v=202612220135';
+import { cssDaTela } from '../ui.js?v=202612220135';
 await cssDaTela(import.meta.url);
 
 export async function linhaNivel() {

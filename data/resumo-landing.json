@@ -148,7 +148,7 @@
     }
    ],
    "metodo": {
-    "titulo": "Venda vídeos animados com IA para empresas",
+    "titulo": "Venda vídeos animados com IA",
     "linha": "O que oferecer, para quem, quanto cobrar e como fechar o primeiro cliente com as animações que você aprende nesta temporada."
    }
   },
@@ -252,25 +252,12 @@
  "projetos_como_usar": "No Pro, cole o prompt de instalação no seu agente (Claude Code, Codex ou Cursor) e ele faz o resto. Os passos servem para conferir.",
  "projetos": [
   {
-   "slug": "scroll-video",
-   "titulo": "Faça a página em que o vídeo avança com a rolagem",
-   "linha": "O vídeo do imóvel anda conforme a pessoa rola. Venda para imobiliárias.",
-   "ganho": "Uma página que prende o olho para quem vende imóvel, carro ou produto bonito. Vende como landing premium.",
-   "capa": "assets/midia/projetos/scroll-video/capa.webp",
-   "capa_640": "assets/midia/projetos/scroll-video/capa-640.webp",
-   "video": {
-    "src": "assets/midia/video/scrollvideo-landing-rolagem.mp4",
-    "poster": "assets/midia/video/scrollvideo-landing-rolagem-poster.webp",
-    "legenda": "A página rolando: o vídeo anda junto"
-   }
-  },
-  {
    "slug": "chicote",
    "titulo": "Página que vende no celular",
    "linha": "Página rápida com botão de WhatsApp à vista. Venda para pequenos negócios.",
    "ganho": "Página de negócio local que converte no celular, sem você revisar item por item. Liga ao modelo Site para negócio local.",
-   "capa": "assets/midia/projetos/chicote/capa.webp",
-   "capa_640": "assets/midia/projetos/chicote/capa-640.webp",
+   "capa": "assets/midia/projetos/chicote/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/chicote/capa-nova-640.webp",
    "video": {
     "src": "assets/midia/video/chicote-pagina-celular.mp4",
     "poster": "assets/midia/video/chicote-pagina-celular-poster.webp",
@@ -278,12 +265,34 @@
    }
   },
   {
-   "slug": "painel",
-   "titulo": "TV da recepção que chama clientes",
-   "linha": "Fotos, avisos e chamada por voz na TV. Use na sua recepção ou venda para clínicas.",
-   "ganho": "Tira da recepção o trabalho de gritar nome e trocar cartaz. Vende como serviço de instalação para clínicas e lojas.",
-   "capa": "assets/midia/projetos/painel/capa.webp",
-   "capa_640": "assets/midia/projetos/painel/capa-640.webp",
+   "slug": "scroll-video",
+   "titulo": "Faça a página em que o vídeo avança com a rolagem",
+   "linha": "O vídeo do imóvel anda conforme a pessoa rola. Venda para imobiliárias.",
+   "ganho": "Uma página que prende o olho para quem vende imóvel, carro ou produto bonito. Vende como landing premium.",
+   "capa": "assets/midia/projetos/scroll-video/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/scroll-video/capa-nova-640.webp",
+   "video": {
+    "src": "assets/midia/video/scrollvideo-landing-rolagem.mp4",
+    "poster": "assets/midia/video/scrollvideo-landing-rolagem-poster.webp",
+    "legenda": "A página rolando: o vídeo anda junto"
+   }
+  },
+  {
+   "slug": "garimpo",
+   "titulo": "Ache negócios sem site no Google",
+   "linha": "Acha negócios sem site, manda uma prévia pronta pelo WhatsApp e cobra no Pix.",
+   "ganho": "A prospecção do primeiro contato ao pagamento num lugar só, para quem vende site ou serviço para negócio local.",
+   "capa": "assets/midia/projetos/garimpo/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/garimpo/capa-nova-640.webp",
+   "video": null
+  },
+  {
+   "slug": "shapeiro",
+   "titulo": "Sistema completo para academia",
+   "linha": "Treino no celular do aluno, avaliação física e mensalidade. Venda para academias e boxes.",
+   "ganho": "Academia sem planilha e aluno que enxerga o progresso. Vende como sistema para academias, boxes e estúdios.",
+   "capa": "assets/midia/projetos/shapeiro/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/shapeiro/capa-nova-640.webp",
    "video": null
   },
   {
@@ -291,36 +300,21 @@
    "titulo": "Sistema completo para clínica",
    "linha": "Agenda com Pix, prontuário e WhatsApp com IA. Venda para consultórios.",
    "ganho": "Menos falta (sinal no Pix e lembrete) e recuperação de retornos pelo CRM. Vende como sistema para clínicas.",
-   "capa": "assets/midia/projetos/pulse/capa.webp",
-   "capa_640": "assets/midia/projetos/pulse/capa-640.webp",
+   "capa": "assets/midia/projetos/pulse/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/pulse/capa-nova-640.webp",
    "video": null
   },
   {
-   "slug": "garimpo",
-   "titulo": "Ache negócios sem site no Google",
-   "linha": "Acha negócios sem site, manda uma prévia pronta pelo WhatsApp e cobra no Pix.",
-   "ganho": "A prospecção do primeiro contato ao pagamento num lugar só, para quem vende site ou serviço para negócio local.",
-   "capa": "assets/midia/projetos/garimpo/capa.webp",
-   "capa_640": "assets/midia/projetos/garimpo/capa-640.webp",
-   "video": null
-  },
-  {
-   "slug": "pega-oferta",
-   "titulo": "Grupo de ofertas no automático",
-   "linha": "Garimpa ofertas, põe seu link e posta nos grupos. Você ganha comissão.",
-   "ganho": "O trabalho diário de um grupo de ofertas sai das suas mãos. Liga direto ao modelo Grupo de ofertas.",
-   "capa": "assets/midia/projetos/pega-oferta/capa.webp",
-   "capa_640": "assets/midia/projetos/pega-oferta/capa-640.webp",
+   "slug": "rito",
+   "titulo": "Sistema completo para advocacia",
+   "linha": "Prazos, processos, clientes e financeiro do escritório num lugar só.",
+   "ganho": "Nenhum prazo perdido e o escritório inteiro organizado. Vende como sistema para escritórios de advocacia.",
+   "capa": "assets/midia/projetos/rito/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/rito/capa-nova-640.webp",
    "video": null
   }
  ],
  "negocios": [
-  {
-   "id": "site-negocio-local",
-   "nome": "Site para negócio local",
-   "linha": "Faça o site do negócio com IA e botão de WhatsApp. Preço sugerido: R$ 500 a R$ 3.000.",
-   "capa": "assets/midia/capas/negocios/site-negocio-local.webp"
-  },
   {
    "id": "atendente-whatsapp",
    "nome": "Atendente de WhatsApp com IA",
@@ -328,16 +322,22 @@
    "capa": "assets/midia/capas/negocios/atendente-whatsapp.webp"
   },
   {
-   "id": "sistema-clinica",
-   "nome": "Sistema para clínica",
-   "linha": "Instale agenda com Pix, lembrete no WhatsApp e TV que chama o paciente.",
-   "capa": "assets/midia/capas/negocios/sistema-clinica.webp"
+   "id": "site-negocio-local",
+   "nome": "Site para negócio local",
+   "linha": "Faça o site do negócio com IA e botão de WhatsApp. Preço sugerido: R$ 500 a R$ 3.000.",
+   "capa": "assets/midia/capas/negocios/site-negocio-local.webp"
   },
   {
-   "id": "grupo-de-ofertas",
-   "nome": "Ganhe comissão com um grupo de ofertas",
-   "linha": "Um robô garimpa ofertas, põe seu link e posta no grupo. Você ganha por venda.",
-   "capa": "assets/midia/capas/negocios/grupo-de-ofertas.webp"
+   "id": "google-maps-e-ias",
+   "nome": "Seu negócio achado no Google e nas respostas das IAs",
+   "linha": "Arrume o perfil no Google e o site para o negócio aparecer no Maps e nas IAs.",
+   "capa": "assets/midia/capas/negocios/google-maps-e-ias.webp"
+  },
+  {
+   "id": "criativos-carrosseis",
+   "nome": "Criativos e carrosséis para marcas",
+   "linha": "Entregue posts e carrosséis feitos com IA na cara da marca. Carrossel de R$ 80 a R$ 250.",
+   "capa": "assets/midia/capas/negocios/criativos-carrosseis.webp"
   }
  ],
  "niveis": [
@@ -404,40 +404,36 @@
    "resumo": "O fechamento que transforma habilidade em dinheiro, com volume para criar todo dia.",
    "itens": [
     {
-     "titulo": "O fechamento das jornadas",
-     "texto": "as ilhas Pro nomeadas: página que vende e publica, feche e entregue o site, do contato à venda no WhatsApp, app nas lojas e a Engenharia de IA completa."
+     "titulo": "4 ferramentas de IA prontas",
+     "texto": ""
     },
     {
-     "titulo": "30 criações com IA por dia",
-     "texto": "páginas, carrosséis e animações somando 30 por dia, com os 7 estilos Pro de página."
+     "titulo": "38 ilhas em 13 jornadas, tudo liberado",
+     "texto": ""
     },
     {
-     "titulo": "Agente com 100 mensagens por dia",
-     "texto": "no grátis são 8. No Pro, conversa longa para montar, revisar e decidir."
+     "titulo": "1K skills e projetos do GitHub com +8 mi de estrelas",
+     "texto": ""
     },
     {
-     "titulo": "Carrossel pronto toda manhã",
-     "texto": "o rascunho do dia chega montado; você só aprova e posta."
+     "titulo": "Claude Code, MCP, design, vídeo e automação",
+     "texto": ""
     },
     {
-     "titulo": "Posts e anúncios: até 30 por dia",
-     "texto": "no grátis já são até 8; no Pro, volume para vários produtos e campanhas."
+     "titulo": "11 projetos + 87 prompts pra copiar e usar",
+     "texto": ""
     },
     {
-     "titulo": "Método da temporada, todo mês",
-     "texto": "como vender o tema do mês como serviço: o que oferecer, para quem, quanto cobrar e o primeiro cliente."
+     "titulo": "Método novo todo mês, sem pagar curso avulso",
+     "texto": ""
     },
     {
-     "titulo": "Execução dos negócios e projetos",
-     "texto": "o passo a passo do primeiro cliente, a mensagem pronta e a instalação dos projetos prontos."
+     "titulo": "Engenharia de IA completa + certificado oficial",
+     "texto": ""
     },
     {
-     "titulo": "199 prompts para copiar e usar",
-     "texto": "o pacote completo, mais o PDF das etapas e dos guias e o certificado com código de verificação."
-    },
-    {
-     "titulo": "Sem fidelidade",
-     "texto": "cancele quando quiser."
+     "titulo": "Sem fidelidade, cancele quando quiser",
+     "texto": ""
     }
    ],
    "garantia": "7 dias de garantia. Se não gostar, peça sua garantia em até 7 dias depois da compra e o valor volta inteiro.",
