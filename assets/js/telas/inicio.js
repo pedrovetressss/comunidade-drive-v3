@@ -1,13 +1,13 @@
 // Início: os 4 cards grandes das ferramentas ficam no topo para todo mundo
 // (Pedro, 18/12). Abaixo vêm etapa de hoje, temporada e insight, sem atalhos
 // pequenos substituindo os cards. Nada some de rota.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612220110';
-import * as C from '../conta.js?v=202612220110';
-import * as D from '../dados.js?v=202612220110';
-import * as F from './forbia.js?v=202612220110';
-import { doDia } from './aprenda.js?v=202612220110';
-import { cardTemporadaInicio } from './temporada.js?v=202612220110';
-import { cssDaTela } from '../ui.js?v=202612220110';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612220115';
+import * as C from '../conta.js?v=202612220115';
+import * as D from '../dados.js?v=202612220115';
+import * as F from './forbia.js?v=202612220115';
+import { doDia } from './aprenda.js?v=202612220115';
+import { cardTemporadaInicio } from './temporada.js?v=202612220115';
+import { cssDaTela } from '../ui.js?v=202612220115';
 await cssDaTela(import.meta.url);
 
 // Ritmo do quiz (1, 4 ou 8 etapas por semana): a meta é teto de empurrão,
@@ -28,7 +28,7 @@ function missaoDoDia(d, nome) {
   const ritmo = ritmoSemana();
   // Semana cumprida no ritmo de 1: não empurra outra etapa (adiantar é escolha).
   if (ritmo?.meta === 1 && ritmo.cumprida) {
-    return `<div class="card seguir-nivel missao-dia semana-cumprida">${img(v640(d.jornada.capa), null, '')}
+    return `<div class="card seguir-nivel missao-dia semana-cumprida">${img('assets/midia/inicio/etapa-jarvis.webp', null, '')}
       <span><small class="rotulo">Seu ritmo: 1 etapa por semana</small>
         <b class="hj-titulo">Semana cumprida ✓</b><small class="hj-jornada">A próxima etapa entra na segunda. Quer adiantar? <a href="${d.href}">Abrir a próxima etapa</a></small>
         </span></div>`;
@@ -39,11 +39,10 @@ function missaoDoDia(d, nome) {
     : `<small class="hj-ritmo">${ritmo.feitas} de ${ritmo.meta} etapas desta semana.</small>`;
   const selo = d.missao?.precisa_de
     ? `<small class="hj-selo">${ic('cpu', 'p')} ${esc(d.missao.precisa_de)}${d.missao.alternativa_celular ? ` <span>${esc(d.missao.alternativa_celular.texto)}</span>` : ''}</small>` : '';
-  return `<a class="card seguir-nivel missao-dia" href="${d.href}">${img(v640(d.jornada.capa), null, '')}
+  return `<a class="card seguir-nivel missao-dia" href="${d.href}">${img('assets/midia/inicio/etapa-jarvis.webp', null, '')}
     <span><small class="rotulo">${d.ondeParou ? 'Continue de onde parou' : nome ? `${esc(nome)}, sua etapa de hoje` : 'Sua etapa de hoje'}</small>
       <b class="hj-titulo">${esc(d.titulo)}</b>
-      ${linhaRitmo}${selo}
-      <span class="hj-pilulas">${feitas ? `<small class="hj-feitas" aria-label="Você já fez ${feitas} ${feitas === 1 ? 'etapa' : 'etapas'}">${ic('target', 'p')}<span><b>${feitas}</b>&nbsp;${feitas === 1 ? 'etapa&nbsp;feita' : 'etapas&nbsp;feitas'}</span></small>` : ''}</span></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
+      <small class="hj-sub">Sua próxima etapa, direto ao ponto.</small></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
 }
 
 function faixaVisitante() {
@@ -82,7 +81,7 @@ export async function inicio() {
         <span class="ini-b-corpo"><span class="ini-b-txt"><h2>${esc(k.titulo)}</h2><p>${esc(k.texto)}</p></span>
         <span class="ini-b-pe"><span class="btn acao${i ? ' pequeno' : ''}">${esc(k.cta)} ${ic('arrow-right', 'p')}</span></span></span></a>`;
   const grade = `<div class="ini-b">${cartoes.map(card).join('')}</div>`;
-  const insight = ins ? `<a class="card hoje-insight discreto" href="#/1-minuto">${ins.arte ? `<span class="hj-ic arte" aria-hidden="true">${img(ins.arte, ins.arte_640 || null, '')}</span>` : `<span class="hj-ic" aria-hidden="true">${ic('timer')}</span>`}<span><small class="rotulo">${ic('timer', 'p')} Insight do dia · 1 min</small><b>${esc(ins.titulo)}</b>${ins.o_que_e && !comecou ? `<small class="hj-linha">${esc(ins.o_que_e)}</small>` : ''}</span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>` : '';
+  const insight = ins ? `<a class="card hoje-insight discreto" href="#/1-minuto"><span class="hj-ic arte" aria-hidden="true">${img('assets/midia/inicio/insight-salve.webp', null, '')}</span><span><small class="rotulo">${ic('timer', 'p')} Insight · 1 min</small><b>${esc(ins.titulo)}</b><small class="hj-sub">Leitura rápida pra aplicar hoje.</small></span><span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>` : '';
   const caminho = `<section class="secao hoje-seguir" aria-label="Seu caminho">
         ${dia ? missaoDoDia(dia, nome) : ''}
         ${temporada}

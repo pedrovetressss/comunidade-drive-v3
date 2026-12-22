@@ -1,12 +1,12 @@
 // Temporada (parte 3.3, lote 6; planta 1.3): a jornada do mês, com o assunto de IA do momento, e a barra de prêmios grátis e Pro.
 // Também os prêmios da sequência (3, 7 e 30 dias). O servidor confere e entrega cada prêmio (schema-v3-temporada.sql);
 // a tela só mostra quanto falta e o botão de resgatar.
-import { esc, ic, img, toast } from '../ui.js?v=202612220110';
-import * as C from '../conta.js?v=202612220110';
-import * as D from '../dados.js?v=202612220110';
-import * as F from './forbia.js?v=202612220110';
-import { render, marcarTopoSujo } from '../app.js?v=202612220110';
-import { cssDaTela } from '../ui.js?v=202612220110';
+import { esc, ic, img, toast } from '../ui.js?v=202612220115';
+import * as C from '../conta.js?v=202612220115';
+import * as D from '../dados.js?v=202612220115';
+import * as F from './forbia.js?v=202612220115';
+import { render, marcarTopoSujo } from '../app.js?v=202612220115';
+import { cssDaTela } from '../ui.js?v=202612220115';
 await cssDaTela(import.meta.url);
 
 const hojeBR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
@@ -174,7 +174,7 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   const premio = b.dataset.premio;
   if (premio.startsWith('bau:')) {
-    const B = await import('./bau.js?v=202612220110');
+    const B = await import('./bau.js?v=202612220115');
     const jornada = b.dataset.jornada || (await F.proximaMissao())?.jornada?.id;
     B.mostrarBauPremio(premio, premio.includes('temporada') ? 'Recompensa do método do mês' : 'Recompensa da sequência · 7 dias', jornada);
     return;
@@ -256,12 +256,12 @@ export async function cardTemporadaInicio() {
   const expirando = C.premiosConquistados().find((x) => x.expira_em && Date.parse(x.expira_em) - Date.now() <= 7 * 86400000);
   if (!prox && !expirando) return '';
   const linha = expirando
-    ? 'Prêmio conquistado esperando resgate: expira em até 7 dias.'
-    : prox.resgatar ? `Próximo prêmio: ${prox.titulo} — pronto para resgatar.`
-    : `Próximo prêmio: ${prox.titulo} — ${prox.falta === 1 ? 'falta 1 etapa' : `faltam ${prox.falta} etapas`}.`;
+    ? 'Prêmio esperando resgate.'
+    : prox.resgatar ? 'Prêmio pronto pra resgatar.'
+    : prox.falta === 1 ? 'Falta 1 etapa pro próximo prêmio.' : `Faltam ${prox.falta} etapas pro próximo prêmio.`;
   return `<a class="card temporada-inicio" href="#/em-alta">
     <span class="hj-ic arte" aria-hidden="true">${img('assets/midia/temporada/em-alta-trofeu.webp', 'assets/midia/temporada/em-alta-trofeu-640.webp', '')}</span>
-    <span><small class="rotulo">${ic('trophy', 'p')} Em alta · ${dias === 1 ? 'último dia' : `faltam ${dias} dias`}</small>
-      <b>${esc(t.metodo?.titulo || t.titulo)}</b><small>${esc(linha)}</small></span>
+    <span><small class="rotulo">${ic('trophy', 'p')} Em alta · ${dias === 1 ? 'último dia' : `${dias} dias`}</small>
+      <b>${esc(t.metodo?.titulo || t.titulo)}</b><small class="hj-sub">${esc(linha)}</small></span>
     <span class="hj-seta" aria-hidden="true">${ic('arrow-right')}</span></a>`;
 }
