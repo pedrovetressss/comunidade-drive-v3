@@ -3,7 +3,7 @@
  "titulo": "Projetos prontos",
  "linha": "Veja o que cada projeto faz e para quem serve. A instalação e os passos de execução abrem no Pro ou com bônus.",
  "como_usar": "No Pro, cole o prompt de instalação no seu agente (Claude Code, Codex ou Cursor) e ele faz o resto. Os passos servem para conferir.",
- "total": 11,
+ "total": 14,
  "itens": [
   {
    "slug": "zapflow",
@@ -11,8 +11,8 @@
    "linha": "A IA atende, a proposta vira contrato e cada funcionário vê só os clientes dele.",
    "o_que_faz": "O cliente fala no WhatsApp e a IA responde; a conversa vira card no funil, a proposta aceita vira contrato e o contrato vira processo com prazos. Cada funcionário vê só os clientes e tarefas dele, e várias empresas ou unidades cabem num painel só, sem mensalidade.",
    "ganho": "Atendimento, vendas, contratos e equipe no mesmo lugar, sem mensalidade. Vende como central de atendimento e operação para negócios.",
-   "capa": "assets/midia/projetos/zapflow/capa.webp",
-   "capa_640": "assets/midia/projetos/zapflow/capa-640.webp",
+   "capa": "assets/midia/projetos/zapflow/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/zapflow/capa-nova-640.webp",
    "categoria": "Vendas e prospecção",
    "nivel": "Praticante",
    "midia": [],
@@ -52,8 +52,8 @@
    "linha": "Acha negócios sem site, manda uma prévia pronta pelo WhatsApp e cobra no Pix.",
    "o_que_faz": "Busca negócios no Google Maps (por exemplo, os que não têm site), gera uma prévia de site para cada um, conversa no WhatsApp, mostra quem abriu a prévia e cobra por link ou Pix.",
    "ganho": "A prospecção do primeiro contato ao pagamento num lugar só, para quem vende site ou serviço para negócio local.",
-   "capa": "assets/midia/projetos/garimpo/capa.webp",
-   "capa_640": "assets/midia/projetos/garimpo/capa-640.webp",
+   "capa": "assets/midia/projetos/garimpo/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/garimpo/capa-nova-640.webp",
    "categoria": "Vendas e prospecção",
    "nivel": "Praticante",
    "midia": [
@@ -95,13 +95,61 @@
    "presente": true
   },
   {
+   "slug": "shapeiro",
+   "titulo": "Sistema completo para academia",
+   "linha": "Treino no celular do aluno, avaliação física e mensalidade. Venda para academias e boxes.",
+   "o_que_faz": "O aluno abre o treino no celular, a avaliação física usa manequim 3D com 324 exercícios, e a academia controla check-in, planos e mensalidades com WhatsApp.",
+   "ganho": "Academia sem planilha e aluno que enxerga o progresso. Vende como sistema para academias, boxes e estúdios.",
+   "categoria": "Sistemas de gestão (SaaS)",
+   "nivel": "Profissional",
+   "credito": {
+    "codinome": "Shapeiro",
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "repositorio": "https://github.com/matheusmongarde/shapeiro"
+   },
+   "capa": "assets/midia/projetos/shapeiro/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/shapeiro/capa-nova-640.webp",
+   "midia": [
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/shapeiro/capa-nova.webp",
+     "src_640": "assets/midia/projetos/shapeiro/capa-nova-640.webp",
+     "legenda": "Sistema completo para academia"
+    }
+   ],
+   "etapas": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto"
+    },
+    {
+     "n": 2,
+     "titulo": "Instale"
+    },
+    {
+     "n": 3,
+     "titulo": "Ligue o sistema"
+    },
+    {
+     "n": 4,
+     "titulo": "Veja o exemplo"
+    },
+    {
+     "n": 5,
+     "titulo": "Coloque os seus dados"
+    }
+   ],
+   "presente": false
+  },
+  {
    "slug": "pulse",
    "titulo": "Sistema completo para clínica",
    "linha": "Agenda com Pix, prontuário e WhatsApp com IA. Venda para consultórios.",
    "o_que_faz": "O paciente marca pelo site e paga o sinal no Pix; a recepção vê o caixa do dia, o médico abre o prontuário e o WhatsApp responde com IA. Roda no seu computador ou servidor, sem mensalidade.",
    "ganho": "Menos falta (sinal no Pix e lembrete) e recuperação de retornos pelo CRM. Vende como sistema para clínicas.",
-   "capa": "assets/midia/projetos/pulse/capa.webp",
-   "capa_640": "assets/midia/projetos/pulse/capa-640.webp",
+   "capa": "assets/midia/projetos/pulse/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/pulse/capa-nova-640.webp",
    "categoria": "Sistemas de gestão (SaaS)",
    "nivel": "Profissional",
    "midia": [
@@ -167,13 +215,61 @@
    "presente": false
   },
   {
+   "slug": "rito",
+   "titulo": "Sistema completo para advocacia",
+   "linha": "Prazos, processos, clientes e financeiro do escritório num lugar só.",
+   "o_que_faz": "Controla prazos e processos (DataJud/DJEN), clientes, agenda, financeiro e o site do escritório, com WhatsApp integrado.",
+   "ganho": "Nenhum prazo perdido e o escritório inteiro organizado. Vende como sistema para escritórios de advocacia.",
+   "categoria": "Sistemas de gestão (SaaS)",
+   "nivel": "Profissional",
+   "credito": {
+    "codinome": "Rito",
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "repositorio": "https://github.com/matheusmongarde/rito"
+   },
+   "capa": "assets/midia/projetos/rito/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/rito/capa-nova-640.webp",
+   "midia": [
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/rito/capa-nova.webp",
+     "src_640": "assets/midia/projetos/rito/capa-nova-640.webp",
+     "legenda": "Sistema completo para advocacia"
+    }
+   ],
+   "etapas": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto"
+    },
+    {
+     "n": 2,
+     "titulo": "Instale"
+    },
+    {
+     "n": 3,
+     "titulo": "Ligue o sistema"
+    },
+    {
+     "n": 4,
+     "titulo": "Veja o exemplo"
+    },
+    {
+     "n": 5,
+     "titulo": "Coloque os seus dados"
+    }
+   ],
+   "presente": false
+  },
+  {
    "slug": "central",
    "titulo": "Equipe de IA cuidando da empresa",
    "linha": "Sete IAs planejam redes, escrevem propostas e leem os números. Nada sai sem o seu sim.",
    "o_que_faz": "Sete agentes acham a sua empresa no Google Maps e comparam com os vizinhos, planejam as redes, escrevem mensagens de venda e propostas, avaliam preço e leem os números do mês. Tudo cai numa tela de Decisões: nada sai sem você aprovar.",
    "ganho": "O trabalho de marketing, venda e números da semana pronto para você só decidir. Vende como automação para empresas.",
-   "capa": "assets/midia/projetos/central/capa.webp",
-   "capa_640": "assets/midia/projetos/central/capa-640.webp",
+   "capa": "assets/midia/projetos/central/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/central/capa-nova-640.webp",
    "categoria": "Agentes e operação",
    "nivel": "Profissional",
    "midia": [
@@ -232,8 +328,8 @@
    "linha": "Pesquisa o cliente, escreve a primeira mensagem e responde dúvidas, sem virar spam.",
    "o_que_faz": "Ensina o seu agente a prospectar por WhatsApp, LinkedIn, e-mail e Direct: pesquisa o cliente, escreve a primeira mensagem sem empurrar venda, responde objeção e faz follow-up, parando no primeiro \"não\".",
    "ganho": "Prospecção diária que você só aprova. Liga ao negócio \"Marque reuniões de venda para outras empresas\".",
-   "capa": "assets/midia/projetos/skill-prospeccao/capa.webp",
-   "capa_640": "assets/midia/projetos/skill-prospeccao/capa-640.webp",
+   "capa": "assets/midia/projetos/skill-prospeccao/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/skill-prospeccao/capa-nova-640.webp",
    "categoria": "Vendas e prospecção",
    "nivel": "Aprendiz",
    "midia": [],
@@ -265,8 +361,8 @@
    "linha": "Mude texto, cor e seções como no Canva, sem gastar IA.",
    "o_que_faz": "Abre a sua página no navegador para editar como no Canva: texto, cor, fonte, seções prontas, efeitos e ícones. Editar não gasta nada de IA; ela só entra quando você pede para refazer um elemento.",
    "ganho": "Ajuste fino de página em minutos, sem pagar token por cada vírgula. Vende junto com o site para negócio local.",
-   "capa": "assets/midia/projetos/pagecraft/capa.webp",
-   "capa_640": "assets/midia/projetos/pagecraft/capa-640.webp",
+   "capa": "assets/midia/projetos/pagecraft/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/pagecraft/capa-nova-640.webp",
    "categoria": "LP e criativos",
    "nivel": "Praticante",
    "midia": [],
@@ -298,8 +394,8 @@
    "linha": "Página rápida com botão de WhatsApp à vista. Venda para pequenos negócios.",
    "o_que_faz": "O Claude Code faz a página com botão de WhatsApp sempre à vista no celular, letra legível para quem tem mais idade e carregamento rápido. Depois testa num navegador de verdade, num celular de 360 px com internet ruim, e refaz até a nota chegar a 100 de 100.",
    "ganho": "Página de negócio local que converte no celular, sem você revisar item por item. Liga ao modelo Site para negócio local.",
-   "capa": "assets/midia/projetos/chicote/capa.webp",
-   "capa_640": "assets/midia/projetos/chicote/capa-640.webp",
+   "capa": "assets/midia/projetos/chicote/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/chicote/capa-nova-640.webp",
    "categoria": "LP e criativos",
    "nivel": "Praticante",
    "midia": [
@@ -364,8 +460,8 @@
    "linha": "O vídeo do imóvel anda conforme a pessoa rola. Venda para imobiliárias.",
    "o_que_faz": "Converte o vídeo do imóvel, do carro ou do produto numa página em que o vídeo avança com a rolagem, no estilo das páginas da Apple. Você pede ao Claude Code e ele converte o vídeo, monta a página e testa.",
    "ganho": "Uma página que prende o olho para quem vende imóvel, carro ou produto bonito. Vende como landing premium.",
-   "capa": "assets/midia/projetos/scroll-video/capa.webp",
-   "capa_640": "assets/midia/projetos/scroll-video/capa-640.webp",
+   "capa": "assets/midia/projetos/scroll-video/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/scroll-video/capa-nova-640.webp",
    "categoria": "LP e criativos",
    "nivel": "Praticante",
    "midia": [
@@ -420,8 +516,8 @@
    "linha": "A IA cria sites e telas com visual próprio, que não parecem feitos por IA.",
    "o_que_faz": "Faz o agente criar ou refazer sites, painéis e telas com identidade visual própria, sem o roxo e os três cards iguais de todo site de IA. Deixa um DESIGN.md no projeto para tudo seguir igual daqui para frente.",
    "ganho": "Entrega que não parece template, para cobrar mais pelo mesmo trabalho. Liga ao modelo Freelancer com Claude Code.",
-   "capa": "assets/midia/projetos/cara-propria/capa.webp",
-   "capa_640": "assets/midia/projetos/cara-propria/capa-640.webp",
+   "capa": "assets/midia/projetos/cara-propria/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/cara-propria/capa-nova-640.webp",
    "categoria": "Design system",
    "nivel": "Praticante",
    "midia": [
@@ -461,13 +557,61 @@
    "presente": false
   },
   {
+   "slug": "carteirada",
+   "titulo": "Sua carteira da B3 no computador",
+   "linha": "Proventos, imposto e pregão ao vivo, sem planilha.",
+   "o_que_faz": "Acompanha sua carteira na B3: proventos, imposto, histórico de pregões, pregão ao vivo e alertas, rodando no seu computador.",
+   "ganho": "Você enxerga quanto a carteira rende de verdade, sem montar planilha. Não é recomendação de investimento.",
+   "categoria": "Finanças pessoais",
+   "nivel": "Praticante",
+   "credito": {
+    "codinome": "Carteirada",
+    "autor": "Matheus Mongarde",
+    "licenca": "MIT",
+    "repositorio": "https://github.com/matheusmongarde/carteirada"
+   },
+   "capa": "assets/midia/projetos/carteirada/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/carteirada/capa-nova-640.webp",
+   "midia": [
+    {
+     "tipo": "imagem",
+     "src": "assets/midia/projetos/carteirada/capa-nova.webp",
+     "src_640": "assets/midia/projetos/carteirada/capa-nova-640.webp",
+     "legenda": "Sua carteira da B3 no computador"
+    }
+   ],
+   "etapas": [
+    {
+     "n": 1,
+     "titulo": "Baixe o projeto"
+    },
+    {
+     "n": 2,
+     "titulo": "Instale"
+    },
+    {
+     "n": 3,
+     "titulo": "Ligue o sistema"
+    },
+    {
+     "n": 4,
+     "titulo": "Veja o exemplo"
+    },
+    {
+     "n": 5,
+     "titulo": "Coloque os seus dados"
+    }
+   ],
+   "presente": false
+  },
+  {
    "slug": "pega-oferta",
    "titulo": "Grupo de ofertas no automático",
    "linha": "Garimpa ofertas, põe seu link e posta nos grupos. Você ganha comissão.",
    "o_que_faz": "Garimpa promoções, troca o link pela sua tag de afiliado e posta no WhatsApp, no Telegram e nas redes, respeitando limite e horário. Mostra de qual grupo veio cada comissão.",
    "ganho": "O trabalho diário de um grupo de ofertas sai das suas mãos. Liga direto ao modelo Grupo de ofertas.",
-   "capa": "assets/midia/projetos/pega-oferta/capa.webp",
-   "capa_640": "assets/midia/projetos/pega-oferta/capa-640.webp",
+   "capa": "assets/midia/projetos/pega-oferta/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/pega-oferta/capa-nova-640.webp",
    "categoria": "Afiliados e ofertas",
    "nivel": "Praticante",
    "midia": [
@@ -520,8 +664,8 @@
    "linha": "Fotos, avisos e chamada por voz na TV. Use na sua recepção ou venda para clínicas.",
    "o_que_faz": "Sua recepção chama o cliente na TV, com a voz, sem papel. Você sobe fotos, vídeos e avisos pelo computador e eles aparecem na TV, mesmo se a internet cair.",
    "ganho": "Tira da recepção o trabalho de gritar nome e trocar cartaz. Vende como serviço de instalação para clínicas e lojas.",
-   "capa": "assets/midia/projetos/painel/capa.webp",
-   "capa_640": "assets/midia/projetos/painel/capa-640.webp",
+   "capa": "assets/midia/projetos/painel/capa-nova.webp",
+   "capa_640": "assets/midia/projetos/painel/capa-nova-640.webp",
    "categoria": "Operação e atendimento",
    "nivel": "Praticante",
    "midia": [
