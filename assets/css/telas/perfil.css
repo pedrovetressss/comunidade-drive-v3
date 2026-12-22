@@ -62,8 +62,8 @@ a.voce-linha:hover, button.voce-linha:hover { background: transparent; }
 @media (max-width: 560px) { .voce-grade .card.pad { padding: 20px; } .voce-config { padding: 8px 20px; } }
 
 /* Design Drive AI 2: Você/Perfil com cards e linhas grandes. */
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .voce-grade { gap: 18px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .voce-grade .card.pad { padding: 24px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .voce-linha { min-height: 62px; padding-block: 14px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .voce-avatar { width: 54px; height: 54px; }
-@media (max-width: 560px) { :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .voce-grade .card.pad { padding: 20px; } }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-grade { gap: 18px; }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-grade .card.pad { padding: 24px; }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-linha { min-height: 62px; padding-block: 14px; }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-avatar { width: 54px; height: 54px; }
+@media (max-width: 560px) { :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .voce-grade .card.pad { padding: 20px; } }

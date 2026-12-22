@@ -66,7 +66,7 @@
 }
 
 /* Design Drive AI 2: Conquistas no mesmo sistema, medalhas e sequência intactas. */
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .cq-nivel, :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .cq-seq, :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .seq-premios, :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .medalha {
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .cq-nivel, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .cq-seq, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .seq-premios, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .medalha {
   border-color: transparent; border-radius: 24px; box-shadow: var(--sombra);
 }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .cq-barra { height: 10px; border-radius: 999px; overflow: hidden; }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .cq-barra { height: 10px; border-radius: 999px; overflow: hidden; }

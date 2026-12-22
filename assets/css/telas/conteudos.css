@@ -4,9 +4,9 @@
 .paginas .pag[aria-current] { background: #c8f53c; color: #12052a; border-color: transparent; }
 
 /* Design Drive AI 2: Biblioteca, Projetos e Guias no mesmo sistema. */
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .cab-linha { gap: 16px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .paginas { gap: 8px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .paginas .pag {
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .cab-linha { gap: 16px; }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .paginas { gap: 8px; }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .paginas .pag {
   min-width: 46px; height: 46px; border-color: transparent;
   background: var(--superficie); box-shadow: var(--sombra);
 }

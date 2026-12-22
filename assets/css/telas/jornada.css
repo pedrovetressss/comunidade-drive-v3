@@ -22,7 +22,7 @@ a.jornada-atual { text-decoration: none; color: inherit; }
 .ilhas-3d .trilha-base { stroke: var(--borda-forte); stroke-width: 3; stroke-dasharray: 8 10; }
 .ilhas-3d .trilha-feita { stroke: var(--destaque); stroke-width: 5; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--destaque) 55%, transparent)); }
 .ilha.atual .ilha-img::before { content: ''; position: absolute; inset: 8% 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(223, 255, 63, .38), transparent); filter: blur(10px); z-index: -1; }
-.ilha.trancada .ilha-img img { filter: brightness(.45) saturate(.9) drop-shadow(0 calc(1.2 * var(--u, 1cqw)) calc(1.6 * var(--u, 1cqw)) rgba(5, 0, 20, .55)); }
+.ilha.trancada .ilha-img img { filter: brightness(.94) saturate(1.06) drop-shadow(0 calc(1.2 * var(--u, 1cqw)) calc(1.6 * var(--u, 1cqw)) rgba(5, 0, 20, .55)); }
 .ilha a:hover .ilha-img, .ilha a:focus-visible .ilha-img { filter: brightness(1.15); }
 .ilha.atual .ilha-status { color: var(--destaque); font-weight: 700; }
 /* Progresso da ilha em pontos, um por missão: cheio = feita. Sem contagem escrita
@@ -36,7 +36,7 @@ a.jornada-atual { text-decoration: none; color: inherit; }
 .card-ilhas i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--texto-3); box-sizing: border-box; }
 .card-ilhas i.ok { background: var(--destaque); border-color: var(--destaque); }
 .card-ilhas i.meio { border-color: var(--destaque); box-shadow: inset 0 0 0 2px var(--superficie); background: var(--destaque); }
-.ilha.trancada .ilha-txt b { color: var(--texto-3); }
+.ilha.trancada .ilha-txt b { color: var(--texto-2); }
 @media (prefers-reduced-motion: reduce) {
   .ilha-img { animation: none; }
 }
@@ -44,11 +44,11 @@ a.jornada-atual { text-decoration: none; color: inherit; }
   .ilhas-3d { aspect-ratio: 360 / 1400; }
   .ilhas-3d .trilha.larga { display: none; }
   .ilhas-3d .trilha.estreita { display: block; }
-  .jornada-ilhas.caminho-rolavel .ilha.esq .ilha-txt { left: 20cqw; width: 50cqw; justify-items: start; text-align: left; }
-  .jornada-ilhas.caminho-rolavel .ilha.dir .ilha-txt { left: auto; right: 20cqw; width: 50cqw; justify-items: end; text-align: right; }
+  .jornada-ilhas.caminho-rolavel .ilha.esq .ilha-txt { left: 21cqw; width: 48cqw; justify-items: start; text-align: left; }
+  .jornada-ilhas.caminho-rolavel .ilha.dir .ilha-txt { left: auto; right: 21cqw; width: 48cqw; justify-items: end; text-align: right; }
   .jornada-ilhas.caminho-rolavel .ilha-txt b { font-size: .85rem; line-height: 1.3; }
-  .jornada-ilhas.caminho-rolavel .ilha-img:not(.redonda) { width: 34cqw; }
-  .jornada-ilhas.caminho-rolavel .ilha-img.redonda { width: 30cqw; }
+  .jornada-ilhas.caminho-rolavel .ilha-img:not(.redonda) { width: 38cqw; }
+  .jornada-ilhas.caminho-rolavel .ilha-img.redonda { width: 34cqw; }
 }
 /* Ilhas de uma jornada (parte 3.3): a capa da jornada recortada em círculo; altura no celular pelo número de ilhas (--h) */
 .jornada-ilhas { container-type: inline-size; overflow-x: clip; }
@@ -105,7 +105,7 @@ a.jornada-atual { text-decoration: none; color: inherit; }
    até o final em qualquer largura, aparecendo conforme a pessoa rola. Só apresentação. */
 .jornada-ilhas.caminho-rolavel .ilhas-3d { aspect-ratio: auto; height: calc(var(--h) * 1px); max-width: 780px; margin-inline: auto; margin-bottom: 0; }
 /* teto na imagem: abaixo de 560px ela é proporcional (44cqw) e passaria do espaçamento de 200px entre ilhas */
-.jornada-ilhas.caminho-rolavel .ilha-img:not(.redonda) { max-width: 184px; }
+.jornada-ilhas.caminho-rolavel .ilha-img:not(.redonda) { max-width: 196px; }
 .jornada-ilhas.caminho-rolavel .ilha-img.redonda { max-width: 168px; }
 .jornada-ilhas.caminho-rolavel .trilha.larga { display: none; }
 .jornada-ilhas.caminho-rolavel .trilha.estreita { display: block; }
@@ -230,8 +230,8 @@ a.jornada-atual { text-decoration: none; color: inherit; }
   background: radial-gradient(closest-side, rgba(223, 255, 63, .38), transparent); }
 /* Bloqueada desejável: a arte continua viva (pouco cinza, quase sem apagar), o título não
    desbota e o cadeado vira um selo pequeno sobre a arte, não o assunto da ilha */
-.season-jornada-apice .ilha.trancada .ilha-img img { opacity: .92;
-  filter: brightness(.6) saturate(1.05) drop-shadow(0 0 1.4cqw rgba(255, 214, 107, .28))
+.season-jornada-apice .ilha.trancada .ilha-img img { opacity: 1;
+  filter: brightness(.94) saturate(1.06) drop-shadow(0 0 1.4cqw rgba(255, 214, 107, .28))
     drop-shadow(0 calc(1.2 * var(--u, 1cqw)) calc(1.6 * var(--u, 1cqw)) rgba(5, 0, 20, .55)); }
 .season-jornada-apice .ilha.trancada .ilha-txt b { color: var(--texto); }
 .season-jornada-apice .ilha-cadeado .ic { width: 32px; height: 32px; padding: 7px; box-sizing: border-box;
@@ -318,23 +318,23 @@ a.jornada-atual { text-decoration: none; color: inherit; }
 
 
 /* Piloto Drive AI 2: topo e marcos como cards macios, mapa intacto. */
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .jornada-atual { border-color: transparent; border-radius: 28px; box-shadow: var(--sombra); margin-bottom: 32px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .season-jornada-cab { border-color: transparent; border-radius: 22px; box-shadow: var(--sombra); padding: 16px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .season-jornada-capa { border-radius: 16px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .etiqueta-voce { border-radius: 999px; box-shadow: var(--sombra); }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual { border-color: transparent; border-radius: 28px; box-shadow: var(--sombra); margin-bottom: 32px; }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .season-jornada-cab { border-color: transparent; border-radius: 22px; box-shadow: var(--sombra); padding: 16px; }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .season-jornada-capa { border-radius: 16px; }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .etiqueta-voce { border-radius: 999px; box-shadow: var(--sombra); }
 @media (max-width: 700px) {
-  :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .jornada-atual { border-radius: 24px; }
-  :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .jornada-atual-txt { padding: 16px; }
+  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual { border-radius: 24px; }
+  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .jornada-atual-txt { padding: 16px; }
 }
 
 /* Correção do piloto (Pedro, 18/12): subtítulo da Jornada numa linha só no
    desktop largo, sem quebrar "etapa." sozinho e sem estourar desktop estreito. */
 @media (min-width: 1200px) {
-  :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp):has(#conteudo .jornada-atual) .cab { max-width: none; }
-  :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp):has(#conteudo .jornada-atual) .cab p { font-size: .9375rem; white-space: nowrap; }
+  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .jornada-atual) .cab { max-width: none; }
+  :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .jornada-atual) .cab p { font-size: .9375rem; white-space: nowrap; }
 }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp):has(#conteudo .jornada-atual) .cab { margin-bottom: 22px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp):has(#conteudo .jornada-atual) .cab p { font-size: .9375rem; line-height: 1.5; }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .jornada-atual) .cab { margin-bottom: 22px; }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp):has(#conteudo .jornada-atual) .cab p { font-size: .9375rem; line-height: 1.5; }
 
 /* Divisórias do caminho respirando (Pedro, 21/12): a trilha tracejada passa
    por trás dos marcos centralizados (nível e fase); sem fundo sólido no
@@ -345,3 +345,12 @@ a.jornada-atual { text-decoration: none; color: inherit; }
 .marco-fase > span { background: var(--fundo); padding: 4px 14px; }
 .marco-fase .selo-premium { box-shadow: 0 0 0 8px var(--fundo); }
 .fase-divisoria > span, .fase-divisoria > small { background: var(--fundo); padding-inline: 10px; }
+
+/* Ilhas padronizadas no mobile (Pedro, 21/12): tamanho unico um pouco maior
+   (38cqw, ~134px num aparelho de 390px; antes 34cqw/120px, redonda 30cqw),
+   igual p/ atual, futuras, PRO e concluidas. A atual nao cresce mais por
+   escala: quem marca e a etiqueta "voce esta aqui" e o pulso. */
+@container (max-width: 700px) {
+  .jornada-ilhas.caminho-rolavel .ilha.atual,
+  .jornada-ilhas.caminho-rolavel .ilha.acesa { --escala: 1; }
+}

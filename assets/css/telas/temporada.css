@@ -493,10 +493,10 @@
 .premio-conquistado .btn { justify-self: end; }
 
 /* Design Drive AI 2: Em alta no mesmo sistema; arte, prêmios e gamificação intactos. */
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .passe-hero { border-color: transparent; border-radius: 32px; box-shadow: var(--sombra); }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .passe-linha, :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .premios-trilha {
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .passe-hero { border-color: transparent; border-radius: 32px; box-shadow: var(--sombra); }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .passe-linha, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .premios-trilha {
   border-color: transparent; border-radius: 26px; box-shadow: var(--sombra);
 }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .passe-premio { border-color: transparent; border-radius: 20px; }
-:is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .passe-segs i, :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .pp-barra { height: 8px; border-radius: 999px; }
-@media (max-width: 720px) { :is(html[data-tema="claro"], html[data-tema="escuro"]) body:not(.lp) .passe-hero { border-radius: 26px; } }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .passe-premio { border-color: transparent; border-radius: 20px; }
+:is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .passe-segs i, :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .pp-barra { height: 8px; border-radius: 999px; }
+@media (max-width: 720px) { :is(html[data-tema="claro"], html[data-tema="escuro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .passe-hero { border-radius: 26px; } }
