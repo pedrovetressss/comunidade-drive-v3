@@ -3,9 +3,9 @@
 // ganho/custo/limite/risco na cara, passos-fonte reais na página 2.
 // Numeros so da fonte da etapa; nada de promessa. Não toca Quiz, ilha 1
 // (jarvis-1-1 aprovada), OmniRoute, card aprovado, oficial nem app-previa.
-import { esc } from '../ui.js?v=202612232000';
-import * as C from '../conta.js?v=202612232000';
-import { rotaDoPerfil } from './aula-visual.js?v=202612232000';
+import { esc } from '../ui.js?v=202612232100';
+import * as C from '../conta.js?v=202612232100';
+import { rotaDoPerfil } from './aula-visual.js?v=202612232100';
 
 const A = '../assets/midia/aula-visual/';
 const icone = (n) => `<img class="g2-icone" src="${A}icones/${n}.svg" alt="" aria-hidden="true">`;

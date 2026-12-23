@@ -2,9 +2,9 @@
 // etapa-03-grupo2 aplicados: 2 páginas por etapa, cena própria por jornada,
 // rota pelo perfil do Quiz, custo/limite/risco na cara, passos-fonte reais
 // da etapa na página 2. Não toca Quiz, ilha 1, OmniRoute nem card aprovado.
-import { esc } from '../ui.js?v=202612232000';
-import * as C from '../conta.js?v=202612232000';
-import { rotaDoPerfil } from './aula-visual.js?v=202612232000';
+import { esc } from '../ui.js?v=202612232100';
+import * as C from '../conta.js?v=202612232100';
+import { rotaDoPerfil } from './aula-visual.js?v=202612232100';
 
 const A = '../assets/midia/aula-visual/';
 const logo = (f, alt) => `<img class="g2-logo" src="${A}${f}" alt="${esc(alt)}" loading="lazy">`;
