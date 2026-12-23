@@ -2166,3 +2166,13 @@ html { background: #160a2e; }
 html[data-tema="claro"] { background: #f2f2f5; }
 section.av[data-pagina="2"]:has(+ .deu-certo) [data-av-avancar] { display: none; }
 section.av[data-pagina="1"] + .deu-certo + .travei, section.av[data-pagina="aba"] + .deu-certo + .travei { display: none; }
+
+/* Menu colado na barra do dominio do Safari (Pedro, 23/12): o Safari
+   empurra elemento fixo para cima da barra dele; translateY desce o menu
+   ate encostar. Faixa opaca atras, na cor do fundo, para a barra do
+   Safari nao mudar de cor com o conteudo rolando atras. */
+@media (max-width: 900px) {
+  body:not(.lp) .abas-movel { transform: translateY(14px); }
+  body:not(.lp) .abas-movel::before { content: ""; position: fixed; left: 0; right: 0; bottom: -14px; height: 96px; z-index: -1; pointer-events: none; background: #160a2e; }
+  html[data-tema="claro"] body:not(.lp) .abas-movel::before { background: #f2f2f5; }
+}
