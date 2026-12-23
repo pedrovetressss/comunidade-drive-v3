@@ -1,10 +1,10 @@
 // Aprenda em 1 min (ARQUITETURA 3.5): um insight por card: Ruim × Bom, "por que funciona" e, de lado, os bastidores da IA.
 // Desktop: 2 cards por linha. Celular: 1 por linha.
-import { esc, ic, img, $$ } from '../ui.js?v=202612220140';
-import * as D from '../dados.js?v=202612220140';
-import { estrelas, botaoSalvar } from './forbia.js?v=202612220140';
-import { cssDaTela } from '../ui.js?v=202612220140';
-import { abasNegocios } from './abas-negocios.js?v=202612220140';
+import { esc, ic, img, $$ } from '../ui.js?v=202612230900';
+import * as D from '../dados.js?v=202612230900';
+import { estrelas, botaoSalvar } from './forbia.js?v=202612230900';
+import { cssDaTela } from '../ui.js?v=202612230900';
+import { abasNegocios } from './abas-negocios.js?v=202612230900';
 await cssDaTela(import.meta.url);
 
 // Cada insight é um card no visual de post (roxo-noite, Bricolage, "Bom" em amarelo-sol), montado em HTML.
@@ -13,15 +13,28 @@ await cssDaTela(import.meta.url);
 // A troca é horizontal: arrastando (dedo ou mouse), pelas abas embaixo, ou sozinha depois de alguns segundos na tela.
 const cab = (rotulo, n, total) => `<div class="post-cab"><span>${rotulo}</span><span>${String(n).padStart(2, '0')} / ${total}</span></div>`;
 // Ajustes 3 (1.3 e 1.4): as 5 estrelas e o botão de salvar no canto de cima do card
-const canto = (c) => `<div class="post-canto">${estrelas()}${botaoSalvar({ tipo: 'insight', ref: c.id, titulo: c.titulo || c.termo, href: `#/1-minuto?i=${c.id}` })}</div>`;
+const canto = (c) => `<div class="post-canto">${estrelas()}${botaoSalvar({ tipo: 'insight', ref: c.id, titulo: c.titulo || c.termo, href: c.visual === 'omniroute' ? `#/1-minuto?i=${c.id}` : `#/1-minuto/${c.id}` })}</div>`;
 export function cardInsight(c, n = 1, total = 1) {
+  if (c.visual === 'omniroute') {
+    return `<article class="card insight-post" id="i-${esc(c.id)}">${canto(c)}<div class="post">
+      ${cab('Ilha da Jornada · vantagem competitiva agressiva', n, total)}
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span style="font-size:3rem;font-weight:950;letter-spacing:-.04em">30M</span>
+      <img src="../assets/midia/aula-visual/omniroute-logo.png" alt="OmniRoute" style="width:72px;height:72px;object-fit:contain"></div>
+      <h3 class="post-titulo">${esc(c.titulo)}</h3>
+      <p class="post-frase">${esc(c.frase)}</p>
+    </div>
+    <div class="insight-pe">
+      <a class="btn acao" href="#/jornada/jarvis/4">Abrir a ilha da Jornada${ic('arrow-right')}</a>
+    </div></article>`;
+  }
   if (c.base) {
     return `<article class="card insight-post" id="i-${esc(c.id)}">${canto(c)}<div class="post">
       ${cab('Aprenda em 1 minuto · Termos de IA e programação', n, total)}
       <h3 class="post-termo">${esc(c.termo)}</h3><p class="post-frase">${esc(c.frase)}</p>
       <div class="post-ruim"><span class="post-rot">O que é</span><p>${esc(c.o_que_e)}</p></div>
       <div class="post-bom"><span class="post-rot">Pensa assim</span><p>${esc(c.pensa_assim)}</p></div>
-    </div></article>`;
+    </div>
+    <div class="insight-pe"><a class="btn pequeno acao" href="#/1-minuto/${esc(c.id)}">Abrir em 2 páginas${ic('arrow-right', 'p')}</a></div></article>`;
   }
   const bast = c.por_tras?.length;
   const insight = `<div class="post">
@@ -42,6 +55,7 @@ export function cardInsight(c, n = 1, total = 1) {
     <div class="insight-pe">
       <div class="post-abas" role="tablist" aria-label="Telas do card"><button type="button" role="tab" aria-selected="true" data-tela="0">Insight</button><button type="button" role="tab" aria-selected="false" data-tela="1">Bastidores da IA${ic('arrow-right', 'p')}</button></div>
       ${c.copiar ? `<button type="button" class="btn pequeno fantasma" data-copiar="${esc(c.bom.texto)}" aria-label="Copiar o pedido bom">${ic('copy')}Copiar</button>` : ''}
+      <a class="btn pequeno acao" href="#/1-minuto/${esc(c.id)}">2 páginas${ic('arrow-right', 'p')}</a>
     </div>
   </article>`;
 }

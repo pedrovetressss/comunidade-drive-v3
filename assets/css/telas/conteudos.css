@@ -11,3 +11,7 @@
   background: var(--superficie); box-shadow: var(--sombra);
 }
 html[data-tema="claro"] body:not(.lp) .paginas .pag[aria-current] { background: var(--drive-roxo); color: var(--drive-branco); }
+
+/* Biblioteca: capa preview 2:1 inteira, sem corte lateral (Pedro, 23/12) */
+.midia:has(> img[src*="/biblioteca/"]), .midia:has(> img[src*="/capas/guias/"]) { aspect-ratio: 2 / 1; background: #fff; }
+.midia > img[src*="/biblioteca/"], .midia > img[src*="/capas/guias/"] { object-fit: contain; }

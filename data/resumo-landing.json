@@ -390,12 +390,13 @@
    "resumo": "Sem prazo para acabar.",
    "itens": [
     "15 ilhas liberadas, com as etapas grátis completas",
+    "Aprenda em 1 min: 23 cards curtos, grátis",
     "3 criações com IA por dia, mais bônus",
     "Agente: 8 mensagens por dia",
     "Posts e anúncios com IA: até 8 gerações por dia, liberado no grátis",
     "Biblioteca: 144 ferramentas, +8 milhões de estrelas no GitHub",
     "12 negócios com IA para ver: para quem vender, faixa de preço e por que cresce",
-    "Plano personalizado em 5 perguntas"
+    "Plano personalizado em 7 perguntas"
    ],
    "botao": "Criar conta grátis"
   },
@@ -404,15 +405,15 @@
    "resumo": "O fechamento que transforma habilidade em dinheiro, com volume para criar todo dia.",
    "itens": [
     {
-     "titulo": "4 ferramentas de IA prontas",
+     "titulo": "4 geradores prontos: página, posts, animação e carrossel, com 30 criações por dia",
      "texto": ""
     },
     {
-     "titulo": "38 ilhas em 13 jornadas, tudo liberado",
+     "titulo": "39 ilhas em 13 jornadas, tudo liberado",
      "texto": ""
     },
     {
-     "titulo": "1K skills e projetos do GitHub com +8 mi de estrelas",
+     "titulo": "12 negócios com IA com a execução aberta: primeiro cliente, mensagem pronta e cuidados",
      "texto": ""
     },
     {
@@ -420,7 +421,7 @@
      "texto": ""
     },
     {
-     "titulo": "11 projetos + 87 prompts pra copiar e usar",
+     "titulo": "14 projetos prontos + prompts pra copiar nas jornadas e guias",
      "texto": ""
     },
     {
@@ -428,7 +429,7 @@
      "texto": ""
     },
     {
-     "titulo": "Engenharia de IA completa + certificado oficial",
+     "titulo": "Engenharia de IA: 7 ilhas, 286 sessões e certificado das ilhas 1 a 6",
      "texto": ""
     },
     {
@@ -466,6 +467,11 @@
     "Ilhas liberadas",
     "15",
     "Todas as 38"
+   ],
+   [
+    "Aprenda em 1 min (23 cards)",
+    "Sim",
+    "Sim"
    ],
    [
     "O fechamento das jornadas (ilhas Pro)",
@@ -523,7 +529,7 @@
     "Sim"
    ],
    [
-    "Pacote com os 199 prompts",
+    "Pacote de prompts pra baixar (jornadas e guias)",
     "Não",
     "Sim"
    ]

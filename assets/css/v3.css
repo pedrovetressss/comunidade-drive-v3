@@ -1961,12 +1961,20 @@ html[data-tema="claro"] body:not(.lp) .abas button[aria-selected="true"] {
     background: var(--superficie); border-radius: var(--raio-pill); box-shadow: var(--sombra);
   }
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom) * .35);
+    left: 12px; right: 12px; bottom: 0;
     gap: var(--esp-4); padding: var(--esp-8); border: 0; border-radius: var(--raio-xl);
     background: color-mix(in srgb, var(--superficie) 92%, transparent);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
     box-shadow: 0 18px 44px rgba(20, 5, 45, .20);
   }
+  /* Faixa opaca atras do menu ate a borda inferior, na cor do fundo da
+     tela de cada tema: sem imagem vazando atras da barra do Safari e
+     parte de baixo uniforme com a tela (aprovado pelo Pedro, 22/12). */
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel::before {
+    content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 84px;
+    z-index: -1; pointer-events: none; background: #160a2e;
+  }
+  html[data-tema="claro"] body:not(.lp) .abas-movel::before { background: #f2f2f5; }
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel a {
     min-height: 58px; gap: var(--esp-4); padding: var(--esp-8) var(--esp-4); border-radius: var(--raio-card);
     font-size: var(--fonte-11); font-weight: 600;
@@ -2138,12 +2146,12 @@ html[data-tema="claro"]:has(body:not(.lp)) { background: #f2f2f5; }
 html[data-tema="marca"]:has(body:not(.lp)), html:not([data-tema]):has(body:not(.lp)) { background: #160a2e; }
 @media (max-width: 900px) {
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    bottom: 8px;
+    bottom: 0;
   }
 }
 @media (max-width: 900px) and (display-mode: standalone) {
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    bottom: calc(6px + env(safe-area-inset-bottom, 0px) * .2);
+    bottom: 0;
   }
 }
 
@@ -2158,3 +2166,11 @@ html[data-tema="marca"]:has(body:not(.lp)), html:not([data-tema]):has(body:not(.
   body:not(.lp) .conteudo { max-width: 1120px; padding: var(--esp-32) var(--esp-40) 104px; }
   body:not(.lp) .cab h1 { font-size: clamp(2rem, 1.6rem + 1vw, 2.5rem); }
 }
+
+/* Correcao 6 pontos (Pedro 22/12): concluir so na pagina 2; sem quebra de cor */
+section.av[data-pagina="1"] + .deu-certo, section.av[data-pagina="aba"] + .deu-certo { display: none; }
+.deu-certo .acoes { align-items: center; }
+html { background: #160a2e; }
+html[data-tema="claro"] { background: #f2f2f5; }
+section.av[data-pagina="2"]:has(+ .deu-certo) [data-av-avancar] { display: none; }
+section.av[data-pagina="1"] + .deu-certo + .travei, section.av[data-pagina="aba"] + .deu-certo + .travei { display: none; }

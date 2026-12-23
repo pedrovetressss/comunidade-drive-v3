@@ -1,10 +1,10 @@
 // Seu nível (ARQUITETURA 3.3 e 3.14) e o certificado de nível (Pro).
-import { MARCA } from '../marca.js?v=202612220140';
-import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612220140';
-import * as C from '../conta.js?v=202612220140';
-import * as D from '../dados.js?v=202612220140';
-import * as F from './forbia.js?v=202612220140';
-import { cssDaTela } from '../ui.js?v=202612220140';
+import { MARCA } from '../marca.js?v=202612230900';
+import { esc, ic, img, v640, data, src, selo } from '../ui.js?v=202612230900';
+import * as C from '../conta.js?v=202612230900';
+import * as D from '../dados.js?v=202612230900';
+import * as F from './forbia.js?v=202612230900';
+import { cssDaTela } from '../ui.js?v=202612230900';
 await cssDaTela(import.meta.url);
 
 export async function linhaNivel() {
@@ -76,7 +76,7 @@ async function medalhas() {
   const minhas = conq.grupos.flatMap((g) => g.badges).filter((b) => C.E.badges.has(b.id));
   return `<section class="secao"><div class="secao-cab"><h2>Suas medalhas</h2><a href="#/conquistas">Ver todas${ic('arrow-right', 'p')}</a></div>
     ${minhas.length ? `<div class="badges">${minhas.map((b) => `<div class="card badge"><span class="badge-ic">${ic(b.icone || 'trophy')}</span><span><b>${esc(b.nome)}</b><small class="fraco">${esc(b.descricao)}</small></span></div>`).join('')}</div>`
-      : '<p class="mudo">A primeira chega quando você conclui a primeira etapa.</p>'}</section>`;
+      : '<p class="mudo">A primeira chega quando você conquista uma ilha inteira ou completa 3 dias seguidos. As de etapas vêm com 10, 25 e 50.</p>'}</section>`;
 }
 
 export async function nivel() {
@@ -88,6 +88,7 @@ export async function nivel() {
         ${nivelVisualHTML(L, { tamanho: 'g', titulo: true })}
         <p class="mudo nivel-frase">${esc(atual.frase)}</p>
         ${niv.intro ? `<p class="fraco">${esc(niv.intro)}</p>` : ''}
+        <p class="mudo">Você sobe com etapas concluídas de qualquer jornada: 4, 7, 12 e 20. São 129 etapas em 38 ilhas e 13 jornadas, o nível nunca desce e não existe ponto. O certificado de progresso abre no Pro a partir de Praticante, com 4 etapas.</p>
         <p class="nivel-certs">${C.pro() ? `<a href="#/certificado">${ic('award', 'p')} Certificado de progresso</a><a href="#/certificado/engenharia">${ic('award', 'p')} Certificado de Engenharia de IA</a>` : `<a href="#/planos">${ic('lock', 'p')} Certificados no Pro</a>`}</p></section>
       ${await medalhas()}
       ${escada(L)}`,

@@ -1,10 +1,10 @@
 // Peças do modelo Forbia (ARQUITETURA 3.7, C-FORBIA, C-COPY), usadas por missão, jornada, guia, projeto e ferramenta. Regra: só aparece a seção que existe nos dados (lista `secoes`).
-import { esc, enderecoSeguro, ic, img, src, $, $$, toast } from '../ui.js?v=202612220140';
-import { md } from '../markdown.js?v=202612220140';
-import * as C from '../conta.js?v=202612220140';
-import * as D from '../dados.js?v=202612220140';
-import { celebrar, render } from '../app.js?v=202612220140';
-import { cssDaTela } from '../ui.js?v=202612220140';
+import { esc, enderecoSeguro, ic, img, src, $, $$, toast } from '../ui.js?v=202612230900';
+import { md } from '../markdown.js?v=202612230900';
+import * as C from '../conta.js?v=202612230900';
+import * as D from '../dados.js?v=202612230900';
+import { celebrar, render } from '../app.js?v=202612230900';
+import { cssDaTela } from '../ui.js?v=202612230900';
 await cssDaTela(import.meta.url);
 
 let seq = 0;
@@ -195,7 +195,7 @@ const limiteVisto = new Set();
 function bateuLimite(tipo, ref) {
   if (C.pro() || limiteVisto.has(`${tipo}:${ref}`)) return;
   limiteVisto.add(`${tipo}:${ref}`);
-  import('../uso.js?v=202612220140').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
+  import('../uso.js?v=202612230900').then((u) => u.evento('bateu_limite', `${tipo}:${ref}`));
 }
 export function porta(estado) {
   if (estado === 'erro') return `<div class="card porta">${ic('triangle-alert', 'g')}<h3>Não deu para conferir o seu acesso agora</h3>
@@ -213,11 +213,11 @@ export function deuCerto({ tipo, ref, titulo, proxima = null, voltarMapa = null 
   const feito = C.feito(tipo, ref);
   const travei = `Travei no conteúdo "${titulo}". O passo em que parei foi: [número e nome do passo]. O que eu fiz: [cole o que você fez]. O que apareceu: [cole a mensagem de erro ou descreva a tela]. Me diga a causa mais provável e UMA correção para eu testar. Depois de eu testar, me diga como conferir se deu certo. Não reescreva tudo do zero.`;
   return `<div class="card deu-certo">
-      <div><b>${feito ? `${ic('circle-check')} Você já concluiu este conteúdo` : 'Chegou ao fim?'}</b><p class="fraco">${feito && proxima?.titulo
+      <div><b>${feito ? `${ic('circle-check')} Você já concluiu este conteúdo` : 'Terminou esta etapa?'}</b><p class="fraco">${feito && proxima?.titulo
         ? `Próximo passo: <b>${esc(proxima.titulo)}</b>` : 'Marque como concluído: conta para o seu progresso e para a sua sequência de dias.'}</p></div>
       <div class="acoes">${feito ? '' : `<button class="btn" data-concluir-tipo="${tipo}" data-concluir-ref="${esc(ref)}"${voltarMapa ? ` data-voltar-mapa="${esc(voltarMapa)}"` : ''}>${ic('check')}Deu certo</button>`}
-        ${proxima ? `<a class="btn acao" href="${proxima.href}">${esc(proxima.rotulo || 'Próxima etapa')}${ic('arrow-right')}</a>` : ''}
-        <button class="btn fantasma" data-travei>${ic('life-buoy')}Travei aqui</button></div></div>
+        ${proxima ? `<a class="btn fantasma pequeno" href="${proxima.href}">${esc(proxima.rotulo || 'Próxima etapa')}${ic('arrow-right')}</a>` : ''}
+        <button class="btn fantasma pequeno" data-travei>${ic('life-buoy')}Travei aqui</button></div></div>
     <div class="card travei" hidden><h3>Travou? Faça assim</h3>
       <ol class="passos-num"><li>Releia o "como saber que deu certo" do passo em que parou: ele diz o que deveria aparecer.</li>
       <li>Cole este pedido na mesma conversa com a IA, preenchendo os colchetes. Corrija uma coisa por vez e confira.</li>
@@ -241,7 +241,7 @@ document.addEventListener('click', async (e) => {
     // Missão (parte 3.3): primeiro a tela de vitória; ao fechar, o baú, o nível ou a medalha
     if (missao && r.novo !== false) {
       const prox = document.querySelector('#conteudo .deu-certo a.btn.acao');
-      await import('./vitoria.js?v=202612220140').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
+      await import('./vitoria.js?v=202612230900').then((m) => m.mostrarVitoria(r, ref, prox && { href: prox.getAttribute('href'), rotulo: prox.textContent.trim() }));
     }
     await celebrar(r);
     // Jornada (17/12): terminar a etapa volta ao mapa, próxima ilha pulsando.

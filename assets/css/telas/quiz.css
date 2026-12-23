@@ -16,3 +16,5 @@
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .quiz-passos i { height: 6px; border-radius: var(--raio-pill); }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .opcao-quiz { padding: var(--esp-16) var(--esp-24); }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .quiz-linha { padding: var(--esp-16) var(--esp-24); }
+
+.quiz-barra{flex:1;height:6px;border-radius:99px;background:rgba(127,120,160,.28);overflow:hidden}.quiz-barra i{display:block;height:100%;border-radius:99px;background:var(--destaque,#c6f542);transition:width .35s ease}

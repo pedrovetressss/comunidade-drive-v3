@@ -1,11 +1,12 @@
 // Negócios com IA: lista com filtro por tipo e a página de cada modelo; a faixa é o que o mercado cobra, com fonte e data.
-import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612220140';
-import * as D from '../dados.js?v=202612220140';
-import * as C from '../conta.js?v=202612220140';
-import * as F from './forbia.js?v=202612220140';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612220140';
-import { abasNegocios } from './abas-negocios.js?v=202612220140';
-import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612220140';
+import { esc, ic, img, v640, cssDaTela } from '../ui.js?v=202612230900';
+import * as D from '../dados.js?v=202612230900';
+import * as C from '../conta.js?v=202612230900';
+import * as F from './forbia.js?v=202612230900';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612230900';
+import { abasNegocios } from './abas-negocios.js?v=202612230900';
+import { filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612230900';
+import { fluxoGrupo4HTML, montarGrupo4 } from './grupo4.js?v=202612230900';
 await cssDaTela(import.meta.url);
 
 export async function lista() {
@@ -24,7 +25,7 @@ export async function lista() {
     texto: '',
     html: `<div data-grupo="${esc(m.tipos.map((t) => nomeTipo[t]).join('|'))}">${F.card({
       href: `#/negocios/${m.id}`, capa: m.capa, capa640: v640(m.capa), titulo: m.nome, linha: m.linha,
-      meta: [m.presente ? F.metaItem('gift', 'Presente do baú') : '', F.metaItem('layout-grid', m.tipos.map((t) => nomeTipo[t]).join(' · '))], pe: 'Ver', salvar: { tipo: 'negocio', ref: m.id } })}</div>`,
+      meta: [m.presente ? F.metaItem('gift', 'Presente do baú') : '', m.faixa ? F.metaItem('wallet', m.faixa) : '', F.metaItem('layout-grid', m.tipos.map((t) => nomeTipo[t]).join(' · '))], pe: 'Ver', salvar: { tipo: 'negocio', ref: m.id } })}</div>`,
   }));
   return {
     titulo: r.titulo,
@@ -46,8 +47,13 @@ const etapasDoNegocio = (m) => blocosDe(m).map((b) => ({ n: b.id, titulo: b.titu
   capa: `assets/midia/capas/ilhas/neg-${m.id}-${b.id}.webp` }));
 
 export async function modelo(id) {
-  const m = await D.modeloNegocio(id);
-  if (!m) return null;
+  const vitrine = await D.modeloNegocio(id);
+  if (!vitrine) return null;
+  const r = await C.conteudoFechado('negocio', vitrine.id);
+  const m = { ...vitrine, ...(r?.permitido ? (r.conteudo || {}) : {}) };
+  const servidor4 = r?.permitido && (m.primeiro_cliente || m.prompt)
+    ? { passos: m.primeiro_cliente || [], mensagem: m.prompt || '', cuidados: Array.isArray(m.cuidados) ? m.cuidados : [m.cuidados].filter(Boolean) }
+    : null;
   const j = m.jornada && await D.jornada(m.jornada);
   const grupo = `negocio:${m.id}`, etapas = etapasDoNegocio(m), prox = proximaEtapa(grupo, etapas);
   const feitas = etapas.filter((x) => etapaFeita(grupo, x.n)).length;
@@ -57,10 +63,12 @@ export async function modelo(id) {
       ${F.capa({ voltarHTML: F.voltar('#/negocios', 'Negócios com IA'), titulo: m.nome, objetivo: m.linha,
         meta: [F.metaItem('list-checks', `${etapas.length} etapas`), feitas ? F.metaItem('circle-check', `${feitas} de ${etapas.length} feitas`) : ''],
         acoes: `<a class="btn acao" href="${(prox || etapas[0]).href}">${feitas ? (prox ? 'Continuar' : 'Rever a etapa 1') : 'Começar'}${ic('arrow-right')}</a>${j ? `<a class="btn fantasma" href="#/jornada/${j.id}">${ic('map')}Ver a jornada</a>` : ''}${F.botaoCopiarLink()}` })}
+      ${fluxoGrupo4HTML('negocio', m.id)}
       ${F.bloco('quem', `<p>${esc(m.quem_paga)}</p>${m.faixa ? `<p class="faixa">${esc(m.faixa)}</p>` : ''}<p class="mudo">${esc(m.por_que_cresce || '')}</p>`, 'Para quem vender')}
       ${mapaEtapas(grupo, etapas, `As etapas de ${m.nome}`)}
       ${F.bloco('passo_a_passo', listaEtapas(grupo, etapas), 'As etapas de execução (Pro ou bônus)')}
     </div></div>`,
+    montar: (el, sinal) => montarGrupo4(el, 'negocio', m.id, m.faixa ? `Quanto se cobra: ${m.faixa}. Faixa do mercado no dado, não promessa.` : 'Sem faixa em reais com fonte confiável: o preço nasce do piloto medido.', servidor4, sinal),
   };
 }
 

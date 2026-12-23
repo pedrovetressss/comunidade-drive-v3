@@ -1,13 +1,15 @@
 // Projetos prontos, Guias e Biblioteca: listas e páginas (ARQUITETURA 3.7, 3.8 e 3.14).
-import { esc, enderecoSeguro, ic, img, video, v640 } from '../ui.js?v=202612220140';
-import * as C from '../conta.js?v=202612220140';
-import * as D from '../dados.js?v=202612220140';
-import * as F from './forbia.js?v=202612220140';
-import { cssDaTela } from '../ui.js?v=202612220140';
-import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612220140';
-import { abasNegocios } from './abas-negocios.js?v=202612220140';
-import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612220140';
-import { textoBiblioteca } from '../busca.js?v=202612220140';
+import { esc, enderecoSeguro, ic, img, video, v640 } from '../ui.js?v=202612230900';
+import * as C from '../conta.js?v=202612230900';
+import * as D from '../dados.js?v=202612230900';
+import * as F from './forbia.js?v=202612230900';
+import { cssDaTela } from '../ui.js?v=202612230900';
+import { mapaEtapas, etapaFeita, ligarEtapas, navEtapas, listaEtapas, proximaEtapa } from './jornada.js?v=202612230900';
+import { abasNegocios } from './abas-negocios.js?v=202612230900';
+import { buscaHTML, filtrosHTML, ligarLista, nadaHTML, paginasHTML } from './lista.js?v=202612230900';
+import { textoBiblioteca } from '../busca.js?v=202612230900';
+import { fluxoGrupo4HTML, montarGrupo4 } from './grupo4.js?v=202612230900';
+import { DESTAQUES, fluxoFerramentaHTML, fluxoGuiaHTML, montarFerramenta, montarGuia, seloBiblioteca } from './grupo6.js?v=202612220900';
 await cssDaTela(import.meta.url);
 
 const n = (x) => new Intl.NumberFormat('pt-BR').format(x);
@@ -21,9 +23,7 @@ export async function projetos() {
     html: `${abasNegocios('projetos')}
       <header class="card largo explicacao"><div class="midia">${img('assets/midia/capas/telas/projetos-prontos.webp', 'assets/midia/capas/telas/projetos-prontos-640.webp', 'Robô Drive montando um sistema pronto', { eager: true })}</div>
         <div class="largo-corpo"><h1>${esc(p.titulo)}</h1><p class="subtitulo">${esc(p.linha)}</p></div></header>
-      <div class="grade">${p.itens.map((x) => `<div>${F.card({
-        href: `#/projetos/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.linha,
-        meta: x.presente ? [F.metaItem('gift', 'Presente do baú')] : [], pe: 'Ver', feito: C.feito('projeto', x.slug), salvar: { tipo: 'projeto', ref: x.slug } })}</div>`).join('')}</div>`,
+      <div class="grade">${p.itens.map((x) => `<div>${F.card({ href: `#/projetos/${x.slug}`, capa: x.capa, capa640: x.capa_640, titulo: x.titulo, linha: x.linha, meta: [x.presente ? F.metaItem('gift', 'Presente do baú') : '', F.metaItem('layout-grid', `${x.categoria} · ${x.nivel}`)], pe: 'Ver', feito: C.feito('projeto', x.slug), salvar: { tipo: 'projeto', ref: x.slug } })}</div>`).join('')}</div>`,
   };
 }
 
@@ -53,11 +53,15 @@ export async function projeto(slug) {
         meta: [F.metaItem('list-checks', `${etapas.length} etapas`), feitas ? F.metaItem('circle-check', `${feitas} de ${etapas.length} feitas`) : '',
           C.feito('projeto', p.slug) ? F.metaItem('circle-check', 'Você já usou') : ''],
         acoes: `<a class="btn acao" href="${(prox || etapas[0]).href}">${feitas ? (prox ? `Continuar na etapa ${etapas.indexOf(prox) + 1}` : 'Rever a etapa 1') : 'Começar'}${ic('arrow-right')}</a>${F.botaoCopiarLink()}` })}
+      ${fluxoGrupo4HTML('projeto', p.slug)}
       ${mapaEtapas(grupo, etapas, `As etapas de ${p.titulo}`)}
       ${F.bloco('passo_a_passo', listaEtapas(grupo, etapas), 'As etapas de execução (Pro ou bônus)')}
       ${fechado ? F.porta(fechado) : ''}
       ${F.aviso()}
     </div></div>`,
+    montar: (el, sinal) => montarGrupo4(el, 'projeto', p.slug, p.ganho, (p.passos || []).some((x) => x.texto || x.acao) || p.primeiro_passo
+      ? { passos: (p.passos || []).map((x) => [x.titulo, x.texto || x.acao || ''].filter(Boolean).join(': ')), mensagem: p.primeiro_passo?.prompt || '', precisa: p.precisa || '', cuidados: Array.isArray(p.cuidados) ? p.cuidados : [p.cuidados].filter(Boolean) }
+      : null, sinal),
   };
 }
 
@@ -147,19 +151,11 @@ export async function guia(slug) {
       ${F.capa({ voltarHTML: pai ? F.voltar(`#/jornada/${pai.id}`, 'Jornada') : F.voltar('#/biblioteca', 'Biblioteca'), titulo: g.titulo, objetivo: g.objetivo, midia: img(g.capa, g.capa_640, g.titulo, { eager: true }),
         meta: [C.feito('guia', g.slug) ? F.metaItem('circle-check', 'Concluído') : ''],
         acoes: `${pp && !fechado ? `<button class="btn" data-copiar="${esc(pp)}">${ic('copy')}${esc(g.acao?.rotulo || 'Copiar')}</button>` : ''}${F.botaoPDF()}${F.botaoCopiarLink()}` })}
-      ${g.primeiro_resultado ? `<p class="card pad" style="margin-top:16px">${ic('flag', 'p')} <b>Primeiro resultado:</b> ${esc(g.primeiro_resultado)}</p>` : ''}
-      <div class="indice-movel"></div>
-      ${s.has('demo') && g.demo?.length ? F.bloco('demo', F.demo(g.demo)) : ''}
-      ${s.has('prompt_pronto') && pp && !fechado ? F.bloco('prompt_pronto', F.prompt({ grande: true, texto: pp, resultado: g.prompt_pronto.resultado_esperado })) : ''}
-      ${F.resumo({ faz: g.faz_por_voce, naoFaz: g.nao_faz, precisa: F.precisaDL(g.precisa), testes: g.primeiros_testes })}
-      ${antes ? F.recolhe('Entenda em 1 min', antes) : ''}
-      ${F.bloco('passo_a_passo', fechado ? F.porta(fechado) : passos)}
-      ${s.has('resultado_esperado') && g.resultado_esperado ? F.bloco('resultado_esperado', `<p>${F.mdl(g.resultado_esperado)}</p>`) : ''}
-      ${F.praticas(g.boas_praticas_md, g.boas_praticas_titulo || 'Boas práticas')}
-      ${depois || rel ? F.bloco('depois', `<div class="texto-md">${depois}</div>${rel}`) : ''}
+      ${fluxoGuiaHTML(g)}
+      ${fechado ? F.porta(fechado) : ''}
       ${F.aviso()}
     </div></div>`,
-    montar: (el, sinal) => F.montarIndice(el, sinal),
+    montar: (el, sinal) => { montarGuia(el, g, fechado, rel, sinal); F.montarIndice(el, sinal); },
   };
 }
 
@@ -173,14 +169,19 @@ export async function biblioteca() {
     grupo: x.categoria,
     texto: textoBiblioteca(x),
     html: `<div data-grupo="${esc(x.categoria)}">${F.card({
-      href: x.href || `#/biblioteca/${x.slug}`, capa: x.midia, capa640: x.midia_640, titulo: F.tituloBiblioteca(x), linha: x.nome_curto || x.o_que_e,
-      meta: [F.metaItem('layout-grid', x.categoria)], pe: 'Ver', salvar: { tipo: 'ferramenta', ref: x.slug } })}</div>`,
+      href: x.href || `#/biblioteca/${x.slug}`, capa: x.midia, capa640: x.midia_640, titulo: F.tituloBiblioteca(x), linha: x.o_que_e || x.nome_curto,
+      meta: [F.metaItem('layout-grid', x.categoria), F.metaItem('gauge', x.nivel || ''), x.tipo === 'guia' ? F.metaItem('book-open', 'Guia em 2 páginas') : F.metaItem('shield', seloBiblioteca(x))].filter(Boolean), pe: 'Ver', salvar: { tipo: 'ferramenta', ref: x.slug } })}</div>`,
   }));
   return {
     titulo: b.titulo,
     html: `${abasNegocios('biblioteca')}
       <header class="card largo explicacao"><div class="midia">${img('assets/midia/capas/telas/biblioteca.webp', 'assets/midia/capas/telas/biblioteca-640.webp', 'Robô Drive diante de prateleiras de ferramentas de IA', { eager: true })}</div>
-        <div class="largo-corpo"><h1>${esc(b.titulo)}</h1><p class="subtitulo">${esc(b.linha.replace('{n}', b.itens.length))}</p></div></header>
+        <div class="largo-corpo"><h1>${esc(b.titulo)}</h1><p class="subtitulo">${esc(b.linha.replace('{n}', b.itens.length))} Cada item diz para que serve, quanto custa, a licença e quando usar, antes de você instalar qualquer coisa.</p></div></header>
+      <section class="card pad" data-g6-destaques><h2>Comece pelo que dá ou economiza dinheiro</h2>
+        <p class="subtitulo">Seis ferramentas para provar primeiro, uma tarefa real de cada vez. O resto continua aqui, por categoria e busca.</p>
+        <div style="display:grid;gap:14px">${DESTAQUES.map((slug) => b.itens.find((x) => x.slug === slug)).filter(Boolean).map((x) => `<div>${F.card({
+          href: `#/biblioteca/${x.slug}`, capa: x.midia, capa640: x.midia_640, titulo: F.tituloBiblioteca(x), linha: x.o_que_e,
+          meta: [F.metaItem('layout-grid', x.categoria), F.metaItem('shield', seloBiblioteca(x))], pe: 'Ver', salvar: { tipo: 'ferramenta', ref: x.slug } })}</div>`).join('')}</div></section>
       ${buscaHTML()}
       <div class="cab-linha">${filtrosHTML('Categoria', cats, (f) => (f === 'Todos' ? b.itens.length : b.categorias[f] || 0))}
       <p class="cab-estrelas">${ic('star', 'p')}<span>Juntos, <b>+${Math.floor(b.itens.reduce((t, x) => t + (x.estrelas || 0), 0) / 1e6)} milhões</b> de estrelas no GitHub</span></p></div>
@@ -213,12 +214,9 @@ export async function ferramenta(slug) {
         meta: [F.metaItem('layout-grid', f.categoria)],
         acoes: `<button class="btn acao" data-copiar="#${idp}">${ic('copy')}Copiar</button>${botoes.filter((a) => !F.ehGithub(a)).map((a) => F.botaoAcao(a)).join('')}` })}
       <div class="indice-movel"></div>
-      ${F.bloco('faz_por_voce', `<p><b>Como a comunidade usa:</b> ${esc(f.como_a_comunidade_usa)}</p>`, 'O que faz')}
-      ${F.bloco('prompt_pronto', F.prompt({ grande: true, texto: f.prompt_primeiro_uso, rotulo: f.tipo === 'repositorio' ? 'Prompt para colar no Claude Code' : 'Prompt para colar no Claude', resultado: 'Um resumo do que a ferramenta faz e do que você precisa, e a instalação passo a passo, parando antes de qualquer custo.' }).replace(/<pre id="[^"]+">/, `<pre id="${idp}">`), f.tipo === 'repositorio' ? 'Prompt para instalar e usar' : 'Prompt para usar')}
-      ${F.bloco('passo_a_passo', passos)}
-      ${F.bloco('precisa', `<dl class="precisa">${[['Linguagem', f.linguagem], ['Atualizado', f.ultima_atualizacao], ['No GitHub', f.estrelas ? `${n(f.estrelas)} estrelas` : '']].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`, 'Detalhes')}
+      ${fluxoFerramentaHTML(f)}
       ${F.linksFinais(botoes.filter(F.ehGithub))}
     </div></div>`,
-    montar: (el, sinal) => F.montarIndice(el, sinal),
+    montar: (el, sinal) => { montarFerramenta(el, f, sinal); F.montarIndice(el, sinal); },
   };
 }

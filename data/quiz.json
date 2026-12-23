@@ -1,8 +1,8 @@
 {
  "versao": "v3",
  "capa": {
-  "titulo": "Seu perfil de IA em 5 perguntas",
-  "linha": "5 perguntas, 1 minuto. No fim, seu primeiro passo de hoje.",
+  "titulo": "Seu perfil de IA em 7 perguntas",
+  "linha": "São 7 perguntas rápidas, leva 1 minuto. No fim você recebe o seu primeiro passo de hoje, já com a ferramenta certa para a sua situação — celular ou computador, gastando ou sem gastar.",
   "acao": "Começar",
   "pular": "Pular por agora"
  },
@@ -120,7 +120,7 @@
      "indicacao": {
       "tipo": "pagina",
       "id": "1-minuto",
-      "texto": "Aprenda em 1 min: 22 insights curtos"
+      "texto": "Aprenda em 1 min: 23 cards curtos"
      }
     }
    ]
@@ -200,6 +200,38 @@
      }
     }
    ]
+  },
+  {
+   "id": "p6",
+   "titulo": "Você tem um computador para trabalhar?",
+   "isso_muda": "Isso muda a ferramenta que a gente entrega para você: no celular, conversa por voz; no computador, um agente trabalhando nos seus arquivos.",
+   "opcoes": [
+    {
+     "id": "pc",
+     "texto": "Tenho computador e posso usar ele para trabalhar"
+    },
+    {
+     "id": "celular",
+     "texto": "Só tenho celular por enquanto"
+    }
+   ],
+   "ajuda": "Responda pela sua situação de hoje. Quem só tem celular recebe um caminho que funciona no celular, sem cair numa etapa de computador."
+  },
+  {
+   "id": "p7",
+   "titulo": "Para começar, você quer gastar ou prefere o caminho grátis?",
+   "isso_muda": "Isso muda a sua rota: grátis com teto de uso dito antes, ou paga com mais fôlego. Você pode trocar depois.",
+   "opcoes": [
+    {
+     "id": "gratis",
+     "texto": "Quero começar sem gastar nada"
+    },
+    {
+     "id": "investir",
+     "texto": "Topo investir se o retorno valer a pena"
+    }
+   ],
+   "ajuda": "Não tem resposta errada. O caminho grátis funciona e a gente diz o limite dele na cara; o pago é para quando o grátis ficar pequeno."
   }
  ],
  "primeiro_passo_zero": {
@@ -224,11 +256,11 @@
   "jornada": "Sua jornada",
   "indicacao": "Para a sua situação",
   "ritmo": "Seu ritmo",
-  "refazer": "Refazer as 5 perguntas",
+  "refazer": "Refazer as 7 perguntas",
   "nivel_campos": "{nivel} = niveis.json niveis[n-1].nome; {frase} = niveis.json niveis[n-1].frase (n = 1 ou 2, pela regra da p1)"
  },
  "pulou": {
-  "aviso": "Responda as 5 perguntas para ter o seu plano.",
+  "aviso": "Responda as 7 perguntas para ter o seu plano.",
   "nivel": 1
  },
  "impacto": [

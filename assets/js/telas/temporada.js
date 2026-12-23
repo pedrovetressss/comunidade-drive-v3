@@ -1,12 +1,13 @@
 // Temporada (parte 3.3, lote 6; planta 1.3): a jornada do mês, com o assunto de IA do momento, e a barra de prêmios grátis e Pro.
 // Também os prêmios da sequência (3, 7 e 30 dias). O servidor confere e entrega cada prêmio (schema-v3-temporada.sql);
 // a tela só mostra quanto falta e o botão de resgatar.
-import { esc, ic, img, toast } from '../ui.js?v=202612220140';
-import * as C from '../conta.js?v=202612220140';
-import * as D from '../dados.js?v=202612220140';
-import * as F from './forbia.js?v=202612220140';
-import { render, marcarTopoSujo } from '../app.js?v=202612220140';
-import { cssDaTela } from '../ui.js?v=202612220140';
+import { esc, ic, img, toast } from '../ui.js?v=202612230900';
+import * as C from '../conta.js?v=202612230900';
+import * as D from '../dados.js?v=202612230900';
+import * as F from './forbia.js?v=202612230900';
+import { render, marcarTopoSujo } from '../app.js?v=202612230900';
+import { cssDaTela } from '../ui.js?v=202612230900';
+import { vitrineEmAltaHTML, metodoVendaHTML, montarMetodoVenda } from './grupo3.js?v=202612230900';
 await cssDaTela(import.meta.url);
 
 const hojeBR = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
@@ -174,7 +175,7 @@ document.addEventListener('click', async (e) => {
   if (!b) return;
   const premio = b.dataset.premio;
   if (premio.startsWith('bau:')) {
-    const B = await import('./bau.js?v=202612220140');
+    const B = await import('./bau.js?v=202612230900');
     const jornada = b.dataset.jornada || (await F.proximaMissao())?.jornada?.id;
     B.mostrarBauPremio(premio, premio.includes('temporada') ? 'Recompensa do método do mês' : 'Recompensa da sequência · 7 dias', jornada);
     return;
@@ -201,8 +202,11 @@ export async function metodo() {
   // pública mostra título e linha; o passo a passo abre no Pro ou no bônus.
   const r = await C.conteudoFechado('metodo', t.id);
   if (!r?.permitido) {
+    // Vitrine do padrão antes da parede: decide com preço, quem paga e risco
+    // na cara. A execução (página 2) continua atrás do Pro/bônus.
     return { titulo, html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/em-alta', 'Em alta'), titulo, objetivo: vitrine.linha || (n && n.linha) || '', midia: img(`${M}metodo.webp`, `${M}metodo-640.webp`, titulo, { eager: true }) })}
+      ${vitrineEmAltaHTML(n)}
       ${F.porta(r?.motivo === 'erro' ? 'erro' : 'pro')}</div></div>` };
   }
   const mt = { ...vitrine, ...(r.conteudo || {}) };
@@ -215,14 +219,9 @@ export async function metodo() {
     html: `<div class="pagina"><div class="pagina-corpo">
       ${F.capa({ voltarHTML: F.voltar('#/em-alta', `Em alta · método do mês`), titulo, objetivo: mt.linha || n?.linha || '',
         midia: img(`${M}metodo.webp`, `${M}metodo-640.webp`, titulo, { eager: true }), acoes: F.botaoCopiarLink() })}
-      ${mt.oferta ? F.bloco('oferta', `<p>${esc(mt.oferta)}</p>`, 'O que oferecer') : ''}
-      ${F.bloco('quem', `<p>${esc(mt.quem_paga || n?.quem_paga || '')}</p>`, 'Para quem vender')}
-      ${precos.length ? F.bloco('preco', `<ul class="fontes">${precos.map((f) => `<li>${esc(f.texto)} <span class="fraco">${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.fonte)}</a>` : esc(f.fonte || '')}${f.data ? `, ${esc(f.data)}` : ''}</span></li>`).join('')}</ul>`, 'Quanto cobrar') : ''}
-      ${F.bloco('passo_a_passo', `<ol class="passos">${passos.map((x, k) => `<li class="passo"><span class="passo-n">${k + 1}</span><div class="passo-txt">
-        <h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p>${x.prompt ? F.prompt({ texto: x.prompt, rotulo: 'Prompt para o Claude' }) : ''}
-        ${x.link ? `<p><a class="btn pequeno" href="${esc(x.link.href)}">${esc(x.link.rotulo)}${ic('arrow-right')}</a></p>` : ''}</div></li>`).join('')}</ol>`, 'Do zero ao primeiro cliente')}
-      ${cuidados.length ? F.praticas(cuidados, 'Cuidados') : ''}
+      ${metodoVendaHTML({ titulo, linha: mt.linha || n?.linha || '', n: { ...(n || {}), quem_paga: mt.quem_paga || n?.quem_paga }, precos, passosServidor: passos, cuidados, oferta: mt.oferta })}
     </div></div>`,
+    montar: (el, sinal) => montarMetodoVenda(el, sinal),
   };
 }
 
@@ -230,10 +229,19 @@ export async function metodo() {
 // Em alta: só a temporada real do mês, sem o mapa da Jornada dentro.
 export async function telaEmAlta() {
   const bloco = await blocoTemporada();
+  const t = await temporadaAtual().catch(() => null);
+  const n = t?.metodo?.negocio ? await D.modeloNegocio(t.metodo.negocio).catch(() => null) : null;
+  const T = await D.temporadas().catch(() => null);
+  const proxima = T && t ? [...T.temporadas].sort((a, b) => a.inicio.localeCompare(b.inicio)).find((x) => x.inicio > t.inicio) : null;
+  const proximaHTML = proxima ? `<section class="secao"><div class="card pad"><small class="rotulo">${ic('timer', 'p')} Próxima temporada</small>
+    <h3>${esc(proxima.titulo)}</h3><p class="mudo">${esc(proxima.metodo?.linha || 'O método do próximo mês, com recompensas para quem faz as etapas.')}</p>
+    <p><a href="#/jornada/${esc(proxima.jornada)}">Ver a jornada que entra em alta</a></p></div></section>` : '';
   return {
     titulo: 'Em alta',
     html: `<header class="cab"><h1>Em alta</h1><p>O método do mês, com recompensas para quem faz as etapas. Muda todo mês.</p></header>
-    ${bloco || '<div class="card vazio"><h2>Nada em alta agora</h2><p>A próxima entra no começo do mês. Enquanto isso, siga na <a href="#/jornada">Jornada</a>.</p></div>'}`,
+    ${bloco || '<div class="card vazio"><h2>Nada em alta agora</h2><p>A próxima entra no começo do mês. Enquanto isso, siga na <a href="#/jornada">Jornada</a>.</p></div>'}
+    ${bloco ? vitrineEmAltaHTML(n) : ''}
+    ${proximaHTML}`,
   };
 }
 

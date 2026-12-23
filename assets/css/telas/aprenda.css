@@ -51,3 +51,18 @@
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .post-abas { display: flex; gap: var(--esp-8); padding: var(--esp-4); border-radius: var(--raio-g); background: var(--superficie-2); }
 :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .post-abas button { min-height: 44px; padding: var(--esp-8) var(--esp-16); border-color: transparent; }
 html[data-tema="claro"] body:not(.lp) .post-abas button[aria-selected="true"] { background: var(--ativo-fundo); color: var(--drive-roxo); }
+
+/* Correção aprovada (22/12/2026): rodapé do card integrado ao roxo escuro, sem faixa branca. */
+.insight-pe { background: #1c003a; border-top: 1px solid rgba(201, 168, 255, .18); }
+.insight-pe .post-abas button { border-color: rgba(201, 168, 255, .35); color: #d9c6ff; }
+.insight-pe .post-abas button[aria-selected="true"] { background: var(--drive-violeta); color: #fff; border-color: transparent; }
+.insight-pe .btn.fantasma { color: #eaddff; }
+.insight-pe .btn.acao { background: var(--drive-violeta); color: #fff; }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .insight-pe { background: #1c003a; border-top: 1px solid rgba(201, 168, 255, .18); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .post-abas { background: rgba(255, 255, 255, .08); }
+:is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .post-abas button { color: #d9c6ff; }
+html[data-tema="claro"] body:not(.lp) .post-abas button[aria-selected="true"] { background: var(--drive-violeta); color: #fff; }
+html[data-tema="marca"] body:not(.lp) .post-abas button[aria-selected="true"] { background: var(--drive-violeta); color: #fff; }
+
+/* grupo8: rodape do card com abas, copiar e 2 paginas, integrado ao roxo */
+.insight-pe{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.insight-pe .post-abas{margin-right:auto}

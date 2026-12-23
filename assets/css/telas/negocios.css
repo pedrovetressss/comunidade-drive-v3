@@ -45,3 +45,10 @@ html[data-tema="claro"] body:not(.lp) .paginas .pag[aria-current] { background: 
    Aprenda em 1 min gratis; Projetos prontos e Negocios com IA Pro. */
 .abas-negocios .aba-acesso { font: 700 var(--fonte-11)/1 var(--drive-font-body); letter-spacing: .04em; text-transform: uppercase; color: var(--texto-3); }
 .abas-negocios a[aria-current="page"] .aba-acesso { color: inherit; opacity: .75; }
+
+/* Pill Pro/Gratis no canto da aba, vazando um pouco (Pedro 22/12) */
+.abas-negocios { padding-top: 10px; }
+.abas-negocios a { position: relative; overflow: visible; }
+.abas-negocios .aba-pill { position: absolute; top: -9px; right: -5px; z-index: 2; padding: 3px 8px; border-radius: 99px; font: 800 var(--fonte-10)/1 var(--drive-font-body); letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 4px 12px rgba(10,0,40,.25); }
+.abas-negocios .aba-pill.pro { background: linear-gradient(135deg, #f5c542, #d9a441); color: #2a1600; }
+.abas-negocios .aba-pill.gratis { background: #c6f542; color: #160a2e; }

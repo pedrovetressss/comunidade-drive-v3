@@ -1,10 +1,10 @@
-// As 5 perguntas do primeiro acesso (ARQUITETURA 3.4). Uma por tela, com voltar, "Pular por agora"
+// As 7 perguntas do primeiro acesso (ARQUITETURA 3.4). Uma por tela, com voltar, "Pular por agora"
 // e a linha "Isso muda". O resultado sai dos dados (níveis, jornadas, projetos, guias, negócios, insights).
-import { MARCA, marcaHTML } from '../marca.js?v=202612220140';
-import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612220140';
-import * as C from '../conta.js?v=202612220140';
-import * as D from '../dados.js?v=202612220140';
-import { cssDaTela } from '../ui.js?v=202612220140';
+import { MARCA, marcaHTML } from '../marca.js?v=202612230900';
+import { esc, ic, img, v640, $, $$, temasHTML } from '../ui.js?v=202612230900';
+import * as C from '../conta.js?v=202612230900';
+import * as D from '../dados.js?v=202612230900';
+import { cssDaTela } from '../ui.js?v=202612230900';
 await cssDaTela(import.meta.url);
 
 // Monta o plano a partir das respostas (a mesma conta do servidor para o nível)
@@ -45,6 +45,9 @@ export async function plano(r) {
     // a indicação igual ao primeiro passo não aparece duas vezes no resultado
     indicacao: indicacao && passo && indicacao.href === passo.href ? null : indicacao,
     ritmo: o5?.ritmo || null,
+    rota: r.p6 === 'celular' ? { id: 'celular', texto: 'Sua ferramenta é o Gemini app no celular: você conversa por voz e sai com o texto pronto para usar. O limite, dito antes: ele não mexe nos arquivos de um computador.' }
+      : r.p6 === 'pc' && r.p7 === 'investir' ? { id: 'pc_investindo', texto: 'Sua ferramenta é o Claude Code no computador, com o plano pago da Anthropic. A Drive não vende a ferramenta, só te mostra o caminho — e a rota grátis continua aberta se você quiser trocar.' }
+      : r.p6 === 'pc' ? { id: 'pc_gratis', texto: 'Sua ferramenta é o Antigravity no computador: um agente que trabalha nos seus arquivos, de graça, com a sua conta Google. O plano grátis tem teto semanal, e a etapa te mostra como conferir.' } : null,
     respostaP4: o4?.texto || null,
     objetivo: o2?.texto || null,
   };
@@ -54,7 +57,7 @@ export async function tela(hash, { aoTerminar }) {
   const q = await D.quiz();
   const P = q.perguntas;
   const salvo = C.E.perfil?.quiz_v3 || {};
-  const r = { p1: [...(salvo.p1 || [])], p2: salvo.p2, p3: salvo.p3, p4: salvo.p4, p5: salvo.p5 };
+  const r = { p1: [...(salvo.p1 || [])], p2: salvo.p2, p3: salvo.p3, p4: salvo.p4, p5: salvo.p5, p6: salvo.p6, p7: salvo.p7 };
   let i = -1; // -1 = capa
   document.title = `${q.capa.titulo} · ${MARCA.nome}`;
   document.body.innerHTML = `<main class="quiz" id="quiz" aria-live="polite"></main>`;
@@ -65,7 +68,7 @@ export async function tela(hash, { aoTerminar }) {
 
   function topo() {
     return `<div class="quiz-topo">${marcaHTML({ link: '#/inicio' })}
-      ${i >= 0 ? `<div class="quiz-passos" aria-label="Pergunta ${i + 1} de ${P.length}">${P.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>` : ''}</div>`;
+      ${i >= 0 ? `<div class="quiz-barra" role="progressbar" aria-valuemin="0" aria-valuemax="${P.length}" aria-valuenow="${i + 1}" aria-label="Pergunta ${i + 1} de ${P.length}"><i style="width:${(i + 1) / P.length * 100}%"></i></div>` : ''}</div>`;
   }
   function capa() {
     raizEl.innerHTML = `${topo()}
@@ -111,7 +114,8 @@ export async function tela(hash, { aoTerminar }) {
     try {
       pl = await plano(r);
       await C.salvarQuiz({ ...r, jornada: pl.jornada?.id, primeiro_passo: pl.passo && { href: pl.passo.href, titulo: pl.passo.titulo, tipo: pl.passo.tipo },
-        indicacao: pl.indicacao && { href: pl.indicacao.href, titulo: pl.indicacao.titulo, texto: pl.indicacao.texto }, ritmo: pl.ritmo });
+        indicacao: pl.indicacao && { href: pl.indicacao.href, titulo: pl.indicacao.titulo, texto: pl.indicacao.texto }, ritmo: pl.ritmo, rota: pl.rota?.id || null });
+      if (pl.rota) C.lembrar('rota-aula', pl.rota.id);
       C.lembrar('quiz-depois', null);
     } catch (erro) {
       console.error(erro);
@@ -142,6 +146,7 @@ export async function tela(hash, { aoTerminar }) {
           <h2>${esc(pl.passo.titulo)}</h2>
           <p class="mudo">${ligacao}</p>
           ${seloPasso}
+          ${pl.rota ? `<p class="isso-muda">${ic('cpu', 'p')}<span>${esc(pl.rota.texto)}</span></p>` : ''}
           ${pl.ritmo ? `<p class="isso-muda">${ic('clock', 'p')}<span>No seu ritmo: <b>${esc(pl.ritmo.texto)}</b> A etapa de hoje é esta.</span></p>` : ''}
           <div class="acoes"><a class="btn acao" href="${pl.passo.href}" data-sair>${esc(R.acao)}${ic('arrow-right')}</a></div></section>` : ''}
         <div class="quiz-secundarias">

@@ -1,7 +1,7 @@
 {
  "versao": "v3",
  "titulo": "Aprenda em 1 min",
- "frase": "Dicas curtas de IA: o pedido errado, o certo e por que funciona.",
+ "frase": "23 cards curtos e grátis: 15 dicas com o pedido errado, o certo e o porquê, mais 8 termos de IA e programação. Cada card abre em 2 páginas.",
  "linha": "",
  "midia_topo": {
   "tipo": "imagem",
@@ -16,6 +16,13 @@
   "Profissional"
  ],
  "cards": [
+  {
+   "id": "omniroute-tokens",
+   "visual": "omniroute",
+   "nivel": "Praticante",
+   "titulo": "30 milhões de tokens de graça com o OmniRoute",
+   "frase": "Cada provedor de IA libera uma cota grátis por dia, e sozinha ela acaba rápido. O OmniRoute junta a cota de todos no seu computador e troca sozinho quando um acaba: teto de uns 76 milhões de tokens por mês, e usando metade ainda passa de 30 milhões. Precisa de computador; dado de cliente fica fora dessa rota."
+  },
   {
    "id": "base-llm",
    "base": true,

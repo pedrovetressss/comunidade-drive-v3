@@ -11,7 +11,7 @@
  "grupos": [
   {
    "id": "ilhas",
-   "titulo": "Fases conquistadas",
+   "titulo": "Ilhas conquistadas",
    "badges": [
     {
      "id": "ilha-1",
@@ -88,7 +88,7 @@
     {
      "id": "dias-3",
      "nome": "Três dias",
-     "descricao": "3 dias seguidos concluindo uma etapa, um projeto ou um conteúdo. Recompensa: +1 criação por dia na IA enquanto durar.",
+     "descricao": "3 dias seguidos concluindo uma etapa, um projeto ou um conteúdo, ou criando com IA no app. Recompensa: +1 criação por dia na IA enquanto durar.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
@@ -98,7 +98,7 @@
     {
      "id": "dias-7",
      "nome": "Uma semana",
-     "descricao": "7 dias seguidos concluindo uma etapa, um projeto ou um conteúdo. Recompensa: 1 bônus extra.",
+     "descricao": "7 dias seguidos concluindo uma etapa, um projeto ou um conteúdo, ou criando com IA no app. Recompensa: 1 bônus extra.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
@@ -108,7 +108,7 @@
     {
      "id": "dias-30",
      "nome": "Um mês",
-     "descricao": "30 dias seguidos concluindo uma etapa, um projeto ou um conteúdo. Recompensa: 3 dias de Pro.",
+     "descricao": "30 dias seguidos concluindo uma etapa, um projeto ou um conteúdo, ou criando com IA no app. Recompensa: 3 dias de Pro.",
      "icone": "flame",
      "conta": {
       "tipo": "melhor_sequencia",
@@ -124,7 +124,7 @@
     {
      "id": "temporada",
      "nome": "Temporada concluída",
-     "descricao": "Todas as etapas da jornada de uma temporada.",
+     "descricao": "Concluiu todas as etapas da jornada de uma temporada.",
      "icone": "trophy",
      "conta": {
       "tipo": "temporada"

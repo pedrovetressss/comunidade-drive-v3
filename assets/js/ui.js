@@ -1,7 +1,7 @@
 // Utilidades de interface da v3: escape, ícones de linha, imagem com srcset, copiar, aviso, tema.
-import { ICONES } from './icones.js?v=202612220140';
-import { raiz } from './marca.js?v=202612220140';
-export { enderecoSeguro } from './endereco.js?v=202612220140';
+import { ICONES } from './icones.js?v=202612230900';
+import { raiz } from './marca.js?v=202612230900';
+export { enderecoSeguro } from './endereco.js?v=202612230900';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const $ = (sel, el = document) => el.querySelector(sel);
@@ -133,6 +133,7 @@ export const temaAtual = () => { try { return localStorage.getItem('drive-tema')
 export function aplicarTema(t = temaAtual()) {
   if (!TEMAS.some((x) => x.id === t)) t = 'marca';
   document.documentElement.dataset.tema = t;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'claro' ? '#f2f2f5' : '#160a2e');
   try { localStorage.setItem('drive-tema', t); } catch { /* navegador sem armazenamento */ }
   $$('[data-tema-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.temaBtn === t)));
 }

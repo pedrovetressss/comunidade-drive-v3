@@ -1,11 +1,11 @@
 // Perfil (nome, tema, segurança, plano), a aba "Você" do celular e os créditos.
-import { MARCA } from '../marca.js?v=202612220140';
-import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612220140';
-import * as C from '../conta.js?v=202612220140';
-import * as D from '../dados.js?v=202612220140';
-import { render } from '../app.js?v=202612220140';
-import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612220140';
-import './planos.js?v=202612220140'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
+import { MARCA } from '../marca.js?v=202612230900';
+import { esc, ic, temasHTML, toast, primeiroNome, $, cssDaTela } from '../ui.js?v=202612230900';
+import * as C from '../conta.js?v=202612230900';
+import * as D from '../dados.js?v=202612230900';
+import { render } from '../app.js?v=202612230900';
+import { linhaNivel, nivelVisualHTML, escadaMiniHTML } from './nivel.js?v=202612230900';
+import './planos.js?v=202612230900'; // botão do pacote de prompts; mesmo ?v= das rotas, senão o módulo duplica e o clique dispara em dobro
 await cssDaTela(import.meta.url);
 
 const senhaCampo = (id, rotulo) => `<div class="campo"><label for="${id}">${rotulo}</label>
@@ -43,10 +43,10 @@ export async function perfil() {
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Plano</h2>
         ${C.pro() ? `<p>${C.admin() ? 'Administrador: tudo liberado.' : `<span class="selo-pro">PRO</span> Seu Pro está ligado.`}</p>
           <div class="acoes"><button class="btn" data-pacote>${ic('download')}Baixar o pacote de prompts</button><a class="btn fantasma" href="#/certificado">${ic('award')}Certificado de progresso</a></div>`
-        : `<p>Grátis · 15 ilhas liberadas, 3 criações com IA por dia, 8 mensagens no Agente e até 8 posts por dia. No Pro: 30 criações e 100 mensagens por dia.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
+        : `<p>Grátis · 15 ilhas liberadas, 23 cards do Aprenda em 1 min, 3 criações com IA por dia, 8 mensagens no Agente e até 8 posts por dia. No Pro: 38 ilhas, 30 criações e 100 mensagens por dia.</p><div class="acoes"><a class="btn acao" href="#/planos">Ver o Pro</a></div>`}</section>
       ${p.onboarding_ok ? '' : `<section class="secao card pad" style="display:grid;gap:10px"><h2>Seu plano de estudo</h2>
-        <p class="mudo">Responda as 5 perguntas para ter o seu plano.</p>
-        <div class="acoes"><a class="btn" href="#/quiz">${ic('repeat')}Responder as 5 perguntas</a></div></section>`}
+        <p class="mudo">Responda as 7 perguntas para ter o seu plano.</p>
+        <div class="acoes"><a class="btn" href="#/quiz">${ic('repeat')}Responder as 7 perguntas</a></div></section>`}
       <section class="secao card pad" style="display:grid;gap:10px"><h2>Ajuda</h2>
         <div class="acoes"><a class="btn fantasma" href="${MARCA.whatsapp}" target="_blank" rel="noopener">${ic('message-circle')}Suporte no WhatsApp</a></div></section>
       <section class="secao"><button class="btn fantasma" id="sair">${ic('log-out')}Sair da conta</button></section>`,
@@ -96,7 +96,7 @@ export async function perfil() {
 // Aba "Você": organização aprovada pelo Pedro (14/12) — perfil, plano, progresso (Seu nível),
 // conquistas, certificados e configurações, nessa hierarquia, com cards compactos e menos opções.
 // Créditos saiu da lista e mora no rodapé do app (a rota #/creditos continua); o plano de estudo
-// só aparece para quem ainda não respondeu as 5 perguntas. Nenhum outro destino some.
+// só aparece para quem ainda não respondeu as 7 perguntas. Nenhum outro destino some.
 export async function voce() {
   const L = await linhaNivel();
   const p = C.E.perfil || {};
@@ -131,7 +131,7 @@ export async function voce() {
           ${linha('#/jornada', 'map', 'Jornada', 'Seu caminho de ilhas e etapas')}
           ${linha('#/perfil', 'key-round', 'Segurança', 'Trocar a senha')}
           <div class="voce-linha voce-tema">${ic('palette')}<span><b>Tema</b><small>Fica salvo neste navegador.</small></span>${temasHTML()}</div>
-          ${p.onboarding_ok ? '' : linha('#/quiz', 'repeat', 'Seu plano de estudo', 'Responda as 5 perguntas para ter o seu plano.')}
+          ${p.onboarding_ok ? '' : linha('#/quiz', 'repeat', 'Seu plano de estudo', 'Responda as 7 perguntas para ter o seu plano.')}
           ${linha('#/como-funciona', 'circle-help', 'Como funciona', '')}
           ${linha(MARCA.whatsapp, 'message-circle', 'Ajuda', 'Suporte no WhatsApp', 'target="_blank" rel="noopener"')}
           <button class="voce-linha voce-sair" id="sair">${ic('log-out')}<span><b>Sair da conta</b></span></button>
