@@ -2138,12 +2138,12 @@ html[data-tema="claro"]:has(body:not(.lp)) { background: #f2f2f5; }
 html[data-tema="marca"]:has(body:not(.lp)), html:not([data-tema]):has(body:not(.lp)) { background: #160a2e; }
 @media (max-width: 900px) {
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    bottom: 6px;
+    bottom: 2px;
   }
 }
 @media (max-width: 900px) and (display-mode: standalone) {
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    bottom: calc(6px + env(safe-area-inset-bottom, 0px) * .2);
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px) * .2);
   }
 }
 
