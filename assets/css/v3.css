@@ -2167,3 +2167,15 @@ html[data-tema="claro"] { background: #f2f2f5; }
 section.av[data-pagina="2"]:has(+ .deu-certo) [data-av-avancar] { display: none; }
 section.av[data-pagina="1"] + .deu-certo + .travei, section.av[data-pagina="aba"] + .deu-certo + .travei { display: none; }
 
+
+/* Progresso no mobile (Pedro, 23/12): mesmo card, conteudo sem empilhar */
+@media (max-width: 700px) {
+  .voce-progresso .nivel-visual { gap: 12px; align-items: center; }
+  .voce-progresso .nivel-selo { width: 56px; height: 56px; }
+  .voce-progresso .nivel-selo-n { width: 26px; height: 26px; font-size: .875rem; right: -5px; bottom: -5px; }
+  .voce-progresso .nivel-corpo { gap: 4px; }
+  .voce-progresso .nivel-rot { font-size: .6875rem; }
+  .voce-progresso .nivel-nome { font-size: 1.25rem; line-height: 1.1; }
+  .voce-progresso .nivel-pe { font-size: .875rem; line-height: 1.35; }
+  .voce-progresso .nivel-pe .nv-num { font-size: .9375rem; }
+}
