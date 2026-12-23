@@ -27,8 +27,8 @@
    "o_que_e": "Ele lê suas conversas, diz quem espera resposta e só envia o que você aprovar.",
    "categoria": "Jarvis e assistentes",
    "nivel": "Praticante",
-   "midia": "assets/midia/capas/guias/grok-bot-arte.webp?v=202612231600",
-   "midia_640": "assets/midia/capas/guias/grok-bot-arte-640.webp?v=202612231600"
+   "midia": "assets/midia/capas/guias/grok-bot-arte.webp?v=202612231700",
+   "midia_640": "assets/midia/capas/guias/grok-bot-arte-640.webp?v=202612231700"
   },
   {
    "tipo": "guia",
@@ -39,8 +39,8 @@
    "o_que_e": "A IA da Meta pesquisa preço, monta cardápio, cria app, planilha e vídeo, e roda sozinha todo dia.",
    "categoria": "Jarvis e assistentes",
    "nivel": "Praticante",
-   "midia": "assets/midia/capas/guias/muse-arte.webp?v=202612231600",
-   "midia_640": "assets/midia/capas/guias/muse-arte-640.webp?v=202612231600"
+   "midia": "assets/midia/capas/guias/muse-arte.webp?v=202612231700",
+   "midia_640": "assets/midia/capas/guias/muse-arte-640.webp?v=202612231700"
   },
   {
    "tipo": "guia",
@@ -51,8 +51,8 @@
    "o_que_e": "Cada venda aprovada na Hotmart, Kiwify, Stripe ou no Pix vira NFS-e sem você abrir o portal.",
    "categoria": "Automação e workflows",
    "nivel": "Praticante",
-   "midia": "assets/midia/capas/guias/nota-fiscal-automatica-arte.webp?v=202612231600",
-   "midia_640": "assets/midia/capas/guias/nota-fiscal-automatica-arte-640.webp?v=202612231600"
+   "midia": "assets/midia/capas/guias/nota-fiscal-automatica-arte.webp?v=202612231700",
+   "midia_640": "assets/midia/capas/guias/nota-fiscal-automatica-arte-640.webp?v=202612231700"
   },
   {
    "tipo": "guia",
@@ -63,8 +63,8 @@
    "o_que_e": "O Firecrawl lê o site do concorrente e o seu agente monta a planilha com os preços.",
    "categoria": "Puxe dados de sites (APIs e scraping)",
    "nivel": "Praticante",
-   "midia": "assets/midia/capas/guias/raspagem-web-para-ia-arte.webp?v=202612231600",
-   "midia_640": "assets/midia/capas/guias/raspagem-web-para-ia-arte-640.webp?v=202612231600"
+   "midia": "assets/midia/capas/guias/raspagem-web-para-ia-arte.webp?v=202612231700",
+   "midia_640": "assets/midia/capas/guias/raspagem-web-para-ia-arte-640.webp?v=202612231700"
   },
   {
    "tipo": "repositorio",
@@ -96,8 +96,8 @@
    "como_a_comunidade_usa": "Ensinar uma vez como você monta o relatório da semana e, nas próximas, só pedir.",
    "slug": "nousresearch-hermes-agent",
    "nome_curto": "Use o Hermes, agente que aprende com você",
-   "midia": "assets/midia/biblioteca/nousresearch-hermes-agent.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/nousresearch-hermes-agent-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/nousresearch-hermes-agent.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/nousresearch-hermes-agent-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/NousResearch/hermes-agent"
@@ -164,8 +164,8 @@
    "como_a_comunidade_usa": "Achar no catálogo um agente pronto, como o que revisa a segurança do site.",
    "slug": "davila7-claude-code-templates",
    "nome_curto": "Instale agentes e comandos prontos no Claude Code",
-   "midia": "assets/midia/biblioteca/davila7-claude-code-templates.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/davila7-claude-code-templates-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/davila7-claude-code-templates.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/davila7-claude-code-templates-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/davila7/claude-code-templates"
@@ -229,8 +229,8 @@
    "como_a_comunidade_usa": "Criar o atendente do site e trocar de modelo quando surgir um mais barato.",
    "slug": "copilotkit-openbot",
    "nome_curto": "Monte seu próprio bot de IA ligado a qualquer modelo",
-   "midia": "assets/midia/biblioteca/copilotkit-openbot.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/copilotkit-openbot-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/copilotkit-openbot.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/copilotkit-openbot-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/CopilotKit/OpenBot"
@@ -295,8 +295,8 @@
    "como_a_comunidade_usa": "Dar a um agente o código do site e a outro os textos, e acompanhar os dois.",
    "slug": "nightly-labs-openbot",
    "nome_curto": "Três IAs trabalhando juntas no seu PC",
-   "midia": "assets/midia/biblioteca/nightly-labs-openbot.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/nightly-labs-openbot-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/nightly-labs-openbot.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/nightly-labs-openbot-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/nightly-labs/openbot"
@@ -359,8 +359,8 @@
    "como_a_comunidade_usa": "Criar um conector que abre o gráfico de vendas do mês dentro do Claude.",
    "slug": "modelcontextprotocol-ext-apps",
    "nome_curto": "Mostre telas clicáveis dentro do chat da IA",
-   "midia": "assets/midia/biblioteca/modelcontextprotocol-ext-apps.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/modelcontextprotocol-ext-apps-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/modelcontextprotocol-ext-apps.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/modelcontextprotocol-ext-apps-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/modelcontextprotocol/ext-apps"
@@ -416,8 +416,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude que separe os chamados por setor e mande só os casos em dúvida.",
    "slug": "typesafe-ai-skills",
    "nome_curto": "Ensine seu agente a usar a API da TypeSafe",
-   "midia": "assets/midia/biblioteca/typesafe-ai-skills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/typesafe-ai-skills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/typesafe-ai-skills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/typesafe-ai-skills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/typesafe-ai/skills"
@@ -479,8 +479,8 @@
    "como_a_comunidade_usa": "Ver de relance quais agentes do projeto estão trabalhando e quais já terminaram.",
    "slug": "ajsahni-agents-office",
    "nome_curto": "Veja seus agentes do Claude trabalhando num escritório",
-   "midia": "assets/midia/biblioteca/ajsahni-agents-office.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/ajsahni-agents-office-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/ajsahni-agents-office.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/ajsahni-agents-office-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ajsahni/agents-office"
@@ -544,8 +544,8 @@
    "como_a_comunidade_usa": "Acompanhar numa tela só os agentes do seu servidor, em vez de ler registros.",
    "slug": "eliautobot-my-virtual-office",
    "nome_curto": "Gerencie seus agentes num escritório virtual 2D",
-   "midia": "assets/midia/biblioteca/eliautobot-my-virtual-office.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/eliautobot-my-virtual-office-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/eliautobot-my-virtual-office.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/eliautobot-my-virtual-office-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/eliautobot/my-virtual-office"
@@ -612,8 +612,8 @@
    "como_a_comunidade_usa": "Pôr o agente na call com o cliente para anotar os pedidos e tirar dúvidas simples.",
    "slug": "pattern-ai-labs-agentcall",
    "nome_curto": "Mande um agente de IA para a reunião no Meet ou Zoom",
-   "midia": "assets/midia/biblioteca/pattern-ai-labs-agentcall.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/pattern-ai-labs-agentcall-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/pattern-ai-labs-agentcall.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/pattern-ai-labs-agentcall-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/pattern-ai-labs/agentcall"
@@ -669,8 +669,8 @@
    "como_a_comunidade_usa": "Descobrir de relance qual agente travou quando a automação para no meio.",
    "slug": "wickedapp-openclaw-office",
    "nome_curto": "Acompanhe ao vivo os agentes do OpenClaw trabalhando",
-   "midia": "assets/midia/biblioteca/wickedapp-openclaw-office.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/wickedapp-openclaw-office-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/wickedapp-openclaw-office.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/wickedapp-openclaw-office-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/wickedapp/openclaw-office"
@@ -729,8 +729,8 @@
    "como_a_comunidade_usa": "Acompanhar e falar com seus bots numa tela visual, sem abrir o terminal.",
    "slug": "remorses-grokhouse",
    "nome_curto": "Converse com seus Grok Bots num escritório 3D",
-   "midia": "assets/midia/biblioteca/remorses-grokhouse.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/remorses-grokhouse-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/remorses-grokhouse.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/remorses-grokhouse-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/remorses/grokhouse"
@@ -794,8 +794,8 @@
    "como_a_comunidade_usa": "Bater o olho e aprovar o que os agentes deixaram pendente, sem caçar nos registros.",
    "slug": "huaspirit123-grokbot-visual-office",
    "nome_curto": "Veja o progresso dos agentes num escritório pixel art",
-   "midia": "assets/midia/biblioteca/huaspirit123-grokbot-visual-office.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/huaspirit123-grokbot-visual-office-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/huaspirit123-grokbot-visual-office.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/huaspirit123-grokbot-visual-office-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/huaspirit123/grokbot-visual-office"
@@ -856,8 +856,8 @@
    "como_a_comunidade_usa": "Usar no lugar do Claude Code em tarefas simples, como renomear fotos.",
    "slug": "google-gemini-gemini-cli",
    "nome_curto": "Use o Gemini como agente no terminal, de graça",
-   "midia": "assets/midia/biblioteca/google-gemini-gemini-cli.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/google-gemini-gemini-cli-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/google-gemini-gemini-cli.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/google-gemini-gemini-cli-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/google-gemini/gemini-cli"
@@ -923,8 +923,8 @@
    "como_a_comunidade_usa": "Pedir uma função nova do seu app e ter um segundo agente revisando antes de você aceitar.",
    "slug": "rlaope-oh-my-hermes",
    "nome_curto": "Programe com o Hermes e colegas de IA que revisam",
-   "midia": "assets/midia/biblioteca/rlaope-oh-my-hermes.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/rlaope-oh-my-hermes-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/rlaope-oh-my-hermes.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/rlaope-oh-my-hermes-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/rlaope/oh-my-hermes"
@@ -991,8 +991,8 @@
    "como_a_comunidade_usa": "Conferir quais arquivos do projeto o agente mexeu antes de aceitar a mudança.",
    "slug": "joeynyc-grok-ui",
    "nome_curto": "Acompanhe o que o Grok Build fez num painel",
-   "midia": "assets/midia/biblioteca/joeynyc-grok-ui.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/joeynyc-grok-ui-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/joeynyc-grok-ui.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/joeynyc-grok-ui-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/joeynyc/Grok-UI"
@@ -1055,8 +1055,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude que avalie as pastas do projeto e diga o que mudar.",
    "slug": "mcmespinaa-folder-structure-protocol",
    "nome_curto": "Organize as pastas do projeto para o Claude entender",
-   "midia": "assets/midia/biblioteca/mcmespinaa-folder-structure-protocol.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/mcmespinaa-folder-structure-protocol-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/mcmespinaa-folder-structure-protocol.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/mcmespinaa-folder-structure-protocol-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/mcmespinaa/folder-structure-protocol"
@@ -1123,8 +1123,8 @@
    "como_a_comunidade_usa": "Começar seu JARVIS por ele: instala rápido e você acrescenta funções conforme precisa.",
    "slug": "hkuds-nanobot",
    "nome_curto": "Crie seu assistente pessoal leve com o Nanobot",
-   "midia": "assets/midia/biblioteca/hkuds-nanobot.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/hkuds-nanobot-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/hkuds-nanobot.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/hkuds-nanobot-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/HKUDS/nanobot"
@@ -1180,8 +1180,8 @@
    "como_a_comunidade_usa": "Montar seu JARVIS de graça e receber todo dia cedo um resumo do que tem para fazer.",
    "slug": "open-jarvis-openjarvis",
    "nome_curto": "Tenha um JARVIS no seu PC com resumo matinal",
-   "midia": "assets/midia/biblioteca/open-jarvis-openjarvis.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/open-jarvis-openjarvis-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/open-jarvis-openjarvis.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/open-jarvis-openjarvis-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/open-jarvis/OpenJarvis"
@@ -1237,8 +1237,8 @@
    "como_a_comunidade_usa": "Fazer seu JARVIS responder falando, de graça, sem pagar serviço de voz.",
    "slug": "kittenml-kittentts",
    "nome_curto": "Dê voz ao seu assistente rodando no seu PC",
-   "midia": "assets/midia/biblioteca/kittenml-kittentts.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/kittenml-kittentts-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/kittenml-kittentts.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/kittenml-kittentts-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/KittenML/KittenTTS"
@@ -1302,8 +1302,8 @@
    "como_a_comunidade_usa": "Deixar um assistente cuidando do dia a dia sem pagar por mensagem.",
    "slug": "simplexai-labs-linger",
    "nome_curto": "Rode um assistente pessoal 100% no seu computador",
-   "midia": "assets/midia/biblioteca/simplexai-labs-linger.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/simplexai-labs-linger-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/simplexai-labs-linger.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/simplexai-labs-linger-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/simplexai-labs/linger"
@@ -1362,8 +1362,8 @@
    "como_a_comunidade_usa": "Usar como base de um JARVIS com voz no plano grátis do Gemini.",
    "slug": "google-gemini-live-api-web-console",
    "nome_curto": "Converse por voz e vídeo com o Gemini ao vivo",
-   "midia": "assets/midia/biblioteca/google-gemini-live-api-web-console.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/google-gemini-live-api-web-console-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/google-gemini-live-api-web-console.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/google-gemini-live-api-web-console-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/google-gemini/live-api-web-console"
@@ -1430,8 +1430,8 @@
    "como_a_comunidade_usa": "Colocar um assistente no WhatsApp do negócio para responder dúvidas de preço e horário.",
    "slug": "tercumantanumut-selene",
    "nome_curto": "Ligue seus agentes ao WhatsApp e ao Telegram",
-   "midia": "assets/midia/biblioteca/tercumantanumut-selene.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/tercumantanumut-selene-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/tercumantanumut-selene.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/tercumantanumut-selene-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/tercumantanumut/selene"
@@ -1487,8 +1487,8 @@
    "como_a_comunidade_usa": "Estudar o caminho voz, Claude Code e ação, e montar o seu JARVIS no Windows.",
    "slug": "matheustillimt-tech-jarvis",
    "nome_curto": "Crie seu JARVIS de voz sobre o Claude Code",
-   "midia": "assets/midia/biblioteca/matheustillimt-tech-jarvis.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/matheustillimt-tech-jarvis-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/matheustillimt-tech-jarvis.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/matheustillimt-tech-jarvis-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/matheustillimt-tech/jarvis"
@@ -1541,8 +1541,8 @@
    "como_a_comunidade_usa": "Ter um assistente na call que anota o que foi combinado e responde dúvidas.",
    "slug": "wanderingstan-vibeconf-app",
    "nome_curto": "Um participante de IA nas suas chamadas",
-   "midia": "assets/midia/biblioteca/wanderingstan-vibeconf-app.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/wanderingstan-vibeconf-app-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/wanderingstan-vibeconf-app.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/wanderingstan-vibeconf-app-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/wanderingstan/vibeconf-app"
@@ -1598,8 +1598,8 @@
    "como_a_comunidade_usa": "Estudar como um JARVIS completo é montado por dentro antes de criar o seu.",
    "slug": "zeroitp-thoth",
    "nome_curto": "Monte um assistente que lembra, vê, fala e agenda",
-   "midia": "assets/midia/biblioteca/zeroitp-thoth.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/zeroitp-thoth-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/zeroitp-thoth.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/zeroitp-thoth-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/zeroitp/Thoth"
@@ -1665,8 +1665,8 @@
    "como_a_comunidade_usa": "Copiar o arquivo de uma marca e trocar cores e fontes para o seu negócio.",
    "slug": "voltagent-awesome-design-md",
    "nome_curto": "Crie telas no estilo de marcas famosas com a IA",
-   "midia": "assets/midia/biblioteca/voltagent-awesome-design-md.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/voltagent-awesome-design-md-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/voltagent-awesome-design-md.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/voltagent-awesome-design-md-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/VoltAgent/awesome-design-md"
@@ -1733,8 +1733,8 @@
    "como_a_comunidade_usa": "Criar um editor onde o cliente monta o fluxo de atendimento arrastando blocos.",
    "slug": "xyflow-xyflow",
    "nome_curto": "Monte telas de blocos e conexões como no n8n",
-   "midia": "assets/midia/biblioteca/xyflow-xyflow.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/xyflow-xyflow-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/xyflow-xyflow.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/xyflow-xyflow-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/xyflow/xyflow"
@@ -1798,8 +1798,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude um efeito da Magic UI no topo da sua página de vendas.",
    "slug": "magicuidesign-magicui",
    "nome_curto": "Copie efeitos animados prontos para o seu site",
-   "midia": "assets/midia/biblioteca/magicuidesign-magicui.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/magicuidesign-magicui-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/magicuidesign-magicui.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/magicuidesign-magicui-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/magicuidesign/magicui"
@@ -1855,8 +1855,8 @@
    "como_a_comunidade_usa": "Criar um painel em que o usuário pede 'mostre as vendas por mês' e a tela aparece.",
    "slug": "vercel-labs-json-render",
    "nome_curto": "Faça a IA montar telas reais a partir de dados",
-   "midia": "assets/midia/biblioteca/vercel-labs-json-render.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/vercel-labs-json-render-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/vercel-labs-json-render.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/vercel-labs-json-render-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/vercel-labs/json-render"
@@ -1923,8 +1923,8 @@
    "como_a_comunidade_usa": "Fazer seu assistente responder com uma tela de agendamento clicável.",
    "slug": "a2ui-project-a2ui",
    "nome_curto": "Deixe o agente desenhar a tela do seu app",
-   "midia": "assets/midia/biblioteca/a2ui-project-a2ui.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/a2ui-project-a2ui-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/a2ui-project-a2ui.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/a2ui-project-a2ui-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/a2ui-project/a2ui"
@@ -1991,8 +1991,8 @@
    "como_a_comunidade_usa": "Montar a tela do seu JARVIS com cara de filme de herói.",
    "slug": "arwes-arwes",
    "nome_curto": "Dê ao seu site um visual de filme de ficção",
-   "midia": "assets/midia/biblioteca/arwes-arwes.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/arwes-arwes-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/arwes-arwes.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/arwes-arwes-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/arwes/arwes"
@@ -2055,8 +2055,8 @@
    "como_a_comunidade_usa": "Pôr microanimações nos botões e seções da sua página de vendas.",
    "slug": "ibelick-motion-primitives",
    "nome_curto": "Use componentes animados para criar telas bonitas",
-   "midia": "assets/midia/biblioteca/ibelick-motion-primitives.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/ibelick-motion-primitives-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/ibelick-motion-primitives.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/ibelick-motion-primitives-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ibelick/motion-primitives"
@@ -2123,8 +2123,8 @@
    "como_a_comunidade_usa": "Montar um painel que muda conforme o que o usuário pede ao agente, em vez de telas fixas.",
    "slug": "copilotkit-openintelligentui",
    "nome_curto": "Crie telas que se montam conforme a conversa",
-   "midia": "assets/midia/biblioteca/copilotkit-openintelligentui.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/copilotkit-openintelligentui-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/copilotkit-openintelligentui.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/copilotkit-openintelligentui-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/CopilotKit/OpenIntelligentUI"
@@ -2191,8 +2191,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude o ícone de 'agendar' que falta no seu app, no mesmo estilo.",
    "slug": "kubai087-kubai-icons",
    "nome_curto": "Peça ícones animados no mesmo estilo ao agente",
-   "midia": "assets/midia/biblioteca/kubai087-kubai-icons.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/kubai087-kubai-icons-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/kubai087-kubai-icons.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/kubai087-kubai-icons-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/kubai087/kubai-icons"
@@ -2259,8 +2259,8 @@
    "como_a_comunidade_usa": "Trocar os ícones parados da página por versões que se mexem com o mouse.",
    "slug": "avijit07x-animateicons",
    "nome_curto": "Pegue 1.500 ícones animados grátis para seu site",
-   "midia": "assets/midia/biblioteca/avijit07x-animateicons.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/avijit07x-animateicons-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/avijit07x-animateicons.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/avijit07x-animateicons-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/Avijit07x/animateicons"
@@ -2327,8 +2327,8 @@
    "como_a_comunidade_usa": "Desenhar a tela no Figma e passar para o código sem trocar nenhum ícone.",
    "slug": "saoudi-h-solar-icons",
    "nome_curto": "Use os 1.576 ícones Solar no site e no Figma",
-   "midia": "assets/midia/biblioteca/saoudi-h-solar-icons.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/saoudi-h-solar-icons-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/saoudi-h-solar-icons.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/saoudi-h-solar-icons-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/saoudi-h/solar-icons"
@@ -2389,8 +2389,8 @@
    "como_a_comunidade_usa": "Manter todos os ícones do seu app no mesmo traço, do menu às telas de configuração.",
    "slug": "rendinjast-iconsax-react",
    "nome_curto": "Use os ícones Iconsax no seu app",
-   "midia": "assets/midia/biblioteca/rendinjast-iconsax-react.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/rendinjast-iconsax-react-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/rendinjast-iconsax-react.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/rendinjast-iconsax-react-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/rendinjast/iconsax-react"
@@ -2454,8 +2454,8 @@
    "como_a_comunidade_usa": "Instalar antes de pedir a página de um cliente e receber no padrão de designer.",
    "slug": "saifyxpro-ui-ux-design-pro-skill",
    "nome_curto": "Faça o Claude criar telas com design de primeira",
-   "midia": "assets/midia/biblioteca/saifyxpro-ui-ux-design-pro-skill.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/saifyxpro-ui-ux-design-pro-skill-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/saifyxpro-ui-ux-design-pro-skill.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/saifyxpro-ui-ux-design-pro-skill-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/saifyxpro/ui-ux-design-pro-skill"
@@ -2519,8 +2519,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude para adaptar o painel ao controle de caixa da sua empresa.",
    "slug": "abderrahimghazali-shadcn-fintech",
    "nome_curto": "Parta de um painel financeiro pronto",
-   "midia": "assets/midia/biblioteca/abderrahimghazali-shadcn-fintech.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/abderrahimghazali-shadcn-fintech-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/abderrahimghazali-shadcn-fintech.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/abderrahimghazali-shadcn-fintech-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/abderrahimghazali/shadcn-fintech"
@@ -2587,8 +2587,8 @@
    "como_a_comunidade_usa": "Criar a lista de pedidos do seu sistema que funciona bem no computador e no celular.",
    "slug": "orwa-mahmoud-adapttable",
    "nome_curto": "Monte tabelas de dados completas no seu app",
-   "midia": "assets/midia/biblioteca/orwa-mahmoud-adapttable.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/orwa-mahmoud-adapttable-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/orwa-mahmoud-adapttable.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/orwa-mahmoud-adapttable-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/orwa-mahmoud/adapttable"
@@ -2655,8 +2655,8 @@
    "como_a_comunidade_usa": "Montar a lista de clientes do seu CRM com busca e filtro que não travam.",
    "slug": "semkoo-niko-table-registry",
    "nome_curto": "Crie tabelas com filtros que aguentam 500 mil linhas",
-   "midia": "assets/midia/biblioteca/semkoo-niko-table-registry.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/semkoo-niko-table-registry-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/semkoo-niko-table-registry.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/semkoo-niko-table-registry-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/Semkoo/niko-table-registry"
@@ -2712,8 +2712,8 @@
    "como_a_comunidade_usa": "Pôr um personagem no atendente do seu site para a conversa parecer menos fria.",
    "slug": "jamesalmeida-agent-avatars",
    "nome_curto": "Dê um avatar animado ao seu agente de IA",
-   "midia": "assets/midia/biblioteca/jamesalmeida-agent-avatars.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/jamesalmeida-agent-avatars-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/jamesalmeida-agent-avatars.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/jamesalmeida-agent-avatars-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/jamesalmeida/agent-avatars"
@@ -2766,8 +2766,8 @@
    "como_a_comunidade_usa": "Partir dela para criar a tela do assistente da sua empresa.",
    "slug": "georgios-tsoumas-open-bot-framework-ui",
    "nome_curto": "Monte a tela de chat do seu bot",
-   "midia": "assets/midia/biblioteca/georgios-tsoumas-open-bot-framework-ui.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/georgios-tsoumas-open-bot-framework-ui-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/georgios-tsoumas-open-bot-framework-ui.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/georgios-tsoumas-open-bot-framework-ui-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/georgios-tsoumas/open-bot-framework-ui"
@@ -2825,8 +2825,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude a animação de um conceito passo a passo para um vídeo de aula.",
    "slug": "3b1b-manim",
    "nome_curto": "Crie animações explicativas como o 3Blue1Brown",
-   "midia": "assets/midia/biblioteca/3b1b-manim.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/3b1b-manim-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/3b1b-manim.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/3b1b-manim-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/3b1b/manim"
@@ -2885,8 +2885,8 @@
    "como_a_comunidade_usa": "Gerar a animação de um vídeo curto sobre juros compostos, pedindo ao Claude.",
    "slug": "manimcommunity-manim",
    "nome_curto": "Anime explicações de matemática com o Manim",
-   "midia": "assets/midia/biblioteca/manimcommunity-manim.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/manimcommunity-manim-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/manimcommunity-manim.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/manimcommunity-manim-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ManimCommunity/manim"
@@ -2949,8 +2949,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude que a seção de preços apareça suave quando a pessoa rolar.",
    "slug": "motiondivision-motion",
    "nome_curto": "Anime as telas do seu site com o Motion",
-   "midia": "assets/midia/biblioteca/motiondivision-motion.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/motiondivision-motion-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/motiondivision-motion.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/motiondivision-motion-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/motiondivision/motion"
@@ -3006,8 +3006,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude uma página em que o produto gira conforme a pessoa rola.",
    "slug": "greensock-gsap-skills",
    "nome_curto": "Ensine o agente a animar seu site com GSAP",
-   "midia": "assets/midia/biblioteca/greensock-gsap-skills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/greensock-gsap-skills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/greensock-gsap-skills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/greensock-gsap-skills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/greensock/gsap-skills"
@@ -3060,8 +3060,8 @@
    "como_a_comunidade_usa": "Abrir a página do seu negócio com a logo se desenhando na tela.",
    "slug": "maxwellito-vivus",
    "nome_curto": "Faça desenhos do site aparecerem sendo traçados",
-   "midia": "assets/midia/biblioteca/maxwellito-vivus.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/maxwellito-vivus-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/maxwellito-vivus.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/maxwellito-vivus-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/maxwellito/vivus"
@@ -3114,8 +3114,8 @@
    "como_a_comunidade_usa": "Animar o mascote rabiscado da sua marca ou o desenho de uma criança para um vídeo curto.",
    "slug": "facebookresearch-animateddrawings",
    "nome_curto": "Dê vida a desenhos de bonecos feitos à mão",
-   "midia": "assets/midia/biblioteca/facebookresearch-animateddrawings.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/facebookresearch-animateddrawings-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/facebookresearch-animateddrawings.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/facebookresearch-animateddrawings-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/facebookresearch/AnimatedDrawings"
@@ -3179,8 +3179,8 @@
    "como_a_comunidade_usa": "Gerar o produto em 3D para um criativo pedindo ao Claude, sem saber Blender.",
    "slug": "el4cteo-blender-skills",
    "nome_curto": "Faça o agente modelar e animar 3D no Blender",
-   "midia": "assets/midia/biblioteca/el4cteo-blender-skills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/el4cteo-blender-skills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/el4cteo-blender-skills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/el4cteo-blender-skills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/EL4CTEO/blender-skills"
@@ -3239,8 +3239,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude as animações do seu app e receber movimentos naturais.",
    "slug": "lottiefiles-motion-design-skill",
    "nome_curto": "Ensine o agente a animar com ritmo profissional",
-   "midia": "assets/midia/biblioteca/lottiefiles-motion-design-skill.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/lottiefiles-motion-design-skill-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/lottiefiles-motion-design-skill.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/lottiefiles-motion-design-skill-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/LottieFiles/motion-design-skill"
@@ -3296,8 +3296,8 @@
    "como_a_comunidade_usa": "Criar um botão ou mascote no site que muda quando a pessoa clica ou passa o mouse.",
    "slug": "rive-app-rive-react",
    "nome_curto": "Seu app com movimento: animações que reagem ao usuário",
-   "midia": "assets/midia/biblioteca/rive-app-rive-react.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/rive-app-rive-react-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/rive-app-rive-react.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/rive-app-rive-react-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/rive-app/rive-react"
@@ -3353,8 +3353,8 @@
    "como_a_comunidade_usa": "Dar uma aula explicando seu serviço enquanto os desenhos aparecem conforme você fala.",
    "slug": "kunchenguid-autopreso",
    "nome_curto": "Transforme sua fala num quadro que se desenha sozinho",
-   "midia": "assets/midia/biblioteca/kunchenguid-autopreso.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/kunchenguid-autopreso-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/kunchenguid-autopreso.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/kunchenguid-autopreso-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/kunchenguid/autopreso"
@@ -3418,8 +3418,8 @@
    "como_a_comunidade_usa": "Ver um efeito que você gosta, achar o nome dele e pedir ao Claude.",
    "slug": "apenasdouglas-ai-motion-library",
    "nome_curto": "Aprenda o nome certo de cada efeito para pedir à IA",
-   "midia": "assets/midia/biblioteca/apenasdouglas-ai-motion-library.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/apenasdouglas-ai-motion-library-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/apenasdouglas-ai-motion-library.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/apenasdouglas-ai-motion-library-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/apenasdouglas/ai-motion-library"
@@ -3475,8 +3475,8 @@
    "como_a_comunidade_usa": "Fazer uma reunião ou aula sem preparar slides: eles surgem conforme você fala.",
    "slug": "ramsrigouthamg-zeroprep",
    "nome_curto": "Gere a apresentação enquanto você fala",
-   "midia": "assets/midia/biblioteca/ramsrigouthamg-zeroprep.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/ramsrigouthamg-zeroprep-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/ramsrigouthamg-zeroprep.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/ramsrigouthamg-zeroprep-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ramsrigouthamg/zeroprep"
@@ -3537,8 +3537,8 @@
    "como_a_comunidade_usa": "Escolher uma animação e pedir ao Claude que faça igual com o ícone da sua marca.",
    "slug": "nirnejak-svg-animations",
    "nome_curto": "Pegue animações de ícones prontas para seu site",
-   "midia": "assets/midia/biblioteca/nirnejak-svg-animations.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/nirnejak-svg-animations-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/nirnejak-svg-animations.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/nirnejak-svg-animations-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/nirnejak/svg-animations"
@@ -3605,8 +3605,8 @@
    "como_a_comunidade_usa": "Fazer a vinheta ou a abertura animada dos seus vídeos sem pagar After Effects.",
    "slug": "dmotionx-drawmotion",
    "nome_curto": "Anime e exporte vídeos num programa grátis",
-   "midia": "assets/midia/biblioteca/dmotionx-drawmotion.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/dmotionx-drawmotion-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/dmotionx-drawmotion.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/dmotionx-drawmotion-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/DMotionX/DrawMotion"
@@ -3662,8 +3662,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude que transforme a logo em vetor e gere o render do produto.",
    "slug": "snazzygaz-bot-creative-toolkit",
    "nome_curto": "Faça o agente editar imagens no GIMP e no Blender",
-   "midia": "assets/midia/biblioteca/snazzygaz-bot-creative-toolkit.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/snazzygaz-bot-creative-toolkit-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/snazzygaz-bot-creative-toolkit.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/snazzygaz-bot-creative-toolkit-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/SnazzyGaz/bot-creative-toolkit"
@@ -3727,8 +3727,8 @@
    "como_a_comunidade_usa": "Montar uma pequena empresa de agentes, como um de conteúdo e outro de atendimento.",
    "slug": "paperclipai-paperclip",
    "nome_curto": "Gerencie tarefas, metas e gastos dos seus agentes",
-   "midia": "assets/midia/biblioteca/paperclipai-paperclip.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/paperclipai-paperclip-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/paperclipai-paperclip.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/paperclipai-paperclip-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/paperclipai/paperclip"
@@ -3795,8 +3795,8 @@
    "como_a_comunidade_usa": "Criar um fluxo que monta o orçamento, espera você aprovar e só então manda.",
    "slug": "langchain-ai-langgraph",
    "nome_curto": "Monte agentes que retomam o trabalho após falhas",
-   "midia": "assets/midia/biblioteca/langchain-ai-langgraph.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/langchain-ai-langgraph-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/langchain-ai-langgraph.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/langchain-ai-langgraph-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/langchain-ai/langgraph"
@@ -3863,8 +3863,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude Code o relatório do mês em planilha, sem pagar o Office.",
    "slug": "genspark-ai-genoffice",
    "nome_curto": "Crie docs, planilhas e slides com um agente embutido",
-   "midia": "assets/midia/biblioteca/genspark-ai-genoffice.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/genspark-ai-genoffice-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/genspark-ai-genoffice.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/genspark-ai-genoffice-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/genspark-ai/genoffice"
@@ -3931,8 +3931,8 @@
    "como_a_comunidade_usa": "Mandar SMS de lembrete de consulta saindo do seu chip, sem pagar serviço de SMS.",
    "slug": "textbee-textbee",
    "nome_curto": "Envie e receba SMS automáticos pelo seu Android",
-   "midia": "assets/midia/biblioteca/textbee-textbee.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/textbee-textbee-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/textbee-textbee.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/textbee-textbee-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/textbee/textbee"
@@ -3993,8 +3993,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude o desenho do processo de vendas para explicar à equipe numa reunião.",
    "slug": "whq25-agent-canvas",
    "nome_curto": "Faça o agente desenhar diagramas no Excalidraw",
-   "midia": "assets/midia/biblioteca/whq25-agent-canvas.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/whq25-agent-canvas-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/whq25-agent-canvas.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/whq25-agent-canvas-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/WHQ25/agent-canvas"
@@ -4058,8 +4058,8 @@
    "como_a_comunidade_usa": "Ligar seus agentes a modelos grátis ou baratos e cortar a conta de IA.",
    "slug": "cheaper-inference-omniroute",
    "nome_curto": "Use 375 provedores de IA por um único endereço",
-   "midia": "assets/midia/biblioteca/cheaper-inference-omniroute.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/cheaper-inference-omniroute-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/cheaper-inference-omniroute.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/cheaper-inference-omniroute-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/cheaper-inference/OmniRoute"
@@ -4126,8 +4126,8 @@
    "como_a_comunidade_usa": "Criar um modelo que escreve descrições de produto no padrão da sua loja.",
    "slug": "unslothai-unsloth",
    "nome_curto": "Treine um modelo de IA no seu computador",
-   "midia": "assets/midia/biblioteca/unslothai-unsloth.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/unslothai-unsloth-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/unslothai-unsloth.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/unslothai-unsloth-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/unslothai/unsloth"
@@ -4194,8 +4194,8 @@
    "como_a_comunidade_usa": "Separar mensagens de clientes em vários idiomas sem gastar com modelo grande.",
    "slug": "nandhakishorm-laya",
    "nome_curto": "Classifique textos em mais de 100 idiomas",
-   "midia": "assets/midia/biblioteca/nandhakishorm-laya.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/nandhakishorm-laya-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/nandhakishorm-laya.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/nandhakishorm-laya-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/NandhaKishorM/laya"
@@ -4251,8 +4251,8 @@
    "como_a_comunidade_usa": "Perguntar 'o que preciso saber antes da reunião amanhã?' e receber com as notas.",
    "slug": "garrytan-gbrain",
    "nome_curto": "Dê ao seu agente o cérebro do Garry Tan",
-   "midia": "assets/midia/biblioteca/garrytan-gbrain.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/garrytan-gbrain-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/garrytan-gbrain.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/garrytan-gbrain-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/garrytan/gbrain"
@@ -4309,8 +4309,8 @@
    "como_a_comunidade_usa": "Classificar leads e mensagens do WhatsApp por prioridade sem pagar por token.",
    "slug": "jaredpalmer-kev",
    "nome_curto": "Treine um modelo que decide por você no seu PC",
-   "midia": "assets/midia/biblioteca/jaredpalmer-kev.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/jaredpalmer-kev-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/jaredpalmer-kev.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/jaredpalmer-kev-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/jaredpalmer/kev"
@@ -4363,8 +4363,8 @@
    "como_a_comunidade_usa": "Parar de corrigir o agente sempre na mesma coisa, como o formato da proposta.",
    "slug": "itechmeat-open-second-brain",
    "nome_curto": "Guarde a memória do Hermes no seu Obsidian",
-   "midia": "assets/midia/biblioteca/itechmeat-open-second-brain.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/itechmeat-open-second-brain-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/itechmeat-open-second-brain.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/itechmeat-open-second-brain-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/itechmeat/open-second-brain"
@@ -4426,8 +4426,8 @@
    "como_a_comunidade_usa": "Marcar o assunto, o tom e a urgência de cada mensagem de suporte sem pagar.",
    "slug": "logan-markewich-jeff",
    "nome_curto": "Rode no seu servidor um classificador de textos",
-   "midia": "assets/midia/biblioteca/logan-markewich-jeff.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/logan-markewich-jeff-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/logan-markewich-jeff.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/logan-markewich-jeff-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/logan-markewich/jeff"
@@ -4480,8 +4480,8 @@
    "como_a_comunidade_usa": "Trocar o Claude por outro modelo sem perder o que o agente já sabe do seu negócio.",
    "slug": "tmolavi-tm-second-brain",
    "nome_curto": "Dê ao seu agente uma memória que fica no seu PC",
-   "midia": "assets/midia/biblioteca/tmolavi-tm-second-brain.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/tmolavi-tm-second-brain-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/tmolavi-tm-second-brain.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/tmolavi-tm-second-brain-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/tmolavi/tm-second-brain"
@@ -4545,8 +4545,8 @@
    "como_a_comunidade_usa": "Automatizar tarefas em sites sem integração, como baixar notas do portal.",
    "slug": "browser-use-browser-use",
    "nome_curto": "Faça a IA navegar e agir em sites por você",
-   "midia": "assets/midia/biblioteca/browser-use-browser-use.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/browser-use-browser-use-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/browser-use-browser-use.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/browser-use-browser-use-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/browser-use/browser-use"
@@ -4602,8 +4602,8 @@
    "como_a_comunidade_usa": "Fazer o Claude Code mexer no programa que sua empresa já usa, em vez de você clicar nele.",
    "slug": "hkuds-cli-anything",
    "nome_curto": "Deixe o agente operar qualquer programa",
-   "midia": "assets/midia/biblioteca/hkuds-cli-anything.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/hkuds-cli-anything-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/hkuds-cli-anything.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/hkuds-cli-anything-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/HKUDS/CLI-Anything"
@@ -4659,8 +4659,8 @@
    "como_a_comunidade_usa": "Rodar buscas repetidas em sites, como checar preço de passagem, gastando pouco.",
    "slug": "browser-use-jev-ultrafast",
    "nome_curto": "Faça tarefas em sites com o agente mais rápido e barato",
-   "midia": "assets/midia/biblioteca/browser-use-jev-ultrafast.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/browser-use-jev-ultrafast-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/browser-use-jev-ultrafast.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/browser-use-jev-ultrafast-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/browser-use/jev-ultrafast"
@@ -4716,8 +4716,8 @@
    "como_a_comunidade_usa": "Pôr o Gemini numa automação, como escrever a legenda de cada foto nova de produto.",
    "slug": "googleapis-python-genai",
    "nome_curto": "Use o Gemini nos seus programas em Python",
-   "midia": "assets/midia/biblioteca/googleapis-python-genai.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/googleapis-python-genai-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/googleapis-python-genai.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/googleapis-python-genai-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/googleapis/python-genai"
@@ -4784,8 +4784,8 @@
    "como_a_comunidade_usa": "Acompanhar seu time de agentes do OpenClaw pelo escritório em vez de ler registros.",
    "slug": "iamlukethedev-claw3d",
    "nome_curto": "Veja seus agentes de IA trabalhando num escritório 3D",
-   "midia": "assets/midia/biblioteca/iamlukethedev-claw3d.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/iamlukethedev-claw3d-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/iamlukethedev-claw3d.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/iamlukethedev-claw3d-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/iamlukethedev/Claw3D"
@@ -4841,8 +4841,8 @@
    "como_a_comunidade_usa": "Gravar um reel com o efeito 'a IA criando o site na sua frente' com sua página.",
    "slug": "dhvanilpatel-swarm-cursors",
    "nome_curto": "Veja cursores reconstruindo a página no Chrome",
-   "midia": "assets/midia/biblioteca/dhvanilpatel-swarm-cursors.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/dhvanilpatel-swarm-cursors-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/dhvanilpatel-swarm-cursors.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/dhvanilpatel-swarm-cursors-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/DhvanilPatel/swarm-cursors"
@@ -4905,8 +4905,8 @@
    "como_a_comunidade_usa": "Fazer o vídeo de lançamento do site de um cliente com os cursores montando a página.",
    "slug": "s488u-cursor-craft",
    "nome_curto": "Veja cursores reconstruindo a página no Firefox",
-   "midia": "assets/midia/biblioteca/s488u-cursor-craft.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/s488u-cursor-craft-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/s488u-cursor-craft.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/s488u-cursor-craft-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/S488U/cursor-craft"
@@ -4970,8 +4970,8 @@
    "como_a_comunidade_usa": "Rabiscar o funil de vendas numa reunião e mandar o link para todos.",
    "slug": "excalidraw-excalidraw",
    "nome_curto": "Desenhe diagramas com cara de feito à mão",
-   "midia": "assets/midia/biblioteca/excalidraw-excalidraw.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/excalidraw-excalidraw-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/excalidraw-excalidraw.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/excalidraw-excalidraw-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/excalidraw/excalidraw"
@@ -5036,8 +5036,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude o fluxograma do seu atendimento e colar no Notion.",
    "slug": "mermaid-js-mermaid",
    "nome_curto": "Gere fluxogramas a partir de texto",
-   "midia": "assets/midia/biblioteca/mermaid-js-mermaid.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/mermaid-js-mermaid-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/mermaid-js-mermaid.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/mermaid-js-mermaid-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/mermaid-js/mermaid"
@@ -5098,8 +5098,8 @@
    "como_a_comunidade_usa": "Fazer o botão 'Preços' do seu site levar à tela certa e esse link poder ser compartilhado.",
    "slug": "capitec-omni-router",
    "nome_curto": "Ligue as páginas do seu site de página única",
-   "midia": "assets/midia/biblioteca/capitec-omni-router.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/capitec-omni-router-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/capitec-omni-router.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/capitec-omni-router-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/capitec/omni-router"
@@ -5155,8 +5155,8 @@
    "como_a_comunidade_usa": "Mostrar num painel da equipe quem está online e em que parte está mexendo.",
    "slug": "convex-multiplayer-cursors",
    "nome_curto": "Mostre o cursor de cada pessoa ao vivo no seu app",
-   "midia": "assets/midia/biblioteca/convex-multiplayer-cursors.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/convex-multiplayer-cursors-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/convex-multiplayer-cursors.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/convex-multiplayer-cursors-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/convex/multiplayer-cursors"
@@ -5209,8 +5209,8 @@
    "como_a_comunidade_usa": "Pedir uma função nova e receber pronta e revisada, só esperando seu ok.",
    "slug": "soaresfellipe-myagents",
    "nome_curto": "Um time de agentes criando seu app",
-   "midia": "assets/midia/biblioteca/soaresfellipe-myagents.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/soaresfellipe-myagents-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/soaresfellipe-myagents.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/soaresfellipe-myagents-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/soaresfellipe/myagents"
@@ -5265,8 +5265,8 @@
    "como_a_comunidade_usa": "Criar a página do seu negócio com o visual de uma marca que você admira.",
    "slug": "ibelick-skills",
    "nome_curto": "Copie o estilo visual de qualquer site para o agente",
-   "midia": "assets/midia/biblioteca/ibelick-skills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/ibelick-skills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/ibelick-skills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/ibelick-skills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ibelick/skills"
@@ -5333,8 +5333,8 @@
    "como_a_comunidade_usa": "Abrir o sistema que um freelancer fez e entender onde mexer antes de pedir mudança.",
    "slug": "egonex-ai-understand-anything",
    "nome_curto": "Entenda qualquer projeto de código num mapa clicável",
-   "midia": "assets/midia/biblioteca/egonex-ai-understand-anything.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/egonex-ai-understand-anything-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/egonex-ai-understand-anything.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/egonex-ai-understand-anything-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/Egonex-AI/Understand-Anything"
@@ -5401,8 +5401,8 @@
    "como_a_comunidade_usa": "Pedir a página do seu negócio ao Claude e receber um visual que parece de empresa grande.",
    "slug": "leonxlnx-taste-skill",
    "nome_curto": "Crie sites sem cara de feito por IA",
-   "midia": "assets/midia/biblioteca/leonxlnx-taste-skill.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/leonxlnx-taste-skill-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/leonxlnx-taste-skill.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/leonxlnx-taste-skill-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/Leonxlnx/taste-skill"
@@ -5465,8 +5465,8 @@
    "como_a_comunidade_usa": "Dar o acabamento final no seu site ou app para ele parecer produto profissional.",
    "slug": "emilkowalski-skills",
    "nome_curto": "Faça o agente caprichar nas animações da interface",
-   "midia": "assets/midia/biblioteca/emilkowalski-skills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/emilkowalski-skills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/emilkowalski-skills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/emilkowalski-skills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/emilkowalski/skills"
@@ -5522,8 +5522,8 @@
    "como_a_comunidade_usa": "Fazer as tarefas simples com modelo grátis e guardar o plano pago para o difícil.",
    "slug": "alishahryar1-free-claude-code",
    "nome_curto": "Use o Claude Code com modelos de IA grátis",
-   "midia": "assets/midia/biblioteca/alishahryar1-free-claude-code.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/alishahryar1-free-claude-code-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/alishahryar1-free-claude-code.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/alishahryar1-free-claude-code-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/Alishahryar1/free-claude-code"
@@ -5587,8 +5587,8 @@
    "como_a_comunidade_usa": "Procurar uma pronta, como a de ler planilhas, antes de criar a sua do zero.",
    "slug": "voltagent-awesome-openclaw-skills",
    "nome_curto": "Ache entre 5.400 habilidades prontas para o OpenClaw",
-   "midia": "assets/midia/biblioteca/voltagent-awesome-openclaw-skills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/voltagent-awesome-openclaw-skills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/voltagent-awesome-openclaw-skills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/voltagent-awesome-openclaw-skills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/VoltAgent/awesome-openclaw-skills"
@@ -5644,8 +5644,8 @@
    "como_a_comunidade_usa": "Instalar o plugin, criar o projeto e pedir 'um jogo de pegar moedas' ao Claude.",
    "slug": "phaserjs-skills",
    "nome_curto": "Crie jogos 2D de navegador e celular com o Claude",
-   "midia": "assets/midia/biblioteca/phaserjs-skills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/phaserjs-skills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/phaserjs-skills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/phaserjs-skills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/phaserjs/skills"
@@ -5709,8 +5709,8 @@
    "como_a_comunidade_usa": "Gravar a narração dos seus vídeos com a sua voz clonada, sem pagar o ElevenLabs.",
    "slug": "debpalash-voicestudio",
    "nome_curto": "Clone vozes, narre e duble vídeos no seu PC",
-   "midia": "assets/midia/biblioteca/debpalash-voicestudio.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/debpalash-voicestudio-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/debpalash-voicestudio.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/debpalash-voicestudio-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/debpalash/VoiceStudio"
@@ -5777,8 +5777,8 @@
    "como_a_comunidade_usa": "Coletar preços e descrições do site de um concorrente direto numa planilha.",
    "slug": "firecrawl-firecrawl",
    "nome_curto": "Puxe o conteúdo de qualquer site para a IA",
-   "midia": "assets/midia/biblioteca/firecrawl-firecrawl.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/firecrawl-firecrawl-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/firecrawl-firecrawl.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/firecrawl-firecrawl-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/firecrawl/firecrawl"
@@ -5845,8 +5845,8 @@
    "como_a_comunidade_usa": "Juntar as páginas de ajuda de um fornecedor numa base para o seu assistente.",
    "slug": "unclecode-crawl4ai",
    "nome_curto": "Transforme sites em texto para a IA, de graça",
-   "midia": "assets/midia/biblioteca/unclecode-crawl4ai.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/unclecode-crawl4ai-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/unclecode-crawl4ai.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/unclecode-crawl4ai-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/unclecode/crawl4ai"
@@ -5913,8 +5913,8 @@
    "como_a_comunidade_usa": "Acompanhar todo dia os preços de um marketplace sem consertar o script.",
    "slug": "d4vinci-scrapling",
    "nome_curto": "Raspe dados de sites mesmo quando o layout muda",
-   "midia": "assets/midia/biblioteca/d4vinci-scrapling.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/d4vinci-scrapling-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/d4vinci-scrapling.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/d4vinci-scrapling-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/D4Vinci/Scrapling"
@@ -5978,8 +5978,8 @@
    "como_a_comunidade_usa": "Passar os contratos e planilhas da empresa ao Claude e perguntar coisas sobre eles.",
    "slug": "microsoft-markitdown",
    "nome_curto": "Converta PDF, Word e Excel em texto para a IA",
-   "midia": "assets/midia/biblioteca/microsoft-markitdown.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/microsoft-markitdown-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/microsoft-markitdown.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/microsoft-markitdown-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/microsoft/markitdown"
@@ -6032,8 +6032,8 @@
    "como_a_comunidade_usa": "Ter o Claude Code no seu projeto como um programador organizado.",
    "slug": "mattpocock-skills",
    "nome_curto": "Faça o agente programar com método e testes",
-   "midia": "assets/midia/biblioteca/mattpocock-skills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/mattpocock-skills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/mattpocock-skills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/mattpocock-skills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/mattpocock/skills"
@@ -6098,8 +6098,8 @@
    "como_a_comunidade_usa": "Instalar uma vez e pedir uma função nova: o Claude Code mostra o plano, executa e testa.",
    "slug": "obra-superpowers",
    "nome_curto": "Faça o agente planejar antes de programar",
-   "midia": "assets/midia/biblioteca/obra-superpowers.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/obra-superpowers-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/obra-superpowers.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/obra-superpowers-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/obra/superpowers"
@@ -6163,8 +6163,8 @@
    "como_a_comunidade_usa": "Manter o app que você criou com IA pequeno e fácil de consertar quando der problema.",
    "slug": "dietrichgebert-ponytail",
    "nome_curto": "Faça o agente escrever só o código necessário",
-   "midia": "assets/midia/biblioteca/dietrichgebert-ponytail.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/dietrichgebert-ponytail-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/dietrichgebert-ponytail.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/dietrichgebert-ponytail-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/DietrichGebert/ponytail"
@@ -6226,8 +6226,8 @@
    "como_a_comunidade_usa": "Rodar /office-hours para testar a ideia do app e /review e /qa antes de publicar.",
    "slug": "garrytan-gstack",
    "nome_curto": "Tenha um time de engenharia dentro do Claude Code",
-   "midia": "assets/midia/biblioteca/garrytan-gstack.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/garrytan-gstack-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/garrytan-gstack.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/garrytan-gstack-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/garrytan/gstack"
@@ -6286,8 +6286,8 @@
    "como_a_comunidade_usa": "Planejar um app grande, como um sistema de agendamento, antes do código.",
    "slug": "bmad-code-org-bmad-method",
    "nome_curto": "Transforme sua ideia em plano antes de programar",
-   "midia": "assets/midia/biblioteca/bmad-code-org-bmad-method.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/bmad-code-org-bmad-method-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/bmad-code-org-bmad-method.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/bmad-code-org-bmad-method-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/bmad-code-org/BMAD-METHOD"
@@ -6345,8 +6345,8 @@
    "como_a_comunidade_usa": "Começar com /gsd-new-project e deixar o agente seguir as fases até o app estar no ar.",
    "slug": "open-gsd-gsd-core",
    "nome_curto": "Construa seu projeto em fases com o agente",
-   "midia": "assets/midia/biblioteca/open-gsd-gsd-core.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/open-gsd-gsd-core-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/open-gsd-gsd-core.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/open-gsd-gsd-core-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/open-gsd/gsd-core"
@@ -6413,8 +6413,8 @@
    "como_a_comunidade_usa": "Pedir a página de uma loja e receber com o visual certo para esse negócio.",
    "slug": "nextlevelbuilder-ui-ux-pro-max-skill",
    "nome_curto": "Gere o visual completo do seu produto com a IA",
-   "midia": "assets/midia/biblioteca/nextlevelbuilder-ui-ux-pro-max-skill.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/nextlevelbuilder-ui-ux-pro-max-skill-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/nextlevelbuilder-ui-ux-pro-max-skill.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/nextlevelbuilder-ui-ux-pro-max-skill-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
@@ -6476,8 +6476,8 @@
    "como_a_comunidade_usa": "Rodar /impeccable critique na sua página de vendas e aplicar as correções que ele aponta.",
    "slug": "pbakaus-impeccable",
    "nome_curto": "Peça ao agente para criticar e melhorar suas telas",
-   "midia": "assets/midia/biblioteca/pbakaus-impeccable.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/pbakaus-impeccable-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/pbakaus-impeccable.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/pbakaus-impeccable-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/pbakaus/impeccable"
@@ -6544,8 +6544,8 @@
    "como_a_comunidade_usa": "Mostrar ao cliente como o sistema vai funcionar, num diagrama em que ele clica.",
    "slug": "tt-a1i-archify",
    "nome_curto": "Transforme uma ideia num diagrama interativo",
-   "midia": "assets/midia/biblioteca/tt-a1i-archify.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/tt-a1i-archify-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/tt-a1i-archify.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/tt-a1i-archify-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/tt-a1i/archify"
@@ -6610,8 +6610,8 @@
    "como_a_comunidade_usa": "Pedir 'faça um diagrama do meu processo de vendas' e usar na proposta ou na apresentação.",
    "slug": "cathrynlavery-diagram-design",
    "nome_curto": "Desenhe diagramas com as cores da sua marca",
-   "midia": "assets/midia/biblioteca/cathrynlavery-diagram-design.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/cathrynlavery-diagram-design-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/cathrynlavery-diagram-design.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/cathrynlavery-diagram-design-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/cathrynlavery/diagram-design"
@@ -6678,8 +6678,8 @@
    "como_a_comunidade_usa": "Ver um recurso que você admira num app e criar a sua versão no seu projeto.",
    "slug": "morluto-rea",
    "nome_curto": "Descubra como outro app funciona e copie a função",
-   "midia": "assets/midia/biblioteca/morluto-rea.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/morluto-rea-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/morluto-rea.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/morluto-rea-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/morluto/rea"
@@ -6746,8 +6746,8 @@
    "como_a_comunidade_usa": "Gastar menos do plano e achar respostas rápido numa pasta grande da empresa.",
    "slug": "graphify-labs-graphify",
    "nome_curto": "Transforme seus arquivos num mapa que o agente consulta",
-   "midia": "assets/midia/biblioteca/graphify-labs-graphify.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/graphify-labs-graphify-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/graphify-labs-graphify.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/graphify-labs-graphify-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/Graphify-Labs/graphify"
@@ -6814,8 +6814,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude um resumo do que estão falando do seu produto no X e no YouTube.",
    "slug": "panniantong-agent-reach",
    "nome_curto": "Faça o agente ler X, Reddit e YouTube sem pagar",
-   "midia": "assets/midia/biblioteca/panniantong-agent-reach.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/panniantong-agent-reach-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/panniantong-agent-reach.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/panniantong-agent-reach-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/Panniantong/Agent-Reach"
@@ -6879,8 +6879,8 @@
    "como_a_comunidade_usa": "Colar uma vaga e saber se vale se candidatar, já com o currículo ajustado.",
    "slug": "career-ops-hq-career-ops",
    "nome_curto": "Ache vagas e adapte seu currículo para cada uma",
-   "midia": "assets/midia/biblioteca/career-ops-hq-career-ops.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/career-ops-hq-career-ops-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/career-ops-hq-career-ops.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/career-ops-hq-career-ops-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/career-ops-hq/career-ops"
@@ -6947,8 +6947,8 @@
    "como_a_comunidade_usa": "Fazer o limite do seu plano de IA render mais em projetos com muitos arquivos.",
    "slug": "headroomlabs-ai-headroom",
    "nome_curto": "Faça o agente de IA gastar até 57% menos",
-   "midia": "assets/midia/biblioteca/headroomlabs-ai-headroom.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/headroomlabs-ai-headroom-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/headroomlabs-ai-headroom.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/headroomlabs-ai-headroom-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/headroomlabs-ai/headroom"
@@ -7015,8 +7015,8 @@
    "como_a_comunidade_usa": "Pesquisar seu nicho antes de gravar e escolher os assuntos que já estão gerando conversa.",
    "slug": "mvanhorn-last30days-skill",
    "nome_curto": "Descubra o que bombou num tema nos últimos 30 dias",
-   "midia": "assets/midia/biblioteca/mvanhorn-last30days-skill.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/mvanhorn-last30days-skill-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/mvanhorn-last30days-skill.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/mvanhorn-last30days-skill-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/mvanhorn/last30days-skill"
@@ -7071,8 +7071,8 @@
    "como_a_comunidade_usa": "Ver como as skills oficiais são feitas e criar a sua, como a do relatório semanal.",
    "slug": "anthropics-skills",
    "nome_curto": "Faça o Claude criar Word, Excel, PowerPoint e PDF",
-   "midia": "assets/midia/biblioteca/anthropics-skills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/anthropics-skills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/anthropics-skills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/anthropics-skills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/anthropics/skills"
@@ -7136,8 +7136,8 @@
    "como_a_comunidade_usa": "Descrever o vídeo ao Claude e receber o MP4 pronto para postar.",
    "slug": "heygen-com-hyperframes",
    "nome_curto": "Faça o agente transformar animações em vídeo MP4",
-   "midia": "assets/midia/biblioteca/heygen-com-hyperframes.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/heygen-com-hyperframes-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/heygen-com-hyperframes.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/heygen-com-hyperframes-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/heygen-com/hyperframes"
@@ -7204,8 +7204,8 @@
    "como_a_comunidade_usa": "Pedir 'um vídeo explicativo de 60 segundos sobre o meu serviço' e receber pronto.",
    "slug": "openmontageinc-openmontage",
    "nome_curto": "Produza um vídeo completo a partir de um pedido",
-   "midia": "assets/midia/biblioteca/openmontageinc-openmontage.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/openmontageinc-openmontage-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/openmontageinc-openmontage.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/openmontageinc-openmontage-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/OpenMontageInc/OpenMontage"
@@ -7272,8 +7272,8 @@
    "como_a_comunidade_usa": "Transformar um relatório ou proposta comercial em slides para a reunião com o cliente.",
    "slug": "hugohe3-ppt-master",
    "nome_curto": "Gere apresentações de PowerPoint editáveis",
-   "midia": "assets/midia/biblioteca/hugohe3-ppt-master.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/hugohe3-ppt-master-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/hugohe3-ppt-master.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/hugohe3-ppt-master-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/hugohe3/ppt-master"
@@ -7340,8 +7340,8 @@
    "como_a_comunidade_usa": "Revisar posts, e-mails e propostas escritos com IA antes de mandar.",
    "slug": "blader-humanizer",
    "nome_curto": "Tire a cara de IA dos seus textos",
-   "midia": "assets/midia/biblioteca/blader-humanizer.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/blader-humanizer-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/blader-humanizer.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/blader-humanizer-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/blader/humanizer"
@@ -7408,8 +7408,8 @@
    "como_a_comunidade_usa": "Pedir ao Claude a análise da sua página de vendas e o que mudar primeiro para vender mais.",
    "slug": "coreyhaines31-marketingskills",
    "nome_curto": "Faça o Claude escrever copy, anúncios e e-mails",
-   "midia": "assets/midia/biblioteca/coreyhaines31-marketingskills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/coreyhaines31-marketingskills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/coreyhaines31-marketingskills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/coreyhaines31-marketingskills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/coreyhaines31/marketingskills"
@@ -7474,8 +7474,8 @@
    "como_a_comunidade_usa": "Rodar o setup guiado uma vez e ter o Claude Code configurado de ponta a ponta.",
    "slug": "affaan-m-ecc",
    "nome_curto": "Faça o Claude Code melhorar a cada sessão",
-   "midia": "assets/midia/biblioteca/affaan-m-ecc.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/affaan-m-ecc-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/affaan-m-ecc.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/affaan-m-ecc-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/affaan-m/ECC"
@@ -7531,8 +7531,8 @@
    "como_a_comunidade_usa": "Copiar para a pasta do projeto e ter menos código complicado e suposições erradas.",
    "slug": "multica-ai-andrej-karpathy-skills",
    "nome_curto": "Dê ao Claude as regras de código do Karpathy",
-   "midia": "assets/midia/biblioteca/multica-ai-andrej-karpathy-skills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/multica-ai-andrej-karpathy-skills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/multica-ai-andrej-karpathy-skills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/multica-ai-andrej-karpathy-skills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/multica-ai/andrej-karpathy-skills"
@@ -7596,8 +7596,8 @@
    "como_a_comunidade_usa": "Fazer o limite do Claude Code durar mais no seu dia de trabalho.",
    "slug": "juliusbrussee-caveman",
    "nome_curto": "Faça o agente responder curto e gastar menos",
-   "midia": "assets/midia/biblioteca/juliusbrussee-caveman.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/juliusbrussee-caveman-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/juliusbrussee-caveman.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/juliusbrussee-caveman-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/JuliusBrussee/caveman"
@@ -7664,8 +7664,8 @@
    "como_a_comunidade_usa": "Parar de explicar o projeto de novo toda vez que abre o Claude Code.",
    "slug": "thedotmack-claude-mem",
    "nome_curto": "Faça o Claude lembrar o que fez na sessão anterior",
-   "midia": "assets/midia/biblioteca/thedotmack-claude-mem.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/thedotmack-claude-mem-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/thedotmack-claude-mem.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/thedotmack-claude-mem-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/thedotmack/claude-mem"
@@ -7728,8 +7728,8 @@
    "como_a_comunidade_usa": "Pedir ajuda para configurar algo e receber passos que dá para seguir na hora.",
    "slug": "ayghri-i-have-adhd",
    "nome_curto": "Faça a IA responder direto, em passos numerados",
-   "midia": "assets/midia/biblioteca/ayghri-i-have-adhd.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/ayghri-i-have-adhd-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/ayghri-i-have-adhd.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/ayghri-i-have-adhd-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ayghri/i-have-adhd"
@@ -7789,8 +7789,8 @@
    "como_a_comunidade_usa": "Instalar só a que precisa, como a de revisão de código, e usar no seu projeto.",
    "slug": "addyosmani-agent-skills",
    "nome_curto": "Leve o agente do plano à publicação com método",
-   "midia": "assets/midia/biblioteca/addyosmani-agent-skills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/addyosmani-agent-skills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/addyosmani-agent-skills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/addyosmani-agent-skills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/addyosmani/agent-skills"
@@ -7846,8 +7846,8 @@
    "como_a_comunidade_usa": "Montar um segundo cérebro com um CLAUDE.md dizendo quem você é e o Claude arquivando.",
    "slug": "obsidian",
    "nome_curto": "Organize suas notas no Obsidian com o Claude",
-   "midia": "assets/midia/biblioteca/obsidian.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/obsidian-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/obsidian.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/obsidian-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://obsidian.md"
@@ -7893,8 +7893,8 @@
    "como_a_comunidade_usa": "Ligar ao Claude e pedir os 3 formatos para gravar esta semana, com posts reais de exemplo.",
    "slug": "volume",
    "nome_curto": "Descubra quais formatos estão viralizando no seu nicho",
-   "midia": "assets/midia/biblioteca/volume.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/volume-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/volume.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/volume-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://tryvolume.app"
@@ -7940,8 +7940,8 @@
    "como_a_comunidade_usa": "Fazer anúncios no estilo de cliente real sem contratar criador de conteúdo.",
    "slug": "kit-gratis-de-ugc-com-ia",
    "nome_curto": "Crie vídeos de UGC com IA de graça",
-   "midia": "assets/midia/biblioteca/kit-gratis-de-ugc-com-ia.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/kit-gratis-de-ugc-com-ia-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/kit-gratis-de-ugc-com-ia.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/kit-gratis-de-ugc-com-ia-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://heatugckit2-0.pages.dev"
@@ -7987,8 +7987,8 @@
    "como_a_comunidade_usa": "Gerar a locução de um vídeo ou a voz do agente que atende o telefone.",
    "slug": "fish-audio",
    "nome_curto": "Transforme texto em fala com vozes prontas",
-   "midia": "assets/midia/biblioteca/fish-audio.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/fish-audio-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/fish-audio.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/fish-audio-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://fish.audio/pt/"
@@ -8034,8 +8034,8 @@
    "como_a_comunidade_usa": "Deixar seu bot de WhatsApp rodando dia e noite sem pagar servidor.",
    "slug": "vps-gratis-na-oracle",
    "nome_curto": "Tenha um servidor grátis ligado 24 horas na Oracle",
-   "midia": "assets/midia/biblioteca/vps-gratis-na-oracle.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/vps-gratis-na-oracle-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/vps-gratis-na-oracle.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/vps-gratis-na-oracle-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://www.oracle.com/br/cloud/free/"
@@ -8081,8 +8081,8 @@
    "como_a_comunidade_usa": "Montar um agente ligado a e-mail, planilha e CRM sem estourar o contexto.",
    "slug": "code-mode-para-mcp",
    "nome_curto": "Gaste menos com as ferramentas do agente",
-   "midia": "assets/midia/biblioteca/code-mode-para-mcp.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/code-mode-para-mcp-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/code-mode-para-mcp.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/code-mode-para-mcp-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://www.anthropic.com/engineering/code-execution-with-mcp"
@@ -8128,8 +8128,8 @@
    "como_a_comunidade_usa": "Bloquear comando perigoso e só aceitar a tarefa como pronta com os testes passando.",
    "slug": "hooks-do-claude-code",
    "nome_curto": "Rode comandos automáticos no Claude Code",
-   "midia": "assets/midia/biblioteca/hooks-do-claude-code.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/hooks-do-claude-code-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/hooks-do-claude-code.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/hooks-do-claude-code-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir o site",
     "url": "https://code.claude.com/docs/en/hooks-guide"
@@ -8183,8 +8183,8 @@
    "como_a_comunidade_usa": "Deixar ele de plantão no WhatsApp respondendo as dúvidas mais comuns dos clientes.",
    "slug": "openclaw-openclaw",
    "nome_curto": "Assistente no WhatsApp que trabalha sozinho",
-   "midia": "assets/midia/biblioteca/openclaw-openclaw.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/openclaw-openclaw-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/openclaw-openclaw.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/openclaw-openclaw-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/openclaw/openclaw"
@@ -8240,8 +8240,8 @@
    "como_a_comunidade_usa": "Pedir para ele criar uma página nova do site e revisar o código antes de publicar.",
    "slug": "anomalyco-opencode",
    "nome_curto": "Escreva código com a IA que você escolher",
-   "midia": "assets/midia/biblioteca/anomalyco-opencode.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/anomalyco-opencode-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/anomalyco-opencode.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/anomalyco-opencode-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/anomalyco/opencode"
@@ -8308,8 +8308,8 @@
    "como_a_comunidade_usa": "Instalar a habilidade de planilha e pedir ao Claude para montar o controle de vendas do mês.",
    "slug": "composiohq-awesome-claude-skills",
    "nome_curto": "Habilidades prontas para o Claude Code",
-   "midia": "assets/midia/biblioteca/composiohq-awesome-claude-skills.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/composiohq-awesome-claude-skills-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/composiohq-awesome-claude-skills.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/composiohq-awesome-claude-skills-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ComposioHQ/awesome-claude-skills"
@@ -8369,8 +8369,8 @@
    "como_a_comunidade_usa": "Criar um fluxo que lê os e-mails do dia e resume tudo numa mensagem só.",
    "slug": "langflow-ai-langflow",
    "nome_curto": "Monte fluxos de IA arrastando blocos",
-   "midia": "assets/midia/biblioteca/langflow-ai-langflow.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/langflow-ai-langflow-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/langflow-ai-langflow.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/langflow-ai-langflow-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/langflow-ai/langflow"
@@ -8437,8 +8437,8 @@
    "como_a_comunidade_usa": "Montar um assistente que responde dúvidas dos alunos com base nas aulas da comunidade.",
    "slug": "langgenius-dify",
    "nome_curto": "Crie assistentes de IA sem escrever código",
-   "midia": "assets/midia/biblioteca/langgenius-dify.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/langgenius-dify-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/langgenius-dify.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/langgenius-dify-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/langgenius/dify"
@@ -8494,8 +8494,8 @@
    "como_a_comunidade_usa": "Gerar a primeira versão da página de vendas e pedir os ajustes de texto e cor.",
    "slug": "nutlope-hallmark",
    "nome_curto": "Peça um site e receba o visual pronto",
-   "midia": "assets/midia/biblioteca/nutlope-hallmark.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/nutlope-hallmark-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/nutlope-hallmark.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/nutlope-hallmark-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/Nutlope/hallmark"
@@ -8558,8 +8558,8 @@
    "como_a_comunidade_usa": "Montar um fluxo que gera a imagem do carrossel no estilo da marca, sempre igual.",
    "slug": "comfy-org-comfyui",
    "nome_curto": "Crie imagens e vídeos ligando blocos",
-   "midia": "assets/midia/biblioteca/comfy-org-comfyui.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/comfy-org-comfyui-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/comfy-org-comfyui.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/comfy-org-comfyui-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/Comfy-Org/ComfyUI"
@@ -8621,8 +8621,8 @@
    "como_a_comunidade_usa": "Gerar um vídeo curto do produto a partir de uma foto para postar no Instagram.",
    "slug": "ath-maas-pixelle-video",
    "nome_curto": "Transforme texto ou foto em vídeo com IA",
-   "midia": "assets/midia/biblioteca/ath-maas-pixelle-video.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/ath-maas-pixelle-video-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/ath-maas-pixelle-video.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/ath-maas-pixelle-video-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/ATH-MaaS/Pixelle-Video"
@@ -8678,8 +8678,8 @@
    "como_a_comunidade_usa": "Narrar o vídeo da aula com uma voz natural, sem gravar nada.",
    "slug": "hexgrad-kokoro",
    "nome_curto": "Texto em voz natural, grátis",
-   "midia": "assets/midia/biblioteca/hexgrad-kokoro.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/hexgrad-kokoro-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/hexgrad-kokoro.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/hexgrad-kokoro-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/hexgrad/kokoro"
@@ -8743,8 +8743,8 @@
    "como_a_comunidade_usa": "Fazer o assistente lembrar as preferências de cada cliente e responder já sabendo o contexto.",
    "slug": "mem0ai-mem0",
    "nome_curto": "Dê memória ao seu assistente de IA",
-   "midia": "assets/midia/biblioteca/mem0ai-mem0.webp?v=202612231600",
-   "midia_640": "assets/midia/biblioteca/mem0ai-mem0-640.webp?v=202612231600",
+   "midia": "assets/midia/biblioteca/mem0ai-mem0.webp?v=202612231700",
+   "midia_640": "assets/midia/biblioteca/mem0ai-mem0-640.webp?v=202612231700",
    "acao": {
     "rotulo": "Abrir no GitHub",
     "url": "https://github.com/mem0ai/mem0"
