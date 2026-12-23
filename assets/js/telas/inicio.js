@@ -1,13 +1,13 @@
 // Início: os 4 cards grandes das ferramentas ficam no topo para todo mundo
 // (Pedro, 18/12). Abaixo vêm etapa de hoje, temporada e insight, sem atalhos
 // pequenos substituindo os cards. Nada some de rota.
-import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612231100';
-import * as C from '../conta.js?v=202612231100';
-import * as D from '../dados.js?v=202612231100';
-import * as F from './forbia.js?v=202612231100';
-import { doDia } from './aprenda.js?v=202612231100';
-import { cardTemporadaInicio } from './temporada.js?v=202612231100';
-import { cssDaTela } from '../ui.js?v=202612231100';
+import { esc, ic, img, v640, primeiroNome } from '../ui.js?v=202612231200';
+import * as C from '../conta.js?v=202612231200';
+import * as D from '../dados.js?v=202612231200';
+import * as F from './forbia.js?v=202612231200';
+import { doDia } from './aprenda.js?v=202612231200';
+import { cardTemporadaInicio } from './temporada.js?v=202612231200';
+import { cssDaTela } from '../ui.js?v=202612231200';
 await cssDaTela(import.meta.url);
 
 // Ritmo do quiz (1, 4 ou 8 etapas por semana): a meta é teto de empurrão,
