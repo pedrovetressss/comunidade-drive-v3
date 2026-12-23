@@ -468,7 +468,7 @@ async function iniciar() {
   try {
     const r = await fetch(`../data/versao.json?t=${Date.now()}`, { cache: 'no-store' });
     const { versao } = await r.json();
-    const atual = new URLSearchParams(location.search).get('v') || '';
+    const atual = '202612232100';
     if (versao && versao !== atual && sessionStorage.getItem('drive-versao-tentada') !== versao) {
       sessionStorage.setItem('drive-versao-tentada', versao);
       location.replace(`${location.pathname}?v=${versao}${location.hash || '#/inicio'}`);
