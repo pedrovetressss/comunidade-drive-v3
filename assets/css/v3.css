@@ -2184,3 +2184,13 @@ section.av[data-pagina="1"] + .deu-certo + .travei, section.av[data-pagina="aba"
 .abas-movel a { transition: background-color .25s ease, color .25s ease; }
 .abas-movel a .ic { transition: color .25s ease; }
 @media (prefers-reduced-motion: reduce) { .abas-movel a, .abas-movel a .ic { transition: none; } }
+
+/* Gradiente de transicao (Pedro, 23/12): fade suave no topo e na base,
+   sem linha de separacao, para a rolagem passar natural sob header e menu */
+@media (max-width: 900px) {
+  body:not(.lp)::before, body:not(.lp)::after {
+    content: ""; position: fixed; left: 0; right: 0; z-index: 40; pointer-events: none;
+  }
+  body:not(.lp)::before { top: 0; height: 72px; background: linear-gradient(to bottom, var(--fundo) 0%, transparent 100%); }
+  body:not(.lp)::after { bottom: 0; height: 96px; background: linear-gradient(to top, var(--fundo) 0%, transparent 100%); }
+}
