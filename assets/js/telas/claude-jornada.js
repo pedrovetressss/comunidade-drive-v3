@@ -1,9 +1,9 @@
 // Jornada Claude conforme mapa polido aprovado pelo Pedro (22/12/2026):
 // 6 ilhas, 31 etapas, cena montada com logo/elemento real e motion próprio,
 // legenda curta, detalhe na página 2/Materiais. Funções do app intocadas.
-import { esc } from '../ui.js?v=202612231900';
-import * as C from '../conta.js?v=202612231900';
-import { rotaDoPerfil } from './aula-visual.js?v=202612231900';
+import { esc } from '../ui.js?v=202612232000';
+import * as C from '../conta.js?v=202612232000';
+import { rotaDoPerfil } from './aula-visual.js?v=202612232000';
 const A='../assets/midia/aula-visual/';
 const logo=(f,alt)=>`<img class="av-logo" src="${A}${f}" alt="${esc(alt)}" loading="lazy">`;
 const icone=(n)=>`<img class="av-icone" src="${A}icones/${n}.svg" alt="" aria-hidden="true">`;

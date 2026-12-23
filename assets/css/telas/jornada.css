@@ -390,3 +390,5 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: var(--fonte-16); font-weig
   .cab-jornada p { order: 3; margin: 0 0 24px; }
   .conteudo:has(> .cab-jornada) > *:not(.cab-jornada):not(.jornada-atual) { order: 4; }
 }
+
+@media (max-width: 700px) { .jornada-atual .subtitulo { display: none; } }

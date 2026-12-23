@@ -1,8 +1,8 @@
 // Aula visual (clone de teste, 22/12/2026): 2 páginas por método.
 // Página 1 entende e decide; página 2 executa e confere. Card branco,
 // workflow visual com logo real, legenda humana completa e detalhe executável.
-import { esc, ic } from '../ui.js?v=202612231900';
-import * as C from '../conta.js?v=202612231900';
+import { esc, ic } from '../ui.js?v=202612232000';
+import * as C from '../conta.js?v=202612232000';
 
 const A = '../assets/midia/aula-visual/';
 const logo = (f, alt, cls = '') => `<img class="av-logo ${cls}" src="${A}${f}" alt="${esc(alt)}" loading="lazy">`;
