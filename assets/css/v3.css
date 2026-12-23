@@ -1961,7 +1961,7 @@ html[data-tema="claro"] body:not(.lp) .abas button[aria-selected="true"] {
     background: var(--superficie); border-radius: var(--raio-pill); box-shadow: var(--sombra);
   }
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    left: 12px; right: 12px; bottom: 2px;
+    left: 12px; right: 12px; bottom: 6px;
     gap: var(--esp-4); padding: var(--esp-8); border: 0; border-radius: var(--raio-xl);
     background: color-mix(in srgb, var(--superficie) 92%, transparent);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
@@ -2118,7 +2118,7 @@ html[data-tema="marca"] body:not(.lp) .abas-negocios a[aria-current="page"] .ic 
 @media (max-width: 900px) {
   html[data-tema] body:not(.lp) .topo-movel,
   html:not([data-tema]) body:not(.lp) .topo-movel {
-    padding-top: calc(20px + env(safe-area-inset-top, 0px));
+    padding-top: calc(8px + env(safe-area-inset-top, 0px) * .5);
   }
 }
 @media (max-width: 900px) and (display-mode: standalone) {
@@ -2138,7 +2138,7 @@ html[data-tema="claro"]:has(body:not(.lp)) { background: #f2f2f5; }
 html[data-tema="marca"]:has(body:not(.lp)), html:not([data-tema]):has(body:not(.lp)) { background: #160a2e; }
 @media (max-width: 900px) {
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    bottom: 2px;
+    bottom: 6px;
   }
 }
 @media (max-width: 900px) and (display-mode: standalone) {
