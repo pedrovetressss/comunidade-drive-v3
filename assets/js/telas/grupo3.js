@@ -3,9 +3,9 @@
 // custo/limite/risco na cara, passos-fonte reais na página 2.
 // Números só da fonte da etapa ou do dado de Negócios; nada de promessa.
 // Não toca Quiz, ilha 1, OmniRoute, card aprovado, oficial nem app-previa.
-import { esc } from '../ui.js?v=202612232500';
-import * as C from '../conta.js?v=202612232500';
-import { rotaDoPerfil } from './aula-visual.js?v=202612232500';
+import { esc } from '../ui.js?v=202612232600';
+import * as C from '../conta.js?v=202612232600';
+import { rotaDoPerfil } from './aula-visual.js?v=202612232600';
 
 const A = '../assets/midia/aula-visual/';
 const logo = (f, alt) => `<img class="g2-logo" src="${A}${f}" alt="${esc(alt)}" loading="lazy">`;
