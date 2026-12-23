@@ -1,20 +1,20 @@
 // Season (a aba Jornada, com o mapa de todas as ilhas), a página da jornada (com as ilhas dela) e a página da missão. Dados: jornada → ilha → missão (jornadas.json).
 // A Engenharia de IA é uma jornada como as outras; as missões dela que têm estudo (engenharia.json) mostram os módulos do roadmap.
-import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612231800';
-import * as C from '../conta.js?v=202612231800';
-import * as D from '../dados.js?v=202612231800';
-import * as F from './forbia.js?v=202612231800';
-import { cssDaTela } from '../ui.js?v=202612231800';
+import { esc, enderecoSeguro, ic, img, v640, selo } from '../ui.js?v=202612231900';
+import * as C from '../conta.js?v=202612231900';
+import * as D from '../dados.js?v=202612231900';
+import * as F from './forbia.js?v=202612231900';
+import { cssDaTela } from '../ui.js?v=202612231900';
 await cssDaTela(import.meta.url);
-import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612231800';
-import { fluxoHTML, montarFluxo } from './aula-visual.js?v=202612231800';
-import { ehGrupo2, fluxoGrupo2HTML, montarGrupo2 } from './grupo2.js?v=202612231800';
-import { ehGrupo3, fluxoGrupo3HTML, montarGrupo3 } from './grupo3.js?v=202612231800';
-import { ehGrupo5, fluxoGrupo5HTML, montarGrupo5 } from './grupo5.js?v=202612231800';
-import { ehClaudeJornada, fluxoClaudeHTML, montarClaude } from './claude-jornada.js?v=202612231800';
-import { carregarJornadasNovas, fluxoJornadaNovaHTML, montarJornadaNova } from './jornadas-novas.js?v=202612231800';
-import { ehGrupo7, faixaGrupo7HTML, fluxoGrupo7HTML, montarGrupo7 } from './grupo7.js?v=202612231800';
-import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612231800';
+import { ARTES_ETAPAS } from '../etapas-artes.js?v=202612231900';
+import { fluxoHTML, montarFluxo } from './aula-visual.js?v=202612231900';
+import { ehGrupo2, fluxoGrupo2HTML, montarGrupo2 } from './grupo2.js?v=202612231900';
+import { ehGrupo3, fluxoGrupo3HTML, montarGrupo3 } from './grupo3.js?v=202612231900';
+import { ehGrupo5, fluxoGrupo5HTML, montarGrupo5 } from './grupo5.js?v=202612231900';
+import { ehClaudeJornada, fluxoClaudeHTML, montarClaude } from './claude-jornada.js?v=202612231900';
+import { carregarJornadasNovas, fluxoJornadaNovaHTML, montarJornadaNova } from './jornadas-novas.js?v=202612231900';
+import { ehGrupo7, faixaGrupo7HTML, fluxoGrupo7HTML, montarGrupo7 } from './grupo7.js?v=202612231900';
+import { NIVEIS_DO_MAPA, blocosDoMapa, ordemDoMapa, intencaoDoQuiz, candidatosDepois } from './jornada-mapa.js?v=202612231900';
 
 const feitasDe = (j) => D.missoesDe(j).filter((m) => C.feito('missao', m.id)).length;
 const proximaDe = (j) => D.missoesDe(j).find((m) => !C.feito('missao', m.id)) || null;
@@ -137,7 +137,7 @@ export async function lista() {
       <p class="subtitulo">${esc(jornadaAtual.subtitulo)}</p></div></a>` : '';
   return {
     titulo: 'Jornada',
-    html: `<header class="cab"><h1>Jornada</h1><p>Todas as ilhas num caminho só, do Aprendiz à Referência. Toque na ilha para entrar na etapa.</p></header>
+    html: `<header class="cab cab-jornada"><h1>Jornada</h1><p>Todas as ilhas num caminho só, do Aprendiz à Referência. Toque na ilha para entrar na etapa.</p></header>
     ${cardAtual}
     ${marcadorMarco()}
     ${mapaIlhas(itens, idxAtual, 'Todas as etapas da Jornada', 'Etapa', { rolavel: true })}
@@ -187,11 +187,11 @@ function marcadorMarco() {
 }
 document.addEventListener('click', (e) => {
   const prova = e.target.closest('[data-bau-prova]');
-  if (prova) { import('./bau.js?v=202612231800').then((m) => m.explicarPendenteProva()); return; }
+  if (prova) { import('./bau.js?v=202612231900').then((m) => m.explicarPendenteProva()); return; }
   const bc = e.target.closest('[data-bau-classe]');
-  if (bc) { import('./bau.js?v=202612231800').then((m) => m.mostrarBauClasse(bc.dataset.bauClasse, { marco: bc.dataset.bauMarco || null })); return; }
+  if (bc) { import('./bau.js?v=202612231900').then((m) => m.mostrarBauClasse(bc.dataset.bauClasse, { marco: bc.dataset.bauMarco || null })); return; }
   const b = e.target.closest('[data-bau]');
-  if (b) import('./bau.js?v=202612231800').then((m) => m.mostrarBau(b.dataset.bau));
+  if (b) import('./bau.js?v=202612231900').then((m) => m.mostrarBau(b.dataset.bau));
 });
 // comPino: na página da jornada (padrão) a ilha atual ganha a etiqueta "Você está
 // aqui". No mapa da Season só a jornada em andamento/destaque passa comPino; nas outras a

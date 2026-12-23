@@ -380,3 +380,13 @@ body:not(.lp) .jornada-ilhas .ilha-txt b { font-size: var(--fonte-16); font-weig
   .jornada-ilhas.caminho-rolavel .ilhas-3d .ilha .ilha-img:not(.redonda) { width: 168px; }
   .jornada-ilhas.caminho-rolavel .ilhas-3d .ilha .ilha-img.redonda { width: 144px; }
 }
+
+/* Mobile (Pedro, 23/12): subtitulo da Jornada embaixo do card, nao no topo */
+@media (max-width: 700px) {
+  .conteudo:has(> .cab-jornada) { display: flex; flex-direction: column; }
+  .cab-jornada { display: contents; }
+  .cab-jornada h1 { order: 1; margin-bottom: 16px; }
+  .conteudo:has(> .cab-jornada) > .jornada-atual { order: 2; }
+  .cab-jornada p { order: 3; margin: 0 0 24px; }
+  .conteudo:has(> .cab-jornada) > *:not(.cab-jornada):not(.jornada-atual) { order: 4; }
+}

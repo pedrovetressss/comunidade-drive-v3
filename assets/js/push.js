@@ -1,6 +1,6 @@
 // Aviso das 21h (parte 3.3): liga e desliga a notificação do navegador neste aparelho. O envio é do servidor (aviso-21h).
-import { sb } from './supabase.js?v=202612231800';
-import { VAPID_PUBLICA } from './config.js?v=202612231800';
+import { sb } from './supabase.js?v=202612231900';
+import { VAPID_PUBLICA } from './config.js?v=202612231900';
 
 export const suportado = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
