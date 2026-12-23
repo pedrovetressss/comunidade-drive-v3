@@ -1961,7 +1961,7 @@ html[data-tema="claro"] body:not(.lp) .abas button[aria-selected="true"] {
     background: var(--superficie); border-radius: var(--raio-pill); box-shadow: var(--sombra);
   }
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    left: 12px; right: 12px; bottom: 1px;
+    left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom) * .35);
     gap: var(--esp-4); padding: var(--esp-8); border: 0; border-radius: var(--raio-xl);
     background: color-mix(in srgb, var(--superficie) 92%, transparent);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
@@ -2138,12 +2138,12 @@ html[data-tema="claro"]:has(body:not(.lp)) { background: #f2f2f5; }
 html[data-tema="marca"]:has(body:not(.lp)), html:not([data-tema]):has(body:not(.lp)) { background: #160a2e; }
 @media (max-width: 900px) {
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    bottom: 1px;
+    bottom: 8px;
   }
 }
 @media (max-width: 900px) and (display-mode: standalone) {
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    bottom: 1px;
+    bottom: calc(6px + env(safe-area-inset-bottom, 0px) * .2);
   }
 }
 
@@ -2167,12 +2167,3 @@ html[data-tema="claro"] { background: #f2f2f5; }
 section.av[data-pagina="2"]:has(+ .deu-certo) [data-av-avancar] { display: none; }
 section.av[data-pagina="1"] + .deu-certo + .travei, section.av[data-pagina="aba"] + .deu-certo + .travei { display: none; }
 
-/* Menu colado na barra do dominio do Safari (Pedro, 23/12): o Safari
-   empurra elemento fixo para cima da barra dele; translateY desce o menu
-   ate encostar. Faixa opaca atras, na cor do fundo, para a barra do
-   Safari nao mudar de cor com o conteudo rolando atras. */
-@media (max-width: 900px) {
-  body:not(.lp) .abas-movel { transform: translateY(14px); }
-  body:not(.lp) .abas-movel::before { content: ""; position: fixed; left: 0; right: 0; bottom: -14px; height: 96px; z-index: -1; pointer-events: none; background: #160a2e; }
-  html[data-tema="claro"] body:not(.lp) .abas-movel::before { background: #f2f2f5; }
-}
