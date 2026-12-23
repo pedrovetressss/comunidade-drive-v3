@@ -2202,3 +2202,8 @@ section.av[data-pagina="1"] + .deu-certo + .travei, section.av[data-pagina="aba"
 }
 @media (max-width: 900px) { body:not(.lp) .topo-movel { position: relative; z-index: 20; } }
 @media (max-width: 900px) { body:not(.lp)::before, body:not(.lp)::after { content: none; } }
+@media (max-width: 900px) {
+  :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
+    background: var(--superficie); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+  }
+}
