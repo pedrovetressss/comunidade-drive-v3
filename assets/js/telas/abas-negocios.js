@@ -4,10 +4,10 @@
 import { esc, ic } from '../ui.js?v=202612230900';
 
 const ABAS = [
+  { id: 'biblioteca', rota: '#/biblioteca', nome: 'Biblioteca', icone: 'library', acesso: 'Grátis' },
+  { id: 'aprenda', rota: '#/1-minuto', nome: 'Aprenda em 1 min', icone: 'timer', acesso: 'Grátis' },
   { id: 'negocios', rota: '#/negocios', nome: 'Negócios com IA', icone: 'wallet', acesso: 'Pro' },
   { id: 'projetos', rota: '#/projetos', nome: 'Projetos prontos', icone: 'package', acesso: 'Pro' },
-  { id: 'aprenda', rota: '#/1-minuto', nome: 'Aprenda em 1 min', icone: 'timer', acesso: 'Grátis' },
-  { id: 'biblioteca', rota: '#/biblioteca', nome: 'Biblioteca', icone: 'library', acesso: 'Grátis' },
 ];
 
 export const abasNegocios = (atual) => `<nav class="abas-negocios" aria-label="Negócios">${ABAS.map((a) =>
