@@ -2124,7 +2124,7 @@ html[data-tema="marca"] body:not(.lp) .abas-negocios a[aria-current="page"] .ic 
 @media (max-width: 900px) and (display-mode: standalone) {
   html[data-tema] body:not(.lp) .topo-movel,
   html:not([data-tema]) body:not(.lp) .topo-movel {
-    padding-top: max(calc(16px + env(safe-area-inset-top, 0px)), 56px);
+    padding-top: max(calc(2px + env(safe-area-inset-top, 0px) * .65), 38px);
   }
 }
 /* Menu inferior perto da base + fundo uniforme (prints reais do Pedro, 22/12):

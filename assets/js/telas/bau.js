@@ -4,11 +4,11 @@
 // As opções vêm do servidor (opcoes_bau_v3); sem o backend novo, cai para as
 // opções dos dados. Quem está em Pro temporário abre baú normalmente: o
 // conteúdo liberado fica para sempre. Só o Pro pago não precisa de baú.
-import { esc, ic, modal, toast } from '../ui.js?v=202612232200';
-import * as C from '../conta.js?v=202612232200';
-import * as D from '../dados.js?v=202612232200';
-import { render } from '../app.js?v=202612232200';
-import { cssDaTela } from '../ui.js?v=202612232200';
+import { esc, ic, modal, toast } from '../ui.js?v=202612232300';
+import * as C from '../conta.js?v=202612232300';
+import * as D from '../dados.js?v=202612232300';
+import { render } from '../app.js?v=202612232300';
+import { cssDaTela } from '../ui.js?v=202612232300';
 await cssDaTela(import.meta.url);
 
 const ROTULO_CLASSE = { comum: 'Bônus de ilha conquistada', especial: 'Bônus especial da Jornada' };
