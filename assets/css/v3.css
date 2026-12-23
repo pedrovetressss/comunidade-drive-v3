@@ -2201,3 +2201,4 @@ section.av[data-pagina="1"] + .deu-certo + .travei, section.av[data-pagina="aba"
   :is(html[data-tema="marca"], html:not([data-tema])) body:not(.lp)::after { background: linear-gradient(to top, #160a2e 0%, #160a2e 45%, transparent 100%); }
 }
 @media (max-width: 900px) { body:not(.lp) .topo-movel { position: relative; z-index: 20; } }
+@media (max-width: 900px) { body:not(.lp)::before, body:not(.lp)::after { content: none; } }
