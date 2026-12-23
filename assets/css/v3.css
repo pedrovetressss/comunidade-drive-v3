@@ -1961,7 +1961,7 @@ html[data-tema="claro"] body:not(.lp) .abas button[aria-selected="true"] {
     background: var(--superficie); border-radius: var(--raio-pill); box-shadow: var(--sombra);
   }
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    left: 12px; right: 12px; bottom: calc(1px + env(safe-area-inset-bottom, 0px));
+    left: 12px; right: 12px; bottom: 1px;
     gap: var(--esp-4); padding: var(--esp-8); border: 0; border-radius: var(--raio-xl);
     background: color-mix(in srgb, var(--superficie) 92%, transparent);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
@@ -2138,12 +2138,12 @@ html[data-tema="claro"]:has(body:not(.lp)) { background: #f2f2f5; }
 html[data-tema="marca"]:has(body:not(.lp)), html:not([data-tema]):has(body:not(.lp)) { background: #160a2e; }
 @media (max-width: 900px) {
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    bottom: calc(1px + env(safe-area-inset-bottom, 0px));
+    bottom: 1px;
   }
 }
 @media (max-width: 900px) and (display-mode: standalone) {
   :is(html[data-tema="claro"], html[data-tema="marca"], html:not([data-tema])) body:not(.lp) .abas-movel {
-    bottom: calc(1px + env(safe-area-inset-bottom, 0px));
+    bottom: 1px;
   }
 }
 
