@@ -1,8 +1,8 @@
 // Jornadas refeitas no flow alinhado: cena visual integrada, legenda curta,
 // essencial na tela (problema, ganho, como faz, custo, limite). Sem status interno.
-import { esc } from '../ui.js?v=202612232800';
-import * as C from '../conta.js?v=202612232800';
-import * as D from '../dados.js?v=202612232800';
+import { esc } from '../ui.js?v=202612232900';
+import * as C from '../conta.js?v=202612232900';
+import * as D from '../dados.js?v=202612232900';
 const A = '../assets/midia/aula-visual/';
 let cache = null;
 export async function carregarJornadasNovas() {
